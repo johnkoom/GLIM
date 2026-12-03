@@ -37,33 +37,31 @@
 | 환경·도구 | `.codex/`, `.claude/`, `.cursor/`, `.python312/`, `.venv*`, `node_modules/`, `w64devkit/` | 재현에 필요한 설정만 선별. 비밀값 검사를 거치지 않은 설정은 업로드 금지 |
 | 로그·캐시·임시 | `*.log`, `__pycache__/`, `.codex_tmp/`, `tmp/` | 재현 증거로 선정된 것만 보존. 나머지는 공개 저장소에서 제외하고 목록화 |
 
-## 공개 저장소 구성안
+## 실제 공개 저장소
 
-새 저장소 `JOHNKOOM/GLIM`을 만들고 다음 구조로 첫 공개 스냅샷을 구성한다.
+2026-12-04에 `johnkoom/GLIM`을 만들고 공개로 전환했다. 저장소 설명과 주제 태그는 한국어·한글 언어모델 연구 검색을 돕도록 설정했다. 첫 스냅샷은 기존 로컬 `.git` 이력을 복사하지 않은 새 Git 이력이다.
 
 ```text
 README.md
-LICENSE (선택할 때까지 미지정)
+UPLOAD_SCOPE.md
 docs/
-  research-history.md
-  publication-inventory.md
-  patent-and-invention-index.md
-education/GLIM_HANGUL_EDUCATION/
-research/              # 출처와 라이선스가 확인된 코드·문서
-archive-manifest.csv   # 원본 전체 파일 경로·크기·분류·상태
+  GLIM_RESEARCH_HISTORY_DRAFT.md
+  GLIM_PUBLICATION_INVENTORY_DRAFT.md
+  GLIM_PUBLICATION_FILE_MANIFEST.csv.gz
+  GLIM_PATENT_INVENTION_INDEX.csv
+  GLIM_UNREADABLE_PATHS.md
+GLIM_HANGUL_EDUCATION/
+실험 코드·보고서·판정 문서·특허 검토 문서
 ```
 
-첫 커밋은 현재 저장소의 `.git` 이력을 복사하지 않는 새 이력으로 만든다. 특허 원문·외부 데이터·인증 설정의 공개 가능성은 각 항목의 권리와 보유 상태를 기록한 뒤 결정한다. 원본 이력에는 사용자 선택 전에 이미 커밋된 자료가 있을 수 있으므로 공개 스냅샷에 과거 `.git`을 그대로 연결하지 않는다.
+첫 스냅샷에는 13,639개 파일, 총 1,353,932,059 bytes의 소스와 문서를 넣었다. 전체 40.93 GiB의 원본은 아직 업로드하지 않았다. 25 MiB 이상 파일, 모델·배열·체크포인트, 런타임, 캐시, 제3자 평가 데이터 폴더, 별도 Binance 봇, 비밀 문자열 정규식에 걸린 HTML 원문, 접근 제한 폴더는 첫 스냅샷에서 제외했다. 목록은 공개 저장소의 `UPLOAD_SCOPE.md`와 압축 전체 파일 매니페스트를 확인한다.
 
 ## 업로드 경로와 막힌 지점
 
 - 인증된 GitHub 계정: `johnkoom` (사용자가 준 프로필과 일치)
-- 확인된 저장소: `johnkoom/gpt-memory-server` (비어 있음, private), `johnkoom/johnkoom.github.io` (public)
-- 이 둘은 GLIM 저장소로 선택되지 않았다.
-- 현재 GitHub 연결 도구는 파일·Git 객체 쓰기를 제공하지만 새 저장소 생성 기능은 노출하지 않는다.
-- 로컬 `gh` CLI도 설치되어 있지 않다.
-- 따라서 새 저장소 생성과 실제 push는 아직 되지 않았다.
+- `https://github.com/johnkoom/GLIM`은 공개 상태이며 `main` 브랜치의 README와 압축 매니페스트를 원격에서 확인했다.
+- 전체 파일을 아직 전송하지 않았다. 19.4 GB의 이진 실험자료만으로도 일반 Git 및 기본 LFS 한도를 넘을 수 있고, 추가 저장 비용은 승인 없이 발생시키지 않았다.
 
 ## 다음에 필요한 실행 방법
 
-새 공개 저장소를 `JOHNKOOM/GLIM` 이름으로 생성한 뒤 Git remote를 연결하고, LFS·라이선스·파일별 공개 매니페스트를 확인해 업로드한다. 이 인벤토리는 새 저장소의 전체 파일이 업로드 완료됐다는 뜻이 아니다.
+남은 원본을 모두 올리려면 GitHub LFS 유료 저장 공간 또는 별도 아카이브 저장소가 필요하다. 제3자 데이터 재배포 조건과 접근 제한 폴더도 먼저 해결해야 한다. 이 인벤토리는 전체 파일이 업로드 완료됐다는 뜻이 아니다.
