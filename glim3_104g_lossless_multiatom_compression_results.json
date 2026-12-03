@@ -1,0 +1,419 @@
+{
+  "code_version": "GLIM3_104G_LOSSLESS_MULTIATOM_COMPRESSION_LOCAL",
+  "objective": "Losslessly simplify exact GLIM transition storage as data accumulates by replacing repeated target-ID pairs with reusable multi-membership atoms, without merging word identities or using V squared search.",
+  "experiment_card": {
+    "question": "Can shared pair atoms losslessly compress exact top-K transition rows more efficiently at larger data scales while preserving 104F transfer exactly?",
+    "invariant": "104F corpus/vocabulary/tokenizer/exact addresses/top-K and transfer evaluation",
+    "branch": "Each exact word row uses zero or more shared target-pair atoms plus exact residual targets and source-specific counts",
+    "control": "Raw uint32 target IDs plus uint16 counts for every exact edge",
+    "metrics": "lossless graph hash, 104F metric identity, payload ratio at 5M/10M/15M/25M, atom reuse, pair bound",
+    "gate": "all lossless; transfer difference 0; final ratio <=0.90; first-to-final improves >=0.03; >=2/3 intervals nonincreasing; average atom uses >=3; O(VK^2), no V^2",
+    "claim_boundary": "A pass proves lossless payload compression of exact transition rows and preserved bounded transfer. It does not reduce exact-address count, prove total memory decreases with unlimited vocabulary, or establish BPC/generation/semantic understanding."
+  },
+  "source": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "source_104f_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104f_coverage_matched_permutation_results.json",
+    "source_104f_results_sha256": "713256809e425b9720a77d5ca25ffc4a331bbf1099b40a519237fe95ef822112",
+    "source_104f_verdict": "COVERAGE_MATCHED_CONTEXT_TRANSFER_PASS",
+    "external_model": null,
+    "pretrained_embedding": null
+  },
+  "configuration": {
+    "seed": 1051101,
+    "scale_checkpoints_requested": [
+      5000000,
+      10000000,
+      15000000,
+      25000000
+    ],
+    "validation_chars": 4999949,
+    "vocabulary": 20000,
+    "top_k": 16,
+    "maximum_pairs_per_row": 120,
+    "max_atoms": 8192,
+    "minimum_pair_support": 3,
+    "atom_reference_bytes": 2,
+    "target_id_bytes": 4,
+    "count_bytes_default": 2,
+    "raw_row_header_bytes": 1,
+    "compressed_row_header_bytes": 2,
+    "backward_calls": 0
+  },
+  "verification": {
+    "lossless_decode": true,
+    "multiple_atoms_per_word_supported": true,
+    "exact_word_nodes_never_merged": true,
+    "maximum_pairs_per_row": 120,
+    "vocabulary_pair_matrix_allocated": false
+  },
+  "vocabulary": {
+    "train_words": 6088985,
+    "selected_words": 20000,
+    "exact_address_bytes": 488446,
+    "exact_address_collisions": 0,
+    "exact_address_sha256": "25a6c7940eb7465d5fd2d068469c27632fb4d1d686a07afd74dcffd54e41dcca"
+  },
+  "scale_curve": [
+    {
+      "train_chars": 4999947,
+      "transitions": 542649,
+      "exact_edges": 168590,
+      "pair_occurrences_enumerated": 936825,
+      "unique_pairs_observed": 753228,
+      "shared_atoms": 3060,
+      "atom_references": 18477,
+      "residual_targets": 131636,
+      "targets_covered_by_atoms": 36954,
+      "target_atom_coverage": 0.21919449552167983,
+      "average_atom_uses": 6.038235294117647,
+      "maximum_atom_uses": 295,
+      "raw_payload_bytes": 1031540,
+      "compressed_payload_bytes": 965160,
+      "bytes_saved": 66380,
+      "compression_ratio": 0.9356496112608333,
+      "raw_bytes_per_edge": 6.11863099827985,
+      "compressed_bytes_per_edge": 5.724894714989027,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    },
+    {
+      "train_chars": 9999906,
+      "transitions": 1074989,
+      "exact_edges": 233390,
+      "pair_occurrences_enumerated": 1515230,
+      "unique_pairs_observed": 1169467,
+      "shared_atoms": 3484,
+      "atom_references": 25909,
+      "residual_targets": 181572,
+      "targets_covered_by_atoms": 51818,
+      "target_atom_coverage": 0.22202322293157375,
+      "average_atom_uses": 7.436567164179104,
+      "maximum_atom_uses": 434,
+      "raw_payload_bytes": 1420340,
+      "compressed_payload_bytes": 1312760,
+      "bytes_saved": 107580,
+      "compression_ratio": 0.9242575721306167,
+      "raw_bytes_per_edge": 6.085693474441921,
+      "compressed_bytes_per_edge": 5.624748275418827,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    },
+    {
+      "train_chars": 14999751,
+      "transitions": 1627657,
+      "exact_edges": 266978,
+      "pair_occurrences_enumerated": 1866211,
+      "unique_pairs_observed": 1402965,
+      "shared_atoms": 3509,
+      "atom_references": 29854,
+      "residual_targets": 207270,
+      "targets_covered_by_atoms": 59708,
+      "target_atom_coverage": 0.22364389575170987,
+      "average_atom_uses": 8.507836990595612,
+      "maximum_atom_uses": 518,
+      "raw_payload_bytes": 1621868,
+      "compressed_payload_bytes": 1490818,
+      "bytes_saved": 131050,
+      "compression_ratio": 0.9191981098338459,
+      "raw_bytes_per_edge": 6.074912539610005,
+      "compressed_bytes_per_edge": 5.584048123815445,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    },
+    {
+      "train_chars": 24999893,
+      "transitions": 2701129,
+      "exact_edges": 292484,
+      "pair_occurrences_enumerated": 2148642,
+      "unique_pairs_observed": 1596417,
+      "shared_atoms": 3586,
+      "atom_references": 32806,
+      "residual_targets": 226872,
+      "targets_covered_by_atoms": 65612,
+      "target_atom_coverage": 0.22432680078226502,
+      "average_atom_uses": 9.14835471277189,
+      "maximum_atom_uses": 521,
+      "raw_payload_bytes": 1774904,
+      "compressed_payload_bytes": 1626758,
+      "bytes_saved": 148146,
+      "compression_ratio": 0.9165329505145067,
+      "raw_bytes_per_edge": 6.068379808810055,
+      "compressed_bytes_per_edge": 5.561870051011337,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    }
+  ],
+  "scale_gains": {
+    "first_to_final_compression_ratio_improvement": 0.019116660746326675,
+    "nonincreasing_intervals": 3,
+    "total_intervals": 3,
+    "final_bytes_saved": 148146
+  },
+  "final_lossless_audit": {
+    "original_graph_sha256": "f09af0714f3dc80f1772a7a3257baa829849975d818bc2addb3fb3cb169e9c3d",
+    "decoded_graph_sha256": "f09af0714f3dc80f1772a7a3257baa829849975d818bc2addb3fb3cb169e9c3d",
+    "hash_identical": true,
+    "mismatch_rows": 0
+  },
+  "transfer_preservation": {
+    "source_104f_branch": {
+      "all": {
+        "pairs": 524641,
+        "exact_top16_recall": 0.2604657279930467,
+        "borrowed_fixed32_recall": 0.13942295779399627,
+        "exact_plus_borrowed_fixed32_recall": 0.28343381474189017,
+        "hybrid_minus_exact": 0.022968086748843486
+      },
+      "tail": {
+        "pairs": 78766,
+        "exact_top16_recall": 0.2716146560698779,
+        "borrowed_fixed32_recall": 0.146065561282787,
+        "exact_plus_borrowed_fixed32_recall": 0.2971967600233603,
+        "hybrid_minus_exact": 0.025582103953482427
+      }
+    },
+    "decoded_graph_branch": {
+      "all": {
+        "pairs": 524641,
+        "exact_top16_recall": 0.2604657279930467,
+        "borrowed_fixed32_recall": 0.13942295779399627,
+        "exact_plus_borrowed_fixed32_recall": 0.28343381474189017,
+        "hybrid_minus_exact": 0.022968086748843486
+      },
+      "tail": {
+        "pairs": 78766,
+        "exact_top16_recall": 0.2716146560698779,
+        "borrowed_fixed32_recall": 0.146065561282787,
+        "exact_plus_borrowed_fixed32_recall": 0.2971967600233603,
+        "hybrid_minus_exact": 0.025582103953482427
+      }
+    },
+    "metric_differences": {
+      "all.exact_top16_recall": 0.0,
+      "all.borrowed_fixed32_recall": 0.0,
+      "all.exact_plus_borrowed_fixed32_recall": 0.0,
+      "all.hybrid_minus_exact": 0.0,
+      "tail.exact_top16_recall": 0.0,
+      "tail.borrowed_fixed32_recall": 0.0,
+      "tail.exact_plus_borrowed_fixed32_recall": 0.0,
+      "tail.hybrid_minus_exact": 0.0
+    },
+    "maximum_absolute_difference": 0.0,
+    "candidate_budget_checksum": 325248
+  },
+  "final_atom_examples": [
+    {
+      "atom_id": 0,
+      "targets": [
+        "것이다",
+        "것이"
+      ],
+      "observed_row_support": 521,
+      "actual_nonoverlap_uses": 521
+    },
+    {
+      "atom_id": 2,
+      "targets": [
+        "있는",
+        "있다"
+      ],
+      "observed_row_support": 515,
+      "actual_nonoverlap_uses": 515
+    },
+    {
+      "atom_id": 6,
+      "targets": [
+        "하는",
+        "하고"
+      ],
+      "observed_row_support": 392,
+      "actual_nonoverlap_uses": 392
+    },
+    {
+      "atom_id": 8,
+      "targets": [
+        "수",
+        "때"
+      ],
+      "observed_row_support": 373,
+      "actual_nonoverlap_uses": 373
+    },
+    {
+      "atom_id": 20,
+      "targets": [
+        "대한",
+        "대해"
+      ],
+      "observed_row_support": 287,
+      "actual_nonoverlap_uses": 287
+    },
+    {
+      "atom_id": 21,
+      "targets": [
+        "그",
+        "이"
+      ],
+      "observed_row_support": 268,
+      "actual_nonoverlap_uses": 268
+    },
+    {
+      "atom_id": 1,
+      "targets": [
+        "것이",
+        "것은"
+      ],
+      "observed_row_support": 518,
+      "actual_nonoverlap_uses": 209
+    },
+    {
+      "atom_id": 12,
+      "targets": [
+        "것은",
+        "것을"
+      ],
+      "observed_row_support": 324,
+      "actual_nonoverlap_uses": 206
+    },
+    {
+      "atom_id": 41,
+      "targets": [
+        "않고",
+        "않는"
+      ],
+      "observed_row_support": 197,
+      "actual_nonoverlap_uses": 197
+    },
+    {
+      "atom_id": 48,
+      "targets": [
+        "된다",
+        "될"
+      ],
+      "observed_row_support": 189,
+      "actual_nonoverlap_uses": 189
+    },
+    {
+      "atom_id": 56,
+      "targets": [
+        "위해",
+        "위한"
+      ],
+      "observed_row_support": 179,
+      "actual_nonoverlap_uses": 179
+    },
+    {
+      "atom_id": 18,
+      "targets": [
+        "한다",
+        "할"
+      ],
+      "observed_row_support": 295,
+      "actual_nonoverlap_uses": 170
+    },
+    {
+      "atom_id": 3,
+      "targets": [
+        "것이다",
+        "것은"
+      ],
+      "observed_row_support": 478,
+      "actual_nonoverlap_uses": 169
+    },
+    {
+      "atom_id": 52,
+      "targets": [
+        "않았다",
+        "않을"
+      ],
+      "observed_row_support": 183,
+      "actual_nonoverlap_uses": 165
+    },
+    {
+      "atom_id": 7,
+      "targets": [
+        "할",
+        "하는"
+      ],
+      "observed_row_support": 385,
+      "actual_nonoverlap_uses": 164
+    },
+    {
+      "atom_id": 51,
+      "targets": [
+        "그",
+        "한"
+      ],
+      "observed_row_support": 186,
+      "actual_nonoverlap_uses": 158
+    },
+    {
+      "atom_id": 44,
+      "targets": [
+        "있었다",
+        "있다는"
+      ],
+      "observed_row_support": 193,
+      "actual_nonoverlap_uses": 153
+    },
+    {
+      "atom_id": 23,
+      "targets": [
+        "한다",
+        "했다"
+      ],
+      "observed_row_support": 264,
+      "actual_nonoverlap_uses": 142
+    },
+    {
+      "atom_id": 4,
+      "targets": [
+        "있는",
+        "있었다"
+      ],
+      "observed_row_support": 472,
+      "actual_nonoverlap_uses": 137
+    },
+    {
+      "atom_id": 134,
+      "targets": [
+        "속에서",
+        "속에"
+      ],
+      "observed_row_support": 118,
+      "actual_nonoverlap_uses": 118
+    }
+  ],
+  "complexity": {
+    "pair_discovery": "O(V * K^2), fixed K",
+    "decode": "O(V * K)",
+    "vocabulary_pair_storage": 0,
+    "global_word_pair_scan": false,
+    "maximum_pair_occurrences": 2400000,
+    "actual_final_pair_occurrences": 2148642,
+    "atom_dictionary_bound": 8192,
+    "exact_addresses_stored_separately": true
+  },
+  "gates": {
+    "all_scale_decodes_lossless": true,
+    "final_graph_hash_identical": true,
+    "transfer_metrics_bit_identical": true,
+    "final_payload_compression": false,
+    "learning_improves_compression_ratio": false,
+    "ratio_mostly_nonincreasing": true,
+    "shared_atoms_reused": true,
+    "exact_addresses_preserved": true,
+    "multiple_atoms_without_word_merge": true,
+    "pair_enumeration_bounded_by_VK2": true,
+    "no_vocabulary_pair_matrix": true,
+    "passed": false
+  },
+  "verdict": "LOSSLESS_MULTIATOM_SCALING_COMPRESSION_FAIL",
+  "meaning_proven": false,
+  "bpc_or_generation_improvement_proven": false,
+  "colab_candidate": false
+}

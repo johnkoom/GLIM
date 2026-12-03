@@ -1,0 +1,139 @@
+{
+  "verdict": "GLIM3_500R_DIRECT_FAIL",
+  "claim_boundary": "small-data partial-binary path probe; ordinary CUDA matmul, not packed XNOR",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 13.219563800143078,
+  "assets": {
+    "checkpoint_sha256": "ee0bb1d2cd6cbf296a8782786e05a0dc74537b2ceb2793af64b80d16ce03eec4",
+    "cache_sha256": "5e003a770a7dd29dd30b6aebb9776fd1517998efac8ac050d437ca095989284a",
+    "card_sha256": "5850506dcaa9758fa72cdbf2ae08f47a7379f6d068bafb00b6ba2573f1d0f0ad",
+    "claude_source_sha256": "c9cb159f378d79b237e639f882419e9ba9c8879fda6b4562cdf43b42551cb7ee",
+    "train_windows_sha256": "9fde860d9c991a960813b770261aaa860c5090d2787cfe8fb04c2ac1ceb51a3e",
+    "validation_windows_sha256": "4970c50dd911e085fade7de89d38ad02f4548eb02275c02487d0a0058ee9b37e"
+  },
+  "contract": {
+    "unique_train_characters": 2080,
+    "training_token_occurrences_per_arm": 4096,
+    "validation_tokens": 4096,
+    "steps_per_arm": 32,
+    "anneal_steps": 24,
+    "hard_steps": 8,
+    "oov_rate": 0.0,
+    "vocab_size": 2561
+  },
+  "float_anchor": {
+    "bpc": 2.596178326914971,
+    "accuracy": 0.56982421875,
+    "tokens": 4096
+  },
+  "arms": {
+    "hard": {
+      "bpc": 9.391438729469701,
+      "accuracy": 0.160888671875,
+      "tokens": 4096,
+      "track": "hard",
+      "initial_parameter_sha256": "aac077741da02f6625e535954b089cb1706222dbabf04888026148b9ae2928df",
+      "hard_steps": 32,
+      "final_mode": "hard",
+      "curve": [
+        {
+          "step": 1,
+          "mode": "hard",
+          "value": 1.0,
+          "train_bpc": 12.73071304065389
+        },
+        {
+          "step": 24,
+          "mode": "hard",
+          "value": 1.0,
+          "train_bpc": 9.718247041945245
+        },
+        {
+          "step": 32,
+          "mode": "hard",
+          "value": 1.0,
+          "train_bpc": 9.601415787561121
+        }
+      ],
+      "elapsed_seconds": 2.917442499892786,
+      "score_100": 0.0
+    },
+    "claude_tau": {
+      "bpc": 11.84909144821734,
+      "accuracy": 0.18212890625,
+      "tokens": 4096,
+      "track": "claude_tau",
+      "initial_parameter_sha256": "aac077741da02f6625e535954b089cb1706222dbabf04888026148b9ae2928df",
+      "hard_steps": 8,
+      "final_mode": "hard",
+      "curve": [
+        {
+          "step": 1,
+          "mode": "claude_tau",
+          "value": 1.0,
+          "train_bpc": 7.820071084719409
+        },
+        {
+          "step": 24,
+          "mode": "claude_tau",
+          "value": 0.02354075635897431,
+          "train_bpc": 9.694400615507211
+        },
+        {
+          "step": 32,
+          "mode": "hard",
+          "value": 1.0,
+          "train_bpc": 12.774666302769598
+        }
+      ],
+      "elapsed_seconds": 2.720212100073695,
+      "score_100": 0.0
+    },
+    "codex_blend": {
+      "bpc": 10.444294504272506,
+      "accuracy": 0.1083984375,
+      "tokens": 4096,
+      "track": "codex_blend",
+      "initial_parameter_sha256": "aac077741da02f6625e535954b089cb1706222dbabf04888026148b9ae2928df",
+      "hard_steps": 8,
+      "final_mode": "hard",
+      "curve": [
+        {
+          "step": 1,
+          "mode": "codex_blend",
+          "value": 0.0,
+          "train_bpc": 2.236374336702722
+        },
+        {
+          "step": 24,
+          "mode": "codex_blend",
+          "value": 1.0,
+          "train_bpc": 10.746609735542771
+        },
+        {
+          "step": 32,
+          "mode": "hard",
+          "value": 1.0,
+          "train_bpc": 10.657586012011354
+        }
+      ],
+      "elapsed_seconds": 2.935616800095886,
+      "score_100": 0.0
+    }
+  },
+  "score_formula": "100*clamp((hard_bpc-method_bpc)/(hard_bpc-float_bpc),0,1)",
+  "score_gap_codex_minus_claude": 0.0,
+  "raw_bpc_gap_codex_minus_claude": -1.4047969439448345,
+  "direct_activation_codex_bpc_better_than_hard_by_0_01": false,
+  "checks": {
+    "self_test": true,
+    "blend_zero_matches_float": true,
+    "same_initial_parameters": true,
+    "same_input_contract": true,
+    "hard_tail_exact": true,
+    "finite": true,
+    "all_validation_tokens": true,
+    "within_600_seconds": true
+  },
+  "blend_zero_max_error": 0.0
+}

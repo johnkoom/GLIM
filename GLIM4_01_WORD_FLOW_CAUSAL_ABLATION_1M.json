@@ -1,0 +1,115 @@
+{
+  "schema": "GLIM4_01_WORD_FLOW_CAUSAL_ABLATION_V1",
+  "verdict": "HOLD_WORD_SCALE_BIT_FLOW_CAUSAL_GATE",
+  "source": "D:\\글림파일들\\GLIM4_01_NODE_CONDITIONAL_BIT_FOREST_SCALE_1M.json",
+  "provenance": {
+    "code_sha256": "15bbefaec254beee0605d79bd734d51e15a8f0d8575c9e9508e8414c04cad580",
+    "source_sha256": "01abbb104730d4e8f85f9a2fbdd968bd3a7dc9dd65636b4fc117621edc648f77",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "test_ids_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac"
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "examples": 60000,
+      "stored_clean_choice_bit_bpc": 0.5288784904725689,
+      "replayed_clean_choice_bit_bpc": 0.5288784904725689,
+      "clean_replay_absolute_error": 0.0,
+      "clean_leaf_coverage": 0.37985,
+      "long_lag_definition": "lags 65..256",
+      "short_lag_definition": "lags 1..64",
+      "shuffle_contract": "permute history blocks within each grammar node; keep target/order/model fixed",
+      "long_shuffle": {
+        "delta_bpc": -0.00026144234926686757,
+        "ci95_low": -0.0006046695811222419,
+        "ci95_high": 8.178488258850667e-05,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.5286170481233019,
+        "leaf_coverage": 0.37956666666666666
+      },
+      "short_shuffle": {
+        "delta_bpc": 0.11336093032396967,
+        "ci95_low": 0.10700726795456134,
+        "ci95_high": 0.119714592693378,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.6422394207965385,
+        "leaf_coverage": 0.3796833333333333
+      },
+      "all_history_shuffle": {
+        "delta_bpc": 0.11345704727116747,
+        "ci95_low": 0.10711287872946734,
+        "ci95_high": 0.1198012158128676,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.6423355377437363,
+        "leaf_coverage": 0.37985
+      },
+      "long_zero": {
+        "delta_bpc": 0.0005673646907296463,
+        "ci95_low": 0.00013638397772065635,
+        "ci95_high": 0.0009983454037386364,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.5294458551632983,
+        "leaf_coverage": 0.3817333333333333
+      }
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "examples": 60000,
+      "stored_clean_choice_bit_bpc": 0.526921693419457,
+      "replayed_clean_choice_bit_bpc": 0.526921693419457,
+      "clean_replay_absolute_error": 0.0,
+      "clean_leaf_coverage": 0.3314666666666667,
+      "long_lag_definition": "lags 65..256",
+      "short_lag_definition": "lags 1..64",
+      "shuffle_contract": "permute history blocks within each grammar node; keep target/order/model fixed",
+      "long_shuffle": {
+        "delta_bpc": 0.00025232503134846887,
+        "ci95_low": -4.54544867955738e-06,
+        "ci95_high": 0.0005091955113764951,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.5271740184508055,
+        "leaf_coverage": 0.3319166666666667
+      },
+      "short_shuffle": {
+        "delta_bpc": 0.07878415105480055,
+        "ci95_low": 0.07397905758613979,
+        "ci95_high": 0.08358924452346131,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.6057058444742576,
+        "leaf_coverage": 0.3318333333333333
+      },
+      "all_history_shuffle": {
+        "delta_bpc": 0.07868512030094707,
+        "ci95_low": 0.0738754976534914,
+        "ci95_high": 0.08349474294840274,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.605606813720404,
+        "leaf_coverage": 0.3314666666666667
+      },
+      "long_zero": {
+        "delta_bpc": 7.504194729000332e-06,
+        "ci95_low": -0.0002444246364291763,
+        "ci95_high": 0.00025943302588717695,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.526929197614186,
+        "leaf_coverage": 0.3333333333333333
+      }
+    }
+  },
+  "true_minus_shuffle_long_shuffle_delta_bpc": -0.0005137673806153364,
+  "gates": {
+    "clean_replay_exact": true,
+    "true_long_shuffle_hurts": false,
+    "true_long_shuffle_ci_positive": false,
+    "short_shuffle_positive_control": true,
+    "all_shuffle_positive_control": true
+  }
+}

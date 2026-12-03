@@ -1,0 +1,106 @@
+{
+  "code_version": "GLIM3_284P_OUTPUT_EDGE_LOCAL_CREDIT_V1",
+  "verdict": "GLIM3_284P_OUTPUT_EDGE_LOCAL_CREDIT_DEVELOPMENT_FAIL",
+  "split_audit": {
+    "offset": 2800000,
+    "valid": 400000,
+    "unique": 377668,
+    "duplicates_removed": 16768,
+    "excluded_prior_exact": 5564,
+    "documents_scanned": 42615,
+    "train": 302247,
+    "test": 75421,
+    "exact_train_test_overlap": 0,
+    "exact_prior_overlap": 0
+  },
+  "vocabulary": 29623,
+  "folds": [
+    {
+      "fit_rows": 150920,
+      "calibration_rows_source": 151327,
+      "candidate_pair_leaks": 0,
+      "queries": 2000,
+      "main_mistakes": 966,
+      "main_edge_updates": 82788,
+      "control_mistakes": {
+        "284501": 1848,
+        "284502": 1852,
+        "284503": 1854
+      },
+      "control_edge_updates": {
+        "284501": 140567,
+        "284502": 143336,
+        "284503": 145396
+      }
+    },
+    {
+      "fit_rows": 151327,
+      "calibration_rows_source": 150920,
+      "candidate_pair_leaks": 0,
+      "queries": 2000,
+      "main_mistakes": 991,
+      "main_edge_updates": 90944,
+      "control_mistakes": {
+        "284501": 1852,
+        "284502": 1851,
+        "284503": 1858
+      },
+      "control_edge_updates": {
+        "284501": 149366,
+        "284502": 145831,
+        "284503": 148005
+      }
+    }
+  ],
+  "queries": 1545,
+  "candidate_pair_leaks": 0,
+  "accuracy_percent": {
+    "기준": 53.20388349514563,
+    "출력간선신용": 53.333333333333336
+  },
+  "control_accuracy_percent": {
+    "284501": 53.26860841423948,
+    "284502": 53.333333333333336,
+    "284503": 53.398058252427184
+  },
+  "strongest_control": "284503",
+  "delta_percent_points": {
+    "main_vs_base": 0.1294498381877034,
+    "main_vs_strongest_control": -0.06472491909384814
+  },
+  "bootstrap_vs_base": {
+    "sentences": 1484,
+    "ci95": [
+      -0.128783000643915,
+      0.3893575600259572
+    ]
+  },
+  "bootstrap_vs_control": {
+    "sentences": 1484,
+    "ci95": [
+      -0.32615786040443573,
+      0.1955671447196871
+    ]
+  },
+  "credit_state": {
+    "nonzero_edges": 117600,
+    "positive": 49787,
+    "negative": 67813,
+    "minimum": -7,
+    "maximum": 7,
+    "logical_value_bytes": 117600
+  },
+  "order_change_rate": 0.02394822006472492,
+  "gates": {
+    "G1_base_exact_and_test_leak_zero": true,
+    "G2_calibration_valid": true,
+    "G3_gain_over_base": false,
+    "G4_gain_over_control": false,
+    "G5_state_and_activation": false
+  },
+  "claim_boundary": [
+    "외부8 전 후보 직접미본 개발판의 출력간선 국소신용",
+    "외부9 독립 재현 전 승격 아님",
+    "자유생성·101·고정크기압축·packed-XNOR 주장이 아님"
+  ]
+}

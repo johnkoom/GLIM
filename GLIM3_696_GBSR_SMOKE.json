@@ -1,0 +1,306 @@
+{
+  "experiment": "GLIM3_696_GLIM_BIT_ADDRESSED_SUCCESSOR_RECURRENCE_V1",
+  "verdict": "GBSR_SMOKE_PASS",
+  "configuration": {
+    "output": "D:\\글림파일들\\GLIM3_696_GBSR_SMOKE.json",
+    "arms": "GI,TRUE,TOKEN,SHUFFLE",
+    "train_chars": 100000,
+    "seq_len": 16,
+    "batch_size": 2,
+    "steps": 2,
+    "hidden": 64,
+    "layers": 1,
+    "heads": 4,
+    "basis": 4,
+    "bank_width": 8,
+    "code_width": 8,
+    "scan_chunk": 8,
+    "tf_ff": 176,
+    "gbsr_ff": 216,
+    "lr": 0.0003,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 696101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": false,
+    "smoke": true,
+    "arms_parsed": [
+      "GI",
+      "TRUE",
+      "TOKEN",
+      "SHUFFLE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "ccfea14469334b8ce2c073728993472b20d4ead78093efeab0fcd4809054b9f6",
+    "dependency_683_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "frame_table_sha256": "221a845a0115c09a2669e2958c310a27a0879c207deb149c981c93877c408f26",
+    "schedule_sha256": "d312e1ee16db04faf50e4f17b69dd158b40f8e2d0a9473054d718b2befd54095",
+    "eval_starts_sha256": "be4f921d2f3d45831e4e07d7068f93a7c8cd0e1b83371559b6b8e805bd38fe00",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "5c5133ce5f3cce95a83ea3685cc4384afa0ab5f36a8d2b2dcb0bfb5ce6151ae2"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "GI": 168339,
+      "TRUE": 168339,
+      "TOKEN": 168339,
+      "SHUFFLE": 168339
+    },
+    "parameter_delta_true_vs_tf": null,
+    "role_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "learned_token_embedding_in_gbsr": false,
+    "learned_position_embedding_in_gbsr": false,
+    "canonical_glim58_input": true,
+    "observed_successor_shift": 1,
+    "wall_time_ratio_true_vs_tf": null
+  },
+  "arms": {
+    "GI": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.823333740234375,
+          "window_bpc": [
+            10.805754661560059,
+            10.844562530517578,
+            10.806615829467773,
+            10.836400985717773
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.801897048950195,
+          "window_bpc": [
+            10.786474227905273,
+            10.824527740478516,
+            10.785199165344238,
+            10.811385154724121
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.778767585754395,
+          "window_bpc": [
+            10.76308822631836,
+            10.800861358642578,
+            10.76148796081543,
+            10.789631843566895
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.778767585754395,
+      "role_gate_max_abs_by_layer": [
+        0.0
+      ],
+      "role_path_used": false,
+      "finite": true,
+      "elapsed_seconds": 0.32687620000797324
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.823333740234375,
+          "window_bpc": [
+            10.805754661560059,
+            10.844562530517578,
+            10.806615829467773,
+            10.836400985717773
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.801897048950195,
+          "window_bpc": [
+            10.786474227905273,
+            10.824527740478516,
+            10.785198211669922,
+            10.811385154724121
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.778753280639648,
+          "window_bpc": [
+            10.763086318969727,
+            10.800773620605469,
+            10.761500358581543,
+            10.789653778076172
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.778753280639648,
+      "role_gate_max_abs_by_layer": [
+        0.0005992797086946666
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.04958449999685399
+    },
+    "TOKEN": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.823333740234375,
+          "window_bpc": [
+            10.805754661560059,
+            10.844562530517578,
+            10.806615829467773,
+            10.836400985717773
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.801897048950195,
+          "window_bpc": [
+            10.786474227905273,
+            10.824527740478516,
+            10.785198211669922,
+            10.811385154724121
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.778766632080078,
+          "window_bpc": [
+            10.76308822631836,
+            10.800859451293945,
+            10.76148796081543,
+            10.789631843566895
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.778766632080078,
+      "role_gate_max_abs_by_layer": [
+        0.0005365635734051466
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.046203899997635745
+    },
+    "SHUFFLE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.823333740234375,
+          "window_bpc": [
+            10.805754661560059,
+            10.844562530517578,
+            10.806615829467773,
+            10.836400985717773
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.801896095275879,
+          "window_bpc": [
+            10.786474227905273,
+            10.8245267868042,
+            10.785198211669922,
+            10.811385154724121
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.778769493103027,
+          "window_bpc": [
+            10.763086318969727,
+            10.800860404968262,
+            10.76150131225586,
+            10.789631843566895
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.778769493103027,
+      "role_gate_max_abs_by_layer": [
+        0.000584383902605623
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.04781899999943562
+    }
+  },
+  "final_bpc": {
+    "GI": 10.778767585754395,
+    "TRUE": 10.778753280639648,
+    "TOKEN": 10.778766632080078,
+    "SHUFFLE": 10.778769493103027
+  },
+  "gains": {
+    "GI_minus_TRUE": 1.430511474609375e-05,
+    "TOKEN_minus_TRUE": 1.33514404296875e-05,
+    "SHUFFLE_minus_TRUE": 1.621246337890625e-05
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_role_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": false,
+    "gi_successor_gain_ge_0_15": false,
+    "token_and_shuffle_ownership_ge_0_10": false
+  },
+  "claim_boundary": "One-seed scratch GBSR screen; only all registered gates permit scaling."
+}

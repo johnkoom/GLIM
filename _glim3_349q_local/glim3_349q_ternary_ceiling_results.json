@@ -1,0 +1,153 @@
+{
+  "code_version": "GLIM3_349Q_TERNARY_CONDITIONAL_FACTOR_CEILING_V1",
+  "verdict": "GLIM3_349Q_TERNARY_CONDITIONAL_FACTOR_CEILING_FAIL",
+  "smoke": false,
+  "device": "cuda",
+  "source": {
+    "ledger": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_129_t1_binary_event_ledger.jsonl",
+    "ledger_sha256": "8e9d6c6e2ae3c6c7acef3fbe30dc079e1abeae97aa4c23f004b03b32d54345ea",
+    "card": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_349Q_삼항조건_연결인자_정보상한카드.md",
+    "card_sha256": "b7452dd110a976e364d906f31a7d2993123be6a563d2639f89c40ba47d1ee4ba",
+    "code_sha256": "0010276f2a7cd4f2d21c6c9404adcec2cccfdf76a6eb2c76ee577e867d5ddc43"
+  },
+  "configuration": {
+    "rank": 32,
+    "epochs": 60,
+    "batch_size": 256,
+    "learning_rate": 0.025,
+    "weight_decay": 1e-05,
+    "model_seed": 349101
+  },
+  "partitions": {
+    "A_train": 7261,
+    "B_development": 1613,
+    "C_independent": 1561
+  },
+  "train_rows_used": 7261,
+  "development_rows_used": 1613,
+  "c_independent_role_labels_scored": 0,
+  "split_overlap": 0,
+  "address_audit": {
+    "rows": 10435,
+    "unique_sentences": 10435,
+    "duplicate_sentences": 0,
+    "unique_addresses": 9369,
+    "address_collisions": 0,
+    "inverse_mismatches": 0,
+    "source_address_mismatches": 0
+  },
+  "vocabulary_sizes": {
+    "subjects": 2791,
+    "predicates": 2546,
+    "objects": 2987
+  },
+  "query_audit": {
+    "eligible_before_dedup": 323,
+    "queries": 323,
+    "duplicates_removed": 0,
+    "excluded_observed_pair_rows": 385,
+    "unique_subjects": 253,
+    "unique_predicates": 230,
+    "unique_targets": 254
+  },
+  "training": {
+    "main": {
+      "initial_loss": 8.002033140652436,
+      "final_loss": 0.10122810114745084,
+      "relative_loss_reduction": 0.9873497023358744,
+      "epochs": 60,
+      "parameters": 269355
+    },
+    "predicate_deranged": {
+      "initial_loss": 8.00205351652611,
+      "final_loss": 0.10185488070556405,
+      "relative_loss_reduction": 0.9872714072087608,
+      "epochs": 60,
+      "parameters": 269355
+    },
+    "subject_deranged": {
+      "initial_loss": 8.0021000767424,
+      "final_loss": 0.10208457607389597,
+      "relative_loss_reduction": 0.9872427768842084,
+      "epochs": 60,
+      "parameters": 269355
+    }
+  },
+  "direct_metrics": {
+    "finite_score_rate": 1.0,
+    "predicate_control_rank_difference": 1.0,
+    "subject_control_rank_difference": 1.0,
+    "pair_leak_count": 0
+  },
+  "direct_gates": {
+    "split_overlap_zero": true,
+    "address_integrity": true,
+    "queries_ge_256": true,
+    "unique_predicates_ge_64": true,
+    "unique_targets_ge_128": true,
+    "all_pair_leaks_zero": true,
+    "main_loss_gate": true,
+    "all_scores_finite": true,
+    "predicate_control_rank_difference_ge_080": true,
+    "subject_control_rank_difference_ge_080": true
+  },
+  "performance": {
+    "queries": 323,
+    "auc": {
+      "main": 0.5511814110147251,
+      "predicate_deranged": 0.5248184560616594,
+      "subject_deranged": 0.5465968979601485,
+      "predicate_ppmi": 0.5,
+      "subject_ppmi": 0.5,
+      "predicate_cctc": 0.6659171562608716,
+      "subject_cctc": 0.6425045385144962,
+      "pairwise_rank_sum": 0.7326836297717525,
+      "object_frequency": 0.7978206877543397,
+      "shorter_word": 0.6072424027698485,
+      "longer_word": 0.3927575972301516,
+      "address_order": 0.5869898684901362,
+      "reverse_address_order": 0.4130101315098637
+    },
+    "top100_expected_recall": {
+      "main": 0.09287925696594428,
+      "predicate_deranged": 0.07120743034055728,
+      "subject_deranged": 0.08668730650154799,
+      "predicate_ppmi": 0.03391409854256865,
+      "subject_ppmi": 0.03391409854256865,
+      "predicate_cctc": 0.21172611628243154,
+      "subject_cctc": 0.14428838470475475,
+      "pairwise_rank_sum": 0.25341091915434205,
+      "object_frequency": 0.3157362360148738,
+      "shorter_word": 0.044379831258193635,
+      "longer_word": 0.0029016014436802277,
+      "address_order": 0.030959752321981424,
+      "reverse_address_order": 0.0
+    },
+    "strongest_candidate_only": "object_frequency",
+    "strongest_pairwise": "pairwise_rank_sum",
+    "strongest_deranged": "subject_deranged",
+    "main_minus_candidate_auc": -0.2466392767396146,
+    "main_minus_pairwise_auc": -0.18150221875702743,
+    "main_minus_deranged_auc": 0.004584513054576522,
+    "main_minus_candidate_top100": -0.22285697904892948,
+    "main_minus_pairwise_top100": -0.16053166218839776,
+    "predicate_bootstrap_vs_strongest_deranged": {
+      "predicate_groups": 230,
+      "samples": 5000,
+      "mean_query_weighted": 0.004584513054576644,
+      "ci95_low": -0.03891928445169869,
+      "ci95_high": 0.05039974261639034
+    }
+  },
+  "performance_gates": {
+    "main_auc_ge_082": false,
+    "main_minus_candidate_auc_ge_003": false,
+    "main_minus_pairwise_auc_ge_002": false,
+    "main_minus_deranged_auc_ge_005": false,
+    "deranged_bootstrap_low_gt_zero": false,
+    "main_minus_candidate_top100_ge_002": false,
+    "main_minus_pairwise_top100_ge_002": false
+  },
+  "elapsed_seconds": 13.150771899992833,
+  "claim_boundary": "부동소수 전역미분 정보상한이다. 통과해도 GLIM 정수·국소학습·출력 개선을 증명하지 않는다."
+}

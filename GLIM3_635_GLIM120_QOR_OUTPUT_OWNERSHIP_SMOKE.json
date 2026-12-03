@@ -1,0 +1,475 @@
+{
+  "aggregate": {
+    "len_gain": {
+      "mean": 7.929756021063383e-05,
+      "sample_sd": 0.0,
+      "values": [
+        7.929756021063383e-05
+      ]
+    },
+    "len_ownership": {
+      "mean": 4.1712142334393576e-05,
+      "sample_sd": 0.0,
+      "values": [
+        4.1712142334393576e-05
+      ]
+    },
+    "presence_gain": {
+      "mean": -1.3118614100804393e-05,
+      "sample_sd": 0.0,
+      "values": [
+        -1.3118614100804393e-05
+      ]
+    },
+    "presence_ownership": {
+      "mean": -1.4539801158175436e-05,
+      "sample_sd": 0.0,
+      "values": [
+        -1.4539801158175436e-05
+      ]
+    }
+  },
+  "claim_boundary": "Frozen-GLIM120 local residual ownership scout. The body checkpoint was trained on 2G characters, but the QOR residual was not co-trained for 2G. Not generation semantics and not transformer-beating evidence.",
+  "configuration": {
+    "body": "sealed GLIM120 2G 12-layer xLSTM",
+    "body_trainable_parameters": 0,
+    "cal_windows": 4,
+    "checkpoint": "D:\\글림파일들\\.codex_tmp\\GLIM3_635_INPUTS\\glim_120_xlstm_2g_12l.pt",
+    "checkpoint_context": 512,
+    "checkpoint_contract": {
+      "blocks": 12,
+      "bytes": 554767087,
+      "checks": {
+        "blocks": true,
+        "code": true,
+        "dropout": true,
+        "experiment": true,
+        "ff": true,
+        "label_smoothing": true,
+        "model_state": true,
+        "params": true,
+        "seq": true,
+        "step": true,
+        "vocab": true
+      },
+      "code": "120_2G12_LS0_V1",
+      "experiment_name": "GLIM120_XLSTM_2G_12L_LOOK",
+      "ff": 4,
+      "params": 46156282,
+      "path": "D:\\글림파일들\\.codex_tmp\\GLIM3_635_INPUTS\\glim_120_xlstm_2g_12l.pt",
+      "seq": 512,
+      "sha256": "c29d7a8787410198378b2b6dd66588caa3b985db8588fd07042e7aa296dfd15d",
+      "step": 156367,
+      "vocab": 2362
+    },
+    "checkpoint_sha256": "c29d7a8787410198378b2b6dd66588caa3b985db8588fd07042e7aa296dfd15d",
+    "checkpoint_step": 156367,
+    "epochs": 2,
+    "eval_seq_len": 128,
+    "frequency_prefix": 50000000,
+    "hidden_extraction_identity_max_error": 0.0,
+    "id_cache_source": "GLIM116 2G caches; exact character-table equality enforced",
+    "lanes": 4,
+    "learning_rate": 0.003,
+    "operator_dimension": 4,
+    "output_contract": "frozen joint token softmax plus zero-initialized quotient-shared logit residual",
+    "parameters_each": 16385,
+    "replicates": 1,
+    "test_windows": 8,
+    "train_windows": 8,
+    "vocab": 2362
+  },
+  "elapsed_seconds": 21.219775676727295,
+  "experiment": "GLIM3_635_GLIM120_QOR_OUTPUT_OWNERSHIP_V1",
+  "ownership_ci_positive_replicates": {
+    "length": 0,
+    "presence": 0
+  },
+  "provenance": {
+    "base_contract_script": "D:\\글림파일들\\GLIM3_634_XLSTM_QOR_OUTPUT_OWNERSHIP_LOCAL.py",
+    "base_contract_sha256": "d1bae9011cf7fc6aa02711385ba622de06ee8f289c46a83efed426a29e6aa67d",
+    "glim120_loader_script": "D:\\글림파일들\\GLIM_J_32_GLIM120_BODY_SWAP_LOCAL.py",
+    "glim120_loader_sha256": "d904648c4b6b01fd4bf0ed2bdbcdf45f7e0fef39a88b5db43cc15b768e57ba48",
+    "wrapper_sha256": "3d4bd5eb2089da0002195f6da4f18d149b986f4c44ba57433f847a3333660f0f"
+  },
+  "question": "Does output-only GLIM-QOR transfer from GLIM116 to the stronger frozen GLIM120 2G/12-layer xLSTM, and is its gain owned by true GLIM placement?",
+  "replicates": [
+    {
+      "bootstrap": {
+        "A_minus_B_len_gain": {
+          "ci95": [
+            -5.760316677884889e-05,
+            0.0002395361487012304
+          ],
+          "mean": 7.929756021088363e-05,
+          "positive_window_rate": 0.625
+        },
+        "A_minus_D_presence_gain": {
+          "ci95": [
+            -5.329312422808208e-05,
+            2.4988647567796002e-05
+          ],
+          "mean": -1.3118614100526838e-05,
+          "positive_window_rate": 0.375
+        },
+        "C_minus_B_len_ownership": {
+          "ci95": [
+            -0.00029794416869011187,
+            0.0004821049154867252
+          ],
+          "mean": 4.1712142334338065e-05,
+          "positive_window_rate": 0.375
+        },
+        "D_minus_B_len_vs_presence": {
+          "ci95": [
+            -4.029093422411312e-05,
+            0.00023647445687220904
+          ],
+          "mean": 9.241617431141047e-05,
+          "positive_window_rate": 0.625
+        },
+        "E_minus_D_presence_ownership": {
+          "ci95": [
+            -5.343599493845552e-05,
+            2.0660016189002276e-05
+          ],
+          "mean": -1.4539801157925636e-05,
+          "positive_window_rate": 0.375
+        }
+      },
+      "final_calibration": {
+        "accuracy": {
+          "A": 0.607421875,
+          "B_len_true": 0.607421875,
+          "C_len_shuffle": 0.607421875,
+          "D_presence_true": 0.607421875,
+          "E_presence_shuffle": 0.607421875
+        },
+        "bpc": {
+          "A": 2.3029836539215385,
+          "B_len_true": 2.3026944474224744,
+          "C_len_shuffle": 2.302921986387904,
+          "D_presence_true": 2.3029760896588694,
+          "E_presence_shuffle": 2.302982194359461
+        },
+        "gain_from_A": {
+          "B_len_true": 0.00028920649906405416,
+          "C_len_shuffle": 6.166753363467947e-05,
+          "D_presence_true": 7.564262669124133e-06,
+          "E_presence_shuffle": 1.4595620774215945e-06
+        },
+        "tokens": 512,
+        "window_bpc": {
+          "A": [
+            2.5430147001542127,
+            1.9927698438220685,
+            2.5406225732539847,
+            2.1355274984558865
+          ],
+          "B_len_true": [
+            2.543350284699535,
+            1.9923843880227,
+            2.5400072403744285,
+            2.1350358765932334
+          ],
+          "C_len_shuffle": [
+            2.543039164346376,
+            1.992740716917403,
+            2.540690452474194,
+            2.135217611813642
+          ],
+          "D_presence_true": [
+            2.543083665275116,
+            1.9928293155707115,
+            2.540497063519394,
+            2.135494314270255
+          ],
+          "E_presence_shuffle": [
+            2.5430210957564174,
+            1.9927654651085076,
+            2.5406150503959055,
+            2.1355271661770128
+          ]
+        },
+        "windows": 4
+      },
+      "final_scales": {
+        "B_len_true": 0.018307508900761604,
+        "C_len_shuffle": -0.018031662330031395,
+        "D_presence_true": -0.007471189368516207,
+        "E_presence_shuffle": 0.0005481372936628759
+      },
+      "initial_calibration": {
+        "accuracy": {
+          "A": 0.607421875,
+          "B_len_true": 0.607421875,
+          "C_len_shuffle": 0.607421875,
+          "D_presence_true": 0.607421875,
+          "E_presence_shuffle": 0.607421875
+        },
+        "bpc": {
+          "A": 2.3029836539215385,
+          "B_len_true": 2.3029836539215385,
+          "C_len_shuffle": 2.3029836539215385,
+          "D_presence_true": 2.3029836539215385,
+          "E_presence_shuffle": 2.3029836539215385
+        },
+        "gain_from_A": {
+          "B_len_true": 0.0,
+          "C_len_shuffle": 0.0,
+          "D_presence_true": 0.0,
+          "E_presence_shuffle": 0.0
+        },
+        "tokens": 512,
+        "window_bpc": {
+          "A": [
+            2.5430147001542127,
+            1.9927698438220685,
+            2.5406225732539847,
+            2.1355274984558865
+          ],
+          "B_len_true": [
+            2.5430147001542127,
+            1.9927698438220685,
+            2.5406225732539847,
+            2.1355274984558865
+          ],
+          "C_len_shuffle": [
+            2.5430147001542127,
+            1.9927698438220685,
+            2.5406225732539847,
+            2.1355274984558865
+          ],
+          "D_presence_true": [
+            2.5430147001542127,
+            1.9927698438220685,
+            2.5406225732539847,
+            2.1355274984558865
+          ],
+          "E_presence_shuffle": [
+            2.5430147001542127,
+            1.9927698438220685,
+            2.5406225732539847,
+            2.1355274984558865
+          ]
+        },
+        "windows": 4
+      },
+      "multiset": {
+        "digests": {
+          "B_len_true": "afc847513a6143ed76109000e91659fb8dbbcf60fb17cdce7fe85d09700fc729",
+          "C_len_shuffle": "afc847513a6143ed76109000e91659fb8dbbcf60fb17cdce7fe85d09700fc729",
+          "D_presence_true": "732470ac59e8cf7800be53a13cf627e60a1fbf0fcfbdaf5ec29518b36a8fd0dd",
+          "E_presence_shuffle": "732470ac59e8cf7800be53a13cf627e60a1fbf0fcfbdaf5ec29518b36a8fd0dd"
+        },
+        "length_equal": true,
+        "presence_equal": true,
+        "unique_rows": {
+          "B_len_true": 13,
+          "C_len_shuffle": 13,
+          "D_presence_true": 3,
+          "E_presence_shuffle": 3
+        }
+      },
+      "replicate": 1,
+      "seed": 635001,
+      "shuffle_audit": {
+        "bins": [
+          {
+            "kind": "hangul",
+            "size": 294
+          },
+          {
+            "kind": "hangul",
+            "size": 294
+          },
+          {
+            "kind": "hangul",
+            "size": 294
+          },
+          {
+            "kind": "hangul",
+            "size": 294
+          },
+          {
+            "kind": "hangul",
+            "size": 294
+          },
+          {
+            "kind": "hangul",
+            "size": 293
+          },
+          {
+            "kind": "hangul",
+            "size": 293
+          },
+          {
+            "kind": "hangul",
+            "size": 293
+          },
+          {
+            "kind": "other",
+            "size": 6
+          },
+          {
+            "kind": "other",
+            "size": 6
+          }
+        ],
+        "column_sums_equal": true,
+        "movable_rows": 2361,
+        "moved_rate_excluding_unk": 1.0,
+        "moved_rows": 2361,
+        "row_multiset_equal": true,
+        "true_row_multiset_sha256": "8066dca799731258aca55fd032868942670bf1af5429baed25544f05f2ac7097"
+      },
+      "step0_errors": {
+        "B_len_true": 0.0,
+        "C_len_shuffle": 0.0,
+        "D_presence_true": 0.0,
+        "E_presence_shuffle": 0.0
+      },
+      "test": {
+        "accuracy": {
+          "A": 0.6201171875,
+          "B_len_true": 0.619140625,
+          "C_len_shuffle": 0.6201171875,
+          "D_presence_true": 0.6201171875,
+          "E_presence_shuffle": 0.6201171875
+        },
+        "bpc": {
+          "A": 2.3501853619659374,
+          "B_len_true": 2.350106064405727,
+          "C_len_shuffle": 2.350147776548061,
+          "D_presence_true": 2.350198480580038,
+          "E_presence_shuffle": 2.35018394077888
+        },
+        "gain_from_A": {
+          "B_len_true": 7.929756021063383e-05,
+          "C_len_shuffle": 3.758541787624026e-05,
+          "D_presence_true": -1.3118614100804393e-05,
+          "E_presence_shuffle": 1.4211870573710428e-06
+        },
+        "tokens": 1024,
+        "window_bpc": {
+          "A": [
+            1.8980560958442854,
+            2.4833845765940095,
+            2.08331731203042,
+            2.0966390437629996,
+            2.2295000079666045,
+            2.616265322345248,
+            2.536564351788891,
+            2.857756185395042
+          ],
+          "B_len_true": [
+            1.8980441945253113,
+            2.4835827789340312,
+            2.083351701462086,
+            2.0965476298519308,
+            2.228997912609883,
+            2.6159428423365565,
+            2.536643867443349,
+            2.8577375880826654
+          ],
+          "C_len_shuffle": [
+            1.8977769020334503,
+            2.4830256546243707,
+            2.0830178454810313,
+            2.096259943075345,
+            2.2302774792182873,
+            2.6163963297106476,
+            2.5364423630400306,
+            2.857985695201325
+          ],
+          "D_presence_true": [
+            1.897987403790879,
+            2.4833936245331456,
+            2.083365568402169,
+            2.096678331123285,
+            2.2294795803504064,
+            2.6162156270042365,
+            2.536591775883793,
+            2.85787593355239
+          ],
+          "E_presence_shuffle": [
+            1.8980468652792084,
+            2.483384265165434,
+            2.08331128913427,
+            2.096641556136538,
+            2.2295017908432713,
+            2.6162626980372425,
+            2.5365631544066587,
+            2.857759907228418
+          ]
+        },
+        "windows": 8
+      },
+      "training_curve": [
+        {
+          "epoch": 1,
+          "scales": {
+            "B_len_true": 0.008916661143302917,
+            "C_len_shuffle": -0.009447019547224045,
+            "D_presence_true": -0.0028735739178955555,
+            "E_presence_shuffle": -0.0011921754339709878
+          },
+          "train_bpc": {
+            "B_len_true": 2.1215796148787907,
+            "C_len_shuffle": 2.1215930725212204,
+            "D_presence_true": 2.121616419166075,
+            "E_presence_shuffle": 2.1216107867342595
+          }
+        },
+        {
+          "epoch": 2,
+          "scales": {
+            "B_len_true": 0.018307508900761604,
+            "C_len_shuffle": -0.018031662330031395,
+            "D_presence_true": -0.007471189368516207,
+            "E_presence_shuffle": 0.0005481372936628759
+          },
+          "train_bpc": {
+            "B_len_true": 2.1201351755898568,
+            "C_len_shuffle": 2.120017625447992,
+            "D_presence_true": 2.121469588977901,
+            "E_presence_shuffle": 2.121658167954572
+          }
+        }
+      ]
+    }
+  ],
+  "self_test": {
+    "length_true_shuffle_active_difference": 0.5337259769439697,
+    "multiset": {
+      "digests": {
+        "B_len_true": "bc4b9dbc0ddb5a4bc636cfe08d4fc054e1754d4b193482361eae172588ad1bf7",
+        "C_len_shuffle": "bc4b9dbc0ddb5a4bc636cfe08d4fc054e1754d4b193482361eae172588ad1bf7",
+        "D_presence_true": "5c0cce6f5c3012ed2e1fc6e023c86b8b2edc7e7ee83d87deb017df6b7f005e09",
+        "E_presence_shuffle": "5c0cce6f5c3012ed2e1fc6e023c86b8b2edc7e7ee83d87deb017df6b7f005e09"
+      },
+      "length_equal": true,
+      "presence_equal": true,
+      "unique_rows": {
+        "B_len_true": 5,
+        "C_len_shuffle": 5,
+        "D_presence_true": 3,
+        "E_presence_shuffle": 3
+      }
+    },
+    "passed": true,
+    "presence_true_shuffle_active_difference": 0.18287856876850128,
+    "step0_max_errors": {
+      "B_len_true": 0.0,
+      "C_len_shuffle": 0.0,
+      "D_presence_true": 0.0,
+      "E_presence_shuffle": 0.0
+    }
+  },
+  "starts": {
+    "cal_sha256": "e373010f68b09287310ba05e85ccad89d40b58abb7e3fa5ccd98c12870bfa47f",
+    "test_sha256": "1634d12c8f1174704194d8d93d3c94217443e86f510bcb0c3edda36109e49d00",
+    "train_sha256": "0a06aa52d661499b4b87b1a65f8c55cd046fe4fa6424b06f931cd5cd72be923f"
+  },
+  "verdict": "GLIM3_635_GLIM120_QOR_NO_TRANSFER"
+}

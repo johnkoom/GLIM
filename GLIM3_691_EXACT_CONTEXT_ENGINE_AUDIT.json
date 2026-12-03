@@ -1,0 +1,85 @@
+{
+  "experiment": "GLIM3_691_EXACT_CONTEXT_ENGINE_AUDIT_V1",
+  "verdict": "KILL_EXACT_CONTEXT_ENGINE_NOT_TRANSFORMER_CLASS",
+  "cpu_only": true,
+  "model_training": false,
+  "configuration": {
+    "train_tokens": 10000000,
+    "heldout_tokens": 2000000,
+    "vocab": 1817,
+    "maximum_order": 4,
+    "alpha": 0.5,
+    "beta": 16.0,
+    "target_bpc": 2.75
+  },
+  "provenance": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_ids_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "val_ids_sha256": "166d251805df9f05eb3871824843b10ab38b5c8ea57487c7a87ce8e21f56425e"
+  },
+  "train_tables": [
+    {
+      "events": 9999999,
+      "unique_pairs": 90845,
+      "unique_contexts": 1764,
+      "order": 1
+    },
+    {
+      "events": 9999998,
+      "unique_pairs": 546892,
+      "unique_contexts": 90845,
+      "order": 2
+    },
+    {
+      "events": 9999997,
+      "unique_pairs": 1900580,
+      "unique_contexts": 546892,
+      "order": 3
+    },
+    {
+      "events": 9999996,
+      "unique_pairs": 3895437,
+      "unique_contexts": 1900580,
+      "order": 4
+    }
+  ],
+  "heldout": {
+    "bpc": 4.1399658128965875,
+    "mean_probability": 0.34044752740148443,
+    "coverage": [
+      {
+        "order": 1,
+        "events": 1999999,
+        "context_seen_rate": 0.99998649999325,
+        "pair_seen_rate": 0.9928504964252483
+      },
+      {
+        "order": 2,
+        "events": 1999998,
+        "context_seen_rate": 0.9928504928504929,
+        "pair_seen_rate": 0.9537679537679538
+      },
+      {
+        "order": 3,
+        "events": 1999997,
+        "context_seen_rate": 0.953767930651896,
+        "pair_seen_rate": 0.8379317568976353
+      },
+      {
+        "order": 4,
+        "events": 1999996,
+        "context_seen_rate": 0.8379316758633517,
+        "pair_seen_rate": 0.6415432830865662
+      }
+    ]
+  },
+  "gates": {
+    "train_only_counts": true,
+    "train_10m": true,
+    "full_heldout_2m": true,
+    "finite_positive_probabilities": true,
+    "heldout_bpc_le_2_75": false
+  },
+  "claim_boundary": "Generic exact-context probability engine only; no GLIM ownership or Transformer comparison is claimed."
+}

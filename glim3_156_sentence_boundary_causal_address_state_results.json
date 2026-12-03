@@ -1,0 +1,109 @@
+{
+  "code_version": "GLIM3_156_SENTENCE_BOUNDARY_CAUSAL_ADDRESS_STATE_V1",
+  "question": "문장끝 원문 경계가 자연 술어도착을 열고 exact 주어주소를 유한 8칸에 보존하는가?",
+  "status": "기전감사_이미열린_SXML_NXML_독립재현아님",
+  "provenance": {
+    "corpus_zip_sha256": "5e5c554bf408c4de4e804e568d1c9492046fc84ab92c9007eba2358f9157ba78",
+    "card_sha256": "7323706104feabc43be754df2e46a1cb6a27afd11e007acdfd4b2b8dcce825af",
+    "source_sha256": "f4f77bb1d72d761bf855ff50f0b71b0c5ab9b2664dd50b277056338b2f53dfe5"
+  },
+  "state_contract": {
+    "input": "raw_whitespace_words_and_sentence_end",
+    "payload": "reversible_exact_glim_address",
+    "capacity": 8,
+    "learned_parameters": 0,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "float_learning": false,
+    "address_similarity": false,
+    "packed_xnor_executed": 0
+  },
+  "audits": {
+    "sxml": {
+      "documents": 75,
+      "sentences": 16439,
+      "gold_predicates": 24714,
+      "detected_arrivals": 2831,
+      "correct_arrivals": 1443,
+      "arrival_precision": 0.5097138820204875,
+      "arrival_precision_wilson95": [
+        0.49129842999611434,
+        0.5281030077205756
+      ],
+      "arrival_recall": 0.058387958242291815,
+      "single_subject_scored_arrivals": 119,
+      "ring8_subject_inclusion": 0.6554621848739496,
+      "latest1_subject_inclusion": 0.4369747899159664,
+      "deranged_ring_subject_inclusion": 0.10084033613445378,
+      "ring8_minus_latest1": 0.2184873949579832,
+      "ring8_minus_deranged": 0.5546218487394958,
+      "integrity": {
+        "address_collisions": 0,
+        "inverse_mismatches": 0,
+        "future_reads": 0,
+        "sentence_end_residual_slots": 0,
+        "address_remap_mismatches": 0
+      }
+    },
+    "nxml": {
+      "documents": 1027,
+      "sentences": 13907,
+      "gold_predicates": 40721,
+      "detected_arrivals": 12791,
+      "correct_arrivals": 8959,
+      "arrival_precision": 0.7004143538425456,
+      "arrival_precision_wilson95": [
+        0.6924167300201381,
+        0.7082916348705791
+      ],
+      "arrival_recall": 0.22000933179440582,
+      "single_subject_scored_arrivals": 4367,
+      "ring8_subject_inclusion": 0.922143347836043,
+      "latest1_subject_inclusion": 0.39867185711014425,
+      "deranged_ring_subject_inclusion": 0.10052667735287382,
+      "ring8_minus_latest1": 0.5234714907258988,
+      "ring8_minus_deranged": 0.8216166704831692,
+      "integrity": {
+        "address_collisions": 0,
+        "inverse_mismatches": 0,
+        "future_reads": 0,
+        "sentence_end_residual_slots": 0,
+        "address_remap_mismatches": 0
+      }
+    }
+  },
+  "integrity": {
+    "address_collisions": 0,
+    "inverse_mismatches": 0,
+    "future_reads": 0,
+    "sentence_end_residual_slots": 0,
+    "address_remap_mismatches": 0
+  },
+  "per_corpus_gates": {
+    "sxml": {
+      "sample": false,
+      "arrival_precision_90": false,
+      "arrival_wilson_low_85": false,
+      "arrival_recall_50": false,
+      "ring8_inclusion_75": false,
+      "ring8_over_latest_10pp": true,
+      "ring8_over_deranged_20pp": true
+    },
+    "nxml": {
+      "sample": true,
+      "arrival_precision_90": false,
+      "arrival_wilson_low_85": false,
+      "arrival_recall_50": false,
+      "ring8_inclusion_75": true,
+      "ring8_over_latest_10pp": true,
+      "ring8_over_deranged_20pp": true
+    }
+  },
+  "gates": {
+    "G1_양쪽자료_개별문턱": false,
+    "G2_무결성": true,
+    "G3_무학습": true
+  },
+  "verdict": "GLIM3_156_SENTENCE_BOUNDARY_CAUSAL_STATE_FAIL__SWITCH_BOUNDARY_PRINCIPLE",
+  "claim_boundary": "문장끝 최종 술어도착과 명시 단일 주어주소 보존만 판정한다. 내부 절, 생략주어, 학습, 생성, BPC, packed-XNOR은 아니다."
+}

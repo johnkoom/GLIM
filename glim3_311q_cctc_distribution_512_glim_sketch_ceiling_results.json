@@ -1,0 +1,100 @@
+{
+  "code_version": "GLIM3_311Q_CCTC_DISTRIBUTION_512_GLIM_SKETCH_CEILING_V1",
+  "verdict": "GLIM3_311Q_CCTC_DISTRIBUTION_GLIM_SKETCH_TRANSLATION_CEILING_FAIL",
+  "configuration": {
+    "train_rows": 3213,
+    "test_rows": 787,
+    "queries": 300,
+    "state_width": 512,
+    "levels_per_cell": 64,
+    "hashes_per_word": 4,
+    "learned_parameters": 0,
+    "packed_xnor_executed": 0
+  },
+  "accuracy_percent": {
+    "CCTC": 36.666666666666664,
+    "GLIM스케치": 22.333333333333332,
+    "무작위스케치": 21.666666666666668,
+    "책임파괴": 9.333333333333334
+  },
+  "activation_rates": {
+    "CCTC": 0.8366666666666667,
+    "GLIM스케치": 0.6533333333333333,
+    "무작위스케치": 0.6666666666666666,
+    "책임파괴": 0.7133333333333334
+  },
+  "choice_agreement_rates": {
+    "CCTC": 0.45666666666666667,
+    "무작위스케치": 0.47333333333333333,
+    "책임파괴": 0.2
+  },
+  "choice_difference_rates": {
+    "CCTC": 0.5433333333333333,
+    "무작위스케치": 0.5266666666666666,
+    "책임파괴": 0.8
+  },
+  "bootstrap_vs_broken": {
+    "sentences": 236,
+    "ci95": [
+      7.4324324324324325,
+      18.688524590163937
+    ]
+  },
+  "audit": {
+    "split": {
+      "source": "D:\\COPURS_말뭉치\\NIKL_Online_Posting_Materials_Corpus_2025_v1.0.zip",
+      "archive_sha256": "B17752DF91A14ECCCAFC19B15714A9DCD64CFD728E5E1656F62431FF4BF73478",
+      "offset": 3200000,
+      "requested_unique": 4000,
+      "unique": 4000,
+      "candidate_rows_before_prior_filter": 5000,
+      "duplicates_removed": 123,
+      "excluded_prior_exact": 103,
+      "train": 3213,
+      "test": 787,
+      "exact_train_test_overlap": 0,
+      "exact_prior_overlap": 0,
+      "exact_j25_306p_overlap": 0,
+      "reader": "verified exact cache",
+      "cache_sha256": "3C085D5D20350110E71A33ADC5B10C297270D5542069FD20A9271D3152972214",
+      "cache_build_elapsed_seconds": 50.67251030000011,
+      "read_elapsed_seconds": 0.7009441000000152
+    },
+    "query": {
+      "queries": 300,
+      "graph_pair_leaks": 0,
+      "label_false_negatives": 0
+    },
+    "unique_sources": 257,
+    "write_derangement_fixed_words": 1,
+    "main_collisions": 5037922,
+    "random_collisions": 5037899,
+    "broken_collisions": 5037893,
+    "main_occupied": 140298,
+    "random_occupied": 140321,
+    "broken_occupied": 140327,
+    "compiled_positive_words": 1294555,
+    "state_out_of_range": 0
+  },
+  "mechanism_gates": {
+    "S1_exact_cctc_reproduced": true,
+    "S2_integrity": true,
+    "S3_main_activation_ge_30pct": true,
+    "S4_main_agrees_cctc_ge_70pct": false,
+    "S5_main_differs_broken_ge_20pct": true,
+    "S6_integer_q6_state": true
+  },
+  "translation_gates": {
+    "P1_within_5pp_of_cctc": false,
+    "P2_gain_over_broken_ge_10pp": true,
+    "P3_bootstrap_vs_broken_low_gt_zero": true,
+    "P4_main_activation_ge_70pct": false
+  },
+  "elapsed_seconds": 31.00511460000007,
+  "provenance": {
+    "card_sha256": "8AA34F1325D1C00149F1D647876FA33E13944567E79305E2DF478CF6D04CD8E0",
+    "code_sha256": "BB2C4FE5D985A8FBF5B2E386753CF2CFBD8087BD07DE194305A240BF4F240DD9",
+    "cache_sha256": "3C085D5D20350110E71A33ADC5B10C297270D5542069FD20A9271D3152972214"
+  },
+  "claim_boundary": "학습·생성 성능이 아니라 512칸 Q6 연결분포 번역상한만 측정했다."
+}

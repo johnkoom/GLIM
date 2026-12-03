@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLIM — Stick & Circle</title>
+<style>
+:root{--paper:#f7f6f2;--ink:#202522;--muted:#656e68;--line:#d9ddd6;--accent:#3d6654;--soft:#e6eee5;--tile:#fff;--warm:#a35f3f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:4px}button:disabled{cursor:default;opacity:.43}.shell{max-width:1160px;margin:auto;padding:30px 42px 26px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:750;letter-spacing:.1em}.brand svg{width:37px;height:27px}.edition{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.topline{display:flex;justify-content:space-between;align-items:center;margin-top:30px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.step{font-size:13px;color:var(--muted)}.progress{height:3px;background:var(--line);margin:14px 0 34px}.progress div{background:var(--accent);height:100%;width:33.333%;transition:width .25s}main{display:grid;grid-template-columns:310px minmax(0,1fr);gap:60px}h1{font-size:42px;line-height:1.13;letter-spacing:-.045em;font-weight:600;margin:14px 0 22px}p{margin:0 0 15px}.intro{font-size:16px;color:var(--muted)}.principle{border-top:1px solid var(--line);margin-top:30px;padding-top:20px}.principle h2{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px}.principle p{font-size:14px;color:var(--muted)}.tiny-glyph{font-size:25px;color:var(--ink);vertical-align:middle}.workspace{min-width:0}.board{min-height:290px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#eeefe9;border:1px solid var(--line);border-radius:20px;padding:22px}.board:before{content:"";position:absolute;left:50%;top:22px;bottom:22px;border-left:1px dashed #d6d9d0}.board svg{position:relative;display:block;width:min(100%,360px);height:210px}.board-label{position:relative;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.ghost{stroke:#cbd1c6;fill:none;stroke-dasharray:5 7;stroke-width:8;stroke-linecap:round}.piece{stroke:var(--ink);fill:none;stroke-width:13;stroke-linecap:round;transition:opacity .2s}.short-piece{stroke:var(--warm)}.tray-label{font-size:12px;font-weight:600;color:var(--muted);margin:20px 0 10px}.tray{display:flex;gap:10px;flex-wrap:wrap}.tile{display:flex;align-items:center;justify-content:center;gap:12px;flex:1;min-width:130px;min-height:76px;background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;transition:border-color .15s,background .15s}.tile svg{width:36px;height:36px;flex-shrink:0}.tile[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);opacity:1}.tile[aria-pressed="true"] .mark{color:var(--accent)}.mark{font-size:12px;color:var(--muted)}.actions{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:24px}.text-btn{border:0;background:transparent;color:var(--muted);padding:10px 0;font-size:13px;min-height:44px}.primary{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:9px;padding:12px 23px;font-size:14px;min-height:46px}.feedback{min-height:76px;margin-top:19px;padding:14px 17px;border-left:3px solid var(--accent);background:var(--soft);font-size:14px}.feedback.idle{background:transparent;border-color:var(--line);color:var(--muted)}.result{display:flex;align-items:center;gap:20px}.result-glyph{font-size:46px;line-height:1}.listen{border:1px solid var(--line);border-radius:7px;background:white;padding:7px 11px;margin-left:auto;font-size:12px;min-height:40px}.result small{color:var(--muted)}.quiz-options{display:flex;gap:12px;justify-content:center;position:relative;margin:15px 0}.choice{font-size:53px;min-width:94px;min-height:98px;border:1px solid var(--line);border-radius:14px;background:white}.choice[aria-pressed="true"]{border:2px solid var(--accent);background:var(--soft)}.quiz-cue{position:relative;text-align:center;font-size:15px}.quiz-cue span{font-size:39px;letter-spacing:8px;display:block}.footer{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:12px}.review-link{color:var(--muted)}[hidden]{display:none!important}.complete{position:relative;text-align:center;padding:10px}.complete .hangul{font-size:65px;letter-spacing:.2em;margin:0 0 8px}.complete h2{font-size:23px;margin:6px 0}.complete p{font-size:14px;color:var(--muted)}@media(max-width:850px){main{grid-template-columns:230px minmax(0,1fr);gap:28px}.shell{padding:24px}.edition{font-size:10px}h1{font-size:35px}}@media(max-width:640px){.shell{padding:20px 18px}main{grid-template-columns:1fr;gap:20px}.edition{display:none}h1{font-size:34px;margin:10px 0 12px}.principle{margin-top:15px;padding-top:12px}.principle p{margin-bottom:0}.progress{margin-bottom:22px}.topline{margin-top:22px}.board{min-height:245px;padding:16px}.board svg{height:180px}.tile{min-width:90px;min-height:72px;flex-direction:column;gap:4px;padding:8px;font-size:12px}.tile svg{height:28px}.footer{margin-top:28px;flex-direction:column;gap:7px}.result{gap:12px}.result-glyph{font-size:39px}.listen{padding:6px}.choice{min-width:82px}.actions{margin-top:18px}}
+</style>
+<div class="shell">
+ <header><div class="brand"><svg viewBox="0 0 56 38" aria-hidden="true"><path d="M8 5v28" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="39" cy="19" r="14" stroke="currentColor" stroke-width="5" fill="none"/></svg>STICK &amp; CIRCLE</div><div class="edition">GLIM · Hangeul for beginners</div></header>
+ <div class="topline"><span class="eyebrow">Your first syllable blocks</span><span class="step" id="step-label">Lesson 01 · 1 / 3</span></div>
+ <div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1"><div id="progress-fill"></div></div>
+ <main>
+  <section aria-labelledby="lesson-title"><div class="eyebrow" id="section-label">01 / Build</div><h1 id="lesson-title">One circle.<br>One stick.</h1><p class="intro" id="instruction">Tap both pieces to build your first Korean syllable block.</p><div class="principle"><h2 id="principle-title">One block, one syllable</h2><p id="principle-text">Hangeul letters fit together in a block. Here, the consonant sits on the left and the vowel sits on the right.</p></div></section>
+  <section class="workspace" aria-label="Letter building activity">
+   <div class="board" id="board"><div class="board-label" id="board-label">Tap a piece to place it</div><svg viewBox="0 0 320 210" role="img" id="build-svg" aria-label="An empty guide for the syllable 이"><circle class="ghost" cx="106" cy="106" r="42"/><path class="ghost" d="M213 43v126"/><path class="ghost" id="short-guide" d="M213 105h47" hidden/><circle class="piece" id="circle-piece" cx="106" cy="106" r="42" opacity="0"/><path class="piece" id="long-piece" d="M213 43v126" opacity="0"/><path class="piece short-piece" id="short-piece" d="M213 105h47" opacity="0"/></svg><div id="quiz" hidden><p class="quiz-cue">Which block matches these letters?<span aria-label="ieung plus a">ㅇ + ㅏ</span></p><div class="quiz-options"><button class="choice" type="button" data-choice="이" aria-pressed="false" aria-label="Choose 이">이</button><button class="choice" type="button" data-choice="아" aria-pressed="false" aria-label="Choose 아">아</button></div></div><div class="complete" id="completion" hidden><div class="hangul" lang="ko">이 아</div><h2>Two blocks. Two sounds.</h2><p>You built 이 and 아.<br>Each block combines a consonant and a vowel.</p></div></div>
+   <div id="pieces-area"><div class="tray-label">Your pieces · tap again to remove</div><div class="tray"><button type="button" class="tile" data-piece="circle" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>Circle <span class="mark">· ㅇ</span></span></button><button type="button" class="tile" data-piece="long" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>Long stick <span class="mark">· ㅣ</span></span></button><button type="button" class="tile" data-piece="short" id="short-button" aria-pressed="false" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>Short stick</span></button></div></div>
+   <div class="feedback idle" id="feedback" role="status" aria-live="polite">Start with the circle or the long stick.</div>
+   <div class="actions"><button type="button" class="text-btn" id="reset">Start over</button><button type="button" class="primary" id="next" disabled>Read the block →</button></div>
+   <p id="audio-note" hidden style="font-size:12px;color:var(--muted);margin-top:12px">A Korean voice is not available in this browser. Sound guides are shown instead.</p>
+  </section>
+ </main>
+ <footer class="footer"><span>Two shapes. A new way to explore Hangeul.</span><span>Lesson 01 · Shape → letter → syllable</span></footer>
+</div>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const pieceButtons=[...document.querySelectorAll('[data-piece]')];
+const choiceButtons=[...document.querySelectorAll('[data-choice]')];
+let stage=0,placed=new Set(),revealed=false,quizCorrect=false,finished=false,voice=null;
+const lesson=[{title:'One circle.<br>One stick.',instruction:'Tap both pieces to build your first Korean syllable block.',target:'이',vowel:'ㅣ',roman:'i',sound:'like “ee” in “see”',parts:['circle','long']},{title:'One small change.<br>A new sound.',instruction:'Keep the circle and long stick. Add a short stick on the right to change ㅣ into ㅏ.',target:'아',vowel:'ㅏ',roman:'a',sound:'an open “ah” sound',parts:['circle','long','short']}];
+function voices(){
+ if(!('speechSynthesis' in window))return;
+ voice=window.speechSynthesis.getVoices().find(v=>/^ko(?:-|_)/i.test(v.lang))||null;
+ const b=document.querySelector('[data-listen]');if(b)b.disabled=!voice;
+ el('audio-note').hidden=!revealed||!!voice;
+}
+if('speechSynthesis' in window){voices();window.speechSynthesis.addEventListener('voiceschanged',voices);}
+function ready(){return stage<2&&lesson[stage].parts.every(p=>placed.has(p));}
+function showFeedback(html,idle=false){el('feedback').innerHTML=html;el('feedback').classList.toggle('idle',idle);}
+function feedbackResult(){const l=lesson[stage];showFeedback(`<div class="result"><span class="result-glyph" lang="ko">${l.target}</span><span><strong>${l.roman}</strong> · ${l.sound}<br><small>ㅇ is silent at the start. ${l.vowel} gives this block its sound.</small></span><button class="listen" data-listen="${l.target}" type="button" ${voice?'':'disabled'} aria-label="Listen to ${l.target}">◖ Listen</button></div>`);el('audio-note').hidden=!!voice;}
+function render(){
+ el('step-label').textContent=`Lesson 01 · ${stage+1} / 3`;
+ document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow',finished?'3':String(stage+1));
+ el('progress-fill').style.width=`${(stage+1)/3*100}%`;
+ el('short-guide').toggleAttribute('hidden',stage!==1);el('short-button').hidden=stage!==1;
+ el('build-svg').toggleAttribute('hidden',stage===2);el('pieces-area').hidden=stage===2;el('quiz').hidden=stage!==2||finished;el('completion').hidden=!finished;
+ el('board-label').textContent=finished?'Lesson complete':stage===2?'03 / Recall':revealed?'A consonant + a vowel':'Tap a piece to place it';
+ if(stage<2){
+  const l=lesson[stage];el('lesson-title').innerHTML=l.title;el('instruction').textContent=l.instruction;
+  el('section-label').textContent=`0${stage+1} / Build`;
+  el('build-svg').setAttribute('aria-label',`${revealed?'Completed':'Building'} syllable ${l.target}: ${[...placed].join(', ')||'no'} pieces placed`);
+  for(const p of ['circle','long','short'])el(p+'-piece').setAttribute('opacity',placed.has(p)?'1':'0');
+  pieceButtons.forEach(b=>{b.setAttribute('aria-pressed',String(placed.has(b.dataset.piece)));b.disabled=revealed;});
+  el('next').disabled=!ready();el('next').textContent=revealed?(stage===0?'Try a new vowel →':'Check what you learned →'):'Read the block →';
+  el('principle-title').textContent=stage===0?'One block, one syllable':'Shape and sound';
+  el('principle-text').textContent=stage===0?'Hangeul letters fit together in a block. Here, the consonant sits on the left and the vowel sits on the right.':'The long stick is ㅣ (i). A short stick on its right makes ㅏ (a). With initial ㅇ, these make 이 and 아.';
+  if(revealed)feedbackResult();
+  else showFeedback(ready()?'The pieces are in place. Read the block to connect its shape and sound.':stage===1?'Add the short stick to change the vowel.':'Start with the circle or the long stick.',true);
+ }else{
+  el('section-label').textContent=finished?'03 / Complete':'03 / Recall';
+  el('lesson-title').innerHTML=finished?'You have your<br>first two blocks.':'Make the<br>connection.';
+  el('instruction').textContent=finished?'You can review this lesson whenever you want.':'Choose the syllable block made from ㅇ and ㅏ.';
+  el('principle-title').textContent='Remember the roles';el('principle-text').textContent='At the start of these blocks, ㅇ has no sound. The vowel makes the difference: 이 (i), 아 (a).';
+  el('next').disabled=!quizCorrect&&!finished;el('next').textContent=finished?'Review the lesson ↺':'Finish lesson →';
+ }
+}
+pieceButtons.forEach(b=>b.addEventListener('click',()=>{if(revealed||stage===2)return;const p=b.dataset.piece;placed.has(p)?placed.delete(p):placed.add(p);render();}));
+el('next').addEventListener('click',()=>{
+ if(finished){reset();return;}
+ if(stage<2&&!revealed){if(!ready())return;revealed=true;render();return;}
+ if(stage===0){stage=1;revealed=false;placed=new Set(['circle','long']);el('audio-note').hidden=true;render();return;}
+ if(stage===1){stage=2;revealed=false;el('audio-note').hidden=true;showFeedback('Choose one block. You can try again if you need to.',true);render();return;}
+ if(quizCorrect){finished=true;showFeedback('You matched the letters correctly. Lesson 01 is complete.');render();}
+});
+choiceButtons.forEach(b=>b.addEventListener('click',()=>{
+ if(finished)return;choiceButtons.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ quizCorrect=b.dataset.choice==='아';
+ showFeedback(quizCorrect?'Correct. ㅇ + ㅏ makes 아 (a).':'This is 이 (i). Look for the short stick on the right of the vowel, then try again.',!quizCorrect);render();
+}));
+function reset(){if('speechSynthesis' in window)window.speechSynthesis.cancel();stage=0;placed=new Set();revealed=false;quizCorrect=false;finished=false;choiceButtons.forEach(b=>b.setAttribute('aria-pressed','false'));el('audio-note').hidden=true;render();}
+el('reset').addEventListener('click',reset);
+el('feedback').addEventListener('click',e=>{const b=e.target.closest('[data-listen]');if(!b||!voice)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.listen);u.lang='ko-KR';u.voice=voice;u.rate=.75;window.speechSynthesis.speak(u);});
+render();
+})();
+</script>
+</html>

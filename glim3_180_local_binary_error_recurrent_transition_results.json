@@ -1,0 +1,158 @@
+{
+  "code_version": "GLIM3_180_LOCAL_BINARY_ERROR_RECURRENT_TRANSITION_V1",
+  "status": "합성자기시험완료_자연문봉인",
+  "provenance": {
+    "card_sha256": "2ac66a0b2b36a200fb419edde2c46cca7e4b600a1e0d954610a324b8920324ad",
+    "source_sha256": "3ee5f1d1fa6fe48025fa3a874241bb996b88198350f905f736e8c0817c5c743e"
+  },
+  "execution_contract": {
+    "input_bits": "원형 글림58비트와 6개 사건표지",
+    "state_bits": 64,
+    "visible_transition_weights": "sign(int8_H)의 1비트",
+    "learned_values": "int8 홀수 확신계수",
+    "packed_operation": "Python_int_XNOR_bit_count",
+    "machine_packed_instruction_claim": false,
+    "float_main_forward": false,
+    "backward_calls": 0,
+    "optimizer_steps": 0
+  },
+  "self_tests": {
+    "roundtrip": {
+      "syllables": 11172,
+      "mismatches": 0,
+      "passed": true
+    },
+    "packed_reference_parity": {
+      "trials": 10000,
+      "mismatches": 0,
+      "passed": true
+    },
+    "address_lifecycle": {
+      "write": true,
+      "retain": true,
+      "changed_write": true,
+      "erase": true,
+      "passed": true
+    },
+    "synthetic_primary": {
+      "test_accuracy": 0.1638888888888889,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mistakes": 635
+        },
+        {
+          "epoch": 2,
+          "mistakes": 626
+        },
+        {
+          "epoch": 3,
+          "mistakes": 623
+        },
+        {
+          "epoch": 4,
+          "mistakes": 639
+        },
+        {
+          "epoch": 5,
+          "mistakes": 610
+        },
+        {
+          "epoch": 6,
+          "mistakes": 603
+        },
+        {
+          "epoch": 7,
+          "mistakes": 618
+        },
+        {
+          "epoch": 8,
+          "mistakes": 616
+        }
+      ],
+      "updates": 4970,
+      "h_changed_cells": 7472,
+      "w_sign_flips": 3876,
+      "h_sha256": "3ae0f07ea03d1cbf6bb1132799803bb4e913e28912dd2cc8d4ecd8d434ff302d",
+      "w_sha256": "1e73b58d0be5af541ddc83dce6901fb29cbeefef60e78e0a248f89698c81d93b"
+    },
+    "synthetic_fixed_accuracy": 0.1111111111111111,
+    "synthetic_shuffle": {
+      "runs": [
+        0.1111111111111111,
+        0.1638888888888889,
+        0.1111111111111111,
+        0.10277777777777777,
+        0.11388888888888889,
+        0.10833333333333334,
+        0.1111111111111111,
+        0.125,
+        0.12222222222222222,
+        0.1111111111111111,
+        0.09722222222222222,
+        0.11666666666666667,
+        0.11944444444444445,
+        0.13333333333333333,
+        0.1111111111111111,
+        0.13055555555555556
+      ],
+      "p95": 0.14097222222222222
+    },
+    "surgical_update": {
+      "selected_columns": [
+        6,
+        15,
+        19,
+        24,
+        33,
+        40,
+        50,
+        59
+      ],
+      "changed_columns": [
+        6,
+        15,
+        19,
+        24,
+        33,
+        40,
+        50,
+        59
+      ],
+      "unselected_unchanged": true,
+      "odd_invariant": true,
+      "nonzero_invariant": true,
+      "bounded_invariant": true,
+      "visible_sign_consistent": true,
+      "sign_flips_only_on_changed_columns": true,
+      "future_trace_updates": 0,
+      "passed": true
+    },
+    "deterministic": {
+      "same_h": true,
+      "same_p": true,
+      "same_metrics": true,
+      "h_sha256": "3ae0f07ea03d1cbf6bb1132799803bb4e913e28912dd2cc8d4ecd8d434ff302d",
+      "passed": true
+    },
+    "gates": {
+      "한글11172_왕복": true,
+      "묶음전이_기준판동치": true,
+      "주소_쓰기유지지우기": true,
+      "지연9갈래_정확도90": false,
+      "고정전이보다20pp": false,
+      "정답뒤섞기p95보다30pp": false,
+      "선택열만수술": true,
+      "결정론적재실행": true
+    },
+    "passed": false,
+    "primary_model_hash": "3ae0f07ea03d1cbf6bb1132799803bb4e913e28912dd2cc8d4ecd8d434ff302d"
+  },
+  "natural_score_opened": false,
+  "failed_self_test_gates": [
+    "지연9갈래_정확도90",
+    "고정전이보다20pp",
+    "정답뒤섞기p95보다30pp"
+  ],
+  "verdict": "GLIM3_180_SYNTHETIC_SELF_TEST_FAIL__NATURAL_SCORE_LOCKED"
+}

@@ -1,0 +1,146 @@
+{
+  "experiment": "GLIM3_700_KPS_FUSED_CUDA_SPLIT_GPU_SCREEN_MERGE",
+  "verdict": "KILL_KPS_SCREEN_GATE_FAIL",
+  "configuration": {
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1000,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "mode_size": 4,
+    "tf_ff": 1365,
+    "kps_ff": 1714,
+    "lr": 0.0003,
+    "eval_windows": 64,
+    "eval_batch": 8,
+    "eval_every": 100,
+    "seed": 700101
+  },
+  "source_artifacts": {
+    "GLIM3_700_KPS_FUSED_CUDA_SCREEN_ANCHORS_TI.json": "178e835c6f6406ecccd3966ba09d31ffc509d047a59e2320c3146d79101684b6",
+    "GLIM3_700_KPS_FUSED_CUDA_SCREEN_ROLES_3060.json": "035ea835ba47ac2934044d727139823cb1317755870e34327eb12ba456211767"
+  },
+  "split_audit": {
+    "provenance_match": {
+      "code_sha256": true,
+      "dependency_683_sha256": true,
+      "dependency_699_audit_sha256": true,
+      "fused_cuda_code_sha256": true,
+      "fused_cuda_source_sha256": true,
+      "cache_sha256": true,
+      "train_sha256": true,
+      "val_sha256": true,
+      "frame_table_sha256": true,
+      "schedule_sha256": true,
+      "eval_starts_sha256": true
+    },
+    "configuration_match": {
+      "train_chars": true,
+      "seq_len": true,
+      "batch_size": true,
+      "steps": true,
+      "hidden": true,
+      "layers": true,
+      "heads": true,
+      "basis": true,
+      "mode_size": true,
+      "tf_ff": true,
+      "kps_ff": true,
+      "lr": true,
+      "eval_windows": true,
+      "eval_batch": true,
+      "eval_every": true,
+      "seed": true
+    },
+    "anchor_gpu": {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "total_memory": 8589410304,
+      "amp_dtype": "torch.bfloat16"
+    },
+    "role_gpu": {
+      "name": "NVIDIA GeForce RTX 3060",
+      "total_memory": 12884246528,
+      "amp_dtype": "torch.bfloat16"
+    },
+    "same_gpu_wall_pair": [
+      "TF",
+      "TRUE"
+    ]
+  },
+  "parameter_counts": {
+    "TF": 23020032,
+    "TRUE": 23066701,
+    "GI": 23066701,
+    "TOKEN": 23066701,
+    "SHUFFLE": 23066701
+  },
+  "parameter_delta_true_vs_tf": 0.0020273212478592556,
+  "final_bpc": {
+    "TF": 5.456591606140137,
+    "GI": 4.910261154174805,
+    "TRUE": 4.87473726272583,
+    "TOKEN": 4.858401298522949,
+    "SHUFFLE": 4.871611595153809
+  },
+  "gains": {
+    "TF_minus_TRUE": 0.5818543434143066,
+    "GI_minus_TRUE": 0.03552389144897461,
+    "TOKEN_minus_TRUE": -0.01633596420288086,
+    "SHUFFLE_minus_TRUE": -0.0031256675720214844
+  },
+  "paired_window_differences": {
+    "TF_minus_TRUE": {
+      "mean": 0.5818543918430805,
+      "ci95_low": 0.5398551872582444,
+      "ci95_high": 0.6238535964279166
+    },
+    "GI_minus_TRUE": {
+      "mean": 0.03552434965968132,
+      "ci95_low": 0.02744600999666569,
+      "ci95_high": 0.04360268932269695
+    },
+    "TOKEN_minus_TRUE": {
+      "mean": -0.01633566990494728,
+      "ci95_low": -0.022037341546608583,
+      "ci95_high": -0.010633998263285978
+    },
+    "SHUFFLE_minus_TRUE": {
+      "mean": -0.0031253881752490997,
+      "ci95_low": -0.00709751855946474,
+      "ci95_high": 0.0008467422089665404
+    }
+  },
+  "perplexity_ratio_tf_over_true": 1.4967718629038287,
+  "wall_time_ratio_true_over_tf": 1.3532839238114203,
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "parallel_scan_exact": true,
+    "custom_adjoint_exact": true,
+    "fused_cuda_forward_exact": true,
+    "fused_cuda_adjoint_exact": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_program_path_used": true,
+    "wall_time_ratio_le_1_25": false,
+    "tf_gap_ge_0_15": true,
+    "gi_program_gain_ge_0_15": false,
+    "token_and_shuffle_ownership_ge_0_10": false
+  },
+  "failed_gates": [
+    "wall_time_ratio_le_1_25",
+    "gi_program_gain_ge_0_15",
+    "token_and_shuffle_ownership_ge_0_10"
+  ],
+  "interpretation": {
+    "body_gain_vs_tf_is_large": true,
+    "canonical_glim_route_is_causal_owner": false,
+    "token_route_beats_true_bpc": true,
+    "claim": "KPS body learns much faster than the matched Transformer at this screen, but canonical GLIM routing does not own that gain."
+  },
+  "claim_boundary": "One seed and 1,000 steps. Failure forbids tuning, 3-seed, 4x-data, or GLIM-superiority claims for this architecture."
+}

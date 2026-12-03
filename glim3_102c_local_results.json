@@ -1,0 +1,1361 @@
+{
+  "code_version": "GLIM3_102C_QUERY_CONDITIONED_READ_LOCAL",
+  "question": "Can the current query state select subject versus object using ordinary next-frame CE alone?",
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "frozen": true
+  },
+  "data": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "train_chars": 8000000,
+    "validation_chars": 5000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "seq_len": 128,
+    "batch_size": 16,
+    "eligible_windows": 200000,
+    "role_probe_cases": 20
+  },
+  "branch": {
+    "control_trainable_parameters": 524800,
+    "candidate_trainable_parameters": 525313,
+    "read_scale": 0.125,
+    "query_gate": "zero-initialized float sigmoid diagnostic",
+    "query_input": "[2*g*S, 2*(1-g)*O]",
+    "subject_particles": [
+      "이",
+      "가"
+    ],
+    "object_particles": [
+      "을",
+      "를"
+    ],
+    "learning_gate": true,
+    "auxiliary_loss": false,
+    "packed_xnor_executed": 0
+  },
+  "plumbing": {
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "on_state_delta": 0.5,
+    "on_logit_delta": 0.513671875,
+    "subject_commits": 1,
+    "object_commits": 1,
+    "active_steps": 6,
+    "gradient_norm": 0.042471449822187424,
+    "gate_gradient_norm": 0.5021394491195679,
+    "initial_gate_error": 0.0
+  },
+  "initial_state_error": 0.0,
+  "initial_logit_error": 0.0,
+  "initial_control_evaluation": {
+    "baseline_ce": 2.4684619506200156,
+    "candidate_ce": 2.475119431813558,
+    "baseline_bpc": 3.561237814782594,
+    "candidate_bpc": 3.5708425298853292,
+    "bpc_delta": 0.009604715102735275,
+    "active_fraction": 0.48291015625,
+    "state_changed_fraction": 0.48291015625,
+    "argmax_changed_fraction": 0.029215494791666668,
+    "tokens": 12288
+  },
+  "initial_candidate_evaluation": {
+    "baseline_ce": 2.4684619506200156,
+    "candidate_ce": 2.475119431813558,
+    "baseline_bpc": 3.561237814782594,
+    "candidate_bpc": 3.5708425298853292,
+    "bpc_delta": 0.009604715102735275,
+    "active_fraction": 0.48291015625,
+    "state_changed_fraction": 0.48291015625,
+    "argmax_changed_fraction": 0.029215494791666668,
+    "tokens": 12288
+  },
+  "initial_role_cases": {
+    "baseline_margin": -0.02135937213897705,
+    "candidate_margin": -0.0186007022857666,
+    "margin_gain": 0.0027586698532104485,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.55,
+    "accuracy_gain": 0.050000000000000044,
+    "candidate_pair_flip_rate": 0.1,
+    "candidate_query_role_flip_rate": 0.1,
+    "role_metrics": {
+      "S": {
+        "baseline_accuracy": 0.5,
+        "candidate_accuracy": 0.5,
+        "candidate_margin": 0.0003746390342712402,
+        "subject_weight": 0.5
+      },
+      "O": {
+        "baseline_accuracy": 0.5,
+        "candidate_accuracy": 0.6,
+        "candidate_margin": -0.037576043605804445,
+        "subject_weight": 0.5
+      }
+    },
+    "gate_separation": 0.0,
+    "cases": [
+      {
+        "label": "help-a-S",
+        "role": "S",
+        "pair_key": "help-S",
+        "sentence_key": "help-a",
+        "prompt": "철수가 영희를 도왔다. 도운 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.25482046604156494,
+        "candidate_margin": 0.13470780849456787,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "help-b-S",
+        "role": "S",
+        "pair_key": "help-S",
+        "sentence_key": "help-b",
+        "prompt": "영희가 철수를 도왔다. 도운 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.5864534378051758,
+        "candidate_margin": -0.4956176280975342,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "help-a-O",
+        "role": "O",
+        "pair_key": "help-O",
+        "sentence_key": "help-a",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.11286509037017822,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "help-b-O",
+        "role": "O",
+        "pair_key": "help-O",
+        "sentence_key": "help-b",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": 0.03162336349487305,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-a-S",
+        "role": "S",
+        "pair_key": "call-S",
+        "sentence_key": "call-a",
+        "prompt": "민수가 지수를 불렀다. 부른 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.4649181365966797,
+        "candidate_margin": 0.38294827938079834,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-b-S",
+        "role": "S",
+        "pair_key": "call-S",
+        "sentence_key": "call-b",
+        "prompt": "지수가 민수를 불렀다. 부른 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.1894899606704712,
+        "candidate_margin": -0.09407699108123779,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-a-O",
+        "role": "O",
+        "pair_key": "call-O",
+        "sentence_key": "call-a",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.13838613033294678,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-b-O",
+        "role": "O",
+        "pair_key": "call-O",
+        "sentence_key": "call-b",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.10467004776000977,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-a-S",
+        "role": "S",
+        "pair_key": "praise-S",
+        "sentence_key": "praise-a",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬한 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.3932969570159912,
+        "candidate_margin": -0.5526301860809326,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-b-S",
+        "role": "S",
+        "pair_key": "praise-S",
+        "sentence_key": "praise-b",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬한 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.22780084609985352,
+        "candidate_margin": 0.3854179382324219,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-a-O",
+        "role": "O",
+        "pair_key": "praise-O",
+        "sentence_key": "praise-a",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.20006585121154785,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-b-O",
+        "role": "O",
+        "pair_key": "praise-O",
+        "sentence_key": "praise-b",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.4477837085723877,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-a-S",
+        "role": "S",
+        "pair_key": "find-S",
+        "sentence_key": "find-a",
+        "prompt": "현우가 유진을 찾았다. 찾은 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.6075453758239746,
+        "candidate_margin": 0.6256575584411621,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-b-S",
+        "role": "S",
+        "pair_key": "find-S",
+        "sentence_key": "find-b",
+        "prompt": "유진이 현우를 찾았다. 찾은 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.4173698425292969,
+        "candidate_margin": -0.3701000213623047,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-a-O",
+        "role": "O",
+        "pair_key": "find-O",
+        "sentence_key": "find-a",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 대상은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.37487173080444336,
+        "candidate_margin": -0.4270458221435547,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-b-O",
+        "role": "O",
+        "pair_key": "find-O",
+        "sentence_key": "find-b",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 대상은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.24260902404785156,
+        "candidate_margin": 0.24658632278442383,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-a-S",
+        "role": "S",
+        "pair_key": "wait-S",
+        "sentence_key": "wait-a",
+        "prompt": "태수가 미나를 기다렸다. 기다린 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.7017682790756226,
+        "candidate_margin": -1.7115542888641357,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-b-S",
+        "role": "S",
+        "pair_key": "wait-S",
+        "sentence_key": "wait-b",
+        "prompt": "미나가 태수를 기다렸다. 기다린 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.7636854648590088,
+        "candidate_margin": 1.6989939212799072,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-a-O",
+        "role": "O",
+        "pair_key": "wait-O",
+        "sentence_key": "wait-a",
+        "prompt": "태수가 미나를 기다렸다. 기다린 상대는 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.7805440425872803,
+        "candidate_margin": 1.827270269393921,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-b-O",
+        "role": "O",
+        "pair_key": "wait-O",
+        "sentence_key": "wait-b",
+        "prompt": "미나가 태수를 기다렸다. 기다린 상대는 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.9806325435638428,
+        "candidate_margin": -1.8856257200241089,
+        "subject_weight": 0.5
+      }
+    ]
+  },
+  "training": {
+    "steps": 1000,
+    "skipped": 0,
+    "history": [
+      {
+        "step": 1,
+        "control_loss": 2.427016496658325,
+        "candidate_loss": 2.427016496658325,
+        "control_gradient": 0.0063011255115270615,
+        "candidate_gradient": 0.09588240087032318,
+        "gate_mean": 0.5,
+        "gate_std": 0.0,
+        "active_fraction": 0.5458984375,
+        "elapsed_seconds": 1.0233156000031158
+      },
+      {
+        "step": 50,
+        "control_loss": 2.491375684738159,
+        "candidate_loss": 2.4912240505218506,
+        "control_gradient": 0.0033753477036952972,
+        "candidate_gradient": 0.07050272077322006,
+        "gate_mean": 0.41851893067359924,
+        "gate_std": 0.08259754627943039,
+        "active_fraction": 0.52001953125,
+        "elapsed_seconds": 33.330783599987626
+      },
+      {
+        "step": 100,
+        "control_loss": 2.511362075805664,
+        "candidate_loss": 2.5040605068206787,
+        "control_gradient": 0.002989764092490077,
+        "candidate_gradient": 0.1065879538655281,
+        "gate_mean": 0.3718336820602417,
+        "gate_std": 0.19350332021713257,
+        "active_fraction": 0.52294921875,
+        "elapsed_seconds": 66.01381689999835
+      },
+      {
+        "step": 150,
+        "control_loss": 2.337432861328125,
+        "candidate_loss": 2.33117413520813,
+        "control_gradient": 0.002957666525617242,
+        "candidate_gradient": 0.1440296620130539,
+        "gate_mean": 0.41189947724342346,
+        "gate_std": 0.25907182693481445,
+        "active_fraction": 0.4599609375,
+        "elapsed_seconds": 98.77923029998783
+      },
+      {
+        "step": 200,
+        "control_loss": 2.429957151412964,
+        "candidate_loss": 2.424135446548462,
+        "control_gradient": 0.002659957157447934,
+        "candidate_gradient": 0.11964215338230133,
+        "gate_mean": 0.4112628996372223,
+        "gate_std": 0.27514395117759705,
+        "active_fraction": 0.57275390625,
+        "elapsed_seconds": 130.8591749999905
+      },
+      {
+        "step": 250,
+        "control_loss": 2.5503573417663574,
+        "candidate_loss": 2.5387179851531982,
+        "control_gradient": 0.002456251299008727,
+        "candidate_gradient": 0.14225731790065765,
+        "gate_mean": 0.3893032371997833,
+        "gate_std": 0.28433552384376526,
+        "active_fraction": 0.55908203125,
+        "elapsed_seconds": 163.43636930000503
+      },
+      {
+        "step": 300,
+        "control_loss": 2.312570571899414,
+        "candidate_loss": 2.3058621883392334,
+        "control_gradient": 0.002217014553025365,
+        "candidate_gradient": 0.12678779661655426,
+        "gate_mean": 0.4209924340248108,
+        "gate_std": 0.29923564195632935,
+        "active_fraction": 0.51806640625,
+        "elapsed_seconds": 195.12696160000633
+      },
+      {
+        "step": 350,
+        "control_loss": 2.519477367401123,
+        "candidate_loss": 2.509533166885376,
+        "control_gradient": 0.002374103991314769,
+        "candidate_gradient": 0.11225976794958115,
+        "gate_mean": 0.38861212134361267,
+        "gate_std": 0.30862733721733093,
+        "active_fraction": 0.48388671875,
+        "elapsed_seconds": 227.14354869999806
+      },
+      {
+        "step": 400,
+        "control_loss": 2.5197479724884033,
+        "candidate_loss": 2.5029385089874268,
+        "control_gradient": 0.002272380515933037,
+        "candidate_gradient": 0.13561369478702545,
+        "gate_mean": 0.40694594383239746,
+        "gate_std": 0.3122089207172394,
+        "active_fraction": 0.5771484375,
+        "elapsed_seconds": 260.2547271999938
+      },
+      {
+        "step": 450,
+        "control_loss": 2.371501922607422,
+        "candidate_loss": 2.361441135406494,
+        "control_gradient": 0.0022090293932706118,
+        "candidate_gradient": 0.1218046322464943,
+        "gate_mean": 0.4408390522003174,
+        "gate_std": 0.3228338062763214,
+        "active_fraction": 0.62841796875,
+        "elapsed_seconds": 292.33109739999054
+      },
+      {
+        "step": 500,
+        "control_loss": 2.3638322353363037,
+        "candidate_loss": 2.352156400680542,
+        "control_gradient": 0.002241027308627963,
+        "candidate_gradient": 0.15708108246326447,
+        "gate_mean": 0.4405573308467865,
+        "gate_std": 0.3273465931415558,
+        "active_fraction": 0.57275390625,
+        "elapsed_seconds": 323.8614571999933
+      },
+      {
+        "step": 550,
+        "control_loss": 2.3923466205596924,
+        "candidate_loss": 2.386303186416626,
+        "control_gradient": 0.002091216156259179,
+        "candidate_gradient": 0.14634504914283752,
+        "gate_mean": 0.4481455683708191,
+        "gate_std": 0.3277287781238556,
+        "active_fraction": 0.60693359375,
+        "elapsed_seconds": 355.4012406000111
+      },
+      {
+        "step": 600,
+        "control_loss": 2.3100457191467285,
+        "candidate_loss": 2.290548324584961,
+        "control_gradient": 0.0023336545564234257,
+        "candidate_gradient": 0.12030749022960663,
+        "gate_mean": 0.4376455545425415,
+        "gate_std": 0.33310380578041077,
+        "active_fraction": 0.55224609375,
+        "elapsed_seconds": 387.38830329998746
+      },
+      {
+        "step": 650,
+        "control_loss": 2.50941801071167,
+        "candidate_loss": 2.4979939460754395,
+        "control_gradient": 0.001956774154677987,
+        "candidate_gradient": 0.14058785140514374,
+        "gate_mean": 0.41057682037353516,
+        "gate_std": 0.3334815502166748,
+        "active_fraction": 0.63623046875,
+        "elapsed_seconds": 420.7243118000042
+      },
+      {
+        "step": 700,
+        "control_loss": 2.5542197227478027,
+        "candidate_loss": 2.5433571338653564,
+        "control_gradient": 0.0022769079077988863,
+        "candidate_gradient": 0.11204676330089569,
+        "gate_mean": 0.4171898663043976,
+        "gate_std": 0.33518826961517334,
+        "active_fraction": 0.5703125,
+        "elapsed_seconds": 452.11018879999756
+      },
+      {
+        "step": 750,
+        "control_loss": 2.439783811569214,
+        "candidate_loss": 2.4252021312713623,
+        "control_gradient": 0.0020317607559263706,
+        "candidate_gradient": 0.09868388622999191,
+        "gate_mean": 0.4324644207954407,
+        "gate_std": 0.3411024510860443,
+        "active_fraction": 0.57958984375,
+        "elapsed_seconds": 483.3596267999965
+      },
+      {
+        "step": 800,
+        "control_loss": 2.2731237411499023,
+        "candidate_loss": 2.2595012187957764,
+        "control_gradient": 0.002005286980420351,
+        "candidate_gradient": 0.12395619601011276,
+        "gate_mean": 0.44754737615585327,
+        "gate_std": 0.3444184958934784,
+        "active_fraction": 0.58349609375,
+        "elapsed_seconds": 514.7986258000019
+      },
+      {
+        "step": 850,
+        "control_loss": 2.4455904960632324,
+        "candidate_loss": 2.4305689334869385,
+        "control_gradient": 0.0019680047407746315,
+        "candidate_gradient": 0.11655930429697037,
+        "gate_mean": 0.43563398718833923,
+        "gate_std": 0.3412185609340668,
+        "active_fraction": 0.67919921875,
+        "elapsed_seconds": 546.7317778999859
+      },
+      {
+        "step": 900,
+        "control_loss": 2.3513271808624268,
+        "candidate_loss": 2.3402905464172363,
+        "control_gradient": 0.001998571678996086,
+        "candidate_gradient": 0.14352482557296753,
+        "gate_mean": 0.4654856324195862,
+        "gate_std": 0.343477338552475,
+        "active_fraction": 0.5849609375,
+        "elapsed_seconds": 578.3031409000105
+      },
+      {
+        "step": 950,
+        "control_loss": 2.4334774017333984,
+        "candidate_loss": 2.421452045440674,
+        "control_gradient": 0.001954479143023491,
+        "candidate_gradient": 0.13687525689601898,
+        "gate_mean": 0.45378193259239197,
+        "gate_std": 0.34441980719566345,
+        "active_fraction": 0.55517578125,
+        "elapsed_seconds": 609.4630972000014
+      },
+      {
+        "step": 1000,
+        "control_loss": 2.454566478729248,
+        "candidate_loss": 2.4326670169830322,
+        "control_gradient": 0.0021324134431779385,
+        "candidate_gradient": 0.1320357769727707,
+        "gate_mean": 0.4572548270225525,
+        "gate_std": 0.34384965896606445,
+        "active_fraction": 0.51513671875,
+        "elapsed_seconds": 641.3651519999839
+      }
+    ],
+    "control_peak_gradient": 0.0063011255115270615,
+    "candidate_peak_gradient": 0.22707916796207428,
+    "elapsed_seconds": 641.3663418999931,
+    "control_optimizer_bytes": 4198408,
+    "candidate_optimizer_bytes": 4202520
+  },
+  "final_control_evaluation": {
+    "baseline_ce": 2.5138548016548157,
+    "candidate_ce": 2.4898191392421722,
+    "baseline_bpc": 3.626725855862311,
+    "candidate_bpc": 3.5920497248951095,
+    "bpc_delta": -0.034676130967201936,
+    "active_fraction": 0.5130615234375,
+    "state_changed_fraction": 0.5130615234375,
+    "argmax_changed_fraction": 0.05059814453125,
+    "tokens": 49152
+  },
+  "final_candidate_evaluation": {
+    "baseline_ce": 2.5138548016548157,
+    "candidate_ce": 2.4836401293675103,
+    "baseline_bpc": 3.626725855862311,
+    "candidate_bpc": 3.5831352979913307,
+    "bpc_delta": -0.043590557870980616,
+    "active_fraction": 0.5130615234375,
+    "state_changed_fraction": 0.5130615234375,
+    "argmax_changed_fraction": 0.052714029947916664,
+    "tokens": 49152
+  },
+  "bpc_delta_vs_control": -0.00891442690377886,
+  "control_role_cases": {
+    "baseline_margin": -0.02135937213897705,
+    "candidate_margin": -0.024164968729019166,
+    "margin_gain": -0.0028055965900421163,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.5,
+    "accuracy_gain": 0.0,
+    "candidate_pair_flip_rate": 0.0,
+    "candidate_query_role_flip_rate": 0.1,
+    "role_metrics": {
+      "S": {
+        "baseline_accuracy": 0.5,
+        "candidate_accuracy": 0.5,
+        "candidate_margin": -0.005858266353607177,
+        "subject_weight": 0.5
+      },
+      "O": {
+        "baseline_accuracy": 0.5,
+        "candidate_accuracy": 0.5,
+        "candidate_margin": -0.042471671104431154,
+        "subject_weight": 0.5
+      }
+    },
+    "gate_separation": 0.0,
+    "cases": [
+      {
+        "label": "help-a-S",
+        "role": "S",
+        "pair_key": "help-S",
+        "sentence_key": "help-a",
+        "prompt": "철수가 영희를 도왔다. 도운 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.25482046604156494,
+        "candidate_margin": 0.027182817459106445,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "help-b-S",
+        "role": "S",
+        "pair_key": "help-S",
+        "sentence_key": "help-b",
+        "prompt": "영희가 철수를 도왔다. 도운 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.5864534378051758,
+        "candidate_margin": -0.451061487197876,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "help-a-O",
+        "role": "O",
+        "pair_key": "help-O",
+        "sentence_key": "help-a",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.22966015338897705,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "help-b-O",
+        "role": "O",
+        "pair_key": "help-O",
+        "sentence_key": "help-b",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": -0.025870442390441895,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-a-S",
+        "role": "S",
+        "pair_key": "call-S",
+        "sentence_key": "call-a",
+        "prompt": "민수가 지수를 불렀다. 부른 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.4649181365966797,
+        "candidate_margin": 0.3510023355484009,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-b-S",
+        "role": "S",
+        "pair_key": "call-S",
+        "sentence_key": "call-b",
+        "prompt": "지수가 민수를 불렀다. 부른 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.1894899606704712,
+        "candidate_margin": -0.07380080223083496,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-a-O",
+        "role": "O",
+        "pair_key": "call-O",
+        "sentence_key": "call-a",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.13294672966003418,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "call-b-O",
+        "role": "O",
+        "pair_key": "call-O",
+        "sentence_key": "call-b",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.06116008758544922,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-a-S",
+        "role": "S",
+        "pair_key": "praise-S",
+        "sentence_key": "praise-a",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬한 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.3932969570159912,
+        "candidate_margin": -0.5621194839477539,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-b-S",
+        "role": "S",
+        "pair_key": "praise-S",
+        "sentence_key": "praise-b",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬한 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.22780084609985352,
+        "candidate_margin": 0.3379027843475342,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-a-O",
+        "role": "O",
+        "pair_key": "praise-O",
+        "sentence_key": "praise-a",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.27076268196105957,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "praise-b-O",
+        "role": "O",
+        "pair_key": "praise-O",
+        "sentence_key": "praise-b",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.4150807857513428,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-a-S",
+        "role": "S",
+        "pair_key": "find-S",
+        "sentence_key": "find-a",
+        "prompt": "현우가 유진을 찾았다. 찾은 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.6075453758239746,
+        "candidate_margin": 0.6665589809417725,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-b-S",
+        "role": "S",
+        "pair_key": "find-S",
+        "sentence_key": "find-b",
+        "prompt": "유진이 현우를 찾았다. 찾은 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.4173698425292969,
+        "candidate_margin": -0.47388768196105957,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-a-O",
+        "role": "O",
+        "pair_key": "find-O",
+        "sentence_key": "find-a",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 대상은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.37487173080444336,
+        "candidate_margin": -0.4262213706970215,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "find-b-O",
+        "role": "O",
+        "pair_key": "find-O",
+        "sentence_key": "find-b",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 대상은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.24260902404785156,
+        "candidate_margin": 0.25623583793640137,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-a-S",
+        "role": "S",
+        "pair_key": "wait-S",
+        "sentence_key": "wait-a",
+        "prompt": "태수가 미나를 기다렸다. 기다린 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.7017682790756226,
+        "candidate_margin": -1.752638578414917,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-b-S",
+        "role": "S",
+        "pair_key": "wait-S",
+        "sentence_key": "wait-b",
+        "prompt": "미나가 태수를 기다렸다. 기다린 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.7636854648590088,
+        "candidate_margin": 1.8722784519195557,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-a-O",
+        "role": "O",
+        "pair_key": "wait-O",
+        "sentence_key": "wait-a",
+        "prompt": "태수가 미나를 기다렸다. 기다린 상대는 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.7805440425872803,
+        "candidate_margin": 1.8777456283569336,
+        "subject_weight": 0.5
+      },
+      {
+        "label": "wait-b-O",
+        "role": "O",
+        "pair_key": "wait-O",
+        "sentence_key": "wait-b",
+        "prompt": "미나가 태수를 기다렸다. 기다린 상대는 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.9806325435638428,
+        "candidate_margin": -2.120161771774292,
+        "subject_weight": 0.5
+      }
+    ]
+  },
+  "candidate_role_cases": {
+    "baseline_margin": -0.02135937213897705,
+    "candidate_margin": -0.026479363441467285,
+    "margin_gain": -0.005119991302490235,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.45,
+    "accuracy_gain": -0.04999999999999999,
+    "candidate_pair_flip_rate": 0.0,
+    "candidate_query_role_flip_rate": 0.0,
+    "role_metrics": {
+      "S": {
+        "baseline_accuracy": 0.5,
+        "candidate_accuracy": 0.4,
+        "candidate_margin": -0.040854263305664065,
+        "subject_weight": 0.090966796875
+      },
+      "O": {
+        "baseline_accuracy": 0.5,
+        "candidate_accuracy": 0.5,
+        "candidate_margin": -0.012104463577270509,
+        "subject_weight": 0.085498046875
+      }
+    },
+    "gate_separation": 0.005468750000000008,
+    "cases": [
+      {
+        "label": "help-a-S",
+        "role": "S",
+        "pair_key": "help-S",
+        "sentence_key": "help-a",
+        "prompt": "철수가 영희를 도왔다. 도운 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.25482046604156494,
+        "candidate_margin": -0.026082515716552734,
+        "subject_weight": 0.07177734375
+      },
+      {
+        "label": "help-b-S",
+        "role": "S",
+        "pair_key": "help-S",
+        "sentence_key": "help-b",
+        "prompt": "영희가 철수를 도왔다. 도운 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.5864534378051758,
+        "candidate_margin": -0.3987663984298706,
+        "subject_weight": 0.083984375
+      },
+      {
+        "label": "help-a-O",
+        "role": "O",
+        "pair_key": "help-O",
+        "sentence_key": "help-a",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.29748690128326416,
+        "subject_weight": 0.0771484375
+      },
+      {
+        "label": "help-b-O",
+        "role": "O",
+        "pair_key": "help-O",
+        "sentence_key": "help-b",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": -0.05648183822631836,
+        "subject_weight": 0.07080078125
+      },
+      {
+        "label": "call-a-S",
+        "role": "S",
+        "pair_key": "call-S",
+        "sentence_key": "call-a",
+        "prompt": "민수가 지수를 불렀다. 부른 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.4649181365966797,
+        "candidate_margin": 0.6559422016143799,
+        "subject_weight": 0.0888671875
+      },
+      {
+        "label": "call-b-S",
+        "role": "S",
+        "pair_key": "call-S",
+        "sentence_key": "call-b",
+        "prompt": "지수가 민수를 불렀다. 부른 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.1894899606704712,
+        "candidate_margin": -0.4172391891479492,
+        "subject_weight": 0.08056640625
+      },
+      {
+        "label": "call-a-O",
+        "role": "O",
+        "pair_key": "call-O",
+        "sentence_key": "call-a",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.4382995367050171,
+        "subject_weight": 0.083984375
+      },
+      {
+        "label": "call-b-O",
+        "role": "O",
+        "pair_key": "call-O",
+        "sentence_key": "call-b",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.3880044221878052,
+        "subject_weight": 0.0849609375
+      },
+      {
+        "label": "praise-a-S",
+        "role": "S",
+        "pair_key": "praise-S",
+        "sentence_key": "praise-a",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬한 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.3932969570159912,
+        "candidate_margin": -0.5998246669769287,
+        "subject_weight": 0.12158203125
+      },
+      {
+        "label": "praise-b-S",
+        "role": "S",
+        "pair_key": "praise-S",
+        "sentence_key": "praise-b",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬한 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.22780084609985352,
+        "candidate_margin": 0.13718581199645996,
+        "subject_weight": 0.12158203125
+      },
+      {
+        "label": "praise-a-O",
+        "role": "O",
+        "pair_key": "praise-O",
+        "sentence_key": "praise-a",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.2225508689880371,
+        "subject_weight": 0.103515625
+      },
+      {
+        "label": "praise-b-O",
+        "role": "O",
+        "pair_key": "praise-O",
+        "sentence_key": "praise-b",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.20941567420959473,
+        "subject_weight": 0.1142578125
+      },
+      {
+        "label": "find-a-S",
+        "role": "S",
+        "pair_key": "find-S",
+        "sentence_key": "find-a",
+        "prompt": "현우가 유진을 찾았다. 찾은 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.6075453758239746,
+        "candidate_margin": 0.5550503730773926,
+        "subject_weight": 0.07275390625
+      },
+      {
+        "label": "find-b-S",
+        "role": "S",
+        "pair_key": "find-S",
+        "sentence_key": "find-b",
+        "prompt": "유진이 현우를 찾았다. 찾은 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.4173698425292969,
+        "candidate_margin": -0.5091750621795654,
+        "subject_weight": 0.08251953125
+      },
+      {
+        "label": "find-a-O",
+        "role": "O",
+        "pair_key": "find-O",
+        "sentence_key": "find-a",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 대상은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.37487173080444336,
+        "candidate_margin": -0.2894020080566406,
+        "subject_weight": 0.07177734375
+      },
+      {
+        "label": "find-b-O",
+        "role": "O",
+        "pair_key": "find-O",
+        "sentence_key": "find-b",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 대상은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.24260902404785156,
+        "candidate_margin": 0.3029031753540039,
+        "subject_weight": 0.0791015625
+      },
+      {
+        "label": "wait-a-S",
+        "role": "S",
+        "pair_key": "wait-S",
+        "sentence_key": "wait-a",
+        "prompt": "태수가 미나를 기다렸다. 기다린 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.7017682790756226,
+        "candidate_margin": -1.4721680879592896,
+        "subject_weight": 0.099609375
+      },
+      {
+        "label": "wait-b-S",
+        "role": "S",
+        "pair_key": "wait-S",
+        "sentence_key": "wait-b",
+        "prompt": "미나가 태수를 기다렸다. 기다린 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.7636854648590088,
+        "candidate_margin": 1.6665349006652832,
+        "subject_weight": 0.08642578125
+      },
+      {
+        "label": "wait-a-O",
+        "role": "O",
+        "pair_key": "wait-O",
+        "sentence_key": "wait-a",
+        "prompt": "태수가 미나를 기다렸다. 기다린 상대는 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.7805440425872803,
+        "candidate_margin": 1.5572829246520996,
+        "subject_weight": 0.07275390625
+      },
+      {
+        "label": "wait-b-O",
+        "role": "O",
+        "pair_key": "wait-O",
+        "sentence_key": "wait-b",
+        "prompt": "미나가 태수를 기다렸다. 기다린 상대는 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.9806325435638428,
+        "candidate_margin": -1.8956738710403442,
+        "subject_weight": 0.0966796875
+      }
+    ]
+  },
+  "role_accuracy_gain": -0.04999999999999999,
+  "role_margin_gain": -0.0023143947124481187,
+  "control_generation": {
+    "runs": [
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람에",
+        "repeat4": 0.22580645161290325
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에",
+        "repeat4": 0.10752688172043012
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다",
+        "repeat4": 0.13978494623655913
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 있었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 그녀의 말을 ",
+        "repeat4": 0.24731182795698925
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 기억에 대해서는 이렇게 주제에 대해 알려야 할 문제일 것이다.\n이 세상에서는 여러분의 인물들은 어떠한 대상으로 볼 수 있을 것이라는 증명을 내릴 수 없는 어떠한 인격체육은",
+        "repeat4": 0.032258064516129004
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이론적 요소로 나타나게 된다.\n둘째, 이 주가는 자신의 정체성과 인간과 다른 관계에 의해 가능하며, 즉 자아에 대한 존재를 보장하는 인간의 문제들에 관한 것이다. 그렇게 ",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 여자의 입에 대한 이야기가 아니라 불평을 겪었다. 그녀의 여인기라도 생각하고 있는 것은 동행하지 않았다. 어디 내 역시 그래도 그 모습이 어지러워하는 것이었다. 우리는 우",
+        "repeat4": 0.010752688172043001
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 동천호도 그 이름이 마치 그녀의 이름을 듣고는 사양하기를 바라는 것이었다.\n그런데 사람들은 자신의 사랑을 들을 수가 없었다.\n그들은 자신의 욕망에 대해 정확히 알",
+        "repeat4": 0.08602150537634412
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람의",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 아니라 그 이유는 다음과 같다.\n이 점에서 이 책은 이 점에서 다음과 같은 것이다. 그러나 그 이유는 다음과 같다.\n이 점에서 이 ",
+        "repeat4": 0.27956989247311825
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그녀는 그녀의 눈에 보이지 않았다. 그녀는 그녀의 눈에 보이지 않았다. 그녀의 눈에 보이는 ",
+        "repeat4": 0.4301075268817204
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 이름을 알아차리지 못하고 있었다. 그러나 그 사람은 그 사람의 이름을 알아차리지 않았다. 그러나 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그는 그녀의",
+        "repeat4": 0.32258064516129037
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 기억에 대해서는 이렇게 주제에 대해 알려야 할 문제일 것이다.\n이 세상에서는 여러분의 인물들은 어떠한 대상으로 볼 수 있을 것이라고 그의 의견을 모방하고 있는 것이다. 그",
+        "repeat4": 0.032258064516129004
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이론적 요소로 나타나게 된다.\n둘째, 이 주가는 자신의 정체성과 인간과 다른 관계에 의해 가능하며, 즉 자아에 대한 존재를 자신의 논리적 관계가 아니며, 그것은 우리에게 ",
+        "repeat4": 0.021505376344086002
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 나를 한 번씩 보고 싶어서 어쩔 수 없었다. 이상의 아들은 아보스가 내 모든 것을 알고 있었다. 남편은 어느 누구에게나 고민하고 있고 무언가 지워버린 것이다.\n그들 사이에",
+        "repeat4": 0.010752688172043001
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 아주 오해롭고 자신의 아내에 사로잡혀 있을 것이 없었다.\n유일하게 서로의 말을 듣고 만다. 자신의 소유가 자신을 이미 하고, 오랜 시간을 들고 서로 마음을 다음과 같은 이",
+        "repeat4": 0.021505376344086002
+      }
+    ],
+    "summary": {
+      "control_greedy_repeat4": 0.18010752688172044,
+      "control_sample_repeat4": 0.03225806451612903,
+      "binding_greedy_repeat4": 0.3118279569892473,
+      "binding_sample_repeat4": 0.021505376344086002
+    }
+  },
+  "candidate_generation": {
+    "runs": [
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람의",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이 책은 다음과 같다.\n이 책은 다음과 같은 방법이다. 그러나 그 사람은 자신의 생각을 통해 자신의 생각을 통해 자신",
+        "repeat4": 0.23655913978494625
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그들의 이름을 알아차리고 있었다. 그러나 그는 그 사람의 마음을 알게 되었다. 그녀는 그녀의 눈에 보이지 않았다. 그녀는 그녀의 눈빛이 그녀의",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들이 자신의 생각을 알고 있었다. 그러나 그는 그들의 생각을 그대로 알 수 없었다. 그러나 그는 그녀의 이름을 알아차렸다. 그녀는 그녀",
+        "repeat4": 0.26881720430107525
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 기억에 대해서는 이렇게 주제에 대해 알려야 할 문제일 것이다.\n이 세상에서는 여러분의 인물들은 어떠한 대상으로 볼 수 있을 것이다. 결론이 이러한 두 개의 예를 들어 가는",
+        "repeat4": 0.032258064516129004
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이론적 요소로 나타나게 된다.\n둘째, 이 주가는 자신의 정체성과 인간과 다른 관계에 의해 가능하며, 즉 자아에 대한 존재를 의미하는 이야기를 들려주는 것이다. 그들은 이제",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 다시 한 번 사라졌다.\n그녀가 이것을 기다릴 수 있을지도 모르는 사라로 살았다. 그러나 부부가 있었던 것은 나이가 있었다. 그러나 우리 주변의 문제를 해결하려고 애쓴 것도",
+        "repeat4": 0.053763440860215006
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 조그만 대답을 받았다. \"그런 일도 내게 얼마나 인사하라는 거지?\"\n\"그보다 정말 어느 때려야 할 일이 없어.\"\n그녀는 아무리 말을 듣고 있었다. 그래서 그녀가 ",
+        "repeat4": 0.010752688172043001
+      }
+    ],
+    "summary": {
+      "binding_greedy_repeat4": 0.2338709677419355,
+      "binding_sample_repeat4": 0.024193548387096753
+    }
+  },
+  "gates": {
+    "neutral_initial_equivalence": true,
+    "read_off_exact": true,
+    "read_on_connected": true,
+    "bpc_non_regression": true,
+    "repeat4_non_regression": true,
+    "role_accuracy": false,
+    "role_margin": false,
+    "pair_flip": false,
+    "query_role_flip": false,
+    "gate_separation": false,
+    "finite_gradient": true
+  },
+  "verdict": "QUERY_CONDITIONED_READ_FAIL",
+  "claim_boundary": "A pass establishes query-dependent S/O selection only; predicate, proposition, causality, native binary gating, packed execution, and no-BP remain open."
+}

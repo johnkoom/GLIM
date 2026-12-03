@@ -1,0 +1,1897 @@
+Mounted at /content/drive
+[DEVICE] cuda | GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition
+[STRUCT] table built: V=2561, dim=58, nonzero_rows=2560, nonhangul_mode=True
+[DATA] Train: 180,000,000 | Val: 20,000,000
+[DATA] Train starts: 22,499,968 | Val starts: 19,999,744
+[RARE-POOL] mode=train_freq<5 | candidates=484 | freq_range=[0, 4]
+
+[TEMPLATE] v31 init 순서 재현 → RWKV+head 초기 템플릿 생성 (학습 전 가중치)...
+[TEMPLATE] Captured 98 RWKV+head 초기 가중치 (3트랙 공정 비교용).
+
+
+######################################################################
+# EXPERIMENT: sharp_2.0 (decay_spread=True, nonhangul=True)
+######################################################################
+[RNG] glim40/sharp_2.0/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] sharp_2.0/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=sharp_2.0 | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[VERIFY] RWKV chunked scan vs naive per-t loop...
+[VERIFY] max_err=5.39e-06 | mean_err=8.25e-08
+[VERIFY] PASS — chunked scan numerically equivalent to naive loop.
+[VERIFY] RWKV step (recurrent) vs forward (parallel)...
+[VERIFY] max_err=6.05e-06 | mean_err=3.95e-07
+[VERIFY] PASS — step recurrent equivalent to forward parallel.
+[RNG] glim40/sharp_2.0/train: seed=1043
+
+[START-glim40-sharp_2.0]
+  Params: 20,259,329
+  Batches/EP: 43946
+[glim40-sharp_2.0] B 0/43946 | CE: 8.1985 | PPL: 3635.40
+[glim40-sharp_2.0] B 100/43946 | CE: 4.3683 | PPL: 78.91
+[glim40-sharp_2.0] B 200/43946 | CE: 3.9327 | PPL: 51.05
+[glim40-sharp_2.0] B 300/43946 | CE: 3.7187 | PPL: 41.21
+[glim40-sharp_2.0] B 400/43946 | CE: 3.5634 | PPL: 35.28
+[glim40-sharp_2.0] B 500/43946 | CE: 3.4527 | PPL: 31.59
+[glim40-sharp_2.0] B 600/43946 | CE: 3.3586 | PPL: 28.75
+[glim40-sharp_2.0] B 700/43946 | CE: 3.3179 | PPL: 27.60
+[glim40-sharp_2.0] B 800/43946 | CE: 3.2803 | PPL: 26.58
+[glim40-sharp_2.0] B 900/43946 | CE: 3.2300 | PPL: 25.28
+[glim40-sharp_2.0] B 1000/43946 | CE: 3.2124 | PPL: 24.84
+  [MiniVal-glim40-sharp_2.0] CE: 2.3718 | PPL: 10.72
+[glim40-sharp_2.0] B 1100/43946 | CE: 3.1660 | PPL: 23.71
+[glim40-sharp_2.0] B 1200/43946 | CE: 3.1530 | PPL: 23.41
+[glim40-sharp_2.0] B 1300/43946 | CE: 3.1253 | PPL: 22.77
+[glim40-sharp_2.0] B 1400/43946 | CE: 3.0995 | PPL: 22.19
+[glim40-sharp_2.0] B 1500/43946 | CE: 3.0938 | PPL: 22.06
+[glim40-sharp_2.0] B 1600/43946 | CE: 3.0581 | PPL: 21.29
+[glim40-sharp_2.0] B 1700/43946 | CE: 3.0543 | PPL: 21.21
+[glim40-sharp_2.0] B 1800/43946 | CE: 3.0517 | PPL: 21.15
+[glim40-sharp_2.0] B 1900/43946 | CE: 3.0340 | PPL: 20.78
+[glim40-sharp_2.0] B 2000/43946 | CE: 3.0273 | PPL: 20.64
+  [MiniVal-glim40-sharp_2.0] CE: 2.1954 | PPL: 8.98
+[glim40-sharp_2.0] B 2100/43946 | CE: 3.0294 | PPL: 20.68
+[glim40-sharp_2.0] B 2200/43946 | CE: 3.0043 | PPL: 20.17
+[glim40-sharp_2.0] B 2300/43946 | CE: 3.0114 | PPL: 20.32
+[glim40-sharp_2.0] B 2400/43946 | CE: 2.9949 | PPL: 19.98
+[glim40-sharp_2.0] B 2500/43946 | CE: 2.9773 | PPL: 19.64
+[glim40-sharp_2.0] B 2600/43946 | CE: 2.9734 | PPL: 19.56
+[glim40-sharp_2.0] B 2700/43946 | CE: 2.9817 | PPL: 19.72
+[glim40-sharp_2.0] B 2800/43946 | CE: 2.9690 | PPL: 19.47
+[glim40-sharp_2.0] B 2900/43946 | CE: 2.9479 | PPL: 19.07
+[glim40-sharp_2.0] B 3000/43946 | CE: 2.9483 | PPL: 19.07
+  [MiniVal-glim40-sharp_2.0] CE: 2.1352 | PPL: 8.46
+[glim40-sharp_2.0] B 3100/43946 | CE: 2.9430 | PPL: 18.97
+[glim40-sharp_2.0] B 3200/43946 | CE: 2.9474 | PPL: 19.06
+[glim40-sharp_2.0] B 3300/43946 | CE: 2.9509 | PPL: 19.12
+[glim40-sharp_2.0] B 3400/43946 | CE: 2.9380 | PPL: 18.88
+[glim40-sharp_2.0] B 3500/43946 | CE: 2.9389 | PPL: 18.89
+[glim40-sharp_2.0] B 3600/43946 | CE: 2.9359 | PPL: 18.84
+[glim40-sharp_2.0] B 3700/43946 | CE: 2.9171 | PPL: 18.49
+[glim40-sharp_2.0] B 3800/43946 | CE: 2.9201 | PPL: 18.54
+[glim40-sharp_2.0] B 3900/43946 | CE: 2.9188 | PPL: 18.52
+[glim40-sharp_2.0] B 4000/43946 | CE: 2.9285 | PPL: 18.70
+  [MiniVal-glim40-sharp_2.0] CE: 2.0878 | PPL: 8.07
+[glim40-sharp_2.0] B 4100/43946 | CE: 2.9074 | PPL: 18.31
+[glim40-sharp_2.0] B 4200/43946 | CE: 2.9270 | PPL: 18.67
+[glim40-sharp_2.0] B 4300/43946 | CE: 2.9106 | PPL: 18.37
+[glim40-sharp_2.0] B 4400/43946 | CE: 2.9190 | PPL: 18.52
+[glim40-sharp_2.0] B 4500/43946 | CE: 2.9077 | PPL: 18.31
+[glim40-sharp_2.0] B 4600/43946 | CE: 2.9247 | PPL: 18.63
+[glim40-sharp_2.0] B 4700/43946 | CE: 2.9102 | PPL: 18.36
+[glim40-sharp_2.0] B 4800/43946 | CE: 2.9102 | PPL: 18.36
+[glim40-sharp_2.0] B 4900/43946 | CE: 2.8972 | PPL: 18.12
+[glim40-sharp_2.0] B 5000/43946 | CE: 2.8904 | PPL: 18.00
+  [MiniVal-glim40-sharp_2.0] CE: 2.0708 | PPL: 7.93
+[glim40-sharp_2.0] B 5100/43946 | CE: 2.9020 | PPL: 18.21
+[glim40-sharp_2.0] B 5200/43946 | CE: 2.8929 | PPL: 18.05
+[glim40-sharp_2.0] B 5300/43946 | CE: 2.8945 | PPL: 18.07
+[glim40-sharp_2.0] B 5400/43946 | CE: 2.8865 | PPL: 17.93
+[glim40-sharp_2.0] B 5500/43946 | CE: 2.8749 | PPL: 17.72
+[glim40-sharp_2.0] B 5600/43946 | CE: 2.8966 | PPL: 18.11
+[glim40-sharp_2.0] B 5700/43946 | CE: 2.8763 | PPL: 17.75
+[glim40-sharp_2.0] B 5800/43946 | CE: 2.8839 | PPL: 17.88
+[glim40-sharp_2.0] B 5900/43946 | CE: 2.8755 | PPL: 17.74
+[glim40-sharp_2.0] B 6000/43946 | CE: 2.8695 | PPL: 17.63
+  [MiniVal-glim40-sharp_2.0] CE: 2.0651 | PPL: 7.89
+[glim40-sharp_2.0] B 6100/43946 | CE: 2.8736 | PPL: 17.70
+[glim40-sharp_2.0] B 6200/43946 | CE: 2.8785 | PPL: 17.79
+[glim40-sharp_2.0] B 6300/43946 | CE: 2.8702 | PPL: 17.64
+[glim40-sharp_2.0] B 6400/43946 | CE: 2.8763 | PPL: 17.75
+[glim40-sharp_2.0] B 6500/43946 | CE: 2.8911 | PPL: 18.01
+[glim40-sharp_2.0] B 6600/43946 | CE: 2.8565 | PPL: 17.40
+[glim40-sharp_2.0] B 6700/43946 | CE: 2.8488 | PPL: 17.27
+[glim40-sharp_2.0] B 6800/43946 | CE: 2.8859 | PPL: 17.92
+[glim40-sharp_2.0] B 6900/43946 | CE: 2.8730 | PPL: 17.69
+[glim40-sharp_2.0] B 7000/43946 | CE: 2.8704 | PPL: 17.64
+  [MiniVal-glim40-sharp_2.0] CE: 2.0424 | PPL: 7.71
+[glim40-sharp_2.0] B 7100/43946 | CE: 2.8647 | PPL: 17.54
+[glim40-sharp_2.0] B 7200/43946 | CE: 2.8528 | PPL: 17.34
+[glim40-sharp_2.0] B 7300/43946 | CE: 2.8616 | PPL: 17.49
+[glim40-sharp_2.0] B 7400/43946 | CE: 2.8632 | PPL: 17.52
+[glim40-sharp_2.0] B 7500/43946 | CE: 2.8708 | PPL: 17.65
+[glim40-sharp_2.0] B 7600/43946 | CE: 2.8594 | PPL: 17.45
+[glim40-sharp_2.0] B 7700/43946 | CE: 2.8463 | PPL: 17.22
+[glim40-sharp_2.0] B 7800/43946 | CE: 2.8457 | PPL: 17.21
+[glim40-sharp_2.0] B 7900/43946 | CE: 2.8431 | PPL: 17.17
+[glim40-sharp_2.0] B 8000/43946 | CE: 2.8624 | PPL: 17.50
+  [MiniVal-glim40-sharp_2.0] CE: 2.0277 | PPL: 7.60
+[glim40-sharp_2.0] B 8100/43946 | CE: 2.8625 | PPL: 17.51
+[glim40-sharp_2.0] B 8200/43946 | CE: 2.8529 | PPL: 17.34
+[glim40-sharp_2.0] B 8300/43946 | CE: 2.8432 | PPL: 17.17
+[glim40-sharp_2.0] B 8400/43946 | CE: 2.8459 | PPL: 17.22
+[glim40-sharp_2.0] B 8500/43946 | CE: 2.8631 | PPL: 17.52
+[glim40-sharp_2.0] B 8600/43946 | CE: 2.8337 | PPL: 17.01
+[glim40-sharp_2.0] B 8700/43946 | CE: 2.8544 | PPL: 17.36
+[glim40-sharp_2.0] B 8800/43946 | CE: 2.8542 | PPL: 17.36
+[glim40-sharp_2.0] B 8900/43946 | CE: 2.8417 | PPL: 17.15
+[glim40-sharp_2.0] B 9000/43946 | CE: 2.8359 | PPL: 17.05
+  [MiniVal-glim40-sharp_2.0] CE: 2.0140 | PPL: 7.49
+[glim40-sharp_2.0] B 9100/43946 | CE: 2.8266 | PPL: 16.89
+[glim40-sharp_2.0] B 9200/43946 | CE: 2.8331 | PPL: 17.00
+[glim40-sharp_2.0] B 9300/43946 | CE: 2.8580 | PPL: 17.43
+[glim40-sharp_2.0] B 9400/43946 | CE: 2.8442 | PPL: 17.19
+[glim40-sharp_2.0] B 9500/43946 | CE: 2.8380 | PPL: 17.08
+[glim40-sharp_2.0] B 9600/43946 | CE: 2.8323 | PPL: 16.98
+[glim40-sharp_2.0] B 9700/43946 | CE: 2.8430 | PPL: 17.17
+[glim40-sharp_2.0] B 9800/43946 | CE: 2.8338 | PPL: 17.01
+[glim40-sharp_2.0] B 9900/43946 | CE: 2.8316 | PPL: 16.97
+[glim40-sharp_2.0] B 10000/43946 | CE: 2.8245 | PPL: 16.85
+  [MiniVal-glim40-sharp_2.0] CE: 1.9982 | PPL: 7.38
+[glim40-sharp_2.0] B 10100/43946 | CE: 2.8204 | PPL: 16.78
+[glim40-sharp_2.0] B 10200/43946 | CE: 2.8209 | PPL: 16.79
+[glim40-sharp_2.0] B 10300/43946 | CE: 2.8165 | PPL: 16.72
+[glim40-sharp_2.0] B 10400/43946 | CE: 2.8325 | PPL: 16.99
+[glim40-sharp_2.0] B 10500/43946 | CE: 2.8195 | PPL: 16.77
+[glim40-sharp_2.0] B 10600/43946 | CE: 2.8139 | PPL: 16.68
+[glim40-sharp_2.0] B 10700/43946 | CE: 2.8372 | PPL: 17.07
+[glim40-sharp_2.0] B 10800/43946 | CE: 2.8342 | PPL: 17.02
+[glim40-sharp_2.0] B 10900/43946 | CE: 2.8138 | PPL: 16.67
+[glim40-sharp_2.0] B 11000/43946 | CE: 2.8215 | PPL: 16.80
+  [MiniVal-glim40-sharp_2.0] CE: 1.9862 | PPL: 7.29
+[glim40-sharp_2.0] B 11100/43946 | CE: 2.8274 | PPL: 16.90
+[glim40-sharp_2.0] B 11200/43946 | CE: 2.8172 | PPL: 16.73
+[glim40-sharp_2.0] B 11300/43946 | CE: 2.8228 | PPL: 16.82
+[glim40-sharp_2.0] B 11400/43946 | CE: 2.8345 | PPL: 17.02
+[glim40-sharp_2.0] B 11500/43946 | CE: 2.8283 | PPL: 16.92
+[glim40-sharp_2.0] B 11600/43946 | CE: 2.8295 | PPL: 16.94
+[glim40-sharp_2.0] B 11700/43946 | CE: 2.8185 | PPL: 16.75
+[glim40-sharp_2.0] B 11800/43946 | CE: 2.8541 | PPL: 17.36
+[glim40-sharp_2.0] B 11900/43946 | CE: 2.8253 | PPL: 16.87
+[glim40-sharp_2.0] B 12000/43946 | CE: 2.8210 | PPL: 16.79
+  [MiniVal-glim40-sharp_2.0] CE: 1.9945 | PPL: 7.35
+[glim40-sharp_2.0] B 12100/43946 | CE: 2.8234 | PPL: 16.83
+[glim40-sharp_2.0] B 12200/43946 | CE: 2.8157 | PPL: 16.70
+[glim40-sharp_2.0] B 12300/43946 | CE: 2.8268 | PPL: 16.89
+[glim40-sharp_2.0] B 12400/43946 | CE: 2.8182 | PPL: 16.75
+[glim40-sharp_2.0] B 12500/43946 | CE: 2.8218 | PPL: 16.81
+[glim40-sharp_2.0] B 12600/43946 | CE: 2.8263 | PPL: 16.88
+[glim40-sharp_2.0] B 12700/43946 | CE: 2.7964 | PPL: 16.39
+[glim40-sharp_2.0] B 12800/43946 | CE: 2.8237 | PPL: 16.84
+[glim40-sharp_2.0] B 12900/43946 | CE: 2.8109 | PPL: 16.62
+[glim40-sharp_2.0] B 13000/43946 | CE: 2.8227 | PPL: 16.82
+  [MiniVal-glim40-sharp_2.0] CE: 1.9959 | PPL: 7.36
+[glim40-sharp_2.0] B 13100/43946 | CE: 2.8206 | PPL: 16.79
+[glim40-sharp_2.0] B 13200/43946 | CE: 2.8099 | PPL: 16.61
+[glim40-sharp_2.0] B 13300/43946 | CE: 2.8141 | PPL: 16.68
+[glim40-sharp_2.0] B 13400/43946 | CE: 2.8105 | PPL: 16.62
+[glim40-sharp_2.0] B 13500/43946 | CE: 2.8210 | PPL: 16.79
+[glim40-sharp_2.0] B 13600/43946 | CE: 2.8179 | PPL: 16.74
+[glim40-sharp_2.0] B 13700/43946 | CE: 2.8152 | PPL: 16.70
+[glim40-sharp_2.0] B 13800/43946 | CE: 2.8017 | PPL: 16.47
+[glim40-sharp_2.0] B 13900/43946 | CE: 2.8067 | PPL: 16.55
+[glim40-sharp_2.0] B 14000/43946 | CE: 2.8008 | PPL: 16.46
+  [MiniVal-glim40-sharp_2.0] CE: 1.9786 | PPL: 7.23
+[glim40-sharp_2.0] B 14100/43946 | CE: 2.8038 | PPL: 16.51
+[glim40-sharp_2.0] B 14200/43946 | CE: 2.8022 | PPL: 16.48
+[glim40-sharp_2.0] B 14300/43946 | CE: 2.8082 | PPL: 16.58
+[glim40-sharp_2.0] B 14400/43946 | CE: 2.8153 | PPL: 16.70
+[glim40-sharp_2.0] B 14500/43946 | CE: 2.8067 | PPL: 16.56
+[glim40-sharp_2.0] B 14600/43946 | CE: 2.8138 | PPL: 16.67
+[glim40-sharp_2.0] B 14700/43946 | CE: 2.7926 | PPL: 16.32
+[glim40-sharp_2.0] B 14800/43946 | CE: 2.7993 | PPL: 16.43
+[glim40-sharp_2.0] B 14900/43946 | CE: 2.7941 | PPL: 16.35
+[glim40-sharp_2.0] B 15000/43946 | CE: 2.8070 | PPL: 16.56
+  [MiniVal-glim40-sharp_2.0] CE: 1.9687 | PPL: 7.16
+[glim40-sharp_2.0] B 15100/43946 | CE: 2.7995 | PPL: 16.44
+[glim40-sharp_2.0] B 15200/43946 | CE: 2.7922 | PPL: 16.32
+[glim40-sharp_2.0] B 15300/43946 | CE: 2.8043 | PPL: 16.52
+[glim40-sharp_2.0] B 15400/43946 | CE: 2.8004 | PPL: 16.45
+[glim40-sharp_2.0] B 15500/43946 | CE: 2.7851 | PPL: 16.20
+[glim40-sharp_2.0] B 15600/43946 | CE: 2.8017 | PPL: 16.47
+[glim40-sharp_2.0] B 15700/43946 | CE: 2.8093 | PPL: 16.60
+[glim40-sharp_2.0] B 15800/43946 | CE: 2.7951 | PPL: 16.36
+[glim40-sharp_2.0] B 15900/43946 | CE: 2.7992 | PPL: 16.43
+[glim40-sharp_2.0] B 16000/43946 | CE: 2.7825 | PPL: 16.16
+  [MiniVal-glim40-sharp_2.0] CE: 1.9633 | PPL: 7.12
+[glim40-sharp_2.0] B 16100/43946 | CE: 2.8010 | PPL: 16.46
+[glim40-sharp_2.0] B 16200/43946 | CE: 2.7860 | PPL: 16.22
+[glim40-sharp_2.0] B 16300/43946 | CE: 2.7892 | PPL: 16.27
+[glim40-sharp_2.0] B 16400/43946 | CE: 2.7997 | PPL: 16.44
+[glim40-sharp_2.0] B 16500/43946 | CE: 2.7738 | PPL: 16.02
+[glim40-sharp_2.0] B 16600/43946 | CE: 2.8056 | PPL: 16.54
+[glim40-sharp_2.0] B 16700/43946 | CE: 2.7873 | PPL: 16.24
+[glim40-sharp_2.0] B 16800/43946 | CE: 2.8008 | PPL: 16.46
+[glim40-sharp_2.0] B 16900/43946 | CE: 2.7991 | PPL: 16.43
+[glim40-sharp_2.0] B 17000/43946 | CE: 2.7810 | PPL: 16.14
+  [MiniVal-glim40-sharp_2.0] CE: 1.9638 | PPL: 7.13
+[glim40-sharp_2.0] B 17100/43946 | CE: 2.7786 | PPL: 16.10
+[glim40-sharp_2.0] B 17200/43946 | CE: 2.7909 | PPL: 16.30
+[glim40-sharp_2.0] B 17300/43946 | CE: 2.7771 | PPL: 16.07
+[glim40-sharp_2.0] B 17400/43946 | CE: 2.7767 | PPL: 16.07
+[glim40-sharp_2.0] B 17500/43946 | CE: 2.7820 | PPL: 16.15
+[glim40-sharp_2.0] B 17600/43946 | CE: 2.7855 | PPL: 16.21
+[glim40-sharp_2.0] B 17700/43946 | CE: 2.7944 | PPL: 16.35
+[glim40-sharp_2.0] B 17800/43946 | CE: 2.7933 | PPL: 16.33
+[glim40-sharp_2.0] B 17900/43946 | CE: 2.7785 | PPL: 16.09
+[glim40-sharp_2.0] B 18000/43946 | CE: 2.7797 | PPL: 16.11
+  [MiniVal-glim40-sharp_2.0] CE: 1.9612 | PPL: 7.11
+[glim40-sharp_2.0] B 18100/43946 | CE: 2.8054 | PPL: 16.53
+[glim40-sharp_2.0] B 18200/43946 | CE: 2.7773 | PPL: 16.08
+[glim40-sharp_2.0] B 18300/43946 | CE: 2.7969 | PPL: 16.39
+[glim40-sharp_2.0] B 18400/43946 | CE: 2.7956 | PPL: 16.37
+[glim40-sharp_2.0] B 18500/43946 | CE: 2.7928 | PPL: 16.33
+[glim40-sharp_2.0] B 18600/43946 | CE: 2.8028 | PPL: 16.49
+[glim40-sharp_2.0] B 18700/43946 | CE: 2.7937 | PPL: 16.34
+[glim40-sharp_2.0] B 18800/43946 | CE: 2.7829 | PPL: 16.17
+[glim40-sharp_2.0] B 18900/43946 | CE: 2.7849 | PPL: 16.20
+[glim40-sharp_2.0] B 19000/43946 | CE: 2.7999 | PPL: 16.44
+  [MiniVal-glim40-sharp_2.0] CE: 1.9628 | PPL: 7.12
+[glim40-sharp_2.0] B 19100/43946 | CE: 2.7728 | PPL: 16.00
+[glim40-sharp_2.0] B 19200/43946 | CE: 2.7750 | PPL: 16.04
+[glim40-sharp_2.0] B 19300/43946 | CE: 2.7677 | PPL: 15.92
+[glim40-sharp_2.0] B 19400/43946 | CE: 2.7799 | PPL: 16.12
+[glim40-sharp_2.0] B 19500/43946 | CE: 2.8020 | PPL: 16.48
+[glim40-sharp_2.0] B 19600/43946 | CE: 2.7905 | PPL: 16.29
+[glim40-sharp_2.0] B 19700/43946 | CE: 2.7856 | PPL: 16.21
+[glim40-sharp_2.0] B 19800/43946 | CE: 2.7883 | PPL: 16.25
+[glim40-sharp_2.0] B 19900/43946 | CE: 2.7674 | PPL: 15.92
+[glim40-sharp_2.0] B 20000/43946 | CE: 2.7770 | PPL: 16.07
+  [MiniVal-glim40-sharp_2.0] CE: 1.9615 | PPL: 7.11
+[glim40-sharp_2.0] B 20100/43946 | CE: 2.7616 | PPL: 15.83
+[glim40-sharp_2.0] B 20200/43946 | CE: 2.7864 | PPL: 16.22
+[glim40-sharp_2.0] B 20300/43946 | CE: 2.7802 | PPL: 16.12
+[glim40-sharp_2.0] B 20400/43946 | CE: 2.7907 | PPL: 16.29
+[glim40-sharp_2.0] B 20500/43946 | CE: 2.7729 | PPL: 16.00
+[glim40-sharp_2.0] B 20600/43946 | CE: 2.7917 | PPL: 16.31
+[glim40-sharp_2.0] B 20700/43946 | CE: 2.7856 | PPL: 16.21
+[glim40-sharp_2.0] B 20800/43946 | CE: 2.7759 | PPL: 16.05
+[glim40-sharp_2.0] B 20900/43946 | CE: 2.7739 | PPL: 16.02
+[glim40-sharp_2.0] B 21000/43946 | CE: 2.7629 | PPL: 15.85
+  [MiniVal-glim40-sharp_2.0] CE: 1.9515 | PPL: 7.04
+[glim40-sharp_2.0] B 21100/43946 | CE: 2.7946 | PPL: 16.36
+[glim40-sharp_2.0] B 21200/43946 | CE: 2.7572 | PPL: 15.76
+[glim40-sharp_2.0] B 21300/43946 | CE: 2.7698 | PPL: 15.96
+[glim40-sharp_2.0] B 21400/43946 | CE: 2.7721 | PPL: 15.99
+[glim40-sharp_2.0] B 21500/43946 | CE: 2.7711 | PPL: 15.98
+[glim40-sharp_2.0] B 21600/43946 | CE: 2.7957 | PPL: 16.37
+[glim40-sharp_2.0] B 21700/43946 | CE: 2.7876 | PPL: 16.24
+[glim40-sharp_2.0] B 21800/43946 | CE: 2.7769 | PPL: 16.07
+[glim40-sharp_2.0] B 21900/43946 | CE: 2.7780 | PPL: 16.09
+[glim40-sharp_2.0] B 22000/43946 | CE: 2.7755 | PPL: 16.05
+  [MiniVal-glim40-sharp_2.0] CE: 1.9496 | PPL: 7.03
+[glim40-sharp_2.0] B 22100/43946 | CE: 2.7777 | PPL: 16.08
+[glim40-sharp_2.0] B 22200/43946 | CE: 2.7715 | PPL: 15.98
+[glim40-sharp_2.0] B 22300/43946 | CE: 2.7764 | PPL: 16.06
+[glim40-sharp_2.0] B 22400/43946 | CE: 2.7895 | PPL: 16.27
+[glim40-sharp_2.0] B 22500/43946 | CE: 2.7582 | PPL: 15.77
+[glim40-sharp_2.0] B 22600/43946 | CE: 2.7840 | PPL: 16.18
+[glim40-sharp_2.0] B 22700/43946 | CE: 2.7690 | PPL: 15.94
+[glim40-sharp_2.0] B 22800/43946 | CE: 2.7631 | PPL: 15.85
+[glim40-sharp_2.0] B 22900/43946 | CE: 2.7733 | PPL: 16.01
+[glim40-sharp_2.0] B 23000/43946 | CE: 2.7778 | PPL: 16.08
+  [MiniVal-glim40-sharp_2.0] CE: 1.9370 | PPL: 6.94
+[glim40-sharp_2.0] B 23100/43946 | CE: 2.7608 | PPL: 15.81
+[glim40-sharp_2.0] B 23200/43946 | CE: 2.7647 | PPL: 15.87
+[glim40-sharp_2.0] B 23300/43946 | CE: 2.7857 | PPL: 16.21
+[glim40-sharp_2.0] B 23400/43946 | CE: 2.7545 | PPL: 15.71
+[glim40-sharp_2.0] B 23500/43946 | CE: 2.7680 | PPL: 15.93
+[glim40-sharp_2.0] B 23600/43946 | CE: 2.7656 | PPL: 15.89
+[glim40-sharp_2.0] B 23700/43946 | CE: 2.7616 | PPL: 15.82
+[glim40-sharp_2.0] B 23800/43946 | CE: 2.7648 | PPL: 15.88
+[glim40-sharp_2.0] B 23900/43946 | CE: 2.7756 | PPL: 16.05
+[glim40-sharp_2.0] B 24000/43946 | CE: 2.7687 | PPL: 15.94
+  [MiniVal-glim40-sharp_2.0] CE: 1.9365 | PPL: 6.93
+[glim40-sharp_2.0] B 24100/43946 | CE: 2.7899 | PPL: 16.28
+[glim40-sharp_2.0] B 24200/43946 | CE: 2.7565 | PPL: 15.74
+[glim40-sharp_2.0] B 24300/43946 | CE: 2.7593 | PPL: 15.79
+[glim40-sharp_2.0] B 24400/43946 | CE: 2.7660 | PPL: 15.90
+[glim40-sharp_2.0] B 24500/43946 | CE: 2.7845 | PPL: 16.19
+[glim40-sharp_2.0] B 24600/43946 | CE: 2.7639 | PPL: 15.86
+[glim40-sharp_2.0] B 24700/43946 | CE: 2.7493 | PPL: 15.63
+[glim40-sharp_2.0] B 24800/43946 | CE: 2.7752 | PPL: 16.04
+[glim40-sharp_2.0] B 24900/43946 | CE: 2.7417 | PPL: 15.51
+[glim40-sharp_2.0] B 25000/43946 | CE: 2.7628 | PPL: 15.84
+  [MiniVal-glim40-sharp_2.0] CE: 1.9408 | PPL: 6.96
+[glim40-sharp_2.0] B 25100/43946 | CE: 2.7475 | PPL: 15.60
+[glim40-sharp_2.0] B 25200/43946 | CE: 2.7692 | PPL: 15.95
+[glim40-sharp_2.0] B 25300/43946 | CE: 2.7663 | PPL: 15.90
+[glim40-sharp_2.0] B 25400/43946 | CE: 2.7683 | PPL: 15.93
+[glim40-sharp_2.0] B 25500/43946 | CE: 2.7662 | PPL: 15.90
+[glim40-sharp_2.0] B 25600/43946 | CE: 2.7651 | PPL: 15.88
+[glim40-sharp_2.0] B 25700/43946 | CE: 2.7686 | PPL: 15.94
+[glim40-sharp_2.0] B 25800/43946 | CE: 2.7715 | PPL: 15.98
+[glim40-sharp_2.0] B 25900/43946 | CE: 2.7560 | PPL: 15.74
+[glim40-sharp_2.0] B 26000/43946 | CE: 2.7519 | PPL: 15.67
+  [MiniVal-glim40-sharp_2.0] CE: 1.9442 | PPL: 6.99
+[glim40-sharp_2.0] B 26100/43946 | CE: 2.7762 | PPL: 16.06
+[glim40-sharp_2.0] B 26200/43946 | CE: 2.7418 | PPL: 15.52
+[glim40-sharp_2.0] B 26300/43946 | CE: 2.7624 | PPL: 15.84
+[glim40-sharp_2.0] B 26400/43946 | CE: 2.7555 | PPL: 15.73
+[glim40-sharp_2.0] B 26500/43946 | CE: 2.7614 | PPL: 15.82
+[glim40-sharp_2.0] B 26600/43946 | CE: 2.7495 | PPL: 15.64
+[glim40-sharp_2.0] B 26700/43946 | CE: 2.7744 | PPL: 16.03
+[glim40-sharp_2.0] B 26800/43946 | CE: 2.7760 | PPL: 16.05
+[glim40-sharp_2.0] B 26900/43946 | CE: 2.7695 | PPL: 15.95
+[glim40-sharp_2.0] B 27000/43946 | CE: 2.7544 | PPL: 15.71
+  [MiniVal-glim40-sharp_2.0] CE: 1.9346 | PPL: 6.92
+[glim40-sharp_2.0] B 27100/43946 | CE: 2.7561 | PPL: 15.74
+[glim40-sharp_2.0] B 27200/43946 | CE: 2.7594 | PPL: 15.79
+[glim40-sharp_2.0] B 27300/43946 | CE: 2.7621 | PPL: 15.83
+[glim40-sharp_2.0] B 27400/43946 | CE: 2.7489 | PPL: 15.63
+[glim40-sharp_2.0] B 27500/43946 | CE: 2.7539 | PPL: 15.70
+[glim40-sharp_2.0] B 27600/43946 | CE: 2.7568 | PPL: 15.75
+[glim40-sharp_2.0] B 27700/43946 | CE: 2.7627 | PPL: 15.84
+[glim40-sharp_2.0] B 27800/43946 | CE: 2.7709 | PPL: 15.97
+[glim40-sharp_2.0] B 27900/43946 | CE: 2.7532 | PPL: 15.69
+[glim40-sharp_2.0] B 28000/43946 | CE: 2.7529 | PPL: 15.69
+  [MiniVal-glim40-sharp_2.0] CE: 1.9311 | PPL: 6.90
+[glim40-sharp_2.0] B 28100/43946 | CE: 2.7713 | PPL: 15.98
+[glim40-sharp_2.0] B 28200/43946 | CE: 2.7520 | PPL: 15.67
+[glim40-sharp_2.0] B 28300/43946 | CE: 2.7555 | PPL: 15.73
+[glim40-sharp_2.0] B 28400/43946 | CE: 2.7451 | PPL: 15.57
+[glim40-sharp_2.0] B 28500/43946 | CE: 2.7628 | PPL: 15.84
+[glim40-sharp_2.0] B 28600/43946 | CE: 2.7470 | PPL: 15.60
+[glim40-sharp_2.0] B 28700/43946 | CE: 2.7361 | PPL: 15.43
+[glim40-sharp_2.0] B 28800/43946 | CE: 2.7514 | PPL: 15.66
+[glim40-sharp_2.0] B 28900/43946 | CE: 2.7755 | PPL: 16.05
+[glim40-sharp_2.0] B 29000/43946 | CE: 2.7528 | PPL: 15.69
+  [MiniVal-glim40-sharp_2.0] CE: 1.9318 | PPL: 6.90
+[glim40-sharp_2.0] B 29100/43946 | CE: 2.7444 | PPL: 15.55
+[glim40-sharp_2.0] B 29200/43946 | CE: 2.7638 | PPL: 15.86
+[glim40-sharp_2.0] B 29300/43946 | CE: 2.7578 | PPL: 15.76
+[glim40-sharp_2.0] B 29400/43946 | CE: 2.7634 | PPL: 15.85
+[glim40-sharp_2.0] B 29500/43946 | CE: 2.7438 | PPL: 15.55
+[glim40-sharp_2.0] B 29600/43946 | CE: 2.7532 | PPL: 15.69
+[glim40-sharp_2.0] B 29700/43946 | CE: 2.7535 | PPL: 15.70
+[glim40-sharp_2.0] B 29800/43946 | CE: 2.7396 | PPL: 15.48
+[glim40-sharp_2.0] B 29900/43946 | CE: 2.7534 | PPL: 15.70
+[glim40-sharp_2.0] B 30000/43946 | CE: 2.7425 | PPL: 15.53
+  [MiniVal-glim40-sharp_2.0] CE: 1.9229 | PPL: 6.84
+[glim40-sharp_2.0] B 30100/43946 | CE: 2.7427 | PPL: 15.53
+[glim40-sharp_2.0] B 30200/43946 | CE: 2.7470 | PPL: 15.60
+[glim40-sharp_2.0] B 30300/43946 | CE: 2.7487 | PPL: 15.62
+[glim40-sharp_2.0] B 30400/43946 | CE: 2.7494 | PPL: 15.63
+[glim40-sharp_2.0] B 30500/43946 | CE: 2.7472 | PPL: 15.60
+[glim40-sharp_2.0] B 30600/43946 | CE: 2.7408 | PPL: 15.50
+[glim40-sharp_2.0] B 30700/43946 | CE: 2.7552 | PPL: 15.72
+[glim40-sharp_2.0] B 30800/43946 | CE: 2.7408 | PPL: 15.50
+[glim40-sharp_2.0] B 30900/43946 | CE: 2.7635 | PPL: 15.85
+[glim40-sharp_2.0] B 31000/43946 | CE: 2.7482 | PPL: 15.61
+  [MiniVal-glim40-sharp_2.0] CE: 1.9361 | PPL: 6.93
+[glim40-sharp_2.0] B 31100/43946 | CE: 2.7590 | PPL: 15.78
+[glim40-sharp_2.0] B 31200/43946 | CE: 2.7576 | PPL: 15.76
+[glim40-sharp_2.0] B 31300/43946 | CE: 2.7471 | PPL: 15.60
+[glim40-sharp_2.0] B 31400/43946 | CE: 2.7357 | PPL: 15.42
+[glim40-sharp_2.0] B 31500/43946 | CE: 2.7545 | PPL: 15.71
+[glim40-sharp_2.0] B 31600/43946 | CE: 2.7370 | PPL: 15.44
+[glim40-sharp_2.0] B 31700/43946 | CE: 2.7648 | PPL: 15.88
+[glim40-sharp_2.0] B 31800/43946 | CE: 2.7418 | PPL: 15.51
+[glim40-sharp_2.0] B 31900/43946 | CE: 2.7595 | PPL: 15.79
+[glim40-sharp_2.0] B 32000/43946 | CE: 2.7545 | PPL: 15.71
+  [MiniVal-glim40-sharp_2.0] CE: 1.9124 | PPL: 6.77
+[glim40-sharp_2.0] B 32100/43946 | CE: 2.7433 | PPL: 15.54
+[glim40-sharp_2.0] B 32200/43946 | CE: 2.7421 | PPL: 15.52
+[glim40-sharp_2.0] B 32300/43946 | CE: 2.7368 | PPL: 15.44
+[glim40-sharp_2.0] B 32400/43946 | CE: 2.7498 | PPL: 15.64
+[glim40-sharp_2.0] B 32500/43946 | CE: 2.7340 | PPL: 15.40
+[glim40-sharp_2.0] B 32600/43946 | CE: 2.7584 | PPL: 15.77
+[glim40-sharp_2.0] B 32700/43946 | CE: 2.7445 | PPL: 15.56
+[glim40-sharp_2.0] B 32800/43946 | CE: 2.7464 | PPL: 15.59
+[glim40-sharp_2.0] B 32900/43946 | CE: 2.7317 | PPL: 15.36
+[glim40-sharp_2.0] B 33000/43946 | CE: 2.7387 | PPL: 15.47
+  [MiniVal-glim40-sharp_2.0] CE: 1.9115 | PPL: 6.76
+[glim40-sharp_2.0] B 33100/43946 | CE: 2.7685 | PPL: 15.94
+[glim40-sharp_2.0] B 33200/43946 | CE: 2.7473 | PPL: 15.60
+[glim40-sharp_2.0] B 33300/43946 | CE: 2.7518 | PPL: 15.67
+[glim40-sharp_2.0] B 33400/43946 | CE: 2.7543 | PPL: 15.71
+[glim40-sharp_2.0] B 33500/43946 | CE: 2.7271 | PPL: 15.29
+[glim40-sharp_2.0] B 33600/43946 | CE: 2.7462 | PPL: 15.58
+[glim40-sharp_2.0] B 33700/43946 | CE: 2.7299 | PPL: 15.33
+[glim40-sharp_2.0] B 33800/43946 | CE: 2.7472 | PPL: 15.60
+[glim40-sharp_2.0] B 33900/43946 | CE: 2.7483 | PPL: 15.62
+[glim40-sharp_2.0] B 34000/43946 | CE: 2.7335 | PPL: 15.39
+  [MiniVal-glim40-sharp_2.0] CE: 1.9215 | PPL: 6.83
+[glim40-sharp_2.0] B 34100/43946 | CE: 2.7533 | PPL: 15.69
+[glim40-sharp_2.0] B 34200/43946 | CE: 2.7235 | PPL: 15.23
+[glim40-sharp_2.0] B 34300/43946 | CE: 2.7422 | PPL: 15.52
+[glim40-sharp_2.0] B 34400/43946 | CE: 2.7552 | PPL: 15.72
+[glim40-sharp_2.0] B 34500/43946 | CE: 2.7486 | PPL: 15.62
+[glim40-sharp_2.0] B 34600/43946 | CE: 2.7455 | PPL: 15.57
+[glim40-sharp_2.0] B 34700/43946 | CE: 2.7522 | PPL: 15.68
+[glim40-sharp_2.0] B 34800/43946 | CE: 2.7307 | PPL: 15.34
+[glim40-sharp_2.0] B 34900/43946 | CE: 2.7444 | PPL: 15.56
+[glim40-sharp_2.0] B 35000/43946 | CE: 2.7385 | PPL: 15.46
+  [MiniVal-glim40-sharp_2.0] CE: 1.9099 | PPL: 6.75
+[glim40-sharp_2.0] B 35100/43946 | CE: 2.7321 | PPL: 15.37
+[glim40-sharp_2.0] B 35200/43946 | CE: 2.7480 | PPL: 15.61
+[glim40-sharp_2.0] B 35300/43946 | CE: 2.7477 | PPL: 15.61
+[glim40-sharp_2.0] B 35400/43946 | CE: 2.7367 | PPL: 15.44
+[glim40-sharp_2.0] B 35500/43946 | CE: 2.7434 | PPL: 15.54
+[glim40-sharp_2.0] B 35600/43946 | CE: 2.7513 | PPL: 15.66
+[glim40-sharp_2.0] B 35700/43946 | CE: 2.7237 | PPL: 15.24
+[glim40-sharp_2.0] B 35800/43946 | CE: 2.7376 | PPL: 15.45
+[glim40-sharp_2.0] B 35900/43946 | CE: 2.7377 | PPL: 15.45
+[glim40-sharp_2.0] B 36000/43946 | CE: 2.7424 | PPL: 15.52
+  [MiniVal-glim40-sharp_2.0] CE: 1.9230 | PPL: 6.84
+[glim40-sharp_2.0] B 36100/43946 | CE: 2.7402 | PPL: 15.49
+[glim40-sharp_2.0] B 36200/43946 | CE: 2.7469 | PPL: 15.59
+[glim40-sharp_2.0] B 36300/43946 | CE: 2.7445 | PPL: 15.56
+[glim40-sharp_2.0] B 36400/43946 | CE: 2.7561 | PPL: 15.74
+[glim40-sharp_2.0] B 36500/43946 | CE: 2.7338 | PPL: 15.39
+[glim40-sharp_2.0] B 36600/43946 | CE: 2.7385 | PPL: 15.46
+[glim40-sharp_2.0] B 36700/43946 | CE: 2.7491 | PPL: 15.63
+[glim40-sharp_2.0] B 36800/43946 | CE: 2.7466 | PPL: 15.59
+[glim40-sharp_2.0] B 36900/43946 | CE: 2.7376 | PPL: 15.45
+[glim40-sharp_2.0] B 37000/43946 | CE: 2.7315 | PPL: 15.36
+  [MiniVal-glim40-sharp_2.0] CE: 1.9067 | PPL: 6.73
+[glim40-sharp_2.0] B 37100/43946 | CE: 2.7328 | PPL: 15.38
+[glim40-sharp_2.0] B 37200/43946 | CE: 2.7350 | PPL: 15.41
+[glim40-sharp_2.0] B 37300/43946 | CE: 2.7404 | PPL: 15.49
+[glim40-sharp_2.0] B 37400/43946 | CE: 2.7296 | PPL: 15.33
+[glim40-sharp_2.0] B 37500/43946 | CE: 2.7313 | PPL: 15.35
+[glim40-sharp_2.0] B 37600/43946 | CE: 2.7527 | PPL: 15.69
+[glim40-sharp_2.0] B 37700/43946 | CE: 2.7363 | PPL: 15.43
+[glim40-sharp_2.0] B 37800/43946 | CE: 2.7328 | PPL: 15.38
+[glim40-sharp_2.0] B 37900/43946 | CE: 2.7401 | PPL: 15.49
+[glim40-sharp_2.0] B 38000/43946 | CE: 2.7374 | PPL: 15.45
+  [MiniVal-glim40-sharp_2.0] CE: 1.9187 | PPL: 6.81
+[glim40-sharp_2.0] B 38100/43946 | CE: 2.7352 | PPL: 15.41
+[glim40-sharp_2.0] B 38200/43946 | CE: 2.7491 | PPL: 15.63
+[glim40-sharp_2.0] B 38300/43946 | CE: 2.7483 | PPL: 15.62
+[glim40-sharp_2.0] B 38400/43946 | CE: 2.7431 | PPL: 15.54
+[glim40-sharp_2.0] B 38500/43946 | CE: 2.7278 | PPL: 15.30
+[glim40-sharp_2.0] B 38600/43946 | CE: 2.7332 | PPL: 15.38
+[glim40-sharp_2.0] B 38700/43946 | CE: 2.7388 | PPL: 15.47
+[glim40-sharp_2.0] B 38800/43946 | CE: 2.7390 | PPL: 15.47
+[glim40-sharp_2.0] B 38900/43946 | CE: 2.7312 | PPL: 15.35
+[glim40-sharp_2.0] B 39000/43946 | CE: 2.7312 | PPL: 15.35
+  [MiniVal-glim40-sharp_2.0] CE: 1.9181 | PPL: 6.81
+[glim40-sharp_2.0] B 39100/43946 | CE: 2.7271 | PPL: 15.29
+[glim40-sharp_2.0] B 39200/43946 | CE: 2.7501 | PPL: 15.64
+[glim40-sharp_2.0] B 39300/43946 | CE: 2.7417 | PPL: 15.51
+[glim40-sharp_2.0] B 39400/43946 | CE: 2.7331 | PPL: 15.38
+[glim40-sharp_2.0] B 39500/43946 | CE: 2.7357 | PPL: 15.42
+[glim40-sharp_2.0] B 39600/43946 | CE: 2.7300 | PPL: 15.33
+[glim40-sharp_2.0] B 39700/43946 | CE: 2.7155 | PPL: 15.11
+[glim40-sharp_2.0] B 39800/43946 | CE: 2.7475 | PPL: 15.60
+[glim40-sharp_2.0] B 39900/43946 | CE: 2.7428 | PPL: 15.53
+[glim40-sharp_2.0] B 40000/43946 | CE: 2.7503 | PPL: 15.65
+  [MiniVal-glim40-sharp_2.0] CE: 1.9055 | PPL: 6.72
+[glim40-sharp_2.0] B 40100/43946 | CE: 2.7328 | PPL: 15.38
+[glim40-sharp_2.0] B 40200/43946 | CE: 2.7380 | PPL: 15.46
+[glim40-sharp_2.0] B 40300/43946 | CE: 2.7300 | PPL: 15.33
+[glim40-sharp_2.0] B 40400/43946 | CE: 2.7318 | PPL: 15.36
+[glim40-sharp_2.0] B 40500/43946 | CE: 2.7250 | PPL: 15.26
+[glim40-sharp_2.0] B 40600/43946 | CE: 2.7229 | PPL: 15.22
+[glim40-sharp_2.0] B 40700/43946 | CE: 2.7458 | PPL: 15.58
+[glim40-sharp_2.0] B 40800/43946 | CE: 2.7414 | PPL: 15.51
+[glim40-sharp_2.0] B 40900/43946 | CE: 2.7311 | PPL: 15.35
+[glim40-sharp_2.0] B 41000/43946 | CE: 2.7278 | PPL: 15.30
+  [MiniVal-glim40-sharp_2.0] CE: 1.9122 | PPL: 6.77
+[glim40-sharp_2.0] B 41100/43946 | CE: 2.7574 | PPL: 15.76
+[glim40-sharp_2.0] B 41200/43946 | CE: 2.7320 | PPL: 15.36
+[glim40-sharp_2.0] B 41300/43946 | CE: 2.7375 | PPL: 15.45
+[glim40-sharp_2.0] B 41400/43946 | CE: 2.7441 | PPL: 15.55
+[glim40-sharp_2.0] B 41500/43946 | CE: 2.7344 | PPL: 15.40
+[glim40-sharp_2.0] B 41600/43946 | CE: 2.7450 | PPL: 15.56
+[glim40-sharp_2.0] B 41700/43946 | CE: 2.7379 | PPL: 15.46
+[glim40-sharp_2.0] B 41800/43946 | CE: 2.7374 | PPL: 15.45
+[glim40-sharp_2.0] B 41900/43946 | CE: 2.7427 | PPL: 15.53
+[glim40-sharp_2.0] B 42000/43946 | CE: 2.7430 | PPL: 15.53
+  [MiniVal-glim40-sharp_2.0] CE: 1.9129 | PPL: 6.77
+[glim40-sharp_2.0] B 42100/43946 | CE: 2.7544 | PPL: 15.71
+[glim40-sharp_2.0] B 42200/43946 | CE: 2.7376 | PPL: 15.45
+[glim40-sharp_2.0] B 42300/43946 | CE: 2.7298 | PPL: 15.33
+[glim40-sharp_2.0] B 42400/43946 | CE: 2.7475 | PPL: 15.60
+[glim40-sharp_2.0] B 42500/43946 | CE: 2.7366 | PPL: 15.43
+[glim40-sharp_2.0] B 42600/43946 | CE: 2.7426 | PPL: 15.53
+[glim40-sharp_2.0] B 42700/43946 | CE: 2.7381 | PPL: 15.46
+[glim40-sharp_2.0] B 42800/43946 | CE: 2.7263 | PPL: 15.28
+[glim40-sharp_2.0] B 42900/43946 | CE: 2.7333 | PPL: 15.38
+[glim40-sharp_2.0] B 43000/43946 | CE: 2.7248 | PPL: 15.25
+  [MiniVal-glim40-sharp_2.0] CE: 1.9136 | PPL: 6.78
+[glim40-sharp_2.0] B 43100/43946 | CE: 2.7314 | PPL: 15.35
+[glim40-sharp_2.0] B 43200/43946 | CE: 2.7509 | PPL: 15.66
+[glim40-sharp_2.0] B 43300/43946 | CE: 2.7433 | PPL: 15.54
+[glim40-sharp_2.0] B 43400/43946 | CE: 2.7267 | PPL: 15.28
+[glim40-sharp_2.0] B 43500/43946 | CE: 2.7450 | PPL: 15.57
+[glim40-sharp_2.0] B 43600/43946 | CE: 2.7247 | PPL: 15.25
+[glim40-sharp_2.0] B 43700/43946 | CE: 2.7487 | PPL: 15.62
+[glim40-sharp_2.0] B 43800/43946 | CE: 2.7634 | PPL: 15.85
+[glim40-sharp_2.0] B 43900/43946 | CE: 2.7357 | PPL: 15.42
+
+[RESULT-glim40-sharp_2.0] Train CE: 2.8180 (raw 2.0064) | Val CE: 1.9127 | Val PPL: 6.77 | BPC: 2.7595
+[DECAY-STATS] sharp_2.0/learned
+  L0: decay min=0.0129 med=0.2570 max=0.9990 | >0.9: 20.9% | >0.99: 15.4%
+  L1: decay min=0.0273 med=0.3006 max=0.9990 | >0.9: 22.9% | >0.99: 12.3%
+  L2: decay min=0.0180 med=0.4269 max=0.9990 | >0.9: 25.8% | >0.99: 13.1%
+  L3: decay min=0.0081 med=0.5724 max=0.9990 | >0.9: 27.7% | >0.99: 13.7%
+  L4: decay min=0.0052 med=0.6164 max=0.9990 | >0.9: 26.2% | >0.99: 17.6%
+  L5: decay min=0.0183 med=0.5491 max=0.9990 | >0.9: 25.4% | >0.99: 18.2%
+
+[NATIVE-glim40-sharp_2.0] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6372 | far_n=73 far=0.1133 | gap=0.5239
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.1391 (낮을수록 자신감)
+[DIST-PRED] front=2.0028 | mid=1.8677 | back=1.8563 | back-front=-0.1465 (음수 클수록 먼 문맥 활용)
+[SAVE-glim40-sharp_2.0] /content/drive/MyDrive/glim40_sharp_2.0_ep1.pt
+[RNG] glim40/sharp_2.0/generation: seed=2043
+
+============================================================
+[GEN-glim40-sharp_2.0] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=17.305 | a=1114588928.000 | b=1114590976.000
+[STATE] step=  1 | prev_x=14.122 | a=1113474048.000 | b=1113475968.000
+[STATE] step=  5 | prev_x=16.387 | a=1109027072.000 | b=1109031424.000
+[STATE] step= 10 | prev_x=15.118 | a=2699016704.000 | b=6563915264.000
+[STATE] step= 20 | prev_x=16.422 | a=141936558080.000 | b=165174050816.000
+[STATE] step= 50 | prev_x=16.130 | a=134238060544.000 | b=166912032768.000
+[STATE] step=100 | prev_x=15.318 | a=158730502144.000 | b=168928034816.000
+[RESCALE] '봄비가 내리는 저녁' hits=4 max_scale=3.671e+00
+봄비가 내리는 저녁 무렵 공항 입구에서 나는 소리가 들리는 듯한 사태를 예고했다.
+"선배님, 지금 도착하시는 겁니다."
+"아니, 비행기 요금은 안 내야겠네."
+"요금이 있었다면 나는 그 요금을 받을 수가 없었습니다."
+"그런 비행기 
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=14.417 | a=215424640.000 | b=282822784.000
+[STATE] step=  1 | prev_x=13.748 | a=215213568.000 | b=282574176.000
+[STATE] step=  5 | prev_x=14.468 | a=214676784.000 | b=281836864.000
+[STATE] step= 10 | prev_x=13.496 | a=214530864.000 | b=281733440.000
+[STATE] step= 20 | prev_x=16.998 | a=217513504.000 | b=295005696.000
+[STATE] step= 50 | prev_x=13.817 | a=246830272.000 | b=353270720.000
+[STATE] step=100 | prev_x=15.731 | a=3561373184.000 | b=2734192128.000
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이 눈가를 적셨다. 아래층의 남자는 누군가의 허리를 따라 올라갔다.
+그녀는 자신의 허벅지가 어떤 감정이었는지 모르는 채 마침내 허리를 펴고 앉았다. 그리고 마치 자신이 아내보다 못한 사람처럼 자신을 감싸 안는 것 같았
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=2 max_scale=1.069e+01
+오늘 아침에 일어나니 시작했다면, 무엇이 이렇게 힘들었겠는가. 나는 자기의 감정을 말로 표현하지 못하고 있는 사람에게 그 일을 설명하지 못했을 뿐이다.
+"내가 죽으면 내가 죽는다. 죽는다."
+"내가 죽으면 내 영혼은 죽는다. 죽지 않는
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=3 max_scale=1.094e+01
+엄마가 전화를 걸어왔다.
+"엄마, 오늘 아침 나도 모르게 자기가 사정하면서 엄마 곁을 떠났어. 그 여자친구가 정말 좋아하는 친구야. 엄마 아빠 정말 사실대로 말해."
+"엄마, 전화 줄게. 그렇지 않아도 기분이 좋아서 전화했었는데 전화 받
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=2 max_scale=1.048e+01
+한글은 세종대왕이 만든 것이다.
+그의 조선말은 조선인이 아닌 '일본인'의 글씨이다. 그는 일본인들의 일본어와 일본어를 우리말로 옮기려는 것이었다. 그러나 일본인은 하나의 한글로 자기 일본인의 조국을 세웠다.
+우리 민족은 조선 민족이 가진
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=8 max_scale=3.508e+00
+인공지능이란 컴퓨터가 사용하고자 하는 정보 전달망과 같은 것이다. 또한 컴퓨터는 인터넷에 의해 공짜로 정보를 얻을 수 있으며 인터넷의 가치를 높이기 위해 컴퓨터들이 소비하고자 하는 물질에 의해서 정보를 검색하여 정보를 제공받을 수 있다
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=3 max_scale=3.064e+00
+사랑한다는 말을 하지 못해 안타까워 했다.
+아내가 미국에서 온 것을 생각해 보니 사랑하는 아내와 아이는 같이 살자고 하였다. 부부가 있으니 집안일도 그렇고 그 집안 말을 안 들으면 마음이 안 가는 것이다. 어느 날 이웃집 아들이 이미 집에 
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=0 max_scale=1.000e+00
+눈물이 멈추지 않았다.
+아무리 생각해도 자신과의 약속을 지키려 하는 모습이 마음에 걸리는 모양이었다.
+그러나 이미 한 번 자신이 한 말은 아니었다. 그저 남의 말을 하기엔 너무 미안한 것이 아닐까 하는 생각이 들었다. 그 자신이 아직 
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=4 max_scale=3.632e+00
+서울의 새벽 지하철은 오후였다.
+강빈은 택시 안으로 들어가 버렸다.
+그에게서 전화가 걸려왔다. 전화기를 받은 민지가 전화를 걸었다.
+"이번에 출발하려고 왔어요. 지금 열리는 거예요."
+그녀가 지하철에서 내린 뒤 그녀의 가방을 열었다. 
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 살고 있었다. 그 소년은 그 소년에게 소년을 보내도록 하였다. 그리고 그 소년은 대신 소년을 돌봐 주면서 자신에게 부탁한 청년을 거침없이 자기 집으로 불러 주었다.
+그 말을 들은 소년은 다른 사람들에게 자신의 행동
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=5 max_scale=1.163e+01
+교육이 중요한 이유는 교육이 아니라 교육이 가능한 이유는 무엇인가? 교육은 우리가 살아가는 데 필요한 것을 포함한다.
+지식이 발달하기 위해서는 지식이 필요하며, 그 지식과 사용법이 필수적으로 요구된다. 우리는 지식을 습득한 사람의 삶을
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=4 max_scale=1.069e+01
+환경을 보호하기 위해서는 생산요소의 공급과 노동의 부담이 소요되므로 어느 한편 소비의 자율성이 매우 높아진다. 그런데 이러한 과정에서 생산요소의 생산요소 중 어느 것을 생산하려고 할 때 생산요소가 생산요소의 공급과 서비스의 공급을 증대시키
+
+[GEN-glim40-sharp_2.0] EP 1 완료!
+
+
+######################################################################
+# EXPERIMENT: mid_1.5 (decay_spread=True, nonhangul=True)
+######################################################################
+[RNG] glim40/mid_1.5/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=1.5
+[DECAY-STATS] mid_1.5/init
+  L0: decay min=0.0992 med=0.8073 max=0.9973 | >0.9: 40.6% | >0.99: 13.5%
+  L1: decay min=0.0992 med=0.8073 max=0.9973 | >0.9: 40.6% | >0.99: 13.5%
+  L2: decay min=0.0992 med=0.8073 max=0.9973 | >0.9: 40.6% | >0.99: 13.5%
+  L3: decay min=0.0992 med=0.8073 max=0.9973 | >0.9: 40.6% | >0.99: 13.5%
+  L4: decay min=0.0992 med=0.8073 max=0.9973 | >0.9: 40.6% | >0.99: 13.5%
+  L5: decay min=0.0992 med=0.8073 max=0.9973 | >0.9: 40.6% | >0.99: 13.5%
+[CONFIG] track=mid_1.5 | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[RNG] glim40/mid_1.5/train: seed=1043
+
+[START-glim40-mid_1.5]
+  Params: 20,259,329
+  Batches/EP: 43946
+[glim40-mid_1.5] B 0/43946 | CE: 8.1989 | PPL: 3637.05
+[glim40-mid_1.5] B 100/43946 | CE: 4.3757 | PPL: 79.50
+[glim40-mid_1.5] B 200/43946 | CE: 3.9524 | PPL: 52.06
+[glim40-mid_1.5] B 300/43946 | CE: 3.7369 | PPL: 41.97
+[glim40-mid_1.5] B 400/43946 | CE: 3.5853 | PPL: 36.06
+[glim40-mid_1.5] B 500/43946 | CE: 3.4615 | PPL: 31.86
+[glim40-mid_1.5] B 600/43946 | CE: 3.3643 | PPL: 28.91
+[glim40-mid_1.5] B 700/43946 | CE: 3.3209 | PPL: 27.69
+[glim40-mid_1.5] B 800/43946 | CE: 3.2823 | PPL: 26.64
+[glim40-mid_1.5] B 900/43946 | CE: 3.2319 | PPL: 25.33
+[glim40-mid_1.5] B 1000/43946 | CE: 3.2136 | PPL: 24.87
+  [MiniVal-glim40-mid_1.5] CE: 2.3719 | PPL: 10.72
+[glim40-mid_1.5] B 1100/43946 | CE: 3.1694 | PPL: 23.79
+[glim40-mid_1.5] B 1200/43946 | CE: 3.1548 | PPL: 23.45
+[glim40-mid_1.5] B 1300/43946 | CE: 3.1268 | PPL: 22.80
+[glim40-mid_1.5] B 1400/43946 | CE: 3.0997 | PPL: 22.19
+[glim40-mid_1.5] B 1500/43946 | CE: 3.0953 | PPL: 22.09
+[glim40-mid_1.5] B 1600/43946 | CE: 3.0593 | PPL: 21.31
+[glim40-mid_1.5] B 1700/43946 | CE: 3.0569 | PPL: 21.26
+[glim40-mid_1.5] B 1800/43946 | CE: 3.0509 | PPL: 21.13
+[glim40-mid_1.5] B 1900/43946 | CE: 3.0351 | PPL: 20.80
+[glim40-mid_1.5] B 2000/43946 | CE: 3.0275 | PPL: 20.64
+  [MiniVal-glim40-mid_1.5] CE: 2.1958 | PPL: 8.99
+[glim40-mid_1.5] B 2100/43946 | CE: 3.0288 | PPL: 20.67
+[glim40-mid_1.5] B 2200/43946 | CE: 3.0055 | PPL: 20.20
+[glim40-mid_1.5] B 2300/43946 | CE: 3.0126 | PPL: 20.34
+[glim40-mid_1.5] B 2400/43946 | CE: 2.9967 | PPL: 20.02
+[glim40-mid_1.5] B 2500/43946 | CE: 2.9752 | PPL: 19.59
+[glim40-mid_1.5] B 2600/43946 | CE: 2.9726 | PPL: 19.54
+[glim40-mid_1.5] B 2700/43946 | CE: 2.9835 | PPL: 19.76
+[glim40-mid_1.5] B 2800/43946 | CE: 2.9693 | PPL: 19.48
+[glim40-mid_1.5] B 2900/43946 | CE: 2.9470 | PPL: 19.05
+[glim40-mid_1.5] B 3000/43946 | CE: 2.9508 | PPL: 19.12
+  [MiniVal-glim40-mid_1.5] CE: 2.1308 | PPL: 8.42
+[glim40-mid_1.5] B 3100/43946 | CE: 2.9418 | PPL: 18.95
+[glim40-mid_1.5] B 3200/43946 | CE: 2.9500 | PPL: 19.11
+[glim40-mid_1.5] B 3300/43946 | CE: 2.9508 | PPL: 19.12
+[glim40-mid_1.5] B 3400/43946 | CE: 2.9402 | PPL: 18.92
+[glim40-mid_1.5] B 3500/43946 | CE: 2.9402 | PPL: 18.92
+[glim40-mid_1.5] B 3600/43946 | CE: 2.9354 | PPL: 18.83
+[glim40-mid_1.5] B 3700/43946 | CE: 2.9170 | PPL: 18.49
+[glim40-mid_1.5] B 3800/43946 | CE: 2.9205 | PPL: 18.55
+[glim40-mid_1.5] B 3900/43946 | CE: 2.9169 | PPL: 18.48
+[glim40-mid_1.5] B 4000/43946 | CE: 2.9296 | PPL: 18.72
+  [MiniVal-glim40-mid_1.5] CE: 2.0859 | PPL: 8.05
+[glim40-mid_1.5] B 4100/43946 | CE: 2.9084 | PPL: 18.33
+[glim40-mid_1.5] B 4200/43946 | CE: 2.9266 | PPL: 18.66
+[glim40-mid_1.5] B 4300/43946 | CE: 2.9109 | PPL: 18.37
+[glim40-mid_1.5] B 4400/43946 | CE: 2.9152 | PPL: 18.45
+[glim40-mid_1.5] B 4500/43946 | CE: 2.9077 | PPL: 18.31
+[glim40-mid_1.5] B 4600/43946 | CE: 2.9233 | PPL: 18.60
+[glim40-mid_1.5] B 4700/43946 | CE: 2.9115 | PPL: 18.39
+[glim40-mid_1.5] B 4800/43946 | CE: 2.9105 | PPL: 18.37
+[glim40-mid_1.5] B 4900/43946 | CE: 2.8977 | PPL: 18.13
+[glim40-mid_1.5] B 5000/43946 | CE: 2.8899 | PPL: 17.99
+  [MiniVal-glim40-mid_1.5] CE: 2.0689 | PPL: 7.92
+[glim40-mid_1.5] B 5100/43946 | CE: 2.9011 | PPL: 18.19
+[glim40-mid_1.5] B 5200/43946 | CE: 2.8920 | PPL: 18.03
+[glim40-mid_1.5] B 5300/43946 | CE: 2.8946 | PPL: 18.08
+[glim40-mid_1.5] B 5400/43946 | CE: 2.8863 | PPL: 17.93
+[glim40-mid_1.5] B 5500/43946 | CE: 2.8727 | PPL: 17.69
+[glim40-mid_1.5] B 5600/43946 | CE: 2.8962 | PPL: 18.11
+[glim40-mid_1.5] B 5700/43946 | CE: 2.8746 | PPL: 17.72
+[glim40-mid_1.5] B 5800/43946 | CE: 2.8794 | PPL: 17.80
+[glim40-mid_1.5] B 5900/43946 | CE: 2.8761 | PPL: 17.74
+[glim40-mid_1.5] B 6000/43946 | CE: 2.8689 | PPL: 17.62
+  [MiniVal-glim40-mid_1.5] CE: 2.0620 | PPL: 7.86
+[glim40-mid_1.5] B 6100/43946 | CE: 2.8708 | PPL: 17.65
+[glim40-mid_1.5] B 6200/43946 | CE: 2.8771 | PPL: 17.76
+[glim40-mid_1.5] B 6300/43946 | CE: 2.8699 | PPL: 17.63
+[glim40-mid_1.5] B 6400/43946 | CE: 2.8762 | PPL: 17.75
+[glim40-mid_1.5] B 6500/43946 | CE: 2.8908 | PPL: 18.01
+[glim40-mid_1.5] B 6600/43946 | CE: 2.8551 | PPL: 17.38
+[glim40-mid_1.5] B 6700/43946 | CE: 2.8483 | PPL: 17.26
+[glim40-mid_1.5] B 6800/43946 | CE: 2.8842 | PPL: 17.89
+[glim40-mid_1.5] B 6900/43946 | CE: 2.8731 | PPL: 17.69
+[glim40-mid_1.5] B 7000/43946 | CE: 2.8718 | PPL: 17.67
+  [MiniVal-glim40-mid_1.5] CE: 2.0413 | PPL: 7.70
+[glim40-mid_1.5] B 7100/43946 | CE: 2.8631 | PPL: 17.52
+[glim40-mid_1.5] B 7200/43946 | CE: 2.8527 | PPL: 17.33
+[glim40-mid_1.5] B 7300/43946 | CE: 2.8586 | PPL: 17.44
+[glim40-mid_1.5] B 7400/43946 | CE: 2.8639 | PPL: 17.53
+[glim40-mid_1.5] B 7500/43946 | CE: 2.8676 | PPL: 17.59
+[glim40-mid_1.5] B 7600/43946 | CE: 2.8597 | PPL: 17.46
+[glim40-mid_1.5] B 7700/43946 | CE: 2.8444 | PPL: 17.19
+[glim40-mid_1.5] B 7800/43946 | CE: 2.8435 | PPL: 17.18
+[glim40-mid_1.5] B 7900/43946 | CE: 2.8428 | PPL: 17.16
+[glim40-mid_1.5] B 8000/43946 | CE: 2.8600 | PPL: 17.46
+  [MiniVal-glim40-mid_1.5] CE: 2.0253 | PPL: 7.58
+[glim40-mid_1.5] B 8100/43946 | CE: 2.8614 | PPL: 17.49
+[glim40-mid_1.5] B 8200/43946 | CE: 2.8512 | PPL: 17.31
+[glim40-mid_1.5] B 8300/43946 | CE: 2.8409 | PPL: 17.13
+[glim40-mid_1.5] B 8400/43946 | CE: 2.8424 | PPL: 17.16
+[glim40-mid_1.5] B 8500/43946 | CE: 2.8621 | PPL: 17.50
+[glim40-mid_1.5] B 8600/43946 | CE: 2.8350 | PPL: 17.03
+[glim40-mid_1.5] B 8700/43946 | CE: 2.8548 | PPL: 17.37
+[glim40-mid_1.5] B 8800/43946 | CE: 2.8526 | PPL: 17.33
+[glim40-mid_1.5] B 8900/43946 | CE: 2.8397 | PPL: 17.11
+[glim40-mid_1.5] B 9000/43946 | CE: 2.8345 | PPL: 17.02
+  [MiniVal-glim40-mid_1.5] CE: 2.0107 | PPL: 7.47
+[glim40-mid_1.5] B 9100/43946 | CE: 2.8255 | PPL: 16.87
+[glim40-mid_1.5] B 9200/43946 | CE: 2.8330 | PPL: 17.00
+[glim40-mid_1.5] B 9300/43946 | CE: 2.8557 | PPL: 17.39
+[glim40-mid_1.5] B 9400/43946 | CE: 2.8450 | PPL: 17.20
+[glim40-mid_1.5] B 9500/43946 | CE: 2.8364 | PPL: 17.05
+[glim40-mid_1.5] B 9600/43946 | CE: 2.8302 | PPL: 16.95
+[glim40-mid_1.5] B 9700/43946 | CE: 2.8407 | PPL: 17.13
+[glim40-mid_1.5] B 9800/43946 | CE: 2.8306 | PPL: 16.96
+[glim40-mid_1.5] B 9900/43946 | CE: 2.8304 | PPL: 16.95
+[glim40-mid_1.5] B 10000/43946 | CE: 2.8256 | PPL: 16.87
+  [MiniVal-glim40-mid_1.5] CE: 1.9986 | PPL: 7.38
+[glim40-mid_1.5] B 10100/43946 | CE: 2.8205 | PPL: 16.79
+[glim40-mid_1.5] B 10200/43946 | CE: 2.8206 | PPL: 16.79
+[glim40-mid_1.5] B 10300/43946 | CE: 2.8159 | PPL: 16.71
+[glim40-mid_1.5] B 10400/43946 | CE: 2.8309 | PPL: 16.96
+[glim40-mid_1.5] B 10500/43946 | CE: 2.8164 | PPL: 16.72
+[glim40-mid_1.5] B 10600/43946 | CE: 2.8123 | PPL: 16.65
+[glim40-mid_1.5] B 10700/43946 | CE: 2.8345 | PPL: 17.02
+[glim40-mid_1.5] B 10800/43946 | CE: 2.8313 | PPL: 16.97
+[glim40-mid_1.5] B 10900/43946 | CE: 2.8139 | PPL: 16.68
+[glim40-mid_1.5] B 11000/43946 | CE: 2.8224 | PPL: 16.82
+  [MiniVal-glim40-mid_1.5] CE: 1.9839 | PPL: 7.27
+[glim40-mid_1.5] B 11100/43946 | CE: 2.8247 | PPL: 16.86
+[glim40-mid_1.5] B 11200/43946 | CE: 2.8158 | PPL: 16.71
+[glim40-mid_1.5] B 11300/43946 | CE: 2.8224 | PPL: 16.82
+[glim40-mid_1.5] B 11400/43946 | CE: 2.8335 | PPL: 17.00
+[glim40-mid_1.5] B 11500/43946 | CE: 2.8263 | PPL: 16.88
+[glim40-mid_1.5] B 11600/43946 | CE: 2.8294 | PPL: 16.93
+[glim40-mid_1.5] B 11700/43946 | CE: 2.8181 | PPL: 16.74
+[glim40-mid_1.5] B 11800/43946 | CE: 2.8511 | PPL: 17.31
+[glim40-mid_1.5] B 11900/43946 | CE: 2.8228 | PPL: 16.82
+[glim40-mid_1.5] B 12000/43946 | CE: 2.8179 | PPL: 16.74
+  [MiniVal-glim40-mid_1.5] CE: 1.9920 | PPL: 7.33
+[glim40-mid_1.5] B 12100/43946 | CE: 2.8231 | PPL: 16.83
+[glim40-mid_1.5] B 12200/43946 | CE: 2.8135 | PPL: 16.67
+[glim40-mid_1.5] B 12300/43946 | CE: 2.8232 | PPL: 16.83
+[glim40-mid_1.5] B 12400/43946 | CE: 2.8167 | PPL: 16.72
+[glim40-mid_1.5] B 12500/43946 | CE: 2.8207 | PPL: 16.79
+[glim40-mid_1.5] B 12600/43946 | CE: 2.8244 | PPL: 16.85
+[glim40-mid_1.5] B 12700/43946 | CE: 2.7971 | PPL: 16.40
+[glim40-mid_1.5] B 12800/43946 | CE: 2.8215 | PPL: 16.80
+[glim40-mid_1.5] B 12900/43946 | CE: 2.8079 | PPL: 16.57
+[glim40-mid_1.5] B 13000/43946 | CE: 2.8184 | PPL: 16.75
+  [MiniVal-glim40-mid_1.5] CE: 1.9910 | PPL: 7.32
+[glim40-mid_1.5] B 13100/43946 | CE: 2.8158 | PPL: 16.71
+[glim40-mid_1.5] B 13200/43946 | CE: 2.8076 | PPL: 16.57
+[glim40-mid_1.5] B 13300/43946 | CE: 2.8115 | PPL: 16.63
+[glim40-mid_1.5] B 13400/43946 | CE: 2.8064 | PPL: 16.55
+[glim40-mid_1.5] B 13500/43946 | CE: 2.8192 | PPL: 16.76
+[glim40-mid_1.5] B 13600/43946 | CE: 2.8166 | PPL: 16.72
+[glim40-mid_1.5] B 13700/43946 | CE: 2.8122 | PPL: 16.65
+[glim40-mid_1.5] B 13800/43946 | CE: 2.8010 | PPL: 16.46
+[glim40-mid_1.5] B 13900/43946 | CE: 2.8040 | PPL: 16.51
+[glim40-mid_1.5] B 14000/43946 | CE: 2.7966 | PPL: 16.39
+  [MiniVal-glim40-mid_1.5] CE: 1.9773 | PPL: 7.22
+[glim40-mid_1.5] B 14100/43946 | CE: 2.8030 | PPL: 16.49
+[glim40-mid_1.5] B 14200/43946 | CE: 2.8000 | PPL: 16.44
+[glim40-mid_1.5] B 14300/43946 | CE: 2.8058 | PPL: 16.54
+[glim40-mid_1.5] B 14400/43946 | CE: 2.8141 | PPL: 16.68
+[glim40-mid_1.5] B 14500/43946 | CE: 2.8059 | PPL: 16.54
+[glim40-mid_1.5] B 14600/43946 | CE: 2.8118 | PPL: 16.64
+[glim40-mid_1.5] B 14700/43946 | CE: 2.7906 | PPL: 16.29
+[glim40-mid_1.5] B 14800/43946 | CE: 2.7991 | PPL: 16.43
+[glim40-mid_1.5] B 14900/43946 | CE: 2.7901 | PPL: 16.28
+[glim40-mid_1.5] B 15000/43946 | CE: 2.8045 | PPL: 16.52
+  [MiniVal-glim40-mid_1.5] CE: 1.9659 | PPL: 7.14
+[glim40-mid_1.5] B 15100/43946 | CE: 2.7980 | PPL: 16.41
+[glim40-mid_1.5] B 15200/43946 | CE: 2.7937 | PPL: 16.34
+[glim40-mid_1.5] B 15300/43946 | CE: 2.8018 | PPL: 16.47
+[glim40-mid_1.5] B 15400/43946 | CE: 2.8013 | PPL: 16.47
+[glim40-mid_1.5] B 15500/43946 | CE: 2.7813 | PPL: 16.14
+[glim40-mid_1.5] B 15600/43946 | CE: 2.7976 | PPL: 16.41
+[glim40-mid_1.5] B 15700/43946 | CE: 2.8073 | PPL: 16.57
+[glim40-mid_1.5] B 15800/43946 | CE: 2.7914 | PPL: 16.30
+[glim40-mid_1.5] B 15900/43946 | CE: 2.7980 | PPL: 16.41
+[glim40-mid_1.5] B 16000/43946 | CE: 2.7822 | PPL: 16.15
+  [MiniVal-glim40-mid_1.5] CE: 1.9591 | PPL: 7.09
+[glim40-mid_1.5] B 16100/43946 | CE: 2.7985 | PPL: 16.42
+[glim40-mid_1.5] B 16200/43946 | CE: 2.7823 | PPL: 16.16
+[glim40-mid_1.5] B 16300/43946 | CE: 2.7863 | PPL: 16.22
+[glim40-mid_1.5] B 16400/43946 | CE: 2.7974 | PPL: 16.40
+[glim40-mid_1.5] B 16500/43946 | CE: 2.7724 | PPL: 16.00
+[glim40-mid_1.5] B 16600/43946 | CE: 2.8039 | PPL: 16.51
+[glim40-mid_1.5] B 16700/43946 | CE: 2.7901 | PPL: 16.28
+[glim40-mid_1.5] B 16800/43946 | CE: 2.7992 | PPL: 16.43
+[glim40-mid_1.5] B 16900/43946 | CE: 2.7972 | PPL: 16.40
+[glim40-mid_1.5] B 17000/43946 | CE: 2.7791 | PPL: 16.10
+  [MiniVal-glim40-mid_1.5] CE: 1.9603 | PPL: 7.10
+[glim40-mid_1.5] B 17100/43946 | CE: 2.7785 | PPL: 16.09
+[glim40-mid_1.5] B 17200/43946 | CE: 2.7887 | PPL: 16.26
+[glim40-mid_1.5] B 17300/43946 | CE: 2.7750 | PPL: 16.04
+[glim40-mid_1.5] B 17400/43946 | CE: 2.7762 | PPL: 16.06
+[glim40-mid_1.5] B 17500/43946 | CE: 2.7805 | PPL: 16.13
+[glim40-mid_1.5] B 17600/43946 | CE: 2.7853 | PPL: 16.20
+[glim40-mid_1.5] B 17700/43946 | CE: 2.7929 | PPL: 16.33
+[glim40-mid_1.5] B 17800/43946 | CE: 2.7900 | PPL: 16.28
+[glim40-mid_1.5] B 17900/43946 | CE: 2.7756 | PPL: 16.05
+[glim40-mid_1.5] B 18000/43946 | CE: 2.7779 | PPL: 16.09
+  [MiniVal-glim40-mid_1.5] CE: 1.9577 | PPL: 7.08
+[glim40-mid_1.5] B 18100/43946 | CE: 2.8041 | PPL: 16.51
+[glim40-mid_1.5] B 18200/43946 | CE: 2.7763 | PPL: 16.06
+[glim40-mid_1.5] B 18300/43946 | CE: 2.7953 | PPL: 16.37
+[glim40-mid_1.5] B 18400/43946 | CE: 2.7918 | PPL: 16.31
+[glim40-mid_1.5] B 18500/43946 | CE: 2.7923 | PPL: 16.32
+[glim40-mid_1.5] B 18600/43946 | CE: 2.8005 | PPL: 16.45
+[glim40-mid_1.5] B 18700/43946 | CE: 2.7902 | PPL: 16.28
+[glim40-mid_1.5] B 18800/43946 | CE: 2.7794 | PPL: 16.11
+[glim40-mid_1.5] B 18900/43946 | CE: 2.7852 | PPL: 16.20
+[glim40-mid_1.5] B 19000/43946 | CE: 2.7994 | PPL: 16.43
+  [MiniVal-glim40-mid_1.5] CE: 1.9592 | PPL: 7.09
+[glim40-mid_1.5] B 19100/43946 | CE: 2.7739 | PPL: 16.02
+[glim40-mid_1.5] B 19200/43946 | CE: 2.7712 | PPL: 15.98
+[glim40-mid_1.5] B 19300/43946 | CE: 2.7658 | PPL: 15.89
+[glim40-mid_1.5] B 19400/43946 | CE: 2.7809 | PPL: 16.13
+[glim40-mid_1.5] B 19500/43946 | CE: 2.7999 | PPL: 16.44
+[glim40-mid_1.5] B 19600/43946 | CE: 2.7890 | PPL: 16.27
+[glim40-mid_1.5] B 19700/43946 | CE: 2.7832 | PPL: 16.17
+[glim40-mid_1.5] B 19800/43946 | CE: 2.7860 | PPL: 16.22
+[glim40-mid_1.5] B 19900/43946 | CE: 2.7655 | PPL: 15.89
+[glim40-mid_1.5] B 20000/43946 | CE: 2.7738 | PPL: 16.02
+  [MiniVal-glim40-mid_1.5] CE: 1.9602 | PPL: 7.10
+[glim40-mid_1.5] B 20100/43946 | CE: 2.7594 | PPL: 15.79
+[glim40-mid_1.5] B 20200/43946 | CE: 2.7871 | PPL: 16.23
+[glim40-mid_1.5] B 20300/43946 | CE: 2.7779 | PPL: 16.09
+[glim40-mid_1.5] B 20400/43946 | CE: 2.7915 | PPL: 16.30
+[glim40-mid_1.5] B 20500/43946 | CE: 2.7684 | PPL: 15.93
+[glim40-mid_1.5] B 20600/43946 | CE: 2.7912 | PPL: 16.30
+[glim40-mid_1.5] B 20700/43946 | CE: 2.7852 | PPL: 16.20
+[glim40-mid_1.5] B 20800/43946 | CE: 2.7759 | PPL: 16.05
+[glim40-mid_1.5] B 20900/43946 | CE: 2.7724 | PPL: 16.00
+[glim40-mid_1.5] B 21000/43946 | CE: 2.7615 | PPL: 15.82
+  [MiniVal-glim40-mid_1.5] CE: 1.9501 | PPL: 7.03
+[glim40-mid_1.5] B 21100/43946 | CE: 2.7916 | PPL: 16.31
+[glim40-mid_1.5] B 21200/43946 | CE: 2.7563 | PPL: 15.74
+[glim40-mid_1.5] B 21300/43946 | CE: 2.7698 | PPL: 15.95
+[glim40-mid_1.5] B 21400/43946 | CE: 2.7740 | PPL: 16.02
+[glim40-mid_1.5] B 21500/43946 | CE: 2.7691 | PPL: 15.94
+[glim40-mid_1.5] B 21600/43946 | CE: 2.7919 | PPL: 16.31
+[glim40-mid_1.5] B 21700/43946 | CE: 2.7856 | PPL: 16.21
+[glim40-mid_1.5] B 21800/43946 | CE: 2.7747 | PPL: 16.03
+[glim40-mid_1.5] B 21900/43946 | CE: 2.7764 | PPL: 16.06
+[glim40-mid_1.5] B 22000/43946 | CE: 2.7755 | PPL: 16.05
+  [MiniVal-glim40-mid_1.5] CE: 1.9464 | PPL: 7.00
+[glim40-mid_1.5] B 22100/43946 | CE: 2.7753 | PPL: 16.04
+[glim40-mid_1.5] B 22200/43946 | CE: 2.7694 | PPL: 15.95
+[glim40-mid_1.5] B 22300/43946 | CE: 2.7756 | PPL: 16.05
+[glim40-mid_1.5] B 22400/43946 | CE: 2.7868 | PPL: 16.23
+[glim40-mid_1.5] B 22500/43946 | CE: 2.7554 | PPL: 15.73
+[glim40-mid_1.5] B 22600/43946 | CE: 2.7829 | PPL: 16.17
+[glim40-mid_1.5] B 22700/43946 | CE: 2.7663 | PPL: 15.90
+[glim40-mid_1.5] B 22800/43946 | CE: 2.7584 | PPL: 15.78
+[glim40-mid_1.5] B 22900/43946 | CE: 2.7715 | PPL: 15.98
+[glim40-mid_1.5] B 23000/43946 | CE: 2.7766 | PPL: 16.06
+  [MiniVal-glim40-mid_1.5] CE: 1.9349 | PPL: 6.92
+[glim40-mid_1.5] B 23100/43946 | CE: 2.7591 | PPL: 15.79
+[glim40-mid_1.5] B 23200/43946 | CE: 2.7654 | PPL: 15.88
+[glim40-mid_1.5] B 23300/43946 | CE: 2.7838 | PPL: 16.18
+[glim40-mid_1.5] B 23400/43946 | CE: 2.7520 | PPL: 15.67
+[glim40-mid_1.5] B 23500/43946 | CE: 2.7664 | PPL: 15.90
+[glim40-mid_1.5] B 23600/43946 | CE: 2.7639 | PPL: 15.86
+[glim40-mid_1.5] B 23700/43946 | CE: 2.7594 | PPL: 15.79
+[glim40-mid_1.5] B 23800/43946 | CE: 2.7643 | PPL: 15.87
+[glim40-mid_1.5] B 23900/43946 | CE: 2.7737 | PPL: 16.02
+[glim40-mid_1.5] B 24000/43946 | CE: 2.7645 | PPL: 15.87
+  [MiniVal-glim40-mid_1.5] CE: 1.9339 | PPL: 6.92
+[glim40-mid_1.5] B 24100/43946 | CE: 2.7885 | PPL: 16.26
+[glim40-mid_1.5] B 24200/43946 | CE: 2.7565 | PPL: 15.75
+[glim40-mid_1.5] B 24300/43946 | CE: 2.7578 | PPL: 15.76
+[glim40-mid_1.5] B 24400/43946 | CE: 2.7615 | PPL: 15.82
+[glim40-mid_1.5] B 24500/43946 | CE: 2.7816 | PPL: 16.14
+[glim40-mid_1.5] B 24600/43946 | CE: 2.7647 | PPL: 15.87
+[glim40-mid_1.5] B 24700/43946 | CE: 2.7470 | PPL: 15.60
+[glim40-mid_1.5] B 24800/43946 | CE: 2.7711 | PPL: 15.98
+[glim40-mid_1.5] B 24900/43946 | CE: 2.7401 | PPL: 15.49
+[glim40-mid_1.5] B 25000/43946 | CE: 2.7625 | PPL: 15.84
+  [MiniVal-glim40-mid_1.5] CE: 1.9365 | PPL: 6.93
+[glim40-mid_1.5] B 25100/43946 | CE: 2.7460 | PPL: 15.58
+[glim40-mid_1.5] B 25200/43946 | CE: 2.7665 | PPL: 15.90
+[glim40-mid_1.5] B 25300/43946 | CE: 2.7676 | PPL: 15.92
+[glim40-mid_1.5] B 25400/43946 | CE: 2.7665 | PPL: 15.90
+[glim40-mid_1.5] B 25500/43946 | CE: 2.7627 | PPL: 15.84
+[glim40-mid_1.5] B 25600/43946 | CE: 2.7613 | PPL: 15.82
+[glim40-mid_1.5] B 25700/43946 | CE: 2.7667 | PPL: 15.91
+[glim40-mid_1.5] B 25800/43946 | CE: 2.7732 | PPL: 16.01
+[glim40-mid_1.5] B 25900/43946 | CE: 2.7568 | PPL: 15.75
+[glim40-mid_1.5] B 26000/43946 | CE: 2.7517 | PPL: 15.67
+  [MiniVal-glim40-mid_1.5] CE: 1.9420 | PPL: 6.97
+[glim40-mid_1.5] B 26100/43946 | CE: 2.7733 | PPL: 16.01
+[glim40-mid_1.5] B 26200/43946 | CE: 2.7387 | PPL: 15.47
+[glim40-mid_1.5] B 26300/43946 | CE: 2.7602 | PPL: 15.80
+[glim40-mid_1.5] B 26400/43946 | CE: 2.7530 | PPL: 15.69
+[glim40-mid_1.5] B 26500/43946 | CE: 2.7599 | PPL: 15.80
+[glim40-mid_1.5] B 26600/43946 | CE: 2.7496 | PPL: 15.64
+[glim40-mid_1.5] B 26700/43946 | CE: 2.7731 | PPL: 16.01
+[glim40-mid_1.5] B 26800/43946 | CE: 2.7749 | PPL: 16.04
+[glim40-mid_1.5] B 26900/43946 | CE: 2.7670 | PPL: 15.91
+[glim40-mid_1.5] B 27000/43946 | CE: 2.7537 | PPL: 15.70
+  [MiniVal-glim40-mid_1.5] CE: 1.9311 | PPL: 6.90
+[glim40-mid_1.5] B 27100/43946 | CE: 2.7573 | PPL: 15.76
+[glim40-mid_1.5] B 27200/43946 | CE: 2.7583 | PPL: 15.77
+[glim40-mid_1.5] B 27300/43946 | CE: 2.7586 | PPL: 15.78
+[glim40-mid_1.5] B 27400/43946 | CE: 2.7467 | PPL: 15.59
+[glim40-mid_1.5] B 27500/43946 | CE: 2.7515 | PPL: 15.67
+[glim40-mid_1.5] B 27600/43946 | CE: 2.7538 | PPL: 15.70
+[glim40-mid_1.5] B 27700/43946 | CE: 2.7630 | PPL: 15.85
+[glim40-mid_1.5] B 27800/43946 | CE: 2.7694 | PPL: 15.95
+[glim40-mid_1.5] B 27900/43946 | CE: 2.7492 | PPL: 15.63
+[glim40-mid_1.5] B 28000/43946 | CE: 2.7496 | PPL: 15.64
+  [MiniVal-glim40-mid_1.5] CE: 1.9287 | PPL: 6.88
+[glim40-mid_1.5] B 28100/43946 | CE: 2.7682 | PPL: 15.93
+[glim40-mid_1.5] B 28200/43946 | CE: 2.7489 | PPL: 15.63
+[glim40-mid_1.5] B 28300/43946 | CE: 2.7526 | PPL: 15.68
+[glim40-mid_1.5] B 28400/43946 | CE: 2.7438 | PPL: 15.55
+[glim40-mid_1.5] B 28500/43946 | CE: 2.7618 | PPL: 15.83
+[glim40-mid_1.5] B 28600/43946 | CE: 2.7466 | PPL: 15.59
+[glim40-mid_1.5] B 28700/43946 | CE: 2.7331 | PPL: 15.38
+[glim40-mid_1.5] B 28800/43946 | CE: 2.7488 | PPL: 15.62
+[glim40-mid_1.5] B 28900/43946 | CE: 2.7730 | PPL: 16.01
+[glim40-mid_1.5] B 29000/43946 | CE: 2.7497 | PPL: 15.64
+  [MiniVal-glim40-mid_1.5] CE: 1.9275 | PPL: 6.87
+[glim40-mid_1.5] B 29100/43946 | CE: 2.7434 | PPL: 15.54
+[glim40-mid_1.5] B 29200/43946 | CE: 2.7633 | PPL: 15.85
+[glim40-mid_1.5] B 29300/43946 | CE: 2.7549 | PPL: 15.72
+[glim40-mid_1.5] B 29400/43946 | CE: 2.7618 | PPL: 15.83
+[glim40-mid_1.5] B 29500/43946 | CE: 2.7429 | PPL: 15.53
+[glim40-mid_1.5] B 29600/43946 | CE: 2.7524 | PPL: 15.68
+[glim40-mid_1.5] B 29700/43946 | CE: 2.7509 | PPL: 15.66
+[glim40-mid_1.5] B 29800/43946 | CE: 2.7388 | PPL: 15.47
+[glim40-mid_1.5] B 29900/43946 | CE: 2.7533 | PPL: 15.70
+[glim40-mid_1.5] B 30000/43946 | CE: 2.7398 | PPL: 15.48
+  [MiniVal-glim40-mid_1.5] CE: 1.9188 | PPL: 6.81
+[glim40-mid_1.5] B 30100/43946 | CE: 2.7412 | PPL: 15.51
+[glim40-mid_1.5] B 30200/43946 | CE: 2.7487 | PPL: 15.62
+[glim40-mid_1.5] B 30300/43946 | CE: 2.7458 | PPL: 15.58
+[glim40-mid_1.5] B 30400/43946 | CE: 2.7470 | PPL: 15.60
+[glim40-mid_1.5] B 30500/43946 | CE: 2.7467 | PPL: 15.59
+[glim40-mid_1.5] B 30600/43946 | CE: 2.7390 | PPL: 15.47
+[glim40-mid_1.5] B 30700/43946 | CE: 2.7537 | PPL: 15.70
+[glim40-mid_1.5] B 30800/43946 | CE: 2.7390 | PPL: 15.47
+[glim40-mid_1.5] B 30900/43946 | CE: 2.7594 | PPL: 15.79
+[glim40-mid_1.5] B 31000/43946 | CE: 2.7480 | PPL: 15.61
+  [MiniVal-glim40-mid_1.5] CE: 1.9329 | PPL: 6.91
+[glim40-mid_1.5] B 31100/43946 | CE: 2.7572 | PPL: 15.76
+[glim40-mid_1.5] B 31200/43946 | CE: 2.7574 | PPL: 15.76
+[glim40-mid_1.5] B 31300/43946 | CE: 2.7463 | PPL: 15.59
+[glim40-mid_1.5] B 31400/43946 | CE: 2.7330 | PPL: 15.38
+[glim40-mid_1.5] B 31500/43946 | CE: 2.7527 | PPL: 15.68
+[glim40-mid_1.5] B 31600/43946 | CE: 2.7341 | PPL: 15.40
+[glim40-mid_1.5] B 31700/43946 | CE: 2.7627 | PPL: 15.84
+[glim40-mid_1.5] B 31800/43946 | CE: 2.7398 | PPL: 15.48
+[glim40-mid_1.5] B 31900/43946 | CE: 2.7565 | PPL: 15.74
+[glim40-mid_1.5] B 32000/43946 | CE: 2.7525 | PPL: 15.68
+  [MiniVal-glim40-mid_1.5] CE: 1.9095 | PPL: 6.75
+[glim40-mid_1.5] B 32100/43946 | CE: 2.7436 | PPL: 15.54
+[glim40-mid_1.5] B 32200/43946 | CE: 2.7387 | PPL: 15.47
+[glim40-mid_1.5] B 32300/43946 | CE: 2.7345 | PPL: 15.40
+[glim40-mid_1.5] B 32400/43946 | CE: 2.7458 | PPL: 15.58
+[glim40-mid_1.5] B 32500/43946 | CE: 2.7340 | PPL: 15.39
+[glim40-mid_1.5] B 32600/43946 | CE: 2.7590 | PPL: 15.78
+[glim40-mid_1.5] B 32700/43946 | CE: 2.7403 | PPL: 15.49
+[glim40-mid_1.5] B 32800/43946 | CE: 2.7432 | PPL: 15.54
+[glim40-mid_1.5] B 32900/43946 | CE: 2.7311 | PPL: 15.35
+[glim40-mid_1.5] B 33000/43946 | CE: 2.7378 | PPL: 15.45
+  [MiniVal-glim40-mid_1.5] CE: 1.9094 | PPL: 6.75
+[glim40-mid_1.5] B 33100/43946 | CE: 2.7675 | PPL: 15.92
+[glim40-mid_1.5] B 33200/43946 | CE: 2.7455 | PPL: 15.57
+[glim40-mid_1.5] B 33300/43946 | CE: 2.7513 | PPL: 15.66
+[glim40-mid_1.5] B 33400/43946 | CE: 2.7511 | PPL: 15.66
+[glim40-mid_1.5] B 33500/43946 | CE: 2.7257 | PPL: 15.27
+[glim40-mid_1.5] B 33600/43946 | CE: 2.7448 | PPL: 15.56
+[glim40-mid_1.5] B 33700/43946 | CE: 2.7297 | PPL: 15.33
+[glim40-mid_1.5] B 33800/43946 | CE: 2.7448 | PPL: 15.56
+[glim40-mid_1.5] B 33900/43946 | CE: 2.7478 | PPL: 15.61
+[glim40-mid_1.5] B 34000/43946 | CE: 2.7336 | PPL: 15.39
+  [MiniVal-glim40-mid_1.5] CE: 1.9191 | PPL: 6.81
+[glim40-mid_1.5] B 34100/43946 | CE: 2.7494 | PPL: 15.63
+[glim40-mid_1.5] B 34200/43946 | CE: 2.7207 | PPL: 15.19
+[glim40-mid_1.5] B 34300/43946 | CE: 2.7397 | PPL: 15.48
+[glim40-mid_1.5] B 34400/43946 | CE: 2.7532 | PPL: 15.69
+[glim40-mid_1.5] B 34500/43946 | CE: 2.7450 | PPL: 15.56
+[glim40-mid_1.5] B 34600/43946 | CE: 2.7446 | PPL: 15.56
+[glim40-mid_1.5] B 34700/43946 | CE: 2.7487 | PPL: 15.62
+[glim40-mid_1.5] B 34800/43946 | CE: 2.7302 | PPL: 15.34
+[glim40-mid_1.5] B 34900/43946 | CE: 2.7444 | PPL: 15.56
+[glim40-mid_1.5] B 35000/43946 | CE: 2.7368 | PPL: 15.44
+  [MiniVal-glim40-mid_1.5] CE: 1.9068 | PPL: 6.73
+[glim40-mid_1.5] B 35100/43946 | CE: 2.7292 | PPL: 15.32
+[glim40-mid_1.5] B 35200/43946 | CE: 2.7469 | PPL: 15.59
+[glim40-mid_1.5] B 35300/43946 | CE: 2.7466 | PPL: 15.59
+[glim40-mid_1.5] B 35400/43946 | CE: 2.7323 | PPL: 15.37
+[glim40-mid_1.5] B 35500/43946 | CE: 2.7400 | PPL: 15.49
+[glim40-mid_1.5] B 35600/43946 | CE: 2.7490 | PPL: 15.63
+[glim40-mid_1.5] B 35700/43946 | CE: 2.7223 | PPL: 15.22
+[glim40-mid_1.5] B 35800/43946 | CE: 2.7348 | PPL: 15.41
+[glim40-mid_1.5] B 35900/43946 | CE: 2.7352 | PPL: 15.41
+[glim40-mid_1.5] B 36000/43946 | CE: 2.7403 | PPL: 15.49
+  [MiniVal-glim40-mid_1.5] CE: 1.9205 | PPL: 6.82
+[glim40-mid_1.5] B 36100/43946 | CE: 2.7389 | PPL: 15.47
+[glim40-mid_1.5] B 36200/43946 | CE: 2.7440 | PPL: 15.55
+[glim40-mid_1.5] B 36300/43946 | CE: 2.7454 | PPL: 15.57
+[glim40-mid_1.5] B 36400/43946 | CE: 2.7545 | PPL: 15.71
+[glim40-mid_1.5] B 36500/43946 | CE: 2.7333 | PPL: 15.38
+[glim40-mid_1.5] B 36600/43946 | CE: 2.7360 | PPL: 15.43
+[glim40-mid_1.5] B 36700/43946 | CE: 2.7495 | PPL: 15.64
+[glim40-mid_1.5] B 36800/43946 | CE: 2.7450 | PPL: 15.57
+[glim40-mid_1.5] B 36900/43946 | CE: 2.7352 | PPL: 15.41
+[glim40-mid_1.5] B 37000/43946 | CE: 2.7301 | PPL: 15.34
+  [MiniVal-glim40-mid_1.5] CE: 1.9037 | PPL: 6.71
+[glim40-mid_1.5] B 37100/43946 | CE: 2.7304 | PPL: 15.34
+[glim40-mid_1.5] B 37200/43946 | CE: 2.7349 | PPL: 15.41
+[glim40-mid_1.5] B 37300/43946 | CE: 2.7399 | PPL: 15.49
+[glim40-mid_1.5] B 37400/43946 | CE: 2.7287 | PPL: 15.31
+[glim40-mid_1.5] B 37500/43946 | CE: 2.7305 | PPL: 15.34
+[glim40-mid_1.5] B 37600/43946 | CE: 2.7519 | PPL: 15.67
+[glim40-mid_1.5] B 37700/43946 | CE: 2.7344 | PPL: 15.40
+[glim40-mid_1.5] B 37800/43946 | CE: 2.7322 | PPL: 15.37
+[glim40-mid_1.5] B 37900/43946 | CE: 2.7396 | PPL: 15.48
+[glim40-mid_1.5] B 38000/43946 | CE: 2.7341 | PPL: 15.40
+  [MiniVal-glim40-mid_1.5] CE: 1.9161 | PPL: 6.79
+[glim40-mid_1.5] B 38100/43946 | CE: 2.7361 | PPL: 15.43
+[glim40-mid_1.5] B 38200/43946 | CE: 2.7478 | PPL: 15.61
+[glim40-mid_1.5] B 38300/43946 | CE: 2.7432 | PPL: 15.54
+[glim40-mid_1.5] B 38400/43946 | CE: 2.7402 | PPL: 15.49
+[glim40-mid_1.5] B 38500/43946 | CE: 2.7256 | PPL: 15.27
+[glim40-mid_1.5] B 38600/43946 | CE: 2.7315 | PPL: 15.36
+[glim40-mid_1.5] B 38700/43946 | CE: 2.7360 | PPL: 15.43
+[glim40-mid_1.5] B 38800/43946 | CE: 2.7365 | PPL: 15.43
+[glim40-mid_1.5] B 38900/43946 | CE: 2.7297 | PPL: 15.33
+[glim40-mid_1.5] B 39000/43946 | CE: 2.7305 | PPL: 15.34
+  [MiniVal-glim40-mid_1.5] CE: 1.9163 | PPL: 6.80
+[glim40-mid_1.5] B 39100/43946 | CE: 2.7262 | PPL: 15.27
+[glim40-mid_1.5] B 39200/43946 | CE: 2.7479 | PPL: 15.61
+[glim40-mid_1.5] B 39300/43946 | CE: 2.7397 | PPL: 15.48
+[glim40-mid_1.5] B 39400/43946 | CE: 2.7313 | PPL: 15.35
+[glim40-mid_1.5] B 39500/43946 | CE: 2.7319 | PPL: 15.36
+[glim40-mid_1.5] B 39600/43946 | CE: 2.7281 | PPL: 15.30
+[glim40-mid_1.5] B 39700/43946 | CE: 2.7146 | PPL: 15.10
+[glim40-mid_1.5] B 39800/43946 | CE: 2.7442 | PPL: 15.55
+[glim40-mid_1.5] B 39900/43946 | CE: 2.7420 | PPL: 15.52
+[glim40-mid_1.5] B 40000/43946 | CE: 2.7494 | PPL: 15.63
+  [MiniVal-glim40-mid_1.5] CE: 1.9022 | PPL: 6.70
+[glim40-mid_1.5] B 40100/43946 | CE: 2.7316 | PPL: 15.36
+[glim40-mid_1.5] B 40200/43946 | CE: 2.7366 | PPL: 15.43
+[glim40-mid_1.5] B 40300/43946 | CE: 2.7283 | PPL: 15.31
+[glim40-mid_1.5] B 40400/43946 | CE: 2.7297 | PPL: 15.33
+[glim40-mid_1.5] B 40500/43946 | CE: 2.7231 | PPL: 15.23
+[glim40-mid_1.5] B 40600/43946 | CE: 2.7238 | PPL: 15.24
+[glim40-mid_1.5] B 40700/43946 | CE: 2.7458 | PPL: 15.58
+[glim40-mid_1.5] B 40800/43946 | CE: 2.7388 | PPL: 15.47
+[glim40-mid_1.5] B 40900/43946 | CE: 2.7278 | PPL: 15.30
+[glim40-mid_1.5] B 41000/43946 | CE: 2.7237 | PPL: 15.24
+  [MiniVal-glim40-mid_1.5] CE: 1.9091 | PPL: 6.75
+[glim40-mid_1.5] B 41100/43946 | CE: 2.7572 | PPL: 15.76
+[glim40-mid_1.5] B 41200/43946 | CE: 2.7307 | PPL: 15.34
+[glim40-mid_1.5] B 41300/43946 | CE: 2.7347 | PPL: 15.41
+[glim40-mid_1.5] B 41400/43946 | CE: 2.7429 | PPL: 15.53
+[glim40-mid_1.5] B 41500/43946 | CE: 2.7318 | PPL: 15.36
+[glim40-mid_1.5] B 41600/43946 | CE: 2.7401 | PPL: 15.49
+[glim40-mid_1.5] B 41700/43946 | CE: 2.7381 | PPL: 15.46
+[glim40-mid_1.5] B 41800/43946 | CE: 2.7350 | PPL: 15.41
+[glim40-mid_1.5] B 41900/43946 | CE: 2.7378 | PPL: 15.45
+[glim40-mid_1.5] B 42000/43946 | CE: 2.7396 | PPL: 15.48
+  [MiniVal-glim40-mid_1.5] CE: 1.9100 | PPL: 6.75
+[glim40-mid_1.5] B 42100/43946 | CE: 2.7506 | PPL: 15.65
+[glim40-mid_1.5] B 42200/43946 | CE: 2.7365 | PPL: 15.43
+[glim40-mid_1.5] B 42300/43946 | CE: 2.7285 | PPL: 15.31
+[glim40-mid_1.5] B 42400/43946 | CE: 2.7455 | PPL: 15.57
+[glim40-mid_1.5] B 42500/43946 | CE: 2.7364 | PPL: 15.43
+[glim40-mid_1.5] B 42600/43946 | CE: 2.7412 | PPL: 15.51
+[glim40-mid_1.5] B 42700/43946 | CE: 2.7338 | PPL: 15.39
+[glim40-mid_1.5] B 42800/43946 | CE: 2.7240 | PPL: 15.24
+[glim40-mid_1.5] B 42900/43946 | CE: 2.7333 | PPL: 15.38
+[glim40-mid_1.5] B 43000/43946 | CE: 2.7235 | PPL: 15.23
+  [MiniVal-glim40-mid_1.5] CE: 1.9099 | PPL: 6.75
+[glim40-mid_1.5] B 43100/43946 | CE: 2.7305 | PPL: 15.34
+[glim40-mid_1.5] B 43200/43946 | CE: 2.7465 | PPL: 15.59
+[glim40-mid_1.5] B 43300/43946 | CE: 2.7431 | PPL: 15.53
+[glim40-mid_1.5] B 43400/43946 | CE: 2.7267 | PPL: 15.28
+[glim40-mid_1.5] B 43500/43946 | CE: 2.7424 | PPL: 15.52
+[glim40-mid_1.5] B 43600/43946 | CE: 2.7259 | PPL: 15.27
+[glim40-mid_1.5] B 43700/43946 | CE: 2.7467 | PPL: 15.59
+[glim40-mid_1.5] B 43800/43946 | CE: 2.7622 | PPL: 15.84
+[glim40-mid_1.5] B 43900/43946 | CE: 2.7364 | PPL: 15.43
+
+[RESULT-glim40-mid_1.5] Train CE: 2.8168 (raw 2.0050) | Val CE: 1.9104 | Val PPL: 6.76 | BPC: 2.7561
+[DECAY-STATS] mid_1.5/learned
+  L0: decay min=0.0057 med=0.3187 max=0.9990 | >0.9: 24.2% | >0.99: 19.3%
+  L1: decay min=0.0200 med=0.3677 max=0.9990 | >0.9: 26.8% | >0.99: 15.8%
+  L2: decay min=0.0110 med=0.5308 max=0.9990 | >0.9: 29.5% | >0.99: 14.3%
+  L3: decay min=0.0060 med=0.6378 max=0.9990 | >0.9: 32.0% | >0.99: 18.4%
+  L4: decay min=0.0018 med=0.6803 max=0.9990 | >0.9: 30.1% | >0.99: 18.9%
+  L5: decay min=0.0161 med=0.6176 max=0.9990 | >0.9: 30.1% | >0.99: 22.9%
+
+[NATIVE-glim40-mid_1.5] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6390 | far_n=73 far=0.1113 | gap=0.5277
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.3193 (낮을수록 자신감)
+[DIST-PRED] front=2.0017 | mid=1.8661 | back=1.8523 | back-front=-0.1494 (음수 클수록 먼 문맥 활용)
+[SAVE-glim40-mid_1.5] /content/drive/MyDrive/glim40_mid_1.5_ep1.pt
+[RNG] glim40/mid_1.5/generation: seed=2043
+
+============================================================
+[GEN-glim40-mid_1.5] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=17.273 | a=727371.688 | b=2651228.750
+[STATE] step=  1 | prev_x=13.462 | a=713617.438 | b=2636249.250
+[STATE] step=  5 | prev_x=12.628 | a=683683.625 | b=2616296.000
+[STATE] step= 10 | prev_x=13.101 | a=1417023.250 | b=2646809.000
+[STATE] step= 20 | prev_x=15.897 | a=1381348.500 | b=3134187.500
+[STATE] step= 50 | prev_x=16.391 | a=33527310.000 | b=58149072.000
+[STATE] step=100 | prev_x=16.011 | a=102534080.000 | b=200596000.000
+[RESCALE] '봄비가 내리는 저녁' hits=0 max_scale=1.000e+00
+봄비가 내리는 저녁 무렵, 조명등, 동물들이 사람들 사이를 가득 메웠다. 하얀 눈들이 아름다운 밤하늘에 떨어져 하얀 하늘에서 번쩍거렸다. 그 별빛이 아래층 벽에서 가장 가까운 곳에 있는 장미꽃을 보았다.
+"그래, 난 하늘이 네 눈을 
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=14.426 | a=35912388.000 | b=57461104.000
+[STATE] step=  1 | prev_x=12.955 | a=35854360.000 | b=57544224.000
+[STATE] step=  5 | prev_x=16.427 | a=38088528.000 | b=64294216.000
+[STATE] step= 10 | prev_x=16.677 | a=37904472.000 | b=63975144.000
+[STATE] step= 20 | prev_x=16.460 | a=166001360896.000 | b=94661476352.000
+[STATE] step= 50 | prev_x=15.870 | a=161099038720.000 | b=91878350848.000
+[STATE] step=100 | prev_x=15.694 | a=153364119552.000 | b=87577427968.000
+[RESCALE] '창문에 맺힌 물방울이' hits=1 max_scale=1.130e+00
+창문에 맺힌 물방울이 눈이 되어 그 물방울을 따라 내려왔다. 그러나 물방울은 이미 풀어진 것이었다.
+그러나 나는 그 물방울이 다른 방향으로 떨어져 내리는지 알 수 없었다. 사과 위로 물방울이 떨어졌다.
+마침내 내가 그 물방울에 대해 물
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니 당신은 나에게 보내는 편지를 보내지 않을 것이다.
+내가 어떤 사람인지 당신은 분명 알 것입니다. 내가 보낼 편지에 관한 한 당신은 당신이 나에게 보내주는 편지를 받을 것입니다. 그러나 당신이 편지를 보냈기 때문에 
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=1 max_scale=4.213e+00
+엄마가 전화를 걸어왔다.
+"엄마, 오늘 아침 학교에 가려고 했는데, 나랑 같이 가려고 했어요?"
+"안 돼. 네가 날 데리고 가자고 했어. 그리고 난 엄청나게 힘들었던 거야. 너무 힘들었어."
+"그래, 오빠. 엄마가 너무 힘들었던 걸 엄마
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=1 max_scale=1.727e+00
+한글은 세종대왕이 만든 것이라고 할 수 있다.
+그는 이렇게 말하였다. 그는 지극히 보편적인 자연과학의 정치를 이해하고 탐구하는 능력과 교육을 중시하였다. 그러나 우리에게 중요한 것은 우리가 스스로 선택하는 자연과학이고, 자연과학의 세계이
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=0 max_scale=1.000e+00
+인공지능이란 컴퓨터가 지닌 고정된 특성을 보여주는 것이다. 컴퓨터는 인간의 이성을 넘어선 무한한 자극을 불러일으킨다. 이런 인공지능에 대한 이해는 인공지능이란 우리 주변에 흔히 있다.
+어떤 기술들에 대한 기술들은 어떤 기술적 특성들에 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해 그 마음을 비관할 수밖에 없었다.
+나는 그런 나를 보고 사랑하는 줄 알았고, 내가 사랑하는 사람을 바라보았듯이, 그리고 어떤 일이 일어나든 내가 당연히 다른 사람과 일어나지 않는다는 사실을 알게 되었다. 아무리 가
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=2 max_scale=4.200e+00
+눈물이 멈추지 않았다.
+아이는 아지랑이를 떨었다. 아이지는 자신이 울고 있다는 것을 깨달았다. 아지랑이 같은 것이 너무나 컸다. 아지랑이에 불이 붙었다.
+아지랑이가 터졌다. 아지랑이가 사라지고 없었다. 너무 갑작스럽게 아지랑이가 생겼다
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=0 max_scale=1.000e+00
+서울의 새벽 지하철은 거의 전부 거대한 곳이었다. 가게 안에서는 우산 바닥에 무엇인가 하나 보이지 않는 곳에서 차 문을 열어주는 사람이 있었다. 그녀는 차가 멈춰서자 전신을 부풀리듯 움직였다. 그녀가 손님이 되어 있다는 것을 알고 있는
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 있었다. 그 소년은 아버지 고보에게 다윗과 아버지가 있었다고 말했다. 그 소년은 보통 소년이었다. 그가 그를 어떻게 생각하는지 알아듣지 못해서 그는 자기 아버지를 괴롭히곤 했다.
+아버지는 소년을 만나기 위해 다윗과
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=0 max_scale=1.000e+00
+교육이 중요한 이유는 그 교육의 성과에 대한 전망이 미흡하기 때문이다. 교육학 연구는 교육의 목표를 달성하는 데 있어 상당히 중요한 요인이지만, 교육 현장에서 문제가 되는 학교는 다양한 방법을 통해 학생들에게 자신의 학습에 대한 자신감
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 반드시 수천 년 동안 지속되어야만 한다. 수많은 대학 교수가 사람들의 불만을 토로하고 그에 대한 대응책을 찾아내어 그것을 이용하기 위한 여러 다양한 교수들을 활용하는 것은 매우 효과적인 도전이다. 이 때문에 교육 
+
+[GEN-glim40-mid_1.5] EP 1 완료!
+
+
+######################################################################
+# EXPERIMENT: flat_1.0 (decay_spread=True, nonhangul=True)
+######################################################################
+[RNG] glim40/flat_1.0/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=1.0
+[DECAY-STATS] flat_1.0/init
+  L0: decay min=0.0992 med=0.9235 max=0.9973 | >0.9: 54.3% | >0.99: 19.5%
+  L1: decay min=0.0992 med=0.9235 max=0.9973 | >0.9: 54.3% | >0.99: 19.5%
+  L2: decay min=0.0992 med=0.9235 max=0.9973 | >0.9: 54.3% | >0.99: 19.5%
+  L3: decay min=0.0992 med=0.9235 max=0.9973 | >0.9: 54.3% | >0.99: 19.5%
+  L4: decay min=0.0992 med=0.9235 max=0.9973 | >0.9: 54.3% | >0.99: 19.5%
+  L5: decay min=0.0992 med=0.9235 max=0.9973 | >0.9: 54.3% | >0.99: 19.5%
+[CONFIG] track=flat_1.0 | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[RNG] glim40/flat_1.0/train: seed=1043
+
+[START-glim40-flat_1.0]
+  Params: 20,259,329
+  Batches/EP: 43946
+[glim40-flat_1.0] B 0/43946 | CE: 8.1994 | PPL: 3638.67
+[glim40-flat_1.0] B 100/43946 | CE: 4.3860 | PPL: 80.32
+[glim40-flat_1.0] B 200/43946 | CE: 3.9524 | PPL: 52.06
+[glim40-flat_1.0] B 300/43946 | CE: 3.7342 | PPL: 41.85
+[glim40-flat_1.0] B 400/43946 | CE: 3.5682 | PPL: 35.45
+[glim40-flat_1.0] B 500/43946 | CE: 3.4686 | PPL: 32.09
+[glim40-flat_1.0] B 600/43946 | CE: 3.3692 | PPL: 29.06
+[glim40-flat_1.0] B 700/43946 | CE: 3.3270 | PPL: 27.85
+[glim40-flat_1.0] B 800/43946 | CE: 3.2905 | PPL: 26.86
+[glim40-flat_1.0] B 900/43946 | CE: 3.2388 | PPL: 25.50
+[glim40-flat_1.0] B 1000/43946 | CE: 3.2198 | PPL: 25.02
+  [MiniVal-glim40-flat_1.0] CE: 2.3778 | PPL: 10.78
+[glim40-flat_1.0] B 1100/43946 | CE: 3.1724 | PPL: 23.86
+[glim40-flat_1.0] B 1200/43946 | CE: 3.1601 | PPL: 23.57
+[glim40-flat_1.0] B 1300/43946 | CE: 3.1306 | PPL: 22.89
+[glim40-flat_1.0] B 1400/43946 | CE: 3.1040 | PPL: 22.29
+[glim40-flat_1.0] B 1500/43946 | CE: 3.1002 | PPL: 22.20
+[glim40-flat_1.0] B 1600/43946 | CE: 3.0628 | PPL: 21.39
+[glim40-flat_1.0] B 1700/43946 | CE: 3.0597 | PPL: 21.32
+[glim40-flat_1.0] B 1800/43946 | CE: 3.0548 | PPL: 21.22
+[glim40-flat_1.0] B 1900/43946 | CE: 3.0382 | PPL: 20.87
+[glim40-flat_1.0] B 2000/43946 | CE: 3.0304 | PPL: 20.70
+  [MiniVal-glim40-flat_1.0] CE: 2.1974 | PPL: 9.00
+[glim40-flat_1.0] B 2100/43946 | CE: 3.0302 | PPL: 20.70
+[glim40-flat_1.0] B 2200/43946 | CE: 3.0081 | PPL: 20.25
+[glim40-flat_1.0] B 2300/43946 | CE: 3.0142 | PPL: 20.37
+[glim40-flat_1.0] B 2400/43946 | CE: 2.9964 | PPL: 20.01
+[glim40-flat_1.0] B 2500/43946 | CE: 2.9792 | PPL: 19.67
+[glim40-flat_1.0] B 2600/43946 | CE: 2.9764 | PPL: 19.62
+[glim40-flat_1.0] B 2700/43946 | CE: 2.9857 | PPL: 19.80
+[glim40-flat_1.0] B 2800/43946 | CE: 2.9703 | PPL: 19.50
+[glim40-flat_1.0] B 2900/43946 | CE: 2.9490 | PPL: 19.09
+[glim40-flat_1.0] B 3000/43946 | CE: 2.9507 | PPL: 19.12
+  [MiniVal-glim40-flat_1.0] CE: 2.1329 | PPL: 8.44
+[glim40-flat_1.0] B 3100/43946 | CE: 2.9457 | PPL: 19.02
+[glim40-flat_1.0] B 3200/43946 | CE: 2.9502 | PPL: 19.11
+[glim40-flat_1.0] B 3300/43946 | CE: 2.9522 | PPL: 19.15
+[glim40-flat_1.0] B 3400/43946 | CE: 2.9378 | PPL: 18.87
+[glim40-flat_1.0] B 3500/43946 | CE: 2.9395 | PPL: 18.91
+[glim40-flat_1.0] B 3600/43946 | CE: 2.9343 | PPL: 18.81
+[glim40-flat_1.0] B 3700/43946 | CE: 2.9186 | PPL: 18.52
+[glim40-flat_1.0] B 3800/43946 | CE: 2.9208 | PPL: 18.56
+[glim40-flat_1.0] B 3900/43946 | CE: 2.9197 | PPL: 18.53
+[glim40-flat_1.0] B 4000/43946 | CE: 2.9308 | PPL: 18.74
+  [MiniVal-glim40-flat_1.0] CE: 2.0878 | PPL: 8.07
+[glim40-flat_1.0] B 4100/43946 | CE: 2.9088 | PPL: 18.34
+[glim40-flat_1.0] B 4200/43946 | CE: 2.9259 | PPL: 18.65
+[glim40-flat_1.0] B 4300/43946 | CE: 2.9106 | PPL: 18.37
+[glim40-flat_1.0] B 4400/43946 | CE: 2.9212 | PPL: 18.56
+[glim40-flat_1.0] B 4500/43946 | CE: 2.9096 | PPL: 18.35
+[glim40-flat_1.0] B 4600/43946 | CE: 2.9255 | PPL: 18.64
+[glim40-flat_1.0] B 4700/43946 | CE: 2.9137 | PPL: 18.42
+[glim40-flat_1.0] B 4800/43946 | CE: 2.9077 | PPL: 18.32
+[glim40-flat_1.0] B 4900/43946 | CE: 2.8964 | PPL: 18.11
+[glim40-flat_1.0] B 5000/43946 | CE: 2.8889 | PPL: 17.97
+  [MiniVal-glim40-flat_1.0] CE: 2.0689 | PPL: 7.92
+[glim40-flat_1.0] B 5100/43946 | CE: 2.9016 | PPL: 18.20
+[glim40-flat_1.0] B 5200/43946 | CE: 2.8930 | PPL: 18.05
+[glim40-flat_1.0] B 5300/43946 | CE: 2.8922 | PPL: 18.03
+[glim40-flat_1.0] B 5400/43946 | CE: 2.8856 | PPL: 17.91
+[glim40-flat_1.0] B 5500/43946 | CE: 2.8698 | PPL: 17.63
+[glim40-flat_1.0] B 5600/43946 | CE: 2.8986 | PPL: 18.15
+[glim40-flat_1.0] B 5700/43946 | CE: 2.8780 | PPL: 17.78
+[glim40-flat_1.0] B 5800/43946 | CE: 2.8804 | PPL: 17.82
+[glim40-flat_1.0] B 5900/43946 | CE: 2.8757 | PPL: 17.74
+[glim40-flat_1.0] B 6000/43946 | CE: 2.8694 | PPL: 17.63
+  [MiniVal-glim40-flat_1.0] CE: 2.0610 | PPL: 7.85
+[glim40-flat_1.0] B 6100/43946 | CE: 2.8721 | PPL: 17.67
+[glim40-flat_1.0] B 6200/43946 | CE: 2.8778 | PPL: 17.78
+[glim40-flat_1.0] B 6300/43946 | CE: 2.8689 | PPL: 17.62
+[glim40-flat_1.0] B 6400/43946 | CE: 2.8746 | PPL: 17.72
+[glim40-flat_1.0] B 6500/43946 | CE: 2.8885 | PPL: 17.97
+[glim40-flat_1.0] B 6600/43946 | CE: 2.8554 | PPL: 17.38
+[glim40-flat_1.0] B 6700/43946 | CE: 2.8499 | PPL: 17.29
+[glim40-flat_1.0] B 6800/43946 | CE: 2.8835 | PPL: 17.88
+[glim40-flat_1.0] B 6900/43946 | CE: 2.8719 | PPL: 17.67
+[glim40-flat_1.0] B 7000/43946 | CE: 2.8730 | PPL: 17.69
+  [MiniVal-glim40-flat_1.0] CE: 2.0393 | PPL: 7.69
+[glim40-flat_1.0] B 7100/43946 | CE: 2.8643 | PPL: 17.54
+[glim40-flat_1.0] B 7200/43946 | CE: 2.8531 | PPL: 17.34
+[glim40-flat_1.0] B 7300/43946 | CE: 2.8589 | PPL: 17.44
+[glim40-flat_1.0] B 7400/43946 | CE: 2.8619 | PPL: 17.50
+[glim40-flat_1.0] B 7500/43946 | CE: 2.8659 | PPL: 17.56
+[glim40-flat_1.0] B 7600/43946 | CE: 2.8589 | PPL: 17.44
+[glim40-flat_1.0] B 7700/43946 | CE: 2.8469 | PPL: 17.23
+[glim40-flat_1.0] B 7800/43946 | CE: 2.8448 | PPL: 17.20
+[glim40-flat_1.0] B 7900/43946 | CE: 2.8445 | PPL: 17.19
+[glim40-flat_1.0] B 8000/43946 | CE: 2.8619 | PPL: 17.50
+  [MiniVal-glim40-flat_1.0] CE: 2.0242 | PPL: 7.57
+[glim40-flat_1.0] B 8100/43946 | CE: 2.8608 | PPL: 17.47
+[glim40-flat_1.0] B 8200/43946 | CE: 2.8503 | PPL: 17.29
+[glim40-flat_1.0] B 8300/43946 | CE: 2.8406 | PPL: 17.13
+[glim40-flat_1.0] B 8400/43946 | CE: 2.8438 | PPL: 17.18
+[glim40-flat_1.0] B 8500/43946 | CE: 2.8620 | PPL: 17.50
+[glim40-flat_1.0] B 8600/43946 | CE: 2.8320 | PPL: 16.98
+[glim40-flat_1.0] B 8700/43946 | CE: 2.8541 | PPL: 17.36
+[glim40-flat_1.0] B 8800/43946 | CE: 2.8537 | PPL: 17.35
+[glim40-flat_1.0] B 8900/43946 | CE: 2.8385 | PPL: 17.09
+[glim40-flat_1.0] B 9000/43946 | CE: 2.8336 | PPL: 17.01
+  [MiniVal-glim40-flat_1.0] CE: 2.0083 | PPL: 7.45
+[glim40-flat_1.0] B 9100/43946 | CE: 2.8236 | PPL: 16.84
+[glim40-flat_1.0] B 9200/43946 | CE: 2.8334 | PPL: 17.00
+[glim40-flat_1.0] B 9300/43946 | CE: 2.8580 | PPL: 17.43
+[glim40-flat_1.0] B 9400/43946 | CE: 2.8428 | PPL: 17.16
+[glim40-flat_1.0] B 9500/43946 | CE: 2.8362 | PPL: 17.05
+[glim40-flat_1.0] B 9600/43946 | CE: 2.8303 | PPL: 16.95
+[glim40-flat_1.0] B 9700/43946 | CE: 2.8396 | PPL: 17.11
+[glim40-flat_1.0] B 9800/43946 | CE: 2.8303 | PPL: 16.95
+[glim40-flat_1.0] B 9900/43946 | CE: 2.8277 | PPL: 16.91
+[glim40-flat_1.0] B 10000/43946 | CE: 2.8258 | PPL: 16.87
+  [MiniVal-glim40-flat_1.0] CE: 1.9959 | PPL: 7.36
+[glim40-flat_1.0] B 10100/43946 | CE: 2.8204 | PPL: 16.78
+[glim40-flat_1.0] B 10200/43946 | CE: 2.8207 | PPL: 16.79
+[glim40-flat_1.0] B 10300/43946 | CE: 2.8154 | PPL: 16.70
+[glim40-flat_1.0] B 10400/43946 | CE: 2.8312 | PPL: 16.97
+[glim40-flat_1.0] B 10500/43946 | CE: 2.8173 | PPL: 16.73
+[glim40-flat_1.0] B 10600/43946 | CE: 2.8121 | PPL: 16.64
+[glim40-flat_1.0] B 10700/43946 | CE: 2.8342 | PPL: 17.02
+[glim40-flat_1.0] B 10800/43946 | CE: 2.8321 | PPL: 16.98
+[glim40-flat_1.0] B 10900/43946 | CE: 2.8113 | PPL: 16.63
+[glim40-flat_1.0] B 11000/43946 | CE: 2.8220 | PPL: 16.81
+  [MiniVal-glim40-flat_1.0] CE: 1.9831 | PPL: 7.27
+[glim40-flat_1.0] B 11100/43946 | CE: 2.8245 | PPL: 16.85
+[glim40-flat_1.0] B 11200/43946 | CE: 2.8174 | PPL: 16.73
+[glim40-flat_1.0] B 11300/43946 | CE: 2.8219 | PPL: 16.81
+[glim40-flat_1.0] B 11400/43946 | CE: 2.8330 | PPL: 17.00
+[glim40-flat_1.0] B 11500/43946 | CE: 2.8280 | PPL: 16.91
+[glim40-flat_1.0] B 11600/43946 | CE: 2.8305 | PPL: 16.95
+[glim40-flat_1.0] B 11700/43946 | CE: 2.8188 | PPL: 16.76
+[glim40-flat_1.0] B 11800/43946 | CE: 2.8476 | PPL: 17.25
+[glim40-flat_1.0] B 11900/43946 | CE: 2.8229 | PPL: 16.82
+[glim40-flat_1.0] B 12000/43946 | CE: 2.8171 | PPL: 16.73
+  [MiniVal-glim40-flat_1.0] CE: 1.9897 | PPL: 7.31
+[glim40-flat_1.0] B 12100/43946 | CE: 2.8236 | PPL: 16.84
+[glim40-flat_1.0] B 12200/43946 | CE: 2.8144 | PPL: 16.68
+[glim40-flat_1.0] B 12300/43946 | CE: 2.8201 | PPL: 16.78
+[glim40-flat_1.0] B 12400/43946 | CE: 2.8179 | PPL: 16.74
+[glim40-flat_1.0] B 12500/43946 | CE: 2.8199 | PPL: 16.78
+[glim40-flat_1.0] B 12600/43946 | CE: 2.8270 | PPL: 16.90
+[glim40-flat_1.0] B 12700/43946 | CE: 2.7974 | PPL: 16.40
+[glim40-flat_1.0] B 12800/43946 | CE: 2.8197 | PPL: 16.77
+[glim40-flat_1.0] B 12900/43946 | CE: 2.8086 | PPL: 16.59
+[glim40-flat_1.0] B 13000/43946 | CE: 2.8194 | PPL: 16.77
+  [MiniVal-glim40-flat_1.0] CE: 1.9930 | PPL: 7.34
+[glim40-flat_1.0] B 13100/43946 | CE: 2.8154 | PPL: 16.70
+[glim40-flat_1.0] B 13200/43946 | CE: 2.8069 | PPL: 16.56
+[glim40-flat_1.0] B 13300/43946 | CE: 2.8115 | PPL: 16.63
+[glim40-flat_1.0] B 13400/43946 | CE: 2.8071 | PPL: 16.56
+[glim40-flat_1.0] B 13500/43946 | CE: 2.8189 | PPL: 16.76
+[glim40-flat_1.0] B 13600/43946 | CE: 2.8175 | PPL: 16.74
+[glim40-flat_1.0] B 13700/43946 | CE: 2.8128 | PPL: 16.66
+[glim40-flat_1.0] B 13800/43946 | CE: 2.8010 | PPL: 16.46
+[glim40-flat_1.0] B 13900/43946 | CE: 2.8035 | PPL: 16.50
+[glim40-flat_1.0] B 14000/43946 | CE: 2.7975 | PPL: 16.40
+  [MiniVal-glim40-flat_1.0] CE: 1.9747 | PPL: 7.20
+[glim40-flat_1.0] B 14100/43946 | CE: 2.8027 | PPL: 16.49
+[glim40-flat_1.0] B 14200/43946 | CE: 2.8012 | PPL: 16.46
+[glim40-flat_1.0] B 14300/43946 | CE: 2.8061 | PPL: 16.55
+[glim40-flat_1.0] B 14400/43946 | CE: 2.8107 | PPL: 16.62
+[glim40-flat_1.0] B 14500/43946 | CE: 2.8089 | PPL: 16.59
+[glim40-flat_1.0] B 14600/43946 | CE: 2.8129 | PPL: 16.66
+[glim40-flat_1.0] B 14700/43946 | CE: 2.7893 | PPL: 16.27
+[glim40-flat_1.0] B 14800/43946 | CE: 2.7987 | PPL: 16.42
+[glim40-flat_1.0] B 14900/43946 | CE: 2.7893 | PPL: 16.27
+[glim40-flat_1.0] B 15000/43946 | CE: 2.8041 | PPL: 16.51
+  [MiniVal-glim40-flat_1.0] CE: 1.9647 | PPL: 7.13
+[glim40-flat_1.0] B 15100/43946 | CE: 2.8020 | PPL: 16.48
+[glim40-flat_1.0] B 15200/43946 | CE: 2.7917 | PPL: 16.31
+[glim40-flat_1.0] B 15300/43946 | CE: 2.8002 | PPL: 16.45
+[glim40-flat_1.0] B 15400/43946 | CE: 2.7991 | PPL: 16.43
+[glim40-flat_1.0] B 15500/43946 | CE: 2.7810 | PPL: 16.14
+[glim40-flat_1.0] B 15600/43946 | CE: 2.8005 | PPL: 16.45
+[glim40-flat_1.0] B 15700/43946 | CE: 2.8081 | PPL: 16.58
+[glim40-flat_1.0] B 15800/43946 | CE: 2.7925 | PPL: 16.32
+[glim40-flat_1.0] B 15900/43946 | CE: 2.7959 | PPL: 16.38
+[glim40-flat_1.0] B 16000/43946 | CE: 2.7808 | PPL: 16.13
+  [MiniVal-glim40-flat_1.0] CE: 1.9585 | PPL: 7.09
+[glim40-flat_1.0] B 16100/43946 | CE: 2.7963 | PPL: 16.38
+[glim40-flat_1.0] B 16200/43946 | CE: 2.7822 | PPL: 16.15
+[glim40-flat_1.0] B 16300/43946 | CE: 2.7847 | PPL: 16.20
+[glim40-flat_1.0] B 16400/43946 | CE: 2.7961 | PPL: 16.38
+[glim40-flat_1.0] B 16500/43946 | CE: 2.7699 | PPL: 15.96
+[glim40-flat_1.0] B 16600/43946 | CE: 2.8044 | PPL: 16.52
+[glim40-flat_1.0] B 16700/43946 | CE: 2.7875 | PPL: 16.24
+[glim40-flat_1.0] B 16800/43946 | CE: 2.7961 | PPL: 16.38
+[glim40-flat_1.0] B 16900/43946 | CE: 2.7973 | PPL: 16.40
+[glim40-flat_1.0] B 17000/43946 | CE: 2.7810 | PPL: 16.14
+  [MiniVal-glim40-flat_1.0] CE: 1.9598 | PPL: 7.10
+[glim40-flat_1.0] B 17100/43946 | CE: 2.7760 | PPL: 16.05
+[glim40-flat_1.0] B 17200/43946 | CE: 2.7897 | PPL: 16.28
+[glim40-flat_1.0] B 17300/43946 | CE: 2.7741 | PPL: 16.02
+[glim40-flat_1.0] B 17400/43946 | CE: 2.7758 | PPL: 16.05
+[glim40-flat_1.0] B 17500/43946 | CE: 2.7797 | PPL: 16.11
+[glim40-flat_1.0] B 17600/43946 | CE: 2.7823 | PPL: 16.16
+[glim40-flat_1.0] B 17700/43946 | CE: 2.7928 | PPL: 16.33
+[glim40-flat_1.0] B 17800/43946 | CE: 2.7922 | PPL: 16.32
+[glim40-flat_1.0] B 17900/43946 | CE: 2.7750 | PPL: 16.04
+[glim40-flat_1.0] B 18000/43946 | CE: 2.7786 | PPL: 16.10
+  [MiniVal-glim40-flat_1.0] CE: 1.9574 | PPL: 7.08
+[glim40-flat_1.0] B 18100/43946 | CE: 2.8018 | PPL: 16.47
+[glim40-flat_1.0] B 18200/43946 | CE: 2.7757 | PPL: 16.05
+[glim40-flat_1.0] B 18300/43946 | CE: 2.7957 | PPL: 16.37
+[glim40-flat_1.0] B 18400/43946 | CE: 2.7949 | PPL: 16.36
+[glim40-flat_1.0] B 18500/43946 | CE: 2.7939 | PPL: 16.34
+[glim40-flat_1.0] B 18600/43946 | CE: 2.8014 | PPL: 16.47
+[glim40-flat_1.0] B 18700/43946 | CE: 2.7880 | PPL: 16.25
+[glim40-flat_1.0] B 18800/43946 | CE: 2.7796 | PPL: 16.11
+[glim40-flat_1.0] B 18900/43946 | CE: 2.7844 | PPL: 16.19
+[glim40-flat_1.0] B 19000/43946 | CE: 2.7987 | PPL: 16.42
+  [MiniVal-glim40-flat_1.0] CE: 1.9570 | PPL: 7.08
+[glim40-flat_1.0] B 19100/43946 | CE: 2.7717 | PPL: 15.99
+[glim40-flat_1.0] B 19200/43946 | CE: 2.7713 | PPL: 15.98
+[glim40-flat_1.0] B 19300/43946 | CE: 2.7654 | PPL: 15.89
+[glim40-flat_1.0] B 19400/43946 | CE: 2.7804 | PPL: 16.12
+[glim40-flat_1.0] B 19500/43946 | CE: 2.7992 | PPL: 16.43
+[glim40-flat_1.0] B 19600/43946 | CE: 2.7885 | PPL: 16.26
+[glim40-flat_1.0] B 19700/43946 | CE: 2.7815 | PPL: 16.14
+[glim40-flat_1.0] B 19800/43946 | CE: 2.7886 | PPL: 16.26
+[glim40-flat_1.0] B 19900/43946 | CE: 2.7630 | PPL: 15.85
+[glim40-flat_1.0] B 20000/43946 | CE: 2.7731 | PPL: 16.01
+  [MiniVal-glim40-flat_1.0] CE: 1.9573 | PPL: 7.08
+[glim40-flat_1.0] B 20100/43946 | CE: 2.7568 | PPL: 15.75
+[glim40-flat_1.0] B 20200/43946 | CE: 2.7862 | PPL: 16.22
+[glim40-flat_1.0] B 20300/43946 | CE: 2.7783 | PPL: 16.09
+[glim40-flat_1.0] B 20400/43946 | CE: 2.7898 | PPL: 16.28
+[glim40-flat_1.0] B 20500/43946 | CE: 2.7720 | PPL: 15.99
+[glim40-flat_1.0] B 20600/43946 | CE: 2.7932 | PPL: 16.33
+[glim40-flat_1.0] B 20700/43946 | CE: 2.7813 | PPL: 16.14
+[glim40-flat_1.0] B 20800/43946 | CE: 2.7736 | PPL: 16.02
+[glim40-flat_1.0] B 20900/43946 | CE: 2.7699 | PPL: 15.96
+[glim40-flat_1.0] B 21000/43946 | CE: 2.7612 | PPL: 15.82
+  [MiniVal-glim40-flat_1.0] CE: 1.9469 | PPL: 7.01
+[glim40-flat_1.0] B 21100/43946 | CE: 2.7885 | PPL: 16.26
+[glim40-flat_1.0] B 21200/43946 | CE: 2.7545 | PPL: 15.71
+[glim40-flat_1.0] B 21300/43946 | CE: 2.7702 | PPL: 15.96
+[glim40-flat_1.0] B 21400/43946 | CE: 2.7701 | PPL: 15.96
+[glim40-flat_1.0] B 21500/43946 | CE: 2.7691 | PPL: 15.94
+[glim40-flat_1.0] B 21600/43946 | CE: 2.7911 | PPL: 16.30
+[glim40-flat_1.0] B 21700/43946 | CE: 2.7860 | PPL: 16.22
+[glim40-flat_1.0] B 21800/43946 | CE: 2.7765 | PPL: 16.06
+[glim40-flat_1.0] B 21900/43946 | CE: 2.7759 | PPL: 16.05
+[glim40-flat_1.0] B 22000/43946 | CE: 2.7727 | PPL: 16.00
+  [MiniVal-glim40-flat_1.0] CE: 1.9453 | PPL: 7.00
+[glim40-flat_1.0] B 22100/43946 | CE: 2.7751 | PPL: 16.04
+[glim40-flat_1.0] B 22200/43946 | CE: 2.7698 | PPL: 15.96
+[glim40-flat_1.0] B 22300/43946 | CE: 2.7732 | PPL: 16.01
+[glim40-flat_1.0] B 22400/43946 | CE: 2.7865 | PPL: 16.22
+[glim40-flat_1.0] B 22500/43946 | CE: 2.7539 | PPL: 15.70
+[glim40-flat_1.0] B 22600/43946 | CE: 2.7829 | PPL: 16.17
+[glim40-flat_1.0] B 22700/43946 | CE: 2.7670 | PPL: 15.91
+[glim40-flat_1.0] B 22800/43946 | CE: 2.7576 | PPL: 15.76
+[glim40-flat_1.0] B 22900/43946 | CE: 2.7687 | PPL: 15.94
+[glim40-flat_1.0] B 23000/43946 | CE: 2.7759 | PPL: 16.05
+  [MiniVal-glim40-flat_1.0] CE: 1.9323 | PPL: 6.91
+[glim40-flat_1.0] B 23100/43946 | CE: 2.7588 | PPL: 15.78
+[glim40-flat_1.0] B 23200/43946 | CE: 2.7619 | PPL: 15.83
+[glim40-flat_1.0] B 23300/43946 | CE: 2.7827 | PPL: 16.16
+[glim40-flat_1.0] B 23400/43946 | CE: 2.7537 | PPL: 15.70
+[glim40-flat_1.0] B 23500/43946 | CE: 2.7677 | PPL: 15.92
+[glim40-flat_1.0] B 23600/43946 | CE: 2.7633 | PPL: 15.85
+[glim40-flat_1.0] B 23700/43946 | CE: 2.7596 | PPL: 15.79
+[glim40-flat_1.0] B 23800/43946 | CE: 2.7612 | PPL: 15.82
+[glim40-flat_1.0] B 23900/43946 | CE: 2.7728 | PPL: 16.00
+[glim40-flat_1.0] B 24000/43946 | CE: 2.7653 | PPL: 15.88
+  [MiniVal-glim40-flat_1.0] CE: 1.9324 | PPL: 6.91
+[glim40-flat_1.0] B 24100/43946 | CE: 2.7894 | PPL: 16.27
+[glim40-flat_1.0] B 24200/43946 | CE: 2.7574 | PPL: 15.76
+[glim40-flat_1.0] B 24300/43946 | CE: 2.7595 | PPL: 15.79
+[glim40-flat_1.0] B 24400/43946 | CE: 2.7612 | PPL: 15.82
+[glim40-flat_1.0] B 24500/43946 | CE: 2.7827 | PPL: 16.16
+[glim40-flat_1.0] B 24600/43946 | CE: 2.7633 | PPL: 15.85
+[glim40-flat_1.0] B 24700/43946 | CE: 2.7438 | PPL: 15.55
+[glim40-flat_1.0] B 24800/43946 | CE: 2.7695 | PPL: 15.95
+[glim40-flat_1.0] B 24900/43946 | CE: 2.7387 | PPL: 15.47
+[glim40-flat_1.0] B 25000/43946 | CE: 2.7626 | PPL: 15.84
+  [MiniVal-glim40-flat_1.0] CE: 1.9356 | PPL: 6.93
+[glim40-flat_1.0] B 25100/43946 | CE: 2.7454 | PPL: 15.57
+[glim40-flat_1.0] B 25200/43946 | CE: 2.7660 | PPL: 15.90
+[glim40-flat_1.0] B 25300/43946 | CE: 2.7652 | PPL: 15.88
+[glim40-flat_1.0] B 25400/43946 | CE: 2.7679 | PPL: 15.93
+[glim40-flat_1.0] B 25500/43946 | CE: 2.7635 | PPL: 15.86
+[glim40-flat_1.0] B 25600/43946 | CE: 2.7624 | PPL: 15.84
+[glim40-flat_1.0] B 25700/43946 | CE: 2.7671 | PPL: 15.91
+[glim40-flat_1.0] B 25800/43946 | CE: 2.7716 | PPL: 15.98
+[glim40-flat_1.0] B 25900/43946 | CE: 2.7534 | PPL: 15.70
+[glim40-flat_1.0] B 26000/43946 | CE: 2.7512 | PPL: 15.66
+  [MiniVal-glim40-flat_1.0] CE: 1.9415 | PPL: 6.97
+[glim40-flat_1.0] B 26100/43946 | CE: 2.7720 | PPL: 15.99
+[glim40-flat_1.0] B 26200/43946 | CE: 2.7397 | PPL: 15.48
+[glim40-flat_1.0] B 26300/43946 | CE: 2.7627 | PPL: 15.84
+[glim40-flat_1.0] B 26400/43946 | CE: 2.7525 | PPL: 15.68
+[glim40-flat_1.0] B 26500/43946 | CE: 2.7597 | PPL: 15.79
+[glim40-flat_1.0] B 26600/43946 | CE: 2.7480 | PPL: 15.61
+[glim40-flat_1.0] B 26700/43946 | CE: 2.7728 | PPL: 16.00
+[glim40-flat_1.0] B 26800/43946 | CE: 2.7722 | PPL: 15.99
+[glim40-flat_1.0] B 26900/43946 | CE: 2.7663 | PPL: 15.90
+[glim40-flat_1.0] B 27000/43946 | CE: 2.7535 | PPL: 15.70
+  [MiniVal-glim40-flat_1.0] CE: 1.9299 | PPL: 6.89
+[glim40-flat_1.0] B 27100/43946 | CE: 2.7565 | PPL: 15.75
+[glim40-flat_1.0] B 27200/43946 | CE: 2.7581 | PPL: 15.77
+[glim40-flat_1.0] B 27300/43946 | CE: 2.7589 | PPL: 15.78
+[glim40-flat_1.0] B 27400/43946 | CE: 2.7445 | PPL: 15.56
+[glim40-flat_1.0] B 27500/43946 | CE: 2.7541 | PPL: 15.71
+[glim40-flat_1.0] B 27600/43946 | CE: 2.7558 | PPL: 15.73
+[glim40-flat_1.0] B 27700/43946 | CE: 2.7636 | PPL: 15.86
+[glim40-flat_1.0] B 27800/43946 | CE: 2.7681 | PPL: 15.93
+[glim40-flat_1.0] B 27900/43946 | CE: 2.7501 | PPL: 15.64
+[glim40-flat_1.0] B 28000/43946 | CE: 2.7500 | PPL: 15.64
+  [MiniVal-glim40-flat_1.0] CE: 1.9264 | PPL: 6.86
+[glim40-flat_1.0] B 28100/43946 | CE: 2.7680 | PPL: 15.93
+[glim40-flat_1.0] B 28200/43946 | CE: 2.7517 | PPL: 15.67
+[glim40-flat_1.0] B 28300/43946 | CE: 2.7506 | PPL: 15.65
+[glim40-flat_1.0] B 28400/43946 | CE: 2.7413 | PPL: 15.51
+[glim40-flat_1.0] B 28500/43946 | CE: 2.7595 | PPL: 15.79
+[glim40-flat_1.0] B 28600/43946 | CE: 2.7471 | PPL: 15.60
+[glim40-flat_1.0] B 28700/43946 | CE: 2.7317 | PPL: 15.36
+[glim40-flat_1.0] B 28800/43946 | CE: 2.7486 | PPL: 15.62
+[glim40-flat_1.0] B 28900/43946 | CE: 2.7729 | PPL: 16.00
+[glim40-flat_1.0] B 29000/43946 | CE: 2.7508 | PPL: 15.65
+  [MiniVal-glim40-flat_1.0] CE: 1.9273 | PPL: 6.87
+[glim40-flat_1.0] B 29100/43946 | CE: 2.7435 | PPL: 15.54
+[glim40-flat_1.0] B 29200/43946 | CE: 2.7627 | PPL: 15.84
+[glim40-flat_1.0] B 29300/43946 | CE: 2.7548 | PPL: 15.72
+[glim40-flat_1.0] B 29400/43946 | CE: 2.7619 | PPL: 15.83
+[glim40-flat_1.0] B 29500/43946 | CE: 2.7446 | PPL: 15.56
+[glim40-flat_1.0] B 29600/43946 | CE: 2.7524 | PPL: 15.68
+[glim40-flat_1.0] B 29700/43946 | CE: 2.7495 | PPL: 15.64
+[glim40-flat_1.0] B 29800/43946 | CE: 2.7385 | PPL: 15.46
+[glim40-flat_1.0] B 29900/43946 | CE: 2.7532 | PPL: 15.69
+[glim40-flat_1.0] B 30000/43946 | CE: 2.7418 | PPL: 15.51
+  [MiniVal-glim40-flat_1.0] CE: 1.9186 | PPL: 6.81
+[glim40-flat_1.0] B 30100/43946 | CE: 2.7408 | PPL: 15.50
+[glim40-flat_1.0] B 30200/43946 | CE: 2.7496 | PPL: 15.64
+[glim40-flat_1.0] B 30300/43946 | CE: 2.7471 | PPL: 15.60
+[glim40-flat_1.0] B 30400/43946 | CE: 2.7489 | PPL: 15.63
+[glim40-flat_1.0] B 30500/43946 | CE: 2.7444 | PPL: 15.56
+[glim40-flat_1.0] B 30600/43946 | CE: 2.7357 | PPL: 15.42
+[glim40-flat_1.0] B 30700/43946 | CE: 2.7536 | PPL: 15.70
+[glim40-flat_1.0] B 30800/43946 | CE: 2.7383 | PPL: 15.46
+[glim40-flat_1.0] B 30900/43946 | CE: 2.7602 | PPL: 15.80
+[glim40-flat_1.0] B 31000/43946 | CE: 2.7477 | PPL: 15.61
+  [MiniVal-glim40-flat_1.0] CE: 1.9329 | PPL: 6.91
+[glim40-flat_1.0] B 31100/43946 | CE: 2.7554 | PPL: 15.73
+[glim40-flat_1.0] B 31200/43946 | CE: 2.7563 | PPL: 15.74
+[glim40-flat_1.0] B 31300/43946 | CE: 2.7461 | PPL: 15.58
+[glim40-flat_1.0] B 31400/43946 | CE: 2.7323 | PPL: 15.37
+[glim40-flat_1.0] B 31500/43946 | CE: 2.7500 | PPL: 15.64
+[glim40-flat_1.0] B 31600/43946 | CE: 2.7336 | PPL: 15.39
+[glim40-flat_1.0] B 31700/43946 | CE: 2.7629 | PPL: 15.85
+[glim40-flat_1.0] B 31800/43946 | CE: 2.7416 | PPL: 15.51
+[glim40-flat_1.0] B 31900/43946 | CE: 2.7554 | PPL: 15.73
+[glim40-flat_1.0] B 32000/43946 | CE: 2.7514 | PPL: 15.66
+  [MiniVal-glim40-flat_1.0] CE: 1.9083 | PPL: 6.74
+[glim40-flat_1.0] B 32100/43946 | CE: 2.7434 | PPL: 15.54
+[glim40-flat_1.0] B 32200/43946 | CE: 2.7394 | PPL: 15.48
+[glim40-flat_1.0] B 32300/43946 | CE: 2.7341 | PPL: 15.40
+[glim40-flat_1.0] B 32400/43946 | CE: 2.7461 | PPL: 15.58
+[glim40-flat_1.0] B 32500/43946 | CE: 2.7328 | PPL: 15.38
+[glim40-flat_1.0] B 32600/43946 | CE: 2.7577 | PPL: 15.76
+[glim40-flat_1.0] B 32700/43946 | CE: 2.7413 | PPL: 15.51
+[glim40-flat_1.0] B 32800/43946 | CE: 2.7426 | PPL: 15.53
+[glim40-flat_1.0] B 32900/43946 | CE: 2.7312 | PPL: 15.35
+[glim40-flat_1.0] B 33000/43946 | CE: 2.7390 | PPL: 15.47
+  [MiniVal-glim40-flat_1.0] CE: 1.9086 | PPL: 6.74
+[glim40-flat_1.0] B 33100/43946 | CE: 2.7657 | PPL: 15.89
+[glim40-flat_1.0] B 33200/43946 | CE: 2.7434 | PPL: 15.54
+[glim40-flat_1.0] B 33300/43946 | CE: 2.7517 | PPL: 15.67
+[glim40-flat_1.0] B 33400/43946 | CE: 2.7513 | PPL: 15.66
+[glim40-flat_1.0] B 33500/43946 | CE: 2.7264 | PPL: 15.28
+[glim40-flat_1.0] B 33600/43946 | CE: 2.7441 | PPL: 15.55
+[glim40-flat_1.0] B 33700/43946 | CE: 2.7293 | PPL: 15.32
+[glim40-flat_1.0] B 33800/43946 | CE: 2.7452 | PPL: 15.57
+[glim40-flat_1.0] B 33900/43946 | CE: 2.7472 | PPL: 15.60
+[glim40-flat_1.0] B 34000/43946 | CE: 2.7278 | PPL: 15.30
+  [MiniVal-glim40-flat_1.0] CE: 1.9189 | PPL: 6.81
+[glim40-flat_1.0] B 34100/43946 | CE: 2.7517 | PPL: 15.67
+[glim40-flat_1.0] B 34200/43946 | CE: 2.7199 | PPL: 15.18
+[glim40-flat_1.0] B 34300/43946 | CE: 2.7434 | PPL: 15.54
+[glim40-flat_1.0] B 34400/43946 | CE: 2.7509 | PPL: 15.66
+[glim40-flat_1.0] B 34500/43946 | CE: 2.7448 | PPL: 15.56
+[glim40-flat_1.0] B 34600/43946 | CE: 2.7450 | PPL: 15.57
+[glim40-flat_1.0] B 34700/43946 | CE: 2.7499 | PPL: 15.64
+[glim40-flat_1.0] B 34800/43946 | CE: 2.7309 | PPL: 15.35
+[glim40-flat_1.0] B 34900/43946 | CE: 2.7447 | PPL: 15.56
+[glim40-flat_1.0] B 35000/43946 | CE: 2.7358 | PPL: 15.42
+  [MiniVal-glim40-flat_1.0] CE: 1.9060 | PPL: 6.73
+[glim40-flat_1.0] B 35100/43946 | CE: 2.7299 | PPL: 15.33
+[glim40-flat_1.0] B 35200/43946 | CE: 2.7468 | PPL: 15.59
+[glim40-flat_1.0] B 35300/43946 | CE: 2.7449 | PPL: 15.56
+[glim40-flat_1.0] B 35400/43946 | CE: 2.7328 | PPL: 15.38
+[glim40-flat_1.0] B 35500/43946 | CE: 2.7397 | PPL: 15.48
+[glim40-flat_1.0] B 35600/43946 | CE: 2.7500 | PPL: 15.64
+[glim40-flat_1.0] B 35700/43946 | CE: 2.7226 | PPL: 15.22
+[glim40-flat_1.0] B 35800/43946 | CE: 2.7347 | PPL: 15.41
+[glim40-flat_1.0] B 35900/43946 | CE: 2.7343 | PPL: 15.40
+[glim40-flat_1.0] B 36000/43946 | CE: 2.7390 | PPL: 15.47
+  [MiniVal-glim40-flat_1.0] CE: 1.9207 | PPL: 6.83
+[glim40-flat_1.0] B 36100/43946 | CE: 2.7386 | PPL: 15.46
+[glim40-flat_1.0] B 36200/43946 | CE: 2.7430 | PPL: 15.53
+[glim40-flat_1.0] B 36300/43946 | CE: 2.7417 | PPL: 15.51
+[glim40-flat_1.0] B 36400/43946 | CE: 2.7548 | PPL: 15.72
+[glim40-flat_1.0] B 36500/43946 | CE: 2.7329 | PPL: 15.38
+[glim40-flat_1.0] B 36600/43946 | CE: 2.7367 | PPL: 15.44
+[glim40-flat_1.0] B 36700/43946 | CE: 2.7463 | PPL: 15.58
+[glim40-flat_1.0] B 36800/43946 | CE: 2.7442 | PPL: 15.55
+[glim40-flat_1.0] B 36900/43946 | CE: 2.7366 | PPL: 15.43
+[glim40-flat_1.0] B 37000/43946 | CE: 2.7295 | PPL: 15.33
+  [MiniVal-glim40-flat_1.0] CE: 1.9025 | PPL: 6.70
+[glim40-flat_1.0] B 37100/43946 | CE: 2.7314 | PPL: 15.35
+[glim40-flat_1.0] B 37200/43946 | CE: 2.7341 | PPL: 15.40
+[glim40-flat_1.0] B 37300/43946 | CE: 2.7382 | PPL: 15.46
+[glim40-flat_1.0] B 37400/43946 | CE: 2.7289 | PPL: 15.32
+[glim40-flat_1.0] B 37500/43946 | CE: 2.7282 | PPL: 15.30
+[glim40-flat_1.0] B 37600/43946 | CE: 2.7502 | PPL: 15.65
+[glim40-flat_1.0] B 37700/43946 | CE: 2.7318 | PPL: 15.36
+[glim40-flat_1.0] B 37800/43946 | CE: 2.7313 | PPL: 15.35
+[glim40-flat_1.0] B 37900/43946 | CE: 2.7392 | PPL: 15.47
+[glim40-flat_1.0] B 38000/43946 | CE: 2.7332 | PPL: 15.38
+  [MiniVal-glim40-flat_1.0] CE: 1.9173 | PPL: 6.80
+[glim40-flat_1.0] B 38100/43946 | CE: 2.7336 | PPL: 15.39
+[glim40-flat_1.0] B 38200/43946 | CE: 2.7494 | PPL: 15.63
+[glim40-flat_1.0] B 38300/43946 | CE: 2.7431 | PPL: 15.53
+[glim40-flat_1.0] B 38400/43946 | CE: 2.7399 | PPL: 15.49
+[glim40-flat_1.0] B 38500/43946 | CE: 2.7259 | PPL: 15.27
+[glim40-flat_1.0] B 38600/43946 | CE: 2.7291 | PPL: 15.32
+[glim40-flat_1.0] B 38700/43946 | CE: 2.7365 | PPL: 15.43
+[glim40-flat_1.0] B 38800/43946 | CE: 2.7393 | PPL: 15.48
+[glim40-flat_1.0] B 38900/43946 | CE: 2.7298 | PPL: 15.33
+[glim40-flat_1.0] B 39000/43946 | CE: 2.7286 | PPL: 15.31
+  [MiniVal-glim40-flat_1.0] CE: 1.9141 | PPL: 6.78
+[glim40-flat_1.0] B 39100/43946 | CE: 2.7252 | PPL: 15.26
+[glim40-flat_1.0] B 39200/43946 | CE: 2.7495 | PPL: 15.64
+[glim40-flat_1.0] B 39300/43946 | CE: 2.7398 | PPL: 15.48
+[glim40-flat_1.0] B 39400/43946 | CE: 2.7310 | PPL: 15.35
+[glim40-flat_1.0] B 39500/43946 | CE: 2.7343 | PPL: 15.40
+[glim40-flat_1.0] B 39600/43946 | CE: 2.7288 | PPL: 15.31
+[glim40-flat_1.0] B 39700/43946 | CE: 2.7158 | PPL: 15.12
+[glim40-flat_1.0] B 39800/43946 | CE: 2.7449 | PPL: 15.56
+[glim40-flat_1.0] B 39900/43946 | CE: 2.7403 | PPL: 15.49
+[glim40-flat_1.0] B 40000/43946 | CE: 2.7466 | PPL: 15.59
+  [MiniVal-glim40-flat_1.0] CE: 1.9014 | PPL: 6.70
+[glim40-flat_1.0] B 40100/43946 | CE: 2.7322 | PPL: 15.37
+[glim40-flat_1.0] B 40200/43946 | CE: 2.7368 | PPL: 15.44
+[glim40-flat_1.0] B 40300/43946 | CE: 2.7267 | PPL: 15.28
+[glim40-flat_1.0] B 40400/43946 | CE: 2.7298 | PPL: 15.33
+[glim40-flat_1.0] B 40500/43946 | CE: 2.7242 | PPL: 15.24
+[glim40-flat_1.0] B 40600/43946 | CE: 2.7212 | PPL: 15.20
+[glim40-flat_1.0] B 40700/43946 | CE: 2.7455 | PPL: 15.57
+[glim40-flat_1.0] B 40800/43946 | CE: 2.7417 | PPL: 15.51
+[glim40-flat_1.0] B 40900/43946 | CE: 2.7299 | PPL: 15.33
+[glim40-flat_1.0] B 41000/43946 | CE: 2.7224 | PPL: 15.22
+  [MiniVal-glim40-flat_1.0] CE: 1.9088 | PPL: 6.74
+[glim40-flat_1.0] B 41100/43946 | CE: 2.7543 | PPL: 15.71
+[glim40-flat_1.0] B 41200/43946 | CE: 2.7287 | PPL: 15.31
+[glim40-flat_1.0] B 41300/43946 | CE: 2.7366 | PPL: 15.43
+[glim40-flat_1.0] B 41400/43946 | CE: 2.7425 | PPL: 15.53
+[glim40-flat_1.0] B 41500/43946 | CE: 2.7298 | PPL: 15.33
+[glim40-flat_1.0] B 41600/43946 | CE: 2.7414 | PPL: 15.51
+[glim40-flat_1.0] B 41700/43946 | CE: 2.7374 | PPL: 15.45
+[glim40-flat_1.0] B 41800/43946 | CE: 2.7365 | PPL: 15.43
+[glim40-flat_1.0] B 41900/43946 | CE: 2.7388 | PPL: 15.47
+[glim40-flat_1.0] B 42000/43946 | CE: 2.7404 | PPL: 15.49
+  [MiniVal-glim40-flat_1.0] CE: 1.9100 | PPL: 6.75
+[glim40-flat_1.0] B 42100/43946 | CE: 2.7528 | PPL: 15.69
+[glim40-flat_1.0] B 42200/43946 | CE: 2.7377 | PPL: 15.45
+[glim40-flat_1.0] B 42300/43946 | CE: 2.7277 | PPL: 15.30
+[glim40-flat_1.0] B 42400/43946 | CE: 2.7452 | PPL: 15.57
+[glim40-flat_1.0] B 42500/43946 | CE: 2.7368 | PPL: 15.44
+[glim40-flat_1.0] B 42600/43946 | CE: 2.7405 | PPL: 15.49
+[glim40-flat_1.0] B 42700/43946 | CE: 2.7323 | PPL: 15.37
+[glim40-flat_1.0] B 42800/43946 | CE: 2.7238 | PPL: 15.24
+[glim40-flat_1.0] B 42900/43946 | CE: 2.7323 | PPL: 15.37
+[glim40-flat_1.0] B 43000/43946 | CE: 2.7235 | PPL: 15.23
+  [MiniVal-glim40-flat_1.0] CE: 1.9094 | PPL: 6.75
+[glim40-flat_1.0] B 43100/43946 | CE: 2.7321 | PPL: 15.37
+[glim40-flat_1.0] B 43200/43946 | CE: 2.7464 | PPL: 15.59
+[glim40-flat_1.0] B 43300/43946 | CE: 2.7392 | PPL: 15.47
+[glim40-flat_1.0] B 43400/43946 | CE: 2.7281 | PPL: 15.30
+[glim40-flat_1.0] B 43500/43946 | CE: 2.7407 | PPL: 15.50
+[glim40-flat_1.0] B 43600/43946 | CE: 2.7211 | PPL: 15.20
+[glim40-flat_1.0] B 43700/43946 | CE: 2.7483 | PPL: 15.62
+[glim40-flat_1.0] B 43800/43946 | CE: 2.7594 | PPL: 15.79
+[glim40-flat_1.0] B 43900/43946 | CE: 2.7337 | PPL: 15.39
+
+[RESULT-glim40-flat_1.0] Train CE: 2.8168 (raw 2.0050) | Val CE: 1.9094 | Val PPL: 6.75 | BPC: 2.7547
+[DECAY-STATS] flat_1.0/learned
+  L0: decay min=0.0099 med=0.4025 max=0.9990 | >0.9: 28.5% | >0.99: 23.6%
+  L1: decay min=0.0057 med=0.4362 max=0.9990 | >0.9: 26.2% | >0.99: 17.2%
+  L2: decay min=0.0302 med=0.5836 max=0.9990 | >0.9: 34.6% | >0.99: 18.2%
+  L3: decay min=0.0058 med=0.7221 max=0.9990 | >0.9: 36.3% | >0.99: 21.1%
+  L4: decay min=0.0140 med=0.7688 max=0.9990 | >0.9: 37.5% | >0.99: 24.2%
+  L5: decay min=0.0054 med=0.7096 max=0.9990 | >0.9: 34.6% | >0.99: 25.4%
+
+[NATIVE-glim40-flat_1.0] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6425 | far_n=73 far=0.1168 | gap=0.5257
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.2556 (낮을수록 자신감)
+[DIST-PRED] front=2.0019 | mid=1.8653 | back=1.8511 | back-front=-0.1507 (음수 클수록 먼 문맥 활용)
+[SAVE-glim40-flat_1.0] /content/drive/MyDrive/glim40_flat_1.0_ep1.pt
+[RNG] glim40/flat_1.0/generation: seed=2043
+
+============================================================
+[GEN-glim40-flat_1.0] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=17.759 | a=19100336.000 | b=11204386.000
+[STATE] step=  1 | prev_x=14.451 | a=19080618.000 | b=11193232.000
+[STATE] step=  5 | prev_x=16.509 | a=19004924.000 | b=11164849.000
+[STATE] step= 10 | prev_x=18.038 | a=20078550.000 | b=12547491.000
+[STATE] step= 20 | prev_x=17.184 | a=86728456.000 | b=56133872.000
+[STATE] step= 50 | prev_x=13.809 | a=111919552.000 | b=72273104.000
+[STATE] step=100 | prev_x=16.805 | a=234745392.000 | b=150789248.000
+[RESCALE] '봄비가 내리는 저녁' hits=0 max_scale=1.000e+00
+봄비가 내리는 저녁 무렵이었다. 마침내 그는 다시 다른 곳으로 빠져 나와 비 오는 들판으로 나갔다. 우리가 마을까지 올라오는 동안 우리는 그의 눈에 비를 끼얹은 아름다운 산들을 바라보았다. 그는 우리 곁을 지키고 있었다. 그는 우리에
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=14.277 | a=608687.250 | b=1251013.500
+[STATE] step=  1 | prev_x=13.834 | a=557370.250 | b=1433333.500
+[STATE] step=  5 | prev_x=14.852 | a=13417579.000 | b=9163736.000
+[STATE] step= 10 | prev_x=17.350 | a=13271674.000 | b=9100563.000
+[STATE] step= 20 | prev_x=15.997 | a=16856622.000 | b=16920124.000
+[STATE] step= 50 | prev_x=13.893 | a=19310622.000 | b=22968976.000
+[STATE] step=100 | prev_x=16.137 | a=196281408.000 | b=146268288.000
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이 하늘을 가볍게 떠다니고 있었다. 자신이 다른 사람의 일생이 아닌 다른 사람의 삶을 통해 얻은 것이라고 이해한 그는 곧 고독 속에서 죽음을 맞이했다.
+이 죽음의 삶 속에서 그는 자신이 죽음에 대한 모든 것을 알고 있
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니 벌써 눈부셨으니까. 내일 아침에 출근하면 내일 이렇게 떠나야지. 그러니 누가 알아서 할 테니."
+아직도 시간이 흘렀으니까 나는 그녀에게 다가갔다.
+"나 이제 와서 그런 식이라고 생각해."
+"너 때문에 너에게 미안해
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=0 max_scale=1.000e+00
+엄마가 전화를 걸어왔다. "엄마, 오늘 밤 어떤 전화를 했어요?" 할아버지가 물었다.
+"그 사람은 오늘 밤 그 집에 전화하라고 했잖아. 엄마가 다가와 전화를 해서 무슨 일인지 물어보시려고 하는 거야. 다른 사람이 전화를 걸어 오면 왜 전
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=0 max_scale=1.000e+00
+한글은 세종대왕이 만든 것이고, 이에 따라 백 가지이다. 세종대왕대비 중에서 중국이 가장 우수하다고 생각되는 것은 세종대왕의 아들 한문이다. 한글과 한글을 사용해서 문자를 만들었는데, 그것이 무엇이었을까? 한글을 잘 생각하면 세종대왕의 
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=0 max_scale=1.000e+00
+인공지능이란 컴퓨터가 지닌 무의식적 힘을 뜻한다. 이 힘을 의미하는 것은 컴퓨터 자신이 컴퓨터를 처리하는 데 필요한 정보 자원이다. 컴퓨터는 컴퓨터가 하는 말을 이해하는 능력 이외에도, 의미, 그것을 정보의 영역에서 발견할 수 있다고 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해서 그런 겁니다."
+"그러면 부탁이니까 하지 말고 사랑하세요."
+"선생님, 어릴 때 저 친구를 사랑했죠. 그건 제가 사랑한 것이기도 해요. 지금 가장 사랑스러운 것은 상대방의 입장에서 생각해보세요. 한 번에 한 가지
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=0 max_scale=1.000e+00
+눈물이 멈추지 않았다.
+이 말에 세상에 알려지면 그것이 사라졌다는 사실이 너무나 지극하고 고마워서 기억이 나지도 않는다. 사실 아무리 사랑하고 존경하고 이해하려 해도 이혼이 아니기 때문에 언제든 그렇게 바뀐다.
+이혼을 하게 되면 아무 
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=0 max_scale=1.000e+00
+서울의 새벽 지하철은 하루종일 계속되었다. 우리 집은 내가 할 일이라면 할 수 있을 만큼 낮잠을 자지 않았다. 집을 비우고 새벽에 일어나면 나는 서늘한 하늘을 볼 수 있었다.
+"아무리 새벽이라도 일을 마쳐야 한다."는 말은 없다. 정신
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 유영미에게 "우리는 그 모든 것이 인간사 그 자체구나"라고 말했다. 그리고 그 소년은 사랑받고 있다는 믿음과 생각, 그리고 그 소년의 아버지의 은총을 생각했다. 그러나 인간이 사랑의 대상이 될 수 없다는 것을 어린
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=0 max_scale=1.000e+00
+교육이 중요한 이유는 교육이 학습에 있어서 학습자의 역할에 적합한 것이고, 특히 학교 내에서 학습자가 자신이 직접 경험해야 하는 능력을 발달시키는 데 필요한 자질과 능력을 제시해 주기 때문이다. 그리고 학습자가 이러한 경험을 가질수록 
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 반드시 개인의 일을 하는 것이 아니라 다른 사람의 개인적 행동에 도움을 주는 것이다. 그런데 이러한 인간의 인간관계는 그렇게 중요한 의미를 가지지 못한다.
+물론 개인주의 도덕성도 문제이지만 윤리나 윤리에 우선순위를
+
+[GEN-glim40-flat_1.0] EP 1 완료!
+
+
+============================================================================================================================================
+GLIM 40 — POWER median ablation (HL_MAX=256 동결=v39 sweet spot, v38 1e12 rescale 본체)
+============================================================================================================================================
+
+Track      POWER       Params  TrainRaw    ValCE  ValPPL     BPC   GahGap  RareEnt    DistF    DistB     ΔB-F
+--------------------------------------------------------------------------------------------------------------------------------------------
+sharp_2.0   2.00   20,259,329    2.0064   1.9127    6.77  2.7595   0.5239   4.1391   2.0028   1.8563  -0.1465
+mid_1.5     1.50   20,259,329    2.0050   1.9104    6.76  2.7561   0.5277   4.3193   2.0017   1.8523  -0.1494
+flat_1.0    1.00   20,259,329    2.0050   1.9094    6.75  2.7547   0.5257   4.2556   2.0019   1.8511  -0.1507
+
+Track      POWER |   iMedHL   iTop10   iMaxHL  i>.9% i>.99% |   lMedHL   lTop10   lMaxHL  l>.9% l>.99%
+--------------------------------------------------------------------------------------------------------------------------------------------
+sharp_2.0   2.00 |    1.611    71.18    256.0   32.4   10.4 |    0.811   693.15    693.1   24.8   15.0
+mid_1.5     1.50 |    3.239    95.62    256.0   40.6   13.5 |    1.085   693.15    693.1   28.8   18.3
+flat_1.0    1.00 |    8.706   130.53    256.0   54.3   19.5 |    1.509   693.15    693.1   32.9   21.6
+
+해석 가이드:
+  [BPC] bits-per-char (ValCE/ln2). GLIM char-level이라 환산 자명. 트랜스포머 scaling 비교 단위(v40~ 축적).
+  [GahGap] glim_emb cosine(decay 무관, 비결정성 섞임). [RareEnt] 낮을수록 rare 자신감 = 판정 1순위.
+  [DistF/DistB] 윈도우 앞/뒤 per-token CE. ΔB-F 음수 클수록 먼 문맥 활용 (참고 — 단독 채택 금지).
+  [iMedHL] init median 반감기 — POWER 2.0/1.5/1.0 = 1.62/3.27/8.76 갈려야 정상(median 직격).
+  [iMedHL→lMedHL] 학습 상쇄 여부(l이 짧아지면 학습이 장기화 되돌린 것).
+
+판정 규칙 (POWER median ablation — HL_MAX=256 고정. ★ PPL 단독 채택 금지 ★):
+  최종 판정 우선순위:
+  1) RareEnt 악화 없는가 (양극단 다 악화 = U자, v39서 확인)
+  2) 생성에서 단어 고착/주제 루프 줄었는가 (정성)
+  3) DistB/ΔB-F 유지/개선 (참고 — v39 512처럼 '맥락↑ 어휘고착↑' 함정, 단독 채택 금지)
+  4) ValPPL 안 무너지는가
+  5) GahGap 과하게 안 무너지는가 (glim_emb이라 비결정성)
+  해석 분기:
+  - 1.5 승 → median이 너무 짧았음 (1.62→3.27토큰이 정답)
+  - 1.0 승 → GLIM은 더 긴 중간 기억 원함 (8.76토큰). v41서 0.75(median ~16토큰) 탐색
+  - 2.0 승 → decay 축 현행 최적. v41부터 decay 졸업 → 데이터질/EP2/의미평가/비한글로
+
+[SAVE] All results → /content/drive/MyDrive/glim40_results.json

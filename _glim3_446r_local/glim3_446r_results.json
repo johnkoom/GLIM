@@ -1,0 +1,207 @@
+{
+  "verdict": "GLIM3_446R_QUALITY_FAIL_CLOSE_RELATION_WRITE_PERMISSION",
+  "code_version": "GLIM3_446R_XNOR_LONG_MEMORY_WRITE_PERMISSION_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true,
+    "separate_relation_memory": false,
+    "native_ab_memory_preserved": true,
+    "binary_xnor_write_permission": true,
+    "permission_relation": "current_query_xnor_previous_key_per_channel",
+    "shortest_horizon_always_writes": true,
+    "relation_gated_horizons": [
+      16,
+      64,
+      256
+    ]
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9859920144081116,
+      "relation_sign_flip_fraction": 0.0234375,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.155565500259399
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 4.995147719979286
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.689007878303528
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.51925003528595
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9859920144081116,
+      "relation_sign_flip_fraction": 0.02099609375,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.159413143992424
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 4.991920128464699
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.676850616931915
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.532287508249283
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9579896330833435,
+      "relation_sign_flip_fraction": 0.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.15253221988678
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.00037744641304
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.69167597591877
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.538083046674728
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "qk_xnor_permission_mismatches": 0,
+    "nonbinary_qk_values": 0,
+    "nonbinary_permission_values": 0,
+    "tested_permissions": 8192,
+    "permission_density": 0.5155010223388672
+  },
+  "activation": {
+    "main_control_final_q3_difference_fraction": 0.8355684280395508,
+    "main_anchor_final_q3_difference_fraction": 0.8396511077880859,
+    "main_control_argmax_difference_fraction": 0.39593505859375,
+    "main_anchor_argmax_difference_fraction": 0.365478515625,
+    "write_permission_fraction": 0.519842267036438,
+    "permission_nonzero_fraction": 0.5273447036743164,
+    "blocked_write_fraction": 0.4801577888429165
+  },
+  "direct_gate_pass": true,
+  "direct_gate_failures": [],
+  "quality": {
+    "arms": {
+      "main": {
+        "bpc": 6.677891934290528,
+        "accuracy": 0.25823974609375
+      },
+      "control": {
+        "bpc": 6.678167147561908,
+        "accuracy": 0.25244140625
+      },
+      "anchor": {
+        "bpc": 6.66339224204421,
+        "accuracy": 0.25335693359375
+      }
+    },
+    "comparisons": {
+      "anchor": {
+        "mean_bpc_difference": 0.014499692246317863,
+        "bpc_improvement": -0.014499692246317863,
+        "window_net_win_percentage_points": -8.59375,
+        "bootstrap_95_interval": [
+          0.0018931577913463117,
+          0.027240788890048852
+        ]
+      },
+      "control": {
+        "mean_bpc_difference": -0.0002752132713794708,
+        "bpc_improvement": 0.0002752132713794708,
+        "window_net_win_percentage_points": -1.5625,
+        "bootstrap_95_interval": [
+          -0.01236385889351368,
+          0.011844005296006798
+        ]
+      }
+    },
+    "quality_gate_pass": false
+  },
+  "elapsed_seconds": 23.54491880000569,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "e4a33c25c0cd3262c3f59f16c2452ff7204270a79f1909a958912afaf96ce079",
+    "card": "07656ca21df4bee3f5c12927beb6e8d88200ca9498c15b3d98c6a2d735703a81"
+  },
+  "claim_boundary": "same-origin dim64 long-memory-write-permission primary screen; no official 58/66/38 or quality-improvement claim before independent split"
+}

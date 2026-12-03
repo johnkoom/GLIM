@@ -1,0 +1,137 @@
+{
+  "experiment_name": "GLIM99_T256",
+  "question": "본체 B에서 SEQ 256 vs 512. 256이 이겼으니 한 칸 더.",
+  "smoke": false,
+  "config": {
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "batch": 24,
+    "hidden": 512,
+    "layers": 6,
+    "lr": 0.0008,
+    "bf16": true,
+    "seed": 1061,
+    "vocab": 1817,
+    "body": "B",
+    "parent": "105 PASS T256"
+  },
+  "tracks": {
+    "T256": {
+      "track": "T256",
+      "desc": "본체 B 장거리 T256",
+      "config": {
+        "sub": "bits58",
+        "decay": "s"
+      },
+      "params": 19877657,
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.153879717673064
+      },
+      "glim_init_max_error": NaN,
+      "halflife_init": {
+        "median": 16.00023651123047,
+        "p10": 1.7392126321792603,
+        "p90": 147.19305419921875,
+        "max": 256.0,
+        "frac_lt2": 0.125,
+        "frac_5_50": 0.4140625,
+        "frac_ge256": 0.001953125
+      },
+      "halflife_final": {
+        "median": 13.695655822753906,
+        "p10": 1.300316572189331,
+        "p90": 122.41195678710938,
+        "max": 234.4457550048828,
+        "frac_lt2": 0.177734375,
+        "frac_5_50": 0.392578125,
+        "frac_ge256": 0.0
+      },
+      "metrics": {
+        "ce": 2.3629273660480976,
+        "bpc": 3.408983592978411,
+        "ppl": 10.6220004678767,
+        "ce_front": 2.4257397034588983,
+        "ce_mid": 2.3443257948931526,
+        "ce_back": 2.3192306174788366
+      },
+      "tail": {
+        "rare_ce": 9.415833008289336,
+        "rare_bpc": 13.584175586897636,
+        "rare_entropy": 4.775619333982467,
+        "rare_tokens": 80,
+        "head_ce": 2.358619966713139,
+        "head_tokens": 130992
+      },
+      "residual_norm": 0.0,
+      "steps": 8138,
+      "seconds": 865.1853091716766,
+      "seq_len": 256
+    },
+    "T512": {
+      "track": "T512",
+      "desc": "본체 B 장거리 T512",
+      "config": {
+        "sub": "bits58",
+        "decay": "s"
+      },
+      "params": 19877657,
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.153879717673064
+      },
+      "glim_init_max_error": NaN,
+      "halflife_init": {
+        "median": 22.627838134765625,
+        "p10": 1.8637893199920654,
+        "p90": 274.7091064453125,
+        "max": 512.0,
+        "frac_lt2": 0.111328125,
+        "frac_5_50": 0.369140625,
+        "frac_ge256": 0.111328125
+      },
+      "halflife_final": {
+        "median": 19.47823715209961,
+        "p10": 1.3387084007263184,
+        "p90": 217.3134765625,
+        "max": 528.0618896484375,
+        "frac_lt2": 0.166015625,
+        "frac_5_50": 0.3427734375,
+        "frac_ge256": 0.06868489583333333
+      },
+      "metrics": {
+        "ce": 2.2765938490629196,
+        "bpc": 3.2844306561613914,
+        "ppl": 9.743436209912508,
+        "ce_front": 2.3263064777149873,
+        "ce_mid": 2.256737335990457,
+        "ce_back": 2.2470848615779433
+      },
+      "tail": {
+        "rare_ce": 8.856279482368295,
+        "rare_bpc": 12.776910489939416,
+        "rare_entropy": 4.709952583749786,
+        "rare_tokens": 131,
+        "head_ce": 2.2733041722882072,
+        "head_tokens": 262013
+      },
+      "residual_norm": 0.0,
+      "steps": 8137,
+      "seconds": 1834.5163259506226,
+      "seq_len": 512
+    }
+  },
+  "verdict": {
+    "bpc_gain_512_vs_256": 0.12455293681701951,
+    "back_gain_512_vs_256": 0.07214575590089334,
+    "pass": true,
+    "rule": "T512 vs T256 back CE ≥ 0.010",
+    "vs_glim60_T512_pct_behind": 12.767330459589779,
+    "next_if_pass": "89 state passing Colab",
+    "next_if_fail": "lock T256, still 89 Colab; mixer not yet"
+  },
+  "glim60_bpc": 2.9125728549,
+  "seconds": 2705.646101474762
+}

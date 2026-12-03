@@ -1,0 +1,563 @@
+{
+  "experiment": "GLIM3_636_GLIM120_JAMO_PARTIAL_MEMORY_OWNERSHIP_V1",
+  "question": "Can exact Jamo partial-context rungs retrieve observed successors and beat both token-ID exact backoff and a frequency-matched tuple shuffle?",
+  "verdict": "GLIM3_636_NO_GLIM_OWNED_MEMORY_GAIN",
+  "configuration": {
+    "body": "sealed GLIM120 2G 12-layer xLSTM",
+    "body_trainable_parameters": 0,
+    "checkpoint_contract": {
+      "path": "D:\\글림파일들\\.codex_tmp\\GLIM3_635_INPUTS\\glim_120_xlstm_2g_12l.pt",
+      "sha256": "c29d7a8787410198378b2b6dd66588caa3b985db8588fd07042e7aa296dfd15d",
+      "bytes": 554767087,
+      "experiment_name": "GLIM120_XLSTM_2G_12L_LOOK",
+      "code": "120_2G12_LS0_V1",
+      "step": 156367,
+      "seq": 512,
+      "blocks": 12,
+      "ff": 4,
+      "params": 46156282,
+      "vocab": 2362,
+      "checks": {
+        "experiment": true,
+        "code": true,
+        "step": true,
+        "seq": true,
+        "blocks": true,
+        "ff": true,
+        "label_smoothing": true,
+        "dropout": true,
+        "params": true,
+        "vocab": true,
+        "model_state": true
+      }
+    },
+    "checkpoint_sha256": "c29d7a8787410198378b2b6dd66588caa3b985db8588fd07042e7aa296dfd15d",
+    "train_ids": "D:\\글림파일들\\.codex_tmp\\GLIM3_635_INPUTS\\glim_116_train_ids.npy",
+    "val_ids": "D:\\글림파일들\\.codex_tmp\\GLIM3_635_INPUTS\\glim_116_val_ids.npy",
+    "chars_sha256": "6983767d88e5879e7e0066d5f97fc35e60b53a7b6c7dab7e54e2cd456735e072",
+    "scales": [
+      100000,
+      400000
+    ],
+    "seq_len": 128,
+    "cal_windows": 4,
+    "test_windows": 8,
+    "replicates": 1,
+    "weight_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15000000000000002,
+      0.2,
+      0.25,
+      0.30000000000000004,
+      0.35000000000000003,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6000000000000001,
+      0.65,
+      0.7000000000000001,
+      0.75,
+      0.8,
+      0.8500000000000001,
+      0.9,
+      0.9500000000000001,
+      1.0
+    ],
+    "frequency_bands": 8,
+    "utility_gate": 0.01,
+    "ownership_gate": 0.01,
+    "external_pretrained_model": false,
+    "joint_softmax_preserved": true,
+    "memory_values": "observed next-token integer counts only",
+    "test_target_used_for_routing": false
+  },
+  "self_test": {
+    "passed": true,
+    "step0_weight_zero_identity_error": 0.0,
+    "probability_sum_max_error": 2.384185791015625e-07,
+    "true_shuffle_active_difference": 0.14139655232429504,
+    "shuffle_audit": {
+      "hangul_rows": 59,
+      "moved_tuple_rate": 0.8813559322033898,
+      "tuple_multiset_equal": true,
+      "bands": [
+        {
+          "size": 8,
+          "multiset_equal": true
+        },
+        {
+          "size": 8,
+          "multiset_equal": true
+        },
+        {
+          "size": 8,
+          "multiset_equal": true
+        },
+        {
+          "size": 7,
+          "multiset_equal": true
+        },
+        {
+          "size": 7,
+          "multiset_equal": true
+        },
+        {
+          "size": 7,
+          "multiset_equal": true
+        },
+        {
+          "size": 7,
+          "multiset_equal": true
+        },
+        {
+          "size": 7,
+          "multiset_equal": true
+        }
+      ],
+      "true_tuple_sha256": "6401cea8c988fcdf7bc02f1eecddee6bf52d37a22db9bcae81e0267db6a00c22",
+      "shuffle_tuple_sha256": "6401cea8c988fcdf7bc02f1eecddee6bf52d37a22db9bcae81e0267db6a00c22"
+    }
+  },
+  "scale_results": [
+    {
+      "memory_train_tokens": 100000,
+      "tables": {
+        "R1": {
+          "label": "R1_current",
+          "contexts": 704,
+          "rows": 8422,
+          "bytes": 87088,
+          "build_seconds": 0.0029993057250976562
+        },
+        "R2_exact": {
+          "label": "R2_exact",
+          "contexts": 8421,
+          "rows": 24098,
+          "bytes": 428572,
+          "build_seconds": 0.0031385421752929688
+        },
+        "R2T_true": {
+          "label": "R2T_true",
+          "contexts": 2278,
+          "rows": 13363,
+          "bytes": 170688,
+          "build_seconds": 0.002000093460083008
+        },
+        "R2CT_true": {
+          "label": "R2CT_true",
+          "contexts": 5567,
+          "rows": 19859,
+          "bytes": 314748,
+          "build_seconds": 0.002027273178100586
+        }
+      },
+      "replicates": [
+        {
+          "replicate": 1,
+          "seed": 636101,
+          "cal_starts_sha256": "0199790cf90e1d803308d2d1a7ffd9b24de06bccc92555980cba61f03d990e93",
+          "test_starts_sha256": "b12c732688db98d4615cba9b49a0b9faddd6ccb1dc59ef4ccaca3cb71ac7948b",
+          "shuffle_audit": {
+            "hangul_rows": 2349,
+            "moved_tuple_rate": 0.9765857811834824,
+            "tuple_multiset_equal": true,
+            "bands": [
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              }
+            ],
+            "true_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392",
+            "shuffle_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392"
+          },
+          "calibration": {
+            "tokens": 512,
+            "best_bpc": {
+              "A_body": 2.1143462395618142,
+              "B_token_exact": 2.1143461965661516,
+              "D_true_jamo": 2.1143461965661516,
+              "E_shuffle_jamo": 2.1143461965661516
+            },
+            "weights": {
+              "B_token_exact": 0.0,
+              "D_true_jamo": 0.0,
+              "E_shuffle_jamo": 0.0
+            },
+            "probability_sum_max_error": 2.384185791015625e-07
+          },
+          "test": {
+            "windows": 8,
+            "tokens": 1024,
+            "bpc": {
+              "A_body": 2.351174771785736,
+              "B_token_exact": 2.351174771785736,
+              "D_true_jamo": 2.351174771785736,
+              "E_shuffle_jamo": 2.351174771785736
+            },
+            "gains": {
+              "A_minus_B": 0.0,
+              "A_minus_D": 0.0,
+              "B_minus_D_utility": 0.0,
+              "E_minus_D_ownership": 0.0
+            },
+            "window_bpc": {
+              "A_body": [
+                1.911130666732788,
+                2.4362640380859375,
+                3.0822370052337646,
+                2.341141700744629,
+                2.046901226043701,
+                2.241962432861328,
+                2.595604181289673,
+                2.1541569232940674
+              ],
+              "B_token_exact": [
+                1.911130666732788,
+                2.4362640380859375,
+                3.0822370052337646,
+                2.341141700744629,
+                2.046901226043701,
+                2.241962432861328,
+                2.595604181289673,
+                2.1541569232940674
+              ],
+              "D_true_jamo": [
+                1.911130666732788,
+                2.4362640380859375,
+                3.0822370052337646,
+                2.341141700744629,
+                2.046901226043701,
+                2.241962432861328,
+                2.595604181289673,
+                2.1541569232940674
+              ],
+              "E_shuffle_jamo": [
+                1.911130666732788,
+                2.4362640380859375,
+                3.0822370052337646,
+                2.341141700744629,
+                2.046901226043701,
+                2.241962432861328,
+                2.595604181289673,
+                2.1541569232940674
+              ]
+            },
+            "probability_sum_max_error": 2.980232238769531e-07
+          },
+          "bootstrap": {
+            "B_minus_D": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "positive_window_rate": 0.0
+            },
+            "E_minus_D": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "positive_window_rate": 0.0
+            },
+            "A_minus_D": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "positive_window_rate": 0.0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "A_minus_B": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "A_minus_D": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "B_minus_D_utility": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "E_minus_D_ownership": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "ownership_ci_positive_replicates": 0
+      },
+      "elapsed_seconds": 1.8381662368774414
+    },
+    {
+      "memory_train_tokens": 400000,
+      "tables": {
+        "R1": {
+          "label": "R1_current",
+          "contexts": 1240,
+          "rows": 22523,
+          "bytes": 214904,
+          "build_seconds": 0.0061609745025634766
+        },
+        "R2_exact": {
+          "label": "R2_exact",
+          "contexts": 22523,
+          "rows": 76029,
+          "bytes": 1238876,
+          "build_seconds": 0.010967731475830078
+        },
+        "R2T_true": {
+          "label": "R2T_true",
+          "contexts": 4521,
+          "rows": 37572,
+          "bytes": 427164,
+          "build_seconds": 0.007999897003173828
+        },
+        "R2CT_true": {
+          "label": "R2CT_true",
+          "contexts": 12941,
+          "rows": 59474,
+          "bytes": 838140,
+          "build_seconds": 0.009006023406982422
+        }
+      },
+      "replicates": [
+        {
+          "replicate": 1,
+          "seed": 646101,
+          "cal_starts_sha256": "8fcd5bd3af2da5547d04412db82a5e468015c4434e109b6e9be5df234747e56b",
+          "test_starts_sha256": "5ca842ecbb819e1344581d8967e4a92cee45adc4bcbdcc571b1c134a393b849b",
+          "shuffle_audit": {
+            "hangul_rows": 2349,
+            "moved_tuple_rate": 0.9855257556406982,
+            "tuple_multiset_equal": true,
+            "bands": [
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              }
+            ],
+            "true_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392",
+            "shuffle_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392"
+          },
+          "calibration": {
+            "tokens": 512,
+            "best_bpc": {
+              "A_body": 2.5826634250111344,
+              "B_token_exact": 2.5826633390198093,
+              "D_true_jamo": 2.5826633390198093,
+              "E_shuffle_jamo": 2.5826633390198093
+            },
+            "weights": {
+              "B_token_exact": 0.0,
+              "D_true_jamo": 0.0,
+              "E_shuffle_jamo": 0.0
+            },
+            "probability_sum_max_error": 2.384185791015625e-07
+          },
+          "test": {
+            "windows": 8,
+            "tokens": 1024,
+            "bpc": {
+              "A_body": 2.163693755865097,
+              "B_token_exact": 2.163693755865097,
+              "D_true_jamo": 2.163693755865097,
+              "E_shuffle_jamo": 2.163693755865097
+            },
+            "gains": {
+              "A_minus_B": 0.0,
+              "A_minus_D": 0.0,
+              "B_minus_D_utility": 0.0,
+              "E_minus_D_ownership": 0.0
+            },
+            "window_bpc": {
+              "A_body": [
+                2.5130555629730225,
+                2.0363337993621826,
+                2.074033260345459,
+                1.9763432741165161,
+                2.7832753658294678,
+                2.054070234298706,
+                1.775034785270691,
+                2.0974037647247314
+              ],
+              "B_token_exact": [
+                2.5130555629730225,
+                2.0363337993621826,
+                2.074033260345459,
+                1.9763432741165161,
+                2.7832753658294678,
+                2.054070234298706,
+                1.775034785270691,
+                2.0974037647247314
+              ],
+              "D_true_jamo": [
+                2.5130555629730225,
+                2.0363337993621826,
+                2.074033260345459,
+                1.9763432741165161,
+                2.7832753658294678,
+                2.054070234298706,
+                1.775034785270691,
+                2.0974037647247314
+              ],
+              "E_shuffle_jamo": [
+                2.5130555629730225,
+                2.0363337993621826,
+                2.074033260345459,
+                1.9763432741165161,
+                2.7832753658294678,
+                2.054070234298706,
+                1.775034785270691,
+                2.0974037647247314
+              ]
+            },
+            "probability_sum_max_error": 2.980232238769531e-07
+          },
+          "bootstrap": {
+            "B_minus_D": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "positive_window_rate": 0.0
+            },
+            "E_minus_D": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "positive_window_rate": 0.0
+            },
+            "A_minus_D": {
+              "mean": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "positive_window_rate": 0.0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "A_minus_B": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "A_minus_D": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "B_minus_D_utility": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "E_minus_D_ownership": {
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0
+          ]
+        },
+        "ownership_ci_positive_replicates": 0
+      },
+      "elapsed_seconds": 0.9433674812316895
+    }
+  ],
+  "scale_ownership_retention": null,
+  "provenance": {
+    "script": "D:\\글림파일들\\GLIM3_636_GLIM120_JAMO_PARTIAL_MEMORY_OWNERSHIP_LOCAL.py",
+    "script_sha256": "95bbc72222fccee6cac15d73c2faae0cfdea2ab6551a25d0ee53ad33e0ac434c",
+    "loader": "D:\\글림파일들\\GLIM_J_32_GLIM120_BODY_SWAP_LOCAL.py",
+    "loader_sha256": "d904648c4b6b01fd4bf0ed2bdbcdf45f7e0fef39a88b5db43cc15b768e57ba48"
+  },
+  "claim_boundary": "Frozen-body local next-token memory ownership test. Full GLIM addresses are token-ID-isomorphic; only D over B and D over matched E can be called GLIM-owned. This is not semantic understanding or Transformer-beating proof.",
+  "elapsed_seconds": 5.959451675415039
+}

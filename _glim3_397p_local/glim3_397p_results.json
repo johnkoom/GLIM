@@ -1,0 +1,457 @@
+{
+  "code_version": "GLIM3_397P_CCTC_LOCAL_PREDICTIVE_VALUE_ROUTER_V1",
+  "code_sha256": "3288bb40f4be7ac8e2bf3324cb78080e892a1a42df7fcf91db2f8f216195c015",
+  "card_sha256": "76e1e3947807d8e13c59bd7e1f20c7e501856278a5623d97dacd6d8b5e7521c9",
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus_20MB": "719024616418224b48ccb0cf6eca4b2a57cce6df7b486043a74ff228e1618089",
+    "vocabulary": "a08a2c0b269042f0f87bd7a24bd499b895ef92ae8e55b297319e7e1b7aacb112",
+    "labels": "d6dc493d69331756e6a1ef80455aee9b73d316287d5bedec611af3d60a2a61e2",
+    "graph_20MB_structural": "28bd4b31d3cc816dc329a8d194ed4f15cb902a4f7f17c3a25471fec7b4bc99f1",
+    "code": "3288bb40f4be7ac8e2bf3324cb78080e892a1a42df7fcf91db2f8f216195c015",
+    "card": "76e1e3947807d8e13c59bd7e1f20c7e501856278a5623d97dacd6d8b5e7521c9",
+    "base_395": "1ae89709ded5e4989bd90442273948ba3d680cae00f162a638106d04f1d48b27",
+    "base_396": "44ec855c4184683c394a11a0fda83640e774aae4ba7aa3a445ca8bd864887b9f"
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "device": "cuda",
+    "fp32_only": true,
+    "value_training_backprop": false,
+    "cctc_hops_changed": false,
+    "body_was_bp_trained": true,
+    "external_model_or_embedding": false,
+    "candidate_set_used": false,
+    "evidence_coefficient": 1,
+    "top_k_or_threshold": null,
+    "value_tie": "+1"
+  },
+  "query_audit": {
+    "scan": {
+      "raw_lines": 75629,
+      "bytes_read": 19999462,
+      "duplicates_removed": 387,
+      "unique_documents": 75242,
+      "training_documents": 74493,
+      "test_documents": {
+        "기존": 390,
+        "추가": 346
+      },
+      "small_boundary_crossing_documents_excluded_from_10MB": 1,
+      "large_boundary_truncated_documents_excluded": 1,
+      "complete_line_boundary": true
+    },
+    "raw_direct_pairs": 694682,
+    "query_count": 512,
+    "eligible_documents": {
+      "기존": 256,
+      "추가": 256
+    },
+    "source_derangement": {
+      "seed": 334401,
+      "bins": 46,
+      "singletons": 7,
+      "fixed_points": 7
+    },
+    "source_activation": {
+      "source_activation_cache_size": 5064,
+      "source_activation_positive_count": 5061,
+      "source_control_activation_cache_size": 2881,
+      "source_control_activation_positive_count": 2880,
+      "all_selected_source_controls_positive": true,
+      "active_test_source_fixed_count": 6,
+      "active_test_source_fixed_rate": 0.0011855364552459987
+    }
+  },
+  "document_audit": {
+    "read_bytes": 19999462,
+    "raw_lines": 75629,
+    "duplicates_removed": 387,
+    "documents_recovered": 512,
+    "documents_missing": 0
+  },
+  "value_training_audit": {
+    "read_bytes": 19999462,
+    "raw_lines": 75629,
+    "duplicates_removed": 387,
+    "training_documents": 74493,
+    "test_documents_excluded": 749,
+    "query_document_hash_overlap": 0,
+    "training_adjacencies": 1082318,
+    "unique_source_character_cells": 433539,
+    "learned_value_rows": 29944,
+    "mean_events_per_learned_value": 36.14473684210526,
+    "mean_non_tie_bit_fraction": 0.9739982733394003,
+    "unknown_target_characters": 0,
+    "value_bytes": 15360000,
+    "raw_vote_bytes": 61440000
+  },
+  "model_parity": {
+    "characters": 32,
+    "logits_bit_exact": true,
+    "state_bit_exact": true,
+    "max_logit_abs_difference": 0.0,
+    "max_state_abs_difference": 0.0
+  },
+  "activation": {
+    "strict_unseen_queries": 512,
+    "documents_recovered": 512,
+    "source_value_availability_rate": 1.0,
+    "common_activation_rate": 0.767578125,
+    "active_queries": 393,
+    "mean_positive_relation_values": 9.052734375,
+    "main_vs_relation_shuffle_value_change_rate_active": 0.9872773536895675,
+    "main_vs_source_only_argmax_change_rate": 0.2734375,
+    "vote_slow_rows": 128,
+    "vote_slow_mismatches": 0,
+    "value_binary_errors": 0,
+    "recall_binary_errors": 0,
+    "raw_six_bit_fixed_word_errors": 0,
+    "output_frame_errors_all_arms": 0,
+    "unknown_input_character_rate": 0.0,
+    "relation_weight_right_shifts": {
+      "0": 393
+    }
+  },
+  "activation_gates": {
+    "strict_unseen_512": true,
+    "documents_512": true,
+    "strict_checkpoint_load_and_fp32_full_step_exact": true,
+    "training_query_document_overlap_zero": true,
+    "training_adjacencies_gt_100k": true,
+    "learned_values_gt_10k": true,
+    "mean_non_tie_bits_ge_50pct": true,
+    "activation_ge_20pct": true,
+    "ownership_value_change_ge_20pct": true,
+    "main_output_change_vs_source_ge_10pct": true,
+    "binary_value_exact": true,
+    "raw_six_bit_fixed_word_exact": true,
+    "valid_output_frames": true,
+    "vote_128_exact": true
+  },
+  "verdict": "GLIM3_397P_CCTC_LOCAL_PREDICTIVE_VALUE_ROUTER_FAIL",
+  "performance_opened": true,
+  "labels_loaded_after_activation": true,
+  "metrics": {
+    "frozen": {
+      "first_character_exact": 0.126953125,
+      "first_character_exact_count": 65,
+      "target_bits_per_character": 7.302867889404297,
+      "active_first_character_exact": 0.1272264631043257,
+      "active_target_bits_per_character": 7.333147048950195
+    },
+    "source_only": {
+      "first_character_exact": 0.09765625,
+      "first_character_exact_count": 50,
+      "target_bits_per_character": 8.878469467163086,
+      "active_first_character_exact": 0.08396946564885496,
+      "active_target_bits_per_character": 9.121589660644531
+    },
+    "main": {
+      "first_character_exact": 0.076171875,
+      "first_character_exact_count": 39,
+      "target_bits_per_character": 10.920236587524414,
+      "active_first_character_exact": 0.05597964376590331,
+      "active_target_bits_per_character": 11.781603813171387
+    },
+    "relation_shuffle": {
+      "first_character_exact": 0.076171875,
+      "first_character_exact_count": 39,
+      "target_bits_per_character": 10.929418563842773,
+      "active_first_character_exact": 0.05597964376590331,
+      "active_target_bits_per_character": 11.793564796447754
+    },
+    "uniform_value": {
+      "first_character_exact": 0.078125,
+      "first_character_exact_count": 40,
+      "target_bits_per_character": 10.95179557800293,
+      "active_first_character_exact": 0.058524173027989825,
+      "active_target_bits_per_character": 11.822717666625977
+    },
+    "recent_value": {
+      "first_character_exact": 0.076171875,
+      "first_character_exact_count": 39,
+      "target_bits_per_character": 10.934686660766602,
+      "active_first_character_exact": 0.05597964376590331,
+      "active_target_bits_per_character": 11.800429344177246
+    }
+  },
+  "differences": {
+    "strongest_exact_relation_control": "uniform_value",
+    "strongest_bits_relation_control": "relation_shuffle",
+    "main_minus_frozen_exact_pp": -5.078125,
+    "main_minus_frozen_exact_bootstrap95_pp": [
+      -7.8125,
+      -2.34375
+    ],
+    "main_minus_frozen_target_bits": 3.6173696517944336,
+    "main_minus_frozen_target_bits_bootstrap95": [
+      3.163887697458267,
+      4.0840466022491455
+    ],
+    "main_minus_source_only_exact_pp": -2.1484375,
+    "main_minus_source_only_exact_bootstrap95_pp": [
+      -3.7109375,
+      -0.78125
+    ],
+    "main_minus_source_only_target_bits": 2.0417680740356445,
+    "main_minus_source_only_target_bits_bootstrap95": [
+      1.7940637201070786,
+      2.3011367976665498
+    ],
+    "main_minus_strongest_relation_exact_exact_pp": -0.1953125,
+    "main_minus_strongest_relation_exact_exact_bootstrap95_pp": [
+      -1.171875,
+      0.5859375
+    ],
+    "main_minus_strongest_relation_exact_target_bits": -0.009180930443108082,
+    "main_minus_strongest_relation_exact_target_bits_bootstrap95": [
+      -0.07964149247854949,
+      0.05808809241279945
+    ],
+    "main_minus_frozen_exact_count": -26
+  },
+  "performance_gates": {
+    "exact_main_minus_frozen_ge_1pp": false,
+    "exact_main_minus_frozen_ci_low_gt_0": false,
+    "bits_main_minus_frozen_le_minus_002": false,
+    "bits_main_minus_frozen_ci_high_lt_0": false,
+    "exact_main_minus_source_only_ge_1pp": false,
+    "exact_main_minus_source_only_ci_low_gt_0": false,
+    "bits_main_minus_source_only_le_minus_002": false,
+    "bits_main_minus_source_only_ci_high_lt_0": false,
+    "exact_main_minus_strongest_relation_exact_ge_1pp": false,
+    "exact_main_minus_strongest_relation_exact_ci_low_gt_0": false,
+    "bits_main_minus_strongest_relation_exact_le_minus_002": false,
+    "bits_main_minus_strongest_relation_exact_ci_high_lt_0": false,
+    "actual_output_at_least_five_more_than_frozen": false,
+    "actual_output_not_below_strongest_relation_control": false
+  },
+  "candidate_free_output_examples": [
+    {
+      "query_id": 0,
+      "source": "것입니다",
+      "target_word": "백",
+      "target_first_character": "백",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "그",
+      "main": "하",
+      "relation_shuffle": "하",
+      "uniform_value": "하",
+      "recent_value": "하"
+    },
+    {
+      "query_id": 1,
+      "source": "조직이",
+      "target_word": "관리하는",
+      "target_first_character": "관",
+      "active": false,
+      "source_value": true,
+      "frozen": "있",
+      "source_only": "가",
+      "main": "가",
+      "relation_shuffle": "가",
+      "uniform_value": "가",
+      "recent_value": "가"
+    },
+    {
+      "query_id": 2,
+      "source": "차를",
+      "target_word": "마시지",
+      "target_first_character": "마",
+      "active": true,
+      "source_value": true,
+      "frozen": "주",
+      "source_only": "보",
+      "main": "보",
+      "relation_shuffle": "보",
+      "uniform_value": "보",
+      "recent_value": "보"
+    },
+    {
+      "query_id": 3,
+      "source": "심정으로",
+      "target_word": "하늘을",
+      "target_first_character": "하",
+      "active": true,
+      "source_value": true,
+      "frozen": "이",
+      "source_only": "나",
+      "main": "나",
+      "relation_shuffle": "나",
+      "uniform_value": "나",
+      "recent_value": "나"
+    },
+    {
+      "query_id": 4,
+      "source": "후",
+      "target_word": "아기의",
+      "target_first_character": "아",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "이",
+      "main": "나",
+      "relation_shuffle": "부",
+      "uniform_value": "나",
+      "recent_value": "나"
+    },
+    {
+      "query_id": 5,
+      "source": "정리할",
+      "target_word": "기회가",
+      "target_first_character": "기",
+      "active": false,
+      "source_value": true,
+      "frozen": "수",
+      "source_only": "수",
+      "main": "수",
+      "relation_shuffle": "수",
+      "uniform_value": "수",
+      "recent_value": "수"
+    },
+    {
+      "query_id": 6,
+      "source": "있다",
+      "target_word": "변화와",
+      "target_first_character": "변",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "그",
+      "main": "이",
+      "relation_shuffle": "그",
+      "uniform_value": "이",
+      "recent_value": "이"
+    },
+    {
+      "query_id": 7,
+      "source": "바르게",
+      "target_word": "이해하고",
+      "target_first_character": "이",
+      "active": true,
+      "source_value": true,
+      "frozen": "하",
+      "source_only": "하",
+      "main": "하",
+      "relation_shuffle": "하",
+      "uniform_value": "하",
+      "recent_value": "하"
+    },
+    {
+      "query_id": 8,
+      "source": "얼굴은",
+      "target_word": "땀으로",
+      "target_first_character": "땀",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "바",
+      "main": "바",
+      "relation_shuffle": "바",
+      "uniform_value": "바",
+      "recent_value": "바"
+    },
+    {
+      "query_id": 9,
+      "source": "마침내",
+      "target_word": "믿지",
+      "target_first_character": "믿",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "나",
+      "main": "나",
+      "relation_shuffle": "나",
+      "uniform_value": "나",
+      "recent_value": "나"
+    },
+    {
+      "query_id": 10,
+      "source": "생산할",
+      "target_word": "때의",
+      "target_first_character": "때",
+      "active": true,
+      "source_value": true,
+      "frozen": "수",
+      "source_only": "수",
+      "main": "수",
+      "relation_shuffle": "수",
+      "uniform_value": "수",
+      "recent_value": "수"
+    },
+    {
+      "query_id": 11,
+      "source": "버는",
+      "target_word": "재능은",
+      "target_first_character": "재",
+      "active": false,
+      "source_value": true,
+      "frozen": "사",
+      "source_only": "사",
+      "main": "사",
+      "relation_shuffle": "사",
+      "uniform_value": "사",
+      "recent_value": "사"
+    },
+    {
+      "query_id": 12,
+      "source": "부하들을",
+      "target_word": "시켜",
+      "target_first_character": "시",
+      "active": true,
+      "source_value": true,
+      "frozen": "위",
+      "source_only": "보",
+      "main": "보",
+      "relation_shuffle": "보",
+      "uniform_value": "보",
+      "recent_value": "보"
+    },
+    {
+      "query_id": 13,
+      "source": "다가섰다",
+      "target_word": "그러고는",
+      "target_first_character": "그",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "그",
+      "main": "나",
+      "relation_shuffle": "나",
+      "uniform_value": "나",
+      "recent_value": "나"
+    },
+    {
+      "query_id": 14,
+      "source": "친구와",
+      "target_word": "오랫동안",
+      "target_first_character": "오",
+      "active": false,
+      "source_value": true,
+      "frozen": "함",
+      "source_only": "함",
+      "main": "함",
+      "relation_shuffle": "함",
+      "uniform_value": "함",
+      "recent_value": "함"
+    },
+    {
+      "query_id": 15,
+      "source": "것만으로는",
+      "target_word": "네모",
+      "target_first_character": "네",
+      "active": true,
+      "source_value": true,
+      "frozen": "그",
+      "source_only": "부",
+      "main": "부",
+      "relation_shuffle": "부",
+      "uniform_value": "부",
+      "recent_value": "거"
+    }
+  ],
+  "elapsed_seconds": 83.07842939998955
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "GLIM4_01_PREDICTIVE_ERROR_CLOCK_GATE_V1",
+  "verdict": "KILL_PREDICTIVE_ERROR_CLOCK_GATE_FAIL",
+  "claim_boundary": "Fixed-budget linear necessary-condition probe only; not a completed LM, not general novelty, and not GLIM4-02.",
+  "hypothesis": "GLIM lower-prediction errors form a slower, more useful, canonically owned state clock than matched recent raw bits.",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "base_train_chars": 20000,
+    "probe_train_chars": 2000,
+    "test_chars": 2000,
+    "base_order": 20,
+    "feature_weights_per_probe": 262144,
+    "history_slots": 8,
+    "features_per_step_max": 12,
+    "learning_rate": 0.05,
+    "accumulator_initial": 1.0,
+    "weight_clip": 8.0,
+    "seed": 40101801,
+    "external_model_weight_embedding_teacher": false
+  },
+  "invariants": {
+    "reconstruction": "bit = hard_prediction XOR error",
+    "upper_state_update": "EVENT changes only when error=1",
+    "state_and_parameter_count_independent_of_corpus": true,
+    "arbitrary_unbounded_history_lossless_claim": false
+  },
+  "arms": {
+    "TRUE": {
+      "name": "TRUE",
+      "base_char_bpc": 6.979251694067063,
+      "event_char_bpc": 6.92215784527494,
+      "raw_char_bpc": 6.9600393588152345,
+      "event_gain_over_base": 0.05709384879212287,
+      "raw_gain_over_base": 0.019212335251828527,
+      "event_advantage_over_raw": 0.03788151354029434,
+      "test_bits": 41568,
+      "test_errors": 4457,
+      "test_error_rate": 0.10722190146266358,
+      "exact_reconstruction_mismatches": 0,
+      "event_span_8": {
+        "observations": 4450,
+        "p10_bits": 31,
+        "median_bits": 65,
+        "p90_bits": 103,
+        "right_censored_at": 4096
+      },
+      "phase_audit": {
+        "rows": 1817,
+        "maximum_code_bits": 49,
+        "parse_failures": 0,
+        "maximum_phase": 62
+      },
+      "probe_train": {
+        "bits": 41544,
+        "errors": 3623,
+        "exact_reconstruction_mismatches": 0,
+        "event_history_filled": 8,
+        "raw_history_filled": 8,
+        "event_online_loss_bits": 10915.556122782598,
+        "raw_online_loss_bits": 11010.874598941122
+      },
+      "weights": {
+        "event_parameters": 262144,
+        "raw_parameters": 262144,
+        "event_finite": true,
+        "raw_finite": true,
+        "event_nonzero": 87526,
+        "raw_nonzero": 7196
+      },
+      "elapsed_seconds": 7.3366925999871455
+    },
+    "SHUFFLE": {
+      "name": "SHUFFLE",
+      "base_char_bpc": 7.71966880112469,
+      "event_char_bpc": 7.617083494107575,
+      "raw_char_bpc": 7.593221676826434,
+      "event_gain_over_base": 0.10258530701711432,
+      "raw_gain_over_base": 0.1264471242982559,
+      "event_advantage_over_raw": -0.023861817281141562,
+      "test_bits": 43888,
+      "test_errors": 5076,
+      "test_error_rate": 0.11565803864382064,
+      "exact_reconstruction_mismatches": 0,
+      "event_span_8": {
+        "observations": 5069,
+        "p10_bits": 22,
+        "median_bits": 60,
+        "p90_bits": 99,
+        "right_censored_at": 4096
+      },
+      "phase_audit": {
+        "rows": 1817,
+        "maximum_code_bits": 49,
+        "parse_failures": 0,
+        "maximum_phase": 62
+      },
+      "probe_train": {
+        "bits": 43307,
+        "errors": 3861,
+        "exact_reconstruction_mismatches": 0,
+        "event_history_filled": 8,
+        "raw_history_filled": 8,
+        "event_online_loss_bits": 11619.108888443301,
+        "raw_online_loss_bits": 11658.833747705074
+      },
+      "weights": {
+        "event_parameters": 262144,
+        "raw_parameters": 262144,
+        "event_finite": true,
+        "raw_finite": true,
+        "event_nonzero": 88565,
+        "raw_nonzero": 7385
+      },
+      "elapsed_seconds": 0.043768800038378686
+    },
+    "TOKEN": {
+      "name": "TOKEN",
+      "base_char_bpc": 7.700202686686542,
+      "event_char_bpc": 7.56349609910737,
+      "raw_char_bpc": 7.589475239077099,
+      "event_gain_over_base": 0.1367065875791722,
+      "raw_gain_over_base": 0.11072744760944353,
+      "event_advantage_over_raw": 0.02597913996972867,
+      "test_bits": 49862,
+      "test_errors": 5148,
+      "test_error_rate": 0.10324495607877743,
+      "exact_reconstruction_mismatches": 0,
+      "event_span_8": {
+        "observations": 5141,
+        "p10_bits": 31,
+        "median_bits": 64,
+        "p90_bits": 109,
+        "right_censored_at": 4096
+      },
+      "phase_audit": {
+        "rows": 1817,
+        "maximum_code_bits": 49,
+        "parse_failures": 0,
+        "maximum_phase": 62
+      },
+      "probe_train": {
+        "bits": 50153,
+        "errors": 4029,
+        "exact_reconstruction_mismatches": 0,
+        "event_history_filled": 8,
+        "raw_history_filled": 8,
+        "event_online_loss_bits": 11916.059138384077,
+        "raw_online_loss_bits": 11934.021618464049
+      },
+      "weights": {
+        "event_parameters": 262144,
+        "raw_parameters": 262144,
+        "event_finite": true,
+        "raw_finite": true,
+        "event_nonzero": 100117,
+        "raw_nonzero": 8371
+      },
+      "elapsed_seconds": 0.047935300040990114
+    }
+  },
+  "ownership": {
+    "true_event_advantage_over_raw": 0.03788151354029434,
+    "true_minus_shuffle_event_advantage": 0.061743330821435904,
+    "true_minus_token_event_advantage": 0.011902373570565672
+  },
+  "gates": {
+    "true_event_gain_ge_0_05_bpc": true,
+    "true_event_advantage_over_raw_ge_0_05_bpc": false,
+    "true_ownership_over_shuffle_ge_0_02_bpc": true,
+    "true_ownership_over_token_ge_0_02_bpc": false,
+    "true_median_8event_span_ge_64_bits": true,
+    "exact_xor_reconstruction": true,
+    "matched_probe_parameters": true,
+    "control_codeword_length_multisets_equal": true,
+    "controls_fully_moved": true,
+    "all_finite": true
+  },
+  "audits": {
+    "true_code": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_code": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "05da60ccb2eeb1b48b739cc16f8d56af9c38eef006c128e12c95fa4fe581fe11",
+      "lengths_sha256": "149e6f2eab728efbdb8ef36b400c8eee97ae98e22e85279a6e6b273d4e5f5f3e"
+    },
+    "token_code": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0f1cdb0d86a9788f1779bf34c6b4b270b14e069e4944a3c90d26aabc59d599d9",
+      "lengths_sha256": "7458adc13b3fe72c76fb1c5ad7e6851d26a7786806069ad2777382badc72738c"
+    }
+  },
+  "provenance": {
+    "code_sha256": "d9cb083272da4cf91176dc5e113ee371b7880da8cafa6f373c10df775dc51bd1",
+    "preregister_sha256": "26643bcb2f6e986e1a0f0f4ec083dfc9a978159346d4a49e14dc938bf52d45be",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "base_ids_sha256": "b983a94d739212f1abfdb6a990e001b38a6c3a4899e39557a1fb11e8bd15456e",
+    "probe_ids_sha256": "7c9c8ec09fa7f17dd804c70291ae44579bc6568c744c45369b7a1863a9bff3ef",
+    "test_ids_sha256": "b9e91f35912c8e7dd0d939fd5512105c45701008b2f0b90351664030d5ce7ca3"
+  },
+  "elapsed_seconds": 8.448980000044685
+}

@@ -1,0 +1,275 @@
+{
+  "experiment": "GLIM3_703_GHOLT_EXACT_ORTHOGONAL_TOKEN_BASIS_V1",
+  "verdict": "GHOLT_PARTIAL_MEASUREMENT",
+  "configuration": {
+    "output": ".\\GLIM3_703_GHOLT_RUNTIME_PROBE.json",
+    "arms": "TF,TRUE",
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 10,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "tf_ff": 1365,
+    "gholt_ff": 1713,
+    "lr": 0.0003,
+    "eval_windows": 8,
+    "eval_batch": 2,
+    "eval_every": 10,
+    "seed": 703101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": false,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "TRUE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "28f3aaacab85cf6c0bfc941682db82de67546abc0fb8d4073463206bd99f811a",
+    "dependency_700_sha256": "407be1b071a5b214d731331fe9f58e0216ddcb1d15e49b75222546eca4b618fd",
+    "dependency_702_sha256": "4e4ac81402c9a5a1d8eda75cf35ee7d6b1e2ebfacd356330157b72ff48f8abba",
+    "audit_702_result_sha256": "bc92d8e7830fde27ae5a1dea8db02e1e630581854bfafe32375fb0a53d5ea5a6",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "66d66e55954e4b9fbe6685ee3d8b10da94d880beb91bab8c6544488cc03832e3",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "8a2b7d6a42c1c67461915f61c79d0f302ca992ae009b6c6ec4d60fbfaac940f5",
+    "eval_starts_sha256": "38a83ab926d180e556fa8bef5695b7d53165c0b42dd789ed096044a4cf287b93",
+    "basis_sha256": {
+      "TRUE": "24ce34292ae2fb87aec15f3271ac69452b95dd77a3d04497694395a461af9ea6",
+      "GI": "c7fa627e27b339460c13df1d8115bcb05c308babf659e422ad88beba101b72ce",
+      "TOKEN": "8d6cc21494796f14efab6f1f1dcb2ae3da85cf76ad8e5b5d7085afc89c3ff532",
+      "SHUFFLE": "e818665a9f591a4f6972b6eff57265afdde06fa688db6ed77a4339fb7e1d847b"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 23020032,
+      "TRUE": 23026253
+    },
+    "parameter_delta_true_vs_tf": 0.0002702428910611419,
+    "role_step0_max_abs_error": 0.0,
+    "effective_weight_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "basis_audit": {
+      "vocab": 1817,
+      "rank": 67,
+      "hangul_rows": 1804,
+      "feature_sha256": "25f4c3f28515129e1bee2e1849e3b7b29be857a124d75b2e42544f8aadf7ccb3",
+      "basis_sha256": {
+        "TRUE": "24ce34292ae2fb87aec15f3271ac69452b95dd77a3d04497694395a461af9ea6",
+        "GI": "c7fa627e27b339460c13df1d8115bcb05c308babf659e422ad88beba101b72ce",
+        "TOKEN": "8d6cc21494796f14efab6f1f1dcb2ae3da85cf76ad8e5b5d7085afc89c3ff532",
+        "SHUFFLE": "e818665a9f591a4f6972b6eff57265afdde06fa688db6ed77a4339fb7e1d847b"
+      },
+      "orthogonal_max_abs_error_float64": {
+        "TRUE": 3.3306690738754696e-15,
+        "GI": 0.0,
+        "TOKEN": 3.3306690738754696e-15,
+        "SHUFFLE": 3.1086244689504383e-15
+      },
+      "permutation_audit": {
+        "TOKEN": {
+          "moved_active_rate": 1.0,
+          "source_sha256": "261b817f9e6e082b5c4eada2f3e7054900f0cfce245d725a532f87d5229359df"
+        },
+        "SHUFFLE": {
+          "moved_active_rate": 1.0,
+          "source_sha256": "d452e734bde53e724dc182b6609bf1315bbb592e92f784d738e3b93f3033fe9b"
+        }
+      },
+      "map_audit": {
+        "vocab": 1817,
+        "hangul_rows": 1804,
+        "role_sizes": [
+          19,
+          21,
+          28
+        ],
+        "difference_from_true": {
+          "GI": 1.0,
+          "TRUE": 0.0,
+          "TOKEN": 1.0,
+          "SHUFFLE": 1.0
+        },
+        "frequency_bin_sizes": [
+          226,
+          226,
+          226,
+          226,
+          225,
+          225,
+          225,
+          225
+        ],
+        "triple_multiset_preserved": {
+          "TOKEN": true,
+          "SHUFFLE": true
+        },
+        "target_or_future_used": false,
+        "sha256": {
+          "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+          "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+          "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+          "SHUFFLE": "67054f8f9eec28231c31dea2fd11f126108fe58bf740e5bac5cdc5465ddbb9c8"
+        }
+      },
+      "singular_nonzero_min": 0.9930888168979859,
+      "target_or_future_used": false
+    },
+    "live_float32_basis_audit": {
+      "TRUE": {
+        "basis_orthogonal_max_abs_error": 2.384185791015625e-07,
+        "reflection_inverse_max_abs_error": 9.5367431640625e-07,
+        "reflection_norm_max_abs_error": 0.0
+      },
+      "GI": {
+        "basis_orthogonal_max_abs_error": 0.0,
+        "reflection_inverse_max_abs_error": 0.0,
+        "reflection_norm_max_abs_error": 0.0
+      },
+      "TOKEN": {
+        "basis_orthogonal_max_abs_error": 2.384185791015625e-07,
+        "reflection_inverse_max_abs_error": 7.152557373046875e-07,
+        "reflection_norm_max_abs_error": 0.0
+      },
+      "SHUFFLE": {
+        "basis_orthogonal_max_abs_error": 1.1920928955078125e-07,
+        "reflection_inverse_max_abs_error": 5.960464477539062e-07,
+        "reflection_norm_max_abs_error": 0.0
+      }
+    },
+    "exact_dense_degrees_of_freedom_preserved": true,
+    "joint_softmax_preserved": true,
+    "same_basis_rank_and_matmul_shapes": true,
+    "theta_initialized_zero": true,
+    "fixed_shared_scratch_initial_weight": true,
+    "parallel_scan_sequential_max_abs_error": 2.220446049250313e-16,
+    "custom_adjoint_autograd_max_abs_error": 8.881784197001252e-16,
+    "fused_cuda_forward_max_abs_error": 2.9802322387695312e-08,
+    "fused_cuda_gradient_max_abs_error": 7.152557373046875e-07,
+    "wall_time_ratio_true_vs_tf": 1.2434863544170243
+  },
+  "arms": {
+    "TF": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.0137300491333,
+          "window_bpc": [
+            11.07728099822998,
+            10.925935745239258,
+            11.076064109802246,
+            10.91020679473877,
+            11.152788162231445,
+            10.830938339233398,
+            11.07547378540039,
+            11.061153411865234
+          ],
+          "finite": true
+        },
+        {
+          "step": 10,
+          "bpc": 7.6565165519714355,
+          "window_bpc": [
+            7.344660758972168,
+            7.905240058898926,
+            7.7028913497924805,
+            7.630830764770508,
+            7.793673515319824,
+            7.744460105895996,
+            7.767658710479736,
+            7.362717628479004
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 7.6565165519714355,
+      "role_gate_max_abs_by_layer": [],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.4080549000063911
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.802794456481934,
+          "window_bpc": [
+            10.867141723632812,
+            10.768011093139648,
+            10.896482467651367,
+            10.80610466003418,
+            10.56915283203125,
+            10.80029296875,
+            10.88314437866211,
+            10.832025527954102
+          ],
+          "finite": true
+        },
+        {
+          "step": 10,
+          "bpc": 7.348940372467041,
+          "window_bpc": [
+            7.078555107116699,
+            7.447568893432617,
+            7.540678024291992,
+            7.317905426025391,
+            7.29808235168457,
+            7.504889965057373,
+            7.588200569152832,
+            7.0156402587890625
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 7.348940372467041,
+      "role_gate_max_abs_by_layer": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role_path_used": false,
+      "finite": true,
+      "elapsed_seconds": 0.5074107000109507,
+      "theta_max_abs_delta": 0.003026456106454134,
+      "orthogonal_basis_path_used": true
+    }
+  },
+  "final_bpc": {
+    "TF": 7.6565165519714355,
+    "TRUE": 7.348940372467041
+  },
+  "gains": {
+    "TF_minus_TRUE": 0.30757617950439453
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "scan_exact": true,
+    "fused_cuda_exact": true,
+    "basis_inverse_exact": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_basis_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": true,
+    "gi_basis_gain_ge_0_15": false,
+    "token_and_shuffle_ownership_ge_0_10": false
+  },
+  "claim_boundary": "One-seed scratch GHOLT screen; only all registered gates permit scaling."
+}

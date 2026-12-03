@@ -1,0 +1,957 @@
+{
+  "code_version": "GLIM3_203V2_CARRIER_COLLISION_REPAIR_V1",
+  "question": "직접운반 완전충돌 0 뒤에도 근접 글몸구조가 연결회수를 방해하는가",
+  "invalidated_v1_claim": "V1 산란-직접 차이는 직접팔 완전충돌 때문에 소리구조 오염 제거 효과로 사용하지 않음",
+  "config": {
+    "field_dim": 512,
+    "lanes": 8,
+    "lane_width": 64,
+    "carrier_ones": 8,
+    "context_words": 4,
+    "relations": 32,
+    "choices": 8,
+    "train_repeats": 8,
+    "queries_per_relation": 4,
+    "seeds": [
+      203100,
+      203101,
+      203102,
+      203103,
+      203104,
+      203105,
+      203106,
+      203107
+    ],
+    "direct_structural_minhash_lanes": 7,
+    "direct_identity_lane": 1,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "float_learned_parameters": 0
+  },
+  "seed_results": [
+    {
+      "seed": 203100,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.2421875,
+            "deranged": 0.1171875,
+            "fifo": 0.09375,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 17,
+            "deranged": 23,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 28,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.0110321044921875,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 22,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 522
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 1.0,
+            "deranged": 0.0,
+            "fifo": 0.09375,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.90625,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 26,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 21
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.9921875,
+            "deranged": 0.0,
+            "fifo": 0.09375,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.8984375,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 27,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 22
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9858759236453201,
+        "direct_carrier_overlap_mean": 0.8376116071428571,
+        "scatter_carrier_overlap_mean": 0.012834821428571428,
+        "random_hash_overlap_mean": 0.01171875
+      }
+    },
+    {
+      "seed": 203101,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.265625,
+            "deranged": 0.2734375,
+            "fifo": 0.09375,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 6,
+            "deranged": 5,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": -0.0078125,
+          "aligned_beats_deranged_and_fifo": false,
+          "context_density_min": 28,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.01041412353515625,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 14,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 481
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 0.9765625,
+            "deranged": 0.0,
+            "fifo": 0.09375,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.8828125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 28,
+          "context_density_max": 32,
+          "counter_max": 26,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 23
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.984375,
+            "deranged": 0.0078125,
+            "fifo": 0.09375,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.890625,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 30,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 3,
+            "occupancy_max": 20
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9858374384236451,
+        "direct_carrier_overlap_mean": 0.8431919642857143,
+        "scatter_carrier_overlap_mean": 0.013392857142857142,
+        "random_hash_overlap_mean": 0.013392857142857142
+      }
+    },
+    {
+      "seed": 203102,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.09375,
+            "deranged": 0.0703125,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 6,
+            "deranged": 4,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": -0.03125,
+          "aligned_beats_deranged_and_fifo": false,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.010684967041015625,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 21,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 616
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 1.0,
+            "deranged": 0.0,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.875,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 28,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 3.814697265625e-06,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 18
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.9921875,
+            "deranged": 0.0,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.8671875,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 29,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 21
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9863377463054187,
+        "direct_carrier_overlap_mean": 0.8415178571428571,
+        "scatter_carrier_overlap_mean": 0.013392857142857142,
+        "random_hash_overlap_mean": 0.012834821428571428
+      }
+    },
+    {
+      "seed": 203103,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.09375,
+            "deranged": 0.078125,
+            "fifo": 0.21875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 2,
+            "deranged": 4,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": -0.125,
+          "aligned_beats_deranged_and_fifo": false,
+          "context_density_min": 28,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.010082244873046875,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 17,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 556
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 1.0,
+            "deranged": 0.0,
+            "fifo": 0.21875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.78125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 27,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 19
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.984375,
+            "deranged": 0.0,
+            "fifo": 0.21875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 1,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.765625,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 27,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 22
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9837207512315269,
+        "direct_carrier_overlap_mean": 0.8292410714285714,
+        "scatter_carrier_overlap_mean": 0.013950892857142858,
+        "random_hash_overlap_mean": 0.014508928571428572
+      }
+    },
+    {
+      "seed": 203104,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.1796875,
+            "deranged": 0.15625,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 11,
+            "deranged": 9,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.0234375,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.009395599365234375,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 25,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 640
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 1.0,
+            "deranged": 0.0,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.875,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 26,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 21
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.953125,
+            "deranged": 0.0,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.828125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 29,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 3,
+            "occupancy_max": 22
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9863377463054187,
+        "direct_carrier_overlap_mean": 0.8353794642857143,
+        "scatter_carrier_overlap_mean": 0.020647321428571428,
+        "random_hash_overlap_mean": 0.013950892857142858
+      }
+    },
+    {
+      "seed": 203105,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.2109375,
+            "deranged": 0.109375,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 3,
+            "deranged": 4,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.0859375,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.01125335693359375,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 12,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 532
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 0.984375,
+            "deranged": 0.0,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.859375,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 28,
+          "context_density_max": 32,
+          "counter_max": 30,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 22
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.9609375,
+            "deranged": 0.0,
+            "fifo": 0.125,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.8359375,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 26,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 22
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9854525862068962,
+        "direct_carrier_overlap_mean": 0.8470982142857143,
+        "scatter_carrier_overlap_mean": 0.013392857142857142,
+        "random_hash_overlap_mean": 0.012276785714285714
+      }
+    },
+    {
+      "seed": 203106,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.25,
+            "deranged": 0.125,
+            "fifo": 0.21875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 9,
+            "deranged": 10,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.03125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.0091552734375,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 46,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 640
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 1.0,
+            "deranged": 0.0,
+            "fifo": 0.21875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.78125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 26,
+          "context_density_max": 32,
+          "counter_max": 27,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 3,
+            "occupancy_max": 20
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.9765625,
+            "deranged": 0.015625,
+            "fifo": 0.21875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.7578125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 30,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 3,
+            "occupancy_max": 19
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9861453201970443,
+        "direct_carrier_overlap_mean": 0.86328125,
+        "scatter_carrier_overlap_mean": 0.016741071428571428,
+        "random_hash_overlap_mean": 0.01953125
+      }
+    },
+    {
+      "seed": 203107,
+      "roundtrip_mismatches": 0,
+      "training_samples": 2048,
+      "arm_results": {
+        "direct": {
+          "accuracy": {
+            "aligned": 0.1328125,
+            "deranged": 0.109375,
+            "fifo": 0.1875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 3,
+            "deranged": 2,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": -0.0546875,
+          "aligned_beats_deranged_and_fifo": false,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 31,
+          "counter_saturated_fraction": 0.01039886474609375,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 25,
+            "occupancy_min_nonzero": 1,
+            "occupancy_max": 533
+          }
+        },
+        "scatter": {
+          "accuracy": {
+            "aligned": 0.9921875,
+            "deranged": 0.0,
+            "fifo": 0.1875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.8046875,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 27,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 20
+          }
+        },
+        "random_hash": {
+          "accuracy": {
+            "aligned": 0.96875,
+            "deranged": 0.0,
+            "fifo": 0.1875,
+            "frequency": 0.0,
+            "zero": 0.0
+          },
+          "ties": {
+            "aligned": 0,
+            "deranged": 0,
+            "fifo": 0,
+            "frequency": 128,
+            "zero": 128
+          },
+          "queries": 128,
+          "aligned_minus_strongest_control": 0.78125,
+          "aligned_beats_deranged_and_fifo": true,
+          "context_density_min": 27,
+          "context_density_max": 32,
+          "counter_max": 26,
+          "counter_saturated_fraction": 0.0,
+          "carrier_audit": {
+            "nondeterminism": 0,
+            "active_count_errors": 0,
+            "lane_errors": 0,
+            "complete_collisions": 0,
+            "occupancy_min_nonzero": 2,
+            "occupancy_max": 22
+          }
+        }
+      },
+      "overlap": {
+        "raw_glim_equal_bit_ratio_mean": 0.9868765394088669,
+        "direct_carrier_overlap_mean": 0.8560267857142857,
+        "scatter_carrier_overlap_mean": 0.013950892857142858,
+        "random_hash_overlap_mean": 0.011160714285714286
+      }
+    }
+  ],
+  "aggregate": {
+    "aligned_accuracy_mean": {
+      "direct": 0.18359375,
+      "scatter": 0.994140625,
+      "random_hash": 0.9765625
+    },
+    "control_accuracy_mean": {
+      "direct": {
+        "deranged": 0.1298828125,
+        "fifo": 0.1484375,
+        "frequency": 0.0,
+        "zero": 0.0
+      },
+      "scatter": {
+        "deranged": 0.0,
+        "fifo": 0.1484375,
+        "frequency": 0.0,
+        "zero": 0.0
+      },
+      "random_hash": {
+        "deranged": 0.0029296875,
+        "fifo": 0.1484375,
+        "frequency": 0.0,
+        "zero": 0.0
+      }
+    },
+    "scatter_minus_strongest_control": 0.845703125,
+    "scatter_minus_direct": 0.810546875,
+    "scatter_minus_random_hash": 0.017578125,
+    "positive_scatter_minus_random_seeds": 7,
+    "scatter_seed_wins_over_deranged_and_fifo": 8,
+    "overlap_mean": {
+      "raw_glim_equal_bit_ratio_mean": 0.9858230064655171,
+      "direct_carrier_overlap_mean": 0.8441685267857143,
+      "scatter_carrier_overlap_mean": 0.014787946428571428,
+      "random_hash_overlap_mean": 0.013671875
+    },
+    "integrity": {
+      "roundtrip_mismatches": 0,
+      "carrier_nondeterminism": 0,
+      "carrier_active_count_errors": 0,
+      "carrier_lane_errors": 0,
+      "complete_carrier_collisions": {
+        "direct": 182,
+        "scatter": 0,
+        "random_hash": 0
+      },
+      "context_density_min": 26,
+      "context_density_max": 32,
+      "counter_max": 31
+    },
+    "total_queries_per_arm": 1024
+  },
+  "common_gates": {
+    "integrity": true,
+    "bounded_flow_and_counter": true,
+    "scatter_accuracy": true,
+    "scatter_control_gap": true,
+    "scatter_all_seed_wins": true,
+    "all_complete_carrier_collisions_zero": false
+  },
+  "separated_findings": {
+    "sound_structure_contamination_removed": true,
+    "glim_derived_carrier_extra_contribution": false,
+    "scatter_random_matched": true
+  },
+  "failed_common_gates": [
+    "all_complete_carrier_collisions_zero"
+  ],
+  "verdict": "GLIM3_203V2_FAIR_CARRIER_FAIL__DO_NOT_OPEN_204",
+  "claim_boundary": "합성 공정운반 대조이며 자연 의미나 글림 음운구조의 의미 기여를 증명하지 않는다",
+  "provenance": {
+    "source_sha256": "f4a0bb669b07f6384d585f20a83f261efdda8e4818fb1c80e2b09c551231ffb3",
+    "card_sha256": "e4ff43398b3c46abba7fcb5582585302061b23fd9414eed4c3f22c4417b71faf",
+    "v1_source_sha256": "e0d44ad320cbf25edb9717cb470b4abfa65c9dff0e303a4d8493908557880796"
+  }
+}

@@ -1,0 +1,5 @@
+# B36 supplementary declared prerequisite
+
+Main/audit completed NO_GAIN_IN_SCOPE/PASS. Preserve their LOCK/code/results. The preflight explicitly ran weak/NULL/nonprefix/Compose/legal Read cases; the contract's additional 'duplicate versus useful-source' contrast was not separately instantiated there. Complete that declared check now, transparently after the natural run. This run does not refit or reevaluate natural data or change scientific gates. Same aggregate120sec/512MiB remaining budget; postcheck cap15sec. Record analytic independent expected gradients/coefficients alongside actual core selection. No claims that this supplementary check preceded natural learning.
+
+Exact fixture: E,Z each0/1, four blocks2000. Parentb=.001 whenE0,.5 whenE1. E0 targets2ones/2000 in eachZ block; E1Z0 all0,E1Z1 all1. E is predictive unconditionally but parent already knows E: group residual G=0/theta0. Z groupG=-1000/+1000,H=501.998 ->clippedtheta-1/+1; positive predictive gain above unchanged oneFork cost. SourceE must not be selected; sourceZ must be selected. Analytic full joint loss gain and4block Compose checked. File/code/main-result hashes preserved separately.

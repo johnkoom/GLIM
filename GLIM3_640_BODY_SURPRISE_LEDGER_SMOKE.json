@@ -1,0 +1,290 @@
+{
+  "experiment": "GLIM3_640_GBSL_V1",
+  "smoke": true,
+  "verdict": "PREFLIGHT_SIGNAL_NEEDS_10M_3SEED",
+  "question": "Can significant GLIM-addressed body surprise beat body, token-address, and matched shuffle without probability double counting?",
+  "configuration": {
+    "train_chars": 65536,
+    "max_depth": 2,
+    "groups": [
+      "hangul_no_coda",
+      "hangul_coda",
+      "non_hangul"
+    ],
+    "alpha": 4.0,
+    "minimum_support": 4,
+    "z_threshold": 2.0,
+    "delta_clip": 2.0,
+    "weights": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "checkpoint": {
+    "path": "D:\\글림파일들\\glim_148_xl136_muon50m.pt",
+    "sha256": "0eb7addb8b1273379ccb0e6d3087a8ac02e825483fc46cdbae0b888a9bdd27dd",
+    "state_key": "model_state",
+    "strict": true,
+    "params": 102174855,
+    "chars_sha256": "96ab6287349785a6221a86005ca46acac34fe3542bfd7549899f9afdd4e10bee"
+  },
+  "hashes": {
+    "code": "4e0eecb39d1518819c7d198995d0086af9cc16a3b5deb35f1e4d8be4c9353662",
+    "train_ids": "6ef5ebb084e212da3393495bb43b10d74d11975340fa6e85918336dc47faf61e",
+    "quotient": "2e02d26be2b047ff5b65cc18f227a59c02f52d0549db4adc3bfcad7ed2258848"
+  },
+  "split_audit": {
+    "heldout_midpoint": 1000000,
+    "cal_source_half": [
+      0,
+      1000000
+    ],
+    "test_source_half": [
+      1000000,
+      2000000
+    ],
+    "cal_starts_sha256": "d69007a14976a12bf125b6a58fd7f9d33a7e3695649198922ae11092cb6e9905",
+    "test_starts_sha256": "75fcfc1fb36cd11dfc5e3c17e69762cb21e5a16f452d610844a272052f8ba058",
+    "target_overlap": false
+  },
+  "shuffle_audit": {
+    "hangul_rows": 2234,
+    "moved_tuple_rate": 0.9807520143240823,
+    "tuple_multiset_equal": true,
+    "bands": [
+      {
+        "size": 280,
+        "multiset_equal": true
+      },
+      {
+        "size": 280,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      }
+    ],
+    "true_tuple_sha256": "a849f0ae32750e8d9b4f2c684cd0090ab3eb56943a29bac2d562d148f96424c2",
+    "shuffle_tuple_sha256": "a849f0ae32750e8d9b4f2c684cd0090ab3eb56943a29bac2d562d148f96424c2"
+  },
+  "fit": {
+    "body_tokens": 65280,
+    "arms": {
+      "B_token": [
+        {
+          "depth": 1,
+          "rows": 65280,
+          "unique_keys": 642,
+          "active_keys": 103,
+          "active_support": 35330,
+          "max_abs_delta": 1.4050339460372925
+        },
+        {
+          "depth": 2,
+          "rows": 65025,
+          "unique_keys": 6266,
+          "active_keys": 255,
+          "active_support": 15811,
+          "max_abs_delta": 1.1377308368682861
+        }
+      ],
+      "D_true": [
+        {
+          "depth": 1,
+          "rows": 65280,
+          "unique_keys": 171,
+          "active_keys": 40,
+          "active_support": 45346,
+          "max_abs_delta": 0.9011437892913818
+        },
+        {
+          "depth": 2,
+          "rows": 65025,
+          "unique_keys": 2466,
+          "active_keys": 191,
+          "active_support": 22018,
+          "max_abs_delta": 1.1377308368682861
+        }
+      ],
+      "E_shuffle": [
+        {
+          "depth": 1,
+          "rows": 65280,
+          "unique_keys": 170,
+          "active_keys": 36,
+          "active_support": 40346,
+          "max_abs_delta": 0.7484397292137146
+        },
+        {
+          "depth": 2,
+          "rows": 65025,
+          "unique_keys": 3176,
+          "active_keys": 214,
+          "active_support": 18851,
+          "max_abs_delta": 1.1949151754379272
+        }
+      ]
+    },
+    "seconds": 4.258191108703613
+  },
+  "calibration": {
+    "tokens": 512,
+    "body_bpc": 2.9785730838775635,
+    "best_weights": {
+      "B_token": 0.75,
+      "D_true": 0.25,
+      "E_shuffle": 1.0
+    },
+    "grid_bpc": {
+      "B_token": {
+        "0.0": 2.9785730337378102,
+        "0.25": 2.977099486385218,
+        "0.5": 2.9763379472071976,
+        "0.75": 2.9762526438123693,
+        "1.0": 2.9768095236358634
+      },
+      "D_true": {
+        "0.0": 2.9785730337378102,
+        "0.25": 2.978512151879405,
+        "0.5": 2.9791619023343645,
+        "0.75": 2.9804896083990258,
+        "1.0": 2.982458465786103
+      },
+      "E_shuffle": {
+        "0.0": 2.9785730337378102,
+        "0.25": 2.976498579003103,
+        "0.5": 2.9748778145013723,
+        "0.75": 2.9737093643714103,
+        "1.0": 2.9729897889602004
+      }
+    }
+  },
+  "test": {
+    "tokens": 1024,
+    "body_bpc": 2.8686006665229797,
+    "best_weights": {
+      "B_token": 0.0,
+      "D_true": 0.5,
+      "E_shuffle": 0.0
+    },
+    "grid_bpc": {
+      "B_token": {
+        "0.0": 2.868600619452747,
+        "0.25": 2.8702611979381527,
+        "0.5": 2.872623895595706,
+        "0.75": 2.8756488124504065,
+        "1.0": 2.879304131711845
+      },
+      "D_true": {
+        "0.0": 2.868600619452747,
+        "0.25": 2.8680155344745115,
+        "0.5": 2.867993262721225,
+        "0.75": 2.868525119069018,
+        "1.0": 2.86959983865426
+      },
+      "E_shuffle": {
+        "0.0": 2.868600619452747,
+        "0.25": 2.8692466722807133,
+        "0.5": 2.8704226036559874,
+        "0.75": 2.8721272956913397,
+        "1.0": 2.874356620803149
+      }
+    },
+    "bpc": {
+      "A_body": 2.8686006665229797,
+      "B_token": 2.8756487369537354,
+      "D_true": 2.86801540851593,
+      "E_shuffle": 2.874356746673584
+    },
+    "window_bpc": {
+      "A_body": [
+        3.482130289077759,
+        2.7658376693725586,
+        2.5544583797454834,
+        2.671976327896118
+      ],
+      "B_token": [
+        3.4858813285827637,
+        2.773630142211914,
+        2.5594804286956787,
+        2.683603048324585
+      ],
+      "D_true": [
+        3.4838321208953857,
+        2.763688087463379,
+        2.553283452987671,
+        2.671257972717285
+      ],
+      "E_shuffle": [
+        3.4885241985321045,
+        2.7724621295928955,
+        2.5569729804992676,
+        2.6794676780700684
+      ]
+    },
+    "depth_histograms": {
+      "B_token": {
+        "0": 528,
+        "1": 358,
+        "2": 138
+      },
+      "D_true": {
+        "0": 335,
+        "1": 408,
+        "2": 281
+      },
+      "E_shuffle": {
+        "0": 385,
+        "1": 406,
+        "2": 233
+      }
+    }
+  },
+  "gains": {
+    "A_minus_D_utility": 0.0005852580070495605,
+    "B_minus_D_structural_sharing": 0.007633328437805176,
+    "E_minus_D_ownership": 0.006341338157653809
+  },
+  "paired": {
+    "D_minus_A": {
+      "mean": -0.0005852580070495605,
+      "ci95_low": -0.0017917752265930176,
+      "ci95_high": 0.0009826421737670898
+    },
+    "D_minus_B": {
+      "mean": -0.007633328437805176,
+      "ci95_low": -0.01114356517791748,
+      "ci95_high": -0.004022419452667236
+    },
+    "D_minus_E": {
+      "mean": -0.006341338157653809,
+      "ci95_low": -0.008491873741149902,
+      "ci95_high": -0.004190802574157715
+    }
+  },
+  "claim_boundary": "Single-seed selective body-surprise preflight; no promotion without 10M, 3 seeds, 4x retention, and positive paired ownership CI."
+}

@@ -1,0 +1,340 @@
+{
+  "schema": "GLIM4_02_GLIM_BIT_HUNT_V1",
+  "verdict": "PASS_GLIM4_02_BIT_HUNT__greedy4_2lag",
+  "goal": {
+    "unigram_gain_bpc": 0.05,
+    "true_beats_shuffle": true,
+    "true_beats_token": true,
+    "glim58_only": true
+  },
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "GLIM4_02_GLIM_BIT_HUNT_400K_V5.json",
+    "train_chars": 400000,
+    "val_chars": 25000
+  },
+  "provenance": {
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "ddeef34d694ab2326e1370a59e80015ba48c2a57a6056063c2ef5b62c19f5ea8",
+    "val_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac"
+  },
+  "hunt": [
+    {
+      "hypothesis": "greedy8",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "greedy8-TRUE",
+          "learned_bpc": 6.160449841562696,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 0.7310655476588535,
+          "table_bytes": 3721216,
+          "nonzero": 13313,
+          "n_addr": 256,
+          "offset": 1
+        },
+        "SHUFFLE": {
+          "hypothesis": "greedy8-SHUFFLE",
+          "learned_bpc": 6.15552535913139,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 0.735990030090159,
+          "table_bytes": 3721216,
+          "nonzero": 13813,
+          "n_addr": 256,
+          "offset": 1
+        },
+        "TOKEN": {
+          "hypothesis": "greedy8-TOKEN",
+          "learned_bpc": 5.841017764859028,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 1.0504976243625217,
+          "table_bytes": 3721216,
+          "nonzero": 18536,
+          "n_addr": 256,
+          "offset": 1
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": true,
+        "true_beats_shuffle": false,
+        "true_beats_token": false,
+        "table_under_64mb": true
+      },
+      "passed": false,
+      "selected_bits": [
+        56,
+        40,
+        26,
+        23,
+        9,
+        2,
+        28,
+        29
+      ]
+    },
+    {
+      "hypothesis": "mix8",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "mix8-TRUE",
+          "learned_bpc": 6.103670033109676,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 0.7878453561118732,
+          "table_bytes": 3721216,
+          "nonzero": 11791,
+          "n_addr": 256,
+          "offset": 1
+        },
+        "SHUFFLE": {
+          "hypothesis": "mix8-SHUFFLE",
+          "learned_bpc": 6.239322257940666,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 0.6521931312808835,
+          "table_bytes": 3721216,
+          "nonzero": 13041,
+          "n_addr": 256,
+          "offset": 1
+        },
+        "TOKEN": {
+          "hypothesis": "mix8-TOKEN",
+          "learned_bpc": 5.842808164738294,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 1.0487072244832554,
+          "table_bytes": 3721216,
+          "nonzero": 18614,
+          "n_addr": 256,
+          "offset": 1
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": true,
+        "true_beats_shuffle": true,
+        "true_beats_token": false,
+        "table_under_64mb": true
+      },
+      "passed": false
+    },
+    {
+      "hypothesis": "xor8_backoff",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "xor8_backoff-TRUE",
+          "learned_bpc": 5.8457204776541944,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 1.0457949115673548,
+          "table_bytes": 3953792,
+          "nonzero": 24918,
+          "n_addr": 256,
+          "offset": 1,
+          "backoff_floor": 8,
+          "parent_used": 7
+        },
+        "SHUFFLE": {
+          "hypothesis": "xor8_backoff-SHUFFLE",
+          "learned_bpc": 5.88464193665389,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 1.0068734525676595,
+          "table_bytes": 3953792,
+          "nonzero": 25236,
+          "n_addr": 256,
+          "offset": 1,
+          "backoff_floor": 8,
+          "parent_used": 0
+        },
+        "TOKEN": {
+          "hypothesis": "xor8_backoff-TOKEN",
+          "learned_bpc": 5.841017764859028,
+          "unigram_bpc": 6.891515389221549,
+          "unigram_gain_bpc": 1.0504976243625217,
+          "table_bytes": 3953792,
+          "nonzero": 25328,
+          "n_addr": 256,
+          "offset": 1,
+          "backoff_floor": 8,
+          "parent_used": 0
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": true,
+        "true_beats_shuffle": true,
+        "true_beats_token": false,
+        "table_under_64mb": true
+      },
+      "passed": false
+    },
+    {
+      "hypothesis": "xor8_2lag",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "xor8_2lag-TRUE",
+          "learned_bpc": 6.697948272194218,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 0.19352034491231151,
+          "table_bytes": 3721216,
+          "nonzero": 39296,
+          "n_addr": 256,
+          "offset": 2
+        },
+        "SHUFFLE": {
+          "hypothesis": "xor8_2lag-SHUFFLE",
+          "learned_bpc": 6.6633773300800305,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 0.2280912870264986,
+          "table_bytes": 3721216,
+          "nonzero": 39288,
+          "n_addr": 256,
+          "offset": 2
+        },
+        "TOKEN": {
+          "hypothesis": "xor8_2lag-TOKEN",
+          "learned_bpc": 6.683052693042155,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 0.20841592406437393,
+          "table_bytes": 3721216,
+          "nonzero": 39798,
+          "n_addr": 256,
+          "offset": 2
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": true,
+        "true_beats_shuffle": false,
+        "true_beats_token": false,
+        "table_under_64mb": true
+      },
+      "passed": false
+    },
+    {
+      "hypothesis": "pack12_2lag",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "pack12_2lag-TRUE",
+          "learned_bpc": 5.600005229506385,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 1.2914633876001442,
+          "table_bytes": 59539456,
+          "nonzero": 44760,
+          "n_addr": 4096,
+          "offset": 2
+        },
+        "SHUFFLE": {
+          "hypothesis": "pack12_2lag-SHUFFLE",
+          "learned_bpc": 5.660899005900879,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 1.2305696112056506,
+          "table_bytes": 59539456,
+          "nonzero": 45193,
+          "n_addr": 4096,
+          "offset": 2
+        },
+        "TOKEN": {
+          "hypothesis": "pack12_2lag-TOKEN",
+          "learned_bpc": 5.565362160472111,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 1.3261064566344185,
+          "table_bytes": 59539456,
+          "nonzero": 45931,
+          "n_addr": 4096,
+          "offset": 2
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": true,
+        "true_beats_shuffle": true,
+        "true_beats_token": false,
+        "table_under_64mb": true
+      },
+      "passed": false
+    },
+    {
+      "hypothesis": "xor8_lag8mix",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "xor8_lag8mix-TRUE",
+          "learned_bpc": 7.319591367304444,
+          "unigram_bpc": 6.891584668367304,
+          "unigram_gain_bpc": -0.42800669893714005,
+          "table_bytes": 3721216,
+          "nonzero": 65669,
+          "n_addr": 256,
+          "offset": 8
+        },
+        "SHUFFLE": {
+          "hypothesis": "xor8_lag8mix-SHUFFLE",
+          "learned_bpc": 7.30931380446283,
+          "unigram_bpc": 6.891584668367304,
+          "unigram_gain_bpc": -0.4177291360955264,
+          "table_bytes": 3721216,
+          "nonzero": 65613,
+          "n_addr": 256,
+          "offset": 8
+        },
+        "TOKEN": {
+          "hypothesis": "xor8_lag8mix-TOKEN",
+          "learned_bpc": 7.318385397096761,
+          "unigram_bpc": 6.891584668367304,
+          "unigram_gain_bpc": -0.4268007287294573,
+          "table_bytes": 3721216,
+          "nonzero": 66403,
+          "n_addr": 256,
+          "offset": 8
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": false,
+        "true_beats_shuffle": false,
+        "true_beats_token": false,
+        "table_under_64mb": true
+      },
+      "passed": false
+    },
+    {
+      "hypothesis": "greedy4_2lag",
+      "arms": {
+        "TRUE": {
+          "hypothesis": "greedy4_2lag-TRUE",
+          "learned_bpc": 6.32407646730891,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 0.5673921497976195,
+          "table_bytes": 3721216,
+          "nonzero": 16386,
+          "n_addr": 256,
+          "offset": 2
+        },
+        "SHUFFLE": {
+          "hypothesis": "greedy4_2lag-SHUFFLE",
+          "learned_bpc": 6.454773816703699,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 0.4366948004028304,
+          "table_bytes": 3721216,
+          "nonzero": 17754,
+          "n_addr": 256,
+          "offset": 2
+        },
+        "TOKEN": {
+          "hypothesis": "greedy4_2lag-TOKEN",
+          "learned_bpc": 6.411792759922052,
+          "unigram_bpc": 6.891468617106529,
+          "unigram_gain_bpc": 0.47967585718447747,
+          "table_bytes": 3721216,
+          "nonzero": 28498,
+          "n_addr": 256,
+          "offset": 2
+        }
+      },
+      "gates": {
+        "unigram_gain_ge_0_05": true,
+        "true_beats_shuffle": true,
+        "true_beats_token": true,
+        "table_under_64mb": true
+      },
+      "passed": true,
+      "selected_bits": [
+        56,
+        40,
+        26,
+        23
+      ]
+    }
+  ],
+  "elapsed_seconds": 19.54379599999811
+}

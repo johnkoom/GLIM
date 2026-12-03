@@ -1,0 +1,268 @@
+{
+  "verdict": "GLIM3_497P_QUALITY_FAIL_CLOSE_BINARY_ATTENTION_BODY",
+  "code_version": "GLIM3_497P_VARIABLE_MULTI_SOURCE_BINARY_GRAPH_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 12.098450900055468,
+  "configuration": {
+    "dim": 64,
+    "layers": 2,
+    "heads": 4,
+    "head_dim": 16,
+    "variable_binary_graph": true,
+    "power_of_two_normalization": true,
+    "auxiliary_loss": false,
+    "output_helper": false
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100279616
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_direct_quality_overlap": 0,
+    "direct_quality_overlap": 0,
+    "train_starts_sha256": "d690eeba9100c11f79611fd23771d4e744550bbca8fecf938241e11f5f8c688a",
+    "direct_starts_sha256": "d05d8db5609e5f0a7d9f28c6b1ee279871d9fa888c0ff31c2db3c3eb4008da58",
+    "quality_starts_sha256": "f7a98cc2a08487febd8b3a37578af6b7b3948c63f6dea3a92a9e7d7c8210ac32"
+  },
+  "preflight": {
+    "input_shape": [
+      4,
+      256
+    ],
+    "output_shape": [
+      4,
+      256,
+      2561
+    ],
+    "all_blocks_backward_nonzero": true,
+    "future_mutation_prefix_max_error": 0.0
+  },
+  "initialization": {
+    "graph_arms_equal": true,
+    "common_io_equal": true
+  },
+  "training": {
+    "main": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.9999918937683105,
+      "attention_binary_weight_flip_fraction": 0.04058837890625,
+      "nonzero_gradient_batches": 64,
+      "component_gradient_batches": [
+        {
+          "q": 64,
+          "k": 64,
+          "v": 64,
+          "output": 64,
+          "ff": 64
+        },
+        {
+          "q": 64,
+          "k": 64,
+          "v": 64,
+          "output": 64,
+          "ff": 64
+        }
+      ],
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.6846902668476105
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.780184596776962
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 5.574197202920914
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 5.599769771099091
+        }
+      ]
+    },
+    "owner_roll": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.9999918937683105,
+      "attention_binary_weight_flip_fraction": 0.043670654296875,
+      "nonzero_gradient_batches": 64,
+      "component_gradient_batches": [
+        {
+          "q": 64,
+          "k": 64,
+          "v": 64,
+          "output": 64,
+          "ff": 64
+        },
+        {
+          "q": 64,
+          "k": 64,
+          "v": 64,
+          "output": 64,
+          "ff": 64
+        }
+      ],
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.682771295309067
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.727897942066193
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 5.356196910142899
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 5.325669676065445
+        }
+      ]
+    },
+    "clean_glim": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.999992847442627,
+      "attention_binary_weight_flip_fraction": null,
+      "nonzero_gradient_batches": 64,
+      "component_gradient_batches": null,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.597660839557648
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.473726063966751
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 5.071440011262894
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.85316014289856
+        }
+      ]
+    }
+  },
+  "exactness": {
+    "packed_xnor": {
+      "tested_scores": 65536,
+      "packed_bytes_per_plane": 2,
+      "plane_pairs_per_score": 36,
+      "q3_dot_xnor_mismatches": 0,
+      "max_absolute_error": 0
+    },
+    "future_edges_nonzero": 0,
+    "empty_rows": 0,
+    "self_edges_missing": 0,
+    "edge_density": 0.4042854754377432,
+    "multi_source_row_fraction": 0.74267578125,
+    "tested_rows": 2048
+  },
+  "activation": {
+    "same_model_first_block_owner_difference": 0.7755393981933594,
+    "same_model_final_state_owner_difference": 0.7829971313476562,
+    "same_model_argmax_owner_difference": 0.061279296875,
+    "trained_arm_argmax_owner_difference": 0.262451171875,
+    "tested_states": 524288,
+    "tested_tokens": 8192
+  },
+  "direct_checks": {
+    "packed_xnor_exact": true,
+    "future_edges_zero": true,
+    "no_empty_rows": true,
+    "self_edges_exact": true,
+    "edge_density_5_to_95pct": true,
+    "multi_source_rows_ge_20pct": true,
+    "all_attention_components_have_gradients": true,
+    "binary_weights_changed": true,
+    "first_state_owner_difference_ge_20pct": true,
+    "final_state_owner_difference_ge_20pct": true,
+    "same_model_argmax_difference_ge_5pct": true,
+    "trained_arm_argmax_difference_ge_5pct": true,
+    "all_parameters_finite": true
+  },
+  "direct_gate_pass": true,
+  "direct_gate_failures": [],
+  "quality": {
+    "tokens": 8192,
+    "arms": {
+      "main": {
+        "bpc": 7.898939356207848,
+        "accuracy": 0.234375
+      },
+      "owner_roll": {
+        "bpc": 7.59699659049511,
+        "accuracy": 0.2379150390625
+      },
+      "clean_glim": {
+        "bpc": 6.861048296093941,
+        "accuracy": 0.2662353515625
+      }
+    },
+    "comparisons": {
+      "clean_glim": {
+        "gain_bpc": -1.0378910601139069,
+        "wins": 0,
+        "losses": 32,
+        "ties": 0,
+        "net_win_fraction": -1.0,
+        "bootstrap_95": [
+          0.9845403026789427,
+          1.091038139909506
+        ]
+      },
+      "owner_roll": {
+        "gain_bpc": -0.30194276571273804,
+        "wins": 0,
+        "losses": 32,
+        "ties": 0,
+        "net_win_fraction": -1.0,
+        "bootstrap_95": [
+          0.2679320130497217,
+          0.33643481209874154
+        ]
+      }
+    },
+    "gates": {
+      "main_beats_clean_by_001": false,
+      "main_beats_roll_by_001": false,
+      "main_accuracy_noninferior_clean": false,
+      "clean_net_win_ge_10pct": false,
+      "roll_net_win_ge_10pct": false,
+      "all_bootstrap_upper_lt_zero": false
+    },
+    "quality_gate_pass": false
+  },
+  "cost": {
+    "unique_natural_characters": 32896,
+    "total_training_next_tokens": 196608,
+    "tool_process_runs": 1,
+    "agents": 1
+  },
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "parent_496": "db7053d705074fc965579684f6716287832473134a3a7074be7d11cc2bf6efe4",
+    "code": "64130ddbcf8153d6eaef0d25669bf114f4801cb2dee2a3fc9b0ff70a260b487c",
+    "card": "b9123de8925e13a94c57c180f5708438d2c072d45c948bb86b983d8c8a065304"
+  },
+  "claim_boundary": "dim64 variable multi-source binary relation graph body screen; no 100M, generation, no-BP, or 512 promotion claim"
+}

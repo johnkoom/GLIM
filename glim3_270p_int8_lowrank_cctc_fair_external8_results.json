@@ -1,0 +1,102 @@
+{
+  "code_version": "GLIM3_270P_INT8_LOWRANK_CCTC_FAIR_EXTERNAL8_V1",
+  "verdict": "GLIM3_270P_INT8_LOWRANK_CCTC_DEVELOPMENT_FAIL",
+  "split_audit": {
+    "offset": 2800000,
+    "valid": 400000,
+    "unique": 377668,
+    "duplicates_removed": 16768,
+    "excluded_prior_exact": 5564,
+    "documents_scanned": 42615,
+    "train": 302247,
+    "test": 75421,
+    "exact_train_test_overlap": 0,
+    "exact_prior_overlap": 0
+  },
+  "connection_audit": {
+    "split": {
+      "offset": 2800000,
+      "valid": 400000,
+      "unique": 377668,
+      "duplicates_removed": 16768,
+      "excluded_prior_exact": 5564,
+      "documents_scanned": 42615,
+      "train": 302247,
+      "test": 75421,
+      "exact_train_test_overlap": 0,
+      "exact_prior_overlap": 0
+    },
+    "vocabulary": 29623,
+    "all_queries_before_registered_filter": 3000,
+    "registered_rows": 1545,
+    "shuffle_fixed_points": {
+      "266501": 2,
+      "266502": 2,
+      "266503": 2
+    }
+  },
+  "vocabulary": 29623,
+  "q8_nonzero": 997319,
+  "queries": 1545,
+  "dimension": 128,
+  "storage": {
+    "left_dtype": "int8",
+    "right_dtype": "int8",
+    "actual_bytes": 7583488,
+    "expected_bytes": 7583488,
+    "left_scale": 78.82192743626592,
+    "right_scale": 74.36074531748095
+  },
+  "accuracy_percent": {
+    "연결단독": 49.64401294498382,
+    "저차원단독": 46.47249190938511,
+    "순위합": 44.724919093851135,
+    "연결상위2_저차원": 49.579288025889966,
+    "저차원상위2_연결": 47.96116504854369,
+    "연결1_저차원상위2지지": 47.83171521035599,
+    "저차원1_연결상위2지지": 50.16181229773463
+  },
+  "selected_method": "저차원1_연결상위2지지",
+  "shuffle_fixed_points": {
+    "270501": 2,
+    "270502": 2,
+    "270503": 2
+  },
+  "shuffle_accuracy_percent": {
+    "270501": 45.6957928802589,
+    "270502": 45.566343042071196,
+    "270503": 45.24271844660194
+  },
+  "strongest_shuffle_seed": "270501",
+  "delta_percent_points": {
+    "selected_vs_cctc": 0.5177993527508065,
+    "selected_vs_strongest_shuffle": 4.466019417475728
+  },
+  "bootstrap_vs_cctc": {
+    "sentences": 1484,
+    "ci95": [
+      -1.095360824742268,
+      2.142857142857143
+    ]
+  },
+  "bootstrap_vs_shuffle": {
+    "sentences": 1484,
+    "ci95": [
+      2.462734931950745,
+      6.395348837209303
+    ]
+  },
+  "gates": {
+    "G1_cctc_exact_reproduction": true,
+    "G2_actual_int8_storage": true,
+    "G3_gain_over_cctc_ge_1pp": false,
+    "G4_main_bootstrap_low_gt_zero": false,
+    "G5_gain_over_shuffle_ge_05pp": true,
+    "G6_shuffle_bootstrap_low_gt_zero": true
+  },
+  "claim_boundary": [
+    "float SVD 외부상한 개발판이며 GLIM 학습성과가 아님",
+    "외부 9번 독립 재현 전 승격 아님",
+    "BPC·자유생성·packed-XNOR 주장이 아님"
+  ]
+}

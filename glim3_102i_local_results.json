@@ -1,0 +1,364 @@
+{
+  "code_version": "GLIM3_102I_RELATION_GUIDED_EVENT_WRITE_LOCAL",
+  "objective": "Improve GLIM3 semantic continuity by separating ordered relation state from predictive event content and using relation change for event write/retain.",
+  "experiment_card": {
+    "question": "Can relation-guided event composition improve semantic continuation without sacrificing 102F BPC or repetition?",
+    "invariant": "101 body, static S/O read, trained 102F composer, direct event read, data split, weights, losses, and generation seeds",
+    "branch": "Store ordered relation separately; changed relation bits write proposed event bits and unchanged bits retain the prior event.",
+    "control": "frozen 102F full event overwrite",
+    "primary_metrics": [
+      "semantic continuation margin",
+      "semantic true-preferred rate",
+      "BPC",
+      "greedy repeat4"
+    ],
+    "claim_boundary": "A pass supports this local composition rule only. Colab scaling requires the stronger independent promotion gate."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "checkpoint_metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "event_branch": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_102f_event_close_reset_branch.pt",
+    "event_branch_sha256": "62d0920bd70343d81a7b9203a61b456c0beb5c1b4ea6b93ba90b23fbcbca8ac9",
+    "event_branch_verdict": "EVENT_CLOSE_RESET_FAIL"
+  },
+  "configuration": {
+    "seed": 1029101,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "eval_windows": 384,
+    "seq_len": 128,
+    "trainable_parameters": 0,
+    "base_event_state_bits_per_stream": 3072,
+    "relation_state_bits_per_stream": 3072,
+    "total_event_state_bits_per_stream": 6144,
+    "relation_xor_bit_operations_per_close": 3072,
+    "event_select_bit_operations_per_close": 3072,
+    "packed_xnor_executed": 0,
+    "integer_bitwise_simulated": true,
+    "external_model": null
+  },
+  "plumbing": {
+    "lifecycle_error_excluding_event": 0.0,
+    "event_state_delta": 2.625,
+    "pre_close_state_error": 0.0,
+    "pre_close_logit_error": 0.0,
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "full_step_error": 0.0,
+    "final_step_state_error": 0.0,
+    "sentence_end_count": 2,
+    "write_bits": 3582,
+    "retain_bits": 2562,
+    "write_fraction": 0.5830078125
+  },
+  "frozen_hash_before": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "control": "6943a9c9dfc978c120df5299e32ff70b56c20ee91cb92b0b40512472e6afa6b4",
+    "candidate": "6943a9c9dfc978c120df5299e32ff70b56c20ee91cb92b0b40512472e6afa6b4"
+  },
+  "frozen_hash_after": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "control": "6943a9c9dfc978c120df5299e32ff70b56c20ee91cb92b0b40512472e6afa6b4",
+    "candidate": "6943a9c9dfc978c120df5299e32ff70b56c20ee91cb92b0b40512472e6afa6b4"
+  },
+  "control_evaluation": {
+    "baseline_ce": 2.4972607692082724,
+    "candidate_ce": 2.4645197639862695,
+    "baseline_bpc": 3.602785727543333,
+    "candidate_bpc": 3.5555504416758295,
+    "bpc_delta": -0.04723528586750333,
+    "active_fraction": 0.8044230143229166,
+    "state_changed_fraction": 0.8044230143229166,
+    "argmax_changed_fraction": 0.07535807291666667,
+    "tokens": 49152
+  },
+  "candidate_evaluation": {
+    "baseline_ce": 2.4972607692082724,
+    "candidate_ce": 2.4645168632268906,
+    "baseline_bpc": 3.602785727543333,
+    "candidate_bpc": 3.555546256764659,
+    "bpc_delta": -0.04723947077867411,
+    "active_fraction": 0.8044230143229166,
+    "state_changed_fraction": 0.8044230143229166,
+    "argmax_changed_fraction": 0.07535807291666667,
+    "tokens": 49152
+  },
+  "bpc_delta_vs_102f": -4.1849111704905795e-06,
+  "control_semantic": {
+    "true_bpc": 3.9809513092041016,
+    "foil_bpc": 4.014064788818359,
+    "margin_bpc": 0.0331132672727108,
+    "true_preferred_rate": 0.546875
+  },
+  "candidate_semantic": {
+    "true_bpc": 3.9809513092041016,
+    "foil_bpc": 4.014064788818359,
+    "margin_bpc": 0.0331132672727108,
+    "true_preferred_rate": 0.546875
+  },
+  "semantic_margin_delta": 0.0,
+  "preferred_rate_delta": 0.0,
+  "write_usage": {
+    "sentence_closes": 208,
+    "role_closes": 52,
+    "write_bits": 614408,
+    "retain_bits": 24568,
+    "write_fraction": 0.9615509815705128,
+    "retain_fraction": 0.038449018429487176
+  },
+  "generation": {
+    "runs": [
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람 모두 그 사람 모두 그 사람을 만나 보세요. 그래서 그 사람 모두 그 사람 사이에 있는 것 같아요. 그래서 그 사람이 그 사람에게 어머니를 보내고",
+        "repeat4": 0.3870967741935484,
+        "unique_char_ratio": 0.3229166666666667
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이 점에서 이 점에서 이 책을 읽고 있는 것은 아니다. 그러나 그 사람의 이야기는 그 사람의 이미지를 이루어 내는 것",
+        "repeat4": 0.16129032258064513,
+        "unique_char_ratio": 0.40625
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈빛으로 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈물을 흘렸다.\n그녀는 그녀의 눈빛이 그녀의 눈빛을 보며 그",
+        "repeat4": 0.6129032258064516,
+        "unique_char_ratio": 0.19791666666666666
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그러나 그 사람은 그대의 사랑을 그대로 하여 그 사랑을 그리게 하는 것이다. 그러나 그대는 그대의 사랑에 대한 인간의 이성을 인정하는 ",
+        "repeat4": 0.18279569892473113,
+        "unique_char_ratio": 0.3229166666666667
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 마음을 알게 되었다. 그러나 그 사람들은 그 사람들이 자신의 가치를 인정하고 있는 것이다. 그러나 그 사람들은 그들의 이야기를 들어보자. 그는 그 사람들을 위해",
+        "repeat4": 0.21505376344086025,
+        "unique_char_ratio": 0.3854166666666667
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 이름을 알아차리지 못하고 있었다. 그러나 그는 그 사이에 그 사이에 대한 이야기를 들었다. 그러나 그는 그 사이에 그 사이에 대한 이야기를 들었다. 그러나 그는",
+        "repeat4": 0.4731182795698925,
+        "unique_char_ratio": 0.3125
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 사업에 이어지는 것도 무엇일까? 우리는 우리가 바라는 것이다. 서로가 인간 아이들도 오랜 인간이 다 가는 사랑의 사랑은 없다구. 우리 주변에서 주는 동안 그런 기억이 났다",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.4583333333333333
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 당시 수입이 없는 업체를 이용하는 것이 중요하다. 그렇지만 이러한 일이 있을 것이다. 이를 도입하면 정부 재배분의 지급 간에 비해 비용이 커지기 때문에 이를 실행하고 있는",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.4895833333333333
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 들고 다시 한 여자를 데리고 돌아와 선영을 바라보았다. 그녀의 머리 위에 놓인 뒤 나를 보며 얼굴을 내쉬고 있었다. 그들은 내 손으로 그의 집으로 보이며 그 길을 떠올랐다",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.5104166666666666
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 부리는 일들에 대해 그렇게 되는 것은 이런 일이다. 하지만 아내는 마음에 들지 않는 생각이 들지  이 세상에서 무엇이 잘 되게 되었을 것이다.\n그래서 살아오는 사람이 없이",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.4583333333333333
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 가까운 곳에 보다 한번 하지만 지켜보는 게 자신의 입장에서 자신의 일을 도모하는 것이다.\n우리나라 사사에서 일어난 이야기에 \"나는 그토록 그것은 그 여름에도 결국 무엇이 ",
+        "repeat4": 0.021505376344086002,
+        "unique_char_ratio": 0.5208333333333334
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이 소설 전체를 고수한 스타일로 인해 더 중요한 인연이 되자 사람들의 주인이 되도록 기록되었다. 이는 무엇인가? 고독과 정보라는 정보를 제시하고자 하는 욕구이며 문제는 없",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.53125
+      },
+      {
+        "arm": "102I-write",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람 모두 그 사람 모두 그 사람을 만나 보세요. 그래서 그 사람 모두 그 사람 사이에 있는 것 같아요. 그래서 그 사람이 그 사람에게 어머니를 보내고",
+        "repeat4": 0.3870967741935484,
+        "unique_char_ratio": 0.3229166666666667
+      },
+      {
+        "arm": "102I-write",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이 점에서 이 점에서 이 책을 읽고 있는 것은 아니다. 그러나 그 사람의 이야기는 이 세상에 대한 이야기를 하고 있다",
+        "repeat4": 0.12903225806451613,
+        "unique_char_ratio": 0.40625
+      },
+      {
+        "arm": "102I-write",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈빛으로 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈물을 흘렸다.\n그녀는 그녀의 눈빛이 그녀의 눈빛을 보며 그",
+        "repeat4": 0.6129032258064516,
+        "unique_char_ratio": 0.19791666666666666
+      },
+      {
+        "arm": "102I-write",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그러나 그 사람은 그대의 사랑을 그대로 하여 그 사랑을 그리게 하는 것이다. 그러나 그대는 그대의 사랑에 대한 인간의 이성을 인정하는 ",
+        "repeat4": 0.18279569892473113,
+        "unique_char_ratio": 0.3229166666666667
+      },
+      {
+        "arm": "102I-write",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 마음을 알게 되었다. 그러나 그 사람들은 그 사람들이 자신의 가치를 인정하고 있는 것이다. 그러나 그 사람들은 그들의 이야기를 들어보자. 그는 그 사람들을 위해",
+        "repeat4": 0.21505376344086025,
+        "unique_char_ratio": 0.3854166666666667
+      },
+      {
+        "arm": "102I-write",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 이름을 알아차리지 못하고 있었다. 그러나 그는 그 사이에 그 사이에 대한 이야기를 들었다. 그러나 그는 그 사이에 그 사이에 대한 이야기를 들었다. 그러나 그는",
+        "repeat4": 0.4731182795698925,
+        "unique_char_ratio": 0.3125
+      },
+      {
+        "arm": "102I-write",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 사업에 이어지는 것도 무엇일까? 우리는 우리가 바라는 것이다. 서로가 인간 아이들도 오랜 인간이 다 가는 사랑의 사랑은 없다구. 우리 주변에서 주는 동안 그런 기억이 났다",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.4583333333333333
+      },
+      {
+        "arm": "102I-write",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 당시 수입이 없는 업체를 이용하는 것이 중요하다. 그렇지만 이러한 일이 있을 것이다. 이를 분명히 알아본 이가 있고, 그 고위 아이디어 이상에 의해서 어느 것에 대하여 그",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.4895833333333333
+      },
+      {
+        "arm": "102I-write",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 들고 다시 한 여자를 데리고 돌아와 선영을 바라보았다. 그녀의 머리 위에 놓인 뒤 나를 보며 얼굴을 내쉬고 있었다. 그들은 내 손으로 그의 집으로 보이며 그 길을 떠올랐다",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.5104166666666666
+      },
+      {
+        "arm": "102I-write",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 부리는 일들에 대해 그렇게 되는 것은 이런 일이다. 하지만 아내는 마음에 들지 않는 생각이 들지  이 세상에서 무엇이 잘 되게 되었을 것이다.\n그래서 살아오는 사람이 없이",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.4583333333333333
+      },
+      {
+        "arm": "102I-write",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 가까운 곳에 보다 한번 하지만 지켜보는 게 자신의 입장에서 자신의 일을 도모하는 것이다.\n우리나라 사사에서 일어난 이야기에 \"나는 그토록 그것은 그 여름에도 결국 무엇이 ",
+        "repeat4": 0.021505376344086002,
+        "unique_char_ratio": 0.5208333333333334
+      },
+      {
+        "arm": "102I-write",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이 소설 전체를 고수한 스타일로 인해 더 중요한 인연이 되자 사람들의 주인이 되도록 기록되었다. 이는 나에게서 나의 의미에 부각시큼이나 지구를 대충 알려지는 것으로 보인다",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5416666666666666
+      }
+    ],
+    "summary": {
+      "102F-control_greedy": {
+        "repeat4": 0.3387096774193548,
+        "unique_char_ratio": 0.3246527777777778
+      },
+      "102F-control_sample": {
+        "repeat4": 0.008960573476702502,
+        "unique_char_ratio": 0.4947916666666667
+      },
+      "102I-write_greedy": {
+        "repeat4": 0.3333333333333333,
+        "unique_char_ratio": 0.3246527777777778
+      },
+      "102I-write_sample": {
+        "repeat4": 0.007168458781362001,
+        "unique_char_ratio": 0.49652777777777773
+      }
+    }
+  },
+  "repeat4_delta_vs_102f": -0.005376344086021501,
+  "greedy_unique_delta_vs_102f": 0.0,
+  "gates": {
+    "lifecycle_preserved": true,
+    "pre_close_identity": true,
+    "read_off_exact": true,
+    "full_step_exact": true,
+    "write_and_retain_exercised": true,
+    "frozen_weights": true,
+    "semantic_margin_improvement": false,
+    "preferred_rate_non_degradation": true,
+    "bpc_non_degradation": true,
+    "repeat_non_degradation": true
+  },
+  "verdict": "RELATION_GUIDED_EVENT_WRITE_FAIL",
+  "colab_promotion_gates": {
+    "local_algorithm_pass": false,
+    "semantic_margin_large": false,
+    "preferred_rate_improvement": false,
+    "bpc_improvement": true,
+    "repeat_improvement": false
+  },
+  "colab_authorized": false
+}

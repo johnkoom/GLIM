@@ -1,0 +1,819 @@
+{
+  "experiment": "GLIM3_637_GLIM120_SELECTIVE_JAMO_MEMORY_ROUTER_V1",
+  "verdict": "GLIM3_637_NO_GLIM_OWNED_SELECTIVE_GAIN",
+  "configuration": {
+    "body": "sealed GLIM120 2G 12-layer xLSTM",
+    "body_trainable_parameters": 0,
+    "checkpoint_contract": {
+      "path": "D:\\글림파일들\\.codex_tmp\\GLIM3_635_INPUTS\\glim_120_xlstm_2g_12l.pt",
+      "sha256": "c29d7a8787410198378b2b6dd66588caa3b985db8588fd07042e7aa296dfd15d",
+      "bytes": 554767087,
+      "experiment_name": "GLIM120_XLSTM_2G_12L_LOOK",
+      "code": "120_2G12_LS0_V1",
+      "step": 156367,
+      "seq": 512,
+      "blocks": 12,
+      "ff": 4,
+      "params": 46156282,
+      "vocab": 2362,
+      "checks": {
+        "experiment": true,
+        "code": true,
+        "step": true,
+        "seq": true,
+        "blocks": true,
+        "ff": true,
+        "label_smoothing": true,
+        "dropout": true,
+        "params": true,
+        "vocab": true,
+        "model_state": true
+      }
+    },
+    "scales": [
+      100000,
+      400000
+    ],
+    "seq_len": 128,
+    "router_train_windows": 16,
+    "router_tune_windows": 16,
+    "test_windows": 8,
+    "replicates": 1,
+    "router_features": [
+      "log_exact_count",
+      "log_partial_t_count",
+      "log_partial_ct_count",
+      "body_entropy",
+      "memory_entropy",
+      "body_top1_probability",
+      "memory_top1_probability",
+      "body_top2_margin",
+      "memory_top2_margin",
+      "top1_agreement",
+      "body_to_memory_kl"
+    ],
+    "router_parameters_each": 12,
+    "test_target_used_for_routing": false,
+    "external_pretrained_model": false,
+    "joint_softmax_preserved": true
+  },
+  "scale_results": [
+    {
+      "memory_train_tokens": 100000,
+      "replicates": [
+        {
+          "replicate": 1,
+          "seed": 637101,
+          "shuffle_audit": {
+            "hangul_rows": 2349,
+            "moved_tuple_rate": 0.9812686249467859,
+            "tuple_multiset_equal": true,
+            "bands": [
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              }
+            ],
+            "true_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392",
+            "shuffle_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392"
+          },
+          "routers": {
+            "B_token_exact": {
+              "feature_names": [
+                "log_exact_count",
+                "log_partial_t_count",
+                "log_partial_ct_count",
+                "body_entropy",
+                "memory_entropy",
+                "body_top1_probability",
+                "memory_top1_probability",
+                "body_top2_margin",
+                "memory_top2_margin",
+                "top1_agreement",
+                "body_to_memory_kl"
+              ],
+              "mean": [
+                2.7635419368743896,
+                0.0,
+                0.0,
+                0.19915135204792023,
+                0.3354893624782562,
+                0.6294054388999939,
+                0.3886972963809967,
+                0.5263826251029968,
+                0.2656116783618927,
+                0.2646484375,
+                3.422356367111206
+              ],
+              "std": [
+                2.45297908782959,
+                1.0,
+                1.0,
+                0.19565880298614502,
+                0.18061916530132294,
+                0.3276147246360779,
+                0.28227531909942627,
+                0.38683056831359863,
+                0.3046116530895233,
+                0.44114479422569275,
+                3.1311919689178467
+              ],
+              "weight": [
+                0.1978992074728012,
+                0.0,
+                0.0,
+                0.8691946268081665,
+                -0.6622779369354248,
+                1.1475638151168823,
+                -1.2302755117416382,
+                -1.1436996459960938,
+                1.2450772523880005,
+                0.10174243152141571,
+                -0.34852007031440735
+              ],
+              "bias": -0.3437044620513916,
+              "train_positive_rate": 0.11767578125,
+              "train_auc": 0.7542314695961073,
+              "train_loss": 1.065513253211975,
+              "parameters": 12
+            },
+            "D_true_jamo": {
+              "feature_names": [
+                "log_exact_count",
+                "log_partial_t_count",
+                "log_partial_ct_count",
+                "body_entropy",
+                "memory_entropy",
+                "body_top1_probability",
+                "memory_top1_probability",
+                "body_top2_margin",
+                "memory_top2_margin",
+                "top1_agreement",
+                "body_to_memory_kl"
+              ],
+              "mean": [
+                2.7635419368743896,
+                4.833759307861328,
+                3.5168492794036865,
+                0.19915135204792023,
+                0.27703607082366943,
+                0.6294054388999939,
+                0.4509565234184265,
+                0.5263826251029968,
+                0.31685808300971985,
+                0.25390625,
+                4.323094844818115
+              ],
+              "std": [
+                2.45297908782959,
+                2.6714189052581787,
+                2.570089817047119,
+                0.19565880298614502,
+                0.18261145055294037,
+                0.3276147246360779,
+                0.29782456159591675,
+                0.38683056831359863,
+                0.33149299025535583,
+                0.4352388083934784,
+                4.068037986755371
+              ],
+              "weight": [
+                0.0979112833738327,
+                0.34646347165107727,
+                0.02904672361910343,
+                0.4946605861186981,
+                -0.8912057280540466,
+                0.8040385842323303,
+                -1.5655789375305176,
+                -1.09092378616333,
+                1.5775837898254395,
+                0.2887008488178253,
+                -0.5609987378120422
+              ],
+              "bias": -0.5473268032073975,
+              "train_positive_rate": 0.1376953125,
+              "train_auc": 0.8026091740761266,
+              "train_loss": 0.9488263726234436,
+              "parameters": 12
+            },
+            "E_shuffle_jamo": {
+              "feature_names": [
+                "log_exact_count",
+                "log_partial_t_count",
+                "log_partial_ct_count",
+                "body_entropy",
+                "memory_entropy",
+                "body_top1_probability",
+                "memory_top1_probability",
+                "body_top2_margin",
+                "memory_top2_margin",
+                "top1_agreement",
+                "body_to_memory_kl"
+              ],
+              "mean": [
+                2.7635419368743896,
+                4.54543399810791,
+                3.3377068042755127,
+                0.19915135204792023,
+                0.27965834736824036,
+                0.6294054388999939,
+                0.4429894983768463,
+                0.5263826251029968,
+                0.3066578507423401,
+                0.25146484375,
+                4.323191165924072
+              ],
+              "std": [
+                2.45297908782959,
+                2.5776736736297607,
+                2.4574689865112305,
+                0.19565880298614502,
+                0.18105673789978027,
+                0.3276147246360779,
+                0.2957378625869751,
+                0.38683056831359863,
+                0.32923465967178345,
+                0.43385323882102966,
+                4.08228063583374
+              ],
+              "weight": [
+                0.04443638026714325,
+                0.11243058741092682,
+                0.19763293862342834,
+                0.675719678401947,
+                -0.48164063692092896,
+                1.1071522235870361,
+                -0.9192577600479126,
+                -1.1519514322280884,
+                1.2650718688964844,
+                0.26861920952796936,
+                -0.44192785024642944
+              ],
+              "bias": -0.4621039628982544,
+              "train_positive_rate": 0.13427734375,
+              "train_auc": 0.7887504486489259,
+              "train_loss": 0.9809091091156006,
+              "parameters": 12
+            }
+          },
+          "routes": {
+            "B_token_exact": {
+              "mean_nll": 1.5026512145996094,
+              "threshold": 0.7011417597532272,
+              "weight": 0.1,
+              "selection_rate": 0.0751953125,
+              "bpc": 2.167867455488634
+            },
+            "D_true_jamo": {
+              "mean_nll": 1.5024998188018799,
+              "threshold": 0.6769141882658005,
+              "weight": 0.05,
+              "selection_rate": 0.150390625,
+              "bpc": 2.1676490375220383
+            },
+            "E_shuffle_jamo": {
+              "mean_nll": 1.5026477575302124,
+              "threshold": 0.7526231467723846,
+              "weight": 0.1,
+              "selection_rate": 0.10009765625,
+              "bpc": 2.167862467991759
+            }
+          },
+          "test": {
+            "bpc": {
+              "A_body": 2.3840257972478867,
+              "B_token_exact": 2.3858512341976166,
+              "D_true_jamo": 2.3843927532434464,
+              "E_shuffle_jamo": 2.386487916111946
+            },
+            "gains": {
+              "A_minus_B": -0.0018254369497299194,
+              "A_minus_D": -0.0003669559955596924,
+              "B_minus_D_utility": 0.001458480954170227,
+              "E_minus_D_ownership": 0.002095162868499756
+            },
+            "selection_rate": {
+              "B_token_exact": 0.083984375,
+              "D_true_jamo": 0.166015625,
+              "E_shuffle_jamo": 0.091796875
+            },
+            "window_bpc": {
+              "A_body": [
+                2.783867120742798,
+                1.738418698310852,
+                2.0431406497955322,
+                2.6345129013061523,
+                2.2678279876708984,
+                2.6193459033966064,
+                2.0854415893554688,
+                2.899651527404785
+              ],
+              "B_token_exact": [
+                2.7845354080200195,
+                1.7330396175384521,
+                2.053619384765625,
+                2.638056755065918,
+                2.265004873275757,
+                2.627699613571167,
+                2.084803581237793,
+                2.900050640106201
+              ],
+              "D_true_jamo": [
+                2.7819266319274902,
+                1.7321985960006714,
+                2.0448241233825684,
+                2.642143964767456,
+                2.268214225769043,
+                2.627347946166992,
+                2.0791196823120117,
+                2.899366855621338
+              ],
+              "E_shuffle_jamo": [
+                2.7774791717529297,
+                1.7298537492752075,
+                2.048063039779663,
+                2.646127223968506,
+                2.272102117538452,
+                2.6395626068115234,
+                2.0824618339538574,
+                2.8962535858154297
+              ]
+            },
+            "probability_sum_max_error": 2.384185791015625e-07,
+            "tokens": 1024,
+            "windows": 8
+          },
+          "bootstrap": {
+            "B_minus_D": {
+              "mean": 0.001458480954170227,
+              "ci95": [
+                -0.001263521984219551,
+                0.004303693771362305
+              ],
+              "positive_window_rate": 0.75
+            },
+            "E_minus_D": {
+              "mean": 0.002095162868499756,
+              "ci95": [
+                -0.0012298598885536194,
+                0.005844086408615112
+              ],
+              "positive_window_rate": 0.625
+            },
+            "A_minus_D": {
+              "mean": -0.0003669559955596924,
+              "ci95": [
+                -0.003981628268957138,
+                0.003030338138341903
+              ],
+              "positive_window_rate": 0.5
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "A_minus_B": {
+          "mean": -0.0018254369497299194,
+          "sample_sd": 0.0,
+          "values": [
+            -0.0018254369497299194
+          ]
+        },
+        "A_minus_D": {
+          "mean": -0.0003669559955596924,
+          "sample_sd": 0.0,
+          "values": [
+            -0.0003669559955596924
+          ]
+        },
+        "B_minus_D_utility": {
+          "mean": 0.001458480954170227,
+          "sample_sd": 0.0,
+          "values": [
+            0.001458480954170227
+          ]
+        },
+        "E_minus_D_ownership": {
+          "mean": 0.002095162868499756,
+          "sample_sd": 0.0,
+          "values": [
+            0.002095162868499756
+          ]
+        },
+        "ownership_ci_positive_replicates": 0
+      },
+      "elapsed_seconds": 6.2607102394104
+    },
+    {
+      "memory_train_tokens": 400000,
+      "replicates": [
+        {
+          "replicate": 1,
+          "seed": 647101,
+          "shuffle_audit": {
+            "hangul_rows": 2349,
+            "moved_tuple_rate": 0.9833971902937421,
+            "tuple_multiset_equal": true,
+            "bands": [
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 294,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              },
+              {
+                "size": 293,
+                "multiset_equal": true
+              }
+            ],
+            "true_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392",
+            "shuffle_tuple_sha256": "2b9658c244e797da42c2cf26ff135fca79d5c2930f79fab16ffce147c828f392"
+          },
+          "routers": {
+            "B_token_exact": {
+              "feature_names": [
+                "log_exact_count",
+                "log_partial_t_count",
+                "log_partial_ct_count",
+                "body_entropy",
+                "memory_entropy",
+                "body_top1_probability",
+                "memory_top1_probability",
+                "body_top2_margin",
+                "memory_top2_margin",
+                "top1_agreement",
+                "body_to_memory_kl"
+              ],
+              "mean": [
+                3.797865867614746,
+                0.0,
+                0.0,
+                0.20903275907039642,
+                0.3581590950489044,
+                0.6175276637077332,
+                0.363238126039505,
+                0.5109496712684631,
+                0.24633406102657318,
+                0.26904296875,
+                3.056417942047119
+              ],
+              "std": [
+                2.759652853012085,
+                1.0,
+                1.0,
+                0.2008124440908432,
+                0.1911538988351822,
+                0.3262476623058319,
+                0.2842746675014496,
+                0.38530224561691284,
+                0.30030325055122375,
+                0.4434656798839569,
+                2.8209261894226074
+              ],
+              "weight": [
+                0.18022993206977844,
+                0.0,
+                0.0,
+                1.0634725093841553,
+                -0.9281792640686035,
+                1.5555909872055054,
+                -0.9102686047554016,
+                -1.780613660812378,
+                1.0282741785049438,
+                -0.08136949688196182,
+                -0.5412934422492981
+              ],
+              "bias": -0.5258471369743347,
+              "train_positive_rate": 0.115234375,
+              "train_auc": 0.7717406555168931,
+              "train_loss": 1.0142664909362793,
+              "parameters": 12
+            },
+            "D_true_jamo": {
+              "feature_names": [
+                "log_exact_count",
+                "log_partial_t_count",
+                "log_partial_ct_count",
+                "body_entropy",
+                "memory_entropy",
+                "body_top1_probability",
+                "memory_top1_probability",
+                "body_top2_margin",
+                "memory_top2_margin",
+                "top1_agreement",
+                "body_to_memory_kl"
+              ],
+              "mean": [
+                3.797865867614746,
+                6.2305073738098145,
+                4.8076581954956055,
+                0.20903275907039642,
+                0.3093177080154419,
+                0.6175276637077332,
+                0.408140629529953,
+                0.5109496712684631,
+                0.2786826491355896,
+                0.2626953125,
+                3.842909574508667
+              ],
+              "std": [
+                2.759652853012085,
+                2.716332197189331,
+                2.742560386657715,
+                0.2008124440908432,
+                0.19470347464084625,
+                0.3262476623058319,
+                0.2955683469772339,
+                0.38530224561691284,
+                0.31848883628845215,
+                0.44009703397750854,
+                3.7684473991394043
+              ],
+              "weight": [
+                0.05393754318356514,
+                0.054856911301612854,
+                0.2724047899246216,
+                0.9157370924949646,
+                -1.1806433200836182,
+                1.4550837278366089,
+                -1.4615976810455322,
+                -1.771549105644226,
+                1.5199942588806152,
+                0.1743917465209961,
+                -0.728480875492096
+              ],
+              "bias": -0.6580117344856262,
+              "train_positive_rate": 0.1337890625,
+              "train_auc": 0.8012553592442334,
+              "train_loss": 0.9362878799438477,
+              "parameters": 12
+            },
+            "E_shuffle_jamo": {
+              "feature_names": [
+                "log_exact_count",
+                "log_partial_t_count",
+                "log_partial_ct_count",
+                "body_entropy",
+                "memory_entropy",
+                "body_top1_probability",
+                "memory_top1_probability",
+                "body_top2_margin",
+                "memory_top2_margin",
+                "top1_agreement",
+                "body_to_memory_kl"
+              ],
+              "mean": [
+                3.797865867614746,
+                5.947080612182617,
+                4.596062183380127,
+                0.20903275907039642,
+                0.3069891035556793,
+                0.6175276637077332,
+                0.4103991389274597,
+                0.5109496712684631,
+                0.2801963984966278,
+                0.25830078125,
+                3.904571056365967
+              ],
+              "std": [
+                2.759652853012085,
+                2.6769907474517822,
+                2.7371160984039307,
+                0.2008124440908432,
+                0.1944536715745926,
+                0.3262476623058319,
+                0.2962554693222046,
+                0.38530224561691284,
+                0.3193472623825073,
+                0.4376997947692871,
+                3.797260046005249
+              ],
+              "weight": [
+                0.09667518734931946,
+                0.017199957743287086,
+                0.25802475214004517,
+                1.3532745838165283,
+                -1.2217391729354858,
+                2.1864430904388428,
+                -1.4152235984802246,
+                -2.1094672679901123,
+                1.4741483926773071,
+                0.1038818508386612,
+                -0.6908231377601624
+              ],
+              "bias": -0.6232162714004517,
+              "train_positive_rate": 0.1318359375,
+              "train_auc": 0.7940486605840936,
+              "train_loss": 0.9509599208831787,
+              "parameters": 12
+            }
+          },
+          "routes": {
+            "B_token_exact": {
+              "mean_nll": 1.5657052993774414,
+              "threshold": 0.6872035562992096,
+              "weight": 0.05,
+              "selection_rate": 0.10009765625,
+              "bpc": 2.2588352709054047
+            },
+            "D_true_jamo": {
+              "mean_nll": 1.566260814666748,
+              "threshold": 0.8826514536142348,
+              "weight": 0.1,
+              "selection_rate": 0.01025390625,
+              "bpc": 2.2596367100584254
+            },
+            "E_shuffle_jamo": {
+              "mean_nll": 1.565753698348999,
+              "threshold": 0.645709240436554,
+              "weight": 0.05,
+              "selection_rate": 0.2001953125,
+              "bpc": 2.258905095861655
+            }
+          },
+          "test": {
+            "bpc": {
+              "A_body": 2.312661737203598,
+              "B_token_exact": 2.3125015944242477,
+              "D_true_jamo": 2.311757266521454,
+              "E_shuffle_jamo": 2.311182454228401
+            },
+            "gains": {
+              "A_minus_B": 0.00016014277935028076,
+              "A_minus_D": 0.000904470682144165,
+              "B_minus_D_utility": 0.0007443279027938843,
+              "E_minus_D_ownership": -0.0005748122930526733
+            },
+            "selection_rate": {
+              "B_token_exact": 0.099609375,
+              "D_true_jamo": 0.0068359375,
+              "E_shuffle_jamo": 0.1962890625
+            },
+            "window_bpc": {
+              "A_body": [
+                2.8680171966552734,
+                2.488706588745117,
+                2.4352355003356934,
+                1.7858433723449707,
+                2.0607001781463623,
+                2.524918794631958,
+                1.8109831809997559,
+                2.5268890857696533
+              ],
+              "B_token_exact": [
+                2.8631560802459717,
+                2.4852499961853027,
+                2.4373204708099365,
+                1.785084843635559,
+                2.0581958293914795,
+                2.5286519527435303,
+                1.8104948997497559,
+                2.5318586826324463
+              ],
+              "D_true_jamo": [
+                2.8680171966552734,
+                2.4865059852600098,
+                2.4324779510498047,
+                1.7858433723449707,
+                2.061211109161377,
+                2.524918794631958,
+                1.8109831809997559,
+                2.5241005420684814
+              ],
+              "E_shuffle_jamo": [
+                2.86321759223938,
+                2.487433910369873,
+                2.4264144897460938,
+                1.78488028049469,
+                2.060814142227173,
+                2.5257484912872314,
+                1.8068244457244873,
+                2.5341262817382812
+              ]
+            },
+            "probability_sum_max_error": 2.384185791015625e-07,
+            "tokens": 1024,
+            "windows": 8
+          },
+          "bootstrap": {
+            "B_minus_D": {
+              "mean": 0.0007443279027938843,
+              "ci95": [
+                -0.001958998292684555,
+                0.0035871941596269602
+              ],
+              "positive_window_rate": 0.375
+            },
+            "E_minus_D": {
+              "mean": -0.0005748122930526733,
+              "ci95": [
+                -0.003518415614962578,
+                0.0029853574931621545
+              ],
+              "positive_window_rate": 0.375
+            },
+            "A_minus_D": {
+              "mean": 0.000904470682144165,
+              "ci95": [
+                8.347630500793457e-05,
+                0.0018766820430755615
+              ],
+              "positive_window_rate": 0.375
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "A_minus_B": {
+          "mean": 0.00016014277935028076,
+          "sample_sd": 0.0,
+          "values": [
+            0.00016014277935028076
+          ]
+        },
+        "A_minus_D": {
+          "mean": 0.000904470682144165,
+          "sample_sd": 0.0,
+          "values": [
+            0.000904470682144165
+          ]
+        },
+        "B_minus_D_utility": {
+          "mean": 0.0007443279027938843,
+          "sample_sd": 0.0,
+          "values": [
+            0.0007443279027938843
+          ]
+        },
+        "E_minus_D_ownership": {
+          "mean": -0.0005748122930526733,
+          "sample_sd": 0.0,
+          "values": [
+            -0.0005748122930526733
+          ]
+        },
+        "ownership_ci_positive_replicates": 0
+      },
+      "elapsed_seconds": 4.436060905456543
+    }
+  ],
+  "scale_ownership_retention": -0.274352081021877,
+  "claim_boundary": "Calibration-supervised but test-target-free frozen-body routing experiment. Only D over both token-exact B and matched-shuffle E is GLIM-owned.",
+  "provenance": {
+    "script": "D:\\글림파일들\\GLIM3_637_GLIM120_SELECTIVE_JAMO_MEMORY_ROUTER_LOCAL.py",
+    "script_sha256": "96f9956457e666adee87709aec47d76c7ba195443a9cbd6feae0d003cd099057",
+    "memory_contract_script": "D:\\글림파일들\\GLIM3_636_GLIM120_JAMO_PARTIAL_MEMORY_OWNERSHIP_LOCAL.py",
+    "memory_contract_sha256": "95bbc72222fccee6cac15d73c2faae0cfdea2ab6551a25d0ee53ad33e0ac434c"
+  },
+  "elapsed_seconds": 13.901032209396362
+}

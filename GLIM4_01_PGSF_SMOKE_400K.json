@@ -1,0 +1,63 @@
+{
+  "schema": "GLIM4_01_PGSF_V1",
+  "verdict": "HOLD_PGSF_NO_FAR_HELP",
+  "goal": "beat T64 BPC and slope at 10/50/100M on the locked 4-01 sheet",
+  "hypothesis": "phase_gated_skip_frame_lag8",
+  "config": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "GLIM4_01_PGSF_SMOKE_400K.json",
+    "train_chars": 400000,
+    "val_chars": 8000,
+    "local_bits": 22,
+    "far_bits": 16,
+    "lag": 8
+  },
+  "t64_reference_projected_bpc": null,
+  "note": "this run scores raw executable-bit NLL / char, not 1024-position grammar projection",
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "local_char_bpc": 5.9952354302601245,
+      "mix_char_bpc": 12.49214680313217,
+      "far_gain_bpc": -6.496911372872047,
+      "local_bit_bpc": 0.29298645963397063,
+      "mix_bit_bpc": 0.6104897643558789,
+      "far_hit_rate": 0.9962553451435553,
+      "far_nonzero": 128355,
+      "far_bytes": 524288,
+      "elapsed_seconds": 4.834123800006637
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "local_char_bpc": 6.250702627711925,
+      "mix_char_bpc": 13.43892445503388,
+      "far_gain_bpc": -7.1882218273219545,
+      "local_bit_bpc": 0.2876796128365208,
+      "mix_bit_bpc": 0.618507200618275,
+      "far_hit_rate": 0.995696796759941,
+      "far_nonzero": 128218,
+      "far_bytes": 524288,
+      "elapsed_seconds": 0.8477650999993784
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "local_char_bpc": 6.374721461390663,
+      "mix_char_bpc": 15.985591748770148,
+      "far_gain_bpc": -9.610870287379486,
+      "local_bit_bpc": 0.2568574967444423,
+      "mix_bit_bpc": 0.6441095670511027,
+      "far_hit_rate": 0.9943589614445087,
+      "far_nonzero": 125070,
+      "far_bytes": 524288,
+      "elapsed_seconds": 0.96114839999791
+    }
+  },
+  "gates": {
+    "far_helps_true": false,
+    "mix_beats_shuffle": true,
+    "mix_beats_token": true,
+    "far_table_under_64mb": true
+  },
+  "passed_smoke_gates": false,
+  "elapsed_seconds": 8.162673200000427
+}

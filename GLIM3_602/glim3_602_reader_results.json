@@ -1,0 +1,95 @@
+{
+  "experiment": "GLIM3_602_BINARY_TOKEN_ADDRESS_READER_SCOUT_V2",
+  "completed": true,
+  "source": {
+    "data_m": 100,
+    "source_bpc": 3.5835697666016784,
+    "step0_max_abs": 0.0
+  },
+  "config": {
+    "steps": 200,
+    "batch_size": 4,
+    "seq_len": 256,
+    "core_lr": 0.0001,
+    "address_lr": 0.0004,
+    "address_bits_per_token": 512,
+    "address_scale": 0.125,
+    "address_warmup": 50,
+    "reader": "512x512 one-bit Hadamard-initialized BitSliceLinear",
+    "reader_alignment_weight": 0.1,
+    "binary_forward": true,
+    "float_training_scaffold": "STE/backprop/AdamW"
+  },
+  "curve": [
+    {
+      "step": 50,
+      "train_A_bpc": 3.4890134139150057,
+      "train_B_bpc": 3.5151912371681355,
+      "A_bpc": 3.8483390881284585,
+      "B_bpc": 3.867029603680613,
+      "gain": -0.01869051555215462,
+      "address_scale": 0.125,
+      "reader_loss": 1.6364399194717407,
+      "reader_align_weight": 0.0
+    },
+    {
+      "step": 100,
+      "train_A_bpc": 3.5853405526979634,
+      "train_B_bpc": 3.5808659080878145,
+      "A_bpc": 3.7885328952128456,
+      "B_bpc": 3.770901792790006,
+      "gain": 0.017631102422839717,
+      "address_scale": 0.125,
+      "reader_loss": 1.6186057329177856,
+      "reader_align_weight": 0.0
+    },
+    {
+      "step": 150,
+      "train_A_bpc": 4.186699561253782,
+      "train_B_bpc": 4.183051121298378,
+      "A_bpc": 3.7239200451795935,
+      "B_bpc": 3.7368761432040296,
+      "gain": -0.012956098024436091,
+      "address_scale": 0.125,
+      "reader_loss": 1.6472680568695068,
+      "reader_align_weight": 0.0
+    },
+    {
+      "step": 200,
+      "train_A_bpc": 3.672904831454159,
+      "train_B_bpc": 3.687822606589999,
+      "A_bpc": 3.6980735035076884,
+      "B_bpc": 3.697057558993379,
+      "gain": 0.0010159445143091972,
+      "address_scale": 0.125,
+      "reader_loss": 1.639463186264038,
+      "reader_align_weight": 0.0
+    }
+  ],
+  "final": {
+    "A": {
+      "windows": 128,
+      "tokens": 32768,
+      "ce": 2.525117665529251,
+      "bpc": 3.642974733720167,
+      "accuracy": 0.462371826171875
+    },
+    "B": {
+      "windows": 128,
+      "tokens": 32768,
+      "ce": 2.5293622091412544,
+      "bpc": 3.649098315740041,
+      "accuracy": 0.46063232421875
+    },
+    "gain": -0.006123582019874174
+  },
+  "address": {
+    "rows": 2560,
+    "unique_rows": 2560,
+    "unique_rate": 1.0,
+    "positive_rate": 0.5679473876953125
+  },
+  "verdict": "BINARY_ADDRESS_NO_SIGNAL",
+  "elapsed_seconds": 186.5137087998446,
+  "peak_gpu_gib": 0.78424072265625
+}

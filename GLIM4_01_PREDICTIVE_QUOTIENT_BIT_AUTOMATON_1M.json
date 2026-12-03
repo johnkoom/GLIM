@@ -1,0 +1,203 @@
+{
+  "schema": "GLIM4_01_PREDICTIVE_QUOTIENT_BIT_AUTOMATON_V1",
+  "verdict": "KILL_PREDICTIVE_QUOTIENT_BIT_AUTOMATON",
+  "configuration": {
+    "train_chars": 1000000,
+    "calibration_slice": [
+      387500,
+      400000
+    ],
+    "test_slice": [
+      400000,
+      450000
+    ],
+    "state_map_bits": 20,
+    "state_depth": 3,
+    "maximum_states": 2187,
+    "minimum_outgoing": 4,
+    "successor_table_bits": 23,
+    "bloom_bits": 27,
+    "alphas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_local_alpha": 1.0,
+      "selected_one_state_alpha": 1.0,
+      "selected_full_alpha": 0.75,
+      "base_bpc": 6.103870703890502,
+      "local_prefix_bpc": 5.580002841952186,
+      "one_state_bpc": 5.605415765157142,
+      "full_two_state_bpc": 5.608607919156036,
+      "gain_over_base_bpc": 0.49526278473446617,
+      "quotient_connection_gain_over_local_bpc": -0.028605077203850193,
+      "second_state_gain_over_one_state_bpc": -0.003192153998893943,
+      "state": {
+        "word_records": 241944,
+        "word_types": 68719,
+        "qualified_word_types": 9342,
+        "active_classes": 6,
+        "map_capacity": 1048576,
+        "map_load": 0.0655355453491211,
+        "map_dropped": 0,
+        "test_completed_words": 11491,
+        "test_state_hits": 4246,
+        "test_state_coverage": 0.3695065703594117
+      },
+      "test_usage": {
+        "local_prefix": 750081,
+        "previous_one_state": 238615,
+        "previous_two_states": 84586,
+        "bits": 1023596
+      },
+      "table": {
+        "entries": 3564576,
+        "capacity": 8388608,
+        "load": 0.4249305725097656,
+        "drop_rate": 8.701984391141172e-06,
+        "allocated_bytes": 150994944
+      },
+      "finite": true,
+      "elapsed_seconds": 15.972446200001286
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_local_alpha": 1.0,
+      "selected_one_state_alpha": 1.0,
+      "selected_full_alpha": 1.0,
+      "base_bpc": 6.387206360144924,
+      "local_prefix_bpc": 5.764251691560126,
+      "one_state_bpc": 5.798170928615812,
+      "full_two_state_bpc": 5.813416090262452,
+      "gain_over_base_bpc": 0.5737902698824717,
+      "quotient_connection_gain_over_local_bpc": -0.049164398702325585,
+      "second_state_gain_over_one_state_bpc": -0.015245161646640248,
+      "state": {
+        "word_records": 241944,
+        "word_types": 68719,
+        "qualified_word_types": 9342,
+        "active_classes": 9,
+        "map_capacity": 1048576,
+        "map_load": 0.0655355453491211,
+        "map_dropped": 0,
+        "test_completed_words": 11491,
+        "test_state_hits": 4246,
+        "test_state_coverage": 0.3695065703594117
+      },
+      "test_usage": {
+        "local_prefix": 781478,
+        "previous_one_state": 238601,
+        "previous_two_states": 79097,
+        "bits": 1076309
+      },
+      "table": {
+        "entries": 4106418,
+        "capacity": 8388608,
+        "load": 0.48952317237854004,
+        "drop_rate": 3.767118047661904e-05,
+        "allocated_bytes": 150994944
+      },
+      "finite": true,
+      "elapsed_seconds": 8.901719099987531
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_local_alpha": 1.0,
+      "selected_one_state_alpha": 1.0,
+      "selected_full_alpha": 1.0,
+      "base_bpc": 6.422126686975801,
+      "local_prefix_bpc": 5.86016604966705,
+      "one_state_bpc": 5.9030687712041825,
+      "full_two_state_bpc": 5.922501958425187,
+      "gain_over_base_bpc": 0.49962472855061435,
+      "quotient_connection_gain_over_local_bpc": -0.062335908758137215,
+      "second_state_gain_over_one_state_bpc": -0.01943318722100429,
+      "state": {
+        "word_records": 241944,
+        "word_types": 68719,
+        "qualified_word_types": 9342,
+        "active_classes": 13,
+        "map_capacity": 1048576,
+        "map_load": 0.0655355453491211,
+        "map_dropped": 0,
+        "test_completed_words": 11491,
+        "test_state_hits": 4246,
+        "test_state_coverage": 0.3695065703594117
+      },
+      "test_usage": {
+        "local_prefix": 881529,
+        "previous_one_state": 256600,
+        "previous_two_states": 77742,
+        "bits": 1224046
+      },
+      "table": {
+        "entries": 5119910,
+        "capacity": 8388608,
+        "load": 0.6103408336639404,
+        "drop_rate": 0.00034202820740566575,
+        "allocated_bytes": 150994944
+      },
+      "finite": true,
+      "elapsed_seconds": 10.743702800013125
+    }
+  },
+  "margins": {
+    "SHUFFLE": 0.20480817110641603,
+    "TOKEN": 0.31389403926915094
+  },
+  "gates": {
+    "true_gain_ge_0_20": true,
+    "quotient_gain_over_local_ge_0_10": false,
+    "second_state_gain_ge_0_01": false,
+    "state_coverage_ge_0_70": false,
+    "shuffle_margin_ge_0_10": true,
+    "token_margin_ge_0_10": true,
+    "table_drop_lt_0_10": true,
+    "all_finite": true
+  },
+  "claim_boundary": "1M quotient-automaton audit; no replication/scale/model/4-02 claim",
+  "provenance": {
+    "code_sha256": "894283b3280ce1120a9a59562b3262a6273d486cde8ceb6819e449ae7a1911de",
+    "design_sha256": "02637a0165c506bc1f1cdb3ef102c78aae18f88fedeea9815c6bf8eb53c5cb31",
+    "parent_result_sha256": "ef8ee23ec7180988e33043427a4fe637364c6a03ca393c0c859e3936f697b5d4",
+    "parent_source_sha256": "aceb2f68a53934be23ca7f4d470414bf9ba7fffb120124b17e1b8e332822b2c8",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "a380be6b857cffbaf34f9eb37ea734ec1b1d223d2e7ed7acfdc5fccf042a49f3",
+    "calibration_sha256": "69299d32fab42a6dc01635ff1936c5cdf00a9669f566390ca216c3a79f98a6e1",
+    "test_sha256": "8cff8535597fd391c23fb5f6c0f8bc801c738c8c2e63cd9022c145f48b456a44",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0c3b08874fe7c12057ba4241603e45883d6e55ff440b433a211d83c9208c56fb",
+      "lengths_sha256": "11a398f842e02429ed1759e300302b20c18659b6e9dfd211e69c3acaeef5a2e9"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "58698f745b31bfa4ca5fa78e3ce6be049158196b2736ab60b83cc17bb1db539c",
+      "lengths_sha256": "7304d78bb598bc5aa40768b493b7b099a462f4598ed267071c93001cbeab7ad7"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 36.772788799979025
+}

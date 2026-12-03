@@ -1,0 +1,92 @@
+{
+  "experiment_name": "GLIM134_CVW4_MLSTM",
+  "code_version": "134_BITS58_XL12_CONTEXTUAL_VALUE_WRITE_CONV4_V1",
+  "question": "Can contextualizing every mLSTM value write beat sealed XL by >=0.050 BPC?",
+  "smoke": false,
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "batch": 24,
+    "lr": 0.0008,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "seed": 1061,
+    "single_change": "v_proj(x_mlstm) -> v_proj(SiLU(CausalConv4(x_mlstm)))",
+    "extra_params": 0
+  },
+  "baseline": {
+    "name": "129_XL50M_104cache",
+    "bpc": 2.965800043491965,
+    "params": 102174855,
+    "tf50_bpc": 3.1581203522477352
+  },
+  "self_tests": {
+    "active_delta_max": 0.0016043689101934433,
+    "forward_step_max_error": 4.868023097515106e-06,
+    "future_perturb_prefix_max_error": 0.0
+  },
+  "track": {
+    "track": "CVW50M",
+    "params": 102174855,
+    "extra_params_vs_xl": 0,
+    "body": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false,
+      "kind": "cvw4_mlstm",
+      "value_source": "SiLU(CausalConv1d_width4(x_mlstm))",
+      "qk_source": "same causal activation",
+      "extra_params": 0,
+      "glim_bits58": true,
+      "full_transformer": false,
+      "parent": "sealed 12-layer MixerXLSTM"
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.52245348232889
+    },
+    "metrics": {
+      "ce": 2.0828463286161423,
+      "bpc": 3.004912069228293,
+      "ppl": 8.027284718458597,
+      "ce_front": 2.1496724240920124,
+      "ce_mid": 2.062209224700928,
+      "ce_back": 2.037194393401922
+    },
+    "tail": {
+      "rare_ce": 14.873342877342587,
+      "rare_bpc": 21.457698010583336,
+      "rare_entropy": 4.358122502054487,
+      "rare_tokens": 42,
+      "head_ce": 2.078746488161108,
+      "head_tokens": 131030
+    },
+    "steps": 8138,
+    "seconds": 4946.195251703262,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "logit_clamp": false
+  },
+  "seconds": 4947.398361206055,
+  "verdict": {
+    "excellent": false,
+    "bpc": 3.004912069228293,
+    "gain_vs_xl50": -0.03911202573632799,
+    "gate": 0.05,
+    "rule": "BPC <= 2.9158000435",
+    "next_if_pass": "Stop hunt and report. 100/200 and 2G remain human-gated.",
+    "next_if_fail": "CVW4 closes; do not tune conv width on this plate."
+  },
+  "claim_boundary": "50M T256 CVW4-mLSTM scout; not slope, not 2G, not 1.5."
+}

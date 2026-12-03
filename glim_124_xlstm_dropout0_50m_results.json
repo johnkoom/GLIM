@@ -1,0 +1,86 @@
+{
+  "experiment_name": "GLIM124_XLSTM_DROPOUT0_50M",
+  "code_version": "124_H512_XL12_LS0_DO0_V1",
+  "question": "같은 50M T256 XL12LS0에서 dropout 0.1→0이면 0.020 이상 좋아지는가.",
+  "config": {
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq_len": 256,
+    "batch": 24,
+    "micro_batch": 24,
+    "grad_accum": 1,
+    "hidden": 512,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "label_smooth": 0.0,
+    "dropout": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_119_corpus_cache_50m.npz",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "not": "heads16, T512, 2G, QOR, AREM"
+  },
+  "baseline": {
+    "name": "XL12LS0_H512",
+    "bpc": 3.1300866534602294,
+    "params": 45876697
+  },
+  "track": {
+    "track": "XL12DO0",
+    "desc": "bits58 + xLSTM H512x12, dropout 0, batch24",
+    "params": 45876697,
+    "xlstm": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.153879717673064
+    },
+    "metrics": {
+      "ce": 2.143384352326393,
+      "bpc": 3.09224997582029,
+      "ppl": 8.528251450958955,
+      "ce_front": 2.2282160702873677,
+      "ce_mid": 2.1174598245059744,
+      "ce_back": 2.0851620546607084
+    },
+    "tail": {
+      "rare_ce": 12.386901959776878,
+      "rare_bpc": 17.870522029347885,
+      "rare_entropy": 4.100927293300629,
+      "rare_tokens": 80,
+      "head_ce": 2.137128379619557,
+      "head_tokens": 130992
+    },
+    "steps": 8138,
+    "seconds": 3437.1735253334045,
+    "micro_batch": 24,
+    "grad_accum": 1,
+    "effective_batch": 24,
+    "rollback_snapshot": false,
+    "label_smooth": 0.0,
+    "dropout": 0.0,
+    "hidden": 512,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4
+  },
+  "seconds": 3438.3929994106293,
+  "verdict": {
+    "pass": true,
+    "bpc": 3.09224997582029,
+    "gain": 0.037836677639939253,
+    "gate": 0.02,
+    "rule": "DO0 BPC <= 3.1300866535 - 0.020",
+    "next_if_pass": "dropout 0을 승자 설정에 넣는다. 2G는 사람.",
+    "next_if_fail": "dropout 0.1 유지. 119e와 같은 방향."
+  },
+  "claim_boundary": "50M T256 dropout-off scout. Not 2G, not slope, not 1.5."
+}

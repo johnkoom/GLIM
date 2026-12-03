@@ -1,0 +1,2175 @@
+{
+  "code_version": "GLIM3_33_LOCAL_MEANING_FOUNDRY_V1",
+  "experiment": "GLIM3_33_LOCAL_MEANING_FOUNDRY",
+  "question": "Can a cheap GLIM-native Boolean recurrence preserve human-use context well enough to select continuations sharing the same recent surface suffix?",
+  "device": "cuda",
+  "seed": 33000,
+  "completed_rounds": 15,
+  "candidate_count": 370,
+  "baseline": {
+    "next_frame_balanced_bit_accuracy": 0.6391397714614868,
+    "next_frame_bit_nll": 0.44329535961151123,
+    "same_suffix_pair_accuracy": 0.5,
+    "same_suffix_pair_margin": 0.0,
+    "state_ablation_pair_accuracy": 0.5,
+    "state_ablation_drop": 0.0,
+    "order_sensitivity": 0.0,
+    "state_signature_unique": 0.13694267515923567,
+    "calibration_scale": 4.0,
+    "state_bits": 0,
+    "boolean_ops_per_token": 0
+  },
+  "baseline_continuation": {
+    "true_continuation_bit_bpc": 0.44814300537109375,
+    "foil_continuation_bit_bpc": 0.4439341425895691,
+    "semantic_margin_bpc": -0.004208910744637251,
+    "semantic_win_rate": 0.5208333730697632
+  },
+  "gates": {
+    "search_pair_gain": 0.03,
+    "search_ablation_drop": 0.02,
+    "search_bit_gain": 0.002,
+    "confirm_pair_gain": 0.025,
+    "confirm_ablation_drop": 0.015,
+    "confirm_semantic_margin_gain": 0.006,
+    "confirm_semantic_win_gain": 0.035,
+    "max_boolean_ops": 4096
+  },
+  "leaderboard": [
+    {
+      "name": "r11_11",
+      "key": "a442ac55de75bedc",
+      "label": "xor_rotor:current:raw@1/3/5 | feistel_and:delta:delta_bind@7/13/3 | feistel_and:current:raw@7/7/11 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 7,
+            "b": 7,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6421787738800049,
+        "next_frame_bit_nll": 0.46950021386146545,
+        "same_suffix_pair_accuracy": 0.54296875,
+        "same_suffix_pair_margin": 0.004783873414171153,
+        "state_ablation_pair_accuracy": 0.45703125,
+        "state_ablation_drop": 0.0859375,
+        "order_sensitivity": 0.40236395597457886,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 580
+      },
+      "search_score": 0.6203507620096207,
+      "search_pass": true
+    },
+    {
+      "name": "r06_08",
+      "key": "d8a6aa1a62c7c7b6",
+      "label": "feistel_and:current:raw@13/5/11 | pair_xnor:delta:delta_bind@11/5/13 | feistel_and:delta:delta_bind@7/13/3 | feistel_and:current:raw@7/7/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 13,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "pair_xnor",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 11,
+            "b": 5,
+            "c": 13
+          },
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 7,
+            "b": 7,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6430657505989075,
+        "next_frame_bit_nll": 0.4718077778816223,
+        "same_suffix_pair_accuracy": 0.53125,
+        "same_suffix_pair_margin": 0.0025823193377461926,
+        "state_ablation_pair_accuracy": 0.46875,
+        "state_ablation_drop": 0.0625,
+        "order_sensitivity": 0.3983229994773865,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 986
+      },
+      "search_score": 0.541581216454506,
+      "search_pass": true
+    },
+    {
+      "name": "r12_19",
+      "key": "f99e918797f815ab",
+      "label": "feistel_and:current:raw@13/5/11 | pair_xnor:delta:delta_bind@11/5/13 | feistel_and:delta:delta_bind@7/13/3 | feistel_and:current:delta_bind@7/7/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 13,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "pair_xnor",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 11,
+            "b": 5,
+            "c": 13
+          },
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 7,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6423702836036682,
+        "next_frame_bit_nll": 0.47217074036598206,
+        "same_suffix_pair_accuracy": 0.53125,
+        "same_suffix_pair_margin": -7.663268981308772e-05,
+        "state_ablation_pair_accuracy": 0.46875,
+        "state_ablation_drop": 0.0625,
+        "order_sensitivity": 0.3983229994773865,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 1160
+      },
+      "search_score": 0.5374873119592667,
+      "search_pass": true
+    },
+    {
+      "name": "r03_04",
+      "key": "9bc5280325a56270",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/5 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r04_18",
+      "key": "3fd28ed42647ded9",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/11 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r05_03",
+      "key": "c3ee92bc873eb653",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/19/1 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 19,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r05_11",
+      "key": "af45e84841ceab6b",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/11 | xor_rotor:current:raw@1/17/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 17,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r05_15",
+      "key": "180552b91824955c",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/1 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r05_16",
+      "key": "54aac446d3a0c4e2",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/5 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/13/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 13,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r06_00",
+      "key": "9e4e7ea68295e6d6",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/5/5 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 5,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r06_11",
+      "key": "a451ec2b708229c7",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/1 | xor_rotor:current:raw@1/3/1 | xor_rotor:current:raw@5/3/1",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 1
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r06_13",
+      "key": "32f3171493e8f4ac",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/19/1 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/23/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 19,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 23,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r06_16",
+      "key": "04b6305880759353",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/5 | xor_rotor:current:raw@1/19/5 | xor_rotor:current:raw@5/13/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 19,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 13,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r07_02",
+      "key": "31454081efbfed06",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/19/1 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/17/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 19,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 17,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r07_05",
+      "key": "7eefeb5847a96fb2",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/5/11 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r07_18",
+      "key": "0df25110f7a53f2e",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/5 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/5/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 5,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r07_21",
+      "key": "a6937cfc087409ac",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/11 | xor_rotor:current:raw@1/17/5 | xor_rotor:current:raw@5/11/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 17,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 11,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r08_05",
+      "key": "80424812a8873a1e",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/19 | xor_rotor:current:raw@1/17/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 19
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 17,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r08_10",
+      "key": "653f2e0c2dbcce5d",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/5/5 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/11/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 5,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 11,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r08_11",
+      "key": "25cc5fab83ab0c4d",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/7 | xor_rotor:current:raw@1/13/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 7
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 13,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r08_17",
+      "key": "d807f99bc8e1bf1f",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/1 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/23/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 23,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r08_22",
+      "key": "503900ebeb58c6a2",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/5 | xor_rotor:current:raw@1/11/5 | xor_rotor:current:raw@5/13/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 11,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 13,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r09_00",
+      "key": "778252d13067984a",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/11 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/23/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 23,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r09_08",
+      "key": "3b7ee70040410049",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5 | xor_rotor:current:raw@11/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.003676498244548666,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r09_12",
+      "key": "1b190fd5425dc53f",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/5 | xor_rotor:current:raw@1/3/13 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 13
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r09_17",
+      "key": "1711dd541d729290",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/19/1 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 19,
+            "c": 1
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r10_05",
+      "key": "2f232c8a1d36dd82",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/11 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/23",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 23
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r10_07",
+      "key": "8bfb71f4da356fa4",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/23/5 | xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 23,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r10_20",
+      "key": "819fb7da651b9621",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/3/11 | xor_rotor:current:raw@1/17/5 | xor_rotor:current:raw@5/3/17",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 11
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 17,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 17
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    },
+    {
+      "name": "r11_04",
+      "key": "5119848408929121",
+      "label": "feistel_and:delta:delta_bind@7/13/3 | xor_rotor:current:raw@11/5/5 | xor_rotor:current:raw@1/3/19 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 5,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 19
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.639246940612793,
+        "next_frame_bit_nll": 0.469144344329834,
+        "same_suffix_pair_accuracy": 0.529296875,
+        "same_suffix_pair_margin": 0.0036764977307155214,
+        "state_ablation_pair_accuracy": 0.470703125,
+        "state_ablation_drop": 0.05859375,
+        "order_sensitivity": 0.4008149206638336,
+        "state_signature_unique": 1.0,
+        "calibration_scale": 4.0,
+        "state_bits": 290,
+        "boolean_ops_per_token": 522
+      },
+      "search_score": 0.5359783288836479,
+      "search_pass": false
+    }
+  ],
+  "confirmations": [
+    {
+      "candidate": {
+        "name": "r11_11",
+        "key": "a442ac55de75bedc",
+        "label": "xor_rotor:current:raw@1/3/5 | feistel_and:delta:delta_bind@7/13/3 | feistel_and:current:raw@7/7/11 | xor_rotor:current:raw@5/3/5",
+        "config": {
+          "banks": [
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 1,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "feistel_and",
+              "source": "delta",
+              "read": "delta_bind",
+              "a": 7,
+              "b": 13,
+              "c": 3
+            },
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 7,
+              "b": 7,
+              "c": 11
+            },
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 5,
+              "b": 3,
+              "c": 5
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6421787738800049,
+          "next_frame_bit_nll": 0.46950021386146545,
+          "same_suffix_pair_accuracy": 0.54296875,
+          "same_suffix_pair_margin": 0.004783873414171153,
+          "state_ablation_pair_accuracy": 0.45703125,
+          "state_ablation_drop": 0.0859375,
+          "order_sensitivity": 0.40236395597457886,
+          "state_signature_unique": 1.0,
+          "calibration_scale": 4.0,
+          "state_bits": 290,
+          "boolean_ops_per_token": 580
+        },
+        "search_score": 0.6203507620096207,
+        "search_pass": true
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.12080536912751678,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6391773819923401,
+            "next_frame_bit_nll": 0.47357380390167236,
+            "same_suffix_pair_accuracy": 0.51171875,
+            "same_suffix_pair_margin": 0.0001268633480729728,
+            "state_ablation_pair_accuracy": 0.48828125,
+            "state_ablation_drop": 0.0234375,
+            "order_sensitivity": 0.3995622396469116,
+            "state_signature_unique": 1.0,
+            "calibration_scale": 4.0,
+            "state_bits": 290,
+            "boolean_ops_per_token": 580
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4992067217826843,
+            "foil_continuation_bit_bpc": 0.5095314383506775,
+            "semantic_margin_bpc": 0.010324710048735142,
+            "semantic_win_rate": 0.5625
+          },
+          "pair_gain": 0.01171875,
+          "semantic_margin_gain": 0.0063194287940859795,
+          "semantic_win_gain": 0.0
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.11221122112211221,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6346835494041443,
+            "next_frame_bit_nll": 0.4847908318042755,
+            "same_suffix_pair_accuracy": 0.5078125,
+            "same_suffix_pair_margin": -0.0007189419762841586,
+            "state_ablation_pair_accuracy": 0.4921875,
+            "state_ablation_drop": 0.015625,
+            "order_sensitivity": 0.39946120977401733,
+            "state_signature_unique": 1.0,
+            "calibration_scale": 4.0,
+            "state_bits": 290,
+            "boolean_ops_per_token": 580
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5123313665390015,
+            "foil_continuation_bit_bpc": 0.507540762424469,
+            "semantic_margin_bpc": -0.004790588282048702,
+            "semantic_win_rate": 0.5208333730697632
+          },
+          "pair_gain": 0.0078125,
+          "semantic_margin_gain": 1.550186425447464e-06,
+          "semantic_win_gain": 0.04166668653488159
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.026503275614231825
+    },
+    {
+      "candidate": {
+        "name": "r06_08",
+        "key": "d8a6aa1a62c7c7b6",
+        "label": "feistel_and:current:raw@13/5/11 | pair_xnor:delta:delta_bind@11/5/13 | feistel_and:delta:delta_bind@7/13/3 | feistel_and:current:raw@7/7/11",
+        "config": {
+          "banks": [
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 13,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "pair_xnor",
+              "source": "delta",
+              "read": "delta_bind",
+              "a": 11,
+              "b": 5,
+              "c": 13
+            },
+            {
+              "op": "feistel_and",
+              "source": "delta",
+              "read": "delta_bind",
+              "a": 7,
+              "b": 13,
+              "c": 3
+            },
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 7,
+              "b": 7,
+              "c": 11
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6430657505989075,
+          "next_frame_bit_nll": 0.4718077778816223,
+          "same_suffix_pair_accuracy": 0.53125,
+          "same_suffix_pair_margin": 0.0025823193377461926,
+          "state_ablation_pair_accuracy": 0.46875,
+          "state_ablation_drop": 0.0625,
+          "order_sensitivity": 0.3983229994773865,
+          "state_signature_unique": 1.0,
+          "calibration_scale": 4.0,
+          "state_bits": 290,
+          "boolean_ops_per_token": 986
+        },
+        "search_score": 0.541581216454506,
+        "search_pass": true
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.12080536912751678,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6384096145629883,
+            "next_frame_bit_nll": 0.4739008843898773,
+            "same_suffix_pair_accuracy": 0.5078125,
+            "same_suffix_pair_margin": 0.0019970190679204874,
+            "state_ablation_pair_accuracy": 0.4921875,
+            "state_ablation_drop": 0.015625,
+            "order_sensitivity": 0.40054553747177124,
+            "state_signature_unique": 1.0,
+            "calibration_scale": 4.0,
+            "state_bits": 290,
+            "boolean_ops_per_token": 986
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4959394633769989,
+            "foil_continuation_bit_bpc": 0.5052090287208557,
+            "semantic_margin_bpc": 0.009269563481211662,
+            "semantic_win_rate": 0.5833333730697632
+          },
+          "pair_gain": 0.0078125,
+          "semantic_margin_gain": 0.0052642822265625,
+          "semantic_win_gain": 0.020833373069763184
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.11221122112211221,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6422708630561829,
+            "next_frame_bit_nll": 0.4783596098423004,
+            "same_suffix_pair_accuracy": 0.494140625,
+            "same_suffix_pair_margin": -0.0017398954208554893,
+            "state_ablation_pair_accuracy": 0.505859375,
+            "state_ablation_drop": -0.01171875,
+            "order_sensitivity": 0.39803341031074524,
+            "state_signature_unique": 1.0,
+            "calibration_scale": 4.0,
+            "state_bits": 290,
+            "boolean_ops_per_token": 986
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5144893527030945,
+            "foil_continuation_bit_bpc": 0.508042573928833,
+            "semantic_margin_bpc": -0.006446785293519497,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "pair_gain": -0.005859375,
+          "semantic_margin_gain": -0.0016546468250453472,
+          "semantic_win_gain": 0.0
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.009794541168957949
+    },
+    {
+      "candidate": {
+        "name": "r12_19",
+        "key": "f99e918797f815ab",
+        "label": "feistel_and:current:raw@13/5/11 | pair_xnor:delta:delta_bind@11/5/13 | feistel_and:delta:delta_bind@7/13/3 | feistel_and:current:delta_bind@7/7/11",
+        "config": {
+          "banks": [
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 13,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "pair_xnor",
+              "source": "delta",
+              "read": "delta_bind",
+              "a": 11,
+              "b": 5,
+              "c": 13
+            },
+            {
+              "op": "feistel_and",
+              "source": "delta",
+              "read": "delta_bind",
+              "a": 7,
+              "b": 13,
+              "c": 3
+            },
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "delta_bind",
+              "a": 7,
+              "b": 7,
+              "c": 11
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6423702836036682,
+          "next_frame_bit_nll": 0.47217074036598206,
+          "same_suffix_pair_accuracy": 0.53125,
+          "same_suffix_pair_margin": -7.663268981308772e-05,
+          "state_ablation_pair_accuracy": 0.46875,
+          "state_ablation_drop": 0.0625,
+          "order_sensitivity": 0.3983229994773865,
+          "state_signature_unique": 1.0,
+          "calibration_scale": 4.0,
+          "state_bits": 290,
+          "boolean_ops_per_token": 1160
+        },
+        "search_score": 0.5374873119592667,
+        "search_pass": true
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.12080536912751678,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6382457613945007,
+            "next_frame_bit_nll": 0.47560614347457886,
+            "same_suffix_pair_accuracy": 0.513671875,
+            "same_suffix_pair_margin": 0.0026533562561561323,
+            "state_ablation_pair_accuracy": 0.486328125,
+            "state_ablation_drop": 0.02734375,
+            "order_sensitivity": 0.40054553747177124,
+            "state_signature_unique": 1.0,
+            "calibration_scale": 4.0,
+            "state_bits": 290,
+            "boolean_ops_per_token": 1160
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.496468186378479,
+            "foil_continuation_bit_bpc": 0.5052990913391113,
+            "semantic_margin_bpc": 0.008830885402858257,
+            "semantic_win_rate": 0.5208333730697632
+          },
+          "pair_gain": 0.013671875,
+          "semantic_margin_gain": 0.004825604148209095,
+          "semantic_win_gain": -0.041666626930236816
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.11221122112211221,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6423810720443726,
+            "next_frame_bit_nll": 0.4772874116897583,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": -0.0008969129673365889,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.39803341031074524,
+            "state_signature_unique": 1.0,
+            "calibration_scale": 4.0,
+            "state_bits": 290,
+            "boolean_ops_per_token": 1160
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5150691270828247,
+            "foil_continuation_bit_bpc": 0.5105196833610535,
+            "semantic_margin_bpc": -0.004549449309706688,
+            "semantic_win_rate": 0.5
+          },
+          "pair_gain": 0.0,
+          "semantic_margin_gain": 0.00024268915876746178,
+          "semantic_win_gain": 0.020833313465118408
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.006695902440696955
+    }
+  ],
+  "verdict": "NO_CONFIRMED_MEANING_OPERATOR",
+  "winner": null,
+  "claim_boundary": "No actual packed kernel, corpus BPC, sentence generation, or no-BP learning claim is made by this local foundry."
+}

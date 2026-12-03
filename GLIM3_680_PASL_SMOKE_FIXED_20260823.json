@@ -1,0 +1,370 @@
+{
+  "experiment": "GLIM3_680_PARTIAL_ADDRESS_SUCCESSOR_LEDGER_V1",
+  "verdict": "PARTIAL_ADDRESS_LEDGER_FAIL",
+  "configuration": {
+    "seed": 680101,
+    "smoke": true,
+    "train_chars_pool": 100000,
+    "steps": 3,
+    "batch_size": 4,
+    "seq_len": 64,
+    "observed_transitions": 768,
+    "dim": 96,
+    "layers": 4,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "edge_budget_per_tier": 128,
+    "min_support": 4,
+    "dirichlet_beta": 64.0,
+    "support_tau": 32.0,
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "calibration_windows": 8,
+    "test_windows": 8,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "7c92f83c4ebc755cec5aa62300fc86f6671999bdeef5338588031c739e053968",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "2e1bd12d6ad425a3fe61d4a4899278bed421cdff94be595df72ffe55833555a8",
+    "calibration_starts": "fb183a45b084c2e897bdc5f1c7c855f30919a4fae2ca40f0662066d9f601c845",
+    "test_starts": "1d8ae8fd6b30a97afd09e034dd2621f183811e4c7507e6e0b491233dd1c54438",
+    "checkpoint": "c4fa7aaa47a872b816cf418db2feb904d449e5ed7112f6fb486edf340bcc7aa8"
+  },
+  "map_audit": {
+    "hangul_rows": 1804,
+    "frequency_bins": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "shuffle_moved_rate": 1.0,
+    "true_tuple_multiset_sha256": "db4b2b659bcb20d0e0c40e452f7d3d06eff00440109389a8855826d6b9764e13",
+    "shuffle_tuple_multiset_sha256": "db4b2b659bcb20d0e0c40e452f7d3d06eff00440109389a8855826d6b9764e13",
+    "token_unique_triples": 1804,
+    "maps_sha256": {
+      "TRUE": "d1466c1e96422b8924c5042a006fc549e6c68727100ba5042e06d5d5256061d3",
+      "TOKEN": "26caa1190c142c48056a5ff3e095d40070e8ed263395280784b018e30c56d3b3",
+      "SHUFFLE": "886e2b28ee62488395641e6f7aaccd17510139b9a9de6b3ebead2945402282bc"
+    }
+  },
+  "body_audit": {
+    "shared_parameter_count": 802752,
+    "arm_parameter_counts": {
+      "BASE": 802752,
+      "TRUE": 802752,
+      "TOKEN": 802752,
+      "SHUFFLE": 802752
+    },
+    "sidecar_trainable_parameters": {
+      "BASE": 0,
+      "TRUE": 0,
+      "TOKEN": 0,
+      "SHUFFLE": 0
+    },
+    "step0": {
+      "max_abs_logit": 0.0,
+      "finite": true
+    },
+    "strict_load": {
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "checkpoint_sha256": "c4fa7aaa47a872b816cf418db2feb904d449e5ed7112f6fb486edf340bcc7aa8"
+    }
+  },
+  "ledger_audit": {
+    "TRUE": {
+      "edges_by_tier": [
+        128,
+        128,
+        128
+      ],
+      "used_edges_by_tier": [
+        128,
+        128,
+        128
+      ],
+      "contexts_by_tier": [
+        47,
+        67,
+        92
+      ],
+      "slot_bytes_by_tier": [
+        2048,
+        2048,
+        2048
+      ]
+    },
+    "TOKEN": {
+      "edges_by_tier": [
+        128,
+        128,
+        128
+      ],
+      "used_edges_by_tier": [
+        128,
+        128,
+        128
+      ],
+      "contexts_by_tier": [
+        61,
+        104,
+        119
+      ],
+      "slot_bytes_by_tier": [
+        2048,
+        2048,
+        2048
+      ]
+    },
+    "SHUFFLE": {
+      "edges_by_tier": [
+        128,
+        128,
+        128
+      ],
+      "used_edges_by_tier": [
+        128,
+        128,
+        128
+      ],
+      "contexts_by_tier": [
+        49,
+        83,
+        99
+      ],
+      "slot_bytes_by_tier": [
+        2048,
+        2048,
+        2048
+      ]
+    },
+    "equal_budget": {
+      "edges": {
+        "TRUE": 384,
+        "TOKEN": 384,
+        "SHUFFLE": 384
+      },
+      "slot_bytes": {
+        "TRUE": 6144,
+        "TOKEN": 6144,
+        "SHUFFLE": 6144
+      }
+    }
+  },
+  "selection_audit": {
+    "TRUE": {
+      "calibration": {
+        "coverage": 0.6640625,
+        "tier_rates": {
+          "1": 0.25390625,
+          "2": 0.228515625,
+          "3": 0.181640625
+        }
+      },
+      "test": {
+        "coverage": 0.6484375,
+        "tier_rates": {
+          "1": 0.20703125,
+          "2": 0.244140625,
+          "3": 0.197265625
+        }
+      }
+    },
+    "TOKEN": {
+      "calibration": {
+        "coverage": 0.521484375,
+        "tier_rates": {
+          "1": 0.478515625,
+          "2": 0.04296875,
+          "3": 0.0
+        }
+      },
+      "test": {
+        "coverage": 0.525390625,
+        "tier_rates": {
+          "1": 0.466796875,
+          "2": 0.05859375,
+          "3": 0.0
+        }
+      }
+    },
+    "SHUFFLE": {
+      "calibration": {
+        "coverage": 0.6640625,
+        "tier_rates": {
+          "1": 0.3671875,
+          "2": 0.24609375,
+          "3": 0.05078125
+        }
+      },
+      "test": {
+        "coverage": 0.6484375,
+        "tier_rates": {
+          "1": 0.322265625,
+          "2": 0.271484375,
+          "3": 0.0546875
+        }
+      }
+    }
+  },
+  "training_curve": [
+    {
+      "step": 1,
+      "train_bpc": 10.820212806667225,
+      "seconds": 0.24314451217651367
+    },
+    {
+      "step": 2,
+      "train_bpc": 10.810878964239599,
+      "seconds": 0.2553238868713379
+    },
+    {
+      "step": 3,
+      "train_bpc": 10.773895814998061,
+      "seconds": 0.2598392963409424
+    }
+  ],
+  "calibration": {
+    "TRUE": {
+      "alpha_grid_bpc": {
+        "0.00": 10.742791477773999,
+        "0.25": 10.706490032062367,
+        "0.50": 10.670963235312062,
+        "0.75": 10.636681474962664,
+        "1.00": 10.60434309068148,
+        "1.25": 10.574872533284871,
+        "1.50": 10.549287656381948,
+        "2.00": 10.512800549486256
+      },
+      "selected_alpha": 2.0
+    },
+    "TOKEN": {
+      "alpha_grid_bpc": {
+        "0.00": 10.742791477773999,
+        "0.25": 10.680506272464964,
+        "0.50": 10.62324468469009,
+        "0.75": 10.57426237660805,
+        "1.00": 10.538303051508182,
+        "1.25": 10.521350178341947,
+        "1.50": 10.52927984138682,
+        "2.00": 10.629318409937087
+      },
+      "selected_alpha": 1.25
+    },
+    "SHUFFLE": {
+      "alpha_grid_bpc": {
+        "0.00": 10.742791477773999,
+        "0.25": 10.701061075247406,
+        "0.50": 10.661189093659488,
+        "0.75": 10.624366624949989,
+        "1.00": 10.592306425278466,
+        "1.25": 10.567093831565042,
+        "1.50": 10.55062113178397,
+        "2.00": 10.546034711983038
+      },
+      "selected_alpha": 2.0
+    }
+  },
+  "evaluation": {
+    "windows": 8,
+    "tokens": 512,
+    "bpc": {
+      "BASE": 10.741308286319809,
+      "TRUE": 10.496920606454085,
+      "TOKEN": 10.476172490137253,
+      "SHUFFLE": 10.478004239490744
+    },
+    "window_bpc": {
+      "BASE": [
+        10.756140068307095,
+        10.763294515400107,
+        10.723315614624028,
+        10.746872735563297,
+        10.743737070715234,
+        10.749379209401246,
+        10.728948056713921,
+        10.71877901983354
+      ],
+      "TRUE": [
+        10.592187321077407,
+        10.474118114322444,
+        10.33998181880693,
+        10.485923112495183,
+        10.447535277445034,
+        10.652230461804791,
+        10.429091989818463,
+        10.55429675586243
+      ],
+      "TOKEN": [
+        10.468646783796526,
+        10.54188064359832,
+        10.298947954744627,
+        10.545209099905982,
+        10.523878727114234,
+        10.583713094571575,
+        10.468877822427755,
+        10.378225794939011
+      ],
+      "SHUFFLE": [
+        10.537762695941682,
+        10.445655887758711,
+        10.249414151124197,
+        10.586296732143019,
+        10.54740320815272,
+        10.600358967852058,
+        10.492049067905349,
+        10.365093205048222
+      ]
+    }
+  },
+  "adjudication": {
+    "comparisons": {
+      "BASE_minus_TRUE": {
+        "mean": 0.2443876798657234,
+        "ci95": [
+          0.18237200981473742,
+          0.3031874554369921
+        ],
+        "positive_rate": 1.0
+      },
+      "TOKEN_minus_TRUE": {
+        "mean": -0.02074811631683149,
+        "ci95": [
+          -0.08730710036945669,
+          0.037092438490069934
+        ],
+        "positive_rate": 0.5
+      },
+      "SHUFFLE_minus_TRUE": {
+        "mean": -0.018916366963340536,
+        "ci95": [
+          -0.08332666122265256,
+          0.042204253875971674
+        ],
+        "positive_rate": 0.375
+      }
+    },
+    "gates": {
+      "utility_ge_005_ci_positive": true,
+      "token_ownership_ge_0015_ci_positive": false,
+      "shuffle_ownership_ge_0015_ci_positive": false
+    }
+  },
+  "finite": true,
+  "elapsed_seconds": 3.2701783180236816,
+  "claim_boundary": "One-seed D96 full-40M-pool fixed-slot successor-ledger test. TRUE must beat the same shared body, exact token-ID ledger, and frequency-matched shuffled partial addresses; requires two more seeds only if every gate passes."
+}

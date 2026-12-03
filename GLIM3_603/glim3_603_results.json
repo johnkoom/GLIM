@@ -1,0 +1,113 @@
+{
+  "experiment": "GLIM3_603_CAUSAL_BINARY_SUCCESSOR_MEMORY_V1",
+  "source": {
+    "data_m": 100,
+    "source_bpc": 3.5835697666016784
+  },
+  "windows": 32,
+  "configs": [
+    {
+      "name": "L4_A1_8_Q060",
+      "min_lag": 4,
+      "scale": 0.125,
+      "quality": 0.6,
+      "margin": 0.0
+    },
+    {
+      "name": "L4_A1_4_Q060",
+      "min_lag": 4,
+      "scale": 0.25,
+      "quality": 0.6,
+      "margin": 0.0
+    },
+    {
+      "name": "L4_A1_8_Q070",
+      "min_lag": 4,
+      "scale": 0.125,
+      "quality": 0.7,
+      "margin": 0.0
+    },
+    {
+      "name": "L4_A1_8_M003",
+      "min_lag": 4,
+      "scale": 0.125,
+      "quality": 0.6,
+      "margin": 0.03125
+    },
+    {
+      "name": "L8_A1_8_Q060",
+      "min_lag": 8,
+      "scale": 0.125,
+      "quality": 0.6,
+      "margin": 0.0
+    }
+  ],
+  "results": {
+    "BASE": {
+      "bpc": 3.6709504636054167,
+      "accuracy": 0.4556884765625,
+      "tokens": 8192
+    },
+    "L4_A1_8_Q060": {
+      "bpc": 3.599332545224209,
+      "accuracy": 0.4600830078125,
+      "tokens": 8192,
+      "read_rate": 0.23821924603174602
+    },
+    "L4_A1_4_Q060": {
+      "bpc": 3.5760827695976807,
+      "accuracy": 0.4639892578125,
+      "tokens": 8192,
+      "read_rate": 0.23821924603174602
+    },
+    "L4_A1_8_Q070": {
+      "bpc": 3.6173335393333916,
+      "accuracy": 0.4603271484375,
+      "tokens": 8192,
+      "read_rate": 0.1271081349206349
+    },
+    "L4_A1_8_M003": {
+      "bpc": 3.6098837668459676,
+      "accuracy": 0.4591064453125,
+      "tokens": 8192,
+      "read_rate": 0.2021329365079365
+    },
+    "L8_A1_8_Q060": {
+      "bpc": 3.6000287309949015,
+      "accuracy": 0.4603271484375,
+      "tokens": 8192,
+      "read_rate": 0.23853326612903225
+    }
+  },
+  "diagnostics": {
+    "quality_quantiles": {
+      "0.1": 0.1953125,
+      "0.5": 0.390625,
+      "0.9": 0.73046875,
+      "0.99": 0.8530082702636719
+    },
+    "margin_quantiles": {
+      "0.1": 0.00390625,
+      "0.5": 0.04296875,
+      "0.9": 0.30078125,
+      "0.99": 0.60546875
+    },
+    "future_leaks": 0
+  },
+  "best": {
+    "name": "L4_A1_4_Q060",
+    "bpc": 3.5760827695976807,
+    "accuracy": 0.4639892578125,
+    "tokens": 8192,
+    "read_rate": 0.23821924603174602,
+    "gain": 0.09486769400773598
+  },
+  "verdict": "BINARY_SUCCESSOR_MEMORY_STRONG_SIGNAL",
+  "binary_contract": {
+    "key": "hard-sign 512-bit causal state",
+    "match": "XNOR-equivalent inner product and integer argmax",
+    "value": "already-observed successor GLIM output word",
+    "merge": "dyadic fixed-word residual",
+    "learned_parameters": 0
+  }
+}

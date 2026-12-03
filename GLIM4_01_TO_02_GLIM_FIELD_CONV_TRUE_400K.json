@@ -1,0 +1,246 @@
+{
+  "schema": "GLIM4_01_TO_02_GLIM_FIELD_CONV_V1",
+  "arm": "TRUE",
+  "config": {
+    "arm": "TRUE",
+    "device": "cuda:0",
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "GLIM4_01_TO_02_GLIM_FIELD_CONV_TRUE_400K.json",
+    "checkpoint": "GLIM4_01_TO_02_GLIM_FIELD_CONV_TRUE_400K.pt",
+    "train_chars": 400000,
+    "test_chars": 25000,
+    "sequence_length": 128,
+    "batch_size": 16,
+    "channels": 32,
+    "steps": 3200,
+    "learning_rate": 0.001,
+    "log_every": 100,
+    "eval_chunk": 2048,
+    "generation_characters": 64,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "algorithm": {
+    "input": "fixed GLIM64 bit field plus adjacent XOR field",
+    "body": "time-causal 2D convolution preserving GLIM bit-position axis",
+    "output": "64 bit logits projected by fixed legal GLIM64 candidate matrix",
+    "token_embedding": false,
+    "learned_vocabulary_output_head": false
+  },
+  "metrics": {
+    "test_bpc": 7.438886642456055,
+    "exact_bigram_bpc": 5.482390344678307,
+    "finite": true,
+    "parameters": 62407,
+    "curve": [
+      {
+        "step": 1,
+        "train_bpc": 10.648274421691895,
+        "elapsed_seconds": 3.0917610000033164
+      },
+      {
+        "step": 100,
+        "train_bpc": 8.116023063659668,
+        "elapsed_seconds": 8.967042700009188
+      },
+      {
+        "step": 200,
+        "train_bpc": 7.924440383911133,
+        "elapsed_seconds": 14.834622300011688
+      },
+      {
+        "step": 300,
+        "train_bpc": 7.835803985595703,
+        "elapsed_seconds": 20.66378230000555
+      },
+      {
+        "step": 400,
+        "train_bpc": 7.79095983505249,
+        "elapsed_seconds": 26.620125800007372
+      },
+      {
+        "step": 500,
+        "train_bpc": 7.648852825164795,
+        "elapsed_seconds": 32.57988820000901
+      },
+      {
+        "step": 600,
+        "train_bpc": 7.667232990264893,
+        "elapsed_seconds": 38.39784390000568
+      },
+      {
+        "step": 700,
+        "train_bpc": 7.641561985015869,
+        "elapsed_seconds": 44.35425440000836
+      },
+      {
+        "step": 800,
+        "train_bpc": 7.508386611938477,
+        "elapsed_seconds": 50.16563550000137
+      },
+      {
+        "step": 900,
+        "train_bpc": 7.624115943908691,
+        "elapsed_seconds": 56.12580920000619
+      },
+      {
+        "step": 1000,
+        "train_bpc": 7.558581829071045,
+        "elapsed_seconds": 62.11658940000052
+      },
+      {
+        "step": 1100,
+        "train_bpc": 7.537387371063232,
+        "elapsed_seconds": 67.98445470001025
+      },
+      {
+        "step": 1200,
+        "train_bpc": 7.487183570861816,
+        "elapsed_seconds": 73.89232670000638
+      },
+      {
+        "step": 1300,
+        "train_bpc": 7.474537372589111,
+        "elapsed_seconds": 79.97940600001311
+      },
+      {
+        "step": 1400,
+        "train_bpc": 7.4072651863098145,
+        "elapsed_seconds": 85.90950860000157
+      },
+      {
+        "step": 1500,
+        "train_bpc": 7.418416500091553,
+        "elapsed_seconds": 91.72954470000695
+      },
+      {
+        "step": 1600,
+        "train_bpc": 7.433070182800293,
+        "elapsed_seconds": 97.69422400000622
+      },
+      {
+        "step": 1700,
+        "train_bpc": 7.449268341064453,
+        "elapsed_seconds": 103.64991180000652
+      },
+      {
+        "step": 1800,
+        "train_bpc": 7.371376991271973,
+        "elapsed_seconds": 109.5643213000003
+      },
+      {
+        "step": 1900,
+        "train_bpc": 7.459865093231201,
+        "elapsed_seconds": 115.44038640000508
+      },
+      {
+        "step": 2000,
+        "train_bpc": 7.361255645751953,
+        "elapsed_seconds": 121.5523736000032
+      },
+      {
+        "step": 2100,
+        "train_bpc": 7.502490520477295,
+        "elapsed_seconds": 127.36058100000082
+      },
+      {
+        "step": 2200,
+        "train_bpc": 7.289034843444824,
+        "elapsed_seconds": 133.23450740000408
+      },
+      {
+        "step": 2300,
+        "train_bpc": 7.448414325714111,
+        "elapsed_seconds": 139.3087901000108
+      },
+      {
+        "step": 2400,
+        "train_bpc": 7.267968654632568,
+        "elapsed_seconds": 145.41203740000492
+      },
+      {
+        "step": 2500,
+        "train_bpc": 7.408229827880859,
+        "elapsed_seconds": 151.33437250000134
+      },
+      {
+        "step": 2600,
+        "train_bpc": 7.358635902404785,
+        "elapsed_seconds": 157.1069251000008
+      },
+      {
+        "step": 2700,
+        "train_bpc": 7.377272605895996,
+        "elapsed_seconds": 162.95485320000444
+      },
+      {
+        "step": 2800,
+        "train_bpc": 7.258893013000488,
+        "elapsed_seconds": 168.86147660001006
+      },
+      {
+        "step": 2900,
+        "train_bpc": 7.381076812744141,
+        "elapsed_seconds": 174.78431740000087
+      },
+      {
+        "step": 3000,
+        "train_bpc": 7.249336242675781,
+        "elapsed_seconds": 180.66451830000733
+      },
+      {
+        "step": 3100,
+        "train_bpc": 7.229201316833496,
+        "elapsed_seconds": 186.51564430000144
+      },
+      {
+        "step": 3200,
+        "train_bpc": 7.31992769241333,
+        "elapsed_seconds": 192.4474046000105
+      }
+    ]
+  },
+  "generation": {
+    "prompt": "나는 ",
+    "continuation": "고얻 린으 샨루러인 쿨럴 숲골 이어리 한후 닛.게 랩살 렝 사 일온(띠루사. 욜끈러 존늘. 긔녀어 알낀<unk> 기콜 오러",
+    "characters": 64,
+    "unique_fraction": 0.6617647058823529,
+    "all_in_vocabulary": false
+  },
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "provenance": {
+    "code_sha256": "7a9d7ab7d2e852418b767f33ab2a25c9396236f834f292ccd401caf145631f6b",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "ddeef34d694ab2326e1370a59e80015ba48c2a57a6056063c2ef5b62c19f5ea8",
+    "test_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "61f2030d7c37ee0c872a8bf913b0b3a6ce342139ca21f9608378e183b178c003"
+    },
+    "frame_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 193.74536400000216
+}

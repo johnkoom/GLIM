@@ -1,0 +1,50 @@
+{
+  "experiment": "GLIM3_700_KPS_FUSED_CUDA_AUDIT",
+  "verdict": "FUSED_KPS_KERNEL_PASS",
+  "scope": "engineering equivalence only; no corpus, training, or score",
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "uuid": "05c876f0-2ac7-8e9f-f7b0-55d4d0b9aa13",
+    "compute_capability": [
+      8,
+      6
+    ]
+  },
+  "torch": "2.5.1+cu121",
+  "torch_cuda_build": "12.1",
+  "cuda_source_sha256": "ca4d88d4631a716f0b9f8a5ae21e1ec8c3827bbdf19d434a4951e4d85d994cfd",
+  "compile_options": [
+    "--gpu-architecture=compute_86",
+    "--std=c++14"
+  ],
+  "compile_seconds": 0.3953359000006458,
+  "audits": {
+    "reference_shape": [
+      2,
+      9,
+      2,
+      4,
+      4,
+      4
+    ],
+    "forward_max_abs_error": 5.960464477539063e-08,
+    "gradient_max_abs_errors_a_b_c_bias": [
+      4.023313522338867e-07,
+      4.76837158203125e-07,
+      3.2782554626464844e-07,
+      2.384185791015625e-06
+    ],
+    "finite": true,
+    "full_plate_shape": [
+      2,
+      128,
+      8,
+      4,
+      4,
+      4
+    ],
+    "full_plate_shape_ok": true,
+    "zero_recurrence_max_abs_error": 0.0
+  },
+  "claim_boundary": "Passing proves float32 forward and first-order adjoint equivalence at audited shapes only."
+}

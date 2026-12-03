@@ -1,0 +1,595 @@
+{
+  "experiment": "GLIM3_657_SELECTIVE_OOV_COMPOSITION_ORACLE_V1",
+  "verdict": "SELECTIVE_OOV_ROUTER_HEADROOM_PASS",
+  "configuration": {
+    "seed": 648101,
+    "smoke": false,
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "train_chars_pool": 10000000,
+    "split_train_chars_fixed": 10000000,
+    "steps": 300,
+    "batch_size": 16,
+    "observed_train_tokens": 307200,
+    "seq_len": 64,
+    "dim": 64,
+    "layers": 2,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "alphas": [
+      0.0,
+      0.019999999552965164,
+      0.05000000074505806,
+      0.10000000149011612,
+      0.20000000298023224,
+      0.3499999940395355,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "oracle_target_open_deployment_invalid": true,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "2490ca2e0d63a5e096b8cedf07be25fbf53adbd27d0a39817899091cdf81c5dd",
+    "dependency_647": "ab01003b12d8a50b40888858ad06dfa662b57554dfe5393b65bc239a02a8d745",
+    "dependency_648": "27554f39d043ac52029167e1b41b878762658a2467f38d6bd621115213fa660d",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "bec3650961e8b7764de8e45a324d69485676eb32b75ec4e6207cc9d0a15cc46e",
+    "positions": {
+      "generic_cal": "d7cb6bec1972d3b6058d0b5099887d8add952e0e433cb7252a6e49212326cf2f",
+      "k_cal": "f61386678f4f46e257aaae19fd067b9b50faf9df38b9d8e62ab9a388c7d61e85",
+      "generic_test": "2352b533f1793075f462d4db14fbe46fbaf3b3658c8b819e9c04e6aebede0132",
+      "k_test": "c42007f73f73c4847b477816f07405ae72db2293a35ca1c8e6170f0547d7e37a"
+    },
+    "reference_648": "3e317ef599effe990efb33d6c1c0b6740a547afa3c6640cdec467dcdfd4aecd4"
+  },
+  "reference_648_matched_contract": {
+    "cache": true,
+    "schedule": true,
+    "positions": true,
+    "true_table": true,
+    "token_table": true,
+    "shuffle_table": true
+  },
+  "holdout_audit": {
+    "k_all_vocab": 90,
+    "k_eval_tokens": 51,
+    "generic_eval_tokens": 51,
+    "k_train_occurrences": 39038,
+    "generic_train_occurrences": 38564,
+    "holdout_train_rate": 0.0077602,
+    "k_eval_chars": [
+      "카",
+      "칵",
+      "칸",
+      "칼",
+      "캄",
+      "캐",
+      "캔",
+      "캘",
+      "캠",
+      "캡",
+      "커",
+      "컥",
+      "컨",
+      "컫",
+      "컬",
+      "컴",
+      "컵",
+      "컷",
+      "컸",
+      "케",
+      "켈",
+      "켓",
+      "켜",
+      "켠",
+      "켰",
+      "코",
+      "콕",
+      "콘",
+      "콜",
+      "콤",
+      "콧",
+      "콩",
+      "쾅",
+      "쾌",
+      "쿠",
+      "쿡",
+      "쿨",
+      "쿵",
+      "퀴",
+      "큐",
+      "크",
+      "큰",
+      "클",
+      "큼",
+      "키",
+      "킥",
+      "킨",
+      "킬",
+      "킴",
+      "킷",
+      "킹"
+    ],
+    "generic_eval_chars": [
+      "갑",
+      "괄",
+      "껑",
+      "껴",
+      "꼭",
+      "낙",
+      "낡",
+      "낱",
+      "눅",
+      "늑",
+      "닻",
+      "덕",
+      "덟",
+      "덮",
+      "듈",
+      "떨",
+      "떳",
+      "떴",
+      "떻",
+      "렛",
+      "렬",
+      "룹",
+      "멈",
+      "백",
+      "봄",
+      "붐",
+      "빌",
+      "빡",
+      "쇠",
+      "숟",
+      "술",
+      "숫",
+      "슨",
+      "슷",
+      "썼",
+      "쎄",
+      "쓱",
+      "앨",
+      "엾",
+      "옇",
+      "좇",
+      "줘",
+      "짓",
+      "찍",
+      "첸",
+      "첼",
+      "탑",
+      "특",
+      "팥",
+      "폐",
+      "핫"
+    ]
+  },
+  "character_split_audit": {
+    "generic": {
+      "total_chars": 51,
+      "calibration_chars": 26,
+      "test_chars": 25,
+      "overlap": 0,
+      "calibration_ids_sha256": "7a109abfaffc793b0531048bef8fe389f2190dd3ebfb6e0ca8a6a1d20594d413",
+      "test_ids_sha256": "dbfe7a7804710278820068a4447c7a71348b32c3fad00c69ca7346b2cca4308f"
+    },
+    "k_stroke": {
+      "total_chars": 51,
+      "calibration_chars": 26,
+      "test_chars": 25,
+      "overlap": 0,
+      "calibration_ids_sha256": "088400e2254193a4a93811a4e06187a9589b25d6f390c61678db4b583a7229b8",
+      "test_ids_sha256": "2f1a6e462df14fab3ad05348337de463b6223f098034adc57689114662429214"
+    }
+  },
+  "table_audit": {
+    "hangul_rows": 1804,
+    "frequency_bins": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "shuffle_moved_rate": 1.0,
+    "shuffle_row_multiset_equal": true,
+    "token_unique_rows": 1804,
+    "true_sha256": "677eaa6e2dbf9bc89cf62cc4cf44453fcaf2c4f4117fa9ed86909cf4417e438b",
+    "token_sha256": "c2cc4fae9be09372cd955e1c7b32aaf578589a3e9e9eb3da2fc510d2e516510c",
+    "shuffle_sha256": "279498942596040da3e56632d1b4ad0d76ec24b3c07045b46fdc682738eb0446"
+  },
+  "identity_audit": {
+    "parameter_counts": {
+      "TRUE": 225216,
+      "TOKEN": 225216,
+      "SHUFFLE": 225216
+    },
+    "parameter_identity_max_error": 0.0,
+    "all_unk": {
+      "all_unk_step0_max_error": 0.0,
+      "finite": true
+    },
+    "endpoint": {
+      "errors": {
+        "TRUE": {
+          "alpha0_vs_unk_max_error": 0.0,
+          "alpha1_vs_raw_max_error": 0.0
+        },
+        "TOKEN": {
+          "alpha0_vs_unk_max_error": 0.0,
+          "alpha1_vs_raw_max_error": 0.0
+        },
+        "SHUFFLE": {
+          "alpha0_vs_unk_max_error": 0.0,
+          "alpha1_vs_raw_max_error": 0.0
+        }
+      },
+      "max_error": 0.0,
+      "finite": true
+    },
+    "heldout_raw_ids_after_remap": 0,
+    "finite": true
+  },
+  "training_curve": [
+    {
+      "step": 50,
+      "seconds": 1.1536221504211426,
+      "train_bpc": {
+        "TRUE": 8.750946829812396,
+        "TOKEN": 8.995419535117723,
+        "SHUFFLE": 8.755900150295037
+      }
+    },
+    {
+      "step": 100,
+      "seconds": 2.110285520553589,
+      "train_bpc": {
+        "TRUE": 6.80488988444906,
+        "TOKEN": 6.844491132463989,
+        "SHUFFLE": 6.818118734918979
+      }
+    },
+    {
+      "step": 150,
+      "seconds": 3.074852228164673,
+      "train_bpc": {
+        "TRUE": 6.4665932409647775,
+        "TOKEN": 6.442401308260466,
+        "SHUFFLE": 6.510775666523105
+      }
+    },
+    {
+      "step": 200,
+      "seconds": 4.071939945220947,
+      "train_bpc": {
+        "TRUE": 6.274026660792191,
+        "TOKEN": 6.2482927178816325,
+        "SHUFFLE": 6.364860907602996
+      }
+    },
+    {
+      "step": 250,
+      "seconds": 5.034487247467041,
+      "train_bpc": {
+        "TRUE": 6.128586986746823,
+        "TOKEN": 6.084432546205444,
+        "SHUFFLE": 6.248877321308444
+      }
+    },
+    {
+      "step": 300,
+      "seconds": 6.063909530639648,
+      "train_bpc": {
+        "TRUE": 6.000625661853627,
+        "TOKEN": 5.946804860748137,
+        "SHUFFLE": 6.146744777438799
+      }
+    }
+  ],
+  "calibration": {
+    "TRUE": {
+      "mean_bpc_by_alpha": {
+        "0.0": 7.419684410095215,
+        "0.019999999552965164": 7.404595375061035,
+        "0.05000000074505806": 7.383070468902588,
+        "0.10000000149011612": 7.347835540771484,
+        "0.20000000298023224": 7.2846760749816895,
+        "0.3499999940395355": 7.21743106842041,
+        "0.5": 7.186996936798096,
+        "0.75": 7.17629337310791,
+        "1.0": 7.168578147888184
+      },
+      "selected_index": 8,
+      "selected_alpha": 1.0,
+      "selected_gain_over_alpha0": 0.25110626220703125
+    },
+    "TOKEN": {
+      "mean_bpc_by_alpha": {
+        "0.0": 7.3622331619262695,
+        "0.019999999552965164": 7.360417366027832,
+        "0.05000000074505806": 7.3588666915893555,
+        "0.10000000149011612": 7.355381011962891,
+        "0.20000000298023224": 7.349990367889404,
+        "0.3499999940395355": 7.343750953674316,
+        "0.5": 7.3390960693359375,
+        "0.75": 7.344527721405029,
+        "1.0": 7.374897003173828
+      },
+      "selected_index": 6,
+      "selected_alpha": 0.5,
+      "selected_gain_over_alpha0": 0.02313709259033203
+    },
+    "SHUFFLE": {
+      "mean_bpc_by_alpha": {
+        "0.0": 7.410550117492676,
+        "0.019999999552965164": 7.409321308135986,
+        "0.05000000074505806": 7.408329486846924,
+        "0.10000000149011612": 7.408432960510254,
+        "0.20000000298023224": 7.419321060180664,
+        "0.3499999940395355": 7.500751495361328,
+        "0.5": 7.526161193847656,
+        "0.75": 7.520522594451904,
+        "1.0": 7.578242301940918
+      },
+      "selected_index": 2,
+      "selected_alpha": 0.05000000074505806,
+      "selected_gain_over_alpha0": 0.002220630645751953
+    }
+  },
+  "oracle_test": {
+    "generic_test": {
+      "arms": {
+        "TRUE": {
+          "global_alpha": 1.0,
+          "global_bpc": 6.8905134201049805,
+          "oracle_bpc": 6.450737476348877,
+          "oracle_headroom": {
+            "mean": 0.4397758193372283,
+            "ci95": [
+              0.41377025592155403,
+              0.46476345740447866
+            ],
+            "positive_rate": 0.615234375
+          },
+          "oracle_gain_over_alpha0": {
+            "mean": 0.5883502044016495,
+            "ci95": [
+              0.5546482131292578,
+              0.6253631790154032
+            ],
+            "positive_rate": 0.7041015625
+          },
+          "oracle_alpha_histogram": {
+            "0.0": 606,
+            "0.019999999552965164": 108,
+            "0.05000000074505806": 55,
+            "0.10000000149011612": 42,
+            "0.20000000298023224": 93,
+            "0.3499999940395355": 128,
+            "0.5": 70,
+            "0.75": 158,
+            "1.0": 788
+          }
+        },
+        "TOKEN": {
+          "global_alpha": 0.5,
+          "global_bpc": 6.978240966796875,
+          "oracle_bpc": 6.679949760437012,
+          "oracle_headroom": {
+            "mean": 0.2982907738769427,
+            "ci95": [
+              0.28608125802275025,
+              0.3110307811104576
+            ],
+            "positive_rate": 0.935546875
+          },
+          "oracle_gain_over_alpha0": {
+            "mean": 0.20193685463164002,
+            "ci95": [
+              0.18410323251446242,
+              0.22071254712645894
+            ],
+            "positive_rate": 0.693359375
+          },
+          "oracle_alpha_histogram": {
+            "0.0": 628,
+            "0.019999999552965164": 176,
+            "0.05000000074505806": 163,
+            "0.10000000149011612": 180,
+            "0.20000000298023224": 176,
+            "0.3499999940395355": 143,
+            "0.5": 132,
+            "0.75": 39,
+            "1.0": 411
+          }
+        },
+        "SHUFFLE": {
+          "global_alpha": 0.05000000074505806,
+          "global_bpc": 7.050178527832031,
+          "oracle_bpc": 6.837399005889893,
+          "oracle_headroom": {
+            "mean": 0.21277993111289106,
+            "ci95": [
+              0.20058419365450392,
+              0.2262949562362337
+            ],
+            "positive_rate": 0.98486328125
+          },
+          "oracle_gain_over_alpha0": {
+            "mean": 0.20091339759528637,
+            "ci95": [
+              0.18602371934175607,
+              0.2159484916999645
+            ],
+            "positive_rate": 0.53515625
+          },
+          "oracle_alpha_histogram": {
+            "0.0": 952,
+            "0.019999999552965164": 58,
+            "0.05000000074505806": 31,
+            "0.10000000149011612": 26,
+            "0.20000000298023224": 133,
+            "0.3499999940395355": 227,
+            "0.5": 178,
+            "0.75": 90,
+            "1.0": 353
+          }
+        }
+      },
+      "ownership": {
+        "TRUE_minus_TOKEN": {
+          "mean": 0.3864133497700095,
+          "ci95": [
+            0.3473980405658949,
+            0.42391615313972575
+          ],
+          "positive_rate": 0.5830078125
+        },
+        "TRUE_minus_SHUFFLE": {
+          "mean": 0.38743680680636317,
+          "ci95": [
+            0.3506624675275816,
+            0.42468049878661984
+          ],
+          "positive_rate": 0.55224609375
+        }
+      }
+    },
+    "k_test": {
+      "arms": {
+        "TRUE": {
+          "global_alpha": 1.0,
+          "global_bpc": 6.616052627563477,
+          "oracle_bpc": 6.120278835296631,
+          "oracle_headroom": {
+            "mean": 0.49577385661541484,
+            "ci95": [
+              0.4682138785734423,
+              0.5243445497209904
+            ],
+            "positive_rate": 0.6005859375
+          },
+          "oracle_gain_over_alpha0": {
+            "mean": 0.6362544160219841,
+            "ci95": [
+              0.6066255622848985,
+              0.6664115262872655
+            ],
+            "positive_rate": 0.73095703125
+          },
+          "oracle_alpha_histogram": {
+            "0.0": 551,
+            "0.019999999552965164": 103,
+            "0.05000000074505806": 59,
+            "0.10000000149011612": 43,
+            "0.20000000298023224": 18,
+            "0.3499999940395355": 95,
+            "0.5": 240,
+            "0.75": 121,
+            "1.0": 818
+          }
+        },
+        "TOKEN": {
+          "global_alpha": 0.5,
+          "global_bpc": 6.768908500671387,
+          "oracle_bpc": 6.401460647583008,
+          "oracle_headroom": {
+            "mean": 0.3674476540181786,
+            "ci95": [
+              0.3547921514691552,
+              0.38012070285039956
+            ],
+            "positive_rate": 0.951171875
+          },
+          "oracle_gain_over_alpha0": {
+            "mean": 0.3401105304947123,
+            "ci95": [
+              0.32097712774993853,
+              0.3592487377653015
+            ],
+            "positive_rate": 0.69677734375
+          },
+          "oracle_alpha_histogram": {
+            "0.0": 621,
+            "0.019999999552965164": 99,
+            "0.05000000074505806": 33,
+            "0.10000000149011612": 27,
+            "0.20000000298023224": 57,
+            "0.3499999940395355": 65,
+            "0.5": 100,
+            "0.75": 56,
+            "1.0": 990
+          }
+        },
+        "SHUFFLE": {
+          "global_alpha": 0.05000000074505806,
+          "global_bpc": 6.715611457824707,
+          "oracle_bpc": 6.280393600463867,
+          "oracle_headroom": {
+            "mean": 0.43521776708075777,
+            "ci95": [
+              0.41374720314925073,
+              0.4563496313960058
+            ],
+            "positive_rate": 0.9501953125
+          },
+          "oracle_gain_over_alpha0": {
+            "mean": 0.4523061251093168,
+            "ci95": [
+              0.42871375806935247,
+              0.4765191994127235
+            ],
+            "positive_rate": 0.6826171875
+          },
+          "oracle_alpha_histogram": {
+            "0.0": 650,
+            "0.019999999552965164": 79,
+            "0.05000000074505806": 102,
+            "0.10000000149011612": 84,
+            "0.20000000298023224": 44,
+            "0.3499999940395355": 40,
+            "0.5": 57,
+            "0.75": 334,
+            "1.0": 658
+          }
+        }
+      },
+      "ownership": {
+        "TRUE_minus_TOKEN": {
+          "mean": 0.2961438855272718,
+          "ci95": [
+            0.26325415602186697,
+            0.32979733630781993
+          ],
+          "positive_rate": 0.51806640625
+        },
+        "TRUE_minus_SHUFFLE": {
+          "mean": 0.1839482909126673,
+          "ci95": [
+            0.15104254978723475,
+            0.21668339831594494
+          ],
+          "positive_rate": 0.46728515625
+        }
+      }
+    }
+  },
+  "gates": {
+    "generic_test": {
+      "true_oracle_headroom_ge_005_ci_positive": true,
+      "true_oracle_vs_token_ge_003_ci_positive": true,
+      "true_oracle_vs_shuffle_ge_003_ci_positive": true
+    },
+    "k_test": {
+      "true_oracle_headroom_ge_005_ci_positive": true,
+      "true_oracle_vs_token_ge_003_ci_positive": true,
+      "true_oracle_vs_shuffle_ge_003_ci_positive": true
+    }
+  },
+  "elapsed_seconds": 10.78134822845459,
+  "claim_boundary": "Target-open oracle ceiling only; invalid for deployment and not an algorithm gain."
+}

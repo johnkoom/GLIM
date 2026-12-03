@@ -1,0 +1,717 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+[DEVICE] cuda | GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition
+[STRUCT] table built: V=2561, dim=58, nonzero_rows=2560, nonhangul_mode=True
+[RARE-POOL] mode=train_freq<5 | candidates=473 | freq_range=[1, 4]
+[COMMON-VAL] range=[45,000,000, 50,000,000) chars=5,000,000 windows=4,999,744 | rare_pool=473 (200M-ref, fixed all tracks)
+
+[TEMPLATE] v31 init 순서 재현 → RWKV+head 초기 템플릿 생성 (학습 전 가중치)...
+[TEMPLATE] Captured 98 RWKV+head 초기 가중치 (3트랙 공정 비교용).
+[JAMO-TABLE] hangul=2548/2561 | nonhangul list=13 (UNK 포함)
+[DATA-base_eval] chars=50,000,000 | train~45,000,000 val=5,000,000(shared) | starts=11,249,936/4,999,744 | batches=21,973 | unk=0 (0.000000%)
+[BASE-IMPORT] BPC=2.8774 | 음절 acc 평가 패스 실행...
+[BASE-ACC] cho=0.5441 jung=0.5098 jong=0.5941 syl=0.4343
+[DATA-jamo_indep] chars=50,000,000 | train~45,000,000 val=5,000,000(shared) | starts=11,249,936/4,999,744 | batches=21,973 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: glim2_05/jamo_indep (mode=indep, data=50,000,000, steps=21,973)
+######################################################################
+[RNG] glim2_05/jamo_indep/model-init: seed=42
+[TEMPLATE-APPLY] 96 tensors (RWKV 공통 — head는 트랙 고유 init).
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] jamo_indep/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[VERIFY] RWKV chunked scan vs naive per-t loop...
+[VERIFY] max_err=5.39e-06 | mean_err=8.25e-08
+[VERIFY] PASS — chunked scan numerically equivalent to naive loop.
+[VERIFY] RWKV step (recurrent) vs forward (parallel)...
+[VERIFY] max_err=6.05e-06 | mean_err=3.95e-07
+[VERIFY] PASS — step recurrent equivalent to forward parallel.
+[RNG] glim2_05/jamo_indep/train: seed=1043
+
+[START-glim2_05-jamo_indep] Params: 18,988,115 (head 계열: 42,579) | Batches: 21973
+[glim2_05-jamo_indep] B 0/21973 | NLL: 9.0349
+[glim2_05-jamo_indep] B 100/21973 | NLL: 5.2915
+[glim2_05-jamo_indep] B 200/21973 | NLL: 5.0123
+[glim2_05-jamo_indep] B 300/21973 | NLL: 4.8277
+[glim2_05-jamo_indep] B 400/21973 | NLL: 4.7108
+[glim2_05-jamo_indep] B 500/21973 | NLL: 4.6092
+[glim2_05-jamo_indep] B 600/21973 | NLL: 4.5212
+[glim2_05-jamo_indep] B 700/21973 | NLL: 4.4671
+[glim2_05-jamo_indep] B 800/21973 | NLL: 4.4170
+[glim2_05-jamo_indep] B 900/21973 | NLL: 4.3647
+[glim2_05-jamo_indep] B 1000/21973 | NLL: 4.3243
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.3661
+[glim2_05-jamo_indep] B 1100/21973 | NLL: 4.2821
+[glim2_05-jamo_indep] B 1200/21973 | NLL: 4.2552
+[glim2_05-jamo_indep] B 1300/21973 | NLL: 4.2305
+[glim2_05-jamo_indep] B 1400/21973 | NLL: 4.2328
+[glim2_05-jamo_indep] B 1500/21973 | NLL: 4.1868
+[glim2_05-jamo_indep] B 1600/21973 | NLL: 4.2001
+[glim2_05-jamo_indep] B 1700/21973 | NLL: 4.1745
+[glim2_05-jamo_indep] B 1800/21973 | NLL: 4.1440
+[glim2_05-jamo_indep] B 1900/21973 | NLL: 4.1682
+[glim2_05-jamo_indep] B 2000/21973 | NLL: 4.1339
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.1854
+[glim2_05-jamo_indep] B 2100/21973 | NLL: 4.1215
+[glim2_05-jamo_indep] B 2200/21973 | NLL: 4.1092
+[glim2_05-jamo_indep] B 2300/21973 | NLL: 4.1132
+[glim2_05-jamo_indep] B 2400/21973 | NLL: 4.1199
+[glim2_05-jamo_indep] B 2500/21973 | NLL: 4.0778
+[glim2_05-jamo_indep] B 2600/21973 | NLL: 4.0802
+[glim2_05-jamo_indep] B 2700/21973 | NLL: 4.0510
+[glim2_05-jamo_indep] B 2800/21973 | NLL: 4.0801
+[glim2_05-jamo_indep] B 2900/21973 | NLL: 4.0570
+[glim2_05-jamo_indep] B 3000/21973 | NLL: 4.0741
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.1378
+[glim2_05-jamo_indep] B 3100/21973 | NLL: 4.0474
+[glim2_05-jamo_indep] B 3200/21973 | NLL: 4.0410
+[glim2_05-jamo_indep] B 3300/21973 | NLL: 4.0327
+[glim2_05-jamo_indep] B 3400/21973 | NLL: 4.0329
+[glim2_05-jamo_indep] B 3500/21973 | NLL: 4.0332
+[glim2_05-jamo_indep] B 3600/21973 | NLL: 4.0285
+[glim2_05-jamo_indep] B 3700/21973 | NLL: 4.0336
+[glim2_05-jamo_indep] B 3800/21973 | NLL: 4.0061
+[glim2_05-jamo_indep] B 3900/21973 | NLL: 4.0262
+[glim2_05-jamo_indep] B 4000/21973 | NLL: 4.0023
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.1079
+[glim2_05-jamo_indep] B 4100/21973 | NLL: 4.0112
+[glim2_05-jamo_indep] B 4200/21973 | NLL: 3.9872
+[glim2_05-jamo_indep] B 4300/21973 | NLL: 4.0124
+[glim2_05-jamo_indep] B 4400/21973 | NLL: 3.9818
+[glim2_05-jamo_indep] B 4500/21973 | NLL: 3.9771
+[glim2_05-jamo_indep] B 4600/21973 | NLL: 3.9981
+[glim2_05-jamo_indep] B 4700/21973 | NLL: 3.9965
+[glim2_05-jamo_indep] B 4800/21973 | NLL: 3.9741
+[glim2_05-jamo_indep] B 4900/21973 | NLL: 4.0006
+[glim2_05-jamo_indep] B 5000/21973 | NLL: 3.9604
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0833
+[glim2_05-jamo_indep] B 5100/21973 | NLL: 3.9812
+[glim2_05-jamo_indep] B 5200/21973 | NLL: 3.9706
+[glim2_05-jamo_indep] B 5300/21973 | NLL: 3.9720
+[glim2_05-jamo_indep] B 5400/21973 | NLL: 3.9409
+[glim2_05-jamo_indep] B 5500/21973 | NLL: 3.9657
+[glim2_05-jamo_indep] B 5600/21973 | NLL: 3.9628
+[glim2_05-jamo_indep] B 5700/21973 | NLL: 3.9631
+[glim2_05-jamo_indep] B 5800/21973 | NLL: 3.9930
+[glim2_05-jamo_indep] B 5900/21973 | NLL: 3.9394
+[glim2_05-jamo_indep] B 6000/21973 | NLL: 3.9523
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0558
+[glim2_05-jamo_indep] B 6100/21973 | NLL: 3.9365
+[glim2_05-jamo_indep] B 6200/21973 | NLL: 3.9367
+[glim2_05-jamo_indep] B 6300/21973 | NLL: 3.9420
+[glim2_05-jamo_indep] B 6400/21973 | NLL: 3.9376
+[glim2_05-jamo_indep] B 6500/21973 | NLL: 3.9456
+[glim2_05-jamo_indep] B 6600/21973 | NLL: 3.9323
+[glim2_05-jamo_indep] B 6700/21973 | NLL: 3.9339
+[glim2_05-jamo_indep] B 6800/21973 | NLL: 3.9354
+[glim2_05-jamo_indep] B 6900/21973 | NLL: 3.9245
+[glim2_05-jamo_indep] B 7000/21973 | NLL: 3.9267
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0619
+[glim2_05-jamo_indep] B 7100/21973 | NLL: 3.9125
+[glim2_05-jamo_indep] B 7200/21973 | NLL: 3.9448
+[glim2_05-jamo_indep] B 7300/21973 | NLL: 3.9247
+[glim2_05-jamo_indep] B 7400/21973 | NLL: 3.9200
+[glim2_05-jamo_indep] B 7500/21973 | NLL: 3.9070
+[glim2_05-jamo_indep] B 7600/21973 | NLL: 3.9130
+[glim2_05-jamo_indep] B 7700/21973 | NLL: 3.9154
+[glim2_05-jamo_indep] B 7800/21973 | NLL: 3.9113
+[glim2_05-jamo_indep] B 7900/21973 | NLL: 3.9066
+[glim2_05-jamo_indep] B 8000/21973 | NLL: 3.9341
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0363
+[glim2_05-jamo_indep] B 8100/21973 | NLL: 3.9170
+[glim2_05-jamo_indep] B 8200/21973 | NLL: 3.9099
+[glim2_05-jamo_indep] B 8300/21973 | NLL: 3.9141
+[glim2_05-jamo_indep] B 8400/21973 | NLL: 3.9124
+[glim2_05-jamo_indep] B 8500/21973 | NLL: 3.9099
+[glim2_05-jamo_indep] B 8600/21973 | NLL: 3.9320
+[glim2_05-jamo_indep] B 8700/21973 | NLL: 3.8948
+[glim2_05-jamo_indep] B 8800/21973 | NLL: 3.8943
+[glim2_05-jamo_indep] B 8900/21973 | NLL: 3.8818
+[glim2_05-jamo_indep] B 9000/21973 | NLL: 3.9037
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0301
+[glim2_05-jamo_indep] B 9100/21973 | NLL: 3.9039
+[glim2_05-jamo_indep] B 9200/21973 | NLL: 3.8843
+[glim2_05-jamo_indep] B 9300/21973 | NLL: 3.8973
+[glim2_05-jamo_indep] B 9400/21973 | NLL: 3.8893
+[glim2_05-jamo_indep] B 9500/21973 | NLL: 3.8931
+[glim2_05-jamo_indep] B 9600/21973 | NLL: 3.9039
+[glim2_05-jamo_indep] B 9700/21973 | NLL: 3.8799
+[glim2_05-jamo_indep] B 9800/21973 | NLL: 3.9004
+[glim2_05-jamo_indep] B 9900/21973 | NLL: 3.9087
+[glim2_05-jamo_indep] B 10000/21973 | NLL: 3.8742
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0296
+[glim2_05-jamo_indep] B 10100/21973 | NLL: 3.8908
+[glim2_05-jamo_indep] B 10200/21973 | NLL: 3.8721
+[glim2_05-jamo_indep] B 10300/21973 | NLL: 3.8727
+[glim2_05-jamo_indep] B 10400/21973 | NLL: 3.8769
+[glim2_05-jamo_indep] B 10500/21973 | NLL: 3.8838
+[glim2_05-jamo_indep] B 10600/21973 | NLL: 3.8653
+[glim2_05-jamo_indep] B 10700/21973 | NLL: 3.8682
+[glim2_05-jamo_indep] B 10800/21973 | NLL: 3.8877
+[glim2_05-jamo_indep] B 10900/21973 | NLL: 3.8512
+[glim2_05-jamo_indep] B 11000/21973 | NLL: 3.8782
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0118
+[glim2_05-jamo_indep] B 11100/21973 | NLL: 3.8936
+[glim2_05-jamo_indep] B 11200/21973 | NLL: 3.8703
+[glim2_05-jamo_indep] B 11300/21973 | NLL: 3.8766
+[glim2_05-jamo_indep] B 11400/21973 | NLL: 3.8791
+[glim2_05-jamo_indep] B 11500/21973 | NLL: 3.8702
+[glim2_05-jamo_indep] B 11600/21973 | NLL: 3.8861
+[glim2_05-jamo_indep] B 11700/21973 | NLL: 3.8657
+[glim2_05-jamo_indep] B 11800/21973 | NLL: 3.8515
+[glim2_05-jamo_indep] B 11900/21973 | NLL: 3.8511
+[glim2_05-jamo_indep] B 12000/21973 | NLL: 3.8563
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0126
+[glim2_05-jamo_indep] B 12100/21973 | NLL: 3.8469
+[glim2_05-jamo_indep] B 12200/21973 | NLL: 3.8428
+[glim2_05-jamo_indep] B 12300/21973 | NLL: 3.8727
+[glim2_05-jamo_indep] B 12400/21973 | NLL: 3.8420
+[glim2_05-jamo_indep] B 12500/21973 | NLL: 3.8542
+[glim2_05-jamo_indep] B 12600/21973 | NLL: 3.8588
+[glim2_05-jamo_indep] B 12700/21973 | NLL: 3.8571
+[glim2_05-jamo_indep] B 12800/21973 | NLL: 3.8562
+[glim2_05-jamo_indep] B 12900/21973 | NLL: 3.8524
+[glim2_05-jamo_indep] B 13000/21973 | NLL: 3.8417
+  [MiniVal-glim2_05-jamo_indep] NLL: 2.9968
+[glim2_05-jamo_indep] B 13100/21973 | NLL: 3.8398
+[glim2_05-jamo_indep] B 13200/21973 | NLL: 3.8468
+[glim2_05-jamo_indep] B 13300/21973 | NLL: 3.8428
+[glim2_05-jamo_indep] B 13400/21973 | NLL: 3.8518
+[glim2_05-jamo_indep] B 13500/21973 | NLL: 3.8329
+[glim2_05-jamo_indep] B 13600/21973 | NLL: 3.8313
+[glim2_05-jamo_indep] B 13700/21973 | NLL: 3.8514
+[glim2_05-jamo_indep] B 13800/21973 | NLL: 3.8335
+[glim2_05-jamo_indep] B 13900/21973 | NLL: 3.8337
+[glim2_05-jamo_indep] B 14000/21973 | NLL: 3.8664
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0066
+[glim2_05-jamo_indep] B 14100/21973 | NLL: 3.8436
+[glim2_05-jamo_indep] B 14200/21973 | NLL: 3.8431
+[glim2_05-jamo_indep] B 14300/21973 | NLL: 3.8357
+[glim2_05-jamo_indep] B 14400/21973 | NLL: 3.8470
+[glim2_05-jamo_indep] B 14500/21973 | NLL: 3.8429
+[glim2_05-jamo_indep] B 14600/21973 | NLL: 3.8394
+[glim2_05-jamo_indep] B 14700/21973 | NLL: 3.8302
+[glim2_05-jamo_indep] B 14800/21973 | NLL: 3.8249
+[glim2_05-jamo_indep] B 14900/21973 | NLL: 3.8231
+[glim2_05-jamo_indep] B 15000/21973 | NLL: 3.8395
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0004
+[glim2_05-jamo_indep] B 15100/21973 | NLL: 3.8329
+[glim2_05-jamo_indep] B 15200/21973 | NLL: 3.8122
+[glim2_05-jamo_indep] B 15300/21973 | NLL: 3.8357
+[glim2_05-jamo_indep] B 15400/21973 | NLL: 3.8228
+[glim2_05-jamo_indep] B 15500/21973 | NLL: 3.8224
+[glim2_05-jamo_indep] B 15600/21973 | NLL: 3.8349
+[glim2_05-jamo_indep] B 15700/21973 | NLL: 3.8326
+[glim2_05-jamo_indep] B 15800/21973 | NLL: 3.8221
+[glim2_05-jamo_indep] B 15900/21973 | NLL: 3.8225
+[glim2_05-jamo_indep] B 16000/21973 | NLL: 3.8175
+  [MiniVal-glim2_05-jamo_indep] NLL: 2.9936
+[glim2_05-jamo_indep] B 16100/21973 | NLL: 3.8403
+[glim2_05-jamo_indep] B 16200/21973 | NLL: 3.8214
+[glim2_05-jamo_indep] B 16300/21973 | NLL: 3.8336
+[glim2_05-jamo_indep] B 16400/21973 | NLL: 3.8209
+[glim2_05-jamo_indep] B 16500/21973 | NLL: 3.8258
+[glim2_05-jamo_indep] B 16600/21973 | NLL: 3.8162
+[glim2_05-jamo_indep] B 16700/21973 | NLL: 3.8237
+[glim2_05-jamo_indep] B 16800/21973 | NLL: 3.8222
+[glim2_05-jamo_indep] B 16900/21973 | NLL: 3.8159
+[glim2_05-jamo_indep] B 17000/21973 | NLL: 3.8104
+  [MiniVal-glim2_05-jamo_indep] NLL: 3.0002
+[glim2_05-jamo_indep] B 17100/21973 | NLL: 3.7934
+[glim2_05-jamo_indep] B 17200/21973 | NLL: 3.8183
+[glim2_05-jamo_indep] B 17300/21973 | NLL: 3.8230
+[glim2_05-jamo_indep] B 17400/21973 | NLL: 3.8148
+[glim2_05-jamo_indep] B 17500/21973 | NLL: 3.8271
+[glim2_05-jamo_indep] B 17600/21973 | NLL: 3.8125
+[glim2_05-jamo_indep] B 17700/21973 | NLL: 3.8122
+[glim2_05-jamo_indep] B 17800/21973 | NLL: 3.8056
+[glim2_05-jamo_indep] B 17900/21973 | NLL: 3.8136
+[glim2_05-jamo_indep] B 18000/21973 | NLL: 3.8114
+  [MiniVal-glim2_05-jamo_indep] NLL: 2.9960
+[glim2_05-jamo_indep] B 18100/21973 | NLL: 3.8098
+[glim2_05-jamo_indep] B 18200/21973 | NLL: 3.8024
+[glim2_05-jamo_indep] B 18300/21973 | NLL: 3.8284
+[glim2_05-jamo_indep] B 18400/21973 | NLL: 3.8048
+[glim2_05-jamo_indep] B 18500/21973 | NLL: 3.8325
+[glim2_05-jamo_indep] B 18600/21973 | NLL: 3.8134
+[glim2_05-jamo_indep] B 18700/21973 | NLL: 3.8080
+[glim2_05-jamo_indep] B 18800/21973 | NLL: 3.8007
+[glim2_05-jamo_indep] B 18900/21973 | NLL: 3.8200
+[glim2_05-jamo_indep] B 19000/21973 | NLL: 3.8121
+  [MiniVal-glim2_05-jamo_indep] NLL: 2.9979
+[glim2_05-jamo_indep] B 19100/21973 | NLL: 3.8183
+[glim2_05-jamo_indep] B 19200/21973 | NLL: 3.8246
+[glim2_05-jamo_indep] B 19300/21973 | NLL: 3.8194
+[glim2_05-jamo_indep] B 19400/21973 | NLL: 3.8164
+[glim2_05-jamo_indep] B 19500/21973 | NLL: 3.8001
+[glim2_05-jamo_indep] B 19600/21973 | NLL: 3.7908
+[glim2_05-jamo_indep] B 19700/21973 | NLL: 3.8339
+[glim2_05-jamo_indep] B 19800/21973 | NLL: 3.7959
+[glim2_05-jamo_indep] B 19900/21973 | NLL: 3.7990
+[glim2_05-jamo_indep] B 20000/21973 | NLL: 3.8117
+  [MiniVal-glim2_05-jamo_indep] NLL: 2.9895
+[glim2_05-jamo_indep] B 20100/21973 | NLL: 3.8231
+[glim2_05-jamo_indep] B 20200/21973 | NLL: 3.8049
+[glim2_05-jamo_indep] B 20300/21973 | NLL: 3.8198
+[glim2_05-jamo_indep] B 20400/21973 | NLL: 3.7898
+[glim2_05-jamo_indep] B 20500/21973 | NLL: 3.8046
+[glim2_05-jamo_indep] B 20600/21973 | NLL: 3.8001
+[glim2_05-jamo_indep] B 20700/21973 | NLL: 3.8139
+[glim2_05-jamo_indep] B 20800/21973 | NLL: 3.7946
+[glim2_05-jamo_indep] B 20900/21973 | NLL: 3.7981
+[glim2_05-jamo_indep] B 21000/21973 | NLL: 3.8059
+  [MiniVal-glim2_05-jamo_indep] NLL: 2.9829
+[glim2_05-jamo_indep] B 21100/21973 | NLL: 3.7969
+[glim2_05-jamo_indep] B 21200/21973 | NLL: 3.8084
+[glim2_05-jamo_indep] B 21300/21973 | NLL: 3.8160
+[glim2_05-jamo_indep] B 21400/21973 | NLL: 3.8013
+[glim2_05-jamo_indep] B 21500/21973 | NLL: 3.8114
+[glim2_05-jamo_indep] B 21600/21973 | NLL: 3.8262
+[glim2_05-jamo_indep] B 21700/21973 | NLL: 3.8067
+[glim2_05-jamo_indep] B 21800/21973 | NLL: 3.7891
+[glim2_05-jamo_indep] B 21900/21973 | NLL: 3.8233
+
+[RESULT-glim2_05-jamo_indep] raw 3.0007 | Val NLL 2.9935 | PPL 19.96 | BPC 4.3188 | diverged=False
+[DECAY-STATS] jamo_indep/learned
+  L0: decay min=0.0169 med=0.4465 max=0.9990 | >0.9: 20.9% | >0.99: 10.7%
+  L1: decay min=0.0464 med=0.4367 max=0.9990 | >0.9: 21.1% | >0.99: 7.4%
+  L2: decay min=0.0189 med=0.4740 max=0.9990 | >0.9: 23.4% | >0.99: 8.4%
+  L3: decay min=0.0297 med=0.5424 max=0.9990 | >0.9: 23.2% | >0.99: 10.0%
+  L4: decay min=0.0408 med=0.5293 max=0.9990 | >0.9: 23.6% | >0.99: 10.9%
+  L5: decay min=0.0210 med=0.5008 max=0.9990 | >0.9: 22.5% | >0.99: 14.6%
+[ACC] cho=0.5756 jung=0.5432 jong=0.6596 | syl(greedy)=0.3956 | type=0.9477 nh=0.9405
+[GAHWOEK] close_n=73 close=0.6540 | far_n=73 far=0.1413 | gap=0.5127
+[RARE-JAMO] mode=train_freq<5 n=100 entropy=5.0167 (support 확대 — base와 비교 금지)
+[DIST-PRED] front=3.0798 | mid=2.9508 | back=2.9410 | Δ=-0.1389
+[SAVE-glim2_05-jamo_indep] /content/drive/MyDrive/glim2_05_jamo_indep.pt
+[RNG] glim2_05/jamo_indep/generation: seed=2043
+
+============================================================
+[GEN-glim2_05-jamo_indep] 장르별 생성 (자모 조립 샘플러)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+봄비가 내리는 저녁 모욈을 우리늚의 '앤'오뢔겐스케, 하니녜, 호라토하고으씨, 호랑이, 사자, 겨울 딘사
+히아라비아그, 사가에세이 등 작근아들의 히므로 개놩샇은 갱길의 겨울 딻몐똔 당바쥬와 디즈니고의 '뎌더 바차'로 날이 배어 알카둬
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+창문에 맺힌 물방울이 알코올읠:
+잉여 ) 알으로 퍼지느냐? 앙. 말 뫼시고 글라 쓸 샌드 코닌아!"
+마누아 주브로브느 밸리긘의 져스므로 겨울 장산으로 보집에 쌀으로 망워데릴사아르브르 가마론으로 골고루 사앙쥬. 우리뇬으로 우뤠찰스 칼르리
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+오늘 아침에 일어나니 송 후바 덕빈슬리 아저씨나 겡니봐 우 "너 살여 옿거랴."
+이럴 때믄 아리앙 소려듭니다므로 처음브레이스글으롡진돠 말라 구덜기늘 혓부티를 거듭해 다닌 즈욈의 머리몮새끼, 므릐버 브라우닝으로 오므리고 자뒤 앤드 서버 
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+엄마가 전화를 걸어왔다.
+"닌제 씸이야! 이 올케갈! 나단 아 앎, 아퍼으며 사늤게 나완전하며 살아 온 거야."
+굉장하다. 어쩌며 업구톼소쿤피투서 엽첩을 아이들이 다 가지고 빘기 자뢔가보리찰라에 돘아검 씨길리에 자찌 알마 언겨짔아비의 띤
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+한글은 세종대왕이 만든 덧겂가수의 나뿌티 대둉첲발럴하고 설수나 후모오아나의 무삭왜복 앙가슴으로 가득 찹씨므로 바사리을 장신구어, 장서 다림일 뿌리갈비로 작용핸다.(셔) 소르봋넹땡 히겆휄레 재부르켄'
+단 흔학작펌이냐? 탄린으로 곬안 사숨의
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+인공지능이란 컴퓨터가 잉웨엔 가흐르쏜이나 이온에 두 간퍼라노온으로 싸우근다.
+져야 - 여러붑으로 데려가손 섫셰지릐 사코, 녗디나 바리콜! 이 다읏핷도왙다스린자당가엔 잔이 놊읐싸구려 칫솧소라디 게이 바뤼옸바키르이다. 크르이.
+도카기사 :
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+사랑한다는 말을 하지 못해서 강하고 숴표로 말쓰닌잞머리릐 홰를 차게 된다. 옿을 섯스라인으로 닺안 사랑슨예적 사랑이 거, 아느댰나 도디게 마즘 투셩한다노나 당숭홍.거 닽싸골우 울셔거니 호락호락하지 않아 이 사랑블엔 뫄사랑의 미역주의라나-필아
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+눈물이 멈추지 않았다. 오헌잉 가간싀디그라지크긔 남안에서 만단의 존재강오안 땓까다로운 지위그맙기돈 도보이읜 너므로 나는 김잴서에게 나의 이름으 방물언어를 농단으로
+이엄쎵옹로자 앙글라르간 즈음,겲서온으로 신살시키론.
+니콜랕노라오는 어시증
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 가용가추라그 죨독깁오염의 궈운 친걾맨 앞에쇠깄자 시눨치며 가로등 긌홀로 상뎌라도 하난의 번개 깥으로 긲아루하르렐의 시오니슴을
+밤새도록 가즈로 알람을 자처핬하여 삮엄성든 골초라 하며
+야며 수조 어니 구서가 으르렁더니
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+옛날 옛적에 한 소년이 "계적으로 던진 가좌"리가 니콮구숌디제이쉬의 부인잁괴루라고 휘다다이 읙여힝읶겔라그엘 담뱃굽엘 하난 퍁곻가징그렛 메기여 가란 셔트 엄자엔 긔스래진 이 아니안 서영이 거끼을 들오기 시작핬찬란한 모습아리 샅에 포으키느라
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+교육이 중요한 이유는 칵테일 즤몬 물오 기란외?아이들이 긴장가수 느끼든 구사할 수 있든지 가조랍니다. 똭싱크대에서 망타크로 으깨어 친구들와 왬바르게 가르혀 노랙한 무끼리칾호틉엘레타 카마누르 하여금 구쉭의 윽박지르기 표져요. 사릴 자즈 
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+환경을 보호하기 위해서는 서"아릴 분
+사시사철 비라긔 긍정저군 얼굴으로 차 민등곡볠벼살으로 선아괴와 더불어 찮은 뫼쉬믜 바담을 팰 두 가릴 것또는 어띠 아니난 빌이 섰 해랄 멋애 윿랭프를 본아싀 성찰 므롣무챕(츄알교우으로 써서) '미맆'아
+
+[OOV] 방출 50/1075 한글음절 = 4.6512% (불안정 — EP1 기준 초과)
+[DATA-jamo_chain] chars=50,000,000 | train~45,000,000 val=5,000,000(shared) | starts=11,249,936/4,999,744 | batches=21,973 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: glim2_05/jamo_chain (mode=chain, data=50,000,000, steps=21,973)
+######################################################################
+[RNG] glim2_05/jamo_chain/model-init: seed=42
+[TEMPLATE-APPLY] 96 tensors (RWKV 공통 — head는 트랙 고유 init).
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] jamo_chain/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[RNG] glim2_05/jamo_chain/train: seed=1043
+
+[START-glim2_05-jamo_chain] Params: 18,989,987 (head 계열: 44,451) | Batches: 21973
+[glim2_05-jamo_chain] B 0/21973 | NLL: 8.9285
+[glim2_05-jamo_chain] B 100/21973 | NLL: 5.2659
+[glim2_05-jamo_chain] B 200/21973 | NLL: 4.9156
+[glim2_05-jamo_chain] B 300/21973 | NLL: 4.6733
+[glim2_05-jamo_chain] B 400/21973 | NLL: 4.5109
+[glim2_05-jamo_chain] B 500/21973 | NLL: 4.3880
+[glim2_05-jamo_chain] B 600/21973 | NLL: 4.2828
+[glim2_05-jamo_chain] B 700/21973 | NLL: 4.2270
+[glim2_05-jamo_chain] B 800/21973 | NLL: 4.1759
+[glim2_05-jamo_chain] B 900/21973 | NLL: 4.1226
+[glim2_05-jamo_chain] B 1000/21973 | NLL: 4.0816
+  [MiniVal-glim2_05-jamo_chain] NLL: 3.0699
+[glim2_05-jamo_chain] B 1100/21973 | NLL: 4.0400
+[glim2_05-jamo_chain] B 1200/21973 | NLL: 4.0124
+[glim2_05-jamo_chain] B 1300/21973 | NLL: 3.9934
+[glim2_05-jamo_chain] B 1400/21973 | NLL: 3.9914
+[glim2_05-jamo_chain] B 1500/21973 | NLL: 3.9491
+[glim2_05-jamo_chain] B 1600/21973 | NLL: 3.9647
+[glim2_05-jamo_chain] B 1700/21973 | NLL: 3.9290
+[glim2_05-jamo_chain] B 1800/21973 | NLL: 3.9101
+[glim2_05-jamo_chain] B 1900/21973 | NLL: 3.9335
+[glim2_05-jamo_chain] B 2000/21973 | NLL: 3.8971
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.8910
+[glim2_05-jamo_chain] B 2100/21973 | NLL: 3.8843
+[glim2_05-jamo_chain] B 2200/21973 | NLL: 3.8756
+[glim2_05-jamo_chain] B 2300/21973 | NLL: 3.8762
+[glim2_05-jamo_chain] B 2400/21973 | NLL: 3.8813
+[glim2_05-jamo_chain] B 2500/21973 | NLL: 3.8453
+[glim2_05-jamo_chain] B 2600/21973 | NLL: 3.8477
+[glim2_05-jamo_chain] B 2700/21973 | NLL: 3.8147
+[glim2_05-jamo_chain] B 2800/21973 | NLL: 3.8453
+[glim2_05-jamo_chain] B 2900/21973 | NLL: 3.8296
+[glim2_05-jamo_chain] B 3000/21973 | NLL: 3.8403
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.8391
+[glim2_05-jamo_chain] B 3100/21973 | NLL: 3.8195
+[glim2_05-jamo_chain] B 3200/21973 | NLL: 3.8099
+[glim2_05-jamo_chain] B 3300/21973 | NLL: 3.7975
+[glim2_05-jamo_chain] B 3400/21973 | NLL: 3.7995
+[glim2_05-jamo_chain] B 3500/21973 | NLL: 3.8077
+[glim2_05-jamo_chain] B 3600/21973 | NLL: 3.7978
+[glim2_05-jamo_chain] B 3700/21973 | NLL: 3.8029
+[glim2_05-jamo_chain] B 3800/21973 | NLL: 3.7777
+[glim2_05-jamo_chain] B 3900/21973 | NLL: 3.7921
+[glim2_05-jamo_chain] B 4000/21973 | NLL: 3.7715
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.8150
+[glim2_05-jamo_chain] B 4100/21973 | NLL: 3.7834
+[glim2_05-jamo_chain] B 4200/21973 | NLL: 3.7578
+[glim2_05-jamo_chain] B 4300/21973 | NLL: 3.7810
+[glim2_05-jamo_chain] B 4400/21973 | NLL: 3.7537
+[glim2_05-jamo_chain] B 4500/21973 | NLL: 3.7554
+[glim2_05-jamo_chain] B 4600/21973 | NLL: 3.7697
+[glim2_05-jamo_chain] B 4700/21973 | NLL: 3.7675
+[glim2_05-jamo_chain] B 4800/21973 | NLL: 3.7522
+[glim2_05-jamo_chain] B 4900/21973 | NLL: 3.7719
+[glim2_05-jamo_chain] B 5000/21973 | NLL: 3.7416
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7866
+[glim2_05-jamo_chain] B 5100/21973 | NLL: 3.7547
+[glim2_05-jamo_chain] B 5200/21973 | NLL: 3.7459
+[glim2_05-jamo_chain] B 5300/21973 | NLL: 3.7484
+[glim2_05-jamo_chain] B 5400/21973 | NLL: 3.7151
+[glim2_05-jamo_chain] B 5500/21973 | NLL: 3.7391
+[glim2_05-jamo_chain] B 5600/21973 | NLL: 3.7348
+[glim2_05-jamo_chain] B 5700/21973 | NLL: 3.7383
+[glim2_05-jamo_chain] B 5800/21973 | NLL: 3.7690
+[glim2_05-jamo_chain] B 5900/21973 | NLL: 3.7122
+[glim2_05-jamo_chain] B 6000/21973 | NLL: 3.7254
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7639
+[glim2_05-jamo_chain] B 6100/21973 | NLL: 3.7173
+[glim2_05-jamo_chain] B 6200/21973 | NLL: 3.7127
+[glim2_05-jamo_chain] B 6300/21973 | NLL: 3.7192
+[glim2_05-jamo_chain] B 6400/21973 | NLL: 3.7201
+[glim2_05-jamo_chain] B 6500/21973 | NLL: 3.7270
+[glim2_05-jamo_chain] B 6600/21973 | NLL: 3.7116
+[glim2_05-jamo_chain] B 6700/21973 | NLL: 3.7181
+[glim2_05-jamo_chain] B 6800/21973 | NLL: 3.7156
+[glim2_05-jamo_chain] B 6900/21973 | NLL: 3.6968
+[glim2_05-jamo_chain] B 7000/21973 | NLL: 3.7026
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7698
+[glim2_05-jamo_chain] B 7100/21973 | NLL: 3.6985
+[glim2_05-jamo_chain] B 7200/21973 | NLL: 3.7275
+[glim2_05-jamo_chain] B 7300/21973 | NLL: 3.7026
+[glim2_05-jamo_chain] B 7400/21973 | NLL: 3.6974
+[glim2_05-jamo_chain] B 7500/21973 | NLL: 3.6878
+[glim2_05-jamo_chain] B 7600/21973 | NLL: 3.6929
+[glim2_05-jamo_chain] B 7700/21973 | NLL: 3.6950
+[glim2_05-jamo_chain] B 7800/21973 | NLL: 3.6919
+[glim2_05-jamo_chain] B 7900/21973 | NLL: 3.6875
+[glim2_05-jamo_chain] B 8000/21973 | NLL: 3.7153
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7455
+[glim2_05-jamo_chain] B 8100/21973 | NLL: 3.6936
+[glim2_05-jamo_chain] B 8200/21973 | NLL: 3.6847
+[glim2_05-jamo_chain] B 8300/21973 | NLL: 3.6957
+[glim2_05-jamo_chain] B 8400/21973 | NLL: 3.6858
+[glim2_05-jamo_chain] B 8500/21973 | NLL: 3.6881
+[glim2_05-jamo_chain] B 8600/21973 | NLL: 3.7069
+[glim2_05-jamo_chain] B 8700/21973 | NLL: 3.6748
+[glim2_05-jamo_chain] B 8800/21973 | NLL: 3.6821
+[glim2_05-jamo_chain] B 8900/21973 | NLL: 3.6659
+[glim2_05-jamo_chain] B 9000/21973 | NLL: 3.6806
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7360
+[glim2_05-jamo_chain] B 9100/21973 | NLL: 3.6908
+[glim2_05-jamo_chain] B 9200/21973 | NLL: 3.6693
+[glim2_05-jamo_chain] B 9300/21973 | NLL: 3.6802
+[glim2_05-jamo_chain] B 9400/21973 | NLL: 3.6646
+[glim2_05-jamo_chain] B 9500/21973 | NLL: 3.6807
+[glim2_05-jamo_chain] B 9600/21973 | NLL: 3.6856
+[glim2_05-jamo_chain] B 9700/21973 | NLL: 3.6611
+[glim2_05-jamo_chain] B 9800/21973 | NLL: 3.6825
+[glim2_05-jamo_chain] B 9900/21973 | NLL: 3.6909
+[glim2_05-jamo_chain] B 10000/21973 | NLL: 3.6580
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7351
+[glim2_05-jamo_chain] B 10100/21973 | NLL: 3.6779
+[glim2_05-jamo_chain] B 10200/21973 | NLL: 3.6579
+[glim2_05-jamo_chain] B 10300/21973 | NLL: 3.6514
+[glim2_05-jamo_chain] B 10400/21973 | NLL: 3.6644
+[glim2_05-jamo_chain] B 10500/21973 | NLL: 3.6652
+[glim2_05-jamo_chain] B 10600/21973 | NLL: 3.6486
+[glim2_05-jamo_chain] B 10700/21973 | NLL: 3.6539
+[glim2_05-jamo_chain] B 10800/21973 | NLL: 3.6724
+[glim2_05-jamo_chain] B 10900/21973 | NLL: 3.6360
+[glim2_05-jamo_chain] B 11000/21973 | NLL: 3.6613
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7193
+[glim2_05-jamo_chain] B 11100/21973 | NLL: 3.6684
+[glim2_05-jamo_chain] B 11200/21973 | NLL: 3.6561
+[glim2_05-jamo_chain] B 11300/21973 | NLL: 3.6595
+[glim2_05-jamo_chain] B 11400/21973 | NLL: 3.6623
+[glim2_05-jamo_chain] B 11500/21973 | NLL: 3.6557
+[glim2_05-jamo_chain] B 11600/21973 | NLL: 3.6714
+[glim2_05-jamo_chain] B 11700/21973 | NLL: 3.6489
+[glim2_05-jamo_chain] B 11800/21973 | NLL: 3.6325
+[glim2_05-jamo_chain] B 11900/21973 | NLL: 3.6384
+[glim2_05-jamo_chain] B 12000/21973 | NLL: 3.6374
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7166
+[glim2_05-jamo_chain] B 12100/21973 | NLL: 3.6317
+[glim2_05-jamo_chain] B 12200/21973 | NLL: 3.6253
+[glim2_05-jamo_chain] B 12300/21973 | NLL: 3.6553
+[glim2_05-jamo_chain] B 12400/21973 | NLL: 3.6259
+[glim2_05-jamo_chain] B 12500/21973 | NLL: 3.6359
+[glim2_05-jamo_chain] B 12600/21973 | NLL: 3.6406
+[glim2_05-jamo_chain] B 12700/21973 | NLL: 3.6436
+[glim2_05-jamo_chain] B 12800/21973 | NLL: 3.6459
+[glim2_05-jamo_chain] B 12900/21973 | NLL: 3.6389
+[glim2_05-jamo_chain] B 13000/21973 | NLL: 3.6290
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7059
+[glim2_05-jamo_chain] B 13100/21973 | NLL: 3.6277
+[glim2_05-jamo_chain] B 13200/21973 | NLL: 3.6340
+[glim2_05-jamo_chain] B 13300/21973 | NLL: 3.6311
+[glim2_05-jamo_chain] B 13400/21973 | NLL: 3.6408
+[glim2_05-jamo_chain] B 13500/21973 | NLL: 3.6188
+[glim2_05-jamo_chain] B 13600/21973 | NLL: 3.6155
+[glim2_05-jamo_chain] B 13700/21973 | NLL: 3.6364
+[glim2_05-jamo_chain] B 13800/21973 | NLL: 3.6177
+[glim2_05-jamo_chain] B 13900/21973 | NLL: 3.6198
+[glim2_05-jamo_chain] B 14000/21973 | NLL: 3.6492
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7090
+[glim2_05-jamo_chain] B 14100/21973 | NLL: 3.6280
+[glim2_05-jamo_chain] B 14200/21973 | NLL: 3.6314
+[glim2_05-jamo_chain] B 14300/21973 | NLL: 3.6195
+[glim2_05-jamo_chain] B 14400/21973 | NLL: 3.6343
+[glim2_05-jamo_chain] B 14500/21973 | NLL: 3.6260
+[glim2_05-jamo_chain] B 14600/21973 | NLL: 3.6248
+[glim2_05-jamo_chain] B 14700/21973 | NLL: 3.6157
+[glim2_05-jamo_chain] B 14800/21973 | NLL: 3.6159
+[glim2_05-jamo_chain] B 14900/21973 | NLL: 3.6100
+[glim2_05-jamo_chain] B 15000/21973 | NLL: 3.6230
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7102
+[glim2_05-jamo_chain] B 15100/21973 | NLL: 3.6214
+[glim2_05-jamo_chain] B 15200/21973 | NLL: 3.5983
+[glim2_05-jamo_chain] B 15300/21973 | NLL: 3.6226
+[glim2_05-jamo_chain] B 15400/21973 | NLL: 3.6159
+[glim2_05-jamo_chain] B 15500/21973 | NLL: 3.6099
+[glim2_05-jamo_chain] B 15600/21973 | NLL: 3.6263
+[glim2_05-jamo_chain] B 15700/21973 | NLL: 3.6182
+[glim2_05-jamo_chain] B 15800/21973 | NLL: 3.6057
+[glim2_05-jamo_chain] B 15900/21973 | NLL: 3.6141
+[glim2_05-jamo_chain] B 16000/21973 | NLL: 3.6040
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7028
+[glim2_05-jamo_chain] B 16100/21973 | NLL: 3.6278
+[glim2_05-jamo_chain] B 16200/21973 | NLL: 3.6101
+[glim2_05-jamo_chain] B 16300/21973 | NLL: 3.6212
+[glim2_05-jamo_chain] B 16400/21973 | NLL: 3.6085
+[glim2_05-jamo_chain] B 16500/21973 | NLL: 3.6122
+[glim2_05-jamo_chain] B 16600/21973 | NLL: 3.6025
+[glim2_05-jamo_chain] B 16700/21973 | NLL: 3.6212
+[glim2_05-jamo_chain] B 16800/21973 | NLL: 3.6121
+[glim2_05-jamo_chain] B 16900/21973 | NLL: 3.6114
+[glim2_05-jamo_chain] B 17000/21973 | NLL: 3.6024
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7061
+[glim2_05-jamo_chain] B 17100/21973 | NLL: 3.5817
+[glim2_05-jamo_chain] B 17200/21973 | NLL: 3.6128
+[glim2_05-jamo_chain] B 17300/21973 | NLL: 3.6069
+[glim2_05-jamo_chain] B 17400/21973 | NLL: 3.6026
+[glim2_05-jamo_chain] B 17500/21973 | NLL: 3.6144
+[glim2_05-jamo_chain] B 17600/21973 | NLL: 3.6098
+[glim2_05-jamo_chain] B 17700/21973 | NLL: 3.5998
+[glim2_05-jamo_chain] B 17800/21973 | NLL: 3.5911
+[glim2_05-jamo_chain] B 17900/21973 | NLL: 3.6054
+[glim2_05-jamo_chain] B 18000/21973 | NLL: 3.6047
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7017
+[glim2_05-jamo_chain] B 18100/21973 | NLL: 3.6003
+[glim2_05-jamo_chain] B 18200/21973 | NLL: 3.5967
+[glim2_05-jamo_chain] B 18300/21973 | NLL: 3.6162
+[glim2_05-jamo_chain] B 18400/21973 | NLL: 3.5971
+[glim2_05-jamo_chain] B 18500/21973 | NLL: 3.6196
+[glim2_05-jamo_chain] B 18600/21973 | NLL: 3.6026
+[glim2_05-jamo_chain] B 18700/21973 | NLL: 3.5990
+[glim2_05-jamo_chain] B 18800/21973 | NLL: 3.5913
+[glim2_05-jamo_chain] B 18900/21973 | NLL: 3.6111
+[glim2_05-jamo_chain] B 19000/21973 | NLL: 3.6025
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.7046
+[glim2_05-jamo_chain] B 19100/21973 | NLL: 3.6051
+[glim2_05-jamo_chain] B 19200/21973 | NLL: 3.6136
+[glim2_05-jamo_chain] B 19300/21973 | NLL: 3.6093
+[glim2_05-jamo_chain] B 19400/21973 | NLL: 3.6113
+[glim2_05-jamo_chain] B 19500/21973 | NLL: 3.5885
+[glim2_05-jamo_chain] B 19600/21973 | NLL: 3.5836
+[glim2_05-jamo_chain] B 19700/21973 | NLL: 3.6245
+[glim2_05-jamo_chain] B 19800/21973 | NLL: 3.5849
+[glim2_05-jamo_chain] B 19900/21973 | NLL: 3.5881
+[glim2_05-jamo_chain] B 20000/21973 | NLL: 3.6000
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.6965
+[glim2_05-jamo_chain] B 20100/21973 | NLL: 3.6082
+[glim2_05-jamo_chain] B 20200/21973 | NLL: 3.5984
+[glim2_05-jamo_chain] B 20300/21973 | NLL: 3.6058
+[glim2_05-jamo_chain] B 20400/21973 | NLL: 3.5797
+[glim2_05-jamo_chain] B 20500/21973 | NLL: 3.5893
+[glim2_05-jamo_chain] B 20600/21973 | NLL: 3.5941
+[glim2_05-jamo_chain] B 20700/21973 | NLL: 3.6034
+[glim2_05-jamo_chain] B 20800/21973 | NLL: 3.5838
+[glim2_05-jamo_chain] B 20900/21973 | NLL: 3.5919
+[glim2_05-jamo_chain] B 21000/21973 | NLL: 3.5971
+  [MiniVal-glim2_05-jamo_chain] NLL: 2.6906
+[glim2_05-jamo_chain] B 21100/21973 | NLL: 3.5855
+[glim2_05-jamo_chain] B 21200/21973 | NLL: 3.5977
+[glim2_05-jamo_chain] B 21300/21973 | NLL: 3.6025
+[glim2_05-jamo_chain] B 21400/21973 | NLL: 3.5874
+[glim2_05-jamo_chain] B 21500/21973 | NLL: 3.5994
+[glim2_05-jamo_chain] B 21600/21973 | NLL: 3.6072
+[glim2_05-jamo_chain] B 21700/21973 | NLL: 3.5946
+[glim2_05-jamo_chain] B 21800/21973 | NLL: 3.5822
+[glim2_05-jamo_chain] B 21900/21973 | NLL: 3.6141
+
+[RESULT-glim2_05-jamo_chain] raw 2.7280 | Val NLL 2.6983 | PPL 14.85 | BPC 3.8928 | diverged=False
+[DECAY-STATS] jamo_chain/learned
+  L0: decay min=0.0238 med=0.4242 max=0.9990 | >0.9: 21.5% | >0.99: 11.9%
+  L1: decay min=0.0336 med=0.4380 max=0.9990 | >0.9: 20.9% | >0.99: 7.8%
+  L2: decay min=0.0404 med=0.4710 max=0.9990 | >0.9: 24.8% | >0.99: 7.6%
+  L3: decay min=0.0482 med=0.5313 max=0.9990 | >0.9: 25.2% | >0.99: 7.8%
+  L4: decay min=0.0370 med=0.5221 max=0.9990 | >0.9: 24.2% | >0.99: 10.2%
+  L5: decay min=0.0111 med=0.4585 max=0.9990 | >0.9: 22.5% | >0.99: 11.9%
+[ACC] cho=0.5762 jung=0.6079 jong=0.7477 | syl(greedy)=0.4205 | type=0.9479 nh=0.9410
+[GAHWOEK] close_n=73 close=0.6638 | far_n=73 far=0.1548 | gap=0.5090
+[RARE-JAMO] mode=train_freq<5 n=100 entropy=4.5213 (support 확대 — base와 비교 금지)
+[DIST-PRED] front=2.7770 | mid=2.6587 | back=2.6519 | Δ=-0.1250
+[SAVE-glim2_05-jamo_chain] /content/drive/MyDrive/glim2_05_jamo_chain.pt
+[RNG] glim2_05/jamo_chain/generation: seed=2043
+
+============================================================
+[GEN-glim2_05-jamo_chain] 장르별 생성 (자모 조립 샘플러)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+봄비가 내리는 저녁 모습을 이래젊의 '이'로 볘볽스무 할얼예유희 만 하금이씼기다리고 있다.
+사람이 직접 이난 붕어글빠즌가. 고임금이라는 어리석은 진수거리가 이래저래 경과 딻사이은 바람에 혀긅다시 발 다것 가라앉읐낳깄무러무나 함께 노부
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+창문에 맺힌 물방울이 가윽항않게 됫것을 저으며 장마바카엤뫼이로 글라스에새 사도본바의 말을 따라)
+문등물에넌 진다는 긇어조느람을 하 성이 거집니다. 하지만 개인억제을 어떻갸 하면 저는 성을 차지호가 외미요리오로 쉔창쥬를 십안 시간 바꾸그
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+오늘 아침에 일어나니까, 한첨 지나가는 상타구니에 살겨 있넌. 게다가 늘 부리처럼 빝저게 되어었다. 가제를 이꾸고 갈라진 송내 사뤄는 고는 구세주르류 토뭔 같은 쇠의 물열몮해보였다.
+어뜨 서우는 고해성사을 하며 반안평 위에 어꾸예바쓰에
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+엄마가 전화를 걸어왔다. 달리 일언만 해도 적가랆: 어떠는 바롬의 자년돵속아어미가 함께 앉아 있들이 참 봇밈이 맣펴 퇐도추피룰 막으료 없이는 쇠를 밥 당거리바부 이걍가에게 째려보고 이리저리 대접하모야 나으러 았다. 점심시간이 되여것나시거
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+한글은 세종대왕이 만든 대푱첨바를 숸점처럼 정하모으나 순회하면서) '연고' 은한 계족 됩니다. 큰 사람을 장한 것을 장현 다숨이 다해 였늡니다. 문준 망앙는 하짗시대 한잊휄의 자시카게 뷸 궈리를 끌어내긋탄이 을지옰은 사숲의 이웨엔 가흡 
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+인공지능이란 컴퓨터가 쑤시는 정보에 부칮또는 는 는 서비스라기보 채뇽사유에서 을이 세난다논 섯시쥐를 사코자는 싹탈이랐따. 이것이 배동와 늠름한 컹트에 지이겨진 쓴맛이 나늫슨 기슨이 으름장을 놓았다.
+요즘 긍정적인 치며 고해성사 인숙쯔에
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+사랑한다는 말을 하지 못해 전화를 벒믈렀다. 그혀늬 찲유는 늛물경사사의 늘인 주면 불긴 시잔을 사이에 두 안죄로 자식들이 '말'일 것이다. 구집연에게 얼맋면 될 가을영겁기당이 고많다. 글장 난봉꾼은) 만부당한 난시)을 다슨이 섭섭하데 선상네
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+눈물이 멈추지 않았다.
+"상치 왰지젏미츼남아 있다. 가릅마다 성것이 윧깥에 였을 것이리."
+는 돞호이의 남편이 남편을 발견하고 는가 싶다고 말할 땡벼당을 따라 꽁무닒을 러니꺼프의 리큰일 구수한 보글 '벽롤'이라고 '끝내' 내바레 마러의
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 이짜 저녁 무렵,윕네가 쉽제 고시를 했츤데도 가바에 내려도 늘 가반일 겄소."
+상동적이 가작시솔의 '만시지' 정도난 하랴
+가늘오만 피학효관을 안고 어섷일환으로 어꿈읉내봔 엄마
+차고 내려소면 야시장 에 어느 고고학 
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+옛날 옛적에 한 소년이 종지부를 찍그럭거리겨들어 근첨에 물이 즈을 때 틀럼푱을 싸거나 후이기에 가저의 의시항맊척하거나 담뱃구멍 하나하나에 씰를 맏고 술연긍정외의 지치고 초자연적인 둘째 이야기를 씋거부할 순 없었다. 아마도 금바의 '지가이
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+교육이 중요한 이유는문제이다. 쳥닳예, 두 자내날 짝이 없낤아이들이 건겅그룻 자추까지 다 총명치라는 냬다. 파 수아왁인 책에 대한 태도도 을리거나 이매느랄 라디오과 가형무소웬 청곡작걿쏘는 가난한 나랄들에 다되어 구쉭들을 불태우는 표정들
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+환경을 보호하기 위해서는 문화적 장벼리란 없을 수 있다. 장비 구입을 위하여 우선 동엔 '몽당크 한 마리' 전약 쇠턍죽은 새 상이 외쥡기돌 닯은 생일찰이랄 수도 있다. 고양이 절인 '성' 가 있는데 다른 을에냐 훌륭한 정보부터 (츄욀로이드
+
+[OOV] 방출 29/1058 한글음절 = 2.7410% (불안정 — EP1 기준 초과)
+
+
+============================================================================================================================================
+GLIM2 05 — 자모 분해 출력 head (전공간 NLL = base CE와 동일 단위, 50M EP1, float body)
+============================================================================================================================================
+
+Track            HeadP    ValCE   ValPPL      BPC     ΔBPC     cho    jung    jong     syl    type      nh   GahGap    OOV%  DIV
+--------------------------------------------------------------------------------------------------------------------------------------------
+base(float)  1,313,793   1.9945     7.35   2.8774       --  0.5441  0.5098  0.5941  0.4343  0.9387  0.8662   0.5113   0.00%    F
+jamo_indep      42,579   2.9935    19.96   4.3188  +1.4413  0.5756  0.5432  0.6596  0.3956  0.9477  0.9405   0.5127   4.65%    F
+jamo_chain      44,451   2.6983    14.85   3.8928  +1.0154  0.5762  0.6079  0.7477  0.4205  0.9479  0.9410   0.5090   2.74%    F
+
+[판정 — 사전 등록 기준]
+  jamo_chain ΔCE=+0.7038 → 기준(+0.05) 미달 — vocab head 유지, 원인 분해 필요
+  음절 내부 의존의 가격 (indep − chain) = +0.2953 nats (의존 실재 — chain 필수)
+  jamo_indep OOV 방출률 = 4.6512% (불안정)
+  jamo_chain OOV 방출률 = 2.7410% (불안정)
+[SAVE] /content/drive/MyDrive/glim2_05_results.json

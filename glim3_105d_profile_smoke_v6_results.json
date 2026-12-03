@@ -1,0 +1,5727 @@
+{
+  "code_version": "GLIM3_105D_CSC64_SUBWORD_CONTEXT_RELATION_KEY_LOCAL",
+  "objective": "Test whether deterministic two-character atoms with adjacent exact-word corpus contexts form one-word 64-bit relation keys that transfer to root-disjoint event/query paraphrases.",
+  "experiment_card": {
+    "question": "Can subwords that lived in similar corpus neighborhoods connect unseen root-disjoint relation phrases?",
+    "invariant": "Same 25M 104F train region; deterministic reversible exact identities; train/dev plus audit_holdout split, with a separately locked fresh_sealed_105D split; no external model, BP, float inference, V^2 table, vocabulary scan, or output-logit injection.",
+    "branch": "Three-pass bounded two-character atom graph, shrinked integer qPPMI, CSC64 context hash accumulation, support-IDF phrase composition and dynamically rebuilt two-sided train-LOFO integer threshold.",
+    "control": "32 atom-context edge-endpoint rewirings and 32 atom-key membership derangements per five hash seeds, each with its own train-only LOFO threshold; exact-word, form and frequency anchors.",
+    "metrics": "Coverage, lexical and root-disjoint BA, family bootstrap, semantic-near negatives, matched-control p95 gaps, packed parity, leakage and bytes.",
+    "gate": "The exact registered 105D dev gates; profile runs never issue a research verdict.",
+    "claim_boundary": "A pass is a dev CSC64 MATCH result only. It does not establish free generation, unsupervised general meaning, joint SLOT/address recovery, full packed 101, or world-best compiled latency."
+  },
+  "source": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_file_bytes": 1172781295,
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "train_region_chars": 999977,
+    "train_region_sha256": "35459b29e05a771f4f1939564c468685be4cbe929affcef2e6850233aa21e8fc",
+    "code_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105D_CSC64_SUBWORD_CONTEXT_RELATION_KEY_LOCAL.py",
+    "code_sha256": "c9274c3b6663e758a91089db5ea27c9a53deaeeea3307a0765e1e06c3f1d3f44",
+    "experiment_card_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105D_실험카드.md",
+    "experiment_card_sha256": "d85bad6f756ff3eb679f46e42dcc46889cd0f570b08b62e0683e0f2403e2c5c3",
+    "bound_dev_pass_artifact": null,
+    "reused_104a": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_104A_EXACT_WORD_SEQUENCE_GRAPH_LOCAL.py",
+    "reused_104c": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_104C_DEBIASED_BINARY_CONTEXT_LOCAL.py",
+    "reused_105b_relations": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105B_FROZEN_RELATION_SIGNAL_PROBE_LADDER_LOCAL.py",
+    "external_model": null,
+    "external_embedding": null,
+    "external_dictionary": null,
+    "morphological_analyzer": null
+  },
+  "configuration": {
+    "seed": 1054101,
+    "hash_seeds": [
+      1054111
+    ],
+    "train_chars": 1000000,
+    "profile": true,
+    "profile_chars": 1000000,
+    "maximum_profile_chars": 5000000,
+    "max_atoms": 65535,
+    "top_k_per_direction": 16,
+    "minimum_atom_support": 4,
+    "maximum_atoms_per_word": 8,
+    "maximum_phrase_words": 6,
+    "maximum_phrase_lookups": 48,
+    "context_control_repeats": 2,
+    "atom_control_repeats": 2,
+    "bootstrap_samples": 200,
+    "exact_registered_configuration": false,
+    "registered_configuration_audit": {
+      "profile_exempt_from_full_configuration_gate": true,
+      "expected": {
+        "train_chars": 25000000,
+        "hash_seed_count": 5,
+        "context_controls": 32,
+        "atom_controls": 32,
+        "bootstrap_samples": 2000,
+        "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf"
+      },
+      "actual": {
+        "train_chars": 25000000,
+        "hash_seed_count": 5,
+        "context_controls": 32,
+        "atom_controls": 32,
+        "bootstrap_samples": 2000,
+        "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf"
+      },
+      "exact_registered_configuration": true,
+      "eligible_for_registered_research_verdict": false
+    },
+    "sealed_enabled": false,
+    "sealed_review_token_required": true,
+    "dev_pass_artifact_required_for_sealed": true,
+    "existing_105B_sealed_role": "AUDIT_HOLDOUT_ONLY_NOT_FINAL_SEALED_EVIDENCE",
+    "fresh_sealed_105D_corpus_coverage_key_score_locked_until_review": true,
+    "threshold": "24 dynamic two-sided F-minus-heldout balanced folds; upper integer median",
+    "threshold_sweep_on_dev": false
+  },
+  "verification": {
+    "upstream_relation_dataset": {
+      "train_relation_families": 24,
+      "dev_relation_families": 8,
+      "sealed_relation_families": 12,
+      "at_least_24_train_families": true,
+      "family_predicate_query_disjoint": true,
+      "four_way_entity_disjoint": true,
+      "role_balance": [
+        192,
+        192
+      ],
+      "match_balance": [
+        384,
+        384
+      ],
+      "role_balance_by_style": {
+        "lexical": [
+          96,
+          96
+        ],
+        "paraphrase": [
+          96,
+          96
+        ]
+      },
+      "match_balance_by_style": {
+        "lexical": [
+          192,
+          192
+        ],
+        "paraphrase": [
+          192,
+          192
+        ]
+      },
+      "no_derangement_changed_fraction": 1.0,
+      "semantic_near_negatives": 0,
+      "event_only_conditional_bayes_ceiling": 0.5,
+      "query_only_conditional_bayes_ceiling": 0.5,
+      "duplicate_prompt_conflicting_labels": 0,
+      "root_disjoint_paraphrase_failures": 0,
+      "fresh_sealed_locked": true
+    },
+    "fresh_sealed_105D_static": {
+      "families": 12,
+      "entities": 20,
+      "name_overlap": 0,
+      "predicate_overlap": 0,
+      "query_overlap": 0,
+      "entity_overlap": 0,
+      "corpus_coverage_key_score_touched": false
+    },
+    "ordinary_atom_example": [
+      "평가",
+      "가했",
+      "했다"
+    ],
+    "singleton_boundary_tag": "S",
+    "long_word_atom_count": 8,
+    "long_word_boundary_atoms": [
+      "가나",
+      "파하"
+    ],
+    "word_local_duplicate_atoms_removed": true,
+    "higher_threshold_tie_rule": 65,
+    "synthetic_three_pass_graph": {
+      "pass1_words": 48,
+      "pass1_boundaries": 16,
+      "exact_word_types": 9,
+      "raw_atom_types": 17,
+      "support_eligible_atom_types": 17,
+      "selected_atom_types": 17,
+      "atom_cap_applied": false,
+      "total_atom_occurrences": 96,
+      "exact_word_anchor_types": 1,
+      "pass2_adjacent_transitions": 32,
+      "pass2_atom_context_updates": 128,
+      "pass2_exact_word_context_updates": 0,
+      "pass2_atom_candidate_edges": 31,
+      "pass2_exact_word_candidate_edges": 0,
+      "pass3_adjacent_transitions": 32,
+      "pass3_atom_context_update_N": 128,
+      "pass3_exact_word_context_update_N": 0,
+      "ppmi_row_total_source": "exact atom update count across both direction lanes",
+      "ppmi_column_identity": "(direction, exact context word address)",
+      "atom_positive_qppmi_edges": 31,
+      "exact_word_positive_qppmi_edges": 0,
+      "atom_valid_count": 2,
+      "exact_word_valid_count": 0,
+      "atom_packed_graph_payload_bytes_id32_count16_weight4_direction2": 248,
+      "atom_graph_payload_under_16_mib": true,
+      "pass1_seconds": 0.0010843999916687608,
+      "pass2_seconds": 0.00011129997437819839,
+      "pass3_seconds": 0.0003114999854005873,
+      "three_pass_elapsed_seconds": 0.0015263999812304974,
+      "passes": 3,
+      "sequence_complexity": "O(tokens * 8)",
+      "vocabulary_pair_matrix": false,
+      "global_pair_scan": false
+    },
+    "synthetic_hash_audit": {
+      "hash_seed": 1054111,
+      "hashed_context_identities": 10,
+      "context_hash_collisions": 0,
+      "valid_seed": true
+    },
+    "synthetic_key_audit": {
+      "hash_seed": 1054111,
+      "atom_unit_key_mismatches": 0,
+      "exact_word_unit_key_mismatches": 0,
+      "base_feature_valid_atoms": 2,
+      "seed_accumulator_l1_valid_atoms": 2,
+      "zero_l1_invalidated_atoms": 0,
+      "atom_key_one_fraction": 0.515625,
+      "atom_key_binary_entropy": 0.9992954443621549,
+      "atom_key_unique_rate": 0.5
+    },
+    "synthetic_phrase_key_parity": true,
+    "synthetic_edge_rewiring_audit": {
+      "seed": 1754101,
+      "stratum_definition": "(direction, exact qPPMI)",
+      "strata": 5,
+      "singleton_strata": 1,
+      "edge_slots": 31,
+      "theoretical_max_changed_edge_fraction": 0.5161290322580645,
+      "changed_edge_endpoint_fraction": 0.5161290322580645,
+      "nonself_at_least_99pct": false,
+      "duplicate_atom_direction_context_edges": 0,
+      "global_stratified_endpoint_multiset_preserved": true,
+      "global_context_endpoint_degree_preserved": true,
+      "context_frequency_and_length_marginals_preserved_by_endpoint_identity": true,
+      "atom_row_feature_count_preserved": true,
+      "atom_row_qppmi_multiset_preserved": true,
+      "qppmi_recomputed": false,
+      "duplicate_repair_swaps": 0,
+      "duplicate_repair_passes": 0,
+      "whole_control_attempts": 1,
+      "full_graph_assignment_audited_before_compaction": true,
+      "retained_evaluation_atom_rows": 2,
+      "retained_evaluation_endpoints": 16,
+      "valid_rewire": false
+    },
+    "synthetic_rewired_key_audit": {
+      "evaluated_rewired_atom_keys": 2,
+      "rewired_unit_key_mismatches": 0
+    },
+    "synthetic_atom_control_audit": {
+      "seed": 1854101,
+      "strata": 1,
+      "singleton_strata": 0,
+      "valid_atom_nonself_fraction": 1.0,
+      "nonself_at_least_99pct": true,
+      "global_injective_bijection": true,
+      "length_support_feature_strata_preserved": true,
+      "original_phrase_support_idf_carried_through_mapping": true,
+      "valid_coverage_preserved_by_valid_only_bijection": true,
+      "valid_control": true
+    },
+    "direct_relation_row_plan": {
+      "canonical_train_rows": 192,
+      "lofo_folds": 24,
+      "shared_row_plan_sha256": "11fb0aaf52c045abd248146e92fb456668cebb48538512e59a31f209d411ce11",
+      "all_heldout_absent_from_both_endpoints": true,
+      "all_folds_23_positive_23_negative_per_stratum": true,
+      "actual_row_balance_all_pass": true
+    },
+    "valid_atom_rule": "support>=4 and qPPMI_features>=4 and seed_accumulator_L1>0",
+    "valid_phrase_minimum_atoms": 2,
+    "registered_full_configuration_self_test": true
+  },
+  "relation_row_plan": {
+    "construction": "direct exact-balanced canonical rows plus dynamically rebuilt two-sided LOFO rows over F\\{heldout}",
+    "train_family_order": [
+      "praise",
+      "help",
+      "invite",
+      "rescue",
+      "hire",
+      "recommend",
+      "protect",
+      "teach",
+      "advise",
+      "support",
+      "appoint",
+      "forgive",
+      "blame",
+      "arrest",
+      "criticize",
+      "introduce",
+      "notify",
+      "persuade",
+      "deceive",
+      "attack",
+      "track",
+      "respect",
+      "encourage",
+      "examine"
+    ],
+    "canonical": {
+      "train": {
+        "rows": 192,
+        "sha256": "72e70fa21ffb58c857dd03be10b69432403769ce1b621f6e7af75ea2532dd2a5"
+      },
+      "dev": {
+        "rows": 64,
+        "sha256": "b5e41ad747a88f83d1ab9124504662e9e075f572c04436774a00731908e3bae2"
+      },
+      "semantic_near_dev": {
+        "rows": 32,
+        "sha256": "0ee25863da522f878716cff01b41107c7089af5a0c789bd079474a7071fd63fe"
+      }
+    },
+    "lofo_folds": {
+      "praise": {
+        "heldout_family": "praise",
+        "remaining_family_order": [
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 11
+        },
+        "negative_permutation_sha256": "8d43f1b7c9b30c42c3fd35382e9dc8a06896de875e187f56ee60954a5ac17e82",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "help": {
+        "heldout_family": "help",
+        "remaining_family_order": [
+          "praise",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 8,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "859ff0c8d482b2af47e3498de636439927c45fd4b7ef8f3f4c4c21d9fe73db03",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "invite": {
+        "heldout_family": "invite",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 8,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "7c7b976689d8689a08f866e9052da68365a1ec914f73540fdcbe8392c194feaa",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "rescue": {
+        "heldout_family": "rescue",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 8,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "37a33a908447acde5844775dc140dc82a7a754d7a30f1c2cdde550eb3e89525d",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "hire": {
+        "heldout_family": "hire",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 8,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "b3339d44b9803364364f4850607d70566eb8b9fc9ca71cb3a5f76fba8d8892d6",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "recommend": {
+        "heldout_family": "recommend",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 8,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "dd3a4e9a13ddcb9f7bb326c849c0de8627e4cb424c6a7b52980b46e43fb74975",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "protect": {
+        "heldout_family": "protect",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 6,
+          "active/paraphrase": 8,
+          "receive/lexical": 9,
+          "receive/paraphrase": 11
+        },
+        "negative_permutation_sha256": "ac100eb9feeb4fd96863e3c38c0f9f50569d095227b3909de219a3a911a48bf1",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "teach": {
+        "heldout_family": "teach",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 6,
+          "active/paraphrase": 8,
+          "receive/lexical": 9,
+          "receive/paraphrase": 11
+        },
+        "negative_permutation_sha256": "0ad499b92ebc6956a1faea1be66dbe7bbaebce0ef4d97c5cdaa8818388d45bc8",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "advise": {
+        "heldout_family": "advise",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 6,
+          "active/paraphrase": 8,
+          "receive/lexical": 9,
+          "receive/paraphrase": 11
+        },
+        "negative_permutation_sha256": "14b33b876ac296a966abdf50a5004cb02b97fec3ebaa9b8a108c441c277562a2",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "support": {
+        "heldout_family": "support",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 6,
+          "active/paraphrase": 8,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "00e355b37dc7787ff1bd7f7ab67cc76fbd9fa001171cfab924d08d641616ecff",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "appoint": {
+        "heldout_family": "appoint",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "845574a11784910be293a6cb4623eefa00f99ae9a04793c433fa1472cc6902ec",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "forgive": {
+        "heldout_family": "forgive",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "aba830e5b836cdd976d7b6824d4f52112d990bf2a15df835ad488f74f3714fd2",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "blame": {
+        "heldout_family": "blame",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 2,
+          "active/paraphrase": 4,
+          "receive/lexical": 6,
+          "receive/paraphrase": 7
+        },
+        "negative_permutation_sha256": "34401fd2b029a631ea0ba0de59f0a633132fcab866783f9d024baf510314713c",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "arrest": {
+        "heldout_family": "arrest",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 2,
+          "active/paraphrase": 4,
+          "receive/lexical": 7,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "9ae65dfba0d92c00fb848ad3c45478ac6e3b5e97d974005131b486e506dcd718",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "criticize": {
+        "heldout_family": "criticize",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 2,
+          "active/paraphrase": 4,
+          "receive/lexical": 7,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "c23d3da85a4b4194baefc70d3c8bd371c5bb8c9f10c81f5a61bc882f0c852973",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "introduce": {
+        "heldout_family": "introduce",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 7,
+          "active/paraphrase": 9,
+          "receive/lexical": 10,
+          "receive/paraphrase": 13
+        },
+        "negative_permutation_sha256": "78b4c6ae7c7aa8d4e138e78e7e003792cb436526863e2e74089c9e65b37ff64f",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "notify": {
+        "heldout_family": "notify",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 7,
+          "active/paraphrase": 9,
+          "receive/lexical": 10,
+          "receive/paraphrase": 13
+        },
+        "negative_permutation_sha256": "f8929f065a05d027bcde104a9e5e1440ac350ded095302bba0bfa2a9c8c57a82",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "persuade": {
+        "heldout_family": "persuade",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 1,
+          "active/paraphrase": 7,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "a86034b199eb647bb2864db95532ecbdac9ee56ee841109f36019f98121b5590",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "deceive": {
+        "heldout_family": "deceive",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "attack",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 1,
+          "active/paraphrase": 7,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "a977d5bf1b55e6f03bbeb654d8ce5104f45620dc7111db5ab89bc633f388a7f7",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "attack": {
+        "heldout_family": "attack",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "track",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 7,
+          "receive/paraphrase": 9
+        },
+        "negative_permutation_sha256": "7308786b7fb55b4aaa5d8a7300f5c7bd14a7478c7b88293633b282606ca80ca0",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "track": {
+        "heldout_family": "track",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "respect",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "82082a5effd3fba03b917b6ef80493d0cd79609a2b0b83262c11e43aef457c07",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "respect": {
+        "heldout_family": "respect",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "encourage",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "25204aa88e0c43ebd8615f845a44cdd7ff7174da79a99c01ed80d28d455496dc",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "encourage": {
+        "heldout_family": "encourage",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "examine"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 10
+        },
+        "negative_permutation_sha256": "0ac35e91638699ec9979a680a33cd28dd221e4c131c3c18299819366d328dea3",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      },
+      "examine": {
+        "heldout_family": "examine",
+        "remaining_family_order": [
+          "praise",
+          "help",
+          "invite",
+          "rescue",
+          "hire",
+          "recommend",
+          "protect",
+          "teach",
+          "advise",
+          "support",
+          "appoint",
+          "forgive",
+          "blame",
+          "arrest",
+          "criticize",
+          "introduce",
+          "notify",
+          "persuade",
+          "deceive",
+          "attack",
+          "track",
+          "respect",
+          "encourage"
+        ],
+        "chosen_shift_by_voice_style": {
+          "active/lexical": 4,
+          "active/paraphrase": 6,
+          "receive/lexical": 9,
+          "receive/paraphrase": 11
+        },
+        "negative_permutation_sha256": "6995a32ecb7c5a31f11b04db863f0cc8d9b01111e9da4fca28cd26b5a1519f7c",
+        "rows": 184,
+        "label_counts": {
+          "0": 92,
+          "1": 92
+        },
+        "stratum_label_counts": {
+          "active/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "active/paraphrase": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/lexical": {
+            "0": 23,
+            "1": 23
+          },
+          "receive/paraphrase": {
+            "0": 23,
+            "1": 23
+          }
+        },
+        "heldout_absent_from_both_endpoints": true,
+        "expected_23_positive_23_negative_per_stratum": true
+      }
+    },
+    "shared_row_plan_sha256": "11fb0aaf52c045abd248146e92fb456668cebb48538512e59a31f209d411ce11"
+  },
+  "corpus_graph": {
+    "pass1_words": 241937,
+    "pass1_boundaries": 21617,
+    "exact_word_types": 68719,
+    "raw_atom_types": 32429,
+    "support_eligible_atom_types": 13870,
+    "selected_atom_types": 13870,
+    "atom_cap_applied": false,
+    "total_atom_occurrences": 500988,
+    "exact_word_anchor_types": 4492,
+    "pass2_adjacent_transitions": 221048,
+    "pass2_atom_context_updates": 861144,
+    "pass2_exact_word_context_updates": 144038,
+    "pass2_atom_candidate_edges": 269617,
+    "pass2_exact_word_candidate_edges": 66217,
+    "pass3_adjacent_transitions": 221048,
+    "pass3_atom_context_update_N": 861144,
+    "pass3_exact_word_context_update_N": 144038,
+    "ppmi_row_total_source": "exact atom update count across both direction lanes",
+    "ppmi_column_identity": "(direction, exact context word address)",
+    "atom_positive_qppmi_edges": 27983,
+    "exact_word_positive_qppmi_edges": 12645,
+    "atom_valid_count": 2845,
+    "exact_word_valid_count": 1106,
+    "atom_packed_graph_payload_bytes_id32_count16_weight4_direction2": 223864,
+    "atom_graph_payload_under_16_mib": true,
+    "pass1_seconds": 10.886802799999714,
+    "pass2_seconds": 2.6683061000076123,
+    "pass3_seconds": 2.314617099997122,
+    "three_pass_elapsed_seconds": 15.869801200053189,
+    "passes": 3,
+    "sequence_complexity": "O(tokens * 8)",
+    "vocabulary_pair_matrix": false,
+    "global_pair_scan": false
+  },
+  "leakage_audit": {
+    "event_paraphrase_exact_word_overlap": 0,
+    "event_paraphrase_two_char_atom_overlap": 0,
+    "overlap_rows": [
+      {
+        "split": "train",
+        "family": "praise",
+        "predicate": "칭찬했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "praise",
+        "predicate": "칭찬받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "help",
+        "predicate": "도왔다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "help",
+        "predicate": "도움받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "invite",
+        "predicate": "초대했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "invite",
+        "predicate": "초대받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "rescue",
+        "predicate": "구조했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "rescue",
+        "predicate": "구조받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "hire",
+        "predicate": "고용했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "hire",
+        "predicate": "고용되었다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "recommend",
+        "predicate": "추천했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "recommend",
+        "predicate": "추천받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "protect",
+        "predicate": "보호했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "protect",
+        "predicate": "보호받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "teach",
+        "predicate": "교육했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "teach",
+        "predicate": "교육받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "advise",
+        "predicate": "조언했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "advise",
+        "predicate": "조언받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "support",
+        "predicate": "지원했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "support",
+        "predicate": "지원받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "appoint",
+        "predicate": "임명했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "appoint",
+        "predicate": "임명되었다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "forgive",
+        "predicate": "용서했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "forgive",
+        "predicate": "용서받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "blame",
+        "predicate": "비난했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "blame",
+        "predicate": "비난받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "arrest",
+        "predicate": "체포했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "arrest",
+        "predicate": "체포되었다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "criticize",
+        "predicate": "비판했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "criticize",
+        "predicate": "비판받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "introduce",
+        "predicate": "소개했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "introduce",
+        "predicate": "소개받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "notify",
+        "predicate": "통보했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "notify",
+        "predicate": "통보받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "persuade",
+        "predicate": "설득했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "persuade",
+        "predicate": "설득당했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "deceive",
+        "predicate": "속였다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "deceive",
+        "predicate": "속았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "attack",
+        "predicate": "공격했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "attack",
+        "predicate": "공격받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "track",
+        "predicate": "추적했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "track",
+        "predicate": "추적당했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "respect",
+        "predicate": "존경했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "respect",
+        "predicate": "존경받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "encourage",
+        "predicate": "격려했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "encourage",
+        "predicate": "격려받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "examine",
+        "predicate": "검사했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "train",
+        "family": "examine",
+        "predicate": "검사받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "evaluate",
+        "predicate": "평가했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "evaluate",
+        "predicate": "평가받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "supervise",
+        "predicate": "감독했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "supervise",
+        "predicate": "감독받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "interview",
+        "predicate": "면접했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "interview",
+        "predicate": "면접받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "counsel",
+        "predicate": "상담했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "counsel",
+        "predicate": "상담받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "train",
+        "predicate": "훈련했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "train",
+        "predicate": "훈련받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "treat",
+        "predicate": "치료했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "treat",
+        "predicate": "치료받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "guide",
+        "predicate": "안내했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "guide",
+        "predicate": "안내받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "guard",
+        "predicate": "경호했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "dev",
+        "family": "guard",
+        "predicate": "경호받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "congratulate",
+        "predicate": "축하했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "congratulate",
+        "predicate": "축하받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "comfort",
+        "predicate": "위로했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "comfort",
+        "predicate": "위로받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "discriminate",
+        "predicate": "차별했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "discriminate",
+        "predicate": "차별받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "nurse",
+        "predicate": "간호했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "nurse",
+        "predicate": "간호받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "diagnose",
+        "predicate": "진단했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "diagnose",
+        "predicate": "진단받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "authorize",
+        "predicate": "승인했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "authorize",
+        "predicate": "승인받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "question",
+        "predicate": "질문했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "question",
+        "predicate": "질문받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "welcome",
+        "predicate": "환영했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "welcome",
+        "predicate": "환영받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "apologize",
+        "predicate": "사과했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "apologize",
+        "predicate": "사과받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "request",
+        "predicate": "부탁했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "request",
+        "predicate": "부탁받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "propose",
+        "predicate": "제안했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "propose",
+        "predicate": "제안받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "trust",
+        "predicate": "신뢰했다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      },
+      {
+        "split": "audit_holdout",
+        "family": "trust",
+        "predicate": "신뢰받았다",
+        "exact_word_overlap": 0,
+        "two_char_atom_overlap": 0
+      }
+    ],
+    "entity_voice_style_match_no_balance_exact": true,
+    "train_dev_audit_holdout_family_query_entity_overlap": 0,
+    "split_pairwise_exact_overlap": {
+      "train__dev": {
+        "total": 0,
+        "names": [],
+        "predicates": [],
+        "queries": [],
+        "entities": []
+      },
+      "train__audit_holdout": {
+        "total": 0,
+        "names": [],
+        "predicates": [],
+        "queries": [],
+        "entities": []
+      },
+      "dev__audit_holdout": {
+        "total": 0,
+        "names": [],
+        "predicates": [],
+        "queries": [],
+        "entities": []
+      }
+    },
+    "synthetic_full_statement_exact_corpus_duplicates": 0,
+    "duplicate_full_statement_examples": [],
+    "positive_root_disjoint_paraphrase_event_query_same_sentence_cooccurrences": 0,
+    "positive_root_disjoint_paraphrase_event_query_same_sentence_examples": [],
+    "positive_same_root_lexical_event_query_same_sentence_cooccurrences_report_only": 1,
+    "positive_same_root_lexical_event_query_same_sentence_examples_report_only": [
+      [
+        "소개했다",
+        "소개한"
+      ]
+    ],
+    "natural_query_phrase_corpus_hits": {
+      "train": {
+        "hits": 7,
+        "total": 48,
+        "examples": [
+          "고용한",
+          "권한",
+          "살펴본",
+          "소개한",
+          "체포한",
+          "초대한",
+          "칭찬한"
+        ]
+      },
+      "dev": {
+        "hits": 2,
+        "total": 16,
+        "examples": [
+          "면접한",
+          "평가한"
+        ]
+      },
+      "audit_holdout": {
+        "hits": 2,
+        "total": 24,
+        "examples": [
+          "부탁한",
+          "제안한"
+        ]
+      }
+    },
+    "query_template_atom_input": 0,
+    "corpus_contains_unsupervised_individual_words_allowed": true,
+    "empirical_balance": {
+      "train": {
+        "actual_relation_rows": 192,
+        "label_counts": {
+          "0": 96,
+          "1": 96
+        },
+        "label_count_exact": true,
+        "exact_one_positive_and_negative_per_family_voice_style": true,
+        "event_phrase_marginal_exact": true,
+        "query_phrase_marginal_exact": true,
+        "voice_style_marginal_exact": true,
+        "family_marginal_exact": true,
+        "query_family_marginal_exact": true,
+        "event_atom_count_support_marginal_exact": true,
+        "query_atom_count_support_marginal_exact": true,
+        "event_voice_style_atom_support_marginal_exact": true,
+        "query_voice_style_atom_support_marginal_exact": true,
+        "negative_query_mapping_bijective_per_voice_style": true,
+        "negative_self_pairs": 0,
+        "negative_semantic_near_pairs": 0,
+        "event_only_empirical_bayes_ceiling": 0.5,
+        "query_only_empirical_bayes_ceiling": 0.5,
+        "conflicting_duplicate_prompts": 0,
+        "negative_query_family_maps": {
+          "active/lexical": {
+            "praise": "hire",
+            "help": "recommend",
+            "invite": "protect",
+            "rescue": "teach",
+            "hire": "advise",
+            "recommend": "support",
+            "protect": "appoint",
+            "teach": "forgive",
+            "advise": "blame",
+            "support": "arrest",
+            "appoint": "criticize",
+            "forgive": "introduce",
+            "blame": "notify",
+            "arrest": "persuade",
+            "criticize": "deceive",
+            "introduce": "attack",
+            "notify": "track",
+            "persuade": "respect",
+            "deceive": "encourage",
+            "attack": "examine",
+            "track": "praise",
+            "respect": "help",
+            "encourage": "invite",
+            "examine": "rescue"
+          },
+          "active/paraphrase": {
+            "praise": "protect",
+            "help": "teach",
+            "invite": "advise",
+            "rescue": "support",
+            "hire": "appoint",
+            "recommend": "forgive",
+            "protect": "blame",
+            "teach": "arrest",
+            "advise": "criticize",
+            "support": "introduce",
+            "appoint": "notify",
+            "forgive": "persuade",
+            "blame": "deceive",
+            "arrest": "attack",
+            "criticize": "track",
+            "introduce": "respect",
+            "notify": "encourage",
+            "persuade": "examine",
+            "deceive": "praise",
+            "attack": "help",
+            "track": "invite",
+            "respect": "rescue",
+            "encourage": "hire",
+            "examine": "recommend"
+          },
+          "receive/lexical": {
+            "praise": "support",
+            "help": "appoint",
+            "invite": "forgive",
+            "rescue": "blame",
+            "hire": "arrest",
+            "recommend": "criticize",
+            "protect": "introduce",
+            "teach": "notify",
+            "advise": "persuade",
+            "support": "deceive",
+            "appoint": "attack",
+            "forgive": "track",
+            "blame": "respect",
+            "arrest": "encourage",
+            "criticize": "examine",
+            "introduce": "praise",
+            "notify": "help",
+            "persuade": "invite",
+            "deceive": "rescue",
+            "attack": "hire",
+            "track": "recommend",
+            "respect": "protect",
+            "encourage": "teach",
+            "examine": "advise"
+          },
+          "receive/paraphrase": {
+            "praise": "appoint",
+            "help": "forgive",
+            "invite": "blame",
+            "rescue": "arrest",
+            "hire": "criticize",
+            "recommend": "introduce",
+            "protect": "notify",
+            "teach": "persuade",
+            "advise": "deceive",
+            "support": "attack",
+            "appoint": "track",
+            "forgive": "respect",
+            "blame": "encourage",
+            "arrest": "examine",
+            "criticize": "praise",
+            "introduce": "help",
+            "notify": "invite",
+            "persuade": "rescue",
+            "deceive": "hire",
+            "attack": "recommend",
+            "track": "protect",
+            "respect": "teach",
+            "encourage": "advise",
+            "examine": "support"
+          }
+        },
+        "all_registered_balance_invariants_pass": true
+      },
+      "dev": {
+        "actual_relation_rows": 64,
+        "label_counts": {
+          "0": 32,
+          "1": 32
+        },
+        "label_count_exact": true,
+        "exact_one_positive_and_negative_per_family_voice_style": true,
+        "event_phrase_marginal_exact": true,
+        "query_phrase_marginal_exact": true,
+        "voice_style_marginal_exact": true,
+        "family_marginal_exact": true,
+        "query_family_marginal_exact": true,
+        "event_atom_count_support_marginal_exact": true,
+        "query_atom_count_support_marginal_exact": true,
+        "event_voice_style_atom_support_marginal_exact": true,
+        "query_voice_style_atom_support_marginal_exact": true,
+        "negative_query_mapping_bijective_per_voice_style": true,
+        "negative_self_pairs": 0,
+        "negative_semantic_near_pairs": 0,
+        "event_only_empirical_bayes_ceiling": 0.5,
+        "query_only_empirical_bayes_ceiling": 0.5,
+        "conflicting_duplicate_prompts": 0,
+        "negative_query_family_maps": {
+          "active/lexical": {
+            "evaluate": "train",
+            "supervise": "treat",
+            "interview": "guide",
+            "counsel": "guard",
+            "train": "evaluate",
+            "treat": "supervise",
+            "guide": "interview",
+            "guard": "counsel"
+          },
+          "active/paraphrase": {
+            "evaluate": "train",
+            "supervise": "treat",
+            "interview": "guide",
+            "counsel": "guard",
+            "train": "evaluate",
+            "treat": "supervise",
+            "guide": "interview",
+            "guard": "counsel"
+          },
+          "receive/lexical": {
+            "evaluate": "train",
+            "supervise": "treat",
+            "interview": "guide",
+            "counsel": "guard",
+            "train": "evaluate",
+            "treat": "supervise",
+            "guide": "interview",
+            "guard": "counsel"
+          },
+          "receive/paraphrase": {
+            "evaluate": "train",
+            "supervise": "treat",
+            "interview": "guide",
+            "counsel": "guard",
+            "train": "evaluate",
+            "treat": "supervise",
+            "guide": "interview",
+            "guard": "counsel"
+          }
+        },
+        "all_registered_balance_invariants_pass": true
+      }
+    }
+  },
+  "coverage": {
+    "train": {
+      "predicate_usable_phrases": 27,
+      "predicate_total_phrases": 48,
+      "predicate_usable_fraction": 0.5625,
+      "query_usable_phrases": 9,
+      "query_total_phrases": 48,
+      "query_usable_fraction": 0.1875,
+      "evaluation_event_valid_fraction": 0.5625,
+      "evaluation_query_valid_fraction": 0.1875,
+      "evaluation_joint_valid_fraction": 0.10416666666666667,
+      "final_per_hash_seed": [
+        {
+          "hash_seed": 1054111,
+          "predicate_usable_phrases": 27,
+          "query_usable_phrases": 9,
+          "event_valid_fraction": 0.5625,
+          "query_valid_fraction": 0.1875,
+          "joint_valid_fraction": 0.10416666666666667
+        }
+      ],
+      "predicate_usable_phrases_min": 27,
+      "event_valid_fraction_min": 0.5625,
+      "query_valid_fraction_min": 0.1875,
+      "joint_valid_fraction_min": 0.10416666666666667
+    },
+    "dev": {
+      "predicate_usable_phrases": 13,
+      "predicate_total_phrases": 16,
+      "predicate_usable_fraction": 0.8125,
+      "query_usable_phrases": 4,
+      "query_total_phrases": 16,
+      "query_usable_fraction": 0.25,
+      "evaluation_event_valid_fraction": 0.8125,
+      "evaluation_query_valid_fraction": 0.25,
+      "evaluation_joint_valid_fraction": 0.1875,
+      "final_per_hash_seed": [
+        {
+          "hash_seed": 1054111,
+          "predicate_usable_phrases": 13,
+          "query_usable_phrases": 4,
+          "event_valid_fraction": 0.8125,
+          "query_valid_fraction": 0.25,
+          "joint_valid_fraction": 0.1875
+        }
+      ],
+      "predicate_usable_phrases_min": 13,
+      "event_valid_fraction_min": 0.8125,
+      "query_valid_fraction_min": 0.25,
+      "joint_valid_fraction_min": 0.1875
+    },
+    "audit_holdout": {
+      "predicate_usable_phrases": 17,
+      "predicate_total_phrases": 24,
+      "predicate_usable_fraction": 0.7083333333333334,
+      "query_usable_phrases": 7,
+      "query_total_phrases": 24,
+      "query_usable_fraction": 0.2916666666666667
+    },
+    "semantic_near_dev": {
+      "evaluation_event_valid_fraction": 0.8125,
+      "evaluation_query_valid_fraction": 0.25,
+      "evaluation_joint_valid_fraction": 0.1875
+    }
+  },
+  "exact_identity_audit": {
+    "exact_phrase_addresses": 128,
+    "exact_phrase_address_collisions": 0,
+    "exact_phrase_address_payload_bytes": 4520,
+    "exact_entity_addresses": 80,
+    "exact_entity_address_collisions": 0,
+    "exact_entity_address_payload_bytes": 1360,
+    "similarity_key_replaces_exact_identity": false
+  },
+  "context_hash_audits": [
+    {
+      "hash_seed": 1054111,
+      "hashed_context_identities": 9957,
+      "context_hash_collisions": 0,
+      "valid_seed": true
+    }
+  ],
+  "unit_key_audits": [
+    {
+      "hash_seed": 1054111,
+      "atom_unit_key_mismatches": 0,
+      "exact_word_unit_key_mismatches": 0,
+      "base_feature_valid_atoms": 2845,
+      "seed_accumulator_l1_valid_atoms": 2845,
+      "zero_l1_invalidated_atoms": 0,
+      "atom_key_one_fraction": 0.5032732864674868,
+      "atom_key_binary_entropy": 0.9999690845432765,
+      "atom_key_unique_rate": 0.9884007029876977
+    }
+  ],
+  "rewired_control_unit_key_audits": [
+    {
+      "hash_seed": 1054111,
+      "repeat": 0,
+      "evaluated_rewired_atom_keys": 57,
+      "rewired_unit_key_mismatches": 0
+    },
+    {
+      "hash_seed": 1054111,
+      "repeat": 1,
+      "evaluated_rewired_atom_keys": 57,
+      "rewired_unit_key_mismatches": 0
+    }
+  ],
+  "candidate": {
+    "seeds": [
+      {
+        "hash_seed": 1054111,
+        "threshold": {
+          "family_thresholds": {
+            "praise": 30,
+            "help": 38,
+            "invite": 38,
+            "rescue": 38,
+            "hire": 38,
+            "recommend": 30,
+            "protect": 38,
+            "teach": 33,
+            "advise": 33,
+            "support": 38,
+            "appoint": 38,
+            "forgive": 38,
+            "blame": 32,
+            "arrest": 33,
+            "criticize": 33,
+            "introduce": 30,
+            "notify": 36,
+            "persuade": 31,
+            "deceive": 33,
+            "attack": 38,
+            "track": 33,
+            "respect": 33,
+            "encourage": 33,
+            "examine": 31
+          },
+          "family_order": [
+            "praise",
+            "help",
+            "invite",
+            "rescue",
+            "hire",
+            "recommend",
+            "protect",
+            "teach",
+            "advise",
+            "support",
+            "appoint",
+            "forgive",
+            "blame",
+            "arrest",
+            "criticize",
+            "introduce",
+            "notify",
+            "persuade",
+            "deceive",
+            "attack",
+            "track",
+            "respect",
+            "encourage",
+            "examine"
+          ],
+          "sealed_integer_median_threshold": 33,
+          "train_lofo_balanced_accuracy": 0.5052083333333334,
+          "train_lofo_family_accuracy": {
+            "praise": 0.625,
+            "help": 0.625,
+            "invite": 0.5,
+            "rescue": 0.5,
+            "hire": 0.5,
+            "recommend": 0.375,
+            "protect": 0.5,
+            "teach": 0.5,
+            "advise": 0.5,
+            "support": 0.5,
+            "appoint": 0.5,
+            "forgive": 0.5,
+            "blame": 0.5,
+            "arrest": 0.5,
+            "criticize": 0.375,
+            "introduce": 0.5,
+            "notify": 0.5,
+            "persuade": 0.75,
+            "deceive": 0.5,
+            "attack": 0.5,
+            "track": 0.5,
+            "respect": 0.5,
+            "encourage": 0.5,
+            "examine": 0.375
+          },
+          "two_sided_dynamic_fold_rebuild": true,
+          "fold_audits": {
+            "praise": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "36411093f90d3fa66da8af37e26e512a724311486d48eea8925152e69436a0f9",
+              "threshold": 30
+            },
+            "help": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "4d0a4acd59e6cb1a2b4b0a0e274fa24b53bbe3a0d683b9cb2675dba586c27ee9",
+              "threshold": 38
+            },
+            "invite": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "66c3945558d0f96a71717a2a93719fcdaf538f9bddddfd65542681c21de190f8",
+              "threshold": 38
+            },
+            "rescue": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "94dcf47fb78b59639db012065bae558879a8d111fe60f99f49aeb5c9c6c437de",
+              "threshold": 38
+            },
+            "hire": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "aeaba31c7d41c05228785cd9532a357430507d150b1235c5b2af13e61fa804d9",
+              "threshold": 38
+            },
+            "recommend": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c65bda22bb7b53354cbc1e06a75dd6cc5a29a5e98b120ac9215b0be7464dda58",
+              "threshold": 30
+            },
+            "protect": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "2d9ab87ec8f37fb95f9648008b8d1fdd8d196c7f229d3d0d10a3d02a29f6dbde",
+              "threshold": 38
+            },
+            "teach": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "f55df074f64886626db897bbd3d12e1e04b6dc00a5a31882f52fda9f178488ea",
+              "threshold": 33
+            },
+            "advise": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c3cff28f37312e0ace993c92b22b6365be58ef1bb20f43c1c0db27231c979048",
+              "threshold": 33
+            },
+            "support": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "bdd0bf9623769d7035c1abe17ead341864d99644786ab4cf6c85b01b7f73cd15",
+              "threshold": 38
+            },
+            "appoint": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c414ec72e1b921dfaf1b4a229f95b62a977646ab79005310037eda8ebd3c1bfb",
+              "threshold": 38
+            },
+            "forgive": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "0d1cef06daefda5e0f3537115808b93c9d56d8854331f201076b1a00ec742c49",
+              "threshold": 38
+            },
+            "blame": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "7a032702c59b225aa6067a382741a5b1c24aa0682daba552587bc221df7cf668",
+              "threshold": 32
+            },
+            "arrest": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "3da6522a66f03cb4aeee8347d551644a9623778284ee69529ab30a6374b5f4ba",
+              "threshold": 33
+            },
+            "criticize": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "4b971f29b20c42d9bb758c9df7b2cce14bf72ad095b2e86eab53d81e68d92c70",
+              "threshold": 33
+            },
+            "introduce": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "2aa136ca2595a1c5e2c77640b1ea407291a6eb9a1bbab02b8e198695f78e3c13",
+              "threshold": 30
+            },
+            "notify": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "aa478fcc4e8135710bd583bc371b130ec0c83a4a302a996440c89336fb0dd6eb",
+              "threshold": 36
+            },
+            "persuade": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "765ca1f7f7255475f81dcb6753cbe6318ec58b951d045abf76c709494bcad2cb",
+              "threshold": 31
+            },
+            "deceive": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "b23c522af8646ee1549aa9abf7448ccd74495c35ba55c2b20b519d3565c8b9a4",
+              "threshold": 33
+            },
+            "attack": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "fd0f31ce35820fefa143446253db37e88b50789b4e1cd168ce214e69bf3a9f84",
+              "threshold": 38
+            },
+            "track": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "f5f81e664b62d9297feca94ffeaced682339fd0883cc030d42f61cd7ccf20a4e",
+              "threshold": 33
+            },
+            "respect": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "50e3fa1ef82fdca60f4fe73cabd01fd49ced76dc0ba95f5000b41cf0603a4a53",
+              "threshold": 33
+            },
+            "encourage": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c090a4854f464f680280bc93d344c8bbd9da9f4dfe79a1722dc051753695831c",
+              "threshold": 33
+            },
+            "examine": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c3e5595a40b349ac671a4c68d749912e4f90f7ba478ea3db740e85b859852d54",
+              "threshold": 31
+            }
+          },
+          "train_lofo_phrase_key_mismatches": 0,
+          "train_lofo_xnor_score_mismatches": 0,
+          "train_lofo_action_mismatches": 0
+        },
+        "splits": {
+          "train": {
+            "rows": 192,
+            "threshold": 33,
+            "balanced_accuracy": 0.515625,
+            "family_accuracy": {
+              "advise": 0.5,
+              "appoint": 0.5,
+              "arrest": 0.5,
+              "attack": 0.5,
+              "blame": 0.5,
+              "criticize": 0.375,
+              "deceive": 0.5,
+              "encourage": 0.5,
+              "examine": 0.375,
+              "forgive": 0.5,
+              "help": 0.625,
+              "hire": 0.5,
+              "introduce": 0.5,
+              "invite": 0.5,
+              "notify": 0.5,
+              "persuade": 0.75,
+              "praise": 0.625,
+              "protect": 0.625,
+              "recommend": 0.5,
+              "rescue": 0.375,
+              "respect": 0.5,
+              "support": 0.625,
+              "teach": 0.5,
+              "track": 0.5
+            },
+            "family_style_accuracy": {
+              "lexical": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "paraphrase": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.25,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.25,
+                "forgive": 0.5,
+                "help": 0.75,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 1.0,
+                "praise": 0.75,
+                "protect": 0.75,
+                "recommend": 0.5,
+                "rescue": 0.25,
+                "respect": 0.5,
+                "support": 0.75,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            },
+            "style_accuracy": {
+              "lexical": 0.5,
+              "paraphrase": 0.53125
+            },
+            "row_packed_coverage": 1.0,
+            "valid_opportunity_coverage": 0.10416666666666667,
+            "positive_valid_coverage": 0.10416666666666667,
+            "negative_valid_coverage": 0.10416666666666667,
+            "positive_score_mean": 34.8125,
+            "negative_score_mean": 33.145833333333336,
+            "phrase_key_mismatches": 0,
+            "xnor_score_mismatches": 0,
+            "match_action_mismatches": 0
+          },
+          "dev": {
+            "rows": 64,
+            "threshold": 33,
+            "balanced_accuracy": 0.5,
+            "family_accuracy": {
+              "counsel": 0.75,
+              "evaluate": 0.5,
+              "guard": 0.375,
+              "guide": 0.375,
+              "interview": 0.625,
+              "supervise": 0.625,
+              "train": 0.5,
+              "treat": 0.25
+            },
+            "family_style_accuracy": {
+              "lexical": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "paraphrase": {
+                "counsel": 1.0,
+                "evaluate": 0.5,
+                "guard": 0.25,
+                "guide": 0.25,
+                "interview": 0.75,
+                "supervise": 0.75,
+                "train": 0.5,
+                "treat": 0.0
+              }
+            },
+            "style_accuracy": {
+              "lexical": 0.5,
+              "paraphrase": 0.5
+            },
+            "row_packed_coverage": 1.0,
+            "valid_opportunity_coverage": 0.1875,
+            "positive_valid_coverage": 0.1875,
+            "negative_valid_coverage": 0.1875,
+            "positive_score_mean": 38.5625,
+            "negative_score_mean": 33.5,
+            "phrase_key_mismatches": 0,
+            "xnor_score_mismatches": 0,
+            "match_action_mismatches": 0
+          },
+          "semantic_near_dev": {
+            "rows": 32,
+            "threshold": 33,
+            "balanced_accuracy": 0.625,
+            "family_accuracy": {
+              "counsel": 1.0,
+              "evaluate": 0.5,
+              "guard": 0.5,
+              "guide": 0.5,
+              "interview": 0.75,
+              "supervise": 0.75,
+              "train": 0.5,
+              "treat": 0.5
+            },
+            "family_style_accuracy": {
+              "paraphrase": {
+                "counsel": 1.0,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.75,
+                "supervise": 0.75,
+                "train": 0.5,
+                "treat": 0.5
+              }
+            },
+            "style_accuracy": {
+              "paraphrase": 0.625
+            },
+            "row_packed_coverage": 1.0,
+            "valid_opportunity_coverage": 0.1875,
+            "positive_valid_coverage": 0.375,
+            "negative_valid_coverage": 0.0,
+            "positive_score_mean": 34.375,
+            "negative_score_mean": 30.0,
+            "phrase_key_mismatches": 0,
+            "xnor_score_mismatches": 0,
+            "match_action_mismatches": 0
+          }
+        },
+        "coverage_signatures": {
+          "train": "29e06be6cdb98b1cd3b8ccbe123519b41f84d84081916994cc392f9d1b4e2f52",
+          "dev": "d46a1add2b38a482846e2ebb3c3540d5d90c92b70eb2f68eaef167db6682b18b",
+          "semantic_near_dev": "70c1255390c0e72c287595e2f1cf6d0c317d2176584350f58d734e4ba9d7f5ac"
+        },
+        "phrase_key_statistics": {
+          "phrases": 128,
+          "valid_phrases": 53,
+          "bit_one_fraction": 0.47759433962264153,
+          "binary_entropy": 0.9985510097194163,
+          "unique_rate": 0.5660377358490566
+        },
+        "phrase_validity": {
+          "가르친": false,
+          "감독받았다": true,
+          "감독한": false,
+          "감독했다": false,
+          "검사받았다": true,
+          "검사한": false,
+          "검사했다": false,
+          "격려받았다": true,
+          "격려한": false,
+          "격려했다": false,
+          "경호받았다": true,
+          "경호한": false,
+          "경호했다": false,
+          "곁을 지킨": false,
+          "고민을 들어 준": true,
+          "고용되었다": true,
+          "고용한": false,
+          "고용했다": false,
+          "곤경에서 거든": true,
+          "공격받았다": true,
+          "공격한": false,
+          "공격했다": false,
+          "관리를 맡은": true,
+          "교육받았다": true,
+          "교육한": false,
+          "교육했다": true,
+          "구조받았다": true,
+          "구조한": false,
+          "구조했다": true,
+          "구해 낸": false,
+          "권한": false,
+          "기만한": true,
+          "길을 알려 준": true,
+          "나무란": false,
+          "도왔다": false,
+          "도운": false,
+          "도움받았다": true,
+          "도움을 보탠": true,
+          "뒤를 쫓은": false,
+          "마음을 돌린": true,
+          "먼저 덮친": false,
+          "면접받았다": true,
+          "면접한": false,
+          "면접했다": false,
+          "문제점을 지적한": true,
+          "병을 고친": false,
+          "보호받았다": true,
+          "보호한": false,
+          "보호했다": true,
+          "붙잡은": false,
+          "비난받았다": true,
+          "비난한": false,
+          "비난했다": false,
+          "비판받았다": true,
+          "비판한": false,
+          "비판했다": false,
+          "살펴본": false,
+          "상담받았다": true,
+          "상담한": false,
+          "상담했다": true,
+          "설득당했다": true,
+          "설득한": false,
+          "설득했다": true,
+          "소개받았다": true,
+          "소개한": false,
+          "소개했다": false,
+          "소식을 알린": false,
+          "속았다": false,
+          "속였다": false,
+          "속인": false,
+          "안내받았다": true,
+          "안내한": false,
+          "안내했다": true,
+          "알려 준": true,
+          "연습을 시킨": false,
+          "용기를 준": true,
+          "용서받았다": true,
+          "용서한": false,
+          "용서했다": false,
+          "우러러본": false,
+          "임명되었다": true,
+          "임명한": false,
+          "임명했다": false,
+          "잘못을 봐준": false,
+          "점수를 매긴": false,
+          "조언받았다": true,
+          "조언한": false,
+          "조언했다": true,
+          "존경받았다": true,
+          "존경한": false,
+          "존경했다": false,
+          "좋은 점을 말해 준": true,
+          "지원받았다": true,
+          "지원한": false,
+          "지원했다": false,
+          "지켜 준": true,
+          "직책을 맡긴": false,
+          "질문을 던진": true,
+          "채용한": false,
+          "체포되었다": true,
+          "체포한": false,
+          "체포했다": false,
+          "초대받았다": true,
+          "초대한": false,
+          "초대했다": false,
+          "초청한": false,
+          "추적당했다": false,
+          "추적한": false,
+          "추적했다": false,
+          "추천받았다": true,
+          "추천한": false,
+          "추천했다": false,
+          "충고한": false,
+          "치료받았다": true,
+          "치료한": false,
+          "치료했다": true,
+          "칭찬받았다": true,
+          "칭찬한": false,
+          "칭찬했다": false,
+          "통보받았다": true,
+          "통보한": false,
+          "통보했다": false,
+          "평가받았다": true,
+          "평가한": false,
+          "평가했다": true,
+          "훈련받았다": true,
+          "훈련한": false,
+          "훈련했다": true
+        }
+      }
+    ],
+    "dev_paraphrase": {
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "seed_balanced_accuracy": [
+        0.5
+      ],
+      "family_accuracy": {
+        "counsel": 1.0,
+        "evaluate": 0.5,
+        "guard": 0.25,
+        "guide": 0.25,
+        "interview": 0.75,
+        "supervise": 0.75,
+        "train": 0.5,
+        "treat": 0.0
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "mean": 0.5,
+        "ci95_low": 0.28125,
+        "ci95_high": 0.75,
+        "samples": 200
+      }
+    },
+    "dev_lexical": {
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "seed_balanced_accuracy": [
+        0.5
+      ],
+      "family_accuracy": {
+        "counsel": 0.5,
+        "evaluate": 0.5,
+        "guard": 0.5,
+        "guide": 0.5,
+        "interview": 0.5,
+        "supervise": 0.5,
+        "train": 0.5,
+        "treat": 0.5
+      },
+      "family_bootstrap": {
+        "families": 8,
+        "mean": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "samples": 200
+      }
+    },
+    "semantic_near_negative_ba_mean": 0.625,
+    "semantic_near_negative_seed_ba": [
+      0.625
+    ],
+    "train_lofo_ba_mean": 0.5052083333333334
+  },
+  "matched_context_controls": {
+    "kind": "atom_context_edge_rewiring",
+    "runs": 2,
+    "repeats": 2,
+    "hash_seeds_per_repeat": 1,
+    "aggregation_order": "family -> five-seed mean -> 32-repeat p95(method=higher)",
+    "repeat_seed_mean_dev_paraphrase_ba": [
+      0.46875,
+      0.46875
+    ],
+    "dev_paraphrase_ba_mean": 0.46875,
+    "dev_paraphrase_ba_p95": 0.46875,
+    "family_accuracy_mean": {
+      "counsel": 0.75,
+      "evaluate": 0.5,
+      "guard": 0.25,
+      "guide": 0.625,
+      "interview": 0.375,
+      "supervise": 0.75,
+      "train": 0.5,
+      "treat": 0.0
+    },
+    "coverage_identical": true,
+    "candidate_dynamic_lofo_plan_signatures": [
+      "7c0779d27cfda3059b41d06bae26015810c49b02a0d7acaafa07c102ba68648f"
+    ],
+    "control_dynamic_lofo_plan_signatures": [
+      "7c0779d27cfda3059b41d06bae26015810c49b02a0d7acaafa07c102ba68648f"
+    ],
+    "all_controls_share_candidate_dynamic_lofo_plan": true,
+    "mapping_audits": [
+      {
+        "hash_seed": 1054111,
+        "repeat": 0,
+        "seed": 1154101,
+        "stratum_definition": "(direction, exact qPPMI)",
+        "strata": 30,
+        "singleton_strata": 0,
+        "edge_slots": 27983,
+        "theoretical_max_changed_edge_fraction": 1.0,
+        "changed_edge_endpoint_fraction": 1.0,
+        "nonself_at_least_99pct": true,
+        "duplicate_atom_direction_context_edges": 0,
+        "global_stratified_endpoint_multiset_preserved": true,
+        "global_context_endpoint_degree_preserved": true,
+        "context_frequency_and_length_marginals_preserved_by_endpoint_identity": true,
+        "atom_row_feature_count_preserved": true,
+        "atom_row_qppmi_multiset_preserved": true,
+        "qppmi_recomputed": false,
+        "duplicate_repair_swaps": 139,
+        "duplicate_repair_passes": 1,
+        "whole_control_attempts": 1,
+        "full_graph_assignment_audited_before_compaction": true,
+        "retained_evaluation_atom_rows": 57,
+        "retained_evaluation_endpoints": 384,
+        "valid_rewire": true
+      },
+      {
+        "hash_seed": 1054111,
+        "repeat": 1,
+        "seed": 1154102,
+        "stratum_definition": "(direction, exact qPPMI)",
+        "strata": 30,
+        "singleton_strata": 0,
+        "edge_slots": 27983,
+        "theoretical_max_changed_edge_fraction": 1.0,
+        "changed_edge_endpoint_fraction": 1.0,
+        "nonself_at_least_99pct": true,
+        "duplicate_atom_direction_context_edges": 0,
+        "global_stratified_endpoint_multiset_preserved": true,
+        "global_context_endpoint_degree_preserved": true,
+        "context_frequency_and_length_marginals_preserved_by_endpoint_identity": true,
+        "atom_row_feature_count_preserved": true,
+        "atom_row_qppmi_multiset_preserved": true,
+        "qppmi_recomputed": false,
+        "duplicate_repair_swaps": 136,
+        "duplicate_repair_passes": 1,
+        "whole_control_attempts": 1,
+        "full_graph_assignment_audited_before_compaction": true,
+        "retained_evaluation_atom_rows": 57,
+        "retained_evaluation_endpoints": 384,
+        "valid_rewire": true
+      }
+    ],
+    "all_nonself_at_least_99pct": true,
+    "all_controls_valid": true,
+    "candidate_minus_control_p95_family_bootstrap": {
+      "samples": 200,
+      "mean": 0.015625,
+      "ci95_low": -0.15703124999999998,
+      "ci95_high": 0.15625
+    }
+  },
+  "matched_atom_controls": {
+    "kind": "atom_membership_permutation",
+    "runs": 2,
+    "repeats": 2,
+    "hash_seeds_per_repeat": 1,
+    "aggregation_order": "family -> five-seed mean -> 32-repeat p95(method=higher)",
+    "repeat_seed_mean_dev_paraphrase_ba": [
+      0.4375,
+      0.4375
+    ],
+    "dev_paraphrase_ba_mean": 0.4375,
+    "dev_paraphrase_ba_p95": 0.4375,
+    "family_accuracy_mean": {
+      "counsel": 0.75,
+      "evaluate": 0.5,
+      "guard": 0.375,
+      "guide": 0.125,
+      "interview": 0.5,
+      "supervise": 0.625,
+      "train": 0.5,
+      "treat": 0.125
+    },
+    "coverage_identical": true,
+    "candidate_dynamic_lofo_plan_signatures": [
+      "7c0779d27cfda3059b41d06bae26015810c49b02a0d7acaafa07c102ba68648f"
+    ],
+    "control_dynamic_lofo_plan_signatures": [
+      "7c0779d27cfda3059b41d06bae26015810c49b02a0d7acaafa07c102ba68648f"
+    ],
+    "all_controls_share_candidate_dynamic_lofo_plan": true,
+    "mapping_audits": [
+      {
+        "hash_seed": 1054111,
+        "repeat": 0,
+        "seed": 1254101,
+        "strata": 58,
+        "singleton_strata": 13,
+        "valid_atom_nonself_fraction": 0.9954305799648506,
+        "nonself_at_least_99pct": true,
+        "global_injective_bijection": true,
+        "length_support_feature_strata_preserved": true,
+        "original_phrase_support_idf_carried_through_mapping": true,
+        "valid_coverage_preserved_by_valid_only_bijection": true,
+        "valid_control": true
+      },
+      {
+        "hash_seed": 1054111,
+        "repeat": 1,
+        "seed": 1254102,
+        "strata": 58,
+        "singleton_strata": 13,
+        "valid_atom_nonself_fraction": 0.9954305799648506,
+        "nonself_at_least_99pct": true,
+        "global_injective_bijection": true,
+        "length_support_feature_strata_preserved": true,
+        "original_phrase_support_idf_carried_through_mapping": true,
+        "valid_coverage_preserved_by_valid_only_bijection": true,
+        "valid_control": true
+      }
+    ],
+    "all_nonself_at_least_99pct": true,
+    "all_controls_valid": true,
+    "candidate_minus_control_p95_family_bootstrap": {
+      "samples": 200,
+      "mean": 0.04203125,
+      "ci95_low": -0.06328124999999998,
+      "ci95_high": 0.15625
+    }
+  },
+  "anchors": {
+    "exact_word_only": [
+      {
+        "hash_seed": 1054111,
+        "threshold": {
+          "family_thresholds": {
+            "praise": 65,
+            "help": 65,
+            "invite": 65,
+            "rescue": 65,
+            "hire": 65,
+            "recommend": 65,
+            "protect": 65,
+            "teach": 65,
+            "advise": 65,
+            "support": 65,
+            "appoint": 65,
+            "forgive": 65,
+            "blame": 65,
+            "arrest": 65,
+            "criticize": 65,
+            "introduce": 65,
+            "notify": 65,
+            "persuade": 65,
+            "deceive": 65,
+            "attack": 65,
+            "track": 65,
+            "respect": 65,
+            "encourage": 65,
+            "examine": 65
+          },
+          "family_order": [
+            "praise",
+            "help",
+            "invite",
+            "rescue",
+            "hire",
+            "recommend",
+            "protect",
+            "teach",
+            "advise",
+            "support",
+            "appoint",
+            "forgive",
+            "blame",
+            "arrest",
+            "criticize",
+            "introduce",
+            "notify",
+            "persuade",
+            "deceive",
+            "attack",
+            "track",
+            "respect",
+            "encourage",
+            "examine"
+          ],
+          "sealed_integer_median_threshold": 65,
+          "train_lofo_balanced_accuracy": 0.5,
+          "train_lofo_family_accuracy": {
+            "praise": 0.5,
+            "help": 0.5,
+            "invite": 0.5,
+            "rescue": 0.5,
+            "hire": 0.5,
+            "recommend": 0.5,
+            "protect": 0.5,
+            "teach": 0.5,
+            "advise": 0.5,
+            "support": 0.5,
+            "appoint": 0.5,
+            "forgive": 0.5,
+            "blame": 0.5,
+            "arrest": 0.5,
+            "criticize": 0.5,
+            "introduce": 0.5,
+            "notify": 0.5,
+            "persuade": 0.5,
+            "deceive": 0.5,
+            "attack": 0.5,
+            "track": 0.5,
+            "respect": 0.5,
+            "encourage": 0.5,
+            "examine": 0.5
+          },
+          "two_sided_dynamic_fold_rebuild": true,
+          "fold_audits": {
+            "praise": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "36411093f90d3fa66da8af37e26e512a724311486d48eea8925152e69436a0f9",
+              "threshold": 65
+            },
+            "help": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "4d0a4acd59e6cb1a2b4b0a0e274fa24b53bbe3a0d683b9cb2675dba586c27ee9",
+              "threshold": 65
+            },
+            "invite": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "66c3945558d0f96a71717a2a93719fcdaf538f9bddddfd65542681c21de190f8",
+              "threshold": 65
+            },
+            "rescue": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "94dcf47fb78b59639db012065bae558879a8d111fe60f99f49aeb5c9c6c437de",
+              "threshold": 65
+            },
+            "hire": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "aeaba31c7d41c05228785cd9532a357430507d150b1235c5b2af13e61fa804d9",
+              "threshold": 65
+            },
+            "recommend": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c65bda22bb7b53354cbc1e06a75dd6cc5a29a5e98b120ac9215b0be7464dda58",
+              "threshold": 65
+            },
+            "protect": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "2d9ab87ec8f37fb95f9648008b8d1fdd8d196c7f229d3d0d10a3d02a29f6dbde",
+              "threshold": 65
+            },
+            "teach": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "f55df074f64886626db897bbd3d12e1e04b6dc00a5a31882f52fda9f178488ea",
+              "threshold": 65
+            },
+            "advise": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c3cff28f37312e0ace993c92b22b6365be58ef1bb20f43c1c0db27231c979048",
+              "threshold": 65
+            },
+            "support": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "bdd0bf9623769d7035c1abe17ead341864d99644786ab4cf6c85b01b7f73cd15",
+              "threshold": 65
+            },
+            "appoint": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c414ec72e1b921dfaf1b4a229f95b62a977646ab79005310037eda8ebd3c1bfb",
+              "threshold": 65
+            },
+            "forgive": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "0d1cef06daefda5e0f3537115808b93c9d56d8854331f201076b1a00ec742c49",
+              "threshold": 65
+            },
+            "blame": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "7a032702c59b225aa6067a382741a5b1c24aa0682daba552587bc221df7cf668",
+              "threshold": 65
+            },
+            "arrest": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "3da6522a66f03cb4aeee8347d551644a9623778284ee69529ab30a6374b5f4ba",
+              "threshold": 65
+            },
+            "criticize": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "4b971f29b20c42d9bb758c9df7b2cce14bf72ad095b2e86eab53d81e68d92c70",
+              "threshold": 65
+            },
+            "introduce": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "2aa136ca2595a1c5e2c77640b1ea407291a6eb9a1bbab02b8e198695f78e3c13",
+              "threshold": 65
+            },
+            "notify": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "aa478fcc4e8135710bd583bc371b130ec0c83a4a302a996440c89336fb0dd6eb",
+              "threshold": 65
+            },
+            "persuade": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "765ca1f7f7255475f81dcb6753cbe6318ec58b951d045abf76c709494bcad2cb",
+              "threshold": 65
+            },
+            "deceive": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "b23c522af8646ee1549aa9abf7448ccd74495c35ba55c2b20b519d3565c8b9a4",
+              "threshold": 65
+            },
+            "attack": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "fd0f31ce35820fefa143446253db37e88b50789b4e1cd168ce214e69bf3a9f84",
+              "threshold": 65
+            },
+            "track": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "f5f81e664b62d9297feca94ffeaced682339fd0883cc030d42f61cd7ccf20a4e",
+              "threshold": 65
+            },
+            "respect": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "50e3fa1ef82fdca60f4fe73cabd01fd49ced76dc0ba95f5000b41cf0603a4a53",
+              "threshold": 65
+            },
+            "encourage": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c090a4854f464f680280bc93d344c8bbd9da9f4dfe79a1722dc051753695831c",
+              "threshold": 65
+            },
+            "examine": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c3e5595a40b349ac671a4c68d749912e4f90f7ba478ea3db740e85b859852d54",
+              "threshold": 65
+            }
+          },
+          "train_lofo_phrase_key_mismatches": 0,
+          "train_lofo_xnor_score_mismatches": 0,
+          "train_lofo_action_mismatches": 0
+        },
+        "candidate_common_threshold": {
+          "family_thresholds": {
+            "praise": 30,
+            "help": 38,
+            "invite": 38,
+            "rescue": 38,
+            "hire": 38,
+            "recommend": 30,
+            "protect": 38,
+            "teach": 33,
+            "advise": 33,
+            "support": 38,
+            "appoint": 38,
+            "forgive": 38,
+            "blame": 32,
+            "arrest": 33,
+            "criticize": 33,
+            "introduce": 30,
+            "notify": 36,
+            "persuade": 31,
+            "deceive": 33,
+            "attack": 38,
+            "track": 33,
+            "respect": 33,
+            "encourage": 33,
+            "examine": 31
+          },
+          "family_order": [
+            "praise",
+            "help",
+            "invite",
+            "rescue",
+            "hire",
+            "recommend",
+            "protect",
+            "teach",
+            "advise",
+            "support",
+            "appoint",
+            "forgive",
+            "blame",
+            "arrest",
+            "criticize",
+            "introduce",
+            "notify",
+            "persuade",
+            "deceive",
+            "attack",
+            "track",
+            "respect",
+            "encourage",
+            "examine"
+          ],
+          "sealed_integer_median_threshold": 33,
+          "train_lofo_balanced_accuracy": 0.5052083333333334,
+          "train_lofo_family_accuracy": {
+            "praise": 0.625,
+            "help": 0.625,
+            "invite": 0.5,
+            "rescue": 0.5,
+            "hire": 0.5,
+            "recommend": 0.375,
+            "protect": 0.5,
+            "teach": 0.5,
+            "advise": 0.5,
+            "support": 0.5,
+            "appoint": 0.5,
+            "forgive": 0.5,
+            "blame": 0.5,
+            "arrest": 0.5,
+            "criticize": 0.375,
+            "introduce": 0.5,
+            "notify": 0.5,
+            "persuade": 0.75,
+            "deceive": 0.5,
+            "attack": 0.5,
+            "track": 0.5,
+            "respect": 0.5,
+            "encourage": 0.5,
+            "examine": 0.375
+          },
+          "two_sided_dynamic_fold_rebuild": true,
+          "fold_audits": {
+            "praise": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "36411093f90d3fa66da8af37e26e512a724311486d48eea8925152e69436a0f9",
+              "threshold": 30
+            },
+            "help": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "4d0a4acd59e6cb1a2b4b0a0e274fa24b53bbe3a0d683b9cb2675dba586c27ee9",
+              "threshold": 38
+            },
+            "invite": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "66c3945558d0f96a71717a2a93719fcdaf538f9bddddfd65542681c21de190f8",
+              "threshold": 38
+            },
+            "rescue": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "94dcf47fb78b59639db012065bae558879a8d111fe60f99f49aeb5c9c6c437de",
+              "threshold": 38
+            },
+            "hire": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "aeaba31c7d41c05228785cd9532a357430507d150b1235c5b2af13e61fa804d9",
+              "threshold": 38
+            },
+            "recommend": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c65bda22bb7b53354cbc1e06a75dd6cc5a29a5e98b120ac9215b0be7464dda58",
+              "threshold": 30
+            },
+            "protect": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "2d9ab87ec8f37fb95f9648008b8d1fdd8d196c7f229d3d0d10a3d02a29f6dbde",
+              "threshold": 38
+            },
+            "teach": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "f55df074f64886626db897bbd3d12e1e04b6dc00a5a31882f52fda9f178488ea",
+              "threshold": 33
+            },
+            "advise": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c3cff28f37312e0ace993c92b22b6365be58ef1bb20f43c1c0db27231c979048",
+              "threshold": 33
+            },
+            "support": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "bdd0bf9623769d7035c1abe17ead341864d99644786ab4cf6c85b01b7f73cd15",
+              "threshold": 38
+            },
+            "appoint": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c414ec72e1b921dfaf1b4a229f95b62a977646ab79005310037eda8ebd3c1bfb",
+              "threshold": 38
+            },
+            "forgive": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "0d1cef06daefda5e0f3537115808b93c9d56d8854331f201076b1a00ec742c49",
+              "threshold": 38
+            },
+            "blame": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "7a032702c59b225aa6067a382741a5b1c24aa0682daba552587bc221df7cf668",
+              "threshold": 32
+            },
+            "arrest": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "3da6522a66f03cb4aeee8347d551644a9623778284ee69529ab30a6374b5f4ba",
+              "threshold": 33
+            },
+            "criticize": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "4b971f29b20c42d9bb758c9df7b2cce14bf72ad095b2e86eab53d81e68d92c70",
+              "threshold": 33
+            },
+            "introduce": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "2aa136ca2595a1c5e2c77640b1ea407291a6eb9a1bbab02b8e198695f78e3c13",
+              "threshold": 30
+            },
+            "notify": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "aa478fcc4e8135710bd583bc371b130ec0c83a4a302a996440c89336fb0dd6eb",
+              "threshold": 36
+            },
+            "persuade": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "765ca1f7f7255475f81dcb6753cbe6318ec58b951d045abf76c709494bcad2cb",
+              "threshold": 31
+            },
+            "deceive": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "b23c522af8646ee1549aa9abf7448ccd74495c35ba55c2b20b519d3565c8b9a4",
+              "threshold": 33
+            },
+            "attack": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "fd0f31ce35820fefa143446253db37e88b50789b4e1cd168ce214e69bf3a9f84",
+              "threshold": 38
+            },
+            "track": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "f5f81e664b62d9297feca94ffeaced682339fd0883cc030d42f61cd7ccf20a4e",
+              "threshold": 33
+            },
+            "respect": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "50e3fa1ef82fdca60f4fe73cabd01fd49ced76dc0ba95f5000b41cf0603a4a53",
+              "threshold": 33
+            },
+            "encourage": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c090a4854f464f680280bc93d344c8bbd9da9f4dfe79a1722dc051753695831c",
+              "threshold": 33
+            },
+            "examine": {
+              "dynamic_training_rows": 184,
+              "dynamic_training_label_counts": {
+                "0": 92,
+                "1": 92
+              },
+              "heldout_event_rows": 8,
+              "heldout_event_label_counts": {
+                "0": 4,
+                "1": 4
+              },
+              "canonical_rows_with_heldout_only_as_query_excluded": 4,
+              "heldout_absent_from_dynamic_training_endpoints": true,
+              "dynamic_row_plan_sha256": "c3e5595a40b349ac671a4c68d749912e4f90f7ba478ea3db740e85b859852d54",
+              "threshold": 31
+            }
+          },
+          "train_lofo_phrase_key_mismatches": 0,
+          "train_lofo_xnor_score_mismatches": 0,
+          "train_lofo_action_mismatches": 0
+        },
+        "splits": {
+          "train": {
+            "rows": 192,
+            "threshold": 65,
+            "balanced_accuracy": 0.5,
+            "family_accuracy": {
+              "advise": 0.5,
+              "appoint": 0.5,
+              "arrest": 0.5,
+              "attack": 0.5,
+              "blame": 0.5,
+              "criticize": 0.5,
+              "deceive": 0.5,
+              "encourage": 0.5,
+              "examine": 0.5,
+              "forgive": 0.5,
+              "help": 0.5,
+              "hire": 0.5,
+              "introduce": 0.5,
+              "invite": 0.5,
+              "notify": 0.5,
+              "persuade": 0.5,
+              "praise": 0.5,
+              "protect": 0.5,
+              "recommend": 0.5,
+              "rescue": 0.5,
+              "respect": 0.5,
+              "support": 0.5,
+              "teach": 0.5,
+              "track": 0.5
+            },
+            "family_style_accuracy": {
+              "lexical": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "paraphrase": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            },
+            "style_accuracy": {
+              "lexical": 0.5,
+              "paraphrase": 0.5
+            },
+            "row_packed_coverage": 1.0,
+            "valid_opportunity_coverage": 0.0,
+            "positive_valid_coverage": 0.0,
+            "negative_valid_coverage": 0.0,
+            "positive_score_mean": 61.375,
+            "negative_score_mean": 61.375,
+            "phrase_key_mismatches": 0,
+            "xnor_score_mismatches": 0,
+            "match_action_mismatches": 0
+          },
+          "dev": {
+            "rows": 64,
+            "threshold": 65,
+            "balanced_accuracy": 0.5,
+            "family_accuracy": {
+              "counsel": 0.5,
+              "evaluate": 0.5,
+              "guard": 0.5,
+              "guide": 0.5,
+              "interview": 0.5,
+              "supervise": 0.5,
+              "train": 0.5,
+              "treat": 0.5
+            },
+            "family_style_accuracy": {
+              "lexical": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "paraphrase": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              }
+            },
+            "style_accuracy": {
+              "lexical": 0.5,
+              "paraphrase": 0.5
+            },
+            "row_packed_coverage": 1.0,
+            "valid_opportunity_coverage": 0.0,
+            "positive_valid_coverage": 0.0,
+            "negative_valid_coverage": 0.0,
+            "positive_score_mean": 57.9375,
+            "negative_score_mean": 57.9375,
+            "phrase_key_mismatches": 0,
+            "xnor_score_mismatches": 0,
+            "match_action_mismatches": 0
+          },
+          "semantic_near_dev": {
+            "rows": 32,
+            "threshold": 65,
+            "balanced_accuracy": 0.5,
+            "family_accuracy": {
+              "counsel": 0.5,
+              "evaluate": 0.5,
+              "guard": 0.5,
+              "guide": 0.5,
+              "interview": 0.5,
+              "supervise": 0.5,
+              "train": 0.5,
+              "treat": 0.5
+            },
+            "family_style_accuracy": {
+              "paraphrase": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              }
+            },
+            "style_accuracy": {
+              "paraphrase": 0.5
+            },
+            "row_packed_coverage": 1.0,
+            "valid_opportunity_coverage": 0.0,
+            "positive_valid_coverage": 0.0,
+            "negative_valid_coverage": 0.0,
+            "positive_score_mean": 51.875,
+            "negative_score_mean": 64.0,
+            "phrase_key_mismatches": 0,
+            "xnor_score_mismatches": 0,
+            "match_action_mismatches": 0
+          }
+        },
+        "common_eligible": {
+          "rows": 0,
+          "families": 0,
+          "both_labels": false,
+          "every_dev_family_has_both_labels": false,
+          "quality_gate_applicable": false,
+          "candidate_balanced_accuracy": null,
+          "exact_word_balanced_accuracy": null
+        }
+      }
+    ],
+    "exact_word_only_dev_paraphrase_ba_mean": 0.5,
+    "exact_word_common_eligible": [
+      {
+        "rows": 0,
+        "families": 0,
+        "both_labels": false,
+        "every_dev_family_has_both_labels": false,
+        "quality_gate_applicable": false,
+        "candidate_balanced_accuracy": null,
+        "exact_word_balanced_accuracy": null
+      }
+    ],
+    "exact_word_common_quality_gate_applicable": false,
+    "candidate_minus_exact_word_common_eligible_ba": null,
+    "form_only": {
+      "train_lofo_balanced_accuracy": 0.7291666666666666,
+      "sealed_integer_median_threshold": 13,
+      "two_sided_dynamic_fold_rebuild": true,
+      "fold_audits": {
+        "praise": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "36411093f90d3fa66da8af37e26e512a724311486d48eea8925152e69436a0f9",
+          "threshold": 13
+        },
+        "help": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "4d0a4acd59e6cb1a2b4b0a0e274fa24b53bbe3a0d683b9cb2675dba586c27ee9",
+          "threshold": 13
+        },
+        "invite": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "66c3945558d0f96a71717a2a93719fcdaf538f9bddddfd65542681c21de190f8",
+          "threshold": 13
+        },
+        "rescue": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "94dcf47fb78b59639db012065bae558879a8d111fe60f99f49aeb5c9c6c437de",
+          "threshold": 13
+        },
+        "hire": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "aeaba31c7d41c05228785cd9532a357430507d150b1235c5b2af13e61fa804d9",
+          "threshold": 13
+        },
+        "recommend": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c65bda22bb7b53354cbc1e06a75dd6cc5a29a5e98b120ac9215b0be7464dda58",
+          "threshold": 13
+        },
+        "protect": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "2d9ab87ec8f37fb95f9648008b8d1fdd8d196c7f229d3d0d10a3d02a29f6dbde",
+          "threshold": 13
+        },
+        "teach": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "f55df074f64886626db897bbd3d12e1e04b6dc00a5a31882f52fda9f178488ea",
+          "threshold": 13
+        },
+        "advise": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c3cff28f37312e0ace993c92b22b6365be58ef1bb20f43c1c0db27231c979048",
+          "threshold": 13
+        },
+        "support": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "bdd0bf9623769d7035c1abe17ead341864d99644786ab4cf6c85b01b7f73cd15",
+          "threshold": 13
+        },
+        "appoint": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c414ec72e1b921dfaf1b4a229f95b62a977646ab79005310037eda8ebd3c1bfb",
+          "threshold": 13
+        },
+        "forgive": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "0d1cef06daefda5e0f3537115808b93c9d56d8854331f201076b1a00ec742c49",
+          "threshold": 13
+        },
+        "blame": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "7a032702c59b225aa6067a382741a5b1c24aa0682daba552587bc221df7cf668",
+          "threshold": 13
+        },
+        "arrest": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "3da6522a66f03cb4aeee8347d551644a9623778284ee69529ab30a6374b5f4ba",
+          "threshold": 13
+        },
+        "criticize": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "4b971f29b20c42d9bb758c9df7b2cce14bf72ad095b2e86eab53d81e68d92c70",
+          "threshold": 13
+        },
+        "introduce": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "2aa136ca2595a1c5e2c77640b1ea407291a6eb9a1bbab02b8e198695f78e3c13",
+          "threshold": 13
+        },
+        "notify": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "aa478fcc4e8135710bd583bc371b130ec0c83a4a302a996440c89336fb0dd6eb",
+          "threshold": 13
+        },
+        "persuade": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "765ca1f7f7255475f81dcb6753cbe6318ec58b951d045abf76c709494bcad2cb",
+          "threshold": 13
+        },
+        "deceive": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "b23c522af8646ee1549aa9abf7448ccd74495c35ba55c2b20b519d3565c8b9a4",
+          "threshold": 13
+        },
+        "attack": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "fd0f31ce35820fefa143446253db37e88b50789b4e1cd168ce214e69bf3a9f84",
+          "threshold": 13
+        },
+        "track": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "f5f81e664b62d9297feca94ffeaced682339fd0883cc030d42f61cd7ccf20a4e",
+          "threshold": 13
+        },
+        "respect": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "50e3fa1ef82fdca60f4fe73cabd01fd49ced76dc0ba95f5000b41cf0603a4a53",
+          "threshold": 13
+        },
+        "encourage": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c090a4854f464f680280bc93d344c8bbd9da9f4dfe79a1722dc051753695831c",
+          "threshold": 13
+        },
+        "examine": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c3e5595a40b349ac671a4c68d749912e4f90f7ba478ea3db740e85b859852d54",
+          "threshold": 13
+        }
+      },
+      "splits": {
+        "train": {
+          "balanced_accuracy": 0.7291666666666666,
+          "family_accuracy": {
+            "advise": 0.75,
+            "appoint": 0.75,
+            "arrest": 0.75,
+            "attack": 0.75,
+            "blame": 0.75,
+            "criticize": 0.75,
+            "deceive": 0.5,
+            "encourage": 0.75,
+            "examine": 0.75,
+            "forgive": 0.75,
+            "help": 0.5,
+            "hire": 0.75,
+            "introduce": 0.75,
+            "invite": 0.75,
+            "notify": 0.75,
+            "persuade": 0.75,
+            "praise": 0.75,
+            "protect": 0.75,
+            "recommend": 0.75,
+            "rescue": 0.75,
+            "respect": 0.75,
+            "support": 0.75,
+            "teach": 0.75,
+            "track": 0.75
+          },
+          "style_accuracy": {
+            "lexical": 0.9583333333333333,
+            "paraphrase": 0.5
+          }
+        },
+        "dev": {
+          "balanced_accuracy": 0.75,
+          "family_accuracy": {
+            "counsel": 0.75,
+            "evaluate": 0.75,
+            "guard": 0.75,
+            "guide": 0.75,
+            "interview": 0.75,
+            "supervise": 0.75,
+            "train": 0.75,
+            "treat": 0.75
+          },
+          "style_accuracy": {
+            "lexical": 1.0,
+            "paraphrase": 0.5
+          }
+        },
+        "semantic_near_dev": {
+          "balanced_accuracy": 0.5,
+          "family_accuracy": {
+            "counsel": 0.5,
+            "evaluate": 0.5,
+            "guard": 0.5,
+            "guide": 0.5,
+            "interview": 0.5,
+            "supervise": 0.5,
+            "train": 0.5,
+            "treat": 0.5
+          },
+          "style_accuracy": {
+            "paraphrase": 0.5
+          }
+        }
+      }
+    },
+    "unigram_frequency": {
+      "train_lofo_balanced_accuracy": 0.5208333333333333,
+      "sealed_integer_median_threshold": 64,
+      "two_sided_dynamic_fold_rebuild": true,
+      "fold_audits": {
+        "praise": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "36411093f90d3fa66da8af37e26e512a724311486d48eea8925152e69436a0f9",
+          "threshold": 64
+        },
+        "help": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "4d0a4acd59e6cb1a2b4b0a0e274fa24b53bbe3a0d683b9cb2675dba586c27ee9",
+          "threshold": 64
+        },
+        "invite": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "66c3945558d0f96a71717a2a93719fcdaf538f9bddddfd65542681c21de190f8",
+          "threshold": 64
+        },
+        "rescue": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "94dcf47fb78b59639db012065bae558879a8d111fe60f99f49aeb5c9c6c437de",
+          "threshold": 64
+        },
+        "hire": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "aeaba31c7d41c05228785cd9532a357430507d150b1235c5b2af13e61fa804d9",
+          "threshold": 64
+        },
+        "recommend": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c65bda22bb7b53354cbc1e06a75dd6cc5a29a5e98b120ac9215b0be7464dda58",
+          "threshold": 64
+        },
+        "protect": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "2d9ab87ec8f37fb95f9648008b8d1fdd8d196c7f229d3d0d10a3d02a29f6dbde",
+          "threshold": 64
+        },
+        "teach": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "f55df074f64886626db897bbd3d12e1e04b6dc00a5a31882f52fda9f178488ea",
+          "threshold": 64
+        },
+        "advise": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c3cff28f37312e0ace993c92b22b6365be58ef1bb20f43c1c0db27231c979048",
+          "threshold": 64
+        },
+        "support": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "bdd0bf9623769d7035c1abe17ead341864d99644786ab4cf6c85b01b7f73cd15",
+          "threshold": 64
+        },
+        "appoint": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c414ec72e1b921dfaf1b4a229f95b62a977646ab79005310037eda8ebd3c1bfb",
+          "threshold": 64
+        },
+        "forgive": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "0d1cef06daefda5e0f3537115808b93c9d56d8854331f201076b1a00ec742c49",
+          "threshold": 64
+        },
+        "blame": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "7a032702c59b225aa6067a382741a5b1c24aa0682daba552587bc221df7cf668",
+          "threshold": 64
+        },
+        "arrest": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "3da6522a66f03cb4aeee8347d551644a9623778284ee69529ab30a6374b5f4ba",
+          "threshold": 64
+        },
+        "criticize": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "4b971f29b20c42d9bb758c9df7b2cce14bf72ad095b2e86eab53d81e68d92c70",
+          "threshold": 64
+        },
+        "introduce": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "2aa136ca2595a1c5e2c77640b1ea407291a6eb9a1bbab02b8e198695f78e3c13",
+          "threshold": 65
+        },
+        "notify": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "aa478fcc4e8135710bd583bc371b130ec0c83a4a302a996440c89336fb0dd6eb",
+          "threshold": 64
+        },
+        "persuade": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "765ca1f7f7255475f81dcb6753cbe6318ec58b951d045abf76c709494bcad2cb",
+          "threshold": 64
+        },
+        "deceive": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "b23c522af8646ee1549aa9abf7448ccd74495c35ba55c2b20b519d3565c8b9a4",
+          "threshold": 64
+        },
+        "attack": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "fd0f31ce35820fefa143446253db37e88b50789b4e1cd168ce214e69bf3a9f84",
+          "threshold": 64
+        },
+        "track": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "f5f81e664b62d9297feca94ffeaced682339fd0883cc030d42f61cd7ccf20a4e",
+          "threshold": 64
+        },
+        "respect": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "50e3fa1ef82fdca60f4fe73cabd01fd49ced76dc0ba95f5000b41cf0603a4a53",
+          "threshold": 64
+        },
+        "encourage": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c090a4854f464f680280bc93d344c8bbd9da9f4dfe79a1722dc051753695831c",
+          "threshold": 64
+        },
+        "examine": {
+          "dynamic_training_rows": 184,
+          "dynamic_training_label_counts": {
+            "0": 92,
+            "1": 92
+          },
+          "heldout_event_rows": 8,
+          "heldout_absent_from_dynamic_training_endpoints": true,
+          "dynamic_row_plan_sha256": "c3e5595a40b349ac671a4c68d749912e4f90f7ba478ea3db740e85b859852d54",
+          "threshold": 64
+        }
+      },
+      "splits": {
+        "train": {
+          "balanced_accuracy": 0.5104166666666666,
+          "family_accuracy": {
+            "advise": 0.625,
+            "appoint": 0.5,
+            "arrest": 0.75,
+            "attack": 0.375,
+            "blame": 0.625,
+            "criticize": 0.5,
+            "deceive": 0.625,
+            "encourage": 0.25,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.625,
+            "hire": 0.75,
+            "introduce": 0.25,
+            "invite": 0.5,
+            "notify": 0.375,
+            "persuade": 0.5,
+            "praise": 0.5,
+            "protect": 0.5,
+            "recommend": 0.5,
+            "rescue": 0.375,
+            "respect": 0.625,
+            "support": 0.5,
+            "teach": 0.625,
+            "track": 0.375
+          },
+          "style_accuracy": {
+            "lexical": 0.5104166666666667,
+            "paraphrase": 0.5104166666666667
+          }
+        },
+        "dev": {
+          "balanced_accuracy": 0.5,
+          "family_accuracy": {
+            "counsel": 0.5,
+            "evaluate": 0.25,
+            "guard": 0.5,
+            "guide": 0.5,
+            "interview": 0.5,
+            "supervise": 0.5,
+            "train": 0.75,
+            "treat": 0.5
+          },
+          "style_accuracy": {
+            "lexical": 0.5,
+            "paraphrase": 0.5
+          }
+        },
+        "semantic_near_dev": {
+          "balanced_accuracy": 0.34375,
+          "family_accuracy": {
+            "counsel": 0.0,
+            "evaluate": 0.5,
+            "guard": 0.5,
+            "guide": 0.25,
+            "interview": 0.5,
+            "supervise": 0.5,
+            "train": 0.0,
+            "treat": 0.5
+          },
+          "style_accuracy": {
+            "paraphrase": 0.34375
+          }
+        }
+      }
+    },
+    "majority": 0.5,
+    "event_only_ceiling": 0.5,
+    "query_only_ceiling": 0.5
+  },
+  "packed_audit": {
+    "unit_key_mismatches": 0,
+    "phrase_key_mismatches": 0,
+    "xnor_score_mismatches": 0,
+    "match_action_mismatches": 0,
+    "evaluation_row_packed_coverage": 1.0,
+    "float_multiply_in_inference": 0
+  },
+  "efficiency": {
+    "atom_key_support_flags_table_bytes": 180310,
+    "atom_key_support_flags_table_under_1_mib": true,
+    "training_graph_packed_payload_bytes": 223864,
+    "training_graph_payload_under_16_mib": true,
+    "deployed_key_index_address_bytes": 461798,
+    "atom_address_to_id_lookup_bytes": 275608,
+    "exact_phrase_entity_identity_payload_bytes": 5880,
+    "context_exact_address_frequency_table_bytes": 2611295,
+    "context_hash_training_bytes_per_seed": 1099504,
+    "row_header_offset_bytes": 110968,
+    "full_rewire_transient_endpoint_bytes_per_control": 111932,
+    "full_rewire_transient_row_objects_per_control": 13870,
+    "retained_rewire_control_rows_all_repeats": 114,
+    "retained_rewire_control_endpoints_all_repeats": 768,
+    "retained_rewire_control_endpoint_bytes_all_repeats": 3072,
+    "full_rewire_assignments_retained_across_repeats": false,
+    "controls_generated_and_compacted_sequentially": true,
+    "python_tracemalloc_peak_bytes": null,
+    "python_tracemalloc_status": "DISABLED_TO_AVOID_DISTORTING_REGISTERED_RUNTIME_AND_RSS",
+    "training_peak_rss_sampled_bytes": 538861568,
+    "training_peak_rss_measurement": "psutil 10ms phase sampler across pregraph, graph, C1, key compilation and scoring",
+    "training_peak_rss_sampling_interval_ms": 10,
+    "phase_memory": {
+      "sampler_interval_ms": 10,
+      "baseline_bytes": 462409728,
+      "pregraph_peak_bytes": 479334400,
+      "pregraph_retained_bytes": 467177472,
+      "graph_peak_bytes": 538861568,
+      "graph_retained_bytes": 510636032,
+      "c1_peak_bytes": 517005312,
+      "c1_retained_bytes": 517005312,
+      "end_retained_bytes": 519598080,
+      "whole_pipeline_peak_bytes": 538861568,
+      "delta_from_baseline_bytes": {
+        "pregraph_peak": 16924672,
+        "pregraph_retained": 4767744,
+        "graph_peak": 76451840,
+        "graph_retained": 48226304,
+        "c1_peak": 54595584,
+        "c1_retained": 54595584,
+        "end_retained": 57188352,
+        "whole_pipeline_peak": 76451840
+      }
+    },
+    "phase_timings": {
+      "pass1_seconds": 10.886802799999714,
+      "pass2_seconds": 2.6683061000076123,
+      "pass3_seconds": 2.314617099997122,
+      "graph_total_seconds": 15.88860249996651,
+      "c1_generation_seconds": 0.6348567999666557,
+      "key_and_scoring_seconds": 2.3161354000330903,
+      "whole_pipeline_seconds_before_json_write": 22.290517600020394
+    },
+    "state_complexity_with_exact_context_table": "O(U*K + C)",
+    "raw_variable_context_address_duplicated_per_edge": false,
+    "query_scratch_bytes": 232,
+    "query_scratch_at_most_256_bytes": true,
+    "maximum_phrase_lookup": 5,
+    "phrase_lookup_at_most_48": true,
+    "one_event_query_comparison": "1 uint64 XNOR + POPCNT",
+    "vocabulary_pair_storage": 0,
+    "global_vocabulary_scan_at_inference": 0,
+    "backward": 0,
+    "optimizer": 0,
+    "float_inference": 0,
+    "python_bit_count_timing_is_algorithm_gate": false,
+    "compiled_uint64_latency_measured": false,
+    "compiled_benchmark_protocol": "CPU single thread; warmup=1000; measured=10000; batch=1; fixed input; median/p95; run only after meaning gate"
+  },
+  "gates": {
+    "profile_only": true,
+    "registered_25M_5seed_32plus32_gate_evaluated": false
+  },
+  "fresh_sealed_105D_status": "LOCKED_NOT_TOUCHED_BY_COVERAGE_KEY_OR_SCORE",
+  "audit_holdout_status": "105B_SEALED_REUSED_FOR_AUDIT_ONLY",
+  "verdict": "PROFILE_SMOKE_ONLY_NO_VERDICT",
+  "mainline_promotion_authorized": false
+}

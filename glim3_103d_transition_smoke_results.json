@@ -1,0 +1,87 @@
+{
+  "code_version": "GLIM3_103D_EVENT_STATE_TRANSITION_LOCAL",
+  "objective": "Use the audited shared code only as a sentence-close event state, then test gated prediction of the next event state without touching character logits.",
+  "experiment_card": {
+    "question": "Does familiar-event-gated q7 memory predict the next event state better than global, persistence, and shuffled-value controls?",
+    "invariant": "Frozen 101, exact addresses/router, frozen 103C pattern, event encoder, corpus split, and zero character-logit read",
+    "branch": "Prototype-addressed q7 write/retain/erase of next 256-bit event state",
+    "control": "Global-majority state, current-state persistence, and identical prototype assignments/support with shuffled next-state values",
+    "claim_boundary": "A pass proves only event-state transition signal. It does not prove language generation, binding, proposition retrieval, reasoning, BP-free body learning, or packed XNOR execution."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pattern_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103c_shared_binary_relation_pattern.pt",
+    "pattern_checkpoint_sha256": "51a7be301976bb4ba375e3dc6b506a631cbd8b24ea47444100f9b4516db1787b",
+    "audit_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103d_event_state_audit_results.json",
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1034201,
+    "train_events": 1024,
+    "validation_events": 512,
+    "prototypes": 128,
+    "minimum_support": 3,
+    "q7_cap": 63,
+    "trainable_parameters": 0,
+    "backward_calls": 0,
+    "optimizer_bytes": 0,
+    "character_logit_read_scale": 0.0,
+    "packed_xnor_executed": 0
+  },
+  "calibration": {
+    "random_pair_mean": 0.8353802017630805,
+    "random_pair_std": 0.03542205948827877,
+    "random_pair_quantile": 0.99,
+    "familiarity_threshold": 0.90625,
+    "train_nearest_similarity_mean": 0.9150552749633789,
+    "validation_nearest_similarity_mean": 0.8937438726425171
+  },
+  "evaluation": {
+    "active_coverage": 0.37573385518590996,
+    "overall_active": {
+      "events": 192,
+      "candidate_bit_accuracy": 0.8658040364583334,
+      "shuffled_value_bit_accuracy": 0.86737060546875,
+      "current_state_persistence_accuracy": 0.8406168619791666,
+      "global_majority_bit_accuracy": 0.87176513671875,
+      "strongest_control_bit_accuracy": 0.87176513671875,
+      "candidate_vs_strongest_control": -0.00596110026041663,
+      "candidate_vs_shuffled": -0.0015665690104166297,
+      "candidate_exact_state_accuracy": 0.0
+    },
+    "unseen_exact_pair_active": {
+      "events": 191,
+      "candidate_bit_accuracy": 0.8661035667539267,
+      "shuffled_value_bit_accuracy": 0.8676783376963351,
+      "current_state_persistence_accuracy": 0.8408663285340314,
+      "global_majority_bit_accuracy": 0.8720140706806283,
+      "strongest_control_bit_accuracy": 0.8720140706806283,
+      "candidate_vs_strongest_control": -0.00591050392670156,
+      "candidate_vs_shuffled": -0.0015747709424083212,
+      "candidate_exact_state_accuracy": 0.0
+    },
+    "unseen_exact_pair_fraction": 0.9960861056751468
+  },
+  "memory": {
+    "path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103d_transition_smoke_memory.pt",
+    "logical_bytes": 66048,
+    "used_prototypes": 127,
+    "support_mean": 7.9921875
+  },
+  "gates": {
+    "audit_passed": true,
+    "familiarity_threshold_train_only": true,
+    "enough_active_events": true,
+    "coverage": true,
+    "beats_strongest_control": false,
+    "beats_shuffled_value_control": false,
+    "enough_unseen_pair_events": true,
+    "unseen_pair_beats_control": false,
+    "character_logit_read_zero": true,
+    "no_backprop_or_optimizer": true
+  },
+  "verdict": "GATED_EVENT_STATE_TRANSITION_FAIL",
+  "language_read_authorized": false,
+  "colab_authorized": false
+}

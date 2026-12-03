@@ -1,0 +1,248 @@
+{
+  "experiment": "GLIM_81_RWKV_CONTEXT_128_256_DIRECT",
+  "mode": "run",
+  "status": "stop",
+  "verdict": "STOP_RWKV_LONGER_BPTT_HORIZON_NO_LENGTH_NUMERIC_REPAIR",
+  "authorize_glim82": false,
+  "score_opened": true,
+  "source_hashes": {
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_81_RWKV_CONTEXT_128_256_DIRECT_CARD.md": "e967cc2cd5dae98d5196c69a19411b6eba78b9c8fc2e5ef7a4e7b6f8d9a40c0a",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_61P_BACKBONE_TOURNAMENT.py": "974b76d5d3efce10985931098dab35eea8d48dc91d58b3f29838a6153efc6236",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_81_RWKV_CONTEXT_128_256_DIRECT.py": "e01402ec955dd8ee940157096353a610bc304bd5a49f91951d5a4b19e52685b9"
+  },
+  "preflight_receipt": {
+    "sha256": "c2c300c3d4714418b939d35dad0e8e0349cc912469bd753bd0cda7cdc75599c1",
+    "identity": "PASS_PREFLIGHT_AUTHORIZE_DIRECT_RUN"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "cuda:0",
+    "float32_matmul_precision": "highest",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "autocast_enabled": false,
+    "device_index": 0,
+    "device_name": "NVIDIA GeForce RTX 3060 Ti",
+    "device_capability": [
+      8,
+      6
+    ],
+    "device_total_memory": 8589279232
+  },
+  "sample_contract": {
+    "train_long_starts": [
+      123456,
+      123712,
+      123968,
+      124224,
+      124480,
+      124736,
+      124992,
+      125248
+    ],
+    "train_short_starts": [
+      123456,
+      123584,
+      123712,
+      123840,
+      123968,
+      124096,
+      124224,
+      124352,
+      124480,
+      124608,
+      124736,
+      124864,
+      124992,
+      125120,
+      125248,
+      125376
+    ],
+    "eval_long_starts": [
+      8361,
+      47651,
+      2537,
+      32453,
+      42884,
+      1598,
+      6417,
+      10374
+    ],
+    "eval_short_starts": [
+      8361,
+      8489,
+      47651,
+      47779,
+      2537,
+      2665,
+      32453,
+      32581,
+      42884,
+      43012,
+      1598,
+      1726,
+      6417,
+      6545,
+      10374,
+      10502
+    ],
+    "target_ids_exact": true,
+    "target_ids_sha256": "c45ef4ffed81a6e5a63ab4384b51227ca62a069ba6bc42c2b262e03cb358311f",
+    "heldout_ids_sha256": "a36f7704db734e0f8f3defc3eecf1b2797837eed6054f8ce9ddd222a3a01e5e2",
+    "heldout_count": 24,
+    "registered_rare_sites": 26,
+    "model_exposed_raw_union": 4105,
+    "within_one_percent": true
+  },
+  "metrics": {
+    "parameter_contract": {
+      "counts": {
+        "RWKV_CONTEXT128": {
+          "total": 477953,
+          "body": 223680
+        },
+        "RWKV_CONTEXT256": {
+          "total": 477953,
+          "body": 223680
+        }
+      },
+      "full_state_sha256": {
+        "RWKV_CONTEXT128": "486fe903cd5a040008000b80077f49b556922b34d0aff3611e144b1506e00839",
+        "RWKV_CONTEXT256": "486fe903cd5a040008000b80077f49b556922b34d0aff3611e144b1506e00839"
+      },
+      "initial_state_exact": true,
+      "dtypes": {
+        "RWKV_CONTEXT128": [
+          "torch.float32"
+        ],
+        "RWKV_CONTEXT256": [
+          "torch.float32"
+        ]
+      },
+      "pass": true
+    },
+    "activation": {
+      "changed_token_rate": 0.6328125,
+      "registered_boundary_span": 32,
+      "max_abs_logit_difference": 0.10448725521564484,
+      "first_half_multiset_exact": true,
+      "second_half_exact": true,
+      "pass": true
+    },
+    "training": {
+      "RWKV_CONTEXT128": {
+        "steps": 2,
+        "loss_bpc_trace": [
+          11.384381254904566,
+          10.689572721280026
+        ],
+        "loss_drop": 0.6948085336245402,
+        "preclip_gradient_norms": [
+          103.74276733398438,
+          2.2444233894348145
+        ],
+        "valid_target_characters": 2044,
+        "finite": true
+      },
+      "RWKV_CONTEXT256": {
+        "steps": 2,
+        "loss_bpc_trace": [
+          11.384357865264048,
+          10.689368405890802
+        ],
+        "loss_drop": 0.6949894593732466,
+        "preclip_gradient_norms": [
+          105.71207427978516,
+          2.2529571056365967
+        ],
+        "valid_target_characters": 2044,
+        "finite": true
+      }
+    },
+    "score": {
+      "full": {
+        "RWKV_CONTEXT128": 10.031104809713401,
+        "RWKV_CONTEXT256": 10.03049874285176,
+        "candidate_gain": 0.000606066861640997,
+        "tokens": 2022
+      },
+      "second_half": {
+        "RWKV_CONTEXT128": 10.0489242761346,
+        "RWKV_CONTEXT256": 10.047678433811749,
+        "LONG_PREFIX_SHUFFLE": 10.047737595843644,
+        "candidate_gain": 0.001245842322850521,
+        "ownership_gain": 5.916203189570979e-05,
+        "tokens": 1008,
+        "paired": {
+          "eligible": 1008,
+          "non_ties": 1008,
+          "candidate_wins": 579,
+          "control_wins": 429,
+          "ties": 0,
+          "signed_gap": 0.1488095238095238
+        }
+      },
+      "unlearned_context": {
+        "RWKV_CONTEXT128": 11.127864315628463,
+        "RWKV_CONTEXT256": 11.11851121114394,
+        "candidate_gain": 0.0093531044845232,
+        "tokens": 26,
+        "paired": {
+          "eligible": 26,
+          "non_ties": 26,
+          "candidate_wins": 19,
+          "control_wins": 7,
+          "ties": 0,
+          "signed_gap": 0.46153846153846156
+        }
+      }
+    },
+    "output": {
+      "RWKV_CONTEXT128": {
+        "valid_character_rate": 1.0,
+        "trigram_repetition_rate": 0.9166666666666667,
+        "unique_character_rate": 0.0625
+      },
+      "RWKV_CONTEXT256": {
+        "valid_character_rate": 1.0,
+        "trigram_repetition_rate": 0.9166666666666667,
+        "unique_character_rate": 0.0625
+      },
+      "valid_gain": 0.0
+    }
+  },
+  "judgment": {
+    "checks": {
+      "parameter_and_initialization_contract": true,
+      "target_free_long_context_activation": true,
+      "short_control_learns": true,
+      "long_candidate_learns": true,
+      "full_bpc_gain_0.02": false,
+      "second_half_bpc_gain_0.02": false,
+      "true_prefix_beats_ownership_shuffle_0.02": false,
+      "second_half_paired_direction_0.05": true,
+      "second_half_non_ties_128": true,
+      "unlearned_sites_24": true,
+      "unlearned_bpc_gain_0.02": false,
+      "unlearned_paired_direction_positive": true,
+      "output_valid_non_regression": true
+    },
+    "pass": false,
+    "verdict": "STOP_RWKV_LONGER_BPTT_HORIZON_NO_LENGTH_NUMERIC_REPAIR"
+  },
+  "expanded_output": "REDACTED_NOT_AUTHORIZED",
+  "cost": {
+    "model_exposed_raw_union": 4105,
+    "train_target_positions_per_arm": 2048,
+    "eval_target_positions_per_arm": 2048,
+    "optimizer_steps_per_arm": 2,
+    "elapsed_seconds": 5.6206795000471175,
+    "cuda_peak_bytes": 109925888,
+    "external_pretrained_calls": 0,
+    "candidate_or_fallback_calls": 0
+  }
+}

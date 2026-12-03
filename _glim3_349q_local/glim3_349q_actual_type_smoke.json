@@ -1,0 +1,99 @@
+{
+  "code_version": "GLIM3_349Q_TERNARY_CONDITIONAL_FACTOR_CEILING_V1",
+  "verdict": "GLIM3_349Q_ACTUAL_TYPE_SMOKE_PASS",
+  "smoke": true,
+  "device": "cuda",
+  "source": {
+    "ledger": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_129_t1_binary_event_ledger.jsonl",
+    "ledger_sha256": "8e9d6c6e2ae3c6c7acef3fbe30dc079e1abeae97aa4c23f004b03b32d54345ea",
+    "card": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_349Q_삼항조건_연결인자_정보상한카드.md",
+    "card_sha256": "b7452dd110a976e364d906f31a7d2993123be6a563d2639f89c40ba47d1ee4ba",
+    "code_sha256": "0010276f2a7cd4f2d21c6c9404adcec2cccfdf76a6eb2c76ee577e867d5ddc43"
+  },
+  "configuration": {
+    "rank": 32,
+    "epochs": 4,
+    "batch_size": 256,
+    "learning_rate": 0.025,
+    "weight_decay": 1e-05,
+    "model_seed": 349101
+  },
+  "partitions": {
+    "A_train": 7261,
+    "B_development": 1613,
+    "C_independent": 1561
+  },
+  "train_rows_used": 2000,
+  "development_rows_used": 400,
+  "c_independent_role_labels_scored": 0,
+  "split_overlap": 0,
+  "address_audit": {
+    "rows": 10435,
+    "unique_sentences": 10435,
+    "duplicate_sentences": 0,
+    "unique_addresses": 9369,
+    "address_collisions": 0,
+    "inverse_mismatches": 0,
+    "source_address_mismatches": 0
+  },
+  "vocabulary_sizes": {
+    "subjects": 1005,
+    "predicates": 1030,
+    "objects": 1205
+  },
+  "query_audit": {
+    "eligible_before_dedup": 40,
+    "queries": 40,
+    "duplicates_removed": 0,
+    "excluded_observed_pair_rows": 43,
+    "unique_subjects": 37,
+    "unique_predicates": 37,
+    "unique_targets": 33,
+    "smoke_queries_used": 40
+  },
+  "training": {
+    "main": {
+      "initial_loss": 7.0943778686523435,
+      "final_loss": 5.728362365722656,
+      "relative_loss_reduction": 0.19254901955048767,
+      "epochs": 4,
+      "parameters": 104885
+    },
+    "predicate_deranged": {
+      "initial_loss": 7.094180541992188,
+      "final_loss": 5.689692199707031,
+      "relative_loss_reduction": 0.19797753017020736,
+      "epochs": 4,
+      "parameters": 104885
+    },
+    "subject_deranged": {
+      "initial_loss": 7.09417333984375,
+      "final_loss": 5.694838684082031,
+      "relative_loss_reduction": 0.19725126363948414,
+      "epochs": 4,
+      "parameters": 104885
+    }
+  },
+  "direct_metrics": {
+    "finite_score_rate": 1.0,
+    "predicate_control_rank_difference": 1.0,
+    "subject_control_rank_difference": 1.0,
+    "pair_leak_count": 0
+  },
+  "direct_gates": {
+    "split_overlap_zero": true,
+    "address_integrity": true,
+    "queries_ge_256": true,
+    "unique_predicates_ge_64": true,
+    "unique_targets_ge_128": true,
+    "all_pair_leaks_zero": true,
+    "main_loss_gate": true,
+    "all_scores_finite": true,
+    "predicate_control_rank_difference_ge_080": true,
+    "subject_control_rank_difference_ge_080": true
+  },
+  "performance": null,
+  "performance_gates": null,
+  "elapsed_seconds": 4.208455600019079,
+  "claim_boundary": "부동소수 전역미분 정보상한이다. 통과해도 GLIM 정수·국소학습·출력 개선을 증명하지 않는다."
+}

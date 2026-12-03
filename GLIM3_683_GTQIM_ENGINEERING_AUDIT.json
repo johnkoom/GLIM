@@ -1,0 +1,105 @@
+{
+  "experiment": "GLIM3_683_GTQIM_ENGINEERING_AUDIT_V1",
+  "cpu_only": true,
+  "model_training_or_evaluation": false,
+  "plate": {
+    "vocab": 2247,
+    "seq": 256,
+    "hidden": 480,
+    "layers": 7,
+    "heads": 12,
+    "tf_ff": 1280,
+    "gtqim_ff": 1152,
+    "feature": 40,
+    "basis": 8,
+    "head_dim": 40,
+    "heads_per_domain": 3
+  },
+  "historical": {
+    "source": "글림44 결과.txt lines 2285-2300; 글림43 결과.txt lines 2501-2506",
+    "rows": [
+      {
+        "chars_m": 50,
+        "glim43": 2.9115,
+        "tf44": 3.256,
+        "tf_minus_glim": 0.3444999999999996
+      },
+      {
+        "chars_m": 100,
+        "glim43": 2.7814,
+        "tf44": 3.0086,
+        "tf_minus_glim": 0.22719999999999985
+      },
+      {
+        "chars_m": 200,
+        "glim43": 2.6991,
+        "tf44": 2.8096,
+        "tf_minus_glim": 0.11050000000000004
+      },
+      {
+        "chars_m": 400,
+        "glim43": 2.6446,
+        "tf44": 2.6696,
+        "tf_minus_glim": 0.02499999999999991
+      }
+    ],
+    "50_to_200_tf_drop": 0.4463999999999997,
+    "50_to_200_glim43_drop": 0.21240000000000014,
+    "gap_retention_200_over_50": 0.32075471698113256
+  },
+  "parameters": {
+    "transformer": {
+      "embedding_and_final_norm": 1079040,
+      "per_layer": 2765760,
+      "total": 20439360,
+      "per_layer_two_rmsnorm_scales": 960,
+      "per_layer_qkv": 691200,
+      "per_layer_output_projection": 230400,
+      "per_layer_swiglu": 1843200
+    },
+    "gtqim": {
+      "embedding_and_final_norm": 1079040,
+      "per_layer": 2761923,
+      "total": 20412501,
+      "per_layer_two_rmsnorm_scales": 960,
+      "per_layer_qkv": 691200,
+      "per_layer_triadic_binder_replaces_output_projection": 403200,
+      "per_layer_swiglu": 1658880,
+      "per_layer_causal_depthwise_qk_conv4": 3840,
+      "per_layer_key_value_input_rms_scale_bias": 1920,
+      "per_layer_complex_s4d_lambda_B_C": 1920,
+      "per_layer_three_zero_role_gates": 3
+    },
+    "relative_delta": -0.0013140822413226245
+  },
+  "macs_per_token_per_layer": {
+    "transformer": 3010560,
+    "gtqim_conservative": 3041280,
+    "relative_delta": 0.01020408163265306
+  },
+  "complex_state_activation_bytes_micro4_uncheckpointed": 440401920,
+  "gates": {
+    "parameter_delta_abs_le_0_5pct": true,
+    "conservative_mac_delta_abs_le_5pct": true,
+    "g_c_j_t_head_split_exact": true,
+    "feature_equals_head_dim": true,
+    "full_lm_mass_path": true,
+    "gpu_work_allowed": false
+  },
+  "promotion": {
+    "50m_tf_minus_true_min_bpc": 0.15,
+    "50m_each_ownership_min_bpc": 0.03,
+    "200m_tf_minus_true_min_bpc": 0.15,
+    "200m_gap_retention_min": 0.5,
+    "true_50_to_200_drop_must_ge_tf": true,
+    "three_seed_after_scale_pass": true
+  },
+  "claim_boundary": "Accounting only. It proves feasibility of one matched plate, not quality, novelty, or a Transformer-beating result. GPU remains forbidden until Grok review.",
+  "sources": {
+    "transformer_code": "GLIM_44_COLAB.py",
+    "transformer_result": "글림44 결과.txt",
+    "glim_result": "글림43 결과.txt",
+    "local_no_go": "GLIM3_681_CLOSED_VOCAB_NO_GO_공학감사.md",
+    "design": "GLIM3_683_GTQIM_사전설계.md"
+  }
+}

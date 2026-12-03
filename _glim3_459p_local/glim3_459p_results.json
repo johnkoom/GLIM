@@ -1,0 +1,169 @@
+{
+  "verdict": "GLIM3_459P_NO_SCORE_STOP_CLOSE_AUTOMATIC_EVENT_BOUNDARY",
+  "code_version": "GLIM3_459P_AUTOMATIC_EVENT_BOUNDARY_XNOR_ATTENTION_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true,
+    "automatically_learned_event_boundary": true,
+    "human_boundary_rules": false,
+    "qk_and_boundary_binary": true,
+    "event_value_and_state_q3": true,
+    "attention_normalization_float_softmax": false
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.999993085861206,
+      "relation_sign_flip_fraction": 0.0628255233168602,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.150429919362068
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 4.97674086689949
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.669126749038696
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.521714851260185
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.999993085861206,
+      "relation_sign_flip_fraction": 0.0681966170668602,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.147952973842621
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.006257638335228
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.685011714696884
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.50504332780838
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9711623191833496,
+      "relation_sign_flip_fraction": 0.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.15253221988678
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.00037744641304
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.69167597591877
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.538083046674728
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "qk_dot_xnor_mismatches": 0,
+    "nonbinary_boundary_values": 0,
+    "event_q3_mismatches": 0,
+    "boundary_fraction": 0.9722222685813904,
+    "nonfinite_values": 0,
+    "tested_scores": 252
+  },
+  "activation": {
+    "selected_one_fraction": 0.9627356752753258,
+    "nonzero_gate_channel_fraction": 0.953125,
+    "mid_q3_state_change_fraction": 0.5435457229614258,
+    "main_control_final_q3_difference_fraction": 0.8241996765136719,
+    "main_anchor_final_q3_difference_fraction": 0.848423957824707,
+    "main_control_argmax_difference_fraction": 0.17633056640625,
+    "main_anchor_argmax_difference_fraction": 0.39105224609375
+  },
+  "direct_gate_pass": false,
+  "direct_gate_failures": [
+    "boundary_active"
+  ],
+  "quality": null,
+  "elapsed_seconds": 50.79593020002358,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "35d3fd3b2beac765cf231c827bce239b2031728a5b55bc5f347504d82bcd7d38",
+    "card": "f0c810aacad2b6564fe84ee309bb8fc14ef56599f505007138139eb240a88fea"
+  },
+  "claim_boundary": "small same-origin automatic event-boundary scout; no official 58/66/38, packed speed, or semantic-understanding claim before independent validation"
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "GLIM4_01_GLIMBIT_HOLD1M_ANNEAL_SCALING_V1",
+  "smoke": true,
+  "bpc": 10.448563978954633,
+  "verdict": "PASS_GLIMBIT_HOLD1M_SMOKE",
+  "configuration": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "seed": 40501,
+    "arm": "true",
+    "context_characters": 64,
+    "markers": [
+      100000
+    ],
+    "validation_chars": 2000,
+    "sample_positions": 64,
+    "sample_rule": "unique linspace positions from 1 through validation_chars-1",
+    "tokens_per_step": 4096,
+    "width": 256,
+    "layers": 6,
+    "heads": 8,
+    "expansion": 1024,
+    "peak_lr": 0.0003,
+    "warmup_targets": 100000,
+    "lr_floor_ratio": 0.1,
+    "weight_decay": 0.1,
+    "bit_dim": 71,
+    "input_mode": "tied_legal_embedding_plus_annealed_glim_bit_residual",
+    "bit_anneal_chars": 10000000,
+    "bit_hold_chars": 1000000,
+    "bit_scale_floor": 0.05,
+    "single_continuous_corpus_pass": true,
+    "external_pretrained_model_weight_embedding_teacher": false,
+    "smoke": true
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_total_bytes": 8589410304,
+    "torch": "2.5.1+cu121",
+    "bf16": true,
+    "peak_allocated_bytes": 912942080,
+    "peak_reserved_bytes": 1149239296
+  },
+  "model": {
+    "architecture": "causal pre-LN Transformer, tied legal embedding + annealed frozen GLIM v2 bit residual (scale→0 by bit_anneal_chars)",
+    "parameter_count": 7623168,
+    "parameter_bytes_fp32": 30492672,
+    "checkpoint_bytes": 45141802,
+    "checkpoint_sha256": "add35f44f1ebf3183b8735f8f60c677b6570cce2a0e172876945949704ee706e"
+  },
+  "scale": [
+    {
+      "train_prefix_chars": 100000,
+      "target_exposures_cumulative": 99999,
+      "target_exposures_stage": 99999,
+      "optimizer_steps_cumulative": 26,
+      "sampled_validation_bpc": 10.448563978954633,
+      "bit_scale_eval": 1.0,
+      "train_stage_seconds": 0.8845969999965746,
+      "sample_eval_seconds": 0.02708620000339579,
+      "stage_targets_per_second": 113044.69719023151,
+      "learning_rate_end": 0.000299997
+    }
+  ],
+  "slopes": {
+    "by_marker": {
+      "100000": 10.448563978954633
+    }
+  },
+  "t64_sheet": {
+    "1000000": 5.2907,
+    "10000000": 3.9898,
+    "30000000": 3.6492
+  },
+  "final_validation": {
+    "sampled_bpc": 10.448563978954633,
+    "full_bpc": null,
+    "full_scored_characters": null,
+    "full_eval_seconds": null,
+    "strict_loaded_sampled_bpc": 10.448563978954633,
+    "strict_load_error": 0.0
+  },
+  "timing": {
+    "load_seconds": 2.839805700001307,
+    "training_seconds": 0.9121136000030674,
+    "targets_per_second_overall": 109634.37010440773
+  },
+  "alphabet_audit": {
+    "source_vocab": 1817,
+    "legal_vocab": 11185,
+    "hangul_in_cache": 1804,
+    "specials": 13,
+    "mapping_sha256": "af461b83984cff6bebd903fe4c43575aa22057188200b91d97c7e5ffe6a2ca9c"
+  },
+  "bit_audit": {
+    "bit_dim": 71,
+    "hangul_bits": 58,
+    "special_bits": 13,
+    "codebook_sha256": "7acb2423790453c36287e97d993e210701e228229bc814429a7ed2f7a6d08f55",
+    "roundtrip_failures": 0
+  },
+  "arm_audit": {
+    "arm": "true",
+    "frequency_binned": null,
+    "moved_rate": 0.0,
+    "codebook_sha256": "7acb2423790453c36287e97d993e210701e228229bc814429a7ed2f7a6d08f55"
+  },
+  "provenance": {
+    "code_sha256": "a7c5e80a51c5b9399b99c47c453354cbdcee7ba469153beb1fabe839f7832751",
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "train_prefix_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "validation_sha256": "6f8770dd0c980950a7f1e05b057a76cdc2395b52e65178ae874caf41917a88af",
+    "sample_positions_sha256": "324ede4a9adae2d68d8096be90b31a3ba8ed5c87c99df86d5d2e56f5c73878c8"
+  },
+  "gates": {
+    "finite_scale_bpc": true,
+    "strict_checkpoint_load": true,
+    "same_legal_output_vocab_as_glim4_01": true,
+    "single_corpus_pass": true,
+    "no_external_model": true,
+    "tied_legal_embedding": true,
+    "frozen_glim_bit_codebook": true,
+    "bit_residual_annealed": true
+  },
+  "claim_boundary": "hyp97 annealed bit residual vs locked T64 slopes. Absolute BPC win not required. Ownership needs TRUE < SHUFFLE and TOKEN."
+}

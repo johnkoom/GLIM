@@ -1,0 +1,135 @@
+{
+  "schema": "GLIM4_01_XNOR_RESONANT_SUCCESSOR_MEMORY_V1",
+  "verdict": "KILL_XNOR_RESONANT_SUCCESSOR_MEMORY",
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_XNOR_RESONANT_SUCCESSOR_MEMORY_100K.json",
+    "device": "cuda:0",
+    "batch_size": 128,
+    "top_k": 64,
+    "temperature": 8.0,
+    "knn_beta": 0.25,
+    "bigram_beta": 16.0,
+    "alpha_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "algorithm": {
+    "key": "current GLIM64 plus previous-XOR-current GLIM64",
+    "address": "raw XNOR-popcount top-k",
+    "value": "causal successor GLIM64 frame",
+    "learned_projection_embedding_head": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 0.5,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.479671336403699,
+        "0.125": 5.289854352973326,
+        "0.25": 5.2160457553407635,
+        "0.5": 5.173452753429952,
+        "0.75": 5.240918730778776,
+        "1.0": 5.60827347877987
+      },
+      "exact_bigram_bpc": 6.015398930916636,
+      "resonant_memory_bpc": 6.14903588250751,
+      "mixture_bpc": 5.700996609727709,
+      "gain_over_exact_bigram": 0.3144023211889264,
+      "finite": true,
+      "memory_events": 99998,
+      "calibration_audit": {
+        "queries": 24998,
+        "mean_top_xnor_dot": 127.14929194335546,
+        "exact_128_rate": 0.8736698935914873
+      },
+      "test_audit": {
+        "queries": 24998,
+        "mean_top_xnor_dot": 126.79222337787023,
+        "exact_128_rate": 0.818345467637411
+      }
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 0.5,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.479671336403699,
+        "0.125": 5.286969251766534,
+        "0.25": 5.211517285427568,
+        "0.5": 5.167251269889645,
+        "0.75": 5.2338216896976535,
+        "1.0": 5.592753031538475
+      },
+      "exact_bigram_bpc": 6.015398930916636,
+      "resonant_memory_bpc": 6.14820078805517,
+      "mixture_bpc": 5.704330985137978,
+      "gain_over_exact_bigram": 0.3110679457786576,
+      "finite": true,
+      "memory_events": 99998,
+      "calibration_audit": {
+        "queries": 24998,
+        "mean_top_xnor_dot": 126.69685574845988,
+        "exact_128_rate": 0.8736698935914873
+      },
+      "test_audit": {
+        "queries": 24998,
+        "mean_top_xnor_dot": 126.15161212897031,
+        "exact_128_rate": 0.818345467637411
+      }
+    }
+  },
+  "comparisons": {
+    "exact_bigram_minus_true": {
+      "delta_bpc": 0.3144023211889256,
+      "ci95_low": 0.29563726653171324,
+      "ci95_high": 0.3331673758461379,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": 0.0033343754102692054,
+      "ci95_low": -0.005675885618057948,
+      "ci95_high": 0.01234463643859636,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "bigram_minus_true_ge_0_25": true,
+    "bigram_minus_true_ci_positive": true,
+    "token_minus_true_ge_0_15": false,
+    "token_minus_true_ci_positive": false,
+    "true_alpha_positive": true,
+    "all_finite": true,
+    "frame_multiset_equal": true
+  },
+  "provenance": {
+    "code_sha256": "f866013c0003665606d41b3c31619154413803c59a4fe840c0b64fdd41033563",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "956823501f4335c33d8e7ccbebc9a8931de5590214d30a7f2830d39fc5ae5781",
+    "calibration_sha256": "6c4e19b1d95d6b539727de12081a801c42394f0ed59958bba356c271d878360e",
+    "test_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "1bca730413edc7458f2bd9127e3d10e6949f2b482f77f22d0317538186c36075"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 3.654837599999155
+}

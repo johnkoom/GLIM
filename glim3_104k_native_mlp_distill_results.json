@@ -1,0 +1,915 @@
+{
+  "code_version": "GLIM3_104K_NATIVE_MLP_TEACHER_DISTILL_V1",
+  "status": "REGISTERED",
+  "experiment_card": {
+    "question": "Can a GLIM1-style float structural MLP teach a one-bit-weight, six-bit fixed-word GLIM MLP a useful nonlinear 58-bit frame mapping?",
+    "invariant": "Frozen GLIM3 101 100M body/output, exact 58-bit frame addresses, 4/16 relation lanes, final role assembly, data/eval windows and seeds.",
+    "branch": "Residual 58->256->512 float teacher distilled into a matched BitSliceLinear 58->256->512 student.",
+    "control": "Identical CE-only and frame-row-deranged distillation students.",
+    "metrics": "BPC, accuracy, semantic continuation, prefix/order dependence, greedy repetition, frame-code collisions and exact output address.",
+    "claim_boundary": "A pass is teacher-credit evidence only; it is not general semantic understanding or actual packed recurrent-core execution."
+  },
+  "config": {
+    "teacher_steps": 300,
+    "student_steps": 300,
+    "batch_size": 12,
+    "train_seq": 64,
+    "train_chars": 5000000,
+    "validation_windows": 256,
+    "validation_pool": 50000,
+    "dependency_windows": 32,
+    "generation_prompts": 4,
+    "generation_tokens": 60,
+    "teacher_lr": 0.0008,
+    "student_lr": 0.0008
+  },
+  "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+  "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+  "device": "cuda",
+  "anchor": {
+    "official_validation": {
+      "context_mode": "full",
+      "windows": 50000,
+      "tokens": 12800000,
+      "glim_ce": 2.4839412800598146,
+      "glim_bpc": 3.5835697666016784,
+      "glim_ppl": 11.988421153095148,
+      "glim_accuracy": 0.4678996875,
+      "probe_ce": 2.429702714385986,
+      "probe_bpc": 3.505320056879116,
+      "probe_ppl": 11.355505749659878,
+      "probe_accuracy": 0.475648671875,
+      "glim_probe_agreement": 0.85193703125,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "state_positive_rate": 0.4745890118408203,
+      "state_flip_rate": 0.969550868872549,
+      "state_sign_flip_rate": 0.4494409050245098,
+      "state_identity_change_rate": 0.9684728607177734,
+      "slot_bit_accuracy": {
+        "cho_length": 0.859575609375,
+        "cho_payload": 0.90497802734375,
+        "jung_length": 0.84517037109375,
+        "jung_payload": 0.8794903828125,
+        "jong_length": 0.9086641875,
+        "jong_payload": 0.9231201736111111
+      },
+      "layer_write_rates": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "layer_memory_positive_rates": [
+        0.8300380082702636,
+        0.3762991160583496,
+        0.5698148626708984,
+        0.6192496360778809,
+        0.5196816896057129,
+        0.5261802046203613
+      ],
+      "layer_read_rates": [
+        0.32672249292373656,
+        0.5903649035644531,
+        0.44817680961608886,
+        0.5056387412643433,
+        0.4294356313228607,
+        0.3978479648399353
+      ],
+      "layer_bit_flip_rates": [
+        0.24753931732177734,
+        0.13619949035644532,
+        0.1377016731262207,
+        0.13191713745117187,
+        0.13835120315551758,
+        0.21919902877807618
+      ],
+      "layer_evidence_consensus": [
+        2.2935713790893555,
+        1.091829441871643,
+        2.214873960876465,
+        1.7342529681777954,
+        2.293833117828369,
+        2.350757658157349
+      ],
+      "layer_evidence_density": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "output_valid_rate": 1.0
+    },
+    "official_semantic": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747043609619,
+      "true_preferred_rate": 0.578125
+    }
+  },
+  "base": {
+    "validation": {
+      "context_mode": "full",
+      "windows": 256,
+      "tokens": 65536,
+      "glim_ce": 2.478750169277191,
+      "glim_bpc": 3.5760805768188826,
+      "glim_ppl": 11.926349181412421,
+      "glim_accuracy": 0.4683837890625,
+      "probe_ce": 2.4234183356165886,
+      "probe_bpc": 3.496253614793438,
+      "probe_ppl": 11.284367215283662,
+      "probe_accuracy": 0.47589111328125,
+      "glim_probe_agreement": 0.8528900146484375,
+      "frame_bit_accuracy": 0.8986890069369612,
+      "state_positive_rate": 0.47499948740005493,
+      "state_flip_rate": 0.9695584764667585,
+      "state_sign_flip_rate": 0.4493979659734988,
+      "state_identity_change_rate": 0.9684692025184631,
+      "slot_bit_accuracy": {
+        "cho_length": 0.8600128173828125,
+        "cho_payload": 0.9053163528442383,
+        "jung_length": 0.84490966796875,
+        "jung_payload": 0.8794036865234375,
+        "jong_length": 0.908477783203125,
+        "jong_payload": 0.9234873453776041
+      },
+      "layer_write_rates": [
+        0.29246320854872465,
+        0.1148980522993952,
+        0.1295050075277686,
+        0.191561967600137,
+        0.26322674099355936,
+        0.1212291014380753
+      ],
+      "layer_memory_positive_rates": [
+        0.8304535150527954,
+        0.3779345750808716,
+        0.5693584084510803,
+        0.6190755665302277,
+        0.5157915353775024,
+        0.5247838497161865
+      ],
+      "layer_read_rates": [
+        0.326491616666317,
+        0.5903081651777029,
+        0.44813607074320316,
+        0.5057913213968277,
+        0.42949728667736053,
+        0.3967529321089387
+      ],
+      "layer_bit_flip_rates": [
+        0.24752631783485413,
+        0.1357835829257965,
+        0.13783758878707886,
+        0.13220670819282532,
+        0.13853153586387634,
+        0.21963784098625183
+      ],
+      "layer_evidence_consensus": [
+        2.2950012534856796,
+        1.0834019184112549,
+        2.223236843943596,
+        1.739923644810915,
+        2.293774537742138,
+        2.367497108876705
+      ],
+      "layer_evidence_density": [
+        0.29246320854872465,
+        0.1148980522993952,
+        0.1295050075277686,
+        0.191561967600137,
+        0.26322674099355936,
+        0.1212291014380753
+      ],
+      "output_valid_rate": 1.0,
+      "bpc": 3.5760805768188826,
+      "accuracy": 0.4683837890625
+    },
+    "semantic_continuation": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747341632843,
+      "true_preferred_rate": 0.578125
+    },
+    "prefix_dependency": {
+      "full_bpc": 3.6439821650932585,
+      "swapped_bpc": 3.808043295057326,
+      "prefix_dependency_bpc": 0.1640611299640677,
+      "final_state_hamming": 0.1007080078125
+    },
+    "order_dependency": {
+      "full_bpc": 3.5800548379063457,
+      "reversed_bpc": 3.6969483500100813,
+      "order_dependency_bpc": 0.1168935121037355,
+      "final_state_hamming": 0.07867431640625
+    },
+    "generation": {
+      "continuations": {
+        "봄비가 내리는 저녁": " 한 마리가 되었다. 그러나 그 사람들은 그 사람들이 모두 그 사이에 대한 불안감이 있었다. 그는 그 사람들",
+        "오늘 아침에 일어나니": " 그 사람들이 어디 있는지 알 수 없는 일이 아니라 하지만 그 사람들은 그 사람에게 그 사람을 만나게 된다.",
+        "한글은 세종대왕이 만든": " 것이 아니라 그 사람들에게 이렇게 말하는 것이 아니라 그 사람의 이름을 알게 된다. 그러나 그 사람은 그 ",
+        "인공지능이란 컴퓨터가": " 아니라 이를 통해 자신의 생각을 갖고 있는 것이다. 그러나 그 사람들은 자신의 생각에 대한 관심을 갖고 있"
+      },
+      "repeat4": 0.1491228070175439,
+      "cycle": 0.179120605567974,
+      "unique": 0.4708333333333334
+    },
+    "address": {
+      "active_rows": 2560,
+      "unique_input_words": 2560,
+      "input_word_collisions": 0,
+      "fixed_word_grid": true,
+      "exact_output_frame_addresses": true
+    }
+  },
+  "teacher": {
+    "validation": {
+      "context_mode": "full",
+      "windows": 256,
+      "tokens": 65536,
+      "glim_ce": 2.467372789978981,
+      "glim_bpc": 3.559666488127042,
+      "glim_ppl": 11.791427565736004,
+      "glim_accuracy": 0.47216796875,
+      "probe_ce": 2.4164755940437317,
+      "probe_bpc": 3.4862373559561037,
+      "probe_ppl": 11.20629410421591,
+      "probe_accuracy": 0.478179931640625,
+      "glim_probe_agreement": 0.855987548828125,
+      "frame_bit_accuracy": 0.8995600733263739,
+      "state_positive_rate": 0.4766373932361603,
+      "state_flip_rate": 0.9697073244581036,
+      "state_sign_flip_rate": 0.4509426341337316,
+      "state_identity_change_rate": 0.9750087857246399,
+      "slot_bit_accuracy": {
+        "cho_length": 0.86114501953125,
+        "cho_payload": 0.9060888290405273,
+        "jung_length": 0.846435546875,
+        "jung_payload": 0.881298828125,
+        "jong_length": 0.9083587646484375,
+        "jong_payload": 0.923934088812934
+      },
+      "layer_write_rates": [
+        0.29556459467858076,
+        0.11731144855730236,
+        0.132578591350466,
+        0.1934195621870458,
+        0.2650359673425555,
+        0.12303008046001196
+      ],
+      "layer_memory_positive_rates": [
+        0.8313879072666168,
+        0.3661481440067291,
+        0.5707613825798035,
+        0.6148010492324829,
+        0.5199117064476013,
+        0.5236650109291077
+      ],
+      "layer_read_rates": [
+        0.3324232241138816,
+        0.5883323103189468,
+        0.4491642350330949,
+        0.5058567617088556,
+        0.42914303485304117,
+        0.39612061996012926
+      ],
+      "layer_bit_flip_rates": [
+        0.2534015476703644,
+        0.13534605503082275,
+        0.13854143023490906,
+        0.13295769691467285,
+        0.13858217000961304,
+        0.22040298581123352
+      ],
+      "layer_evidence_consensus": [
+        2.258691355586052,
+        1.0716224759817123,
+        2.205531157553196,
+        1.7182450629770756,
+        2.2907522097229958,
+        2.362544745206833
+      ],
+      "layer_evidence_density": [
+        0.29556459467858076,
+        0.11731144855730236,
+        0.132578591350466,
+        0.1934195621870458,
+        0.2650359673425555,
+        0.12303008046001196
+      ],
+      "output_valid_rate": 1.0,
+      "bpc": 3.559666488127042,
+      "accuracy": 0.47216796875
+    },
+    "semantic_continuation": {
+      "true_bpc": 3.9542880058288574,
+      "foil_bpc": 4.265233516693115,
+      "margin_bpc": 0.3109453320503235,
+      "true_preferred_rate": 0.59375
+    },
+    "prefix_dependency": {
+      "full_bpc": 3.63313900292166,
+      "swapped_bpc": 3.7888180424479763,
+      "prefix_dependency_bpc": 0.1556790395263161,
+      "final_state_hamming": 0.09735107421875
+    },
+    "order_dependency": {
+      "full_bpc": 3.5744702172675287,
+      "reversed_bpc": 3.6790776327589265,
+      "order_dependency_bpc": 0.10460741549139818,
+      "final_state_hamming": 0.0799560546875
+    },
+    "generation": {
+      "continuations": {
+        "봄비가 내리는 저녁": " 한 마리가 되었다. 그러나 그 순간 그 사람들은 그 사람들이 모두 그 사이에 빠져 있었다. 그러나 그 사람",
+        "오늘 아침에 일어나니": " 그 아이는 그 아이를 낳는다. 그러나 그 사람은 그 사람의 마음을 알게 되었다. 그러나 그 사람은 그 사람",
+        "한글은 세종대왕이 만든": " 것이었다. 그러나 그는 그 사람들이 그를 위해 그를 보내는 것이 아니라 그 사람들에게 이렇게 말했다.\n\"그",
+        "인공지능이란 컴퓨터가": " 아니라 사회적 지식이 가능하다. 그러나 이것은 사회적 관계에 대한 인간의 자유를 가지고 있는 것이다. 그러"
+      },
+      "repeat4": 0.17105263157894737,
+      "cycle": 0.23724025974025972,
+      "unique": 0.45416666666666666
+    },
+    "address": {
+      "active_rows": 2560,
+      "unique_input_words": 2560,
+      "input_word_collisions": 0,
+      "fixed_word_grid": true,
+      "exact_output_frame_addresses": true
+    },
+    "training": {
+      "history": [
+        {
+          "step": 1,
+          "ce": 3.2612767219543457,
+          "distill": 0.0,
+          "loss": 3.2612767219543457,
+          "grad": 0.03255247324705124
+        },
+        {
+          "step": 60,
+          "ce": 3.2045576572418213,
+          "distill": 0.0,
+          "loss": 3.2045576572418213,
+          "grad": 0.03928546607494354
+        },
+        {
+          "step": 120,
+          "ce": 3.44230580329895,
+          "distill": 0.0,
+          "loss": 3.44230580329895,
+          "grad": 0.04013458266854286
+        },
+        {
+          "step": 180,
+          "ce": 3.3282909393310547,
+          "distill": 0.0,
+          "loss": 3.3282909393310547,
+          "grad": 0.03669734299182892
+        },
+        {
+          "step": 240,
+          "ce": 3.2691092491149902,
+          "distill": 0.0,
+          "loss": 3.2691092491149902,
+          "grad": 0.03734513744711876
+        },
+        {
+          "step": 300,
+          "ce": 3.3437743186950684,
+          "distill": 0.0,
+          "loss": 3.3437743186950684,
+          "grad": 0.036526553332805634
+        }
+      ],
+      "elapsed_seconds": 62.868488073349
+    }
+  },
+  "students": {
+    "ce_only": {
+      "validation": {
+        "context_mode": "full",
+        "windows": 256,
+        "tokens": 65536,
+        "glim_ce": 2.4678695425391197,
+        "glim_bpc": 3.560383150582103,
+        "glim_ppl": 11.797286442652547,
+        "glim_accuracy": 0.4727325439453125,
+        "probe_ce": 2.41809344291687,
+        "probe_bpc": 3.4885714185022882,
+        "probe_ppl": 11.224438868289802,
+        "probe_accuracy": 0.4774169921875,
+        "glim_probe_agreement": 0.856658935546875,
+        "frame_bit_accuracy": 0.8998455179148707,
+        "state_positive_rate": 0.4771155118942261,
+        "state_flip_rate": 0.9697605507046568,
+        "state_sign_flip_rate": 0.450897097120098,
+        "state_identity_change_rate": 0.9741898477077484,
+        "slot_bit_accuracy": {
+          "cho_length": 0.8612060546875,
+          "cho_payload": 0.9058008193969727,
+          "jung_length": 0.8470954895019531,
+          "jung_payload": 0.8820663452148437,
+          "jong_length": 0.9091094970703125,
+          "jong_payload": 0.9243113199869791
+        },
+        "layer_write_rates": [
+          0.2971477145329118,
+          0.11752015072852373,
+          0.1322736805304885,
+          0.19408962596207857,
+          0.26465319842100143,
+          0.12316804425790906
+        ],
+        "layer_memory_positive_rates": [
+          0.8327747583389282,
+          0.36568060517311096,
+          0.5711717903614044,
+          0.613732248544693,
+          0.519946962594986,
+          0.5233885049819946
+        ],
+        "layer_read_rates": [
+          0.3343342412263155,
+          0.5865576788783073,
+          0.44862942211329937,
+          0.5057950913906097,
+          0.4286850895732641,
+          0.39550839737057686
+        ],
+        "layer_bit_flip_rates": [
+          0.25408175587654114,
+          0.1346767246723175,
+          0.1381382942199707,
+          0.13257569074630737,
+          0.13872256875038147,
+          0.22064298391342163
+        ],
+        "layer_evidence_consensus": [
+          2.236554943025112,
+          1.0647066421806812,
+          2.2097721248865128,
+          1.7163563556969166,
+          2.2922552675008774,
+          2.3638449385762215
+        ],
+        "layer_evidence_density": [
+          0.2971477145329118,
+          0.11752015072852373,
+          0.1322736805304885,
+          0.19408962596207857,
+          0.26465319842100143,
+          0.12316804425790906
+        ],
+        "output_valid_rate": 1.0,
+        "bpc": 3.560383150582103,
+        "accuracy": 0.4727325439453125
+      },
+      "semantic_continuation": {
+        "true_bpc": 3.950929641723633,
+        "foil_bpc": 4.2558274269104,
+        "margin_bpc": 0.3048974573612213,
+        "true_preferred_rate": 0.59375
+      },
+      "prefix_dependency": {
+        "full_bpc": 3.629269393277247,
+        "swapped_bpc": 3.792462698785061,
+        "prefix_dependency_bpc": 0.16319330550781394,
+        "final_state_hamming": 0.09600830078125
+      },
+      "order_dependency": {
+        "full_bpc": 3.5668445065282715,
+        "reversed_bpc": 3.6772301951233586,
+        "order_dependency_bpc": 0.11038568859508682,
+        "final_state_hamming": 0.0762939453125
+      },
+      "generation": {
+        "continuations": {
+          "봄비가 내리는 저녁": " 식사 때문에 그 사람들이 모두 그 사람을 보고 있었다. 그러나 그 사람은 그 사람들이 자신의 생각을 알아차",
+          "오늘 아침에 일어나니": " 그 사람들이 있었다. 그 사람들은 그 사람들이 자신을 위해 자신을 위해 자신을 위해 자신을 위해 자신을 위",
+          "한글은 세종대왕이 만든": " 것이다. 그러나 그 사람들은 그 사람들의 이름을 알아차리는 것이 아니라 그 사람의 이름을 알게 된다. 그러",
+          "인공지능이란 컴퓨터가": " 아니라 자신의 생각을 갖고 있는 것이다. 그러나 그 사람들은 자신의 생각을 이루는 것이 아니라 자신의 가치"
+        },
+        "repeat4": 0.2850877192982456,
+        "cycle": 0.30425544241333713,
+        "unique": 0.4083333333333333
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      },
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "ce": 3.2752389907836914,
+            "distill": 0.0,
+            "loss": 3.2752389907836914,
+            "grad": 0.004376093856990337
+          },
+          {
+            "step": 60,
+            "ce": 3.204613208770752,
+            "distill": 0.0,
+            "loss": 3.204613208770752,
+            "grad": 0.0036795472260564566
+          },
+          {
+            "step": 120,
+            "ce": 3.4448373317718506,
+            "distill": 0.0,
+            "loss": 3.4448373317718506,
+            "grad": 0.0038967919535934925
+          },
+          {
+            "step": 180,
+            "ce": 3.3357205390930176,
+            "distill": 0.0,
+            "loss": 3.3357205390930176,
+            "grad": 0.003800962818786502
+          },
+          {
+            "step": 240,
+            "ce": 3.2673375606536865,
+            "distill": 0.0,
+            "loss": 3.2673375606536865,
+            "grad": 0.0038596258964389563
+          },
+          {
+            "step": 300,
+            "ce": 3.3406331539154053,
+            "distill": 0.0,
+            "loss": 3.3406331539154053,
+            "grad": 0.004121480043977499
+          }
+        ],
+        "elapsed_seconds": 63.37227773666382
+      }
+    },
+    "scrambled": {
+      "validation": {
+        "context_mode": "full",
+        "windows": 256,
+        "tokens": 65536,
+        "glim_ce": 2.4915338531136513,
+        "glim_bpc": 3.594523534094036,
+        "glim_ppl": 12.07979054194829,
+        "glim_accuracy": 0.4684600830078125,
+        "probe_ce": 2.443157710134983,
+        "probe_bpc": 3.5247315125213756,
+        "probe_ppl": 11.509326539690866,
+        "probe_accuracy": 0.473663330078125,
+        "glim_probe_agreement": 0.843780517578125,
+        "frame_bit_accuracy": 0.8993035678205819,
+        "state_positive_rate": 0.47697803378105164,
+        "state_flip_rate": 0.9698397168926164,
+        "state_sign_flip_rate": 0.4502607756969976,
+        "state_identity_change_rate": 0.9737854599952698,
+        "slot_bit_accuracy": {
+          "cho_length": 0.860137939453125,
+          "cho_payload": 0.9055557250976562,
+          "jung_length": 0.8463935852050781,
+          "jung_payload": 0.8810867309570313,
+          "jong_length": 0.9085906982421875,
+          "jong_payload": 0.9239239162868924
+        },
+        "layer_write_rates": [
+          0.2985709263011813,
+          0.12025993317365646,
+          0.1367271551862359,
+          0.19748886115849018,
+          0.2686186218634248,
+          0.1234621461480856
+        ],
+        "layer_memory_positive_rates": [
+          0.8341764807701111,
+          0.35928165912628174,
+          0.5746518969535828,
+          0.6124729812145233,
+          0.5180076062679291,
+          0.5242745280265808
+        ],
+        "layer_read_rates": [
+          0.3290765956044197,
+          0.5848363786935806,
+          0.4514228515326977,
+          0.5083519257605076,
+          0.43066402338445187,
+          0.39662637654691935
+        ],
+        "layer_bit_flip_rates": [
+          0.2497192621231079,
+          0.13599345088005066,
+          0.14207139611244202,
+          0.13546746969223022,
+          0.13988205790519714,
+          0.2224806249141693
+        ],
+        "layer_evidence_consensus": [
+          2.193606808781624,
+          1.0168079659342766,
+          2.162893943488598,
+          1.6975828893482685,
+          2.269435793161392,
+          2.346454679965973
+        ],
+        "layer_evidence_density": [
+          0.2985709263011813,
+          0.12025993317365646,
+          0.1367271551862359,
+          0.19748886115849018,
+          0.2686186218634248,
+          0.1234621461480856
+        ],
+        "output_valid_rate": 1.0,
+        "bpc": 3.594523534094036,
+        "accuracy": 0.4684600830078125
+      },
+      "semantic_continuation": {
+        "true_bpc": 3.989020347595215,
+        "foil_bpc": 4.261061668395996,
+        "margin_bpc": 0.272041380405426,
+        "true_preferred_rate": 0.609375
+      },
+      "prefix_dependency": {
+        "full_bpc": 3.6632772426588587,
+        "swapped_bpc": 3.8080622131489212,
+        "prefix_dependency_bpc": 0.14478497049006236,
+        "final_state_hamming": 0.09246826171875
+      },
+      "order_dependency": {
+        "full_bpc": 3.611370814836653,
+        "reversed_bpc": 3.714604432912959,
+        "order_dependency_bpc": 0.10323361807630606,
+        "final_state_hamming": 0.07135009765625
+      },
+      "generation": {
+        "continuations": {
+          "봄비가 내리는 저녁": " 한 마리 한 마리가 들어오는 것이 아니라 그 사람들이 그 사람들을 만나게 된다. 그러나 그 사람들은 그 사",
+          "오늘 아침에 일어나니": " 그 사람들이 그 사람을 만나게 된다. 그러나 그 사람들은 그 사람들이 자신을 위해 자신을 위해 자신을 위해",
+          "한글은 세종대왕이 만든": " 것이다. 그러나 그 사람들은 그 사람들이 그 사람들을 위해 사랑하는 사람들이 있다. 그러나 그들은 그들의 ",
+          "인공지능이란 컴퓨터가": " 아니라 이 세상에서 가장 많은 사람들이 있는 것이다. 그러나 그 사람은 그 사람의 의지를 가지고 있는 것이"
+        },
+        "repeat4": 0.21929824561403513,
+        "cycle": 0.2541711104438255,
+        "unique": 0.38749999999999996
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      },
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "ce": 3.2752389907836914,
+            "distill": 0.9010905027389526,
+            "loss": 3.7257843017578125,
+            "grad": 0.004659281112253666
+          },
+          {
+            "step": 60,
+            "ce": 3.2064638137817383,
+            "distill": 0.8271927833557129,
+            "loss": 3.6200602054595947,
+            "grad": 0.004390133079141378
+          },
+          {
+            "step": 120,
+            "ce": 3.4612090587615967,
+            "distill": 0.7928833365440369,
+            "loss": 3.8576507568359375,
+            "grad": 0.0051423246040940285
+          },
+          {
+            "step": 180,
+            "ce": 3.343132495880127,
+            "distill": 0.7772237658500671,
+            "loss": 3.7317442893981934,
+            "grad": 0.0049078138545155525
+          },
+          {
+            "step": 240,
+            "ce": 3.2755603790283203,
+            "distill": 0.7739352583885193,
+            "loss": 3.6625280380249023,
+            "grad": 0.005393454805016518
+          },
+          {
+            "step": 300,
+            "ce": 3.371586799621582,
+            "distill": 0.7638615965843201,
+            "loss": 3.7535176277160645,
+            "grad": 0.0061304145492613316
+          }
+        ],
+        "elapsed_seconds": 62.76276087760925
+      }
+    },
+    "aligned": {
+      "validation": {
+        "context_mode": "full",
+        "windows": 256,
+        "tokens": 65536,
+        "glim_ce": 2.4666460752487183,
+        "glim_bpc": 3.5586180603895508,
+        "glim_ppl": 11.78286167448981,
+        "glim_accuracy": 0.4726715087890625,
+        "probe_ce": 2.4155035242438316,
+        "probe_bpc": 3.48483495567639,
+        "probe_ppl": 11.195406096957282,
+        "probe_accuracy": 0.477813720703125,
+        "glim_probe_agreement": 0.8532562255859375,
+        "frame_bit_accuracy": 0.8996384719322468,
+        "state_positive_rate": 0.476974755525589,
+        "state_flip_rate": 0.9697367649452359,
+        "state_sign_flip_rate": 0.4507467232498468,
+        "state_identity_change_rate": 0.9740500450134277,
+        "slot_bit_accuracy": {
+          "cho_length": 0.860906982421875,
+          "cho_payload": 0.9059371948242188,
+          "jung_length": 0.8469200134277344,
+          "jung_payload": 0.8815017700195312,
+          "jong_length": 0.908685302734375,
+          "jong_payload": 0.9240765041775174
+        },
+        "layer_write_rates": [
+          0.2949600126594305,
+          0.11707913200370967,
+          0.13241049693897367,
+          0.19323105039075017,
+          0.2648444026708603,
+          0.12336310464888811
+        ],
+        "layer_memory_positive_rates": [
+          0.831631988286972,
+          0.3651234805583954,
+          0.5711502730846405,
+          0.6141529083251953,
+          0.5202431380748749,
+          0.5235462188720703
+        ],
+        "layer_read_rates": [
+          0.3319715391844511,
+          0.5886638071388006,
+          0.4490651497617364,
+          0.505977276712656,
+          0.4291680669412017,
+          0.396286366507411
+        ],
+        "layer_bit_flip_rates": [
+          0.2519543468952179,
+          0.1356583535671234,
+          0.1384533941745758,
+          0.13281115889549255,
+          0.13868355751037598,
+          0.2206641435623169
+        ],
+        "layer_evidence_consensus": [
+          2.259772278368473,
+          1.0750108808279037,
+          2.207285515964031,
+          1.7176102511584759,
+          2.2905304208397865,
+          2.362252451479435
+        ],
+        "layer_evidence_density": [
+          0.2949600126594305,
+          0.11707913200370967,
+          0.13241049693897367,
+          0.19323105039075017,
+          0.2648444026708603,
+          0.12336310464888811
+        ],
+        "output_valid_rate": 1.0,
+        "bpc": 3.5586180603895508,
+        "accuracy": 0.4726715087890625
+      },
+      "semantic_continuation": {
+        "true_bpc": 3.9425997734069824,
+        "foil_bpc": 4.262045860290527,
+        "margin_bpc": 0.31944602727890015,
+        "true_preferred_rate": 0.609375
+      },
+      "prefix_dependency": {
+        "full_bpc": 3.6291723950621604,
+        "swapped_bpc": 3.787262631353573,
+        "prefix_dependency_bpc": 0.1580902362914127,
+        "final_state_hamming": 0.0987548828125
+      },
+      "order_dependency": {
+        "full_bpc": 3.565699102073525,
+        "reversed_bpc": 3.685432735673609,
+        "order_dependency_bpc": 0.11973363360008392,
+        "final_state_hamming": 0.07379150390625
+      },
+      "generation": {
+        "continuations": {
+          "봄비가 내리는 저녁": " 한 마리가 되었다. 그러나 그 사람은 이미 그 사람들이 모두 그 사이에 대한 이야기를 들었다. 그러나 그 ",
+          "오늘 아침에 일어나니": " 그 사람들이 그 사람을 만나게 된다. 그러나 그 사람들은 그 사람들이 자신을 위해 자신을 위해 자신을 위해",
+          "한글은 세종대왕이 만든": " 것이다. 그러나 그 사람들은 그들의 이름을 알 수 있는 것이다. 그러나 그것은 그대의 이름을 그대로 알 수",
+          "인공지능이란 컴퓨터가": " 아니라 이 책을 읽는 것은 아니다. 그러나 그 사람들은 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그"
+        },
+        "repeat4": 0.2105263157894737,
+        "cycle": 0.22358727434528347,
+        "unique": 0.38333333333333336
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      },
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "ce": 3.2752389907836914,
+            "distill": 0.08948548883199692,
+            "loss": 3.319981813430786,
+            "grad": 0.005254748277366161
+          },
+          {
+            "step": 60,
+            "ce": 3.2016196250915527,
+            "distill": 0.019676130264997482,
+            "loss": 3.2114577293395996,
+            "grad": 0.0038654485251754522
+          },
+          {
+            "step": 120,
+            "ce": 3.438558578491211,
+            "distill": 0.01505589485168457,
+            "loss": 3.4460864067077637,
+            "grad": 0.003616516711190343
+          },
+          {
+            "step": 180,
+            "ce": 3.328690528869629,
+            "distill": 0.012956460937857628,
+            "loss": 3.3351688385009766,
+            "grad": 0.0033012761268764734
+          },
+          {
+            "step": 240,
+            "ce": 3.2618765830993652,
+            "distill": 0.01199666690081358,
+            "loss": 3.2678749561309814,
+            "grad": 0.003477727761492133
+          },
+          {
+            "step": 300,
+            "ce": 3.3397159576416016,
+            "distill": 0.01064499281346798,
+            "loss": 3.345038414001465,
+            "grad": 0.003716824809089303
+          }
+        ],
+        "elapsed_seconds": 63.053008794784546
+      }
+    }
+  },
+  "controls": {
+    "frame_derangement_fixed_points": 0,
+    "same_student_initialization": true,
+    "same_training_schedule": true,
+    "frozen_anchor_digest_before": "b78ab0ea5438764e5345138127718b2774274ff63c351f86e8a5f42da4e4c12f",
+    "frozen_anchor_digest_after": "b78ab0ea5438764e5345138127718b2774274ff63c351f86e8a5f42da4e4c12f"
+  },
+  "compute": {
+    "binary_fixed_student": true,
+    "one_bit_forward_weights": true,
+    "six_bit_fixed_words": true,
+    "xnor_eligible": true,
+    "actual_packed_recurrent_core_xnor": 0,
+    "execution_note": "F.linear plus STE simulation; not packed core execution"
+  },
+  "deltas": {
+    "teacher_minus_base_bpc": -0.01641408869184069,
+    "teacher_minus_base_semantic": 0.016570597887039185,
+    "aligned_minus_base_bpc": -0.01746251642933183,
+    "aligned_minus_base_semantic": 0.025071293115615845,
+    "aligned_minus_best_control_bpc": -0.0017650901925523321,
+    "aligned_minus_best_control_semantic": 0.014548569917678833,
+    "aligned_minus_base_repeat4": 0.06140350877192979
+  },
+  "gates": {
+    "teacher_viability": true,
+    "aligned_causality": true,
+    "final_preservation": false,
+    "meaning_gain": true,
+    "passed": false
+  },
+  "verdict": "TEACHER_TRANSFER_PRESERVATION_FAIL"
+}

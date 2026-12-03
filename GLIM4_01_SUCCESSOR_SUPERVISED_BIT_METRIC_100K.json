@@ -1,0 +1,150 @@
+{
+  "schema": "GLIM4_01_SUCCESSOR_SUPERVISED_BIT_METRIC_V1",
+  "verdict": "KILL_SUCCESSOR_SUPERVISED_BIT_METRIC",
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_SUCCESSOR_SUPERVISED_BIT_METRIC_100K.json",
+    "device": "cuda:0",
+    "batch": 128,
+    "weight_rule": "RMS successor-bit Pearson correlation normalized to mean one",
+    "alpha_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "top_k": 64
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.173452753429952,
+        "0.125": 5.246489243738441,
+        "0.25": 5.354460261526135,
+        "0.5": 5.65872649378175,
+        "0.75": 6.165587209376011,
+        "1.0": 8.12777476975283
+      },
+      "exact_floor_bpc": 5.700996609727709,
+      "combined_bpc": 5.700996609727709,
+      "gain_over_floor": 0.0,
+      "learned_metric_only_bpc": 8.206697994450602,
+      "finite": true,
+      "weight_audit": {
+        "minimum": 0.0,
+        "maximum": 5.307497503092091,
+        "mean": 1.0000000000000002,
+        "std": 0.9841843940621877,
+        "top_indices": [
+          126,
+          64,
+          90,
+          127,
+          62,
+          63,
+          60,
+          26,
+          0,
+          24,
+          5,
+          43,
+          41,
+          68,
+          49,
+          39
+        ],
+        "weights_sha256": "fdaed958a438cc4e8554138be768e0dda236a5d8422c886d10a7326eb8038b59"
+      }
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.167251269889645,
+        "0.125": 5.232875409039316,
+        "0.25": 5.33766347488662,
+        "0.5": 5.636808270378867,
+        "0.75": 6.139527059316135,
+        "1.0": 8.162389418185784
+      },
+      "exact_floor_bpc": 5.704330985137978,
+      "combined_bpc": 5.704330985137978,
+      "gain_over_floor": 0.0,
+      "learned_metric_only_bpc": 8.23598804713559,
+      "finite": true,
+      "weight_audit": {
+        "minimum": 0.0,
+        "maximum": 5.112623233661273,
+        "mean": 1.0,
+        "std": 1.021297661801531,
+        "top_indices": [
+          126,
+          127,
+          90,
+          64,
+          70,
+          72,
+          62,
+          60,
+          26,
+          0,
+          63,
+          8,
+          6,
+          13,
+          107,
+          105
+        ],
+        "weights_sha256": "725e45694a6100222ed18221023a549aa2afc9128d04704b82e0365b262368cb"
+      }
+    }
+  },
+  "comparisons": {
+    "exact_floor_minus_true": {
+      "delta_bpc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": 0.0033343754102692054,
+      "ci95_low": -0.005675885618057948,
+      "ci95_high": 0.01234463643859636,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "floor_minus_true_ge_0_15": false,
+    "floor_minus_true_ci_positive": false,
+    "token_minus_true_ge_0_15": false,
+    "token_minus_true_ci_positive": false,
+    "true_alpha_positive": false,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "e94167968c5a789645cb48580b59178b7196b2e639926068a289bf3e643a77b0",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "1bca730413edc7458f2bd9127e3d10e6949f2b482f77f22d0317538186c36075"
+    }
+  },
+  "elapsed_seconds": 5.332422899999074
+}

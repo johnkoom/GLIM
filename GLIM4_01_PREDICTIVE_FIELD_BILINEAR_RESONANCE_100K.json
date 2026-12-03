@@ -1,0 +1,121 @@
+{
+  "schema": "GLIM4_01_PREDICTIVE_FIELD_BILINEAR_RESONANCE_V1",
+  "verdict": "KILL_PREDICTIVE_FIELD_BILINEAR_RESONANCE",
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_PREDICTIVE_FIELD_BILINEAR_RESONANCE_100K.json",
+    "device": "cuda:0",
+    "batch": 128,
+    "ridge": 1.0,
+    "projected_temperature": 0.05,
+    "alpha_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "top_k": 64
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.173452753429952,
+        "0.125": 5.223745563069987,
+        "0.25": 5.316852387932636,
+        "0.5": 5.592296286766358,
+        "0.75": 6.064332254158432,
+        "1.0": 7.980058746145852
+      },
+      "exact_floor_bpc": 5.700996609727709,
+      "combined_bpc": 5.700996609727709,
+      "gain_over_floor": 0.0,
+      "predictive_field_only_bpc": 8.083193532266534,
+      "finite": true,
+      "operator_audit": {
+        "operator_shape": [
+          128,
+          64
+        ],
+        "operator_sha256": "9dc2dc0815cdc05e4650be7dc0f696723e68559e124dee33f472183259b26b52",
+        "train_successor_bit_rmse": 0.5839131444742065,
+        "mean_prediction_norm": 0.9959878619894448,
+        "condition_number": 10.22643885249646
+      }
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.167251269889645,
+        "0.125": 5.216561289804304,
+        "0.25": 5.309967039173936,
+        "0.5": 5.5861212450375834,
+        "0.75": 6.0589757948016825,
+        "1.0": 8.018667833491342
+      },
+      "exact_floor_bpc": 5.704330985137978,
+      "combined_bpc": 5.704330985137978,
+      "gain_over_floor": 0.0,
+      "predictive_field_only_bpc": 8.147458327544358,
+      "finite": true,
+      "operator_audit": {
+        "operator_shape": [
+          128,
+          64
+        ],
+        "operator_sha256": "a660a0abd69956fcaf4aff7c18512fe57fad02aff85d39129e6bea4cf7e9885d",
+        "train_successor_bit_rmse": 0.6490440203907397,
+        "mean_prediction_norm": 1.0866454314910015,
+        "condition_number": 13.214203210079733
+      }
+    }
+  },
+  "comparisons": {
+    "exact_floor_minus_true": {
+      "delta_bpc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": 0.0033343754102692054,
+      "ci95_low": -0.005675885618057948,
+      "ci95_high": 0.01234463643859636,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "floor_minus_true_ge_0_15": false,
+    "floor_minus_true_ci_positive": false,
+    "token_minus_true_ge_0_15": false,
+    "token_minus_true_ci_positive": false,
+    "true_alpha_positive": false,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "d1717ce42ee82e4535e354eee89bd76baa447b732b9bfcb4de9850f1e3cc32e0",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "1bca730413edc7458f2bd9127e3d10e6949f2b482f77f22d0317538186c36075"
+    }
+  },
+  "elapsed_seconds": 5.677837600000203
+}

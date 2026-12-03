@@ -1,0 +1,4176 @@
+{
+  "code_version": "GLIM3_153_LOCAL_BIT_DYNAMIC_WRITE_ACTIONS_V1",
+  "question": "원문 어절의 앞현재뒤 가역 58비트 창에서 전역 역전파 없이 주어쓰기·목적어쓰기·술어닫기 행동을 학습할 수 있는가?",
+  "provenance": {
+    "corpus_zip": "D:\\COPURS_말뭉치\\NIKL_Korean_Multi-layered_Structural_Analysis_Corpus_2025_v1.0.zip",
+    "corpus_zip_sha256": "5e5c554bf408c4de4e804e568d1c9492046fc84ab92c9007eba2358f9157ba78",
+    "train_member": "SXML2502512312.json",
+    "independent_member": "NXML2502512313.json",
+    "card_sha256": "0b95ef7bd6598dcc17ee6119fbb9b8cf392d765c42ead115784f0af567407e73",
+    "source_sha256": "a10451d2ad08875fde6d12025a169cd822cf067e04ab5d8e277ff282d106089c"
+  },
+  "datasets": {
+    "sxml": {
+      "member": "SXML2502512312.json",
+      "rows": 109944,
+      "class_counts": {
+        "유지": 67989,
+        "주어쓰기": 2584,
+        "목적어쓰기": 14657,
+        "술어닫기": 24714
+      },
+      "split_counts": {
+        "test": 27430,
+        "dev": 21528,
+        "train": 60986
+      },
+      "events": 1201,
+      "audit": {
+        "보류_완전사건아님": 23513,
+        "행동_유지": 67989,
+        "행동_목적어쓰기": 14657,
+        "행동_술어닫기": 24714,
+        "완전사건": 1201,
+        "행동_주어쓰기": 2584,
+        "채점가능_완전사건": 1201,
+        "보류_THM_머리없음": 290,
+        "보류_AGT_머리없음": 39,
+        "보류_한어절여러행동": 9,
+        "documents": 75,
+        "rows": 109944,
+        "events": 1201,
+        "unique_address_words": 23719,
+        "address_collisions": 0,
+        "inverse_mismatches": 0
+      }
+    },
+    "nxml": {
+      "member": "NXML2502512313.json",
+      "rows": 226964,
+      "class_counts": {
+        "유지": 151373,
+        "주어쓰기": 8773,
+        "목적어쓰기": 26097,
+        "술어닫기": 40721
+      },
+      "split_counts": {
+        "independent_test": 226964
+      },
+      "events": 4247,
+      "audit": {
+        "보류_완전사건아님": 36459,
+        "행동_유지": 151373,
+        "행동_술어닫기": 40721,
+        "행동_목적어쓰기": 26097,
+        "완전사건": 4262,
+        "행동_주어쓰기": 8773,
+        "채점가능_완전사건": 4247,
+        "보류_AGT_머리없음": 406,
+        "보류_THM_머리없음": 629,
+        "보류_한어절여러행동": 38,
+        "보류_사건행동겹침": 15,
+        "documents": 1027,
+        "rows": 226964,
+        "events": 4247,
+        "unique_address_words": 70104,
+        "address_collisions": 0,
+        "inverse_mismatches": 0
+      }
+    }
+  },
+  "feature_contract": {
+    "frame_bits_per_syllable": 58,
+    "base_dimension": 14,
+    "bit_dimension": 580,
+    "feature_dimension": 594,
+    "morphology_input": false,
+    "bpe": false,
+    "learned_embedding": false,
+    "similarity_search": false
+  },
+  "local_learning_contract": {
+    "rule": "오답행동 미니묶음의 부호다수결 국소 더하기빼기",
+    "weight_type": "signed_int16_bounded",
+    "weight_limit": 7,
+    "global_backprop": false,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "packed_xnor_executed": 0,
+    "actual_integer_accumulation": true
+  },
+  "rule_baseline": {
+    "sxml_test": {
+      "rows": 27430,
+      "class_counts": {
+        "유지": 16795,
+        "주어쓰기": 649,
+        "목적어쓰기": 3731,
+        "술어닫기": 6255
+      },
+      "actions": {
+        "주어쓰기": {
+          "tp": 511,
+          "fp": 4525,
+          "fn": 138,
+          "precision": 0.10146942017474186,
+          "recall": 0.7873651771956857,
+          "f1": 0.1797713280562885
+        },
+        "목적어쓰기": {
+          "tp": 1281,
+          "fp": 288,
+          "fn": 2450,
+          "precision": 0.8164435946462715,
+          "recall": 0.3433395872420263,
+          "f1": 0.4833962264150944
+        },
+        "술어닫기": {
+          "tp": 1731,
+          "fp": 1905,
+          "fn": 4524,
+          "precision": 0.4760726072607261,
+          "recall": 0.2767386091127098,
+          "f1": 0.3500151653017895
+        }
+      },
+      "macro_f1": 0.3377275732577241,
+      "positive_micro_precision": 0.34400937408456206,
+      "positive_micro_recall": 0.3312646920545369,
+      "positive_micro_f1": 0.33751676566392025,
+      "eligible_complete_events": 292,
+      "recovered_complete_events": 50,
+      "complete_event_joint_recall": 0.17123287671232876
+    },
+    "nxml_independent": {
+      "rows": 226964,
+      "class_counts": {
+        "유지": 151373,
+        "주어쓰기": 8773,
+        "목적어쓰기": 26097,
+        "술어닫기": 40721
+      },
+      "actions": {
+        "주어쓰기": {
+          "tp": 8079,
+          "fp": 22757,
+          "fn": 694,
+          "precision": 0.2619989622519133,
+          "recall": 0.9208936509745811,
+          "f1": 0.40793758994167995
+        },
+        "목적어쓰기": {
+          "tp": 15669,
+          "fp": 3931,
+          "fn": 10428,
+          "precision": 0.799438775510204,
+          "recall": 0.6004138406713415,
+          "f1": 0.6857780598288729
+        },
+        "술어닫기": {
+          "tp": 9061,
+          "fp": 4813,
+          "fn": 31660,
+          "precision": 0.6530921147470088,
+          "recall": 0.2225141818717615,
+          "f1": 0.33193515889733494
+        }
+      },
+      "macro_f1": 0.4752169362226293,
+      "positive_micro_precision": 0.5101694915254237,
+      "positive_micro_recall": 0.4340331520948261,
+      "positive_micro_f1": 0.46903167239690924,
+      "eligible_complete_events": 4247,
+      "recovered_complete_events": 1615,
+      "complete_event_joint_recall": 0.38026842477042616
+    }
+  },
+  "arms": {
+    "비트제거소형": {
+      "feature_dimension": 14,
+      "runs": [
+        {
+          "training": {
+            "seed": 15301,
+            "best_epoch": 4,
+            "best_dev_macro_f1": 0.2426716570839087,
+            "mistake_row_updates": 302496,
+            "nonzero": 56,
+            "saturated": 26,
+            "parameter_count": 56,
+            "parameter_bytes": 112,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 37774,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 37903,
+                "dev_macro_f1": 0.2194247936891788
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 37891,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 37728,
+                "dev_macro_f1": 0.2426716570839087
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 37742,
+                "dev_macro_f1": 0.0552140954722393
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 37921,
+                "dev_macro_f1": 0.22070399838256985
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 37733,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 37804,
+                "dev_macro_f1": 0.20196318726353893
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 248,
+                "fp": 5991,
+                "fn": 401,
+                "precision": 0.03974995992947588,
+                "recall": 0.38212634822804314,
+                "f1": 0.07200929152148665
+              },
+              "목적어쓰기": {
+                "tp": 2467,
+                "fp": 11675,
+                "fn": 1264,
+                "precision": 0.17444491585348607,
+                "recall": 0.6612168319485393,
+                "f1": 0.27605885973255745
+              },
+              "술어닫기": {
+                "tp": 2794,
+                "fp": 4199,
+                "fn": 3461,
+                "precision": 0.39954239954239956,
+                "recall": 0.4466826538768985,
+                "f1": 0.42179951690821255
+              }
+            },
+            "macro_f1": 0.2566225560540855,
+            "positive_micro_precision": 0.20124936070724045,
+            "positive_micro_recall": 0.5180065820404325,
+            "positive_micro_f1": 0.2898787129364098,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 29,
+            "complete_event_joint_recall": 0.09931506849315068
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 1542,
+                "fp": 56489,
+                "fn": 7231,
+                "precision": 0.026572004618221297,
+                "recall": 0.17576655648010941,
+                "f1": 0.04616490030537094
+              },
+              "목적어쓰기": {
+                "tp": 16404,
+                "fp": 89871,
+                "fn": 9693,
+                "precision": 0.15435426958362738,
+                "recall": 0.6285779974709736,
+                "f1": 0.24784697670202155
+              },
+              "술어닫기": {
+                "tp": 20505,
+                "fp": 40893,
+                "fn": 20216,
+                "precision": 0.33396853317697645,
+                "recall": 0.5035485376095872,
+                "f1": 0.4015903015109823
+              }
+            },
+            "macro_f1": 0.23186739283945826,
+            "positive_micro_precision": 0.1703602948995144,
+            "positive_micro_recall": 0.5086716672619757,
+            "positive_micro_f1": 0.25523822167643007,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 364,
+            "complete_event_joint_recall": 0.08570755827643042
+          }
+        },
+        {
+          "training": {
+            "seed": 15302,
+            "best_epoch": 6,
+            "best_dev_macro_f1": 0.2400885844050704,
+            "mistake_row_updates": 302663,
+            "nonzero": 55,
+            "saturated": 27,
+            "parameter_count": 56,
+            "parameter_bytes": 112,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 38051,
+                "dev_macro_f1": 0.03729273617749455
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 37681,
+                "dev_macro_f1": 0.2370371345419016
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 37773,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 37860,
+                "dev_macro_f1": 0.21563983139599618
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 37940,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 37746,
+                "dev_macro_f1": 0.2400885844050704
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 37826,
+                "dev_macro_f1": 0.03729273617749455
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 37786,
+                "dev_macro_f1": 0.21555980534996486
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 113,
+                "fp": 1567,
+                "fn": 536,
+                "precision": 0.06726190476190476,
+                "recall": 0.17411402157164868,
+                "f1": 0.09703735508802061
+              },
+              "목적어쓰기": {
+                "tp": 2965,
+                "fp": 15978,
+                "fn": 766,
+                "precision": 0.15652219817346777,
+                "recall": 0.7946931117662825,
+                "f1": 0.2615330334303608
+              },
+              "술어닫기": {
+                "tp": 2765,
+                "fp": 4042,
+                "fn": 3490,
+                "precision": 0.4061995005141766,
+                "recall": 0.44204636290967225,
+                "f1": 0.42336548767416937
+              }
+            },
+            "macro_f1": 0.2606452920641836,
+            "positive_micro_precision": 0.21301494713816987,
+            "positive_micro_recall": 0.5494123178185237,
+            "positive_micro_f1": 0.307001182188362,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 14,
+            "complete_event_joint_recall": 0.04794520547945205
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 539,
+                "fp": 5250,
+                "fn": 8234,
+                "precision": 0.09310761789600967,
+                "recall": 0.061438504502450704,
+                "f1": 0.07402829281692075
+              },
+              "목적어쓰기": {
+                "tp": 19453,
+                "fp": 141301,
+                "fn": 6644,
+                "precision": 0.12101098572974855,
+                "recall": 0.7454113499635974,
+                "f1": 0.20821938335893303
+              },
+              "술어닫기": {
+                "tp": 20474,
+                "fp": 39947,
+                "fn": 20247,
+                "precision": 0.3388556958673309,
+                "recall": 0.5027872596449007,
+                "f1": 0.4048565383322458
+              }
+            },
+            "macro_f1": 0.2290347381693665,
+            "positive_micro_precision": 0.17829259265786646,
+            "positive_micro_recall": 0.5353282798216719,
+            "positive_micro_f1": 0.26749516616813473,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 141,
+            "complete_event_joint_recall": 0.033199905815870026
+          }
+        },
+        {
+          "training": {
+            "seed": 15303,
+            "best_epoch": 2,
+            "best_dev_macro_f1": 0.2254282723987474,
+            "mistake_row_updates": 302657,
+            "nonzero": 55,
+            "saturated": 30,
+            "parameter_count": 56,
+            "parameter_bytes": 112,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 37797,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 38064,
+                "dev_macro_f1": 0.2254282723987474
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 37831,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 37923,
+                "dev_macro_f1": 0.2058575561730173
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 37817,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 37625,
+                "dev_macro_f1": 0.2101511040946271
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 37736,
+                "dev_macro_f1": 0.020317694865164392
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 37864,
+                "dev_macro_f1": 0.20917185512983946
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 127,
+                "fp": 2210,
+                "fn": 522,
+                "precision": 0.05434317501069748,
+                "recall": 0.19568567026194145,
+                "f1": 0.08506363027461487
+              },
+              "목적어쓰기": {
+                "tp": 3407,
+                "fp": 17915,
+                "fn": 324,
+                "precision": 0.15978801238157772,
+                "recall": 0.9131600107209863,
+                "f1": 0.27198339520217135
+              },
+              "술어닫기": {
+                "tp": 1745,
+                "fp": 2026,
+                "fn": 4510,
+                "precision": 0.46274197825510477,
+                "recall": 0.2789768185451639,
+                "f1": 0.3480949531218831
+              }
+            },
+            "macro_f1": 0.23504732619955646,
+            "positive_micro_precision": 0.1924535180459351,
+            "positive_micro_recall": 0.49637987776210624,
+            "positive_micro_f1": 0.2773676605805858,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 14,
+            "complete_event_joint_recall": 0.04794520547945205
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 1058,
+                "fp": 17715,
+                "fn": 7715,
+                "precision": 0.0563575347573643,
+                "recall": 0.12059728713097002,
+                "f1": 0.07681696072024977
+              },
+              "목적어쓰기": {
+                "tp": 23992,
+                "fp": 170323,
+                "fn": 2105,
+                "precision": 0.12346962406401976,
+                "recall": 0.9193393876690807,
+                "f1": 0.21770139556829934
+              },
+              "술어닫기": {
+                "tp": 9054,
+                "fp": 4822,
+                "fn": 31667,
+                "precision": 0.6524935139809743,
+                "recall": 0.22234228039586454,
+                "f1": 0.3316665750865432
+              }
+            },
+            "macro_f1": 0.20872831045836407,
+            "positive_micro_precision": 0.1502617155143547,
+            "positive_micro_recall": 0.4511648212088741,
+            "positive_micro_f1": 0.22544000264414735,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 202,
+            "complete_event_joint_recall": 0.04756298563692018
+          }
+        },
+        {
+          "training": {
+            "seed": 15304,
+            "best_epoch": 2,
+            "best_dev_macro_f1": 0.2222090112660349,
+            "mistake_row_updates": 302178,
+            "nonzero": 56,
+            "saturated": 30,
+            "parameter_count": 56,
+            "parameter_bytes": 112,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 37914,
+                "dev_macro_f1": 0.020317694865164392
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 37597,
+                "dev_macro_f1": 0.2222090112660349
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 37707,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 37822,
+                "dev_macro_f1": 0.2109355928487974
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 37991,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 37741,
+                "dev_macro_f1": 0.19689232523423783
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 37768,
+                "dev_macro_f1": 0.005587707044502095
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 37638,
+                "dev_macro_f1": 0.18888379980530154
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 180,
+                "fp": 3364,
+                "fn": 469,
+                "precision": 0.050790067720090294,
+                "recall": 0.2773497688751926,
+                "f1": 0.08585738134986882
+              },
+              "목적어쓰기": {
+                "tp": 2919,
+                "fp": 12794,
+                "fn": 812,
+                "precision": 0.1857697447973016,
+                "recall": 0.7823639774859287,
+                "f1": 0.3002468627854351
+              },
+              "술어닫기": {
+                "tp": 2364,
+                "fp": 5809,
+                "fn": 3891,
+                "precision": 0.28924507524776705,
+                "recall": 0.3779376498800959,
+                "f1": 0.3276961463820349
+              }
+            },
+            "macro_f1": 0.23793346350577962,
+            "positive_micro_precision": 0.1991615020051039,
+            "positive_micro_recall": 0.5136812411847673,
+            "positive_micro_f1": 0.28703533429659794,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 34,
+            "complete_event_joint_recall": 0.11643835616438356
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 874,
+                "fp": 9678,
+                "fn": 7899,
+                "precision": 0.08282789992418499,
+                "recall": 0.09962384589080132,
+                "f1": 0.09045278137128074
+              },
+              "목적어쓰기": {
+                "tp": 23224,
+                "fp": 143283,
+                "fn": 2873,
+                "precision": 0.13947761955953802,
+                "recall": 0.8899107177070161,
+                "f1": 0.24115802371705672
+              },
+              "술어닫기": {
+                "tp": 13009,
+                "fp": 36896,
+                "fn": 27712,
+                "precision": 0.26067528303777177,
+                "recall": 0.31946661427764544,
+                "f1": 0.28709200450201927
+              }
+            },
+            "macro_f1": 0.20623426986345225,
+            "positive_micro_precision": 0.1634928887400645,
+            "positive_micro_recall": 0.4908917728300988,
+            "positive_micro_f1": 0.24529093883756672,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 241,
+            "complete_event_joint_recall": 0.05674593830939487
+          }
+        },
+        {
+          "training": {
+            "seed": 15305,
+            "best_epoch": 4,
+            "best_dev_macro_f1": 0.24882058170736232,
+            "mistake_row_updates": 302281,
+            "nonzero": 55,
+            "saturated": 26,
+            "parameter_count": 56,
+            "parameter_bytes": 112,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 37869,
+                "dev_macro_f1": 0.03729273617749455
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 37815,
+                "dev_macro_f1": 0.2255609430287383
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 37942,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 37664,
+                "dev_macro_f1": 0.24882058170736232
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 37539,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 37782,
+                "dev_macro_f1": 0.21801735271726
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 37988,
+                "dev_macro_f1": 0.1148280558392918
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 37682,
+                "dev_macro_f1": 0.22459686702367399
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 162,
+                "fp": 2684,
+                "fn": 487,
+                "precision": 0.05692199578355587,
+                "recall": 0.24961479198767333,
+                "f1": 0.0927038626609442
+              },
+              "목적어쓰기": {
+                "tp": 2348,
+                "fp": 12417,
+                "fn": 1383,
+                "precision": 0.15902472062309517,
+                "recall": 0.6293218976145806,
+                "f1": 0.2538927335640139
+              },
+              "술어닫기": {
+                "tp": 3593,
+                "fp": 6226,
+                "fn": 2662,
+                "precision": 0.3659232101028618,
+                "recall": 0.5744204636290967,
+                "f1": 0.44705735971133503
+              }
+            },
+            "macro_f1": 0.264551318645431,
+            "positive_micro_precision": 0.22249362012395188,
+            "positive_micro_recall": 0.573859896567936,
+            "positive_micro_f1": 0.3206620254827269,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 36,
+            "complete_event_joint_recall": 0.1232876712328767
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 1214,
+                "fp": 8077,
+                "fn": 7559,
+                "precision": 0.13066408352168765,
+                "recall": 0.13837911774763478,
+                "f1": 0.1344109831709477
+              },
+              "목적어쓰기": {
+                "tp": 16670,
+                "fp": 130726,
+                "fn": 9427,
+                "precision": 0.11309669190480068,
+                "recall": 0.6387707399317929,
+                "f1": 0.19216913650694845
+              },
+              "술어닫기": {
+                "tp": 22216,
+                "fp": 48061,
+                "fn": 18505,
+                "precision": 0.31612049461416963,
+                "recall": 0.5455661697895435,
+                "f1": 0.4002955008198346
+              }
+            },
+            "macro_f1": 0.2422918734992436,
+            "positive_micro_precision": 0.17668000211487284,
+            "positive_micro_recall": 0.530486433570134,
+            "positive_micro_f1": 0.2650757713473583,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 199,
+            "complete_event_joint_recall": 0.046856604662114436
+          }
+        }
+      ],
+      "mean_sxml_macro_f1": 0.25095999129380725,
+      "mean_nxml_macro_f1": 0.22363131696597693,
+      "mean_sxml_event_recall": 0.086986301369863,
+      "mean_nxml_event_recall": 0.05401459854014599,
+      "chosen_seed_index_by_dev": 4,
+      "chosen_sxml_test": {
+        "rows": 27430,
+        "class_counts": {
+          "유지": 16795,
+          "주어쓰기": 649,
+          "목적어쓰기": 3731,
+          "술어닫기": 6255
+        },
+        "actions": {
+          "주어쓰기": {
+            "tp": 162,
+            "fp": 2684,
+            "fn": 487,
+            "precision": 0.05692199578355587,
+            "recall": 0.24961479198767333,
+            "f1": 0.0927038626609442
+          },
+          "목적어쓰기": {
+            "tp": 2348,
+            "fp": 12417,
+            "fn": 1383,
+            "precision": 0.15902472062309517,
+            "recall": 0.6293218976145806,
+            "f1": 0.2538927335640139
+          },
+          "술어닫기": {
+            "tp": 3593,
+            "fp": 6226,
+            "fn": 2662,
+            "precision": 0.3659232101028618,
+            "recall": 0.5744204636290967,
+            "f1": 0.44705735971133503
+          }
+        },
+        "macro_f1": 0.264551318645431,
+        "positive_micro_precision": 0.22249362012395188,
+        "positive_micro_recall": 0.573859896567936,
+        "positive_micro_f1": 0.3206620254827269,
+        "eligible_complete_events": 292,
+        "recovered_complete_events": 36,
+        "complete_event_joint_recall": 0.1232876712328767
+      },
+      "chosen_nxml_independent": {
+        "rows": 226964,
+        "class_counts": {
+          "유지": 151373,
+          "주어쓰기": 8773,
+          "목적어쓰기": 26097,
+          "술어닫기": 40721
+        },
+        "actions": {
+          "주어쓰기": {
+            "tp": 1214,
+            "fp": 8077,
+            "fn": 7559,
+            "precision": 0.13066408352168765,
+            "recall": 0.13837911774763478,
+            "f1": 0.1344109831709477
+          },
+          "목적어쓰기": {
+            "tp": 16670,
+            "fp": 130726,
+            "fn": 9427,
+            "precision": 0.11309669190480068,
+            "recall": 0.6387707399317929,
+            "f1": 0.19216913650694845
+          },
+          "술어닫기": {
+            "tp": 22216,
+            "fp": 48061,
+            "fn": 18505,
+            "precision": 0.31612049461416963,
+            "recall": 0.5455661697895435,
+            "f1": 0.4002955008198346
+          }
+        },
+        "macro_f1": 0.2422918734992436,
+        "positive_micro_precision": 0.17668000211487284,
+        "positive_micro_recall": 0.530486433570134,
+        "positive_micro_f1": 0.2650757713473583,
+        "eligible_complete_events": 4247,
+        "recovered_complete_events": 199,
+        "complete_event_joint_recall": 0.046856604662114436
+      }
+    },
+    "전체글림비트": {
+      "feature_dimension": 594,
+      "runs": [
+        {
+          "training": {
+            "seed": 15301,
+            "best_epoch": 5,
+            "best_dev_macro_f1": 0.3310926809545164,
+            "mistake_row_updates": 266452,
+            "nonzero": 2357,
+            "saturated": 1420,
+            "parameter_count": 2376,
+            "parameter_bytes": 4752,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 34272,
+                "dev_macro_f1": 0.26421963223989975
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 33718,
+                "dev_macro_f1": 0.008606487542976589
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 33211,
+                "dev_macro_f1": 0.32006901549213856
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 33163,
+                "dev_macro_f1": 0.021692990326914796
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 32941,
+                "dev_macro_f1": 0.3310926809545164
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 33296,
+                "dev_macro_f1": 0.016070609654574602
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 33100,
+                "dev_macro_f1": 0.32136970069431653
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 32751,
+                "dev_macro_f1": 0.11178404568264406
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 398,
+                "fp": 5485,
+                "fn": 251,
+                "precision": 0.06765255821859595,
+                "recall": 0.613251155624037,
+                "f1": 0.12186160440906306
+              },
+              "목적어쓰기": {
+                "tp": 2526,
+                "fp": 5633,
+                "fn": 1205,
+                "precision": 0.3095967643093516,
+                "recall": 0.6770302867863843,
+                "f1": 0.42489486963835155
+              },
+              "술어닫기": {
+                "tp": 4462,
+                "fp": 8172,
+                "fn": 1793,
+                "precision": 0.35317397498812725,
+                "recall": 0.7133493205435651,
+                "f1": 0.47244427973953096
+              }
+            },
+            "macro_f1": 0.33973358459564856,
+            "positive_micro_precision": 0.27687809266756636,
+            "positive_micro_recall": 0.6944992947813823,
+            "positive_micro_f1": 0.39591541368497224,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 110,
+            "complete_event_joint_recall": 0.3767123287671233
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 2613,
+                "fp": 38262,
+                "fn": 6160,
+                "precision": 0.06392660550458716,
+                "recall": 0.2978456628291348,
+                "f1": 0.10526103770544634
+              },
+              "목적어쓰기": {
+                "tp": 19715,
+                "fp": 59698,
+                "fn": 6382,
+                "precision": 0.24825910115472277,
+                "recall": 0.7554508181016976,
+                "f1": 0.37370865320822677
+              },
+              "술어닫기": {
+                "tp": 28265,
+                "fp": 76360,
+                "fn": 12456,
+                "precision": 0.2701553166069295,
+                "recall": 0.6941136023182142,
+                "f1": 0.3889339919915236
+              }
+            },
+            "macro_f1": 0.28930122763506555,
+            "positive_micro_precision": 0.22494475641692566,
+            "positive_micro_recall": 0.6692992552023389,
+            "positive_micro_f1": 0.3367209754279477,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 791,
+            "complete_event_joint_recall": 0.1862491170237815
+          }
+        },
+        {
+          "training": {
+            "seed": 15302,
+            "best_epoch": 5,
+            "best_dev_macro_f1": 0.31976853660667776,
+            "mistake_row_updates": 265678,
+            "nonzero": 2353,
+            "saturated": 1312,
+            "parameter_count": 2376,
+            "parameter_bytes": 4752,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 34093,
+                "dev_macro_f1": 0.2649338717661402
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 33833,
+                "dev_macro_f1": 0.05101791261621314
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 32878,
+                "dev_macro_f1": 0.30352763137588096
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 32941,
+                "dev_macro_f1": 0.022938576935190736
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 32994,
+                "dev_macro_f1": 0.31976853660667776
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 32877,
+                "dev_macro_f1": 0.04019569850763262
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 32891,
+                "dev_macro_f1": 0.30136021303437
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 33171,
+                "dev_macro_f1": 0.018022211504335847
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 165,
+                "fp": 1209,
+                "fn": 484,
+                "precision": 0.12008733624454149,
+                "recall": 0.2542372881355932,
+                "f1": 0.16312407315867525
+              },
+              "목적어쓰기": {
+                "tp": 1828,
+                "fp": 3601,
+                "fn": 1903,
+                "precision": 0.33671025971633817,
+                "recall": 0.489949075314929,
+                "f1": 0.39912663755458516
+              },
+              "술어닫기": {
+                "tp": 5710,
+                "fp": 13753,
+                "fn": 545,
+                "precision": 0.29337717720803574,
+                "recall": 0.9128697042366107,
+                "f1": 0.44404697099307877
+              }
+            },
+            "macro_f1": 0.33543256056877974,
+            "positive_micro_precision": 0.29326886469199726,
+            "positive_micro_recall": 0.7243065350258581,
+            "positive_micro_f1": 0.4174954608276198,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 31,
+            "complete_event_joint_recall": 0.10616438356164383
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 225,
+                "fp": 7162,
+                "fn": 8548,
+                "precision": 0.030458914308921076,
+                "recall": 0.02564687108172803,
+                "f1": 0.027846534653465347
+              },
+              "목적어쓰기": {
+                "tp": 14991,
+                "fp": 34329,
+                "fn": 11106,
+                "precision": 0.3039537712895377,
+                "recall": 0.5744338429704564,
+                "f1": 0.3975496240900593
+              },
+              "술어닫기": {
+                "tp": 37627,
+                "fp": 130337,
+                "fn": 3094,
+                "precision": 0.224018242004239,
+                "recall": 0.9240195476535449,
+                "f1": 0.3606104894937346
+              }
+            },
+            "macro_f1": 0.2620022160790864,
+            "positive_micro_precision": 0.23520169492279822,
+            "positive_micro_recall": 0.6990647034699898,
+            "positive_micro_f1": 0.35197927143627894,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 62,
+            "complete_event_joint_recall": 0.014598540145985401
+          }
+        },
+        {
+          "training": {
+            "seed": 15303,
+            "best_epoch": 8,
+            "best_dev_macro_f1": 0.3239099848902313,
+            "mistake_row_updates": 264272,
+            "nonzero": 2355,
+            "saturated": 1398,
+            "parameter_count": 2376,
+            "parameter_bytes": 4752,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 33572,
+                "dev_macro_f1": 0.005241337694890502
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 33129,
+                "dev_macro_f1": 0.32351363869814387
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 32707,
+                "dev_macro_f1": 0.011573503986175971
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 32712,
+                "dev_macro_f1": 0.3207245843541504
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 32571,
+                "dev_macro_f1": 0.014984010543963248
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 32793,
+                "dev_macro_f1": 0.28398987147612564
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 33477,
+                "dev_macro_f1": 0.004557280700507158
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 33311,
+                "dev_macro_f1": 0.3239099848902313
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 332,
+                "fp": 3550,
+                "fn": 317,
+                "precision": 0.08552292632663576,
+                "recall": 0.5115562403697997,
+                "f1": 0.14654601633193556
+              },
+              "목적어쓰기": {
+                "tp": 2203,
+                "fp": 4250,
+                "fn": 1528,
+                "precision": 0.34139160080582676,
+                "recall": 0.5904583221656392,
+                "f1": 0.4326394344069128
+              },
+              "술어닫기": {
+                "tp": 5069,
+                "fp": 11215,
+                "fn": 1186,
+                "precision": 0.3112871530336527,
+                "recall": 0.8103916866506795,
+                "f1": 0.44979812768978217
+              }
+            },
+            "macro_f1": 0.34299452614287684,
+            "positive_micro_precision": 0.2856606183553101,
+            "positive_micro_recall": 0.7149976492712741,
+            "positive_micro_f1": 0.40822462017501476,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 87,
+            "complete_event_joint_recall": 0.2979452054794521
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 850,
+                "fp": 24166,
+                "fn": 7923,
+                "precision": 0.033978253917492804,
+                "recall": 0.09688817964208367,
+                "f1": 0.05031223179141141
+              },
+              "목적어쓰기": {
+                "tp": 19430,
+                "fp": 50818,
+                "fn": 6667,
+                "precision": 0.27659150438446645,
+                "recall": 0.7445300226079626,
+                "f1": 0.4033421557942809
+              },
+              "술어닫기": {
+                "tp": 33024,
+                "fp": 97552,
+                "fn": 7697,
+                "precision": 0.2529101825756647,
+                "recall": 0.8109820485744457,
+                "f1": 0.38557592952591113
+              }
+            },
+            "macro_f1": 0.27974343903720117,
+            "positive_micro_precision": 0.23602550478214665,
+            "positive_micro_recall": 0.7051633130928285,
+            "positive_micro_f1": 0.35367297988594404,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 299,
+            "complete_event_joint_recall": 0.07040263715563927
+          }
+        },
+        {
+          "training": {
+            "seed": 15304,
+            "best_epoch": 2,
+            "best_dev_macro_f1": 0.32122518255988164,
+            "mistake_row_updates": 262893,
+            "nonzero": 2348,
+            "saturated": 1298,
+            "parameter_count": 2376,
+            "parameter_bytes": 4752,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 34364,
+                "dev_macro_f1": 0.006060130860721779
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 33083,
+                "dev_macro_f1": 0.32122518255988164
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 32501,
+                "dev_macro_f1": 0.013003926256857127
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 32518,
+                "dev_macro_f1": 0.27248645354523926
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 32968,
+                "dev_macro_f1": 0.02603837020282833
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 32467,
+                "dev_macro_f1": 0.3090655634358813
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 32417,
+                "dev_macro_f1": 0.015063125472007716
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 32575,
+                "dev_macro_f1": 0.2834824163189594
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 231,
+                "fp": 1169,
+                "fn": 418,
+                "precision": 0.165,
+                "recall": 0.3559322033898305,
+                "f1": 0.22547584187408495
+              },
+              "목적어쓰기": {
+                "tp": 2625,
+                "fp": 7430,
+                "fn": 1106,
+                "precision": 0.2610641471904525,
+                "recall": 0.7035647279549718,
+                "f1": 0.3808211228782823
+              },
+              "술어닫기": {
+                "tp": 4950,
+                "fp": 9930,
+                "fn": 1305,
+                "precision": 0.3326612903225806,
+                "recall": 0.7913669064748201,
+                "f1": 0.468417317246274
+              }
+            },
+            "macro_f1": 0.3582380939995471,
+            "positive_micro_precision": 0.296411619517752,
+            "positive_micro_recall": 0.7339915373765867,
+            "positive_micro_f1": 0.42228834189883685,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 64,
+            "complete_event_joint_recall": 0.2191780821917808
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 348,
+                "fp": 9312,
+                "fn": 8425,
+                "precision": 0.03602484472049689,
+                "recall": 0.039667160606406016,
+                "f1": 0.03775836814408941
+              },
+              "목적어쓰기": {
+                "tp": 21185,
+                "fp": 78033,
+                "fn": 4912,
+                "precision": 0.21351972424358484,
+                "recall": 0.8117791317009618,
+                "f1": 0.33810796792083947
+              },
+              "술어닫기": {
+                "tp": 32190,
+                "fp": 83547,
+                "fn": 8531,
+                "precision": 0.2781305891806423,
+                "recall": 0.7905012155890081,
+                "f1": 0.41148423219010855
+              }
+            },
+            "macro_f1": 0.2624501894183458,
+            "positive_micro_precision": 0.23917814927765288,
+            "positive_micro_recall": 0.710706301014671,
+            "positive_micro_f1": 0.3579075701351738,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 106,
+            "complete_event_joint_recall": 0.024958794443136333
+          }
+        },
+        {
+          "training": {
+            "seed": 15305,
+            "best_epoch": 2,
+            "best_dev_macro_f1": 0.3463047313393073,
+            "mistake_row_updates": 260567,
+            "nonzero": 2348,
+            "saturated": 792,
+            "parameter_count": 2376,
+            "parameter_bytes": 4752,
+            "history": [
+              {
+                "epoch": 1,
+                "mistake_rows": 31495,
+                "dev_macro_f1": 0.0
+              },
+              {
+                "epoch": 2,
+                "mistake_rows": 30640,
+                "dev_macro_f1": 0.3463047313393073
+              },
+              {
+                "epoch": 3,
+                "mistake_rows": 33900,
+                "dev_macro_f1": 0.30623096373668607
+              },
+              {
+                "epoch": 4,
+                "mistake_rows": 32966,
+                "dev_macro_f1": 0.026481614526940863
+              },
+              {
+                "epoch": 5,
+                "mistake_rows": 33018,
+                "dev_macro_f1": 0.3024406769419407
+              },
+              {
+                "epoch": 6,
+                "mistake_rows": 32867,
+                "dev_macro_f1": 0.01102559232290945
+              },
+              {
+                "epoch": 7,
+                "mistake_rows": 32829,
+                "dev_macro_f1": 0.32446481394258825
+              },
+              {
+                "epoch": 8,
+                "mistake_rows": 32852,
+                "dev_macro_f1": 0.015964975107067056
+              }
+            ]
+          },
+          "sxml_test": {
+            "rows": 27430,
+            "class_counts": {
+              "유지": 16795,
+              "주어쓰기": 649,
+              "목적어쓰기": 3731,
+              "술어닫기": 6255
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 314,
+                "fp": 2696,
+                "fn": 335,
+                "precision": 0.10431893687707641,
+                "recall": 0.48382126348228044,
+                "f1": 0.17163159333151135
+              },
+              "목적어쓰기": {
+                "tp": 1930,
+                "fp": 2271,
+                "fn": 1801,
+                "precision": 0.4594144251368722,
+                "recall": 0.5172875904583222,
+                "f1": 0.486636409480585
+              },
+              "술어닫기": {
+                "tp": 4788,
+                "fp": 9785,
+                "fn": 1467,
+                "precision": 0.3285528031290743,
+                "recall": 0.7654676258992805,
+                "f1": 0.4597657000192049
+              }
+            },
+            "macro_f1": 0.37267790094376707,
+            "positive_micro_precision": 0.3228057289753948,
+            "positive_micro_recall": 0.661212976022567,
+            "positive_micro_f1": 0.43381967364816926,
+            "eligible_complete_events": 292,
+            "recovered_complete_events": 87,
+            "complete_event_joint_recall": 0.2979452054794521
+          },
+          "nxml_independent": {
+            "rows": 226964,
+            "class_counts": {
+              "유지": 151373,
+              "주어쓰기": 8773,
+              "목적어쓰기": 26097,
+              "술어닫기": 40721
+            },
+            "actions": {
+              "주어쓰기": {
+                "tp": 1169,
+                "fp": 25547,
+                "fn": 7604,
+                "precision": 0.04375655038179368,
+                "recall": 0.13324974353128918,
+                "f1": 0.06587956831694326
+              },
+              "목적어쓰기": {
+                "tp": 17513,
+                "fp": 28597,
+                "fn": 8584,
+                "precision": 0.3798091520277597,
+                "recall": 0.6710733034448404,
+                "f1": 0.48507762405306964
+              },
+              "술어닫기": {
+                "tp": 31829,
+                "fp": 91206,
+                "fn": 8892,
+                "precision": 0.25869874425976347,
+                "recall": 0.781636010903465,
+                "f1": 0.3887369012433132
+              }
+            },
+            "macro_f1": 0.3132313645377754,
+            "positive_micro_precision": 0.2578920765236571,
+            "positive_micro_recall": 0.6682144699765845,
+            "positive_micro_f1": 0.3721541930064984,
+            "eligible_complete_events": 4247,
+            "recovered_complete_events": 379,
+            "complete_event_joint_recall": 0.08923946315045915
+          }
+        }
+      ],
+      "mean_sxml_macro_f1": 0.3498153332501238,
+      "mean_nxml_macro_f1": 0.2813456873414949,
+      "mean_sxml_event_recall": 0.2595890410958904,
+      "mean_nxml_event_recall": 0.07708971038380033,
+      "chosen_seed_index_by_dev": 4,
+      "chosen_sxml_test": {
+        "rows": 27430,
+        "class_counts": {
+          "유지": 16795,
+          "주어쓰기": 649,
+          "목적어쓰기": 3731,
+          "술어닫기": 6255
+        },
+        "actions": {
+          "주어쓰기": {
+            "tp": 314,
+            "fp": 2696,
+            "fn": 335,
+            "precision": 0.10431893687707641,
+            "recall": 0.48382126348228044,
+            "f1": 0.17163159333151135
+          },
+          "목적어쓰기": {
+            "tp": 1930,
+            "fp": 2271,
+            "fn": 1801,
+            "precision": 0.4594144251368722,
+            "recall": 0.5172875904583222,
+            "f1": 0.486636409480585
+          },
+          "술어닫기": {
+            "tp": 4788,
+            "fp": 9785,
+            "fn": 1467,
+            "precision": 0.3285528031290743,
+            "recall": 0.7654676258992805,
+            "f1": 0.4597657000192049
+          }
+        },
+        "macro_f1": 0.37267790094376707,
+        "positive_micro_precision": 0.3228057289753948,
+        "positive_micro_recall": 0.661212976022567,
+        "positive_micro_f1": 0.43381967364816926,
+        "eligible_complete_events": 292,
+        "recovered_complete_events": 87,
+        "complete_event_joint_recall": 0.2979452054794521
+      },
+      "chosen_nxml_independent": {
+        "rows": 226964,
+        "class_counts": {
+          "유지": 151373,
+          "주어쓰기": 8773,
+          "목적어쓰기": 26097,
+          "술어닫기": 40721
+        },
+        "actions": {
+          "주어쓰기": {
+            "tp": 1169,
+            "fp": 25547,
+            "fn": 7604,
+            "precision": 0.04375655038179368,
+            "recall": 0.13324974353128918,
+            "f1": 0.06587956831694326
+          },
+          "목적어쓰기": {
+            "tp": 17513,
+            "fp": 28597,
+            "fn": 8584,
+            "precision": 0.3798091520277597,
+            "recall": 0.6710733034448404,
+            "f1": 0.48507762405306964
+          },
+          "술어닫기": {
+            "tp": 31829,
+            "fp": 91206,
+            "fn": 8892,
+            "precision": 0.25869874425976347,
+            "recall": 0.781636010903465,
+            "f1": 0.3887369012433132
+          }
+        },
+        "macro_f1": 0.3132313645377754,
+        "positive_micro_precision": 0.2578920765236571,
+        "positive_micro_recall": 0.6682144699765845,
+        "positive_micro_f1": 0.3721541930064984,
+        "eligible_complete_events": 4247,
+        "recovered_complete_events": 379,
+        "complete_event_joint_recall": 0.08923946315045915
+      }
+    }
+  },
+  "shuffled_label_controls": {
+    "count": 16,
+    "runs": [
+      {
+        "seed": 153100,
+        "training": {
+          "seed": 153100,
+          "best_epoch": 7,
+          "best_dev_macro_f1": 0.18607861008058804,
+          "mistake_row_updates": 298714,
+          "nonzero": 2374,
+          "saturated": 1462,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37678,
+              "dev_macro_f1": 0.1702522885919049
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37052,
+              "dev_macro_f1": 0.0014524328249818444
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37491,
+              "dev_macro_f1": 0.15750154853267337
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37463,
+              "dev_macro_f1": 0.005175983436853003
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37180,
+              "dev_macro_f1": 0.1826003375595624
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37277,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37300,
+              "dev_macro_f1": 0.18607861008058804
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37273,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 21,
+              "fp": 827,
+              "fn": 628,
+              "precision": 0.024764150943396228,
+              "recall": 0.032357473035439135,
+              "f1": 0.028056112224448898
+            },
+            "목적어쓰기": {
+              "tp": 2256,
+              "fp": 13099,
+              "fn": 1475,
+              "precision": 0.14692282644089874,
+              "recall": 0.6046636290538729,
+              "f1": 0.23640364665199626
+            },
+            "술어닫기": {
+              "tp": 2563,
+              "fp": 8664,
+              "fn": 3692,
+              "precision": 0.22828894629019328,
+              "recall": 0.40975219824140685,
+              "f1": 0.293215879190024
+            }
+          },
+          "macro_f1": 0.1858918793554897,
+          "positive_micro_precision": 0.17644914327378783,
+          "positive_micro_recall": 0.45510108133521393,
+          "positive_micro_f1": 0.2543018520951005,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 7,
+          "complete_event_joint_recall": 0.023972602739726026
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 187,
+              "fp": 7780,
+              "fn": 8586,
+              "precision": 0.023471821262708675,
+              "recall": 0.021315399521258407,
+              "f1": 0.022341696535244922
+            },
+            "목적어쓰기": {
+              "tp": 15074,
+              "fp": 109086,
+              "fn": 11023,
+              "precision": 0.12140786082474227,
+              "recall": 0.5776142851668774,
+              "f1": 0.20064289850056902
+            },
+            "술어닫기": {
+              "tp": 22004,
+              "fp": 72833,
+              "fn": 18717,
+              "precision": 0.2320191486445164,
+              "recall": 0.5403600108052357,
+              "f1": 0.3246433261039555
+            }
+          },
+          "macro_f1": 0.18254264037992315,
+          "positive_micro_precision": 0.16418903438430765,
+          "positive_micro_recall": 0.49298196875289385,
+          "positive_micro_f1": 0.24633537703888547,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 51,
+          "complete_event_joint_recall": 0.012008476571697669
+        }
+      },
+      {
+        "seed": 153101,
+        "training": {
+          "seed": 153101,
+          "best_epoch": 7,
+          "best_dev_macro_f1": 0.20505236385566153,
+          "mistake_row_updates": 299080,
+          "nonzero": 2374,
+          "saturated": 1262,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37721,
+              "dev_macro_f1": 0.18838621163799063
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37363,
+              "dev_macro_f1": 0.009103078982597055
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37182,
+              "dev_macro_f1": 0.18121251411042652
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37535,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37132,
+              "dev_macro_f1": 0.18260322136171425
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37411,
+              "dev_macro_f1": 0.000873743993010048
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37349,
+              "dev_macro_f1": 0.20505236385566153
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37387,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 61,
+              "fn": 649,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 1070,
+              "fp": 3147,
+              "fn": 2661,
+              "precision": 0.2537348826179749,
+              "recall": 0.28678638434736,
+              "f1": 0.2692501258178158
+            },
+            "술어닫기": {
+              "tp": 5311,
+              "fp": 17841,
+              "fn": 944,
+              "precision": 0.22939702833448514,
+              "recall": 0.8490807354116706,
+              "f1": 0.36120651545550375
+            }
+          },
+          "macro_f1": 0.21015221375777318,
+          "positive_micro_precision": 0.23262850893182646,
+          "positive_micro_recall": 0.6,
+          "positive_micro_f1": 0.3352686194667017,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 227,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 9777,
+              "fp": 29677,
+              "fn": 16320,
+              "precision": 0.24780757337659046,
+              "recall": 0.37464076330612717,
+              "f1": 0.29830208539915487
+            },
+            "술어닫기": {
+              "tp": 34673,
+              "fp": 152610,
+              "fn": 6048,
+              "precision": 0.18513693180908036,
+              "recall": 0.8514771248250289,
+              "f1": 0.3041437869511061
+            }
+          },
+          "macro_f1": 0.20081529078342034,
+          "positive_micro_precision": 0.19584603725700991,
+          "positive_micro_recall": 0.5880329668875924,
+          "positive_micro_f1": 0.29383087372543837,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      },
+      {
+        "seed": 153102,
+        "training": {
+          "seed": 153102,
+          "best_epoch": 3,
+          "best_dev_macro_f1": 0.20149632578584678,
+          "mistake_row_updates": 299123,
+          "nonzero": 2371,
+          "saturated": 1117,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37927,
+              "dev_macro_f1": 0.15663637764356506
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37516,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 36968,
+              "dev_macro_f1": 0.20149632578584678
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37460,
+              "dev_macro_f1": 0.005157962604771115
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37428,
+              "dev_macro_f1": 0.18230597047970779
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37275,
+              "dev_macro_f1": 0.014040772242473335
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37216,
+              "dev_macro_f1": 0.18795661694283136
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37333,
+              "dev_macro_f1": 0.0025940337224383916
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 649,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 2322,
+              "fp": 13761,
+              "fn": 1409,
+              "precision": 0.14437604924454392,
+              "recall": 0.6223532564995979,
+              "f1": 0.23437973150297767
+            },
+            "술어닫기": {
+              "tp": 3360,
+              "fp": 7987,
+              "fn": 2895,
+              "precision": 0.2961135101789019,
+              "recall": 0.5371702637889688,
+              "f1": 0.38177479831837297
+            }
+          },
+          "macro_f1": 0.20538484327378356,
+          "positive_micro_precision": 0.2071454611738972,
+          "positive_micro_recall": 0.5342736248236953,
+          "positive_micro_f1": 0.29854196768685143,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 16492,
+              "fp": 118257,
+              "fn": 9605,
+              "precision": 0.12239051866804207,
+              "recall": 0.6319500325707936,
+              "f1": 0.20506571503176954
+            },
+            "술어닫기": {
+              "tp": 21343,
+              "fp": 70872,
+              "fn": 19378,
+              "precision": 0.23144824594697175,
+              "recall": 0.524127600009823,
+              "f1": 0.3211018836131672
+            }
+          },
+          "macro_f1": 0.17538919954831225,
+          "positive_micro_precision": 0.16670044588569113,
+          "positive_micro_recall": 0.5005225489806988,
+          "positive_micro_f1": 0.2501032870056684,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      },
+      {
+        "seed": 153103,
+        "training": {
+          "seed": 153103,
+          "best_epoch": 4,
+          "best_dev_macro_f1": 0.18680328100803564,
+          "mistake_row_updates": 298504,
+          "nonzero": 2371,
+          "saturated": 1262,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 38199,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37466,
+              "dev_macro_f1": 0.17976554320585256
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37098,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37254,
+              "dev_macro_f1": 0.18680328100803564
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37163,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37163,
+              "dev_macro_f1": 0.16261770260068498
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37101,
+              "dev_macro_f1": 0.0016077170418006429
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37060,
+              "dev_macro_f1": 0.17493185557190472
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 1,
+              "fp": 49,
+              "fn": 648,
+              "precision": 0.02,
+              "recall": 0.0015408320493066256,
+              "f1": 0.0028612303290414874
+            },
+            "목적어쓰기": {
+              "tp": 1861,
+              "fp": 13286,
+              "fn": 1870,
+              "precision": 0.12286261305869149,
+              "recall": 0.4987938890377915,
+              "f1": 0.1971607161775612
+            },
+            "술어닫기": {
+              "tp": 3391,
+              "fp": 8842,
+              "fn": 2864,
+              "precision": 0.27720101365159816,
+              "recall": 0.5421262989608313,
+              "f1": 0.3668325400259628
+            }
+          },
+          "macro_f1": 0.1889514955108552,
+          "positive_micro_precision": 0.1915056507473569,
+          "positive_micro_recall": 0.49393511988716504,
+          "positive_micro_f1": 0.27600157625114935,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 219,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 10348,
+              "fp": 109347,
+              "fn": 15749,
+              "precision": 0.08645306821504657,
+              "recall": 0.3965206728742767,
+              "f1": 0.14195566286215977
+            },
+            "술어닫기": {
+              "tp": 20720,
+              "fp": 86330,
+              "fn": 20001,
+              "precision": 0.19355441382531527,
+              "recall": 0.5088283686549937,
+              "f1": 0.2804339146381902
+            }
+          },
+          "macro_f1": 0.14079652583344998,
+          "positive_micro_precision": 0.13688514478067007,
+          "positive_micro_recall": 0.41100130967972376,
+          "positive_micro_f1": 0.2053709242947563,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      },
+      {
+        "seed": 153104,
+        "training": {
+          "seed": 153104,
+          "best_epoch": 5,
+          "best_dev_macro_f1": 0.1995584510869082,
+          "mistake_row_updates": 301027,
+          "nonzero": 2369,
+          "saturated": 1367,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 40169,
+              "dev_macro_f1": 0.1937976956622238
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37319,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37200,
+              "dev_macro_f1": 0.18481036186712774
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37190,
+              "dev_macro_f1": 0.006625891946992865
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37362,
+              "dev_macro_f1": 0.1995584510869082
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37297,
+              "dev_macro_f1": 0.013322675193178792
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37242,
+              "dev_macro_f1": 0.17164516283897213
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37248,
+              "dev_macro_f1": 0.0037722908093278467
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 2,
+              "fp": 90,
+              "fn": 647,
+              "precision": 0.021739130434782608,
+              "recall": 0.0030816640986132513,
+              "f1": 0.005398110661268556
+            },
+            "목적어쓰기": {
+              "tp": 2103,
+              "fp": 12469,
+              "fn": 1628,
+              "precision": 0.1443178698874554,
+              "recall": 0.5636558563387831,
+              "f1": 0.22979839370594984
+            },
+            "술어닫기": {
+              "tp": 3652,
+              "fp": 9114,
+              "fn": 2603,
+              "precision": 0.2860723797587341,
+              "recall": 0.5838529176658673,
+              "f1": 0.38399663529782874
+            }
+          },
+          "macro_f1": 0.2063977132216824,
+          "positive_micro_precision": 0.2098796937659497,
+          "positive_micro_recall": 0.5413258110014104,
+          "positive_micro_f1": 0.30248259556022594,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 100,
+              "fp": 443,
+              "fn": 8673,
+              "precision": 0.1841620626151013,
+              "recall": 0.011398609369656901,
+              "f1": 0.021468441391155002
+            },
+            "목적어쓰기": {
+              "tp": 14313,
+              "fp": 97375,
+              "fn": 11784,
+              "precision": 0.12815163670224197,
+              "recall": 0.5484538452695712,
+              "f1": 0.20775846427405015
+            },
+            "술어닫기": {
+              "tp": 25516,
+              "fp": 89217,
+              "fn": 15205,
+              "precision": 0.22239460312203116,
+              "recall": 0.6266054369981091,
+              "f1": 0.32827717524155053
+            }
+          },
+          "macro_f1": 0.18583469363558525,
+          "positive_micro_precision": 0.1759265786644578,
+          "positive_micro_recall": 0.5282242595017925,
+          "positive_micro_f1": 0.26394539835732345,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 18,
+          "complete_event_joint_recall": 0.004238285848834471
+        }
+      },
+      {
+        "seed": 153105,
+        "training": {
+          "seed": 153105,
+          "best_epoch": 5,
+          "best_dev_macro_f1": 0.1727357710840686,
+          "mistake_row_updates": 300310,
+          "nonzero": 2373,
+          "saturated": 1473,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 38415,
+              "dev_macro_f1": 0.15576379186893083
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37296,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37544,
+              "dev_macro_f1": 0.14062897710878267
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37418,
+              "dev_macro_f1": 0.015947467166979357
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37566,
+              "dev_macro_f1": 0.1727357710840686
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37432,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37154,
+              "dev_macro_f1": 0.14102093342492852
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37485,
+              "dev_macro_f1": 0.005020080321285141
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 125,
+              "fp": 4351,
+              "fn": 524,
+              "precision": 0.027926720285969615,
+              "recall": 0.1926040061633282,
+              "f1": 0.048780487804878044
+            },
+            "목적어쓰기": {
+              "tp": 673,
+              "fp": 4970,
+              "fn": 3058,
+              "precision": 0.11926280347332979,
+              "recall": 0.18038059501474135,
+              "f1": 0.14358864945594196
+            },
+            "술어닫기": {
+              "tp": 4320,
+              "fp": 12991,
+              "fn": 1935,
+              "precision": 0.2495523077811796,
+              "recall": 0.6906474820143885,
+              "f1": 0.36662989052024103
+            }
+          },
+          "macro_f1": 0.18633300926035368,
+          "positive_micro_precision": 0.1865840320816624,
+          "positive_micro_recall": 0.48124118476727784,
+          "positive_micro_f1": 0.26890844607907527,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 6,
+          "complete_event_joint_recall": 0.02054794520547945
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 2321,
+              "fp": 44908,
+              "fn": 6452,
+              "precision": 0.04914353469266764,
+              "recall": 0.26456172346973666,
+              "f1": 0.08288989678940037
+            },
+            "목적어쓰기": {
+              "tp": 4414,
+              "fp": 32788,
+              "fn": 21683,
+              "precision": 0.1186495349712381,
+              "recall": 0.16913821512051194,
+              "f1": 0.1394650784372581
+            },
+            "술어닫기": {
+              "tp": 29436,
+              "fp": 113097,
+              "fn": 11285,
+              "precision": 0.20652059523057817,
+              "recall": 0.7228702635004052,
+              "f1": 0.32125901753849845
+            }
+          },
+          "macro_f1": 0.1812046642550523,
+          "positive_micro_precision": 0.1593688866956874,
+          "positive_micro_recall": 0.47850934635075604,
+          "positive_micro_f1": 0.23910363405000742,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 129,
+          "complete_event_joint_recall": 0.030374381916647045
+        }
+      },
+      {
+        "seed": 153106,
+        "training": {
+          "seed": 153106,
+          "best_epoch": 5,
+          "best_dev_macro_f1": 0.171251847993903,
+          "mistake_row_updates": 297960,
+          "nonzero": 2369,
+          "saturated": 1190,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37323,
+              "dev_macro_f1": 0.15641786284332035
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37219,
+              "dev_macro_f1": 0.0035124692658939235
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37042,
+              "dev_macro_f1": 0.16223831503382835
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37228,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37215,
+              "dev_macro_f1": 0.171251847993903
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37426,
+              "dev_macro_f1": 0.009230524389273494
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37237,
+              "dev_macro_f1": 0.16241971519039225
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37270,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 649,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 1248,
+              "fp": 8550,
+              "fn": 2483,
+              "precision": 0.12737293325168403,
+              "recall": 0.3344947735191638,
+              "f1": 0.18449257151304604
+            },
+            "술어닫기": {
+              "tp": 3978,
+              "fp": 13654,
+              "fn": 2277,
+              "precision": 0.2256125226860254,
+              "recall": 0.6359712230215827,
+              "f1": 0.33306819608992344
+            }
+          },
+          "macro_f1": 0.17252025586765649,
+          "positive_micro_precision": 0.190521327014218,
+          "positive_micro_recall": 0.49139633286318757,
+          "positive_micro_f1": 0.2745829502167345,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 8890,
+              "fp": 78169,
+              "fn": 17207,
+              "precision": 0.1021146578756935,
+              "recall": 0.34065218224316973,
+              "f1": 0.15712821237937008
+            },
+            "술어닫기": {
+              "tp": 24362,
+              "fp": 115543,
+              "fn": 16359,
+              "precision": 0.1741324470176191,
+              "recall": 0.5982662508288107,
+              "f1": 0.2697507557051587
+            }
+          },
+          "macro_f1": 0.1422929893615096,
+          "positive_micro_precision": 0.1465078162175499,
+          "positive_micro_recall": 0.4398936381315236,
+          "positive_micro_f1": 0.21980796879906128,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      },
+      {
+        "seed": 153107,
+        "training": {
+          "seed": 153107,
+          "best_epoch": 7,
+          "best_dev_macro_f1": 0.20493591533391817,
+          "mistake_row_updates": 299678,
+          "nonzero": 2364,
+          "saturated": 1509,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 38479,
+              "dev_macro_f1": 0.17853747278429857
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37182,
+              "dev_macro_f1": 0.0020181634712411706
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37229,
+              "dev_macro_f1": 0.17413199325320153
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37373,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37277,
+              "dev_macro_f1": 0.15550624049664794
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37291,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37454,
+              "dev_macro_f1": 0.20493591533391817
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37393,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 30,
+              "fp": 1864,
+              "fn": 619,
+              "precision": 0.01583949313621964,
+              "recall": 0.046224961479198766,
+              "f1": 0.023594180102241447
+            },
+            "목적어쓰기": {
+              "tp": 1575,
+              "fp": 7086,
+              "fn": 2156,
+              "precision": 0.18184967093869067,
+              "recall": 0.42213883677298314,
+              "f1": 0.25419625564880566
+            },
+            "술어닫기": {
+              "tp": 3800,
+              "fp": 13075,
+              "fn": 2455,
+              "precision": 0.22518518518518518,
+              "recall": 0.6075139888089528,
+              "f1": 0.3285776048421963
+            }
+          },
+          "macro_f1": 0.2021226801977478,
+          "positive_micro_precision": 0.1970470288005833,
+          "positive_micro_recall": 0.5082275505406676,
+          "positive_micro_f1": 0.283987915407855,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 4,
+          "complete_event_joint_recall": 0.0136986301369863
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 547,
+              "fp": 12439,
+              "fn": 8226,
+              "precision": 0.042122285538271985,
+              "recall": 0.06235039325202325,
+              "f1": 0.050278045866078404
+            },
+            "목적어쓰기": {
+              "tp": 10331,
+              "fp": 72093,
+              "fn": 15766,
+              "precision": 0.12533970688149082,
+              "recall": 0.39586925700272063,
+              "f1": 0.19039632882114982
+            },
+            "술어닫기": {
+              "tp": 22543,
+              "fp": 109011,
+              "fn": 18178,
+              "precision": 0.17135928972133116,
+              "recall": 0.5535964244493013,
+              "f1": 0.26170947612828327
+            }
+          },
+          "macro_f1": 0.1674612836051705,
+          "positive_micro_precision": 0.14725242769778468,
+          "positive_micro_recall": 0.44212935402362713,
+          "positive_micro_f1": 0.2209251210523707,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 30,
+          "complete_event_joint_recall": 0.007063809748057453
+        }
+      },
+      {
+        "seed": 153108,
+        "training": {
+          "seed": 153108,
+          "best_epoch": 5,
+          "best_dev_macro_f1": 0.18145411125612365,
+          "mistake_row_updates": 298467,
+          "nonzero": 2368,
+          "saturated": 1558,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37727,
+              "dev_macro_f1": 0.15928193712965175
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37240,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37048,
+              "dev_macro_f1": 0.15350356957507302
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37358,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37240,
+              "dev_macro_f1": 0.18145411125612365
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37297,
+              "dev_macro_f1": 0.0014275517487508922
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37241,
+              "dev_macro_f1": 0.1655981863837221
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37316,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 9,
+              "fp": 802,
+              "fn": 640,
+              "precision": 0.011097410604192354,
+              "recall": 0.01386748844375963,
+              "f1": 0.012328767123287671
+            },
+            "목적어쓰기": {
+              "tp": 1487,
+              "fp": 11953,
+              "fn": 2244,
+              "precision": 0.11063988095238095,
+              "recall": 0.3985526668453498,
+              "f1": 0.17319899831110594
+            },
+            "술어닫기": {
+              "tp": 3456,
+              "fp": 9723,
+              "fn": 2799,
+              "precision": 0.2622353744593672,
+              "recall": 0.5525179856115108,
+              "f1": 0.35566532880518675
+            }
+          },
+          "macro_f1": 0.18039769807986014,
+          "positive_micro_precision": 0.1805322639445862,
+          "positive_micro_recall": 0.46563234602726844,
+          "positive_micro_f1": 0.26018652305267304,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 2,
+          "complete_event_joint_recall": 0.00684931506849315
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 220,
+              "fp": 6713,
+              "fn": 8553,
+              "precision": 0.03173229482186644,
+              "recall": 0.025076940613245183,
+              "f1": 0.028014771424933145
+            },
+            "목적어쓰기": {
+              "tp": 8814,
+              "fp": 97073,
+              "fn": 17283,
+              "precision": 0.08323968003626507,
+              "recall": 0.3377399701115071,
+              "f1": 0.13356164383561642
+            },
+            "술어닫기": {
+              "tp": 24166,
+              "fp": 89978,
+              "fn": 16555,
+              "precision": 0.21171502663302494,
+              "recall": 0.5934530095036958,
+              "f1": 0.3120911761857101
+            }
+          },
+          "macro_f1": 0.1578891971487532,
+          "positive_micro_precision": 0.1462787049928623,
+          "positive_micro_recall": 0.4392057255493379,
+          "positive_micro_f1": 0.2194642296441969,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 10,
+          "complete_event_joint_recall": 0.0023546032493524842
+        }
+      },
+      {
+        "seed": 153109,
+        "training": {
+          "seed": 153109,
+          "best_epoch": 3,
+          "best_dev_macro_f1": 0.1922175532352106,
+          "mistake_row_updates": 299438,
+          "nonzero": 2368,
+          "saturated": 1069,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 38389,
+              "dev_macro_f1": 0.17702777839316883
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37385,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37093,
+              "dev_macro_f1": 0.1922175532352106
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37412,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37240,
+              "dev_macro_f1": 0.18137944140387452
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37291,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37183,
+              "dev_macro_f1": 0.1881321414946113
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37445,
+              "dev_macro_f1": 0.005060088551549652
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 649,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 942,
+              "fp": 3736,
+              "fn": 2789,
+              "precision": 0.2013681060282172,
+              "recall": 0.2524792280889842,
+              "f1": 0.22404566535854445
+            },
+            "술어닫기": {
+              "tp": 5255,
+              "fp": 17497,
+              "fn": 1000,
+              "precision": 0.23096870604781997,
+              "recall": 0.8401278976818545,
+              "f1": 0.3623263350225807
+            }
+          },
+          "macro_f1": 0.19545733346037505,
+          "positive_micro_precision": 0.22592052497265766,
+          "positive_micro_recall": 0.582698636577339,
+          "positive_micro_f1": 0.3256009457506896,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 7226,
+              "fp": 28355,
+              "fn": 18871,
+              "precision": 0.20308591664090386,
+              "recall": 0.27689006399202976,
+              "f1": 0.23431369369953634
+            },
+            "술어닫기": {
+              "tp": 36365,
+              "fp": 155018,
+              "fn": 4356,
+              "precision": 0.19001165202760956,
+              "recall": 0.8930281672846934,
+              "f1": 0.31335091166029017
+            }
+          },
+          "macro_f1": 0.1825548684532755,
+          "positive_micro_precision": 0.19206129606457412,
+          "positive_micro_recall": 0.5766691801934093,
+          "positive_micro_f1": 0.2881525673018129,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      },
+      {
+        "seed": 153110,
+        "training": {
+          "seed": 153110,
+          "best_epoch": 8,
+          "best_dev_macro_f1": 0.19019884960645772,
+          "mistake_row_updates": 302574,
+          "nonzero": 2369,
+          "saturated": 1175,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 40560,
+              "dev_macro_f1": 0.07723460044204658
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 38094,
+              "dev_macro_f1": 0.1576082210502908
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37026,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37441,
+              "dev_macro_f1": 0.18377316904937469
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37336,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37212,
+              "dev_macro_f1": 0.16141437514941034
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37359,
+              "dev_macro_f1": 0.0103359173126615
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37546,
+              "dev_macro_f1": 0.19019884960645772
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 120,
+              "fn": 649,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 2287,
+              "fp": 13645,
+              "fn": 1444,
+              "precision": 0.14354757720311323,
+              "recall": 0.6129723934601984,
+              "f1": 0.23261964095000762
+            },
+            "술어닫기": {
+              "tp": 3041,
+              "fp": 8337,
+              "fn": 3214,
+              "precision": 0.2672701705044823,
+              "recall": 0.48617106314948044,
+              "f1": 0.3449214540917598
+            }
+          },
+          "macro_f1": 0.19251369834725582,
+          "positive_micro_precision": 0.19423988333940942,
+          "positive_micro_recall": 0.5009873060648801,
+          "positive_micro_f1": 0.2799422041245238,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 66,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 13704,
+              "fp": 101553,
+              "fn": 12393,
+              "precision": 0.11889950285015227,
+              "recall": 0.5251178296355903,
+              "f1": 0.19389617555923427
+            },
+            "술어닫기": {
+              "tp": 19321,
+              "fp": 92320,
+              "fn": 21400,
+              "precision": 0.17306365940828192,
+              "recall": 0.47447263082930186,
+              "f1": 0.2536196689463252
+            }
+          },
+          "macro_f1": 0.14917194816851984,
+          "positive_micro_precision": 0.14550765760208667,
+          "positive_micro_recall": 0.4368906351285206,
+          "positive_micro_f1": 0.21830741518071095,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      },
+      {
+        "seed": 153111,
+        "training": {
+          "seed": 153111,
+          "best_epoch": 1,
+          "best_dev_macro_f1": 0.1937509997899259,
+          "mistake_row_updates": 298989,
+          "nonzero": 2373,
+          "saturated": 1478,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 38140,
+              "dev_macro_f1": 0.1937509997899259
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37458,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37272,
+              "dev_macro_f1": 0.17443138010189055
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37311,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37215,
+              "dev_macro_f1": 0.17410827102215853
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37205,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37271,
+              "dev_macro_f1": 0.17941897803051257
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37117,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 43,
+              "fp": 1991,
+              "fn": 606,
+              "precision": 0.021140609636184856,
+              "recall": 0.0662557781201849,
+              "f1": 0.03205367126351099
+            },
+            "목적어쓰기": {
+              "tp": 1127,
+              "fp": 6447,
+              "fn": 2604,
+              "precision": 0.1487985212569316,
+              "recall": 0.30206378986866794,
+              "f1": 0.19938080495356036
+            },
+            "술어닫기": {
+              "tp": 4536,
+              "fp": 13286,
+              "fn": 1719,
+              "precision": 0.2545168892380204,
+              "recall": 0.7251798561151079,
+              "f1": 0.37679112846284835
+            }
+          },
+          "macro_f1": 0.2027418682266399,
+          "positive_micro_precision": 0.208020415603354,
+          "positive_micro_recall": 0.5365303244005641,
+          "positive_micro_f1": 0.2998029686063312,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 6,
+          "complete_event_joint_recall": 0.02054794520547945
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 257,
+              "fp": 12000,
+              "fn": 8516,
+              "precision": 0.020967610345108918,
+              "recall": 0.029294426080018237,
+              "f1": 0.024441274369947693
+            },
+            "목적어쓰기": {
+              "tp": 7993,
+              "fp": 61915,
+              "fn": 18104,
+              "precision": 0.11433598443668821,
+              "recall": 0.30628041537341455,
+              "f1": 0.16651216082495704
+            },
+            "술어닫기": {
+              "tp": 27667,
+              "fp": 117132,
+              "fn": 13054,
+              "precision": 0.19107176154531455,
+              "recall": 0.6794283048058741,
+              "f1": 0.29826433807675723
+            }
+          },
+          "macro_f1": 0.16307259109055397,
+          "positive_micro_precision": 0.1582497664827902,
+          "positive_micro_recall": 0.47514915796854124,
+          "positive_micro_f1": 0.2374246004858621,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 21,
+          "complete_event_joint_recall": 0.004944666823640216
+        }
+      },
+      {
+        "seed": 153112,
+        "training": {
+          "seed": 153112,
+          "best_epoch": 7,
+          "best_dev_macro_f1": 0.184532906088505,
+          "mistake_row_updates": 299332,
+          "nonzero": 2371,
+          "saturated": 1541,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37812,
+              "dev_macro_f1": 0.16088465335272817
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37314,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37337,
+              "dev_macro_f1": 0.1805252528838052
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37315,
+              "dev_macro_f1": 0.0017873100983020554
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37595,
+              "dev_macro_f1": 0.1788910789401094
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37373,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37320,
+              "dev_macro_f1": 0.184532906088505
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37266,
+              "dev_macro_f1": 0.0008003201280512205
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 44,
+              "fp": 3421,
+              "fn": 605,
+              "precision": 0.012698412698412698,
+              "recall": 0.06779661016949153,
+              "f1": 0.0213903743315508
+            },
+            "목적어쓰기": {
+              "tp": 862,
+              "fp": 4192,
+              "fn": 2869,
+              "precision": 0.1705579738820736,
+              "recall": 0.23103725542749934,
+              "f1": 0.1962435970404098
+            },
+            "술어닫기": {
+              "tp": 4470,
+              "fp": 14441,
+              "fn": 1785,
+              "precision": 0.2363703664533869,
+              "recall": 0.7146282973621103,
+              "f1": 0.35524119844234286
+            }
+          },
+          "macro_f1": 0.19095838993810113,
+          "positive_micro_precision": 0.195989792198323,
+          "positive_micro_recall": 0.5055007052186178,
+          "positive_micro_f1": 0.2824642059634835,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 2,
+          "complete_event_joint_recall": 0.00684931506849315
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 983,
+              "fp": 33272,
+              "fn": 7790,
+              "precision": 0.028696540650999854,
+              "recall": 0.11204833010372735,
+              "f1": 0.045691177837687086
+            },
+            "목적어쓰기": {
+              "tp": 6639,
+              "fp": 35970,
+              "fn": 19458,
+              "precision": 0.155812152362177,
+              "recall": 0.2543970571330038,
+              "f1": 0.19325823072220766
+            },
+            "술어닫기": {
+              "tp": 28745,
+              "fp": 121355,
+              "fn": 11976,
+              "precision": 0.19150566289140572,
+              "recall": 0.7059011320940055,
+              "f1": 0.30127711310599986
+            }
+          },
+          "macro_f1": 0.18007550722196486,
+          "positive_micro_precision": 0.16023245977335612,
+          "positive_micro_recall": 0.48110224762207143,
+          "positive_micro_f1": 0.24039926624911176,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 80,
+          "complete_event_joint_recall": 0.018836825994819874
+        }
+      },
+      {
+        "seed": 153113,
+        "training": {
+          "seed": 153113,
+          "best_epoch": 3,
+          "best_dev_macro_f1": 0.19901243901096233,
+          "mistake_row_updates": 299404,
+          "nonzero": 2371,
+          "saturated": 1513,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 37899,
+              "dev_macro_f1": 0.1737254232469887
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37414,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37256,
+              "dev_macro_f1": 0.19901243901096233
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37251,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37556,
+              "dev_macro_f1": 0.18150507228595716
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37436,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37576,
+              "dev_macro_f1": 0.14436777055542183
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37016,
+              "dev_macro_f1": 0.0
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 199,
+              "fp": 6844,
+              "fn": 450,
+              "precision": 0.028255004969473235,
+              "recall": 0.3066255778120185,
+              "f1": 0.05174206968278731
+            },
+            "목적어쓰기": {
+              "tp": 1170,
+              "fp": 5801,
+              "fn": 2561,
+              "precision": 0.16783818677377707,
+              "recall": 0.313588850174216,
+              "f1": 0.2186507194916838
+            },
+            "술어닫기": {
+              "tp": 3391,
+              "fp": 10025,
+              "fn": 2864,
+              "precision": 0.252757901013715,
+              "recall": 0.5421262989608313,
+              "f1": 0.3447714910274008
+            }
+          },
+          "macro_f1": 0.20505476006729062,
+          "positive_micro_precision": 0.17353262850893184,
+          "positive_micro_recall": 0.44757874941231784,
+          "positive_micro_f1": 0.2500985156968344,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 12,
+          "complete_event_joint_recall": 0.0410958904109589
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 1468,
+              "fp": 58297,
+              "fn": 7305,
+              "precision": 0.024562871245712374,
+              "recall": 0.16733158554656333,
+              "f1": 0.04283754997227815
+            },
+            "목적어쓰기": {
+              "tp": 8366,
+              "fp": 53015,
+              "fn": 17731,
+              "precision": 0.13629624802463303,
+              "recall": 0.3205732459669694,
+              "f1": 0.19127094812409975
+            },
+            "술어닫기": {
+              "tp": 18745,
+              "fp": 87073,
+              "fn": 21976,
+              "precision": 0.1771437751611257,
+              "recall": 0.4603275950983522,
+              "f1": 0.25583633026020375
+            }
+          },
+          "macro_f1": 0.16331494278552722,
+          "positive_micro_precision": 0.12591864789129553,
+          "positive_micro_recall": 0.3780741093516424,
+          "positive_micro_f1": 0.18891771743980432,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 95,
+          "complete_event_joint_recall": 0.0223687308688486
+        }
+      },
+      {
+        "seed": 153114,
+        "training": {
+          "seed": 153114,
+          "best_epoch": 8,
+          "best_dev_macro_f1": 0.17650629367639256,
+          "mistake_row_updates": 300510,
+          "nonzero": 2376,
+          "saturated": 1300,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 39649,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37061,
+              "dev_macro_f1": 0.16065307403516757
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37301,
+              "dev_macro_f1": 0.009074152842761946
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37343,
+              "dev_macro_f1": 0.17562577223793277
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37011,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37190,
+              "dev_macro_f1": 0.15748206177942778
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37476,
+              "dev_macro_f1": 0.01483894317770539
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37479,
+              "dev_macro_f1": 0.17650629367639256
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 1,
+              "fp": 351,
+              "fn": 648,
+              "precision": 0.002840909090909091,
+              "recall": 0.0015408320493066256,
+              "f1": 0.0019980019980019984
+            },
+            "목적어쓰기": {
+              "tp": 812,
+              "fp": 4378,
+              "fn": 2919,
+              "precision": 0.15645472061657031,
+              "recall": 0.2176360225140713,
+              "f1": 0.18204237193139783
+            },
+            "술어닫기": {
+              "tp": 5049,
+              "fp": 16839,
+              "fn": 1206,
+              "precision": 0.23067434210526316,
+              "recall": 0.8071942446043165,
+              "f1": 0.3588103613687241
+            }
+          },
+          "macro_f1": 0.18095024509937463,
+          "positive_micro_precision": 0.2137076193948232,
+          "positive_micro_recall": 0.5511988716502115,
+          "positive_micro_f1": 0.30799947458295024,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 4,
+              "fp": 4062,
+              "fn": 8769,
+              "precision": 0.000983767830791933,
+              "recall": 0.0004559443747862761,
+              "f1": 0.0006231014876548018
+            },
+            "목적어쓰기": {
+              "tp": 4925,
+              "fp": 40388,
+              "fn": 21172,
+              "precision": 0.10868845585152163,
+              "recall": 0.18871900984787524,
+              "f1": 0.13793586332446436
+            },
+            "술어닫기": {
+              "tp": 32143,
+              "fp": 145442,
+              "fn": 8578,
+              "precision": 0.18100064757721654,
+              "recall": 0.7893470199651286,
+              "f1": 0.29447656042435844
+            }
+          },
+          "macro_f1": 0.14434517507882585,
+          "positive_micro_precision": 0.16333867926190937,
+          "positive_micro_recall": 0.49042875474593534,
+          "positive_micro_f1": 0.24505957594486952,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 1,
+          "complete_event_joint_recall": 0.0002354603249352484
+        }
+      },
+      {
+        "seed": 153115,
+        "training": {
+          "seed": 153115,
+          "best_epoch": 3,
+          "best_dev_macro_f1": 0.18857298110880416,
+          "mistake_row_updates": 300905,
+          "nonzero": 2373,
+          "saturated": 1145,
+          "parameter_count": 2376,
+          "parameter_bytes": 4752,
+          "history": [
+            {
+              "epoch": 1,
+              "mistake_rows": 39074,
+              "dev_macro_f1": 0.16514229673934788
+            },
+            {
+              "epoch": 2,
+              "mistake_rows": 37556,
+              "dev_macro_f1": 0.0028760425654299686
+            },
+            {
+              "epoch": 3,
+              "mistake_rows": 37272,
+              "dev_macro_f1": 0.18857298110880416
+            },
+            {
+              "epoch": 4,
+              "mistake_rows": 37637,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 5,
+              "mistake_rows": 37455,
+              "dev_macro_f1": 0.17481514288079145
+            },
+            {
+              "epoch": 6,
+              "mistake_rows": 37198,
+              "dev_macro_f1": 0.0
+            },
+            {
+              "epoch": 7,
+              "mistake_rows": 37368,
+              "dev_macro_f1": 0.16166340781432492
+            },
+            {
+              "epoch": 8,
+              "mistake_rows": 37345,
+              "dev_macro_f1": 0.012040557667934097
+            }
+          ]
+        },
+        "sxml_test": {
+          "rows": 27430,
+          "class_counts": {
+            "유지": 16795,
+            "주어쓰기": 649,
+            "목적어쓰기": 3731,
+            "술어닫기": 6255
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 649,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 1262,
+              "fp": 6884,
+              "fn": 2469,
+              "precision": 0.15492266142892216,
+              "recall": 0.33824711873492364,
+              "f1": 0.2125115769975583
+            },
+            "술어닫기": {
+              "tp": 4906,
+              "fp": 14378,
+              "fn": 1349,
+              "precision": 0.2544077992117818,
+              "recall": 0.7843325339728218,
+              "f1": 0.3841967187438819
+            }
+          },
+          "macro_f1": 0.19890276524714676,
+          "positive_micro_precision": 0.22486328837039737,
+          "positive_micro_recall": 0.5799717912552892,
+          "positive_micro_f1": 0.32407723630631813,
+          "eligible_complete_events": 292,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        },
+        "nxml_independent": {
+          "rows": 226964,
+          "class_counts": {
+            "유지": 151373,
+            "주어쓰기": 8773,
+            "목적어쓰기": 26097,
+            "술어닫기": 40721
+          },
+          "actions": {
+            "주어쓰기": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8773,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "목적어쓰기": {
+              "tp": 10144,
+              "fp": 61422,
+              "fn": 15953,
+              "precision": 0.14174328591789398,
+              "recall": 0.3887036824156033,
+              "f1": 0.20773476137329386
+            },
+            "술어닫기": {
+              "tp": 31027,
+              "fp": 124371,
+              "fn": 9694,
+              "precision": 0.1996615143052034,
+              "recall": 0.7619410132364136,
+              "f1": 0.3164099347844931
+            }
+          },
+          "macro_f1": 0.1747148987192623,
+          "positive_micro_precision": 0.1813988121464197,
+          "positive_micro_recall": 0.5446547869455358,
+          "positive_micro_f1": 0.2721554758638925,
+          "eligible_complete_events": 4247,
+          "recovered_complete_events": 0,
+          "complete_event_joint_recall": 0.0
+        }
+      }
+    ],
+    "sxml_macro_f1": [
+      0.1858918793554897,
+      0.21015221375777318,
+      0.20538484327378356,
+      0.1889514955108552,
+      0.2063977132216824,
+      0.18633300926035368,
+      0.17252025586765649,
+      0.2021226801977478,
+      0.18039769807986014,
+      0.19545733346037505,
+      0.19251369834725582,
+      0.2027418682266399,
+      0.19095838993810113,
+      0.20505476006729062,
+      0.18095024509937463,
+      0.19890276524714676
+    ],
+    "nxml_macro_f1": [
+      0.18254264037992315,
+      0.20081529078342034,
+      0.17538919954831225,
+      0.14079652583344998,
+      0.18583469363558525,
+      0.1812046642550523,
+      0.1422929893615096,
+      0.1674612836051705,
+      0.1578891971487532,
+      0.1825548684532755,
+      0.14917194816851984,
+      0.16307259109055397,
+      0.18007550722196486,
+      0.16331494278552722,
+      0.14434517507882585,
+      0.1747148987192623
+    ],
+    "sxml_p95": 0.21015221375777318,
+    "nxml_p95": 0.20081529078342034
+  },
+  "unseen_surface": {
+    "sxml_test": {
+      "주어쓰기": {
+        "unseen_gold": 184,
+        "correct": 33,
+        "recall": 0.1793478260869565
+      },
+      "목적어쓰기": {
+        "unseen_gold": 1593,
+        "correct": 792,
+        "recall": 0.4971751412429379
+      },
+      "술어닫기": {
+        "unseen_gold": 2194,
+        "correct": 1818,
+        "recall": 0.8286235186873291
+      }
+    },
+    "nxml_independent": {
+      "주어쓰기": {
+        "unseen_gold": 8257,
+        "correct": 1027,
+        "recall": 0.12437931452101247
+      },
+      "목적어쓰기": {
+        "unseen_gold": 19584,
+        "correct": 12717,
+        "recall": 0.6493566176470589
+      },
+      "술어닫기": {
+        "unseen_gold": 30848,
+        "correct": 25408,
+        "recall": 0.8236514522821576
+      }
+    }
+  },
+  "matched_bp_linear_reference": {
+    "available": true,
+    "role": "동일특징_학습가능성_참고_주력승격금지",
+    "best_epoch": 20,
+    "best_dev_macro_f1": 0.572441684171956,
+    "backward_calls": 2400,
+    "optimizer_steps": 2400,
+    "tests": {
+      "sxml_test": {
+        "rows": 27430,
+        "class_counts": {
+          "유지": 16795,
+          "주어쓰기": 649,
+          "목적어쓰기": 3731,
+          "술어닫기": 6255
+        },
+        "actions": {
+          "주어쓰기": {
+            "tp": 321,
+            "fp": 423,
+            "fn": 328,
+            "precision": 0.4314516129032258,
+            "recall": 0.4946070878274268,
+            "f1": 0.46087580760947594
+          },
+          "목적어쓰기": {
+            "tp": 2673,
+            "fp": 2457,
+            "fn": 1058,
+            "precision": 0.5210526315789473,
+            "recall": 0.7164299115518628,
+            "f1": 0.6033179099424444
+          },
+          "술어닫기": {
+            "tp": 4178,
+            "fp": 1494,
+            "fn": 2077,
+            "precision": 0.7366008462623413,
+            "recall": 0.6679456434852118,
+            "f1": 0.7005952880020123
+          }
+        },
+        "macro_f1": 0.5882630018513109,
+        "positive_micro_precision": 0.6211675038974537,
+        "positive_micro_recall": 0.6743770568876352,
+        "positive_micro_f1": 0.6466795906406384,
+        "eligible_complete_events": 292,
+        "recovered_complete_events": 99,
+        "complete_event_joint_recall": 0.339041095890411
+      },
+      "nxml_independent": {
+        "rows": 226964,
+        "class_counts": {
+          "유지": 151373,
+          "주어쓰기": 8773,
+          "목적어쓰기": 26097,
+          "술어닫기": 40721
+        },
+        "actions": {
+          "주어쓰기": {
+            "tp": 552,
+            "fp": 1791,
+            "fn": 8221,
+            "precision": 0.235595390524968,
+            "recall": 0.0629203237205061,
+            "f1": 0.09931630082763586
+          },
+          "목적어쓰기": {
+            "tp": 20480,
+            "fp": 34636,
+            "fn": 5617,
+            "precision": 0.37157994048915016,
+            "recall": 0.7847645323217228,
+            "f1": 0.5043527514067946
+          },
+          "술어닫기": {
+            "tp": 27101,
+            "fp": 16531,
+            "fn": 13620,
+            "precision": 0.6211266960029336,
+            "recall": 0.6655288426119201,
+            "f1": 0.6425616160658186
+          }
+        },
+        "macro_f1": 0.4154102227667497,
+        "positive_micro_precision": 0.476135363187623,
+        "positive_micro_recall": 0.6367556984297073,
+        "positive_micro_f1": 0.5448545975254978,
+        "eligible_complete_events": 4247,
+        "recovered_complete_events": 203,
+        "complete_event_joint_recall": 0.04779844596185543
+      }
+    }
+  },
+  "integrity": {
+    "document_hash_overlap": 0,
+    "sentence_hash_overlap": 0,
+    "sxml_address_collisions": 0,
+    "sxml_inverse_mismatches": 0,
+    "nxml_address_collisions": 0,
+    "nxml_inverse_mismatches": 0,
+    "future_input_words": 0,
+    "document_boundary_residual": 0
+  },
+  "gates": {
+    "G1_양쪽_행동정밀재현": false,
+    "G2_양쪽_규칙대비_거시F1_10퍼센트포인트": false,
+    "G3_양쪽_비트제거대비_거시F1_10퍼센트포인트": false,
+    "G4_양쪽_뒤섞기p95대비_거시F1_20퍼센트포인트": false,
+    "G5_양쪽_사건공동회수5퍼센트_규칙대비3퍼센트포인트": false,
+    "G6_미본표면형_전체재현70퍼센트": false,
+    "G7_무결성": true,
+    "G8_주력_backward_optimizer_0": true
+  },
+  "verdict": "GLIM3_153_LOCAL_WINDOW_WRITE_FAIL__SWITCH_INPUT_PRINCIPLE",
+  "claim_boundary": "금표준 역할행동을 원문 유한 글림비트창에서 분류한 결과만 판정한다. 일반 의미, 주어생략, 생성, BPC, packed-XNOR 학습은 아니다."
+}

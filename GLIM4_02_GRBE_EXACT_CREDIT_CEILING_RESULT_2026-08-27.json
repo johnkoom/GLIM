@@ -1,0 +1,326 @@
+{
+  "schema": "GLIM4_02_GRBE_EXACT_CREDIT_CEILING_V1",
+  "mode": "RUN",
+  "question": "Can the unchanged GRBE state learn marker-selected content when exact surrogate-BPTT restores recurrent cross-neuron credit?",
+  "configuration": {
+    "hidden_size": 48,
+    "epochs": 80,
+    "batch_size": 64,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "training_rule": "exact time-unrolled surrogate-BPTT ceiling",
+    "forward_spikes": "hard LIF",
+    "backward_spike_derivative": "1/(1+5*abs(membrane-1))^2"
+  },
+  "exact_gates": {
+    "source_result_sha256": true,
+    "source_checkpoint_sha256": true,
+    "source_verdict_expected": true,
+    "initial_arms_identical": true,
+    "same_true_train_words": true,
+    "same_shuffle_train_words": true,
+    "same_train_layouts": true,
+    "same_test_layouts": true,
+    "shuffle_bijection": true,
+    "model_parameters_10907": true
+  },
+  "step0_identity_max_error": 0.0,
+  "model_parameters": 10907,
+  "provenance": {
+    "code_sha256": "7d36defd7c2384a894fcf7089de8fc931e81bfcb8f4d8966cbe1d1c65d1eda02",
+    "contract_sha256": "8696226c78d5e11131d48069d5e59fadee80fd455eaa1982b157fb570a243efb",
+    "source_result_sha256": "2cf7857db321cba23fe09acb9c16e3f80f72997dc12adf795e08bb5c3755fa98",
+    "source_checkpoint_sha256": "9bae0d4dbb0eaab8f81b9b361fa8bf214028c3e2aed2e7a6ec461c203934fcfc",
+    "grbe_parent_code_sha256": "7fbf680b73e55799c67058c89a15eceec4da96ce76a3f1578355f02c1df21f60",
+    "selection_code_sha256": "79729343a8d386702d87ae1d824a32138624e07947b6b823fe000b8391f6769f",
+    "event_table_sha256": "2db6578e261185fd45cf679f146cc0c99c08ae24abd52463e34c6f707dfc746c",
+    "true_train_words_sha256": "05ed0a0bbedad218a7cfa92c94441f20a16882ef2d4befe78477de981c486f59",
+    "shuffle_train_words_sha256": "86d5f047e2e682bd84ec831f0557aef1b54e00fd3fac5ccd9237172ac618e774"
+  },
+  "verdict": "EXACT_BPTT_SELECTION_CEILING_FAIL__STATE_OR_IDENTIFIABILITY_CAUSE",
+  "training": {
+    "true": {
+      "optimizer_steps": 480,
+      "target_bits_seen": 488960,
+      "backward_calls": 480,
+      "time_unroll_graph_steps_per_sample": 14,
+      "first_gradient_norms": {
+        "input_synapse": 0.09939070045948029,
+        "recurrent_synapse": 0.08924336731433868,
+        "boundary_bias": 0.039334408938884735,
+        "read_synapse": 0.23183198273181915,
+        "delta_bias": 0.009469578973948956
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_bpc": 0.38409353282036024
+        },
+        {
+          "epoch": 10,
+          "target_bit_bpc": 0.36179021396394767
+        },
+        {
+          "epoch": 20,
+          "target_bit_bpc": 0.35137786563146245
+        },
+        {
+          "epoch": 30,
+          "target_bit_bpc": 0.3417945853297942
+        },
+        {
+          "epoch": 40,
+          "target_bit_bpc": 0.3349048090635319
+        },
+        {
+          "epoch": 50,
+          "target_bit_bpc": 0.32363261951135086
+        },
+        {
+          "epoch": 60,
+          "target_bit_bpc": 0.3153093327332707
+        },
+        {
+          "epoch": 70,
+          "target_bit_bpc": 0.3063266482639935
+        },
+        {
+          "epoch": 80,
+          "target_bit_bpc": 0.29741912111357605
+        }
+      ],
+      "seconds": 8.590823700000328
+    },
+    "shuffle": {
+      "optimizer_steps": 480,
+      "target_bits_seen": 488960,
+      "backward_calls": 480,
+      "time_unroll_graph_steps_per_sample": 14,
+      "first_gradient_norms": {
+        "input_synapse": 0.6806668043136597,
+        "recurrent_synapse": 0.6651747226715088,
+        "boundary_bias": 0.3474182188510895,
+        "read_synapse": 1.2240880727767944,
+        "delta_bias": 0.058238036930561066
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_bpc": 1.4562318727755899
+        },
+        {
+          "epoch": 10,
+          "target_bit_bpc": 0.7757567802695488
+        },
+        {
+          "epoch": 20,
+          "target_bit_bpc": 0.761161731028269
+        },
+        {
+          "epoch": 30,
+          "target_bit_bpc": 0.7339697287842994
+        },
+        {
+          "epoch": 40,
+          "target_bit_bpc": 0.6949762590294695
+        },
+        {
+          "epoch": 50,
+          "target_bit_bpc": 0.6548371723177695
+        },
+        {
+          "epoch": 60,
+          "target_bit_bpc": 0.616464071898016
+        },
+        {
+          "epoch": 70,
+          "target_bit_bpc": 0.5765215244385105
+        },
+        {
+          "epoch": 80,
+          "target_bit_bpc": 0.5317880913907959
+        }
+      ],
+      "seconds": 8.935967599998548
+    },
+    "frozen_body": {
+      "optimizer_steps": 480,
+      "target_bits_seen": 488960,
+      "backward_calls": 480,
+      "time_unroll_graph_steps_per_sample": 14,
+      "first_gradient_norms": {
+        "input_synapse": 0.09939070045948029,
+        "recurrent_synapse": 0.08924336731433868,
+        "boundary_bias": 0.039334408938884735,
+        "read_synapse": 0.23183198273181915,
+        "delta_bias": 0.009469578973948956
+      },
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_bpc": 0.363178547964985
+        },
+        {
+          "epoch": 10,
+          "target_bit_bpc": 0.35847751115601006
+        },
+        {
+          "epoch": 20,
+          "target_bit_bpc": 0.35661886673472115
+        },
+        {
+          "epoch": 30,
+          "target_bit_bpc": 0.3550257095004008
+        },
+        {
+          "epoch": 40,
+          "target_bit_bpc": 0.3537017276254989
+        },
+        {
+          "epoch": 50,
+          "target_bit_bpc": 0.35264397489413263
+        },
+        {
+          "epoch": 60,
+          "target_bit_bpc": 0.3516976669205255
+        },
+        {
+          "epoch": 70,
+          "target_bit_bpc": 0.34971806196841826
+        },
+        {
+          "epoch": 80,
+          "target_bit_bpc": 0.3491861043219432
+        }
+      ],
+      "seconds": 9.156427400001121
+    }
+  },
+  "metrics": {
+    "true_heldout": {
+      "target_bpc": 7.056073930652761,
+      "target_bit_cross_entropy": 0.4342199341940161,
+      "target_bit_accuracy": 0.8423076868057251,
+      "target_bits": 2080,
+      "macro_updates": 1792,
+      "firing_rate": 0.18043154761904762,
+      "state_abs_max": 5.1806745529174805,
+      "finite": true
+    },
+    "shuffle_heldout": {
+      "target_bpc": 19.153802761014273,
+      "target_bit_cross_entropy": 1.1786955545239555,
+      "target_bit_accuracy": 0.6072115302085876,
+      "target_bits": 2080,
+      "macro_updates": 1792,
+      "firing_rate": 0.13015020461309523,
+      "state_abs_max": 11.91486644744873,
+      "finite": true
+    },
+    "frozen_body_heldout": {
+      "target_bpc": 6.7156356491310385,
+      "target_bit_cross_entropy": 0.4132698861003715,
+      "target_bit_accuracy": 0.8322115540504456,
+      "target_bits": 2080,
+      "macro_updates": 1792,
+      "firing_rate": 0.2941778273809524,
+      "state_abs_max": 3.0967018604278564,
+      "finite": true
+    },
+    "reset_heldout": {
+      "target_bpc": 12.630147217457768,
+      "target_bit_cross_entropy": 0.7772398287666319,
+      "target_bit_accuracy": 0.692307710647583,
+      "target_bits": 2080,
+      "macro_updates": 1792,
+      "firing_rate": 0.18043154761904762,
+      "state_abs_max": 5.1806745529174805,
+      "finite": true
+    },
+    "causal": {
+      "ZERO_MARKERS": {
+        "target_bpc": 6.762821497152362,
+        "target_bit_cross_entropy": 0.41617363059399154,
+        "target_bit_accuracy": 0.8451923131942749,
+        "target_bits": 2080,
+        "macro_updates": 1792,
+        "firing_rate": 0.16585286458333334,
+        "state_abs_max": 6.444929122924805,
+        "finite": true
+      },
+      "SWAP_MARKERS": {
+        "target_bpc": 7.28026088328907,
+        "target_bit_cross_entropy": 0.4480160543562504,
+        "target_bit_accuracy": 0.8355769515037537,
+        "target_bits": 2080,
+        "macro_updates": 1792,
+        "firing_rate": 0.18023390997023808,
+        "state_abs_max": 5.475118637084961,
+        "finite": true
+      },
+      "ZERO_CHO_SOURCE": {
+        "target_bpc": 9.041941089831129,
+        "target_bit_cross_entropy": 0.5564271439896079,
+        "target_bit_accuracy": 0.8144230842590332,
+        "target_bits": 2080,
+        "macro_updates": 1792,
+        "firing_rate": 0.19552176339285715,
+        "state_abs_max": 5.139674663543701,
+        "finite": true
+      },
+      "ZERO_JUNG_SOURCE": {
+        "target_bpc": 8.38737718443909,
+        "target_bit_cross_entropy": 0.5161462882731748,
+        "target_bit_accuracy": 0.8096153736114502,
+        "target_bits": 2080,
+        "macro_updates": 1792,
+        "firing_rate": 0.19460332961309523,
+        "state_abs_max": 5.063033103942871,
+        "finite": true
+      }
+    },
+    "strict_reload": {
+      "target_bpc": 7.056073930652761,
+      "target_bit_cross_entropy": 0.4342199341940161,
+      "target_bit_accuracy": 0.8423076868057251,
+      "target_bits": 2080,
+      "macro_updates": 1792,
+      "firing_rate": 0.18043154761904762,
+      "state_abs_max": 5.1806745529174805,
+      "finite": true
+    }
+  },
+  "gains": {
+    "shuffle_minus_true_bpc": 12.097728830361511,
+    "frozen_minus_true_bpc": -0.3404382815217222,
+    "reset_minus_true_bpc": 5.574073286805008,
+    "zero_markers_minus_true_bpc": -0.293252433500399,
+    "swap_markers_minus_true_bpc": 0.22418695263630894,
+    "zero_cho_source_minus_true_bpc": 1.985867159178368,
+    "zero_jung_source_minus_true_bpc": 1.3313032537863299
+  },
+  "selection_gates": {
+    "true_beats_shuffle_0_10": true,
+    "true_beats_frozen_0_10": false,
+    "true_beats_reset_0_10": true,
+    "markers_causal_1_00": false,
+    "marker_roles_causal_1_00": false,
+    "cho_source_causal_1_00": true,
+    "jung_source_causal_1_00": true,
+    "true_accuracy_ge_0_75": true,
+    "body_input_gradient_nonzero": true,
+    "body_recurrent_gradient_nonzero": true,
+    "backward_executed": true,
+    "all_finite": true,
+    "strict_reload_error_le_1e_9": true
+  },
+  "artifact": {
+    "path": "D:\\글림파일들\\GLIM4_02_GRBE_EXACT_CREDIT_CEILING_2026-08-27.pt",
+    "sha256": "1941d983f5682e195efe21fdfdb4540ccfeb51681c7b4993c972d3c16a41b627",
+    "strict_load": true,
+    "reload_target_bpc_abs_error": 0.0
+  },
+  "elapsed_seconds": 28.84252259999994,
+  "claim_boundary": "exact surrogate-BPTT expressivity/credit ceiling on the sealed synthetic selection task; not a promoted algorithm, natural-language result, novelty, or efficiency claim"
+}

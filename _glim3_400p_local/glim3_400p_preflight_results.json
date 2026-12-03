@@ -1,0 +1,149 @@
+{
+  "code_version": "GLIM3_400P_CCTC_TWO_ROLE_EVENT_ANALOGY_V1",
+  "code_sha256": "9f08e24e7fc8c328f4471a22fbd159b48117db657612a88f8ef4946106639b55",
+  "card_sha256": "8961209cbee223d56b1e3c904fc196d8d71c58d89de5e9f17b69fbfd8e9701ef",
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus_20MB": "719024616418224b48ccb0cf6eca4b2a57cce6df7b486043a74ff228e1618089",
+    "vocabulary": "a08a2c0b269042f0f87bd7a24bd499b895ef92ae8e55b297319e7e1b7aacb112",
+    "labels": "d6dc493d69331756e6a1ef80455aee9b73d316287d5bedec611af3d60a2a61e2",
+    "graph_20MB_structural": "28bd4b31d3cc816dc329a8d194ed4f15cb902a4f7f17c3a25471fec7b4bc99f1",
+    "code": "9f08e24e7fc8c328f4471a22fbd159b48117db657612a88f8ef4946106639b55",
+    "card": "8961209cbee223d56b1e3c904fc196d8d71c58d89de5e9f17b69fbfd8e9701ef",
+    "base_399": "b75551b1ccf1e1cee7ec971183f1ce03083281440f943841820cc6a1e01b55c1"
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "device": "cuda",
+    "fp32_model": true,
+    "event_learning_backprop": false,
+    "cctc_hops_changed": false,
+    "external_model_or_embedding": false,
+    "candidate_set_used": false,
+    "event_roles": 2,
+    "evidence_coefficient": 1,
+    "top_k_or_threshold": null,
+    "unsupported_character_evidence": 0,
+    "preflight_limit": 6
+  },
+  "query_audit": {
+    "scan": {
+      "raw_lines": 75629,
+      "bytes_read": 19999462,
+      "duplicates_removed": 387,
+      "unique_documents": 75242,
+      "training_documents": 74493,
+      "test_documents": {
+        "기존": 390,
+        "추가": 346
+      },
+      "small_boundary_crossing_documents_excluded_from_10MB": 1,
+      "large_boundary_truncated_documents_excluded": 1,
+      "complete_line_boundary": true
+    },
+    "raw_direct_pairs": 694682,
+    "query_count": 512,
+    "eligible_documents": {
+      "기존": 256,
+      "추가": 256
+    },
+    "source_derangement": {
+      "seed": 334401,
+      "bins": 46,
+      "singletons": 7,
+      "fixed_points": 7
+    },
+    "source_activation": {
+      "source_activation_cache_size": 5064,
+      "source_activation_positive_count": 5061,
+      "source_control_activation_cache_size": 2881,
+      "source_control_activation_positive_count": 2880,
+      "all_selected_source_controls_positive": true,
+      "active_test_source_fixed_count": 6,
+      "active_test_source_fixed_rate": 0.0011855364552459987
+    }
+  },
+  "document_audit": {
+    "read_bytes": 19999462,
+    "raw_lines": 75629,
+    "duplicates_removed": 387,
+    "documents_recovered": 6,
+    "documents_missing": 0
+  },
+  "event_ledger_audit": {
+    "read_bytes": 19999462,
+    "raw_lines": 75629,
+    "duplicates_removed": 387,
+    "training_documents": 74493,
+    "test_documents_excluded": 749,
+    "query_document_hash_overlap": 0,
+    "events": 802470,
+    "unique_previous_words": 29846,
+    "unique_source_words": 29803,
+    "unique_output_characters": 1001,
+    "unknown_target_characters": 0,
+    "value_shuffle_seed": 400301,
+    "array_bytes": 13641990
+  },
+  "event_reuse_audit": {
+    "learn_events": 401229,
+    "validation_events": 401241,
+    "reused_validation_events": 142568,
+    "learned_pair_states": 294135,
+    "learned_source_states": 28747,
+    "two_role_first_character_exact": 0.2530862465630436,
+    "one_role_first_character_exact": 0.25387885079400707,
+    "two_role_minus_one_role_exact_pp": -0.07926042309634701,
+    "normal_approximation_95_pp": [
+      -0.2699990329893957,
+      0.11147818679670171
+    ]
+  },
+  "event_reuse_gates": {
+    "reused_events_ge_1000": true,
+    "two_role_exact_gt_one_role": false,
+    "two_role_gain_ci_low_gt_zero": false
+  },
+  "model_parity": {
+    "characters": 32,
+    "logits_bit_exact": true,
+    "state_bit_exact": true,
+    "max_logit_abs_difference": 0.0,
+    "max_state_abs_difference": 0.0
+  },
+  "activation": {
+    "strict_unseen_queries": 6,
+    "documents_recovered": 6,
+    "two_role_input_activation_rate": 0.5,
+    "active_queries": 3,
+    "valid_mass_rate_active": 1.0,
+    "main_vs_owner_bf_change_rate_active": 1.0,
+    "main_vs_role_swap_bf_change_rate_active": 1.0,
+    "main_vs_value_shuffle_bf_change_rate_active": 1.0,
+    "main_vs_frozen_argmax_change_rate": 0.0,
+    "main_bf_nonzero_fraction_active": 0.39086294416243655,
+    "main_bf_mean_absolute_active": 0.14705344274439336,
+    "finite_errors_all_arms": 0,
+    "output_frame_errors_all_arms": 0,
+    "unknown_input_character_rate": 0.0
+  },
+  "activation_gates": {
+    "strict_unseen_query_count": true,
+    "document_query_count": true,
+    "strict_checkpoint_load_and_fp32_full_step_exact": true,
+    "training_query_document_overlap_zero": true,
+    "event_ledger_gt_100k": true,
+    "natural_event_reuse_all_gates": false,
+    "two_role_activation_ge_50pct": true,
+    "valid_mass_all_active": true,
+    "owner_bf_change_ge_80pct": true,
+    "role_bf_change_ge_80pct": true,
+    "value_bf_change_ge_80pct": true,
+    "main_output_change_ge_10pct": false,
+    "finite_all_arms": true,
+    "valid_output_frames": true
+  },
+  "verdict": "GLIM3_400P_DIRECT_ACTIVATION_FAIL_NO_SCORE_STOP",
+  "performance_opened": false,
+  "elapsed_seconds": 37.13739709998481
+}

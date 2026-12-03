@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\글림파일들\_glim_two_group_expressivity_b65_20261003\audit.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\글림파일들\_glim_two_group_expressivity_b65_20261003\audit.py", line 53, in main
+    assert candidate['mask']==score['mask'];g=real_gain(b[use],z[use],e['t'][use],e['phi'][use],gi,candidate);close(g,score['held_gain_bits']);maxreference=max(maxreference,g)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_two_group_expressivity_b65_20261003\audit.py", line 34, in real_gain
+    side=np.asarray([0 if model['mask']<0 or j==0 else (model['mask']>>(int(j)-1))&1 for j in gi]);v=np.asarray(model['w'])[side,(phi>0).astype(int)];exp=np.exp(v);den=z+b*exp;return math.fsum(map(float,np.log2(np.where(t,exp/den,1/den))))
+                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: arrays used as indices must be of integer (or boolean) type

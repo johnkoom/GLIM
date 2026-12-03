@@ -1,0 +1,278 @@
+{
+  "schema": "GLIM4_01_FRAGMENT_COOCCURRENCE_GRAPH_V1",
+  "verdict": "KILL_FRAGMENT_COOCCURRENCE_GRAPH",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_FRAGMENT_COOCCURRENCE_GRAPH_100K.json",
+    "train_chars": 100000,
+    "calibration_chars": 25000,
+    "test_chars": 25000,
+    "window_characters": 64,
+    "distance_buckets": [
+      "1..2",
+      "3..8",
+      "9..24",
+      "25..64"
+    ],
+    "source_families": 5,
+    "edge_beta": 8.0
+  },
+  "algorithm": {
+    "source": "presence of partial GLIM fragments in the last 64 characters",
+    "edge": "integer co-occurrence count to causal successor GLIM codeword",
+    "router": "calibration-only scalar reliability per fragment family and distance bucket",
+    "full_character_source_address": false,
+    "embedding_attention_matrix_multiply": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "atom_audit": {
+        "families": [
+          "CHO",
+          "JUNG",
+          "JONG",
+          "CHO_JUNG",
+          "JUNG_JONG"
+        ],
+        "family_sizes": [
+          32,
+          34,
+          41,
+          325,
+          262
+        ],
+        "total_atoms": 694
+      },
+      "edge_arrays_bytes": 20187072,
+      "nonzero_edges": 448567,
+      "weights": {
+        "BIGRAM": 0.8598482995049566,
+        "D0_CHO": 0.008812549616553669,
+        "D0_JUNG": 0.0003375083938204641,
+        "D0_JONG": 0.038156300442110894,
+        "D0_CHO_JUNG": 0.016838360579796468,
+        "D0_JUNG_JONG": 0.0530586703640364,
+        "D1_CHO": 6.161679984561178e-05,
+        "D1_JUNG": 5.3168292416939394e-05,
+        "D1_JONG": 7.076037070522304e-05,
+        "D1_CHO_JUNG": 0.008728226300629595,
+        "D1_JUNG_JONG": 0.0021521044526625764,
+        "D2_CHO": 7.868302222011128e-05,
+        "D2_JUNG": 0.00011780273828081708,
+        "D2_JONG": 4.67495184517761e-05,
+        "D2_CHO_JUNG": 0.0007684181320717424,
+        "D2_JUNG_JONG": 0.0030008381853487576,
+        "D3_CHO": 8.213674363219154e-05,
+        "D3_JUNG": 0.00011321171842381534,
+        "D3_JONG": 0.00014831139577910755,
+        "D3_CHO_JUNG": 0.0018880770203337296,
+        "D3_JUNG_JONG": 0.005638206407923631
+      },
+      "graph_weight": 0.1401517004950435,
+      "calibration_bpc": 5.398695331341439,
+      "exact_bigram_bpc": 6.015398930916636,
+      "mixture_bpc": 5.838234489405427,
+      "gain_over_exact_bigram": 0.17716444151120683,
+      "finite": true,
+      "calibration_audit": [
+        499805,
+        3979969,
+        24998
+      ],
+      "test_audit": {
+        "mean_active_groups": 19.993799503960318,
+        "mean_active_features": 160.4891591327306,
+        "query_coverage": 1.0
+      }
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "atom_audit": {
+        "families": [
+          "CHO",
+          "JUNG",
+          "JONG",
+          "CHO_JUNG",
+          "JUNG_JONG"
+        ],
+        "family_sizes": [
+          32,
+          34,
+          41,
+          325,
+          262
+        ],
+        "total_atoms": 694
+      },
+      "edge_arrays_bytes": 20187072,
+      "nonzero_edges": 465830,
+      "weights": {
+        "BIGRAM": 0.8608544022606951,
+        "D0_CHO": 0.009599928623593932,
+        "D0_JUNG": 0.001848202150408009,
+        "D0_JONG": 0.013715258844838223,
+        "D0_CHO_JUNG": 0.04514748663818669,
+        "D0_JUNG_JONG": 0.03693656413734956,
+        "D1_CHO": 0.0001446958644253436,
+        "D1_JUNG": 0.00014732996475582644,
+        "D1_JONG": 0.000210115908471471,
+        "D1_CHO_JUNG": 0.013042880831136139,
+        "D1_JUNG_JONG": 0.0047102083585350354,
+        "D2_CHO": 0.00011905852384904297,
+        "D2_JUNG": 8.426980669096464e-05,
+        "D2_JONG": 0.0002618148710307654,
+        "D2_CHO_JUNG": 0.001752028891635335,
+        "D2_JUNG_JONG": 0.002916666670545815,
+        "D3_CHO": 0.0001652292275562184,
+        "D3_JUNG": 0.00016842387930163084,
+        "D3_JONG": 0.0002739259603550961,
+        "D3_CHO_JUNG": 0.0043028274974051305,
+        "D3_JUNG_JONG": 0.003598681089234609
+      },
+      "graph_weight": 0.13914559773930485,
+      "calibration_bpc": 5.399182615372063,
+      "exact_bigram_bpc": 6.015398930916636,
+      "mixture_bpc": 5.848005806503033,
+      "gain_over_exact_bigram": 0.16739312441360188,
+      "finite": true,
+      "calibration_audit": [
+        499805,
+        4281060,
+        24998
+      ],
+      "test_audit": {
+        "mean_active_groups": 19.993799503960318,
+        "mean_active_features": 172.3371069685575,
+        "query_coverage": 1.0
+      }
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "atom_audit": {
+        "families": [
+          "CHO",
+          "JUNG",
+          "JONG",
+          "CHO_JUNG",
+          "JUNG_JONG"
+        ],
+        "family_sizes": [
+          32,
+          34,
+          41,
+          325,
+          262
+        ],
+        "total_atoms": 694
+      },
+      "edge_arrays_bytes": 20187072,
+      "nonzero_edges": 572749,
+      "weights": {
+        "BIGRAM": 0.8614518191601006,
+        "D0_CHO": 0.004483864437608323,
+        "D0_JUNG": 0.011692323422918439,
+        "D0_JONG": 0.015316055816014848,
+        "D0_CHO_JUNG": 0.04292984718422516,
+        "D0_JUNG_JONG": 0.01952136108007794,
+        "D1_CHO": 0.000270239469540362,
+        "D1_JUNG": 0.000960806405054496,
+        "D1_JONG": 0.0007782439036687908,
+        "D1_CHO_JUNG": 0.02492606713671017,
+        "D1_JUNG_JONG": 0.005622405880035322,
+        "D2_CHO": 0.00034622542786374305,
+        "D2_JUNG": 0.00033553971875878967,
+        "D2_JONG": 0.00036831076710866446,
+        "D2_CHO_JUNG": 0.0035697353075278336,
+        "D2_JUNG_JONG": 0.0016482480183914688,
+        "D3_CHO": 0.0003949042158819994,
+        "D3_JUNG": 0.0006304444825788914,
+        "D3_JONG": 0.0005256124417427632,
+        "D3_CHO_JUNG": 0.0021764105385702333,
+        "D3_JUNG_JONG": 0.0020515351856212672
+      },
+      "graph_weight": 0.1385481808398995,
+      "calibration_bpc": 5.403778792316736,
+      "exact_bigram_bpc": 6.015398930916636,
+      "mixture_bpc": 5.850472469645031,
+      "gain_over_exact_bigram": 0.16492646127160443,
+      "finite": true,
+      "calibration_audit": [
+        499805,
+        4570831,
+        24998
+      ],
+      "test_audit": {
+        "mean_active_groups": 19.993799503960318,
+        "mean_active_features": 184.73877910232818,
+        "query_coverage": 1.0
+      }
+    }
+  },
+  "comparisons": {
+    "exact_bigram_minus_true": {
+      "delta_bpc": 0.17716444151120683,
+      "ci95_low": 0.15040146421725842,
+      "ci95_high": 0.20392741880515525,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "shuffle_minus_true": {
+      "delta_bpc": 0.009771317097604995,
+      "ci95_low": 0.006102580019376759,
+      "ci95_high": 0.013440054175833232,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": 0.012237980239602377,
+      "ci95_low": 0.008835776880308375,
+      "ci95_high": 0.01564018359889638,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "base_minus_true_ge_0_15": true,
+    "base_minus_true_ci_positive": true,
+    "shuffle_minus_true_ge_0_05": false,
+    "shuffle_minus_true_ci_positive": true,
+    "token_minus_true_ge_0_05": false,
+    "token_minus_true_ci_positive": true,
+    "true_graph_weight_positive": true,
+    "all_finite": true,
+    "matched_frame_multisets": true
+  },
+  "provenance": {
+    "code_sha256": "68ef65519b9805bcd5d9d1e8754090bf14a1aa85ac995a2a953f980131f85e67",
+    "design_sha256": "729ae82beb9117fd11f56b3682411a3c33c868cfa5e3a9cdfce5c7aa685c4d49",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "956823501f4335c33d8e7ccbebc9a8931de5590214d30a7f2830d39fc5ae5781",
+    "calibration_sha256": "6c4e19b1d95d6b539727de12081a801c42394f0ed59958bba356c271d878360e",
+    "test_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "shuffle_frame_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "7b026e0f19842a2d3b5bf73d618d1af8fd7a04e39456f63c6bd0edd3d4e54ccc"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "48a22b8da4f6631a34eca40546e1c20cd7cfa353c930ba3f2cafd759fa26d4de"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 5.247489100001985
+}

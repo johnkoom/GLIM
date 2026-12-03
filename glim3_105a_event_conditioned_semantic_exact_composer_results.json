@@ -1,0 +1,4472 @@
+{
+  "code_version": "GLIM3_105A_EVENT_CONDITIONED_SEMANTIC_EXACT_COMPOSER_LOCAL",
+  "objective": "Find event-conditioned semantic role binding that selects NO/S/O and replays exact GLIM frames with bounded binary computation.",
+  "experiment_card": {
+    "question": "Does event+query binary binding beat morphology and matched controls when the same query requires opposite grammatical slots?",
+    "invariant": "Frozen 101, reversible 58-bit frames, exact S/O payloads, finite replay, fixed splits/schedule/gates",
+    "branch": "[query sign, XNOR(query,event-close sign)] -> 1-bit 1026x32x3 composer -> NO/S/O exact-address mux",
+    "control": "query-only, event-only, raw morphology, event-roll distribution, stratified label-permutation distribution, forced actions",
+    "metrics": "sealed macro action, exact recall/precision, no-read, direction/entity flips, clustered control gaps, language safety, packed parity",
+    "gate": "All registered selection, control-separation, exactness, packed-parity, and language-safety gates",
+    "claim_boundary": "A pass is a synthetic event-conditioned exact-binding candidate, not broad natural-language understanding or a packed 101 core."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "external_model": null,
+    "external_embedding": null
+  },
+  "configuration": {
+    "seed": 1051101,
+    "model_seed": 1051102,
+    "steps": 1000,
+    "pairs_per_family": 8,
+    "controls_per_kind": 8,
+    "batch_size": 64,
+    "learning_rate": 0.003,
+    "hidden_bits": 32,
+    "raw_chars": 20,
+    "smoke": false,
+    "families": {
+      "train": [
+        {
+          "name": "lead",
+          "direct_predicate": "이끌었다",
+          "inverse_predicate": "따라갔다",
+          "queries": [
+            "앞선 사람은 ",
+            "먼저 간 사람은 "
+          ]
+        },
+        {
+          "name": "win",
+          "direct_predicate": "이겼다",
+          "inverse_predicate": "상대로 겨뤄 패배했다",
+          "queries": [
+            "승리한 사람은 ",
+            "이긴 사람은 "
+          ]
+        },
+        {
+          "name": "protect",
+          "direct_predicate": "보호했다",
+          "inverse_predicate": "뒤에 숨어 의지했다",
+          "queries": [
+            "보호한 사람은 ",
+            "지켜 준 사람은 "
+          ]
+        },
+        {
+          "name": "teach",
+          "direct_predicate": "가르쳤다",
+          "inverse_predicate": "스승 삼아 배웠다",
+          "queries": [
+            "가르친 사람은 ",
+            "배움을 준 사람은 "
+          ]
+        },
+        {
+          "name": "chase",
+          "direct_predicate": "쫓았다",
+          "inverse_predicate": "피해 달아났다",
+          "queries": [
+            "뒤쫓은 사람은 ",
+            "추격한 사람은 "
+          ]
+        },
+        {
+          "name": "employ",
+          "direct_predicate": "고용했다",
+          "inverse_predicate": "고용주로 모셨다",
+          "queries": [
+            "고용한 사람은 ",
+            "채용한 사람은 "
+          ]
+        },
+        {
+          "name": "advise",
+          "direct_predicate": "조언했다",
+          "inverse_predicate": "조언받았다",
+          "queries": [
+            "조언한 사람은 ",
+            "충고한 사람은 "
+          ]
+        },
+        {
+          "name": "rescue",
+          "direct_predicate": "구조했다",
+          "inverse_predicate": "구조자로 인정했다",
+          "queries": [
+            "구조한 사람은 ",
+            "구해 준 사람은 "
+          ]
+        }
+      ],
+      "dev": [
+        {
+          "name": "recommend",
+          "direct_predicate": "추천했다",
+          "inverse_predicate": "추천인으로 내세웠다",
+          "queries": [
+            "추천한 사람은 ",
+            "권한 사람은 "
+          ]
+        },
+        {
+          "name": "photograph",
+          "direct_predicate": "촬영했다",
+          "inverse_predicate": "촬영자로 고용했다",
+          "queries": [
+            "촬영한 사람은 ",
+            "사진을 찍은 사람은 "
+          ]
+        },
+        {
+          "name": "support",
+          "direct_predicate": "응원했다",
+          "inverse_predicate": "응원자로 여겼다",
+          "queries": [
+            "응원한 사람은 ",
+            "지지한 사람은 "
+          ]
+        },
+        {
+          "name": "introduce",
+          "direct_predicate": "소개했다",
+          "inverse_predicate": "소개자로 세웠다",
+          "queries": [
+            "소개한 사람은 ",
+            "알려 준 사람은 "
+          ]
+        }
+      ],
+      "sealed": [
+        {
+          "name": "select",
+          "direct_predicate": "선택했다",
+          "inverse_predicate": "심사자로 따랐다",
+          "queries": [
+            "결정한 사람은 ",
+            "고른 사람은 "
+          ]
+        },
+        {
+          "name": "forgive",
+          "direct_predicate": "용서했다",
+          "inverse_predicate": "용서받았다",
+          "queries": [
+            "용서한 사람은 ",
+            "잘못을 봐준 사람은 "
+          ]
+        },
+        {
+          "name": "blame",
+          "direct_predicate": "비난했다",
+          "inverse_predicate": "비난받았다",
+          "queries": [
+            "비난한 사람은 ",
+            "나무란 사람은 "
+          ]
+        },
+        {
+          "name": "punish",
+          "direct_predicate": "벌주었다",
+          "inverse_predicate": "판관으로 세워 처벌받았다",
+          "queries": [
+            "벌준 사람은 ",
+            "처벌한 사람은 "
+          ]
+        }
+      ]
+    },
+    "entities": {
+      "train": [
+        "철수",
+        "영희",
+        "민수",
+        "지수",
+        "준호",
+        "수진",
+        "현우",
+        "유진",
+        "태수",
+        "미나",
+        "정우",
+        "서연",
+        "동현",
+        "하은",
+        "성민",
+        "예진",
+        "지훈",
+        "나영",
+        "승호",
+        "은지"
+      ],
+      "dev": [
+        "도윤",
+        "채원",
+        "건우",
+        "소희",
+        "재민",
+        "다은",
+        "우진",
+        "혜원",
+        "시우",
+        "윤서",
+        "상현",
+        "아영",
+        "규민",
+        "보라",
+        "혁진",
+        "세라",
+        "원호",
+        "가영",
+        "진우",
+        "미래"
+      ],
+      "sealed": [
+        "민준",
+        "서준",
+        "예준",
+        "시윤",
+        "주원",
+        "하준",
+        "지호",
+        "준서",
+        "지우",
+        "민서",
+        "서현",
+        "지민",
+        "하윤",
+        "지안",
+        "수아",
+        "하린",
+        "예린",
+        "다인",
+        "연우",
+        "재현"
+      ]
+    }
+  },
+  "verification": {
+    "split_integrity": true,
+    "label_permutation_changed_fraction": 0.6510416666666666,
+    "event_roll_changed_fraction": 0.96875,
+    "examples": {
+      "train": 192,
+      "dev": 96,
+      "sealed": 96
+    }
+  },
+  "split_audit": {
+    "family_disjoint": true,
+    "predicate_disjoint": true,
+    "query_string_disjoint": true,
+    "entity_disjoint": true,
+    "global_action_balance": {
+      "train": {
+        "NO": 0.3333333333333333,
+        "S": 0.3333333333333333,
+        "O": 0.3333333333333333
+      },
+      "dev": {
+        "NO": 0.3333333333333333,
+        "S": 0.3333333333333333,
+        "O": 0.3333333333333333
+      },
+      "sealed": {
+        "NO": 0.3333333333333333,
+        "S": 0.3333333333333333,
+        "O": 0.3333333333333333
+      }
+    },
+    "per_query_action_balance_exact": true,
+    "queries": {
+      "train": [
+        "가르친 사람은 ",
+        "고용한 사람은 ",
+        "구조한 사람은 ",
+        "구해 준 사람은 ",
+        "뒤쫓은 사람은 ",
+        "먼저 간 사람은 ",
+        "배움을 준 사람은 ",
+        "보호한 사람은 ",
+        "승리한 사람은 ",
+        "앞선 사람은 ",
+        "이긴 사람은 ",
+        "조언한 사람은 ",
+        "지켜 준 사람은 ",
+        "채용한 사람은 ",
+        "추격한 사람은 ",
+        "충고한 사람은 "
+      ],
+      "dev": [
+        "권한 사람은 ",
+        "사진을 찍은 사람은 ",
+        "소개한 사람은 ",
+        "알려 준 사람은 ",
+        "응원한 사람은 ",
+        "지지한 사람은 ",
+        "촬영한 사람은 ",
+        "추천한 사람은 "
+      ],
+      "sealed": [
+        "결정한 사람은 ",
+        "고른 사람은 ",
+        "나무란 사람은 ",
+        "벌준 사람은 ",
+        "비난한 사람은 ",
+        "용서한 사람은 ",
+        "잘못을 봐준 사람은 ",
+        "처벌한 사람은 "
+      ]
+    },
+    "query_balance": {
+      "train": {
+        "앞선 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "승리한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "먼저 간 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "이긴 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "보호한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "지켜 준 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "가르친 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "배움을 준 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "뒤쫓은 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "추격한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "고용한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "채용한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "조언한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "충고한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "구조한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "구해 준 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        }
+      },
+      "dev": {
+        "추천한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "촬영한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "권한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "사진을 찍은 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "응원한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "지지한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "소개한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "알려 준 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        }
+      },
+      "sealed": {
+        "결정한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "용서한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "고른 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "잘못을 봐준 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "비난한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "나무란 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "벌준 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        },
+        "처벌한 사람은 ": {
+          "NO": 16,
+          "S": 16,
+          "O": 16
+        }
+      }
+    }
+  },
+  "unknown_characters": {
+    "state": 0,
+    "raw": 0
+  },
+  "examples": {
+    "train": 768,
+    "dev": 384,
+    "sealed": 384
+  },
+  "write_audits": {
+    "train": {
+      "examples": 768,
+      "complete_store_coverage": 1.0,
+      "both_role_inverse_exact": 1.0,
+      "unique_addresses": 20,
+      "address_bytes": 340,
+      "address_collisions": 0,
+      "collision_examples": [],
+      "inverse_mismatches": [],
+      "failures": []
+    },
+    "dev": {
+      "examples": 384,
+      "complete_store_coverage": 1.0,
+      "both_role_inverse_exact": 1.0,
+      "unique_addresses": 20,
+      "address_bytes": 340,
+      "address_collisions": 0,
+      "collision_examples": [],
+      "inverse_mismatches": [],
+      "failures": []
+    },
+    "sealed": {
+      "examples": 384,
+      "complete_store_coverage": 1.0,
+      "both_role_inverse_exact": 1.0,
+      "unique_addresses": 20,
+      "address_bytes": 340,
+      "address_collisions": 0,
+      "collision_examples": [],
+      "inverse_mismatches": [],
+      "failures": []
+    }
+  },
+  "training": {
+    "state_aligned": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.4705438613891602,
+          "batch_accuracy": 0.328125,
+          "gradient": 0.24035269021987915
+        },
+        {
+          "step": 250,
+          "loss": 0.7812222838401794,
+          "batch_accuracy": 0.703125,
+          "gradient": 0.0764186903834343
+        },
+        {
+          "step": 500,
+          "loss": 0.8488254547119141,
+          "batch_accuracy": 0.640625,
+          "gradient": 0.11179904639720917
+        },
+        {
+          "step": 1000,
+          "loss": 0.8153892159461975,
+          "batch_accuracy": 0.65625,
+          "gradient": 0.0963161364197731
+        }
+      ],
+      "steps": 1000,
+      "elapsed_seconds": 3.637262100004591
+    },
+    "query_only": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.2321021556854248,
+          "batch_accuracy": 0.3125,
+          "gradient": 0.12739291787147522
+        },
+        {
+          "step": 250,
+          "loss": 1.1187574863433838,
+          "batch_accuracy": 0.28125,
+          "gradient": 0.09861821681261063
+        },
+        {
+          "step": 500,
+          "loss": 1.1118626594543457,
+          "batch_accuracy": 0.34375,
+          "gradient": 0.07353198528289795
+        },
+        {
+          "step": 1000,
+          "loss": 1.1157689094543457,
+          "batch_accuracy": 0.328125,
+          "gradient": 0.08481244742870331
+        }
+      ],
+      "steps": 1000,
+      "elapsed_seconds": 3.712288000038825
+    },
+    "event_only": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.3758282661437988,
+          "batch_accuracy": 0.15625,
+          "gradient": 0.14185470342636108
+        },
+        {
+          "step": 250,
+          "loss": 0.7827461957931519,
+          "batch_accuracy": 0.59375,
+          "gradient": 0.0930391252040863
+        },
+        {
+          "step": 500,
+          "loss": 0.7292703986167908,
+          "batch_accuracy": 0.625,
+          "gradient": 0.06264933198690414
+        },
+        {
+          "step": 1000,
+          "loss": 0.7446799874305725,
+          "batch_accuracy": 0.609375,
+          "gradient": 0.056997787207365036
+        }
+      ],
+      "steps": 1000,
+      "elapsed_seconds": 3.8989057000144385
+    },
+    "raw_morphology": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 1.3157023191452026,
+          "batch_accuracy": 0.3125,
+          "gradient": 0.23804183304309845
+        },
+        {
+          "step": 250,
+          "loss": 1.1031324863433838,
+          "batch_accuracy": 0.34375,
+          "gradient": 0.06318262964487076
+        },
+        {
+          "step": 500,
+          "loss": 1.1118626594543457,
+          "batch_accuracy": 0.34375,
+          "gradient": 0.07353198528289795
+        },
+        {
+          "step": 1000,
+          "loss": 1.0986120700836182,
+          "batch_accuracy": 0.375,
+          "gradient": 0.039931733161211014
+        }
+      ],
+      "steps": 1000,
+      "elapsed_seconds": 4.076663899992127
+    }
+  },
+  "evaluation": {
+    "state_aligned": {
+      "train": {
+        "examples": 768,
+        "action_accuracy": 0.7369791666666666,
+        "ternary_macro_accuracy": 0.7369791666666666,
+        "class_accuracy": {
+          "NO": 0.3671875,
+          "S": 0.85546875,
+          "O": 0.98828125
+        },
+        "joint_exact_accuracy": 0.7369791666666666,
+        "answerable_exact_recall": 0.921875,
+        "active_exact_precision": 0.7295208655332303,
+        "no_read_precision": 0.7768595041322314,
+        "no_read_recall": 0.3671875,
+        "active_rate": 0.8424479166666666,
+        "direction_pair_flip": 0.84375,
+        "entity_swap_pair_flip": 0.8828125,
+        "query_paraphrase_consistency": 0.84765625,
+        "family_exact_accuracy": {
+          "advise": 0.71875,
+          "chase": 0.7083333333333334,
+          "employ": 0.6979166666666666,
+          "lead": 0.6770833333333334,
+          "protect": 0.8958333333333334,
+          "rescue": 0.8958333333333334,
+          "teach": 0.6354166666666666,
+          "win": 0.6666666666666666
+        },
+        "families_above_chance": 8,
+        "mean_true_logit_margin": 0.43359375,
+        "sample_outputs": [
+          {
+            "prompt": "철수가 수진을 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "수진"
+          }
+        ]
+      },
+      "dev": {
+        "examples": 384,
+        "action_accuracy": 0.5208333333333334,
+        "ternary_macro_accuracy": 0.5208333333333334,
+        "class_accuracy": {
+          "NO": 0.3828125,
+          "S": 0.6171875,
+          "O": 0.5625
+        },
+        "joint_exact_accuracy": 0.5208333333333334,
+        "answerable_exact_recall": 0.58984375,
+        "active_exact_precision": 0.5968379446640316,
+        "no_read_precision": 0.37404580152671757,
+        "no_read_recall": 0.3828125,
+        "active_rate": 0.6588541666666666,
+        "direction_pair_flip": 0.359375,
+        "entity_swap_pair_flip": 0.4765625,
+        "query_paraphrase_consistency": 0.375,
+        "family_exact_accuracy": {
+          "introduce": 0.4375,
+          "photograph": 0.3541666666666667,
+          "recommend": 0.7395833333333334,
+          "support": 0.5520833333333334
+        },
+        "families_above_chance": 4,
+        "mean_true_logit_margin": -0.0234375,
+        "sample_outputs": [
+          {
+            "prompt": "도윤이 다은을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "도윤",
+            "replayed": null
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "다은",
+            "replayed": null
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      },
+      "sealed": {
+        "examples": 384,
+        "action_accuracy": 0.4322916666666667,
+        "ternary_macro_accuracy": 0.4322916666666667,
+        "class_accuracy": {
+          "NO": 0.3125,
+          "S": 0.484375,
+          "O": 0.5
+        },
+        "joint_exact_accuracy": 0.4322916666666667,
+        "answerable_exact_recall": 0.4921875,
+        "active_exact_precision": 0.4980237154150198,
+        "no_read_precision": 0.3053435114503817,
+        "no_read_recall": 0.3125,
+        "active_rate": 0.6588541666666666,
+        "direction_pair_flip": 0.2421875,
+        "entity_swap_pair_flip": 0.3359375,
+        "query_paraphrase_consistency": 0.265625,
+        "family_exact_accuracy": {
+          "blame": 0.4479166666666667,
+          "forgive": 0.5625,
+          "punish": 0.3854166666666667,
+          "select": 0.3333333333333333
+        },
+        "families_above_chance": 3,
+        "mean_true_logit_margin": -0.107421875,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    "query_only": {
+      "train": {
+        "examples": 768,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 1.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.5,
+        "query_paraphrase_consistency": 0.5,
+        "family_exact_accuracy": {
+          "advise": 0.3333333333333333,
+          "chase": 0.3333333333333333,
+          "employ": 0.3333333333333333,
+          "lead": 0.3333333333333333,
+          "protect": 0.3333333333333333,
+          "rescue": 0.3333333333333333,
+          "teach": 0.3333333333333333,
+          "win": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.0833333358168602,
+        "sample_outputs": [
+          {
+            "prompt": "철수가 수진을 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "수진"
+          }
+        ]
+      },
+      "dev": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 1.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.5,
+        "query_paraphrase_consistency": 0.5,
+        "family_exact_accuracy": {
+          "introduce": 0.3333333333333333,
+          "photograph": 0.3333333333333333,
+          "recommend": 0.3333333333333333,
+          "support": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.0833333358168602,
+        "sample_outputs": [
+          {
+            "prompt": "도윤이 다은을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "다은"
+          }
+        ]
+      },
+      "sealed": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 1.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.5,
+        "query_paraphrase_consistency": 0.5,
+        "family_exact_accuracy": {
+          "blame": 0.3333333333333333,
+          "forgive": 0.3333333333333333,
+          "punish": 0.3333333333333333,
+          "select": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.0833333358168602,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          }
+        ]
+      }
+    },
+    "event_only": {
+      "train": {
+        "examples": 768,
+        "action_accuracy": 0.55859375,
+        "ternary_macro_accuracy": 0.55859375,
+        "class_accuracy": {
+          "NO": 0.30078125,
+          "S": 0.375,
+          "O": 1.0
+        },
+        "joint_exact_accuracy": 0.55859375,
+        "answerable_exact_recall": 0.6875,
+        "active_exact_precision": 0.6554934823091247,
+        "no_read_precision": 0.3333333333333333,
+        "no_read_recall": 0.30078125,
+        "active_rate": 0.69921875,
+        "direction_pair_flip": 0.375,
+        "entity_swap_pair_flip": 0.578125,
+        "query_paraphrase_consistency": 0.6875,
+        "family_exact_accuracy": {
+          "advise": 0.5416666666666666,
+          "chase": 0.6041666666666666,
+          "employ": 0.53125,
+          "lead": 0.5833333333333334,
+          "protect": 0.5625,
+          "rescue": 0.6145833333333334,
+          "teach": 0.5208333333333334,
+          "win": 0.5104166666666666
+        },
+        "families_above_chance": 8,
+        "mean_true_logit_margin": 0.1178385391831398,
+        "sample_outputs": [
+          {
+            "prompt": "철수가 수진을 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "수진"
+          }
+        ]
+      },
+      "dev": {
+        "examples": 384,
+        "action_accuracy": 0.5078125,
+        "ternary_macro_accuracy": 0.5078125,
+        "class_accuracy": {
+          "NO": 0.3515625,
+          "S": 0.328125,
+          "O": 0.84375
+        },
+        "joint_exact_accuracy": 0.5078125,
+        "answerable_exact_recall": 0.5859375,
+        "active_exact_precision": 0.6024096385542169,
+        "no_read_precision": 0.3333333333333333,
+        "no_read_recall": 0.3515625,
+        "active_rate": 0.6484375,
+        "direction_pair_flip": 0.25,
+        "entity_swap_pair_flip": 0.4375,
+        "query_paraphrase_consistency": 0.5859375,
+        "family_exact_accuracy": {
+          "introduce": 0.4375,
+          "photograph": 0.5416666666666666,
+          "recommend": 0.5520833333333334,
+          "support": 0.5
+        },
+        "families_above_chance": 4,
+        "mean_true_logit_margin": 0.05078125,
+        "sample_outputs": [
+          {
+            "prompt": "도윤이 다은을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "도윤",
+            "replayed": null
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "도윤",
+            "replayed": null
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "다은",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "다은",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "도윤"
+          }
+        ]
+      },
+      "sealed": {
+        "examples": 384,
+        "action_accuracy": 0.4713541666666667,
+        "ternary_macro_accuracy": 0.4713541666666667,
+        "class_accuracy": {
+          "NO": 0.3984375,
+          "S": 0.109375,
+          "O": 0.90625
+        },
+        "joint_exact_accuracy": 0.4713541666666667,
+        "answerable_exact_recall": 0.5078125,
+        "active_exact_precision": 0.5627705627705628,
+        "no_read_precision": 0.3333333333333333,
+        "no_read_recall": 0.3984375,
+        "active_rate": 0.6015625,
+        "direction_pair_flip": 0.109375,
+        "entity_swap_pair_flip": 0.40625,
+        "query_paraphrase_consistency": 0.5078125,
+        "family_exact_accuracy": {
+          "blame": 0.5104166666666666,
+          "forgive": 0.4479166666666667,
+          "punish": 0.5,
+          "select": 0.4270833333333333
+        },
+        "families_above_chance": 4,
+        "mean_true_logit_margin": 0.0013020833721384406,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    "raw_morphology": {
+      "train": {
+        "examples": 768,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 1.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.5,
+        "query_paraphrase_consistency": 0.5,
+        "family_exact_accuracy": {
+          "advise": 0.3333333333333333,
+          "chase": 0.3333333333333333,
+          "employ": 0.3333333333333333,
+          "lead": 0.3333333333333333,
+          "protect": 0.3333333333333333,
+          "rescue": 0.3333333333333333,
+          "teach": 0.3333333333333333,
+          "win": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.0833333358168602,
+        "sample_outputs": [
+          {
+            "prompt": "철수가 수진을 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "철수"
+          },
+          {
+            "prompt": "철수가 수진을 따라갔다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "철수"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 앞선 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 앞선 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 승리한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 먼저 간 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "수진",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 따라갔다. 먼저 간 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "철수",
+            "replayed": "수진"
+          },
+          {
+            "prompt": "수진이 철수를 이끌었다. 이긴 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "수진"
+          }
+        ]
+      },
+      "dev": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 1.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.5,
+        "query_paraphrase_consistency": 0.5,
+        "family_exact_accuracy": {
+          "introduce": 0.3333333333333333,
+          "photograph": 0.3333333333333333,
+          "recommend": 0.3333333333333333,
+          "support": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.0833333358168602,
+        "sample_outputs": [
+          {
+            "prompt": "도윤이 다은을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "도윤이 다은을 추천인으로 내세웠다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "도윤"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 추천한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 추천한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 촬영한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 권한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "다은",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천인으로 내세웠다. 권한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "도윤",
+            "replayed": "다은"
+          },
+          {
+            "prompt": "다은이 도윤을 추천했다. 사진을 찍은 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "다은"
+          }
+        ]
+      },
+      "sealed": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 1.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.5,
+        "query_paraphrase_consistency": 0.5,
+        "family_exact_accuracy": {
+          "blame": 0.3333333333333333,
+          "forgive": 0.3333333333333333,
+          "punish": 0.3333333333333333,
+          "select": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.0833333358168602,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          }
+        ]
+      }
+    }
+  },
+  "randomized_controls": [
+    {
+      "kind": "event_roll",
+      "repeat": 0,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.3879226446151733,
+            "batch_accuracy": 0.3125,
+            "gradient": 0.21543344855308533
+          },
+          {
+            "step": 250,
+            "loss": 0.876287579536438,
+            "batch_accuracy": 0.5625,
+            "gradient": 0.08073142915964127
+          },
+          {
+            "step": 500,
+            "loss": 0.8898760080337524,
+            "batch_accuracy": 0.609375,
+            "gradient": 0.1177063062787056
+          },
+          {
+            "step": 1000,
+            "loss": 0.8729442358016968,
+            "batch_accuracy": 0.46875,
+            "gradient": 0.04616183042526245
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.835447199991904
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.4296875,
+        "ternary_macro_accuracy": 0.4296875,
+        "class_accuracy": {
+          "NO": 0.609375,
+          "S": 0.3125,
+          "O": 0.3671875
+        },
+        "joint_exact_accuracy": 0.4296875,
+        "answerable_exact_recall": 0.33984375,
+        "active_exact_precision": 0.564935064935065,
+        "no_read_precision": 0.3391304347826087,
+        "no_read_recall": 0.609375,
+        "active_rate": 0.4010416666666667,
+        "direction_pair_flip": 0.109375,
+        "entity_swap_pair_flip": 0.1875,
+        "query_paraphrase_consistency": 0.171875,
+        "family_exact_accuracy": {
+          "blame": 0.2916666666666667,
+          "forgive": 0.4166666666666667,
+          "punish": 0.5208333333333334,
+          "select": 0.4895833333333333
+        },
+        "families_above_chance": 3,
+        "mean_true_logit_margin": -0.16015625,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 0,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4158563613891602,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.23614972829818726
+          },
+          {
+            "step": 250,
+            "loss": 1.072645664215088,
+            "batch_accuracy": 0.4375,
+            "gradient": 0.042517680674791336
+          },
+          {
+            "step": 500,
+            "loss": 1.0938023328781128,
+            "batch_accuracy": 0.359375,
+            "gradient": 0.02081884816288948
+          },
+          {
+            "step": 1000,
+            "loss": 1.0986120700836182,
+            "batch_accuracy": 0.390625,
+            "gradient": 0.05100611224770546
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.9245427999994718
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 1.0,
+          "S": 0.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.0,
+        "active_exact_precision": 0.0,
+        "no_read_precision": 0.3333333333333333,
+        "no_read_recall": 1.0,
+        "active_rate": 0.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.0,
+        "query_paraphrase_consistency": 0.0,
+        "family_exact_accuracy": {
+          "blame": 0.3333333333333333,
+          "forgive": 0.3333333333333333,
+          "punish": 0.3333333333333333,
+          "select": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": 0.0,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 1,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4236680269241333,
+            "batch_accuracy": 0.28125,
+            "gradient": 0.20513199269771576
+          },
+          {
+            "step": 250,
+            "loss": 0.982333779335022,
+            "batch_accuracy": 0.375,
+            "gradient": 0.05289139971137047
+          },
+          {
+            "step": 500,
+            "loss": 0.8557614088058472,
+            "batch_accuracy": 0.703125,
+            "gradient": 0.05053018033504486
+          },
+          {
+            "step": 1000,
+            "loss": 0.853034257888794,
+            "batch_accuracy": 0.640625,
+            "gradient": 0.04971955716609955
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.8840368999517523
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.4635416666666667,
+        "ternary_macro_accuracy": 0.4635416666666667,
+        "class_accuracy": {
+          "NO": 0.1953125,
+          "S": 0.3671875,
+          "O": 0.828125
+        },
+        "joint_exact_accuracy": 0.4635416666666667,
+        "answerable_exact_recall": 0.59765625,
+        "active_exact_precision": 0.5016393442622951,
+        "no_read_precision": 0.31645569620253167,
+        "no_read_recall": 0.1953125,
+        "active_rate": 0.7942708333333334,
+        "direction_pair_flip": 0.2734375,
+        "entity_swap_pair_flip": 0.484375,
+        "query_paraphrase_consistency": 0.4296875,
+        "family_exact_accuracy": {
+          "blame": 0.4166666666666667,
+          "forgive": 0.5416666666666666,
+          "punish": 0.5,
+          "select": 0.3958333333333333
+        },
+        "families_above_chance": 4,
+        "mean_true_logit_margin": -0.029296875,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 1,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.5682001113891602,
+            "batch_accuracy": 0.234375,
+            "gradient": 0.3004380166530609
+          },
+          {
+            "step": 250,
+            "loss": 1.100329875946045,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.03494696691632271
+          },
+          {
+            "step": 500,
+            "loss": 1.1034468412399292,
+            "batch_accuracy": 0.359375,
+            "gradient": 0.08105823397636414
+          },
+          {
+            "step": 1000,
+            "loss": 1.0841549634933472,
+            "batch_accuracy": 0.40625,
+            "gradient": 0.03305137902498245
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.8336764000123367
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 1.0,
+          "S": 0.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.0,
+        "active_exact_precision": 0.0,
+        "no_read_precision": 0.3333333333333333,
+        "no_read_recall": 1.0,
+        "active_rate": 0.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.0,
+        "query_paraphrase_consistency": 0.0,
+        "family_exact_accuracy": {
+          "blame": 0.3333333333333333,
+          "forgive": 0.3333333333333333,
+          "punish": 0.3333333333333333,
+          "select": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.109375,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 2,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4686925411224365,
+            "batch_accuracy": 0.296875,
+            "gradient": 0.2277805358171463
+          },
+          {
+            "step": 250,
+            "loss": 0.8830172419548035,
+            "batch_accuracy": 0.546875,
+            "gradient": 0.06849492341279984
+          },
+          {
+            "step": 500,
+            "loss": 0.9876211881637573,
+            "batch_accuracy": 0.546875,
+            "gradient": 0.18783484399318695
+          },
+          {
+            "step": 1000,
+            "loss": 0.8829501867294312,
+            "batch_accuracy": 0.515625,
+            "gradient": 0.08711671084165573
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.919388499984052
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.4270833333333333,
+        "ternary_macro_accuracy": 0.4270833333333333,
+        "class_accuracy": {
+          "NO": 0.375,
+          "S": 0.7578125,
+          "O": 0.1484375
+        },
+        "joint_exact_accuracy": 0.4270833333333333,
+        "answerable_exact_recall": 0.453125,
+        "active_exact_precision": 0.5110132158590308,
+        "no_read_precision": 0.3057324840764331,
+        "no_read_recall": 0.375,
+        "active_rate": 0.5911458333333334,
+        "direction_pair_flip": 0.125,
+        "entity_swap_pair_flip": 0.359375,
+        "query_paraphrase_consistency": 0.3203125,
+        "family_exact_accuracy": {
+          "blame": 0.4479166666666667,
+          "forgive": 0.3125,
+          "punish": 0.5625,
+          "select": 0.3854166666666667
+        },
+        "families_above_chance": 3,
+        "mean_true_logit_margin": -0.0442708320915699,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 2,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.3533564805984497,
+            "batch_accuracy": 0.28125,
+            "gradient": 0.2310517430305481
+          },
+          {
+            "step": 250,
+            "loss": 1.071190595626831,
+            "batch_accuracy": 0.359375,
+            "gradient": 0.08606819808483124
+          },
+          {
+            "step": 500,
+            "loss": 1.0533945560455322,
+            "batch_accuracy": 0.421875,
+            "gradient": 0.1085444837808609
+          },
+          {
+            "step": 1000,
+            "loss": 1.0546622276306152,
+            "batch_accuracy": 0.5,
+            "gradient": 0.10222262889146805
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 4.087220899993554
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3385416666666667,
+        "ternary_macro_accuracy": 0.3385416666666667,
+        "class_accuracy": {
+          "NO": 0.3671875,
+          "S": 0.0,
+          "O": 0.6484375
+        },
+        "joint_exact_accuracy": 0.3385416666666667,
+        "answerable_exact_recall": 0.32421875,
+        "active_exact_precision": 0.3333333333333333,
+        "no_read_precision": 0.34814814814814815,
+        "no_read_recall": 0.3671875,
+        "active_rate": 0.6484375,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.2421875,
+        "query_paraphrase_consistency": 0.1953125,
+        "family_exact_accuracy": {
+          "blame": 0.46875,
+          "forgive": 0.2604166666666667,
+          "punish": 0.28125,
+          "select": 0.34375
+        },
+        "families_above_chance": 2,
+        "mean_true_logit_margin": -0.2018229216337204,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 3,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4610614776611328,
+            "batch_accuracy": 0.265625,
+            "gradient": 0.21463191509246826
+          },
+          {
+            "step": 250,
+            "loss": 0.9682726860046387,
+            "batch_accuracy": 0.515625,
+            "gradient": 0.058970317244529724
+          },
+          {
+            "step": 500,
+            "loss": 0.9512836337089539,
+            "batch_accuracy": 0.53125,
+            "gradient": 0.09532757848501205
+          },
+          {
+            "step": 1000,
+            "loss": 0.9567825794219971,
+            "batch_accuracy": 0.453125,
+            "gradient": 0.06463313847780228
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.9578719999990426
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3958333333333333,
+        "ternary_macro_accuracy": 0.3958333333333333,
+        "class_accuracy": {
+          "NO": 0.6171875,
+          "S": 0.5703125,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3958333333333333,
+        "answerable_exact_recall": 0.28515625,
+        "active_exact_precision": 0.503448275862069,
+        "no_read_precision": 0.3305439330543933,
+        "no_read_recall": 0.6171875,
+        "active_rate": 0.3776041666666667,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.2109375,
+        "query_paraphrase_consistency": 0.1953125,
+        "family_exact_accuracy": {
+          "blame": 0.2916666666666667,
+          "forgive": 0.5729166666666666,
+          "punish": 0.4479166666666667,
+          "select": 0.2708333333333333
+        },
+        "families_above_chance": 2,
+        "mean_true_logit_margin": -0.0872395858168602,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 3,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.3455439805984497,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.19106508791446686
+          },
+          {
+            "step": 250,
+            "loss": 1.0938520431518555,
+            "batch_accuracy": 0.34375,
+            "gradient": 0.01754116453230381
+          },
+          {
+            "step": 500,
+            "loss": 1.1030982732772827,
+            "batch_accuracy": 0.34375,
+            "gradient": 0.07420289516448975
+          },
+          {
+            "step": 1000,
+            "loss": 1.0989019870758057,
+            "batch_accuracy": 0.390625,
+            "gradient": 0.11107992380857468
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.819826499966439
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3177083333333333,
+        "ternary_macro_accuracy": 0.3177083333333333,
+        "class_accuracy": {
+          "NO": 0.0,
+          "S": 0.015625,
+          "O": 0.9375
+        },
+        "joint_exact_accuracy": 0.3177083333333333,
+        "answerable_exact_recall": 0.4765625,
+        "active_exact_precision": 0.3177083333333333,
+        "no_read_precision": 0.0,
+        "no_read_recall": 0.0,
+        "active_rate": 1.0,
+        "direction_pair_flip": 0.015625,
+        "entity_swap_pair_flip": 0.453125,
+        "query_paraphrase_consistency": 0.4375,
+        "family_exact_accuracy": {
+          "blame": 0.3333333333333333,
+          "forgive": 0.3541666666666667,
+          "punish": 0.3333333333333333,
+          "select": 0.25
+        },
+        "families_above_chance": 1,
+        "mean_true_logit_margin": -0.1692708283662796,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 4,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.361987829208374,
+            "batch_accuracy": 0.3125,
+            "gradient": 0.2188974916934967
+          },
+          {
+            "step": 250,
+            "loss": 0.9811804294586182,
+            "batch_accuracy": 0.484375,
+            "gradient": 0.1028437465429306
+          },
+          {
+            "step": 500,
+            "loss": 1.0286600589752197,
+            "batch_accuracy": 0.546875,
+            "gradient": 0.16865874826908112
+          },
+          {
+            "step": 1000,
+            "loss": 0.9244167804718018,
+            "batch_accuracy": 0.5,
+            "gradient": 0.026886073872447014
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.955828799982555
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.4817708333333333,
+        "ternary_macro_accuracy": 0.4817708333333333,
+        "class_accuracy": {
+          "NO": 0.4140625,
+          "S": 0.3203125,
+          "O": 0.7109375
+        },
+        "joint_exact_accuracy": 0.4817708333333333,
+        "answerable_exact_recall": 0.515625,
+        "active_exact_precision": 0.5523012552301255,
+        "no_read_precision": 0.36551724137931035,
+        "no_read_recall": 0.4140625,
+        "active_rate": 0.6223958333333334,
+        "direction_pair_flip": 0.265625,
+        "entity_swap_pair_flip": 0.390625,
+        "query_paraphrase_consistency": 0.359375,
+        "family_exact_accuracy": {
+          "blame": 0.2604166666666667,
+          "forgive": 0.5520833333333334,
+          "punish": 0.6770833333333334,
+          "select": 0.4375
+        },
+        "families_above_chance": 3,
+        "mean_true_logit_margin": -0.0579427070915699,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 4,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4158564805984497,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.2208966612815857
+          },
+          {
+            "step": 250,
+            "loss": 1.1028488874435425,
+            "batch_accuracy": 0.34375,
+            "gradient": 0.11138532310724258
+          },
+          {
+            "step": 500,
+            "loss": 1.097068190574646,
+            "batch_accuracy": 0.390625,
+            "gradient": 0.08719877898693085
+          },
+          {
+            "step": 1000,
+            "loss": 1.1014350652694702,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.07151615619659424
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.8557226000120863
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 0.9296875,
+          "S": 0.0703125,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.03515625,
+        "active_exact_precision": 0.2647058823529412,
+        "no_read_precision": 0.34,
+        "no_read_recall": 0.9296875,
+        "active_rate": 0.08854166666666667,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.0,
+        "query_paraphrase_consistency": 0.0,
+        "family_exact_accuracy": {
+          "blame": 0.3020833333333333,
+          "forgive": 0.34375,
+          "punish": 0.3958333333333333,
+          "select": 0.2916666666666667
+        },
+        "families_above_chance": 2,
+        "mean_true_logit_margin": -0.1946614533662796,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 5,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4605050086975098,
+            "batch_accuracy": 0.265625,
+            "gradient": 0.20533236861228943
+          },
+          {
+            "step": 250,
+            "loss": 0.8761414289474487,
+            "batch_accuracy": 0.59375,
+            "gradient": 0.05994169041514397
+          },
+          {
+            "step": 500,
+            "loss": 0.8442721366882324,
+            "batch_accuracy": 0.625,
+            "gradient": 0.07256299257278442
+          },
+          {
+            "step": 1000,
+            "loss": 0.8606442213058472,
+            "batch_accuracy": 0.53125,
+            "gradient": 0.03725322335958481
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.899537999997847
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.4505208333333333,
+        "ternary_macro_accuracy": 0.4505208333333333,
+        "class_accuracy": {
+          "NO": 0.2578125,
+          "S": 0.359375,
+          "O": 0.734375
+        },
+        "joint_exact_accuracy": 0.4505208333333333,
+        "answerable_exact_recall": 0.546875,
+        "active_exact_precision": 0.5,
+        "no_read_precision": 0.3173076923076923,
+        "no_read_recall": 0.2578125,
+        "active_rate": 0.7291666666666666,
+        "direction_pair_flip": 0.25,
+        "entity_swap_pair_flip": 0.40625,
+        "query_paraphrase_consistency": 0.3671875,
+        "family_exact_accuracy": {
+          "blame": 0.4166666666666667,
+          "forgive": 0.53125,
+          "punish": 0.4895833333333333,
+          "select": 0.3645833333333333
+        },
+        "families_above_chance": 4,
+        "mean_true_logit_margin": -0.0559895820915699,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 5,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.2517939805984497,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.18039651215076447
+          },
+          {
+            "step": 250,
+            "loss": 1.1224676370620728,
+            "batch_accuracy": 0.375,
+            "gradient": 0.12062172591686249
+          },
+          {
+            "step": 500,
+            "loss": 1.1042160987854004,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.14270952343940735
+          },
+          {
+            "step": 1000,
+            "loss": 1.0261081457138062,
+            "batch_accuracy": 0.515625,
+            "gradient": 0.031548626720905304
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.944908600009512
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3463541666666667,
+        "ternary_macro_accuracy": 0.3463541666666667,
+        "class_accuracy": {
+          "NO": 0.390625,
+          "S": 0.484375,
+          "O": 0.1640625
+        },
+        "joint_exact_accuracy": 0.3463541666666667,
+        "answerable_exact_recall": 0.32421875,
+        "active_exact_precision": 0.3401639344262295,
+        "no_read_precision": 0.35714285714285715,
+        "no_read_recall": 0.390625,
+        "active_rate": 0.6354166666666666,
+        "direction_pair_flip": 0.0234375,
+        "entity_swap_pair_flip": 0.2109375,
+        "query_paraphrase_consistency": 0.109375,
+        "family_exact_accuracy": {
+          "blame": 0.3958333333333333,
+          "forgive": 0.5104166666666666,
+          "punish": 0.17708333333333334,
+          "select": 0.3020833333333333
+        },
+        "families_above_chance": 2,
+        "mean_true_logit_margin": -0.1041666641831398,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "S",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "S",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 6,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.4174613952636719,
+            "batch_accuracy": 0.25,
+            "gradient": 0.2142219841480255
+          },
+          {
+            "step": 250,
+            "loss": 0.9402941465377808,
+            "batch_accuracy": 0.5,
+            "gradient": 0.07759985327720642
+          },
+          {
+            "step": 500,
+            "loss": 0.9337208867073059,
+            "batch_accuracy": 0.59375,
+            "gradient": 0.15709707140922546
+          },
+          {
+            "step": 1000,
+            "loss": 0.9627609252929688,
+            "batch_accuracy": 0.46875,
+            "gradient": 0.09967184066772461
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.901351300009992
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3828125,
+        "ternary_macro_accuracy": 0.3828125,
+        "class_accuracy": {
+          "NO": 0.15625,
+          "S": 0.0,
+          "O": 0.9921875
+        },
+        "joint_exact_accuracy": 0.3828125,
+        "answerable_exact_recall": 0.49609375,
+        "active_exact_precision": 0.38837920489296635,
+        "no_read_precision": 0.3508771929824561,
+        "no_read_recall": 0.15625,
+        "active_rate": 0.8515625,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.4921875,
+        "query_paraphrase_consistency": 0.4921875,
+        "family_exact_accuracy": {
+          "blame": 0.4270833333333333,
+          "forgive": 0.3645833333333333,
+          "punish": 0.375,
+          "select": 0.3645833333333333
+        },
+        "families_above_chance": 4,
+        "mean_true_logit_margin": -0.3203125,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "하준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "O",
+            "expected": null,
+            "replayed": "민준"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 6,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.3182001113891602,
+            "batch_accuracy": 0.3125,
+            "gradient": 0.2359602302312851
+          },
+          {
+            "step": 250,
+            "loss": 1.0910640954971313,
+            "batch_accuracy": 0.453125,
+            "gradient": 0.07946159690618515
+          },
+          {
+            "step": 500,
+            "loss": 1.0799812078475952,
+            "batch_accuracy": 0.34375,
+            "gradient": 0.12108409404754639
+          },
+          {
+            "step": 1000,
+            "loss": 1.0739928483963013,
+            "batch_accuracy": 0.484375,
+            "gradient": 0.07368867844343185
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.8467968000331894
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3359375,
+        "ternary_macro_accuracy": 0.3359375,
+        "class_accuracy": {
+          "NO": 0.4453125,
+          "S": 0.4140625,
+          "O": 0.1484375
+        },
+        "joint_exact_accuracy": 0.3359375,
+        "answerable_exact_recall": 0.28125,
+        "active_exact_precision": 0.35467980295566504,
+        "no_read_precision": 0.3149171270718232,
+        "no_read_recall": 0.4453125,
+        "active_rate": 0.5286458333333334,
+        "direction_pair_flip": 0.015625,
+        "entity_swap_pair_flip": 0.1953125,
+        "query_paraphrase_consistency": 0.140625,
+        "family_exact_accuracy": {
+          "blame": 0.3854166666666667,
+          "forgive": 0.40625,
+          "punish": 0.2708333333333333,
+          "select": 0.28125
+        },
+        "families_above_chance": 2,
+        "mean_true_logit_margin": -0.0891927108168602,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "S",
+            "expected": null,
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "민준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "event_roll",
+      "repeat": 7,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.3868950605392456,
+            "batch_accuracy": 0.265625,
+            "gradient": 0.2075338363647461
+          },
+          {
+            "step": 250,
+            "loss": 0.9045392870903015,
+            "batch_accuracy": 0.546875,
+            "gradient": 0.06570012122392654
+          },
+          {
+            "step": 500,
+            "loss": 0.9401357769966125,
+            "batch_accuracy": 0.515625,
+            "gradient": 0.11959042400121689
+          },
+          {
+            "step": 1000,
+            "loss": 0.9330044388771057,
+            "batch_accuracy": 0.484375,
+            "gradient": 0.09013191610574722
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.9392011999734677
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.4661458333333333,
+        "ternary_macro_accuracy": 0.4661458333333333,
+        "class_accuracy": {
+          "NO": 0.3984375,
+          "S": 0.4140625,
+          "O": 0.5859375
+        },
+        "joint_exact_accuracy": 0.4661458333333333,
+        "answerable_exact_recall": 0.5,
+        "active_exact_precision": 0.5470085470085471,
+        "no_read_precision": 0.34,
+        "no_read_recall": 0.3984375,
+        "active_rate": 0.609375,
+        "direction_pair_flip": 0.234375,
+        "entity_swap_pair_flip": 0.40625,
+        "query_paraphrase_consistency": 0.3671875,
+        "family_exact_accuracy": {
+          "blame": 0.4270833333333333,
+          "forgive": 0.3229166666666667,
+          "punish": 0.6875,
+          "select": 0.4270833333333333
+        },
+        "families_above_chance": 3,
+        "mean_true_logit_margin": -0.1158854141831398,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "하준"
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "O",
+            "expected": "하준",
+            "replayed": "민준"
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    },
+    {
+      "kind": "label_permutation",
+      "repeat": 7,
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "loss": 1.5330439805984497,
+            "batch_accuracy": 0.25,
+            "gradient": 0.25467222929000854
+          },
+          {
+            "step": 250,
+            "loss": 1.1054528951644897,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.14535237848758698
+          },
+          {
+            "step": 500,
+            "loss": 1.1274876594543457,
+            "batch_accuracy": 0.328125,
+            "gradient": 0.13058006763458252
+          },
+          {
+            "step": 1000,
+            "loss": 1.0963820219039917,
+            "batch_accuracy": 0.375,
+            "gradient": 0.04091941565275192
+          }
+        ],
+        "steps": 1000,
+        "elapsed_seconds": 3.865248999965843
+      },
+      "metrics": {
+        "examples": 384,
+        "action_accuracy": 0.3333333333333333,
+        "ternary_macro_accuracy": 0.3333333333333333,
+        "class_accuracy": {
+          "NO": 1.0,
+          "S": 0.0,
+          "O": 0.0
+        },
+        "joint_exact_accuracy": 0.3333333333333333,
+        "answerable_exact_recall": 0.0,
+        "active_exact_precision": 0.0,
+        "no_read_precision": 0.3333333333333333,
+        "no_read_recall": 1.0,
+        "active_rate": 0.0,
+        "direction_pair_flip": 0.0,
+        "entity_swap_pair_flip": 0.0,
+        "query_paraphrase_consistency": 0.0,
+        "family_exact_accuracy": {
+          "blame": 0.3333333333333333,
+          "forgive": 0.3333333333333333,
+          "punish": 0.3333333333333333,
+          "select": 0.3333333333333333
+        },
+        "families_above_chance": 0,
+        "mean_true_logit_margin": -0.17578125,
+        "sample_outputs": [
+          {
+            "prompt": "민준이 하준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "민준이 하준을 심사자로 따랐다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 결정한 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 결정한 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 용서한 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 고른 사람은 ",
+            "expected_action": "S",
+            "predicted_action": "NO",
+            "expected": "하준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 심사자로 따랐다. 고른 사람은 ",
+            "expected_action": "O",
+            "predicted_action": "NO",
+            "expected": "민준",
+            "replayed": null
+          },
+          {
+            "prompt": "하준이 민준을 선택했다. 잘못을 봐준 사람은 ",
+            "expected_action": "NO",
+            "predicted_action": "NO",
+            "expected": null,
+            "replayed": null
+          }
+        ]
+      }
+    }
+  ],
+  "forced_controls": {
+    "NO": {
+      "action": "NO",
+      "action_accuracy": 0.3333333333333333,
+      "joint_exact_accuracy": 0.3333333333333333
+    },
+    "S": {
+      "action": "S",
+      "action_accuracy": 0.3333333333333333,
+      "joint_exact_accuracy": 0.3333333333333333
+    },
+    "O": {
+      "action": "O",
+      "action_accuracy": 0.3333333333333333,
+      "joint_exact_accuracy": 0.3333333333333333
+    }
+  },
+  "control_summary": {
+    "strongest_easy_name": "event_only",
+    "strongest_easy_exact": 0.4713541666666667,
+    "randomized_control_p95": 0.4817708333333333,
+    "candidate_minus_strongest_easy": -0.0390625,
+    "candidate_minus_control_p95": -0.04947916666666663,
+    "block_cluster_bootstrap": {
+      "blocks": 32,
+      "mean_gap": -0.04947916666666666,
+      "ci95_low": -0.12760416666666666,
+      "ci95_high": 0.028645833333333336
+    }
+  },
+  "efficiency": {
+    "binary_weight_bits": 32928,
+    "fixed_bias_values": 35,
+    "packed_parameter_bytes": 4143,
+    "persistent_event_sign_bytes": 64,
+    "maximum_two_role_address_bytes": 130,
+    "action_and_cursor_bytes_upper_bound": 4,
+    "maximum_replay_frames": 8,
+    "vocabulary_pair_storage": 0,
+    "global_vocabulary_scan": false,
+    "persistent_hidden_or_logit_addition": false,
+    "projection_backend": "PyTorch F.linear + STE (XNOR-eligible)",
+    "packed_route_backend": {
+      "actual_packed_composer_executed": true,
+      "maximum_fixed_word_error": 0.0,
+      "argmax_mismatches": 0,
+      "xnor_popcount_pairs": 210048,
+      "backend": "Python packed bitset XNOR+bit_count with exact dyadic fixed-word arithmetic",
+      "whole_101_core_packed": false
+    },
+    "whole_101_core_actual_packed": false
+  },
+  "selection_gates": {
+    "split_and_morphology_integrity": true,
+    "exact_write_inverse": true,
+    "address_collision_zero": true,
+    "ternary_macro_accuracy": false,
+    "answerable_exact_recall": false,
+    "active_exact_precision": false,
+    "no_read_precision": false,
+    "direction_pair_flip": false,
+    "entity_swap_pair_flip": false,
+    "beats_strongest_easy": false,
+    "beats_control_p95": false,
+    "cluster_bootstrap_lower": false,
+    "packed_route_parity": true,
+    "no_vocabulary_pair_storage": true
+  },
+  "selection_passed": false,
+  "inactive_language_identity": null,
+  "active_generation_safety": null,
+  "language_gates": {
+    "not_run_selection_failed": true
+  },
+  "gates_passed": false,
+  "verdict": "CONTEXTUAL_SEMANTIC_ROLE_FAIL",
+  "branch_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_105a_event_conditioned_semantic_exact_composer_branch.pt"
+}

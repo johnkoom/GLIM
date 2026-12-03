@@ -1,0 +1,248 @@
+{
+  "created_at": "2026-09-09T05:27:41.000474+09:00",
+  "scope": "feasibility audit; static encoder enumeration performed in this turn; no training, historical benchmark rerun, or GPU",
+  "verdict": "No contradiction found in the approved conditional quality/cost goal; canonical-bit advantage for nonvector general prediction remains unproven",
+  "encoder_static_check_observed_this_turn": {
+    "syllables": 11172,
+    "unique_codes": 11172,
+    "code_lengths": [
+      58
+    ],
+    "roundtrip_failures": 0,
+    "fixed_id_bits": 14,
+    "uniform_information_bits": 13.44759985827995,
+    "separate_role_id_bits": 15,
+    "utf8_syllable_bytes": 3,
+    "utf16le_syllable_bytes": 2,
+    "uint64_bytes": 8,
+    "encoder_return_type": "str",
+    "ascii_digit_payload_bytes": 58,
+    "encoder_sha256": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184"
+  },
+  "historical_631": {
+    "test_bpc": {
+      "body101": 3.5734523037399435,
+      "dense": 4.100611073774895,
+      "shuffle_jong": 4.204269278598149,
+      "true_jong": 4.152429497716396
+    },
+    "packed_extract": {
+      "characters_per_second": 152612341.5182496,
+      "checksum": 0,
+      "median_seconds": 0.006552550010383129,
+      "nanoseconds_per_character": 6.552550010383129,
+      "words": 1000000
+    },
+    "torchscript_head_tokens_per_second": {
+      "dense": 11811.953673731477,
+      "hierarchical_padded": 5645.226853637232
+    },
+    "theoretical_macs": {
+      "dense": 196672,
+      "hierarchical_expected_teacher_forced": 54200.58984375,
+      "note": "head projection plus output only; recurrent body excluded",
+      "ratio_dense_over_hierarchical": 3.6285951973395125
+    }
+  },
+  "historical_684": {
+    "experiment": "GLIM3_684_BMMA_RUNTIME_PROBE",
+    "scope": "engineering feasibility only; no model, corpus, training, or score",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "uuid": "05c876f0-2ac7-8e9f-f7b0-55d4d0b9aa13",
+      "compute_capability": [
+        8,
+        6
+      ]
+    },
+    "torch": "2.5.1+cu121",
+    "torch_cuda_build": "12.1",
+    "ptx": {
+      "version": "7.1",
+      "target": "sm_80 JIT on sm_86",
+      "instruction": "mma.sync.aligned.m16n8k256.row.col.s32.b1.b1.s32.{xor,and}.popc",
+      "jit_compile_ms": 15.393900001072325
+    },
+    "expected": [
+      0,
+      256
+    ],
+    "observed": [
+      0,
+      256
+    ],
+    "pass": true,
+    "verdict": "BMMA_RUNTIME_AVAILABLE"
+  },
+  "historical_676": {
+    "mean_adjudication_gains_bpc": {
+      "BASE_minus_TRUE": 0.03775135179360708,
+      "TOKEN_minus_TRUE": 0.07446044310927391,
+      "SHUFFLE_minus_TRUE": 0.07247498134771983
+    },
+    "retained_fraction_relative_to_1x": 0.19963719716435813,
+    "observed_train_tokens_each_4x_seed": [
+      1228800,
+      1228800,
+      1228800
+    ],
+    "evaluation_tokens_each_4x_seed": [
+      8192,
+      8192,
+      8192
+    ],
+    "boundary": "neural embedding/body and both input/output structures; not a pure nonvector or uniquely canonical-58 proof"
+  },
+  "historical_glim4": {
+    "last_curve": {
+      "train_chars": 100000000,
+      "GLIM4_01_projected_bpc": 3.6825988659871483,
+      "T64": {
+        "seed_bpc": [
+          3.248288376580584,
+          3.242146087878453
+        ],
+        "mean_bpc": 3.2452172322295185,
+        "population_std_bpc": 0.003071144351065591,
+        "GLIM_minus_Transformer_bpc": 0.43738163375762973
+      },
+      "T2": {
+        "seed_bpc": [
+          3.9313552576346353,
+          3.93034570922901
+        ],
+        "mean_bpc": 3.930850483431823,
+        "population_std_bpc": 0.0005047742028125857,
+        "GLIM_minus_Transformer_bpc": -0.24825161744467472
+      }
+    },
+    "configuration": {
+      "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+      "train_chars": 100000000,
+      "validation_chars": 200000,
+      "sample_positions": 1024,
+      "sample_rule": "unique linspace positions from 1 through validation_chars-1",
+      "short_order": 20,
+      "long_order": 64,
+      "table_bits": 27,
+      "arm": "TRUE",
+      "external_pretrained_model_weight_embedding_teacher": false
+    },
+    "code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "resources": {
+      "GLIM4_01_100M": {
+        "table_bits": 27,
+        "estimated_live_hash_arrays_bytes": 2290089984,
+        "estimated_live_hash_arrays_gib": 2.1328125,
+        "inserted_entries": 73535048,
+        "load": 0.5478788018226624,
+        "drop_rate": 0.00047443057881402354,
+        "combined_train_build_and_1024_projection_seconds": 353.7078398000158,
+        "note": "Prototype table is in-memory and not serialized; byte count follows uint64 key, uint8 used, two uint32 counters plus two 2^20 uint32 short tables."
+      },
+      "T64": {
+        "parameter_count": [
+          7604992,
+          7604992
+        ],
+        "checkpoint_bytes": [
+          41889527,
+          41889527
+        ],
+        "checkpoint_bytes_mean": 41889527.0,
+        "training_seconds": [
+          687.2004263999988,
+          545.0903872000054
+        ],
+        "sample_eval_seconds_at_100M": [
+          0.06864020001376048,
+          0.046540799987269565
+        ]
+      },
+      "T2": {
+        "parameter_count": [
+          7589120,
+          7589120
+        ],
+        "checkpoint_bytes": [
+          41826039,
+          41826039
+        ],
+        "training_seconds": [
+          1103.602268800023,
+          835.8047286000219
+        ],
+        "sample_eval_seconds_at_100M": [
+          0.011696600005961955,
+          0.012387399998260662
+        ]
+      }
+    },
+    "raw_boundary": "Canonical GLIM assignment only; fixed far-held-out split; no SHUFFLE/TOKEN ownership controls in this scaling extension.",
+    "aggregate_boundary": "One fixed 7.6M-parameter Transformer family, two seeds per context lane, one corpus pass, one frozen-vocabulary far-held-out split. T2 is an approximate mean-horizon control. This tests language-model scaling, not downstream reasoning or hardware energy.",
+    "aggregate_source_hash_matches": {
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_100K.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_400K.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_1M.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_2M.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_4M.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_10M.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_40M.json": true,
+      "GLIM4_01_TRUE_FAR_HELDOUT_SCALE_100M.json": true,
+      "GLIM4_01_TRANSFORMER_T64_SEED40101_FAR_100M.json": true,
+      "GLIM4_01_TRANSFORMER_T64_SEED40102_FAR_100M.json": true,
+      "GLIM4_01_TRANSFORMER_T2_SEED40101_FAR_100M.json": true,
+      "GLIM4_01_TRANSFORMER_T2_SEED40102_FAR_100M.json": true
+    }
+  },
+  "current_mode_component": {
+    "status": "PASS_INDEPENDENT_MODE_COMPETITION_AUDIT",
+    "max_errors": {
+      "branch_delta_bits": 1.4097167877480388e-11,
+      "mode_posterior": 1.9095836023552692e-14,
+      "full_document_score_bits": 0.0,
+      "full_score_bits": 0.0,
+      "query_first_probability": 0.0,
+      "online_sequence_bits": 1.0913936421275139e-10,
+      "learning_trace_mode_posterior": 1.4999113062685865e-13
+    },
+    "code_observation": "whole-key equality on tuples of Python ints; raw stored words and startswith; no measured structure-specific cost advantage"
+  },
+  "primary_web_sources": [
+    "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/",
+    "https://arxiv.org/html/2312.00752v2",
+    "https://arxiv.org/html/2402.17764v1",
+    "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html"
+  ],
+  "source_sha256": {
+    "D:\\글림파일들\\GLIM_DEFAULT_GOAL.md": "8d75d624afbe51031671e8c171da61a6d3dc77c60b1883bf424162c107d2911a",
+    "D:\\글림파일들\\glim_encoder.py": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184",
+    "D:\\글림파일들\\GLIM3_631_CPU_HIERARCHICAL_LM_LOCAL.json": "05dcf31f11b857b8e2191afa233a07cdc77cb13428fded9ed53c16f3598001c0",
+    "D:\\글림파일들\\GLIM3_684_BMMA_RUNTIME_PROBE.json": "d4aff63fb6f121eb4a9d6d51c51d7f960ccf774ccf9b276bd2aaba93ab446257",
+    "D:\\글림파일들\\GLIM3_676_MASS_SPLIT_EXACT_TRIADIC_HYBRID_LOCAL.py": "ad76fcfa9acd58e71dd0cda821d85425112639bee77ebb867be05a5f2d5814c1",
+    "D:\\글림파일들\\GLIM3_676_MSETH_1X_SEED676101_20260823.json": "dd6f416c83969ac12471c105fc0a72f32154b6d23468822778a4a262b703a9dc",
+    "D:\\글림파일들\\GLIM3_676_MSETH_4X_SEED676101_20260823.json": "8f870cbf070f1fbf6e5a9010a9b59626cf36c7cf0974455911cce8d491c43b3c",
+    "D:\\글림파일들\\GLIM3_676_MSETH_4X_SEED676102_20260823.json": "d14b813b95934eaf8cef19c9a2c74033bf7629f9787d0be6e2317f2e5eb214c6",
+    "D:\\글림파일들\\GLIM3_676_MSETH_4X_SEED676103_20260823.json": "eac4352cb732233ac24cbcbbbc3851b3fc87dca2fae6cb9fbb226fb041115e43",
+    "D:\\글림파일들\\GLIM4_01_TRUE_FAR_HELDOUT_SCALE_100M.json": "c4121b0f94d345b7639e8966324e597a6c2d141216dd293ca6c1cd29fecbb81e",
+    "D:\\글림파일들\\GLIM4_01_TRANSFORMER_FAR_HELDOUT_100M_RESULTS.json": "84074e3929914f761c361b33f9dcac91fda0f97600a36ad3257157c54c6c7dd1",
+    "D:\\글림파일들\\GLIM4_01_EXECUTABLE_GRAMMAR_MODEL_LOCAL.py": "4793aa07ed063504f24714165b33ab2455100ce1003a73fa9bdddd7052ec1634",
+    "D:\\글림파일들\\_glim_program_discovery_check_20260909\\program_discovery.py": "2cee5ca8e10a4981017da084831ec518785ae79bda2cd7579f1786a152e9fdaa",
+    "D:\\글림파일들\\_glim_mode_competition_check_20260909\\INDEPENDENT_AUDIT.json": "b1a70a78f4346703e4c99ffd840a3d68c541852814406d384c1014ce8e96bc86",
+    "D:\\글림파일들\\_glim_mode_competition_check_20260909\\RESULT.json": "d33ea87d750c4ee53c1fa6c9979514ed67d1301fa8dadaa5d5217fbf935eef77",
+    "D:\\글림파일들\\GLIM_목표_컴퓨터공학_가능성_감사_2026-09-09.md": "bfe513f7b27959f2b7e44a8797175ebf9e60db8ffc699cea2628e98556b778ef"
+  },
+  "training_runs": 0,
+  "gpu_runs": 0
+}

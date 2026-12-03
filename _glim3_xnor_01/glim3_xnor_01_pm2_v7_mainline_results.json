@@ -1,0 +1,122 @@
+{
+  "code_version": "GLIM3_XNOR_01_PM2_V7_MAINLINE_V1",
+  "verdict": "GLIM3_XNOR_01_PM2_V7_MAINLINE_PASS",
+  "performance_opened": true,
+  "mainline_promoted": true,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "execution_performance": {
+    "official_minimum_order_median_ratio": 1.1810037554805357,
+    "independent_minimum_order_median_ratio": 1.16470387,
+    "registered_conservative_ratio": 1.16470387,
+    "registered_speed_improvement_percent": 16.47038700000001
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "data_m": 100,
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\korean_corpus.txt",
+    "prompt_start": 970000,
+    "prompt_length": 16,
+    "generate_steps": 32,
+    "num_threads": 8,
+    "batch": 1,
+    "vocabulary": 2561,
+    "body": "V7 fused quantize/pack6 + V2 packed XNOR + F32F recurrence",
+    "output": "cached FP32 candidate-free full vocabulary",
+    "external_model_or_embedding": false,
+    "candidate_set": false
+  },
+  "asset_hashes": {
+    "code": "aceb356fb3a724ff6550aec934cdcc864f6f6cab0e5fd08edf367ea857aedc58",
+    "card": "a6fe21fcc1d7fedd8b0df3ab6eb0cb293ed23723165a269b72e4c3951cc8181e",
+    "v7": "10b253bba7189cb8ea60f6d602e7666ae10be2100c1cdaaa130befd77ce8d39e",
+    "v7_results": "9f72f8fcb235eca9ee6814b4dae92078252402f93df980f281a857c6aa0a0092",
+    "independent_results": "1743f0aefadee21f60854a6776a6fe6be75e5dcc08118fc4a3031845367618a2",
+    "pm1": "fdc68294f6f5ce73513c11c9d1f1f1b6fef80a842c4c93edd04da913c6e353c5",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "prompt": "d634e82412bbb983a5beb013a5ad3e42115a681b9044c23835b290b878605e7a"
+  },
+  "prompt": {
+    "text": "것이 무역이다. 그러나 저들에",
+    "unknown": 0
+  },
+  "smoke": {
+    "seconds": 1.7216537999920547,
+    "generated_ids": [
+      67,
+      2,
+      1684,
+      762,
+      67,
+      2,
+      865,
+      2417,
+      455,
+      2,
+      59,
+      1664,
+      2,
+      167,
+      2,
+      1206,
+      1371,
+      1666,
+      2,
+      1480,
+      2,
+      1316,
+      2,
+      1530,
+      455,
+      2,
+      59,
+      1684,
+      482,
+      10,
+      2,
+      167
+    ],
+    "readout": {
+      "build_calls": 1,
+      "cache_hits": 32,
+      "stale_rejections": 0,
+      "vocabulary": 2561,
+      "prototype_bytes": 5244928,
+      "bias_and_mask_bytes": 20488
+    },
+    "packed_execution": {
+      "calls": 1827,
+      "xnor_words": 156601392,
+      "logical_xnor_bits": 9974400000,
+      "popcount_words": 156601392,
+      "weight_pack_calls": 0,
+      "input_pack_calls": 1827
+    },
+    "v7_execution": {
+      "calls": 1827,
+      "fused_pack_calls": 1827,
+      "packed_input_values": 4125466
+    },
+    "fused_recurrence": {
+      "calls": 288,
+      "processed_cells": 147456
+    }
+  },
+  "gates": {
+    "official_and_independent_v7_pass": true,
+    "strict_checkpoint_and_topology": true,
+    "actual_v7_fused_pack_and_xnor": true,
+    "actual_f32f_recurrence": true,
+    "cached_full_vocabulary_readout": true,
+    "no_weight_repack_in_smoke": true,
+    "canonical_generated_ids": true,
+    "conservative_speed_ratio_ge_1_05": true,
+    "no_external_candidate_or_contract_change": true,
+    "budget_le_600s": true
+  },
+  "elapsed_seconds": 3.1174751999787986,
+  "claim_boundary": "Promoted CPU batch-1 inference mainline speed. Semantic learning/inference/output quality scores remain unchanged; no GPU, packed-output, backward, or training-speed claim."
+}

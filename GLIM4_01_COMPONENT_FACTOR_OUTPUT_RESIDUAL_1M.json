@@ -1,0 +1,188 @@
+{
+  "schema": "GLIM4_01_COMPONENT_FACTOR_OUTPUT_RESIDUAL_V1",
+  "verdict": "KILL_COMPONENT_FACTOR_OUTPUT_RESIDUAL",
+  "configuration": {
+    "base_train_chars": 500000,
+    "factor_train_chars": 500000,
+    "calibration_chars": 12500,
+    "test_chars": 12500,
+    "base_table_bits": 23,
+    "smoothing": 0.5,
+    "alphas": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "normalization": "open 19x21x28 Hangul plus 13 specials"
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 0.2,
+      "base_character_bpc": 5.1219757418823555,
+      "factor_only_character_bpc": 6.040648166084997,
+      "combined_character_bpc": 5.03859544264311,
+      "gain_over_base_bpc": 0.08338029923924584,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.918630945466824,
+        "0.01": 5.8893656465600985,
+        "0.02": 5.870411784347137,
+        "0.05": 5.831093637395321,
+        "0.1": 5.790698852019139,
+        "0.2": 5.751164411798025,
+        "0.4": 5.752867037372849
+      },
+      "test_bpc_by_alpha": {
+        "0.0": 5.1219757418823555,
+        "0.01": 5.104452511392527,
+        "0.02": 5.093120815320717,
+        "0.05": 5.0700190111281715,
+        "0.1": 5.048962745184329,
+        "0.2": 5.03859544264311,
+        "0.4": 5.087359272490301
+      },
+      "component_classes": {
+        "hangul_codewords": 1804,
+        "special_codewords": 13,
+        "cho_classes": 19,
+        "jung_classes": 21,
+        "jong_classes": 28
+      },
+      "factor_updates": 499999,
+      "count_bytes": 2362808,
+      "factor_probability_min": 2.926544811994322e-07,
+      "factor_probability_max": 0.5409708775648839,
+      "finite": true,
+      "elapsed_seconds": 4.9936974000011105
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_alpha": 0.4,
+      "base_character_bpc": 5.246565974999143,
+      "factor_only_character_bpc": 6.104835431259393,
+      "combined_character_bpc": 5.143679978501698,
+      "gain_over_base_bpc": 0.10288599649744512,
+      "calibration_bpc_by_alpha": {
+        "0.0": 6.109288463756065,
+        "0.01": 6.072941376708679,
+        "0.02": 6.050620748730757,
+        "0.05": 6.0039227409225235,
+        "0.1": 5.954826102736164,
+        "0.2": 5.903398081036553,
+        "0.4": 5.890281288503039
+      },
+      "test_bpc_by_alpha": {
+        "0.0": 5.246565974999143,
+        "0.01": 5.220229116227852,
+        "0.02": 5.20304569908356,
+        "0.05": 5.168267800655813,
+        "0.1": 5.1351578952447765,
+        "0.2": 5.1103472362326725,
+        "0.4": 5.143679978501698
+      },
+      "component_classes": {
+        "hangul_codewords": 1804,
+        "special_codewords": 13,
+        "cho_classes": 19,
+        "jung_classes": 21,
+        "jong_classes": 28
+      },
+      "factor_updates": 499999,
+      "count_bytes": 2362808,
+      "factor_probability_min": 1.3889599870823477e-06,
+      "factor_probability_max": 0.3130045906667514,
+      "finite": true,
+      "elapsed_seconds": 1.1778684000018984
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 0.4,
+      "base_character_bpc": 5.141683877156938,
+      "factor_only_character_bpc": 5.953514661019593,
+      "combined_character_bpc": 5.027835053124875,
+      "gain_over_base_bpc": 0.11384882403206298,
+      "calibration_bpc_by_alpha": {
+        "0.0": 6.1257146273205425,
+        "0.01": 6.068118460336538,
+        "0.02": 6.03731009411817,
+        "0.05": 5.976393491280431,
+        "0.1": 5.914797960405482,
+        "0.2": 5.850202956907468,
+        "0.4": 5.824286840366092
+      },
+      "test_bpc_by_alpha": {
+        "0.0": 5.141683877156938,
+        "0.01": 5.1073171363282635,
+        "0.02": 5.088222350912833,
+        "0.05": 5.051605143037498,
+        "0.1": 5.017937506239424,
+        "0.2": 4.993395810494178,
+        "0.4": 5.027835053124875
+      },
+      "component_classes": {
+        "hangul_codewords": 1804,
+        "special_codewords": 13,
+        "cho_classes": 19,
+        "jung_classes": 21,
+        "jong_classes": 28
+      },
+      "factor_updates": 499999,
+      "count_bytes": 2362808,
+      "factor_probability_min": 5.911632391256155e-07,
+      "factor_probability_max": 0.463120866302413,
+      "finite": true,
+      "elapsed_seconds": 1.288290099997539
+    }
+  },
+  "margins": {
+    "SHUFFLE": 0.10508453585858835,
+    "TOKEN": -0.01076038951823488
+  },
+  "gates": {
+    "true_gain_ge_0_10": false,
+    "true_alpha_positive": true,
+    "shuffle_margin_ge_0_10": true,
+    "token_margin_ge_0_10": false,
+    "count_memory_le_16MiB": true,
+    "component_cardinality_exact": true,
+    "all_finite": true
+  },
+  "claim_boundary": "component-output capacity diagnostic; long-range address not yet attached",
+  "provenance": {
+    "code_sha256": "f9c60213ac4281f7e5c04f379aaabb464af3f28cb30074ad83b1e423968fcbc1",
+    "design_sha256": "c82fc45661f480d62c25dfc4f346d48f0ef4cf430ca05c12861904fee21c8c05",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0c3b08874fe7c12057ba4241603e45883d6e55ff440b433a211d83c9208c56fb",
+      "lengths_sha256": "11a398f842e02429ed1759e300302b20c18659b6e9dfd211e69c3acaeef5a2e9"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "58698f745b31bfa4ca5fa78e3ce6be049158196b2736ab60b83cc17bb1db539c",
+      "lengths_sha256": "7304d78bb598bc5aa40768b493b7b099a462f4598ed267071c93001cbeab7ad7"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 8.640657000010833
+}

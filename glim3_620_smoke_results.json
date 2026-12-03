@@ -1,0 +1,87 @@
+{
+  "experiment": "GLIM3_620_GLIM58_BOUND_SUCCESSOR_ENGINE_V1",
+  "completed": true,
+  "config": {
+    "experiment": "GLIM3_620_GLIM58_BOUND_SUCCESSOR_ENGINE_V1",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "vocab_size": 1818,
+    "seq_len": 256,
+    "batch_size": 2,
+    "steps": 1,
+    "hidden": 512,
+    "layers": 6,
+    "parameters": {
+      "A": 19878170,
+      "B": 20076060
+    },
+    "binding": {
+      "rows": 1818,
+      "heads": 4,
+      "key_dim": 32,
+      "source_bits": 58,
+      "covered_source_bits": 58,
+      "unique_rows": 1818,
+      "collisions": 0,
+      "operation": "fixed GLIM bit select + bipolar bind",
+      "unk_address": "reserved fixed 58-bit out-of-band code"
+    },
+    "half_lives": [
+      4,
+      16,
+      64,
+      256
+    ],
+    "step0_identity": {
+      "max_abs": 0.0,
+      "argmax_mismatch": 0.0
+    },
+    "initialization": {
+      "copied_tensors_per_target": [
+        103
+      ],
+      "checked_tensors": 103,
+      "max_abs": 0.0
+    },
+    "jackpot": "B-A >= 0.30 BPC; otherwise KILL, no PARK",
+    "causal_contract": "source i binds context_i to already-seen successor x_(i+1); target t sees i<t only",
+    "claim_boundary": "500-step two-arm scout; no GLIM ownership, 2G, 1.5 BPC, or speed claim"
+  },
+  "curve": [
+    {
+      "step": 1,
+      "train_bpc": {
+        "A": 11.070770891056235,
+        "B": 11.070770891056235
+      },
+      "heldout_bpc": {
+        "A": 24.238032309909418,
+        "B": 24.238541378555972
+      },
+      "gain_B_vs_A": -0.0005090686465543115,
+      "memory_gate": -0.0007999985245987773,
+      "attention_scale": 4.000968933105469,
+      "lr": 0.0008
+    }
+  ],
+  "final": {
+    "scores": {
+      "A": {
+        "windows": 2,
+        "tokens": 512,
+        "bpc": 24.238032309909418,
+        "accuracy": 0.236328125
+      },
+      "B": {
+        "windows": 2,
+        "tokens": 512,
+        "bpc": 24.238541378555972,
+        "accuracy": 0.236328125
+      }
+    },
+    "gain_B_vs_A": -0.0005090686465543115,
+    "memory_gate": -0.0007999985245987773
+  },
+  "verdict": "GLIM3_620_KILL_NOT_JACKPOT",
+  "elapsed_seconds": 0.769080400466919,
+  "saved_model": null
+}

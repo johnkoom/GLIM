@@ -1,0 +1,6325 @@
+{
+  "schema": "GLIM4_01_CANONICAL_EVENT_LATCH_CIRCUIT_V1",
+  "verdict": "KILL_CANONICAL_EVENT_LATCH_CIRCUIT",
+  "configuration": {
+    "train_chars": 100000,
+    "calibration_chars": 25000,
+    "test_chars": 25000,
+    "history_width": 256,
+    "max_back": 8,
+    "slot_bits": 49,
+    "train_examples": 120000,
+    "calibration_examples": 40000,
+    "test_examples": 60000,
+    "candidate_features": 64,
+    "max_depth": 6,
+    "minimum_node_examples": 256,
+    "minimum_leaf": 64,
+    "minimum_gain": 1.0,
+    "minimum_calibration_support": 16,
+    "base_weight_fit_fraction": 0.75,
+    "residual_minimum_gain": 0.1,
+    "residual_regularization": 4.0,
+    "maximum_leaf_value": 4.0,
+    "latches": 64,
+    "latch_minimum_gap": 9,
+    "latch_far_gap": 64,
+    "latch_minimum_coverage": 0.01,
+    "latch_minimum_reads": 512,
+    "latch_mdl_penalty": 4.0,
+    "latch_max_per_trigger": 4,
+    "latch_max_per_value": 4,
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_CANONICAL_EVENT_LATCH_CIRCUIT_100K.json",
+    "frame_bits": 58,
+    "latch_state_bits": 576,
+    "external_pretrained_model_weight_embedding_teacher": false,
+    "device": "cpu_integer_boolean_and_float_leaf_scores"
+  },
+  "algorithm": {
+    "state": "raw256 plus 64 exact canonical change-triggered last-value latches",
+    "write": "fixed XOR event and exact HOLD/WRITE MUX",
+    "learning": "grammar-node-centered OOF Newton gain selects 64 of 3306 latch circuits",
+    "output": "C5X legal GLIM grammar bit-law plus calibrated latch residual",
+    "forbidden": "no ledger pointer ring attention embedding dense hidden STE"
+  },
+  "invariant": {
+    "steps": 4096,
+    "pairs": 4,
+    "mismatches": 0,
+    "pass": true
+  },
+  "frame_audits": {
+    "TRUE": {
+      "multiset_sha256": "dcbbf290b248d921285cd2c87adbbb62f955f89c176ee7538b0d27218721739d",
+      "frame_sha256": "4de1576e76d60fcfcbea0015a94a203a73bf7e5ede32c3b490265fd53dc53def",
+      "valid_sha256": "ea3520b2d13ca4fcb7c95502703999717756b275409ab5413b3064d39a80501c",
+      "mapped_legal_sha256": "466574ede5db16b85884a483acc234794c760d17ed94c9bab7c3f03c2a7e923b",
+      "valid_rows": 1804
+    },
+    "SHUFFLE": {
+      "multiset_sha256": "dcbbf290b248d921285cd2c87adbbb62f955f89c176ee7538b0d27218721739d",
+      "frame_sha256": "fdc91c393aabcc55d76b33f3f9ac790c4b0128c630ee8df7a25cf068b084ffbd",
+      "valid_sha256": "ea3520b2d13ca4fcb7c95502703999717756b275409ab5413b3064d39a80501c",
+      "mapped_legal_sha256": "4c3ea5866d88d4b2578820768ec1529626e795fbcf2fa65a2965ca9841d46af0",
+      "valid_rows": 1804
+    },
+    "TOKEN": {
+      "multiset_sha256": "dcbbf290b248d921285cd2c87adbbb62f955f89c176ee7538b0d27218721739d",
+      "frame_sha256": "d10142b31139fbad295e9f9f17942dfb635653bca4619d99d45bbd493e7ded3a",
+      "valid_sha256": "ea3520b2d13ca4fcb7c95502703999717756b275409ab5413b3064d39a80501c",
+      "mapped_legal_sha256": "1409f6988cd79ebf1e4c93201b0d4e26d0025188fc1fc010928f8c5a0d3348a0",
+      "valid_rows": 1804
+    }
+  },
+  "frame_multiset_equal": true,
+  "control_moved_rate": {
+    "SHUFFLE": 1.0,
+    "TOKEN": 1.0
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "choice_bits_per_character": 12.94476,
+      "train_examples": 120000,
+      "calibration_examples": 40000,
+      "test_examples": 60000,
+      "selected_base_weights": {
+        "JOINT": 0.25,
+        "NEAR": 0.75
+      },
+      "selected_parent_weights": {
+        "WORD": 0.25,
+        "FAR": 0.0
+      },
+      "selected_full_weights": {
+        "WORD": 0.25,
+        "FAR": 0.0,
+        "LATCH": 0.0
+      },
+      "base_tune_choice_bit_bpc": 0.506353015120933,
+      "parent_tune_choice_bit_bpc": 0.45893707972216125,
+      "full_tune_choice_bit_bpc": 0.45893707972216125,
+      "parent_choice_bit_bpc": 0.5300068676050154,
+      "full_choice_bit_bpc": 0.5300068676050154,
+      "parent_character_bpc": 6.860811699498699,
+      "full_character_bpc": 6.860811699498699,
+      "latch_gain_choice_bit_bpc": 0.0,
+      "latch_gain_character_bpc": 0.0,
+      "held_full_weights_without_latch_gain_choice_bit_bpc": 0.0,
+      "accuracy": 0.83175,
+      "grammar_node_choice_bit_bpc": 0.5693299281110012,
+      "base_test_coverage": {
+        "JOINT": 0.48788333333333334,
+        "NEAR": 0.48825
+      },
+      "parent_test_coverage": {
+        "WORD": 0.5846,
+        "FAR": 0.5876333333333333
+      },
+      "latch_tree_coverage": 0.5846,
+      "latch_tune_coverage": 0.5915,
+      "existing_tune_coverage": {
+        "WORD": 0.5915,
+        "FAR": 0.5956
+      },
+      "base_split_counts": {
+        "JOINT": 336,
+        "NEAR": 332
+      },
+      "parent_split_counts": {
+        "WORD": 432,
+        "FAR": 441
+      },
+      "latch_split_count": 311,
+      "selected_latches": [
+        {
+          "trigger": 48,
+          "value_bit": 33,
+          "score": 9.66737095196966,
+          "train_read_rate": 0.583825,
+          "train_far64_rate": 0.015583333333333333
+        },
+        {
+          "trigger": 48,
+          "value_bit": 34,
+          "score": 9.667370951969652,
+          "train_read_rate": 0.583825,
+          "train_far64_rate": 0.015583333333333333
+        },
+        {
+          "trigger": 11,
+          "value_bit": 29,
+          "score": 9.615243043498758,
+          "train_read_rate": 0.31233333333333335,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 1,
+          "value_bit": 29,
+          "score": 9.432341656199698,
+          "train_read_rate": 0.31225,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 38,
+          "value_bit": 33,
+          "score": 9.334053953107729,
+          "train_read_rate": 0.5787666666666667,
+          "train_far64_rate": 0.01485
+        },
+        {
+          "trigger": 38,
+          "value_bit": 34,
+          "score": 9.334053953107718,
+          "train_read_rate": 0.5787666666666667,
+          "train_far64_rate": 0.01485
+        },
+        {
+          "trigger": 11,
+          "value_bit": 2,
+          "score": 8.66683389931287,
+          "train_read_rate": 0.31233333333333335,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 27,
+          "value_bit": 2,
+          "score": 8.578208897720403,
+          "train_read_rate": 0.08815833333333334,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 11,
+          "value_bit": 30,
+          "score": 8.50687384405863,
+          "train_read_rate": 0.31233333333333335,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 1,
+          "value_bit": 30,
+          "score": 8.407312701982448,
+          "train_read_rate": 0.31225,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 1,
+          "value_bit": 2,
+          "score": 8.390261387949728,
+          "train_read_rate": 0.31225,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 43,
+          "value_bit": 39,
+          "score": 8.32347823296663,
+          "train_read_rate": 0.2743833333333333,
+          "train_far64_rate": 3.3333333333333335e-05
+        },
+        {
+          "trigger": 48,
+          "value_bit": 39,
+          "score": 8.24190075576399,
+          "train_read_rate": 0.583825,
+          "train_far64_rate": 0.015583333333333333
+        },
+        {
+          "trigger": 38,
+          "value_bit": 39,
+          "score": 7.8100512934239354,
+          "train_read_rate": 0.5787666666666667,
+          "train_far64_rate": 0.01485
+        },
+        {
+          "trigger": 44,
+          "value_bit": 12,
+          "score": 7.690599813762633,
+          "train_read_rate": 0.39093333333333335,
+          "train_far64_rate": 0.001
+        },
+        {
+          "trigger": 11,
+          "value_bit": 33,
+          "score": 7.675216058503224,
+          "train_read_rate": 0.31233333333333335,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 1,
+          "value_bit": 23,
+          "score": 7.607655296086101,
+          "train_read_rate": 0.31225,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 38,
+          "value_bit": 27,
+          "score": 7.500875412691563,
+          "train_read_rate": 0.5787666666666667,
+          "train_far64_rate": 0.01485
+        },
+        {
+          "trigger": 47,
+          "value_bit": 33,
+          "score": 7.413622296336673,
+          "train_read_rate": 0.5402666666666667,
+          "train_far64_rate": 0.007725
+        },
+        {
+          "trigger": 47,
+          "value_bit": 34,
+          "score": 7.413622296336666,
+          "train_read_rate": 0.5402666666666667,
+          "train_far64_rate": 0.007725
+        },
+        {
+          "trigger": 44,
+          "value_bit": 36,
+          "score": 6.946918659138204,
+          "train_read_rate": 0.39093333333333335,
+          "train_far64_rate": 0.001
+        },
+        {
+          "trigger": 44,
+          "value_bit": 46,
+          "score": 6.946918659138204,
+          "train_read_rate": 0.39093333333333335,
+          "train_far64_rate": 0.001
+        },
+        {
+          "trigger": 48,
+          "value_bit": 27,
+          "score": 6.706585455002079,
+          "train_read_rate": 0.583825,
+          "train_far64_rate": 0.015583333333333333
+        },
+        {
+          "trigger": 36,
+          "value_bit": 12,
+          "score": 6.551428683721149,
+          "train_read_rate": 0.3979,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 46,
+          "value_bit": 12,
+          "score": 6.243938555832342,
+          "train_read_rate": 0.3972,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 44,
+          "value_bit": 1,
+          "score": 6.219025574084746,
+          "train_read_rate": 0.39093333333333335,
+          "train_far64_rate": 0.001
+        },
+        {
+          "trigger": 27,
+          "value_bit": 8,
+          "score": 6.188471933838958,
+          "train_read_rate": 0.08815833333333334,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 47,
+          "value_bit": 39,
+          "score": 5.8406482756453535,
+          "train_read_rate": 0.5402666666666667,
+          "train_far64_rate": 0.007725
+        },
+        {
+          "trigger": 36,
+          "value_bit": 46,
+          "score": 5.636894832911093,
+          "train_read_rate": 0.3979,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 36,
+          "value_bit": 44,
+          "score": 5.63689483291107,
+          "train_read_rate": 0.3979,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 46,
+          "value_bit": 36,
+          "score": 5.614673888924173,
+          "train_read_rate": 0.3972,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 46,
+          "value_bit": 44,
+          "score": 5.614673888924155,
+          "train_read_rate": 0.3972,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 27,
+          "value_bit": 4,
+          "score": 5.507987689216829,
+          "train_read_rate": 0.08815833333333334,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 12,
+          "value_bit": 29,
+          "score": 5.422050121224881,
+          "train_read_rate": 0.558875,
+          "train_far64_rate": 0.012416666666666666
+        },
+        {
+          "trigger": 46,
+          "value_bit": 1,
+          "score": 5.293464485378109,
+          "train_read_rate": 0.3972,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 36,
+          "value_bit": 1,
+          "score": 5.199071616414681,
+          "train_read_rate": 0.3979,
+          "train_far64_rate": 0.0010833333333333333
+        },
+        {
+          "trigger": 43,
+          "value_bit": 34,
+          "score": 4.907467404468408,
+          "train_read_rate": 0.2743833333333333,
+          "train_far64_rate": 3.3333333333333335e-05
+        },
+        {
+          "trigger": 32,
+          "value_bit": 26,
+          "score": 4.82253484004025,
+          "train_read_rate": 0.74115,
+          "train_far64_rate": 0.11325833333333334
+        },
+        {
+          "trigger": 12,
+          "value_bit": 21,
+          "score": 4.7812182294525964,
+          "train_read_rate": 0.558875,
+          "train_far64_rate": 0.012416666666666666
+        },
+        {
+          "trigger": 27,
+          "value_bit": 3,
+          "score": 4.204596070444193,
+          "train_read_rate": 0.08815833333333334,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 47,
+          "value_bit": 31,
+          "score": 4.071180369586113,
+          "train_read_rate": 0.5402666666666667,
+          "train_far64_rate": 0.007725
+        },
+        {
+          "trigger": 5,
+          "value_bit": 31,
+          "score": 4.068494058131696,
+          "train_read_rate": 0.17156666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 7,
+          "value_bit": 31,
+          "score": 4.068494058131696,
+          "train_read_rate": 0.17156666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 40,
+          "value_bit": 2,
+          "score": 4.061040180576946,
+          "train_read_rate": 0.106875,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 12,
+          "value_bit": 30,
+          "score": 4.032732554955945,
+          "train_read_rate": 0.558875,
+          "train_far64_rate": 0.012416666666666666
+        },
+        {
+          "trigger": 35,
+          "value_bit": 36,
+          "score": 3.7823370146490207,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 35,
+          "value_bit": 46,
+          "score": 3.7823370146490207,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 54,
+          "value_bit": 36,
+          "score": 3.7823370146490207,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 54,
+          "value_bit": 46,
+          "score": 3.7823370146490207,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 35,
+          "value_bit": 44,
+          "score": 3.782337014649011,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 54,
+          "value_bit": 44,
+          "score": 3.782337014649011,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 43,
+          "value_bit": 40,
+          "score": 3.6407219820984267,
+          "train_read_rate": 0.2743833333333333,
+          "train_far64_rate": 3.3333333333333335e-05
+        },
+        {
+          "trigger": 43,
+          "value_bit": 42,
+          "score": 3.6407219820984267,
+          "train_read_rate": 0.2743833333333333,
+          "train_far64_rate": 3.3333333333333335e-05
+        },
+        {
+          "trigger": 12,
+          "value_bit": 28,
+          "score": 3.4710139862641913,
+          "train_read_rate": 0.558875,
+          "train_far64_rate": 0.012416666666666666
+        },
+        {
+          "trigger": 35,
+          "value_bit": 45,
+          "score": 3.4003057886968175,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 54,
+          "value_bit": 45,
+          "score": 3.4003057886968175,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 56,
+          "value_bit": 45,
+          "score": 3.4003057886968175,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        },
+        {
+          "trigger": 32,
+          "value_bit": 3,
+          "score": 3.383945229951771,
+          "train_read_rate": 0.74115,
+          "train_far64_rate": 0.11325833333333334
+        },
+        {
+          "trigger": 55,
+          "value_bit": 22,
+          "score": 3.1896628713254964,
+          "train_read_rate": 0.8894916666666667,
+          "train_far64_rate": 0.8861583333333334
+        },
+        {
+          "trigger": 55,
+          "value_bit": 28,
+          "score": 3.1896628713254964,
+          "train_read_rate": 0.8894916666666667,
+          "train_far64_rate": 0.8861583333333334
+        },
+        {
+          "trigger": 55,
+          "value_bit": 4,
+          "score": 3.1896628713254493,
+          "train_read_rate": 0.8894916666666667,
+          "train_far64_rate": 0.8861583333333334
+        },
+        {
+          "trigger": 55,
+          "value_bit": 5,
+          "score": 3.1896628713253374,
+          "train_read_rate": 0.8894916666666667,
+          "train_far64_rate": 0.8861583333333334
+        },
+        {
+          "trigger": 6,
+          "value_bit": 4,
+          "score": 3.0591276555661517,
+          "train_read_rate": 0.13564166666666666,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 56,
+          "value_bit": 40,
+          "score": 3.046898021777185,
+          "train_read_rate": 0.8887333333333334,
+          "train_far64_rate": 0.8799083333333333
+        }
+      ],
+      "selection_audit": {
+        "candidate_count": 3021,
+        "minimum_reads": 1200,
+        "selected_count": 64,
+        "selected_score_minimum": 3.046898021777185,
+        "selected_score_maximum": 9.66737095196966,
+        "trigger_audits": [
+          {
+            "trigger": 0,
+            "read_count": 116679,
+            "read_rate": 0.972325,
+            "far64_rate": 0.9468833333333333
+          },
+          {
+            "trigger": 1,
+            "read_count": 37470,
+            "read_rate": 0.31225,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 2,
+            "read_count": 7959,
+            "read_rate": 0.066325,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 3,
+            "read_count": 21605,
+            "read_rate": 0.18004166666666666,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 4,
+            "read_count": 11060,
+            "read_rate": 0.09216666666666666,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 5,
+            "read_count": 20588,
+            "read_rate": 0.17156666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 6,
+            "read_count": 16277,
+            "read_rate": 0.13564166666666666,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 7,
+            "read_count": 20588,
+            "read_rate": 0.17156666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 8,
+            "read_count": 7615,
+            "read_rate": 0.06345833333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 9,
+            "read_count": 11084,
+            "read_rate": 0.09236666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 10,
+            "read_count": 39032,
+            "read_rate": 0.32526666666666665,
+            "far64_rate": 0.00034166666666666666
+          },
+          {
+            "trigger": 11,
+            "read_count": 37480,
+            "read_rate": 0.31233333333333335,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 12,
+            "read_count": 67065,
+            "read_rate": 0.558875,
+            "far64_rate": 0.012416666666666666
+          },
+          {
+            "trigger": 13,
+            "read_count": 76610,
+            "read_rate": 0.6384166666666666,
+            "far64_rate": 0.03755833333333333
+          },
+          {
+            "trigger": 14,
+            "read_count": 113746,
+            "read_rate": 0.9478833333333333,
+            "far64_rate": 0.6678916666666667
+          },
+          {
+            "trigger": 15,
+            "read_count": 113746,
+            "read_rate": 0.9478833333333333,
+            "far64_rate": 0.6678916666666667
+          },
+          {
+            "trigger": 16,
+            "read_count": 116280,
+            "read_rate": 0.969,
+            "far64_rate": 0.9025916666666667
+          },
+          {
+            "trigger": 17,
+            "read_count": 116679,
+            "read_rate": 0.972325,
+            "far64_rate": 0.9468833333333333
+          },
+          {
+            "trigger": 18,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 19,
+            "read_count": 116679,
+            "read_rate": 0.972325,
+            "far64_rate": 0.9468833333333333
+          },
+          {
+            "trigger": 20,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 21,
+            "read_count": 51983,
+            "read_rate": 0.43319166666666664,
+            "far64_rate": 0.004583333333333333
+          },
+          {
+            "trigger": 22,
+            "read_count": 9846,
+            "read_rate": 0.08205,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 23,
+            "read_count": 10424,
+            "read_rate": 0.08686666666666666,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 24,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 25,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 26,
+            "read_count": 12783,
+            "read_rate": 0.106525,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 27,
+            "read_count": 10579,
+            "read_rate": 0.08815833333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 28,
+            "read_count": 15400,
+            "read_rate": 0.12833333333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 29,
+            "read_count": 29523,
+            "read_rate": 0.246025,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 30,
+            "read_count": 35716,
+            "read_rate": 0.29763333333333336,
+            "far64_rate": 3.3333333333333335e-05
+          },
+          {
+            "trigger": 31,
+            "read_count": 62431,
+            "read_rate": 0.5202583333333334,
+            "far64_rate": 0.010916666666666667
+          },
+          {
+            "trigger": 32,
+            "read_count": 88938,
+            "read_rate": 0.74115,
+            "far64_rate": 0.11325833333333334
+          },
+          {
+            "trigger": 33,
+            "read_count": 113660,
+            "read_rate": 0.9471666666666667,
+            "far64_rate": 0.7079583333333334
+          },
+          {
+            "trigger": 34,
+            "read_count": 113660,
+            "read_rate": 0.9471666666666667,
+            "far64_rate": 0.7079583333333334
+          },
+          {
+            "trigger": 35,
+            "read_count": 106648,
+            "read_rate": 0.8887333333333334,
+            "far64_rate": 0.8799083333333333
+          },
+          {
+            "trigger": 36,
+            "read_count": 47748,
+            "read_rate": 0.3979,
+            "far64_rate": 0.0010833333333333333
+          },
+          {
+            "trigger": 37,
+            "read_count": 29160,
+            "read_rate": 0.243,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 38,
+            "read_count": 69452,
+            "read_rate": 0.5787666666666667,
+            "far64_rate": 0.01485
+          },
+          {
+            "trigger": 39,
+            "read_count": 63696,
+            "read_rate": 0.5308,
+            "far64_rate": 0.009458333333333332
+          },
+          {
+            "trigger": 40,
+            "read_count": 12825,
+            "read_rate": 0.106875,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 41,
+            "read_count": 31717,
+            "read_rate": 0.2643083333333333,
+            "far64_rate": 5e-05
+          },
+          {
+            "trigger": 42,
+            "read_count": 12825,
+            "read_rate": 0.106875,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 43,
+            "read_count": 32926,
+            "read_rate": 0.2743833333333333,
+            "far64_rate": 3.3333333333333335e-05
+          },
+          {
+            "trigger": 44,
+            "read_count": 46912,
+            "read_rate": 0.39093333333333335,
+            "far64_rate": 0.001
+          },
+          {
+            "trigger": 45,
+            "read_count": 93736,
+            "read_rate": 0.7811333333333333,
+            "far64_rate": 0.16465833333333332
+          },
+          {
+            "trigger": 46,
+            "read_count": 47664,
+            "read_rate": 0.3972,
+            "far64_rate": 0.0010833333333333333
+          },
+          {
+            "trigger": 47,
+            "read_count": 64832,
+            "read_rate": 0.5402666666666667,
+            "far64_rate": 0.007725
+          },
+          {
+            "trigger": 48,
+            "read_count": 70059,
+            "read_rate": 0.583825,
+            "far64_rate": 0.015583333333333333
+          },
+          {
+            "trigger": 49,
+            "read_count": 118172,
+            "read_rate": 0.9847666666666667,
+            "far64_rate": 0.9394416666666666
+          },
+          {
+            "trigger": 50,
+            "read_count": 117748,
+            "read_rate": 0.9812333333333333,
+            "far64_rate": 0.9127833333333333
+          },
+          {
+            "trigger": 51,
+            "read_count": 117985,
+            "read_rate": 0.9832083333333334,
+            "far64_rate": 0.9275583333333334
+          },
+          {
+            "trigger": 52,
+            "read_count": 113659,
+            "read_rate": 0.9471583333333333,
+            "far64_rate": 0.9217166666666666
+          },
+          {
+            "trigger": 53,
+            "read_count": 113776,
+            "read_rate": 0.9481333333333334,
+            "far64_rate": 0.9293583333333333
+          },
+          {
+            "trigger": 54,
+            "read_count": 106648,
+            "read_rate": 0.8887333333333334,
+            "far64_rate": 0.8799083333333333
+          },
+          {
+            "trigger": 55,
+            "read_count": 106739,
+            "read_rate": 0.8894916666666667,
+            "far64_rate": 0.8861583333333334
+          },
+          {
+            "trigger": 56,
+            "read_count": 106648,
+            "read_rate": 0.8887333333333334,
+            "far64_rate": 0.8799083333333333
+          },
+          {
+            "trigger": 57,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          }
+        ]
+      },
+      "latch_state_audits": {
+        "train": {
+          "read_union_rate": 0.99585,
+          "far64_union_rate": 0.8990333333333334,
+          "per_latch": [
+            {
+              "trigger": 48,
+              "value_bit": 33,
+              "read_rate": 0.583825,
+              "far64_rate": 0.015583333333333333
+            },
+            {
+              "trigger": 48,
+              "value_bit": 34,
+              "read_rate": 0.583825,
+              "far64_rate": 0.015583333333333333
+            },
+            {
+              "trigger": 11,
+              "value_bit": 29,
+              "read_rate": 0.31233333333333335,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 29,
+              "read_rate": 0.31225,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 38,
+              "value_bit": 33,
+              "read_rate": 0.5787666666666667,
+              "far64_rate": 0.01485
+            },
+            {
+              "trigger": 38,
+              "value_bit": 34,
+              "read_rate": 0.5787666666666667,
+              "far64_rate": 0.01485
+            },
+            {
+              "trigger": 11,
+              "value_bit": 2,
+              "read_rate": 0.31233333333333335,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 2,
+              "read_rate": 0.08815833333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 11,
+              "value_bit": 30,
+              "read_rate": 0.31233333333333335,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 30,
+              "read_rate": 0.31225,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 2,
+              "read_rate": 0.31225,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 39,
+              "read_rate": 0.2743833333333333,
+              "far64_rate": 3.3333333333333335e-05
+            },
+            {
+              "trigger": 48,
+              "value_bit": 39,
+              "read_rate": 0.583825,
+              "far64_rate": 0.015583333333333333
+            },
+            {
+              "trigger": 38,
+              "value_bit": 39,
+              "read_rate": 0.5787666666666667,
+              "far64_rate": 0.01485
+            },
+            {
+              "trigger": 44,
+              "value_bit": 12,
+              "read_rate": 0.39093333333333335,
+              "far64_rate": 0.001
+            },
+            {
+              "trigger": 11,
+              "value_bit": 33,
+              "read_rate": 0.31233333333333335,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 23,
+              "read_rate": 0.31225,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 38,
+              "value_bit": 27,
+              "read_rate": 0.5787666666666667,
+              "far64_rate": 0.01485
+            },
+            {
+              "trigger": 47,
+              "value_bit": 33,
+              "read_rate": 0.5402666666666667,
+              "far64_rate": 0.007725
+            },
+            {
+              "trigger": 47,
+              "value_bit": 34,
+              "read_rate": 0.5402666666666667,
+              "far64_rate": 0.007725
+            },
+            {
+              "trigger": 44,
+              "value_bit": 36,
+              "read_rate": 0.39093333333333335,
+              "far64_rate": 0.001
+            },
+            {
+              "trigger": 44,
+              "value_bit": 46,
+              "read_rate": 0.39093333333333335,
+              "far64_rate": 0.001
+            },
+            {
+              "trigger": 48,
+              "value_bit": 27,
+              "read_rate": 0.583825,
+              "far64_rate": 0.015583333333333333
+            },
+            {
+              "trigger": 36,
+              "value_bit": 12,
+              "read_rate": 0.3979,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 46,
+              "value_bit": 12,
+              "read_rate": 0.3972,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 44,
+              "value_bit": 1,
+              "read_rate": 0.39093333333333335,
+              "far64_rate": 0.001
+            },
+            {
+              "trigger": 27,
+              "value_bit": 8,
+              "read_rate": 0.08815833333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 47,
+              "value_bit": 39,
+              "read_rate": 0.5402666666666667,
+              "far64_rate": 0.007725
+            },
+            {
+              "trigger": 36,
+              "value_bit": 46,
+              "read_rate": 0.3979,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 36,
+              "value_bit": 44,
+              "read_rate": 0.3979,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 46,
+              "value_bit": 36,
+              "read_rate": 0.3972,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 46,
+              "value_bit": 44,
+              "read_rate": 0.3972,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 27,
+              "value_bit": 4,
+              "read_rate": 0.08815833333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 29,
+              "read_rate": 0.558875,
+              "far64_rate": 0.012416666666666666
+            },
+            {
+              "trigger": 46,
+              "value_bit": 1,
+              "read_rate": 0.3972,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 36,
+              "value_bit": 1,
+              "read_rate": 0.3979,
+              "far64_rate": 0.0010833333333333333
+            },
+            {
+              "trigger": 43,
+              "value_bit": 34,
+              "read_rate": 0.2743833333333333,
+              "far64_rate": 3.3333333333333335e-05
+            },
+            {
+              "trigger": 32,
+              "value_bit": 26,
+              "read_rate": 0.74115,
+              "far64_rate": 0.11325833333333334
+            },
+            {
+              "trigger": 12,
+              "value_bit": 21,
+              "read_rate": 0.558875,
+              "far64_rate": 0.012416666666666666
+            },
+            {
+              "trigger": 27,
+              "value_bit": 3,
+              "read_rate": 0.08815833333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 47,
+              "value_bit": 31,
+              "read_rate": 0.5402666666666667,
+              "far64_rate": 0.007725
+            },
+            {
+              "trigger": 5,
+              "value_bit": 31,
+              "read_rate": 0.17156666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 7,
+              "value_bit": 31,
+              "read_rate": 0.17156666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 40,
+              "value_bit": 2,
+              "read_rate": 0.106875,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 30,
+              "read_rate": 0.558875,
+              "far64_rate": 0.012416666666666666
+            },
+            {
+              "trigger": 35,
+              "value_bit": 36,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 35,
+              "value_bit": 46,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 54,
+              "value_bit": 36,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 54,
+              "value_bit": 46,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 35,
+              "value_bit": 44,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 54,
+              "value_bit": 44,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 43,
+              "value_bit": 40,
+              "read_rate": 0.2743833333333333,
+              "far64_rate": 3.3333333333333335e-05
+            },
+            {
+              "trigger": 43,
+              "value_bit": 42,
+              "read_rate": 0.2743833333333333,
+              "far64_rate": 3.3333333333333335e-05
+            },
+            {
+              "trigger": 12,
+              "value_bit": 28,
+              "read_rate": 0.558875,
+              "far64_rate": 0.012416666666666666
+            },
+            {
+              "trigger": 35,
+              "value_bit": 45,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 54,
+              "value_bit": 45,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 56,
+              "value_bit": 45,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            },
+            {
+              "trigger": 32,
+              "value_bit": 3,
+              "read_rate": 0.74115,
+              "far64_rate": 0.11325833333333334
+            },
+            {
+              "trigger": 55,
+              "value_bit": 22,
+              "read_rate": 0.8894916666666667,
+              "far64_rate": 0.8861583333333334
+            },
+            {
+              "trigger": 55,
+              "value_bit": 28,
+              "read_rate": 0.8894916666666667,
+              "far64_rate": 0.8861583333333334
+            },
+            {
+              "trigger": 55,
+              "value_bit": 4,
+              "read_rate": 0.8894916666666667,
+              "far64_rate": 0.8861583333333334
+            },
+            {
+              "trigger": 55,
+              "value_bit": 5,
+              "read_rate": 0.8894916666666667,
+              "far64_rate": 0.8861583333333334
+            },
+            {
+              "trigger": 6,
+              "value_bit": 4,
+              "read_rate": 0.13564166666666666,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 56,
+              "value_bit": 40,
+              "read_rate": 0.8887333333333334,
+              "far64_rate": 0.8799083333333333
+            }
+          ],
+          "matrix_sha256": "bb4f3b11d59ffe4e63db29f9d33af210e0b266f7303b6e394e23a5648e1570be"
+        },
+        "calibration": {
+          "read_union_rate": 0.999125,
+          "far64_union_rate": 0.963775,
+          "per_latch": [
+            {
+              "trigger": 48,
+              "value_bit": 33,
+              "read_rate": 0.5728,
+              "far64_rate": 0.008875
+            },
+            {
+              "trigger": 48,
+              "value_bit": 34,
+              "read_rate": 0.5728,
+              "far64_rate": 0.008875
+            },
+            {
+              "trigger": 11,
+              "value_bit": 29,
+              "read_rate": 0.28805,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 29,
+              "read_rate": 0.289375,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 38,
+              "value_bit": 33,
+              "read_rate": 0.56905,
+              "far64_rate": 0.010575
+            },
+            {
+              "trigger": 38,
+              "value_bit": 34,
+              "read_rate": 0.56905,
+              "far64_rate": 0.010575
+            },
+            {
+              "trigger": 11,
+              "value_bit": 2,
+              "read_rate": 0.28805,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 2,
+              "read_rate": 0.07345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 11,
+              "value_bit": 30,
+              "read_rate": 0.28805,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 30,
+              "read_rate": 0.289375,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 2,
+              "read_rate": 0.289375,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 39,
+              "read_rate": 0.27875,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 48,
+              "value_bit": 39,
+              "read_rate": 0.5728,
+              "far64_rate": 0.008875
+            },
+            {
+              "trigger": 38,
+              "value_bit": 39,
+              "read_rate": 0.56905,
+              "far64_rate": 0.010575
+            },
+            {
+              "trigger": 44,
+              "value_bit": 12,
+              "read_rate": 0.36485,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 11,
+              "value_bit": 33,
+              "read_rate": 0.28805,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 23,
+              "read_rate": 0.289375,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 38,
+              "value_bit": 27,
+              "read_rate": 0.56905,
+              "far64_rate": 0.010575
+            },
+            {
+              "trigger": 47,
+              "value_bit": 33,
+              "read_rate": 0.52235,
+              "far64_rate": 0.00555
+            },
+            {
+              "trigger": 47,
+              "value_bit": 34,
+              "read_rate": 0.52235,
+              "far64_rate": 0.00555
+            },
+            {
+              "trigger": 44,
+              "value_bit": 36,
+              "read_rate": 0.36485,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 44,
+              "value_bit": 46,
+              "read_rate": 0.36485,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 48,
+              "value_bit": 27,
+              "read_rate": 0.5728,
+              "far64_rate": 0.008875
+            },
+            {
+              "trigger": 36,
+              "value_bit": 12,
+              "read_rate": 0.376225,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 46,
+              "value_bit": 12,
+              "read_rate": 0.37515,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 44,
+              "value_bit": 1,
+              "read_rate": 0.36485,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 27,
+              "value_bit": 8,
+              "read_rate": 0.07345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 47,
+              "value_bit": 39,
+              "read_rate": 0.52235,
+              "far64_rate": 0.00555
+            },
+            {
+              "trigger": 36,
+              "value_bit": 46,
+              "read_rate": 0.376225,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 36,
+              "value_bit": 44,
+              "read_rate": 0.376225,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 46,
+              "value_bit": 36,
+              "read_rate": 0.37515,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 46,
+              "value_bit": 44,
+              "read_rate": 0.37515,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 27,
+              "value_bit": 4,
+              "read_rate": 0.07345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 29,
+              "read_rate": 0.53545,
+              "far64_rate": 0.01225
+            },
+            {
+              "trigger": 46,
+              "value_bit": 1,
+              "read_rate": 0.37515,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 36,
+              "value_bit": 1,
+              "read_rate": 0.376225,
+              "far64_rate": 0.00085
+            },
+            {
+              "trigger": 43,
+              "value_bit": 34,
+              "read_rate": 0.27875,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 32,
+              "value_bit": 26,
+              "read_rate": 0.80685,
+              "far64_rate": 0.221825
+            },
+            {
+              "trigger": 12,
+              "value_bit": 21,
+              "read_rate": 0.53545,
+              "far64_rate": 0.01225
+            },
+            {
+              "trigger": 27,
+              "value_bit": 3,
+              "read_rate": 0.07345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 47,
+              "value_bit": 31,
+              "read_rate": 0.52235,
+              "far64_rate": 0.00555
+            },
+            {
+              "trigger": 5,
+              "value_bit": 31,
+              "read_rate": 0.17215,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 7,
+              "value_bit": 31,
+              "read_rate": 0.17215,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 40,
+              "value_bit": 2,
+              "read_rate": 0.09645,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 30,
+              "read_rate": 0.53545,
+              "far64_rate": 0.01225
+            },
+            {
+              "trigger": 35,
+              "value_bit": 36,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 35,
+              "value_bit": 46,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 54,
+              "value_bit": 36,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 54,
+              "value_bit": 46,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 35,
+              "value_bit": 44,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 54,
+              "value_bit": 44,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 43,
+              "value_bit": 40,
+              "read_rate": 0.27875,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 42,
+              "read_rate": 0.27875,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 28,
+              "read_rate": 0.53545,
+              "far64_rate": 0.01225
+            },
+            {
+              "trigger": 35,
+              "value_bit": 45,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 54,
+              "value_bit": 45,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 56,
+              "value_bit": 45,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 32,
+              "value_bit": 3,
+              "read_rate": 0.80685,
+              "far64_rate": 0.221825
+            },
+            {
+              "trigger": 55,
+              "value_bit": 22,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 55,
+              "value_bit": 28,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 55,
+              "value_bit": 4,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 55,
+              "value_bit": 5,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            },
+            {
+              "trigger": 6,
+              "value_bit": 4,
+              "read_rate": 0.1177,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 56,
+              "value_bit": 40,
+              "read_rate": 0.981075,
+              "far64_rate": 0.954175
+            }
+          ],
+          "matrix_sha256": "0a1faf98af4e2cddf0a38f55606b8fb95922133f342812ec8ac0470d76b8d7bd"
+        },
+        "test": {
+          "read_union_rate": 0.9997,
+          "far64_union_rate": 0.9795,
+          "per_latch": [
+            {
+              "trigger": 48,
+              "value_bit": 33,
+              "read_rate": 0.59615,
+              "far64_rate": 0.018666666666666668
+            },
+            {
+              "trigger": 48,
+              "value_bit": 34,
+              "read_rate": 0.59615,
+              "far64_rate": 0.018666666666666668
+            },
+            {
+              "trigger": 11,
+              "value_bit": 29,
+              "read_rate": 0.25655,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 29,
+              "read_rate": 0.257,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 38,
+              "value_bit": 33,
+              "read_rate": 0.5899166666666666,
+              "far64_rate": 0.019333333333333334
+            },
+            {
+              "trigger": 38,
+              "value_bit": 34,
+              "read_rate": 0.5899166666666666,
+              "far64_rate": 0.019333333333333334
+            },
+            {
+              "trigger": 11,
+              "value_bit": 2,
+              "read_rate": 0.25655,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 2,
+              "read_rate": 0.07493333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 11,
+              "value_bit": 30,
+              "read_rate": 0.25655,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 30,
+              "read_rate": 0.257,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 2,
+              "read_rate": 0.257,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 39,
+              "read_rate": 0.27768333333333334,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 48,
+              "value_bit": 39,
+              "read_rate": 0.59615,
+              "far64_rate": 0.018666666666666668
+            },
+            {
+              "trigger": 38,
+              "value_bit": 39,
+              "read_rate": 0.5899166666666666,
+              "far64_rate": 0.019333333333333334
+            },
+            {
+              "trigger": 44,
+              "value_bit": 12,
+              "read_rate": 0.41228333333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 11,
+              "value_bit": 33,
+              "read_rate": 0.25655,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 1,
+              "value_bit": 23,
+              "read_rate": 0.257,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 38,
+              "value_bit": 27,
+              "read_rate": 0.5899166666666666,
+              "far64_rate": 0.019333333333333334
+            },
+            {
+              "trigger": 47,
+              "value_bit": 33,
+              "read_rate": 0.52675,
+              "far64_rate": 0.0046166666666666665
+            },
+            {
+              "trigger": 47,
+              "value_bit": 34,
+              "read_rate": 0.52675,
+              "far64_rate": 0.0046166666666666665
+            },
+            {
+              "trigger": 44,
+              "value_bit": 36,
+              "read_rate": 0.41228333333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 44,
+              "value_bit": 46,
+              "read_rate": 0.41228333333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 48,
+              "value_bit": 27,
+              "read_rate": 0.59615,
+              "far64_rate": 0.018666666666666668
+            },
+            {
+              "trigger": 36,
+              "value_bit": 12,
+              "read_rate": 0.41883333333333334,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 46,
+              "value_bit": 12,
+              "read_rate": 0.4174833333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 44,
+              "value_bit": 1,
+              "read_rate": 0.41228333333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 27,
+              "value_bit": 8,
+              "read_rate": 0.07493333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 47,
+              "value_bit": 39,
+              "read_rate": 0.52675,
+              "far64_rate": 0.0046166666666666665
+            },
+            {
+              "trigger": 36,
+              "value_bit": 46,
+              "read_rate": 0.41883333333333334,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 36,
+              "value_bit": 44,
+              "read_rate": 0.41883333333333334,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 46,
+              "value_bit": 36,
+              "read_rate": 0.4174833333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 46,
+              "value_bit": 44,
+              "read_rate": 0.4174833333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 27,
+              "value_bit": 4,
+              "read_rate": 0.07493333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 29,
+              "read_rate": 0.5695833333333333,
+              "far64_rate": 0.019866666666666668
+            },
+            {
+              "trigger": 46,
+              "value_bit": 1,
+              "read_rate": 0.4174833333333333,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 36,
+              "value_bit": 1,
+              "read_rate": 0.41883333333333334,
+              "far64_rate": 0.0011666666666666668
+            },
+            {
+              "trigger": 43,
+              "value_bit": 34,
+              "read_rate": 0.27768333333333334,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 32,
+              "value_bit": 26,
+              "read_rate": 0.7991333333333334,
+              "far64_rate": 0.20658333333333334
+            },
+            {
+              "trigger": 12,
+              "value_bit": 21,
+              "read_rate": 0.5695833333333333,
+              "far64_rate": 0.019866666666666668
+            },
+            {
+              "trigger": 27,
+              "value_bit": 3,
+              "read_rate": 0.07493333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 47,
+              "value_bit": 31,
+              "read_rate": 0.52675,
+              "far64_rate": 0.0046166666666666665
+            },
+            {
+              "trigger": 5,
+              "value_bit": 31,
+              "read_rate": 0.1909,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 7,
+              "value_bit": 31,
+              "read_rate": 0.1909,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 40,
+              "value_bit": 2,
+              "read_rate": 0.10903333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 30,
+              "read_rate": 0.5695833333333333,
+              "far64_rate": 0.019866666666666668
+            },
+            {
+              "trigger": 35,
+              "value_bit": 36,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 35,
+              "value_bit": 46,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 54,
+              "value_bit": 36,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 54,
+              "value_bit": 46,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 35,
+              "value_bit": 44,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 54,
+              "value_bit": 44,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 43,
+              "value_bit": 40,
+              "read_rate": 0.27768333333333334,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 43,
+              "value_bit": 42,
+              "read_rate": 0.27768333333333334,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 12,
+              "value_bit": 28,
+              "read_rate": 0.5695833333333333,
+              "far64_rate": 0.019866666666666668
+            },
+            {
+              "trigger": 35,
+              "value_bit": 45,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 54,
+              "value_bit": 45,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 56,
+              "value_bit": 45,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            },
+            {
+              "trigger": 32,
+              "value_bit": 3,
+              "read_rate": 0.7991333333333334,
+              "far64_rate": 0.20658333333333334
+            },
+            {
+              "trigger": 55,
+              "value_bit": 22,
+              "read_rate": 0.9952333333333333,
+              "far64_rate": 0.9732666666666666
+            },
+            {
+              "trigger": 55,
+              "value_bit": 28,
+              "read_rate": 0.9952333333333333,
+              "far64_rate": 0.9732666666666666
+            },
+            {
+              "trigger": 55,
+              "value_bit": 4,
+              "read_rate": 0.9952333333333333,
+              "far64_rate": 0.9732666666666666
+            },
+            {
+              "trigger": 55,
+              "value_bit": 5,
+              "read_rate": 0.9952333333333333,
+              "far64_rate": 0.9732666666666666
+            },
+            {
+              "trigger": 6,
+              "value_bit": 4,
+              "read_rate": 0.11496666666666666,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 56,
+              "value_bit": 40,
+              "read_rate": 0.9942,
+              "far64_rate": 0.9657
+            }
+          ],
+          "matrix_sha256": "98872b47872897702266631468226b043d4c0a682aa8e89b61dc4ea4fbeddbcb"
+        }
+      },
+      "causal_latch_audit": {
+        "parent_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "held_full_weights_without_latch_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "node_conditional_shuffle_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "shuffled_latch_tree_coverage": 0.5846
+      },
+      "finite": true
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "choice_bits_per_character": 13.32208,
+      "train_examples": 120000,
+      "calibration_examples": 40000,
+      "test_examples": 60000,
+      "selected_base_weights": {
+        "JOINT": 0.25,
+        "NEAR": 0.75
+      },
+      "selected_parent_weights": {
+        "WORD": 0.0,
+        "FAR": 0.0
+      },
+      "selected_full_weights": {
+        "WORD": 0.0,
+        "FAR": 0.0,
+        "LATCH": 0.0
+      },
+      "base_tune_choice_bit_bpc": 0.5143956803798426,
+      "parent_tune_choice_bit_bpc": 0.46874496684092026,
+      "full_tune_choice_bit_bpc": 0.46874496684092026,
+      "parent_choice_bit_bpc": 0.5312540974892739,
+      "full_choice_bit_bpc": 0.5312540974892739,
+      "parent_character_bpc": 7.077409587079906,
+      "full_character_bpc": 7.077409587079906,
+      "latch_gain_choice_bit_bpc": 0.0,
+      "latch_gain_character_bpc": 0.0,
+      "held_full_weights_without_latch_gain_choice_bit_bpc": 0.0,
+      "accuracy": 0.8290333333333333,
+      "grammar_node_choice_bit_bpc": 0.5573524512859213,
+      "base_test_coverage": {
+        "JOINT": 0.4698833333333333,
+        "NEAR": 0.4713333333333333
+      },
+      "parent_test_coverage": {
+        "WORD": 0.5706,
+        "FAR": 0.513
+      },
+      "latch_tree_coverage": 0.5680333333333333,
+      "latch_tune_coverage": 0.5742,
+      "existing_tune_coverage": {
+        "WORD": 0.5762,
+        "FAR": 0.5195
+      },
+      "base_split_counts": {
+        "JOINT": 323,
+        "NEAR": 325
+      },
+      "parent_split_counts": {
+        "WORD": 425,
+        "FAR": 440
+      },
+      "latch_split_count": 365,
+      "selected_latches": [
+        {
+          "trigger": 27,
+          "value_bit": 8,
+          "score": 5.696228918550434,
+          "train_read_rate": 0.08064166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 31,
+          "value_bit": 41,
+          "score": 4.92087166084781,
+          "train_read_rate": 0.43185833333333334,
+          "train_far64_rate": 0.001325
+        },
+        {
+          "trigger": 36,
+          "value_bit": 5,
+          "score": 3.8702803485179924,
+          "train_read_rate": 0.33500833333333335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 36,
+          "value_bit": 7,
+          "score": 3.8702803485179924,
+          "train_read_rate": 0.33500833333333335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 46,
+          "value_bit": 5,
+          "score": 3.5864906910957624,
+          "train_read_rate": 0.33335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 46,
+          "value_bit": 7,
+          "score": 3.5864906910957624,
+          "train_read_rate": 0.33335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 49,
+          "value_bit": 45,
+          "score": 3.116366371753508,
+          "train_read_rate": 0.9628416666666667,
+          "train_far64_rate": 0.7814666666666666
+        },
+        {
+          "trigger": 36,
+          "value_bit": 49,
+          "score": 3.0925018728617424,
+          "train_read_rate": 0.33500833333333335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 46,
+          "value_bit": 49,
+          "score": 3.062594346027363,
+          "train_read_rate": 0.33335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 13,
+          "value_bit": 27,
+          "score": 3.0504081862555283,
+          "train_read_rate": 0.540475,
+          "train_far64_rate": 0.011816666666666666
+        },
+        {
+          "trigger": 36,
+          "value_bit": 50,
+          "score": 2.844383886301629,
+          "train_read_rate": 0.33500833333333335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 44,
+          "value_bit": 49,
+          "score": 2.8371187362595984,
+          "train_read_rate": 0.3279,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 32,
+          "value_bit": 9,
+          "score": 2.8343561299879445,
+          "train_read_rate": 0.8246583333333334,
+          "train_far64_rate": 0.23639166666666667
+        },
+        {
+          "trigger": 50,
+          "value_bit": 5,
+          "score": 2.8155796437194134,
+          "train_read_rate": 0.9587,
+          "train_far64_rate": 0.7573916666666667
+        },
+        {
+          "trigger": 50,
+          "value_bit": 7,
+          "score": 2.8155796437194134,
+          "train_read_rate": 0.9587,
+          "train_far64_rate": 0.7573916666666667
+        },
+        {
+          "trigger": 27,
+          "value_bit": 5,
+          "score": 2.7455305602724547,
+          "train_read_rate": 0.08064166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 27,
+          "value_bit": 7,
+          "score": 2.7455305602724547,
+          "train_read_rate": 0.08064166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 49,
+          "value_bit": 41,
+          "score": 2.572785284579054,
+          "train_read_rate": 0.9628416666666667,
+          "train_far64_rate": 0.7814666666666666
+        },
+        {
+          "trigger": 31,
+          "value_bit": 40,
+          "score": 2.421328579811692,
+          "train_read_rate": 0.43185833333333334,
+          "train_far64_rate": 0.001325
+        },
+        {
+          "trigger": 31,
+          "value_bit": 42,
+          "score": 2.421328579811692,
+          "train_read_rate": 0.43185833333333334,
+          "train_far64_rate": 0.001325
+        },
+        {
+          "trigger": 50,
+          "value_bit": 21,
+          "score": 2.3561753640386423,
+          "train_read_rate": 0.9587,
+          "train_far64_rate": 0.7573916666666667
+        },
+        {
+          "trigger": 49,
+          "value_bit": 4,
+          "score": 2.348190663223618,
+          "train_read_rate": 0.9628416666666667,
+          "train_far64_rate": 0.7814666666666666
+        },
+        {
+          "trigger": 51,
+          "value_bit": 45,
+          "score": 2.313054657774787,
+          "train_read_rate": 0.9591666666666666,
+          "train_far64_rate": 0.7609666666666667
+        },
+        {
+          "trigger": 49,
+          "value_bit": 6,
+          "score": 2.207542744654762,
+          "train_read_rate": 0.9628416666666667,
+          "train_far64_rate": 0.7814666666666666
+        },
+        {
+          "trigger": 0,
+          "value_bit": 39,
+          "score": 2.2007748211472427,
+          "train_read_rate": 0.904575,
+          "train_far64_rate": 0.872
+        },
+        {
+          "trigger": 17,
+          "value_bit": 39,
+          "score": 2.2007748211472427,
+          "train_read_rate": 0.904575,
+          "train_far64_rate": 0.872
+        },
+        {
+          "trigger": 19,
+          "value_bit": 39,
+          "score": 2.2007748211472427,
+          "train_read_rate": 0.904575,
+          "train_far64_rate": 0.872
+        },
+        {
+          "trigger": 28,
+          "value_bit": 39,
+          "score": 2.075317713239375,
+          "train_read_rate": 0.107175,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 26,
+          "value_bit": 8,
+          "score": 2.0697565176853736,
+          "train_read_rate": 0.10223333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 50,
+          "value_bit": 32,
+          "score": 2.044059562626492,
+          "train_read_rate": 0.9587,
+          "train_far64_rate": 0.7573916666666667
+        },
+        {
+          "trigger": 32,
+          "value_bit": 3,
+          "score": 1.9048766520528009,
+          "train_read_rate": 0.8246583333333334,
+          "train_far64_rate": 0.23639166666666667
+        },
+        {
+          "trigger": 51,
+          "value_bit": 21,
+          "score": 1.8191391031294568,
+          "train_read_rate": 0.9591666666666666,
+          "train_far64_rate": 0.7609666666666667
+        },
+        {
+          "trigger": 4,
+          "value_bit": 29,
+          "score": 1.813861299936673,
+          "train_read_rate": 0.21460833333333335,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 14,
+          "value_bit": 10,
+          "score": 1.8124758356544897,
+          "train_read_rate": 0.7729166666666667,
+          "train_far64_rate": 0.15844166666666668
+        },
+        {
+          "trigger": 15,
+          "value_bit": 10,
+          "score": 1.8124758356544897,
+          "train_read_rate": 0.7729166666666667,
+          "train_far64_rate": 0.15844166666666668
+        },
+        {
+          "trigger": 48,
+          "value_bit": 49,
+          "score": 1.761942710643769,
+          "train_read_rate": 0.5922666666666667,
+          "train_far64_rate": 0.017383333333333334
+        },
+        {
+          "trigger": 4,
+          "value_bit": 30,
+          "score": 1.6360698932590099,
+          "train_read_rate": 0.21460833333333335,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 27,
+          "value_bit": 4,
+          "score": 1.562826082992589,
+          "train_read_rate": 0.08064166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 51,
+          "value_bit": 32,
+          "score": 1.5521287966058166,
+          "train_read_rate": 0.9591666666666666,
+          "train_far64_rate": 0.7609666666666667
+        },
+        {
+          "trigger": 51,
+          "value_bit": 6,
+          "score": 1.5275934794380888,
+          "train_read_rate": 0.9591666666666666,
+          "train_far64_rate": 0.7609666666666667
+        },
+        {
+          "trigger": 39,
+          "value_bit": 50,
+          "score": 1.4248172462673647,
+          "train_read_rate": 0.581175,
+          "train_far64_rate": 0.021491666666666666
+        },
+        {
+          "trigger": 39,
+          "value_bit": 51,
+          "score": 1.4248172462673647,
+          "train_read_rate": 0.581175,
+          "train_far64_rate": 0.021491666666666666
+        },
+        {
+          "trigger": 13,
+          "value_bit": 26,
+          "score": 1.3824144913269407,
+          "train_read_rate": 0.540475,
+          "train_far64_rate": 0.011816666666666666
+        },
+        {
+          "trigger": 43,
+          "value_bit": 13,
+          "score": 1.3712368723183221,
+          "train_read_rate": 0.199225,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 46,
+          "value_bit": 50,
+          "score": 1.2236102542458998,
+          "train_read_rate": 0.33335,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 39,
+          "value_bit": 52,
+          "score": 1.1531823984109426,
+          "train_read_rate": 0.581175,
+          "train_far64_rate": 0.021491666666666666
+        },
+        {
+          "trigger": 44,
+          "value_bit": 50,
+          "score": 0.9944687478422756,
+          "train_read_rate": 0.3279,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 44,
+          "value_bit": 51,
+          "score": 0.9944687478422756,
+          "train_read_rate": 0.3279,
+          "train_far64_rate": 6.666666666666667e-05
+        },
+        {
+          "trigger": 8,
+          "value_bit": 51,
+          "score": 0.8838074902014812,
+          "train_read_rate": 0.08871666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 31,
+          "value_bit": 36,
+          "score": 0.8465144596558449,
+          "train_read_rate": 0.43185833333333334,
+          "train_far64_rate": 0.001325
+        },
+        {
+          "trigger": 14,
+          "value_bit": 31,
+          "score": 0.6783439400461493,
+          "train_read_rate": 0.7729166666666667,
+          "train_far64_rate": 0.15844166666666668
+        },
+        {
+          "trigger": 15,
+          "value_bit": 31,
+          "score": 0.6783439400461493,
+          "train_read_rate": 0.7729166666666667,
+          "train_far64_rate": 0.15844166666666668
+        },
+        {
+          "trigger": 32,
+          "value_bit": 43,
+          "score": 0.6440908343691891,
+          "train_read_rate": 0.8246583333333334,
+          "train_far64_rate": 0.23639166666666667
+        },
+        {
+          "trigger": 8,
+          "value_bit": 31,
+          "score": 0.5001668568219442,
+          "train_read_rate": 0.08871666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 39,
+          "value_bit": 9,
+          "score": 0.4705335164470341,
+          "train_read_rate": 0.581175,
+          "train_far64_rate": 0.021491666666666666
+        },
+        {
+          "trigger": 14,
+          "value_bit": 48,
+          "score": 0.3990915198132532,
+          "train_read_rate": 0.7729166666666667,
+          "train_far64_rate": 0.15844166666666668
+        },
+        {
+          "trigger": 15,
+          "value_bit": 48,
+          "score": 0.3990915198132532,
+          "train_read_rate": 0.7729166666666667,
+          "train_far64_rate": 0.15844166666666668
+        },
+        {
+          "trigger": 8,
+          "value_bit": 21,
+          "score": 0.3388361960137196,
+          "train_read_rate": 0.08871666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 48,
+          "value_bit": 51,
+          "score": 0.3289776416528616,
+          "train_read_rate": 0.5922666666666667,
+          "train_far64_rate": 0.017383333333333334
+        },
+        {
+          "trigger": 33,
+          "value_bit": 8,
+          "score": 0.22060324199432557,
+          "train_read_rate": 0.8677,
+          "train_far64_rate": 0.32245833333333335
+        },
+        {
+          "trigger": 34,
+          "value_bit": 8,
+          "score": 0.22060324199432557,
+          "train_read_rate": 0.8677,
+          "train_far64_rate": 0.32245833333333335
+        },
+        {
+          "trigger": 48,
+          "value_bit": 2,
+          "score": 0.1987734264474419,
+          "train_read_rate": 0.5922666666666667,
+          "train_far64_rate": 0.017383333333333334
+        },
+        {
+          "trigger": 43,
+          "value_bit": 15,
+          "score": 0.16405438575614717,
+          "train_read_rate": 0.199225,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 43,
+          "value_bit": 14,
+          "score": 0.16405438575614628,
+          "train_read_rate": 0.199225,
+          "train_far64_rate": 0.0
+        }
+      ],
+      "selection_audit": {
+        "candidate_count": 3021,
+        "minimum_reads": 1200,
+        "selected_count": 64,
+        "selected_score_minimum": 0.16405438575614628,
+        "selected_score_maximum": 5.696228918550434,
+        "trigger_audits": [
+          {
+            "trigger": 0,
+            "read_count": 108549,
+            "read_rate": 0.904575,
+            "far64_rate": 0.872
+          },
+          {
+            "trigger": 1,
+            "read_count": 13536,
+            "read_rate": 0.1128,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 2,
+            "read_count": 9657,
+            "read_rate": 0.080475,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 3,
+            "read_count": 27744,
+            "read_rate": 0.2312,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 4,
+            "read_count": 25753,
+            "read_rate": 0.21460833333333335,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 5,
+            "read_count": 41332,
+            "read_rate": 0.3444333333333333,
+            "far64_rate": 0.00011666666666666667
+          },
+          {
+            "trigger": 6,
+            "read_count": 12276,
+            "read_rate": 0.1023,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 7,
+            "read_count": 41332,
+            "read_rate": 0.3444333333333333,
+            "far64_rate": 0.00011666666666666667
+          },
+          {
+            "trigger": 8,
+            "read_count": 10646,
+            "read_rate": 0.08871666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 9,
+            "read_count": 9587,
+            "read_rate": 0.07989166666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 10,
+            "read_count": 25206,
+            "read_rate": 0.21005,
+            "far64_rate": 4.1666666666666665e-05
+          },
+          {
+            "trigger": 11,
+            "read_count": 13443,
+            "read_rate": 0.112025,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 12,
+            "read_count": 63219,
+            "read_rate": 0.526825,
+            "far64_rate": 0.013816666666666666
+          },
+          {
+            "trigger": 13,
+            "read_count": 64857,
+            "read_rate": 0.540475,
+            "far64_rate": 0.011816666666666666
+          },
+          {
+            "trigger": 14,
+            "read_count": 92750,
+            "read_rate": 0.7729166666666667,
+            "far64_rate": 0.15844166666666668
+          },
+          {
+            "trigger": 15,
+            "read_count": 92750,
+            "read_rate": 0.7729166666666667,
+            "far64_rate": 0.15844166666666668
+          },
+          {
+            "trigger": 16,
+            "read_count": 117909,
+            "read_rate": 0.982575,
+            "far64_rate": 0.8969416666666666
+          },
+          {
+            "trigger": 17,
+            "read_count": 108549,
+            "read_rate": 0.904575,
+            "far64_rate": 0.872
+          },
+          {
+            "trigger": 18,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 19,
+            "read_count": 108549,
+            "read_rate": 0.904575,
+            "far64_rate": 0.872
+          },
+          {
+            "trigger": 20,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 21,
+            "read_count": 45361,
+            "read_rate": 0.37800833333333334,
+            "far64_rate": 0.0009083333333333334
+          },
+          {
+            "trigger": 22,
+            "read_count": 11889,
+            "read_rate": 0.099075,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 23,
+            "read_count": 14480,
+            "read_rate": 0.12066666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 24,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 25,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 26,
+            "read_count": 12268,
+            "read_rate": 0.10223333333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 27,
+            "read_count": 9677,
+            "read_rate": 0.08064166666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 28,
+            "read_count": 12861,
+            "read_rate": 0.107175,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 29,
+            "read_count": 21745,
+            "read_rate": 0.18120833333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 30,
+            "read_count": 25096,
+            "read_rate": 0.20913333333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 31,
+            "read_count": 51823,
+            "read_rate": 0.43185833333333334,
+            "far64_rate": 0.001325
+          },
+          {
+            "trigger": 32,
+            "read_count": 98959,
+            "read_rate": 0.8246583333333334,
+            "far64_rate": 0.23639166666666667
+          },
+          {
+            "trigger": 33,
+            "read_count": 104124,
+            "read_rate": 0.8677,
+            "far64_rate": 0.32245833333333335
+          },
+          {
+            "trigger": 34,
+            "read_count": 104124,
+            "read_rate": 0.8677,
+            "far64_rate": 0.32245833333333335
+          },
+          {
+            "trigger": 35,
+            "read_count": 118441,
+            "read_rate": 0.9870083333333334,
+            "far64_rate": 0.9672
+          },
+          {
+            "trigger": 36,
+            "read_count": 40201,
+            "read_rate": 0.33500833333333335,
+            "far64_rate": 6.666666666666667e-05
+          },
+          {
+            "trigger": 37,
+            "read_count": 21646,
+            "read_rate": 0.18038333333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 38,
+            "read_count": 73056,
+            "read_rate": 0.6088,
+            "far64_rate": 0.022983333333333335
+          },
+          {
+            "trigger": 39,
+            "read_count": 69741,
+            "read_rate": 0.581175,
+            "far64_rate": 0.021491666666666666
+          },
+          {
+            "trigger": 40,
+            "read_count": 11486,
+            "read_rate": 0.09571666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 41,
+            "read_count": 28170,
+            "read_rate": 0.23475,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 42,
+            "read_count": 11486,
+            "read_rate": 0.09571666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 43,
+            "read_count": 23907,
+            "read_rate": 0.199225,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 44,
+            "read_count": 39348,
+            "read_rate": 0.3279,
+            "far64_rate": 6.666666666666667e-05
+          },
+          {
+            "trigger": 45,
+            "read_count": 81781,
+            "read_rate": 0.6815083333333334,
+            "far64_rate": 0.066025
+          },
+          {
+            "trigger": 46,
+            "read_count": 40002,
+            "read_rate": 0.33335,
+            "far64_rate": 6.666666666666667e-05
+          },
+          {
+            "trigger": 47,
+            "read_count": 68489,
+            "read_rate": 0.5707416666666667,
+            "far64_rate": 0.015816666666666666
+          },
+          {
+            "trigger": 48,
+            "read_count": 71072,
+            "read_rate": 0.5922666666666667,
+            "far64_rate": 0.017383333333333334
+          },
+          {
+            "trigger": 49,
+            "read_count": 115541,
+            "read_rate": 0.9628416666666667,
+            "far64_rate": 0.7814666666666666
+          },
+          {
+            "trigger": 50,
+            "read_count": 115044,
+            "read_rate": 0.9587,
+            "far64_rate": 0.7573916666666667
+          },
+          {
+            "trigger": 51,
+            "read_count": 115100,
+            "read_rate": 0.9591666666666666,
+            "far64_rate": 0.7609666666666667
+          },
+          {
+            "trigger": 52,
+            "read_count": 118343,
+            "read_rate": 0.9861916666666667,
+            "far64_rate": 0.9607916666666667
+          },
+          {
+            "trigger": 53,
+            "read_count": 116071,
+            "read_rate": 0.9672583333333333,
+            "far64_rate": 0.9611583333333333
+          },
+          {
+            "trigger": 54,
+            "read_count": 118441,
+            "read_rate": 0.9870083333333334,
+            "far64_rate": 0.9672
+          },
+          {
+            "trigger": 55,
+            "read_count": 118494,
+            "read_rate": 0.98745,
+            "far64_rate": 0.9709333333333333
+          },
+          {
+            "trigger": 56,
+            "read_count": 118441,
+            "read_rate": 0.9870083333333334,
+            "far64_rate": 0.9672
+          },
+          {
+            "trigger": 57,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          }
+        ]
+      },
+      "latch_state_audits": {
+        "train": {
+          "read_union_rate": 0.9999916666666666,
+          "far64_union_rate": 0.9895333333333334,
+          "per_latch": [
+            {
+              "trigger": 27,
+              "value_bit": 8,
+              "read_rate": 0.08064166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 41,
+              "read_rate": 0.43185833333333334,
+              "far64_rate": 0.001325
+            },
+            {
+              "trigger": 36,
+              "value_bit": 5,
+              "read_rate": 0.33500833333333335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 36,
+              "value_bit": 7,
+              "read_rate": 0.33500833333333335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 46,
+              "value_bit": 5,
+              "read_rate": 0.33335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 46,
+              "value_bit": 7,
+              "read_rate": 0.33335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 49,
+              "value_bit": 45,
+              "read_rate": 0.9628416666666667,
+              "far64_rate": 0.7814666666666666
+            },
+            {
+              "trigger": 36,
+              "value_bit": 49,
+              "read_rate": 0.33500833333333335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 46,
+              "value_bit": 49,
+              "read_rate": 0.33335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 13,
+              "value_bit": 27,
+              "read_rate": 0.540475,
+              "far64_rate": 0.011816666666666666
+            },
+            {
+              "trigger": 36,
+              "value_bit": 50,
+              "read_rate": 0.33500833333333335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 44,
+              "value_bit": 49,
+              "read_rate": 0.3279,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 32,
+              "value_bit": 9,
+              "read_rate": 0.8246583333333334,
+              "far64_rate": 0.23639166666666667
+            },
+            {
+              "trigger": 50,
+              "value_bit": 5,
+              "read_rate": 0.9587,
+              "far64_rate": 0.7573916666666667
+            },
+            {
+              "trigger": 50,
+              "value_bit": 7,
+              "read_rate": 0.9587,
+              "far64_rate": 0.7573916666666667
+            },
+            {
+              "trigger": 27,
+              "value_bit": 5,
+              "read_rate": 0.08064166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 7,
+              "read_rate": 0.08064166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 41,
+              "read_rate": 0.9628416666666667,
+              "far64_rate": 0.7814666666666666
+            },
+            {
+              "trigger": 31,
+              "value_bit": 40,
+              "read_rate": 0.43185833333333334,
+              "far64_rate": 0.001325
+            },
+            {
+              "trigger": 31,
+              "value_bit": 42,
+              "read_rate": 0.43185833333333334,
+              "far64_rate": 0.001325
+            },
+            {
+              "trigger": 50,
+              "value_bit": 21,
+              "read_rate": 0.9587,
+              "far64_rate": 0.7573916666666667
+            },
+            {
+              "trigger": 49,
+              "value_bit": 4,
+              "read_rate": 0.9628416666666667,
+              "far64_rate": 0.7814666666666666
+            },
+            {
+              "trigger": 51,
+              "value_bit": 45,
+              "read_rate": 0.9591666666666666,
+              "far64_rate": 0.7609666666666667
+            },
+            {
+              "trigger": 49,
+              "value_bit": 6,
+              "read_rate": 0.9628416666666667,
+              "far64_rate": 0.7814666666666666
+            },
+            {
+              "trigger": 0,
+              "value_bit": 39,
+              "read_rate": 0.904575,
+              "far64_rate": 0.872
+            },
+            {
+              "trigger": 17,
+              "value_bit": 39,
+              "read_rate": 0.904575,
+              "far64_rate": 0.872
+            },
+            {
+              "trigger": 19,
+              "value_bit": 39,
+              "read_rate": 0.904575,
+              "far64_rate": 0.872
+            },
+            {
+              "trigger": 28,
+              "value_bit": 39,
+              "read_rate": 0.107175,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 8,
+              "read_rate": 0.10223333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 50,
+              "value_bit": 32,
+              "read_rate": 0.9587,
+              "far64_rate": 0.7573916666666667
+            },
+            {
+              "trigger": 32,
+              "value_bit": 3,
+              "read_rate": 0.8246583333333334,
+              "far64_rate": 0.23639166666666667
+            },
+            {
+              "trigger": 51,
+              "value_bit": 21,
+              "read_rate": 0.9591666666666666,
+              "far64_rate": 0.7609666666666667
+            },
+            {
+              "trigger": 4,
+              "value_bit": 29,
+              "read_rate": 0.21460833333333335,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 14,
+              "value_bit": 10,
+              "read_rate": 0.7729166666666667,
+              "far64_rate": 0.15844166666666668
+            },
+            {
+              "trigger": 15,
+              "value_bit": 10,
+              "read_rate": 0.7729166666666667,
+              "far64_rate": 0.15844166666666668
+            },
+            {
+              "trigger": 48,
+              "value_bit": 49,
+              "read_rate": 0.5922666666666667,
+              "far64_rate": 0.017383333333333334
+            },
+            {
+              "trigger": 4,
+              "value_bit": 30,
+              "read_rate": 0.21460833333333335,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 4,
+              "read_rate": 0.08064166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 51,
+              "value_bit": 32,
+              "read_rate": 0.9591666666666666,
+              "far64_rate": 0.7609666666666667
+            },
+            {
+              "trigger": 51,
+              "value_bit": 6,
+              "read_rate": 0.9591666666666666,
+              "far64_rate": 0.7609666666666667
+            },
+            {
+              "trigger": 39,
+              "value_bit": 50,
+              "read_rate": 0.581175,
+              "far64_rate": 0.021491666666666666
+            },
+            {
+              "trigger": 39,
+              "value_bit": 51,
+              "read_rate": 0.581175,
+              "far64_rate": 0.021491666666666666
+            },
+            {
+              "trigger": 13,
+              "value_bit": 26,
+              "read_rate": 0.540475,
+              "far64_rate": 0.011816666666666666
+            },
+            {
+              "trigger": 43,
+              "value_bit": 13,
+              "read_rate": 0.199225,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 50,
+              "read_rate": 0.33335,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 39,
+              "value_bit": 52,
+              "read_rate": 0.581175,
+              "far64_rate": 0.021491666666666666
+            },
+            {
+              "trigger": 44,
+              "value_bit": 50,
+              "read_rate": 0.3279,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 44,
+              "value_bit": 51,
+              "read_rate": 0.3279,
+              "far64_rate": 6.666666666666667e-05
+            },
+            {
+              "trigger": 8,
+              "value_bit": 51,
+              "read_rate": 0.08871666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 36,
+              "read_rate": 0.43185833333333334,
+              "far64_rate": 0.001325
+            },
+            {
+              "trigger": 14,
+              "value_bit": 31,
+              "read_rate": 0.7729166666666667,
+              "far64_rate": 0.15844166666666668
+            },
+            {
+              "trigger": 15,
+              "value_bit": 31,
+              "read_rate": 0.7729166666666667,
+              "far64_rate": 0.15844166666666668
+            },
+            {
+              "trigger": 32,
+              "value_bit": 43,
+              "read_rate": 0.8246583333333334,
+              "far64_rate": 0.23639166666666667
+            },
+            {
+              "trigger": 8,
+              "value_bit": 31,
+              "read_rate": 0.08871666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 39,
+              "value_bit": 9,
+              "read_rate": 0.581175,
+              "far64_rate": 0.021491666666666666
+            },
+            {
+              "trigger": 14,
+              "value_bit": 48,
+              "read_rate": 0.7729166666666667,
+              "far64_rate": 0.15844166666666668
+            },
+            {
+              "trigger": 15,
+              "value_bit": 48,
+              "read_rate": 0.7729166666666667,
+              "far64_rate": 0.15844166666666668
+            },
+            {
+              "trigger": 8,
+              "value_bit": 21,
+              "read_rate": 0.08871666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 48,
+              "value_bit": 51,
+              "read_rate": 0.5922666666666667,
+              "far64_rate": 0.017383333333333334
+            },
+            {
+              "trigger": 33,
+              "value_bit": 8,
+              "read_rate": 0.8677,
+              "far64_rate": 0.32245833333333335
+            },
+            {
+              "trigger": 34,
+              "value_bit": 8,
+              "read_rate": 0.8677,
+              "far64_rate": 0.32245833333333335
+            },
+            {
+              "trigger": 48,
+              "value_bit": 2,
+              "read_rate": 0.5922666666666667,
+              "far64_rate": 0.017383333333333334
+            },
+            {
+              "trigger": 43,
+              "value_bit": 15,
+              "read_rate": 0.199225,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 14,
+              "read_rate": 0.199225,
+              "far64_rate": 0.0
+            }
+          ],
+          "matrix_sha256": "087f6475e53ccd0e1d13661cc2029b1817ac23539fd53c0dc7d4e330a21cf923"
+        },
+        "calibration": {
+          "read_union_rate": 0.99985,
+          "far64_union_rate": 0.971875,
+          "per_latch": [
+            {
+              "trigger": 27,
+              "value_bit": 8,
+              "read_rate": 0.081925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 41,
+              "read_rate": 0.419,
+              "far64_rate": 0.001825
+            },
+            {
+              "trigger": 36,
+              "value_bit": 5,
+              "read_rate": 0.3377,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 36,
+              "value_bit": 7,
+              "read_rate": 0.3377,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 5,
+              "read_rate": 0.3353,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 7,
+              "read_rate": 0.3353,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 45,
+              "read_rate": 0.92165,
+              "far64_rate": 0.696675
+            },
+            {
+              "trigger": 36,
+              "value_bit": 49,
+              "read_rate": 0.3377,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 49,
+              "read_rate": 0.3353,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 13,
+              "value_bit": 27,
+              "read_rate": 0.563975,
+              "far64_rate": 0.019275
+            },
+            {
+              "trigger": 36,
+              "value_bit": 50,
+              "read_rate": 0.3377,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 49,
+              "read_rate": 0.321925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 32,
+              "value_bit": 9,
+              "read_rate": 0.74365,
+              "far64_rate": 0.1304
+            },
+            {
+              "trigger": 50,
+              "value_bit": 5,
+              "read_rate": 0.91525,
+              "far64_rate": 0.661175
+            },
+            {
+              "trigger": 50,
+              "value_bit": 7,
+              "read_rate": 0.91525,
+              "far64_rate": 0.661175
+            },
+            {
+              "trigger": 27,
+              "value_bit": 5,
+              "read_rate": 0.081925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 7,
+              "read_rate": 0.081925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 41,
+              "read_rate": 0.92165,
+              "far64_rate": 0.696675
+            },
+            {
+              "trigger": 31,
+              "value_bit": 40,
+              "read_rate": 0.419,
+              "far64_rate": 0.001825
+            },
+            {
+              "trigger": 31,
+              "value_bit": 42,
+              "read_rate": 0.419,
+              "far64_rate": 0.001825
+            },
+            {
+              "trigger": 50,
+              "value_bit": 21,
+              "read_rate": 0.91525,
+              "far64_rate": 0.661175
+            },
+            {
+              "trigger": 49,
+              "value_bit": 4,
+              "read_rate": 0.92165,
+              "far64_rate": 0.696675
+            },
+            {
+              "trigger": 51,
+              "value_bit": 45,
+              "read_rate": 0.917775,
+              "far64_rate": 0.6725
+            },
+            {
+              "trigger": 49,
+              "value_bit": 6,
+              "read_rate": 0.92165,
+              "far64_rate": 0.696675
+            },
+            {
+              "trigger": 0,
+              "value_bit": 39,
+              "read_rate": 0.95875,
+              "far64_rate": 0.8881
+            },
+            {
+              "trigger": 17,
+              "value_bit": 39,
+              "read_rate": 0.95875,
+              "far64_rate": 0.8881
+            },
+            {
+              "trigger": 19,
+              "value_bit": 39,
+              "read_rate": 0.95875,
+              "far64_rate": 0.8881
+            },
+            {
+              "trigger": 28,
+              "value_bit": 39,
+              "read_rate": 0.10835,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 8,
+              "read_rate": 0.106775,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 50,
+              "value_bit": 32,
+              "read_rate": 0.91525,
+              "far64_rate": 0.661175
+            },
+            {
+              "trigger": 32,
+              "value_bit": 3,
+              "read_rate": 0.74365,
+              "far64_rate": 0.1304
+            },
+            {
+              "trigger": 51,
+              "value_bit": 21,
+              "read_rate": 0.917775,
+              "far64_rate": 0.6725
+            },
+            {
+              "trigger": 4,
+              "value_bit": 29,
+              "read_rate": 0.1828,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 14,
+              "value_bit": 10,
+              "read_rate": 0.78485,
+              "far64_rate": 0.165
+            },
+            {
+              "trigger": 15,
+              "value_bit": 10,
+              "read_rate": 0.78485,
+              "far64_rate": 0.165
+            },
+            {
+              "trigger": 48,
+              "value_bit": 49,
+              "read_rate": 0.578825,
+              "far64_rate": 0.01665
+            },
+            {
+              "trigger": 4,
+              "value_bit": 30,
+              "read_rate": 0.1828,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 4,
+              "read_rate": 0.081925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 51,
+              "value_bit": 32,
+              "read_rate": 0.917775,
+              "far64_rate": 0.6725
+            },
+            {
+              "trigger": 51,
+              "value_bit": 6,
+              "read_rate": 0.917775,
+              "far64_rate": 0.6725
+            },
+            {
+              "trigger": 39,
+              "value_bit": 50,
+              "read_rate": 0.564575,
+              "far64_rate": 0.0123
+            },
+            {
+              "trigger": 39,
+              "value_bit": 51,
+              "read_rate": 0.564575,
+              "far64_rate": 0.0123
+            },
+            {
+              "trigger": 13,
+              "value_bit": 26,
+              "read_rate": 0.563975,
+              "far64_rate": 0.019275
+            },
+            {
+              "trigger": 43,
+              "value_bit": 13,
+              "read_rate": 0.2064,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 50,
+              "read_rate": 0.3353,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 39,
+              "value_bit": 52,
+              "read_rate": 0.564575,
+              "far64_rate": 0.0123
+            },
+            {
+              "trigger": 44,
+              "value_bit": 50,
+              "read_rate": 0.321925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 51,
+              "read_rate": 0.321925,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 51,
+              "read_rate": 0.080725,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 36,
+              "read_rate": 0.419,
+              "far64_rate": 0.001825
+            },
+            {
+              "trigger": 14,
+              "value_bit": 31,
+              "read_rate": 0.78485,
+              "far64_rate": 0.165
+            },
+            {
+              "trigger": 15,
+              "value_bit": 31,
+              "read_rate": 0.78485,
+              "far64_rate": 0.165
+            },
+            {
+              "trigger": 32,
+              "value_bit": 43,
+              "read_rate": 0.74365,
+              "far64_rate": 0.1304
+            },
+            {
+              "trigger": 8,
+              "value_bit": 31,
+              "read_rate": 0.080725,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 39,
+              "value_bit": 9,
+              "read_rate": 0.564575,
+              "far64_rate": 0.0123
+            },
+            {
+              "trigger": 14,
+              "value_bit": 48,
+              "read_rate": 0.78485,
+              "far64_rate": 0.165
+            },
+            {
+              "trigger": 15,
+              "value_bit": 48,
+              "read_rate": 0.78485,
+              "far64_rate": 0.165
+            },
+            {
+              "trigger": 8,
+              "value_bit": 21,
+              "read_rate": 0.080725,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 48,
+              "value_bit": 51,
+              "read_rate": 0.578825,
+              "far64_rate": 0.01665
+            },
+            {
+              "trigger": 33,
+              "value_bit": 8,
+              "read_rate": 0.880975,
+              "far64_rate": 0.3717
+            },
+            {
+              "trigger": 34,
+              "value_bit": 8,
+              "read_rate": 0.880975,
+              "far64_rate": 0.3717
+            },
+            {
+              "trigger": 48,
+              "value_bit": 2,
+              "read_rate": 0.578825,
+              "far64_rate": 0.01665
+            },
+            {
+              "trigger": 43,
+              "value_bit": 15,
+              "read_rate": 0.2064,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 14,
+              "read_rate": 0.2064,
+              "far64_rate": 0.0
+            }
+          ],
+          "matrix_sha256": "a5fef52aa84b5fe46a1c78c73bf453d4be893d5a77aab7ce6a0337a9e3cf4c3a"
+        },
+        "test": {
+          "read_union_rate": 0.9997666666666667,
+          "far64_union_rate": 0.9766,
+          "per_latch": [
+            {
+              "trigger": 27,
+              "value_bit": 8,
+              "read_rate": 0.1074,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 41,
+              "read_rate": 0.3930666666666667,
+              "far64_rate": 0.0027333333333333333
+            },
+            {
+              "trigger": 36,
+              "value_bit": 5,
+              "read_rate": 0.2957166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 36,
+              "value_bit": 7,
+              "read_rate": 0.2957166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 5,
+              "read_rate": 0.29478333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 7,
+              "read_rate": 0.29478333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 45,
+              "read_rate": 0.9046166666666666,
+              "far64_rate": 0.8629166666666667
+            },
+            {
+              "trigger": 36,
+              "value_bit": 49,
+              "read_rate": 0.2957166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 49,
+              "read_rate": 0.29478333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 13,
+              "value_bit": 27,
+              "read_rate": 0.5421333333333334,
+              "far64_rate": 0.013833333333333333
+            },
+            {
+              "trigger": 36,
+              "value_bit": 50,
+              "read_rate": 0.2957166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 49,
+              "read_rate": 0.2865333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 32,
+              "value_bit": 9,
+              "read_rate": 0.74695,
+              "far64_rate": 0.11815
+            },
+            {
+              "trigger": 50,
+              "value_bit": 5,
+              "read_rate": 0.9295166666666667,
+              "far64_rate": 0.8424833333333334
+            },
+            {
+              "trigger": 50,
+              "value_bit": 7,
+              "read_rate": 0.9295166666666667,
+              "far64_rate": 0.8424833333333334
+            },
+            {
+              "trigger": 27,
+              "value_bit": 5,
+              "read_rate": 0.1074,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 7,
+              "read_rate": 0.1074,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 41,
+              "read_rate": 0.9046166666666666,
+              "far64_rate": 0.8629166666666667
+            },
+            {
+              "trigger": 31,
+              "value_bit": 40,
+              "read_rate": 0.3930666666666667,
+              "far64_rate": 0.0027333333333333333
+            },
+            {
+              "trigger": 31,
+              "value_bit": 42,
+              "read_rate": 0.3930666666666667,
+              "far64_rate": 0.0027333333333333333
+            },
+            {
+              "trigger": 50,
+              "value_bit": 21,
+              "read_rate": 0.9295166666666667,
+              "far64_rate": 0.8424833333333334
+            },
+            {
+              "trigger": 49,
+              "value_bit": 4,
+              "read_rate": 0.9046166666666666,
+              "far64_rate": 0.8629166666666667
+            },
+            {
+              "trigger": 51,
+              "value_bit": 45,
+              "read_rate": 0.9024,
+              "far64_rate": 0.8490833333333333
+            },
+            {
+              "trigger": 49,
+              "value_bit": 6,
+              "read_rate": 0.9046166666666666,
+              "far64_rate": 0.8629166666666667
+            },
+            {
+              "trigger": 0,
+              "value_bit": 39,
+              "read_rate": 0.9362666666666667,
+              "far64_rate": 0.8851333333333333
+            },
+            {
+              "trigger": 17,
+              "value_bit": 39,
+              "read_rate": 0.9362666666666667,
+              "far64_rate": 0.8851333333333333
+            },
+            {
+              "trigger": 19,
+              "value_bit": 39,
+              "read_rate": 0.9362666666666667,
+              "far64_rate": 0.8851333333333333
+            },
+            {
+              "trigger": 28,
+              "value_bit": 39,
+              "read_rate": 0.11883333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 8,
+              "read_rate": 0.11783333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 50,
+              "value_bit": 32,
+              "read_rate": 0.9295166666666667,
+              "far64_rate": 0.8424833333333334
+            },
+            {
+              "trigger": 32,
+              "value_bit": 3,
+              "read_rate": 0.74695,
+              "far64_rate": 0.11815
+            },
+            {
+              "trigger": 51,
+              "value_bit": 21,
+              "read_rate": 0.9024,
+              "far64_rate": 0.8490833333333333
+            },
+            {
+              "trigger": 4,
+              "value_bit": 29,
+              "read_rate": 0.21916666666666668,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 14,
+              "value_bit": 10,
+              "read_rate": 0.7988833333333333,
+              "far64_rate": 0.19606666666666667
+            },
+            {
+              "trigger": 15,
+              "value_bit": 10,
+              "read_rate": 0.7988833333333333,
+              "far64_rate": 0.19606666666666667
+            },
+            {
+              "trigger": 48,
+              "value_bit": 49,
+              "read_rate": 0.5831833333333334,
+              "far64_rate": 0.0219
+            },
+            {
+              "trigger": 4,
+              "value_bit": 30,
+              "read_rate": 0.21916666666666668,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 27,
+              "value_bit": 4,
+              "read_rate": 0.1074,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 51,
+              "value_bit": 32,
+              "read_rate": 0.9024,
+              "far64_rate": 0.8490833333333333
+            },
+            {
+              "trigger": 51,
+              "value_bit": 6,
+              "read_rate": 0.9024,
+              "far64_rate": 0.8490833333333333
+            },
+            {
+              "trigger": 39,
+              "value_bit": 50,
+              "read_rate": 0.5997166666666667,
+              "far64_rate": 0.023483333333333332
+            },
+            {
+              "trigger": 39,
+              "value_bit": 51,
+              "read_rate": 0.5997166666666667,
+              "far64_rate": 0.023483333333333332
+            },
+            {
+              "trigger": 13,
+              "value_bit": 26,
+              "read_rate": 0.5421333333333334,
+              "far64_rate": 0.013833333333333333
+            },
+            {
+              "trigger": 43,
+              "value_bit": 13,
+              "read_rate": 0.20041666666666666,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 46,
+              "value_bit": 50,
+              "read_rate": 0.29478333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 39,
+              "value_bit": 52,
+              "read_rate": 0.5997166666666667,
+              "far64_rate": 0.023483333333333332
+            },
+            {
+              "trigger": 44,
+              "value_bit": 50,
+              "read_rate": 0.2865333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 51,
+              "read_rate": 0.2865333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 51,
+              "read_rate": 0.0952,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 36,
+              "read_rate": 0.3930666666666667,
+              "far64_rate": 0.0027333333333333333
+            },
+            {
+              "trigger": 14,
+              "value_bit": 31,
+              "read_rate": 0.7988833333333333,
+              "far64_rate": 0.19606666666666667
+            },
+            {
+              "trigger": 15,
+              "value_bit": 31,
+              "read_rate": 0.7988833333333333,
+              "far64_rate": 0.19606666666666667
+            },
+            {
+              "trigger": 32,
+              "value_bit": 43,
+              "read_rate": 0.74695,
+              "far64_rate": 0.11815
+            },
+            {
+              "trigger": 8,
+              "value_bit": 31,
+              "read_rate": 0.0952,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 39,
+              "value_bit": 9,
+              "read_rate": 0.5997166666666667,
+              "far64_rate": 0.023483333333333332
+            },
+            {
+              "trigger": 14,
+              "value_bit": 48,
+              "read_rate": 0.7988833333333333,
+              "far64_rate": 0.19606666666666667
+            },
+            {
+              "trigger": 15,
+              "value_bit": 48,
+              "read_rate": 0.7988833333333333,
+              "far64_rate": 0.19606666666666667
+            },
+            {
+              "trigger": 8,
+              "value_bit": 21,
+              "read_rate": 0.0952,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 48,
+              "value_bit": 51,
+              "read_rate": 0.5831833333333334,
+              "far64_rate": 0.0219
+            },
+            {
+              "trigger": 33,
+              "value_bit": 8,
+              "read_rate": 0.8768833333333333,
+              "far64_rate": 0.34813333333333335
+            },
+            {
+              "trigger": 34,
+              "value_bit": 8,
+              "read_rate": 0.8768833333333333,
+              "far64_rate": 0.34813333333333335
+            },
+            {
+              "trigger": 48,
+              "value_bit": 2,
+              "read_rate": 0.5831833333333334,
+              "far64_rate": 0.0219
+            },
+            {
+              "trigger": 43,
+              "value_bit": 15,
+              "read_rate": 0.20041666666666666,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 43,
+              "value_bit": 14,
+              "read_rate": 0.20041666666666666,
+              "far64_rate": 0.0
+            }
+          ],
+          "matrix_sha256": "f133c0d7c06d6eb8646eb44c2984c8d0bddaafc5986ceb09d149fe11be3d1514"
+        }
+      },
+      "causal_latch_audit": {
+        "parent_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "held_full_weights_without_latch_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "node_conditional_shuffle_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "shuffled_latch_tree_coverage": 0.5680333333333333
+      },
+      "finite": true
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "choice_bits_per_character": 13.81304,
+      "train_examples": 120000,
+      "calibration_examples": 40000,
+      "test_examples": 60000,
+      "selected_base_weights": {
+        "JOINT": 0.25,
+        "NEAR": 0.75
+      },
+      "selected_parent_weights": {
+        "WORD": 0.0,
+        "FAR": 0.0
+      },
+      "selected_full_weights": {
+        "WORD": 0.0,
+        "FAR": 0.0,
+        "LATCH": 0.0
+      },
+      "base_tune_choice_bit_bpc": 0.49318144042891854,
+      "parent_tune_choice_bit_bpc": 0.44578072389223855,
+      "full_tune_choice_bit_bpc": 0.44578072389223855,
+      "parent_choice_bit_bpc": 0.5302764848377023,
+      "full_choice_bit_bpc": 0.5302764848377023,
+      "parent_character_bpc": 7.324730296122576,
+      "full_character_bpc": 7.324730296122576,
+      "latch_gain_choice_bit_bpc": 0.0,
+      "latch_gain_character_bpc": 0.0,
+      "held_full_weights_without_latch_gain_choice_bit_bpc": 0.0,
+      "accuracy": 0.8315,
+      "grammar_node_choice_bit_bpc": 0.5550047494679126,
+      "base_test_coverage": {
+        "JOINT": 0.4335333333333333,
+        "NEAR": 0.43095
+      },
+      "parent_test_coverage": {
+        "WORD": 0.5178166666666667,
+        "FAR": 0.5128
+      },
+      "latch_tree_coverage": 0.50785,
+      "latch_tune_coverage": 0.5105,
+      "existing_tune_coverage": {
+        "WORD": 0.5201,
+        "FAR": 0.5155
+      },
+      "base_split_counts": {
+        "JOINT": 302,
+        "NEAR": 290
+      },
+      "parent_split_counts": {
+        "WORD": 405,
+        "FAR": 403
+      },
+      "latch_split_count": 322,
+      "selected_latches": [
+        {
+          "trigger": 45,
+          "value_bit": 5,
+          "score": 8.67578106208313,
+          "train_read_rate": 0.39003333333333334,
+          "train_far64_rate": 0.0011583333333333333
+        },
+        {
+          "trigger": 45,
+          "value_bit": 7,
+          "score": 8.67578106208313,
+          "train_read_rate": 0.39003333333333334,
+          "train_far64_rate": 0.0011583333333333333
+        },
+        {
+          "trigger": 45,
+          "value_bit": 29,
+          "score": 8.624677176328973,
+          "train_read_rate": 0.39003333333333334,
+          "train_far64_rate": 0.0011583333333333333
+        },
+        {
+          "trigger": 45,
+          "value_bit": 53,
+          "score": 8.22311767667995,
+          "train_read_rate": 0.39003333333333334,
+          "train_far64_rate": 0.0011583333333333333
+        },
+        {
+          "trigger": 23,
+          "value_bit": 6,
+          "score": 6.362465410188134,
+          "train_read_rate": 0.08573333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 44,
+          "value_bit": 31,
+          "score": 4.343584905368116,
+          "train_read_rate": 0.081,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 23,
+          "value_bit": 8,
+          "score": 4.316884366087049,
+          "train_read_rate": 0.08573333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 49,
+          "value_bit": 12,
+          "score": 4.177703574521027,
+          "train_read_rate": 0.92895,
+          "train_far64_rate": 0.892175
+        },
+        {
+          "trigger": 2,
+          "value_bit": 5,
+          "score": 4.013359186975929,
+          "train_read_rate": 0.07471666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 2,
+          "value_bit": 7,
+          "score": 4.013359186975929,
+          "train_read_rate": 0.07471666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 55,
+          "value_bit": 34,
+          "score": 3.6655846778006484,
+          "train_read_rate": 0.953525,
+          "train_far64_rate": 0.7318916666666667
+        },
+        {
+          "trigger": 55,
+          "value_bit": 33,
+          "score": 3.6655846778002887,
+          "train_read_rate": 0.953525,
+          "train_far64_rate": 0.7318916666666667
+        },
+        {
+          "trigger": 49,
+          "value_bit": 3,
+          "score": 3.6394186322813873,
+          "train_read_rate": 0.92895,
+          "train_far64_rate": 0.892175
+        },
+        {
+          "trigger": 23,
+          "value_bit": 26,
+          "score": 3.5731722791887472,
+          "train_read_rate": 0.08573333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 23,
+          "value_bit": 48,
+          "score": 3.572274572865858,
+          "train_read_rate": 0.08573333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 10,
+          "value_bit": 37,
+          "score": 3.5439267342333567,
+          "train_read_rate": 0.19003333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 49,
+          "value_bit": 44,
+          "score": 3.4620818984065487,
+          "train_read_rate": 0.92895,
+          "train_far64_rate": 0.892175
+        },
+        {
+          "trigger": 30,
+          "value_bit": 33,
+          "score": 3.243720843051813,
+          "train_read_rate": 0.164275,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 30,
+          "value_bit": 34,
+          "score": 3.2437208430518076,
+          "train_read_rate": 0.164275,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 26,
+          "value_bit": 13,
+          "score": 3.0787462803497627,
+          "train_read_rate": 0.08420833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 49,
+          "value_bit": 13,
+          "score": 2.885038266632465,
+          "train_read_rate": 0.92895,
+          "train_far64_rate": 0.892175
+        },
+        {
+          "trigger": 38,
+          "value_bit": 4,
+          "score": 2.746462122460435,
+          "train_read_rate": 0.3093916666666667,
+          "train_far64_rate": 8.333333333333334e-06
+        },
+        {
+          "trigger": 22,
+          "value_bit": 31,
+          "score": 2.6403628686680225,
+          "train_read_rate": 0.08258333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 55,
+          "value_bit": 21,
+          "score": 2.636390648510271,
+          "train_read_rate": 0.953525,
+          "train_far64_rate": 0.7318916666666667
+        },
+        {
+          "trigger": 55,
+          "value_bit": 31,
+          "score": 2.636390648510271,
+          "train_read_rate": 0.953525,
+          "train_far64_rate": 0.7318916666666667
+        },
+        {
+          "trigger": 13,
+          "value_bit": 8,
+          "score": 2.49864798353377,
+          "train_read_rate": 0.4524416666666667,
+          "train_far64_rate": 0.0017833333333333334
+        },
+        {
+          "trigger": 9,
+          "value_bit": 19,
+          "score": 2.3259092631159026,
+          "train_read_rate": 0.10444166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 9,
+          "value_bit": 0,
+          "score": 2.3259092631159017,
+          "train_read_rate": 0.10444166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 9,
+          "value_bit": 17,
+          "score": 2.3259092631159017,
+          "train_read_rate": 0.10444166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 10,
+          "value_bit": 41,
+          "score": 2.3078325449335386,
+          "train_read_rate": 0.19003333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 30,
+          "value_bit": 29,
+          "score": 2.2486899560036617,
+          "train_read_rate": 0.164275,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 35,
+          "value_bit": 2,
+          "score": 2.241419114544315,
+          "train_read_rate": 0.851475,
+          "train_far64_rate": 0.32755833333333334
+        },
+        {
+          "trigger": 54,
+          "value_bit": 2,
+          "score": 2.241419114544315,
+          "train_read_rate": 0.851475,
+          "train_far64_rate": 0.32755833333333334
+        },
+        {
+          "trigger": 56,
+          "value_bit": 2,
+          "score": 2.241419114544315,
+          "train_read_rate": 0.851475,
+          "train_far64_rate": 0.32755833333333334
+        },
+        {
+          "trigger": 26,
+          "value_bit": 40,
+          "score": 2.160214531606738,
+          "train_read_rate": 0.08420833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 26,
+          "value_bit": 42,
+          "score": 2.160214531606738,
+          "train_read_rate": 0.08420833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 53,
+          "value_bit": 41,
+          "score": 2.0341192813522744,
+          "train_read_rate": 0.8598666666666667,
+          "train_far64_rate": 0.35231666666666667
+        },
+        {
+          "trigger": 8,
+          "value_bit": 30,
+          "score": 1.928390112631166,
+          "train_read_rate": 0.12960833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 10,
+          "value_bit": 43,
+          "score": 1.787660074880847,
+          "train_read_rate": 0.19003333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 9,
+          "value_bit": 27,
+          "score": 1.7240611361507066,
+          "train_read_rate": 0.10444166666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 31,
+          "value_bit": 37,
+          "score": 1.5864766602367268,
+          "train_read_rate": 0.366925,
+          "train_far64_rate": 0.0008
+        },
+        {
+          "trigger": 8,
+          "value_bit": 31,
+          "score": 1.551990794784361,
+          "train_read_rate": 0.12960833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 12,
+          "value_bit": 10,
+          "score": 1.4688023913017627,
+          "train_read_rate": 0.3653,
+          "train_far64_rate": 0.000775
+        },
+        {
+          "trigger": 3,
+          "value_bit": 40,
+          "score": 1.375418873381025,
+          "train_read_rate": 0.3198166666666667,
+          "train_far64_rate": 0.0004
+        },
+        {
+          "trigger": 3,
+          "value_bit": 42,
+          "score": 1.375418873381025,
+          "train_read_rate": 0.3198166666666667,
+          "train_far64_rate": 0.0004
+        },
+        {
+          "trigger": 10,
+          "value_bit": 46,
+          "score": 1.3015893710830913,
+          "train_read_rate": 0.19003333333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 26,
+          "value_bit": 11,
+          "score": 1.2833923694993281,
+          "train_read_rate": 0.08420833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 30,
+          "value_bit": 32,
+          "score": 1.2471490204075817,
+          "train_read_rate": 0.164275,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 52,
+          "value_bit": 41,
+          "score": 1.2201202035572116,
+          "train_read_rate": 0.8199833333333333,
+          "train_far64_rate": 0.248225
+        },
+        {
+          "trigger": 2,
+          "value_bit": 44,
+          "score": 1.2188681758732418,
+          "train_read_rate": 0.07471666666666667,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 29,
+          "value_bit": 32,
+          "score": 1.1936816395044598,
+          "train_read_rate": 0.13523333333333334,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 37,
+          "value_bit": 12,
+          "score": 1.019618853574773,
+          "train_read_rate": 0.13415,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 44,
+          "value_bit": 21,
+          "score": 0.934902310842145,
+          "train_read_rate": 0.081,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 31,
+          "value_bit": 3,
+          "score": 0.8579254732811528,
+          "train_read_rate": 0.366925,
+          "train_far64_rate": 0.0008
+        },
+        {
+          "trigger": 8,
+          "value_bit": 19,
+          "score": 0.7811514777357838,
+          "train_read_rate": 0.12960833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 8,
+          "value_bit": 0,
+          "score": 0.7811514777357784,
+          "train_read_rate": 0.12960833333333333,
+          "train_far64_rate": 0.0
+        },
+        {
+          "trigger": 5,
+          "value_bit": 27,
+          "score": 0.7676712072111851,
+          "train_read_rate": 0.7357666666666667,
+          "train_far64_rate": 0.093575
+        },
+        {
+          "trigger": 7,
+          "value_bit": 27,
+          "score": 0.7676712072111851,
+          "train_read_rate": 0.7357666666666667,
+          "train_far64_rate": 0.093575
+        },
+        {
+          "trigger": 33,
+          "value_bit": 47,
+          "score": 0.7545324126094632,
+          "train_read_rate": 0.8702916666666667,
+          "train_far64_rate": 0.3621666666666667
+        },
+        {
+          "trigger": 34,
+          "value_bit": 47,
+          "score": 0.7545324126094632,
+          "train_read_rate": 0.8702916666666667,
+          "train_far64_rate": 0.3621666666666667
+        },
+        {
+          "trigger": 35,
+          "value_bit": 10,
+          "score": 0.6191633426481937,
+          "train_read_rate": 0.851475,
+          "train_far64_rate": 0.32755833333333334
+        },
+        {
+          "trigger": 54,
+          "value_bit": 10,
+          "score": 0.6191633426481937,
+          "train_read_rate": 0.851475,
+          "train_far64_rate": 0.32755833333333334
+        },
+        {
+          "trigger": 56,
+          "value_bit": 10,
+          "score": 0.6191633426481937,
+          "train_read_rate": 0.851475,
+          "train_far64_rate": 0.32755833333333334
+        },
+        {
+          "trigger": 47,
+          "value_bit": 16,
+          "score": 0.6128413658200209,
+          "train_read_rate": 0.215125,
+          "train_far64_rate": 0.0
+        }
+      ],
+      "selection_audit": {
+        "candidate_count": 3021,
+        "minimum_reads": 1200,
+        "selected_count": 64,
+        "selected_score_minimum": 0.6128413658200209,
+        "selected_score_maximum": 8.67578106208313,
+        "trigger_audits": [
+          {
+            "trigger": 0,
+            "read_count": 102979,
+            "read_rate": 0.8581583333333334,
+            "far64_rate": 0.33239166666666664
+          },
+          {
+            "trigger": 1,
+            "read_count": 10582,
+            "read_rate": 0.08818333333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 2,
+            "read_count": 8966,
+            "read_rate": 0.07471666666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 3,
+            "read_count": 38378,
+            "read_rate": 0.3198166666666667,
+            "far64_rate": 0.0004
+          },
+          {
+            "trigger": 4,
+            "read_count": 55364,
+            "read_rate": 0.46136666666666665,
+            "far64_rate": 0.003416666666666667
+          },
+          {
+            "trigger": 5,
+            "read_count": 88292,
+            "read_rate": 0.7357666666666667,
+            "far64_rate": 0.093575
+          },
+          {
+            "trigger": 6,
+            "read_count": 12191,
+            "read_rate": 0.10159166666666666,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 7,
+            "read_count": 88292,
+            "read_rate": 0.7357666666666667,
+            "far64_rate": 0.093575
+          },
+          {
+            "trigger": 8,
+            "read_count": 15553,
+            "read_rate": 0.12960833333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 9,
+            "read_count": 12533,
+            "read_rate": 0.10444166666666667,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 10,
+            "read_count": 22804,
+            "read_rate": 0.19003333333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 11,
+            "read_count": 10126,
+            "read_rate": 0.08438333333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 12,
+            "read_count": 43836,
+            "read_rate": 0.3653,
+            "far64_rate": 0.000775
+          },
+          {
+            "trigger": 13,
+            "read_count": 54293,
+            "read_rate": 0.4524416666666667,
+            "far64_rate": 0.0017833333333333334
+          },
+          {
+            "trigger": 14,
+            "read_count": 74701,
+            "read_rate": 0.6225083333333333,
+            "far64_rate": 0.027466666666666667
+          },
+          {
+            "trigger": 15,
+            "read_count": 74701,
+            "read_rate": 0.6225083333333333,
+            "far64_rate": 0.027466666666666667
+          },
+          {
+            "trigger": 16,
+            "read_count": 93886,
+            "read_rate": 0.7823833333333333,
+            "far64_rate": 0.16388333333333333
+          },
+          {
+            "trigger": 17,
+            "read_count": 102979,
+            "read_rate": 0.8581583333333334,
+            "far64_rate": 0.33239166666666664
+          },
+          {
+            "trigger": 18,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 19,
+            "read_count": 102979,
+            "read_rate": 0.8581583333333334,
+            "far64_rate": 0.33239166666666664
+          },
+          {
+            "trigger": 20,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 21,
+            "read_count": 36368,
+            "read_rate": 0.30306666666666665,
+            "far64_rate": 0.00015
+          },
+          {
+            "trigger": 22,
+            "read_count": 9910,
+            "read_rate": 0.08258333333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 23,
+            "read_count": 10288,
+            "read_rate": 0.08573333333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 24,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 25,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 26,
+            "read_count": 10105,
+            "read_rate": 0.08420833333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 27,
+            "read_count": 10825,
+            "read_rate": 0.09020833333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 28,
+            "read_count": 15876,
+            "read_rate": 0.1323,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 29,
+            "read_count": 16228,
+            "read_rate": 0.13523333333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 30,
+            "read_count": 19713,
+            "read_rate": 0.164275,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 31,
+            "read_count": 44031,
+            "read_rate": 0.366925,
+            "far64_rate": 0.0008
+          },
+          {
+            "trigger": 32,
+            "read_count": 71952,
+            "read_rate": 0.5996,
+            "far64_rate": 0.022041666666666668
+          },
+          {
+            "trigger": 33,
+            "read_count": 104435,
+            "read_rate": 0.8702916666666667,
+            "far64_rate": 0.3621666666666667
+          },
+          {
+            "trigger": 34,
+            "read_count": 104435,
+            "read_rate": 0.8702916666666667,
+            "far64_rate": 0.3621666666666667
+          },
+          {
+            "trigger": 35,
+            "read_count": 102177,
+            "read_rate": 0.851475,
+            "far64_rate": 0.32755833333333334
+          },
+          {
+            "trigger": 36,
+            "read_count": 10008,
+            "read_rate": 0.0834,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 37,
+            "read_count": 16098,
+            "read_rate": 0.13415,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 38,
+            "read_count": 37127,
+            "read_rate": 0.3093916666666667,
+            "far64_rate": 8.333333333333334e-06
+          },
+          {
+            "trigger": 39,
+            "read_count": 59334,
+            "read_rate": 0.49445,
+            "far64_rate": 0.0057666666666666665
+          },
+          {
+            "trigger": 40,
+            "read_count": 25383,
+            "read_rate": 0.211525,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 41,
+            "read_count": 10864,
+            "read_rate": 0.09053333333333333,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 42,
+            "read_count": 25383,
+            "read_rate": 0.211525,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 43,
+            "read_count": 9430,
+            "read_rate": 0.07858333333333334,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 44,
+            "read_count": 9720,
+            "read_rate": 0.081,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 45,
+            "read_count": 46804,
+            "read_rate": 0.39003333333333334,
+            "far64_rate": 0.0011583333333333333
+          },
+          {
+            "trigger": 46,
+            "read_count": 9474,
+            "read_rate": 0.07895,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 47,
+            "read_count": 25815,
+            "read_rate": 0.215125,
+            "far64_rate": 0.0
+          },
+          {
+            "trigger": 48,
+            "read_count": 46612,
+            "read_rate": 0.38843333333333335,
+            "far64_rate": 0.000425
+          },
+          {
+            "trigger": 49,
+            "read_count": 111474,
+            "read_rate": 0.92895,
+            "far64_rate": 0.892175
+          },
+          {
+            "trigger": 50,
+            "read_count": 97713,
+            "read_rate": 0.814275,
+            "far64_rate": 0.23411666666666667
+          },
+          {
+            "trigger": 51,
+            "read_count": 101397,
+            "read_rate": 0.844975,
+            "far64_rate": 0.307725
+          },
+          {
+            "trigger": 52,
+            "read_count": 98398,
+            "read_rate": 0.8199833333333333,
+            "far64_rate": 0.248225
+          },
+          {
+            "trigger": 53,
+            "read_count": 103184,
+            "read_rate": 0.8598666666666667,
+            "far64_rate": 0.35231666666666667
+          },
+          {
+            "trigger": 54,
+            "read_count": 102177,
+            "read_rate": 0.851475,
+            "far64_rate": 0.32755833333333334
+          },
+          {
+            "trigger": 55,
+            "read_count": 114423,
+            "read_rate": 0.953525,
+            "far64_rate": 0.7318916666666667
+          },
+          {
+            "trigger": 56,
+            "read_count": 102177,
+            "read_rate": 0.851475,
+            "far64_rate": 0.32755833333333334
+          },
+          {
+            "trigger": 57,
+            "read_count": 0,
+            "read_rate": 0.0,
+            "far64_rate": 0.0
+          }
+        ]
+      },
+      "latch_state_audits": {
+        "train": {
+          "read_union_rate": 0.9999833333333333,
+          "far64_union_rate": 0.9853833333333334,
+          "per_latch": [
+            {
+              "trigger": 45,
+              "value_bit": 5,
+              "read_rate": 0.39003333333333334,
+              "far64_rate": 0.0011583333333333333
+            },
+            {
+              "trigger": 45,
+              "value_bit": 7,
+              "read_rate": 0.39003333333333334,
+              "far64_rate": 0.0011583333333333333
+            },
+            {
+              "trigger": 45,
+              "value_bit": 29,
+              "read_rate": 0.39003333333333334,
+              "far64_rate": 0.0011583333333333333
+            },
+            {
+              "trigger": 45,
+              "value_bit": 53,
+              "read_rate": 0.39003333333333334,
+              "far64_rate": 0.0011583333333333333
+            },
+            {
+              "trigger": 23,
+              "value_bit": 6,
+              "read_rate": 0.08573333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 31,
+              "read_rate": 0.081,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 8,
+              "read_rate": 0.08573333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 12,
+              "read_rate": 0.92895,
+              "far64_rate": 0.892175
+            },
+            {
+              "trigger": 2,
+              "value_bit": 5,
+              "read_rate": 0.07471666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 2,
+              "value_bit": 7,
+              "read_rate": 0.07471666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 55,
+              "value_bit": 34,
+              "read_rate": 0.953525,
+              "far64_rate": 0.7318916666666667
+            },
+            {
+              "trigger": 55,
+              "value_bit": 33,
+              "read_rate": 0.953525,
+              "far64_rate": 0.7318916666666667
+            },
+            {
+              "trigger": 49,
+              "value_bit": 3,
+              "read_rate": 0.92895,
+              "far64_rate": 0.892175
+            },
+            {
+              "trigger": 23,
+              "value_bit": 26,
+              "read_rate": 0.08573333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 48,
+              "read_rate": 0.08573333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 37,
+              "read_rate": 0.19003333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 44,
+              "read_rate": 0.92895,
+              "far64_rate": 0.892175
+            },
+            {
+              "trigger": 30,
+              "value_bit": 33,
+              "read_rate": 0.164275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 34,
+              "read_rate": 0.164275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 13,
+              "read_rate": 0.08420833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 13,
+              "read_rate": 0.92895,
+              "far64_rate": 0.892175
+            },
+            {
+              "trigger": 38,
+              "value_bit": 4,
+              "read_rate": 0.3093916666666667,
+              "far64_rate": 8.333333333333334e-06
+            },
+            {
+              "trigger": 22,
+              "value_bit": 31,
+              "read_rate": 0.08258333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 55,
+              "value_bit": 21,
+              "read_rate": 0.953525,
+              "far64_rate": 0.7318916666666667
+            },
+            {
+              "trigger": 55,
+              "value_bit": 31,
+              "read_rate": 0.953525,
+              "far64_rate": 0.7318916666666667
+            },
+            {
+              "trigger": 13,
+              "value_bit": 8,
+              "read_rate": 0.4524416666666667,
+              "far64_rate": 0.0017833333333333334
+            },
+            {
+              "trigger": 9,
+              "value_bit": 19,
+              "read_rate": 0.10444166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 0,
+              "read_rate": 0.10444166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 17,
+              "read_rate": 0.10444166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 41,
+              "read_rate": 0.19003333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 29,
+              "read_rate": 0.164275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 35,
+              "value_bit": 2,
+              "read_rate": 0.851475,
+              "far64_rate": 0.32755833333333334
+            },
+            {
+              "trigger": 54,
+              "value_bit": 2,
+              "read_rate": 0.851475,
+              "far64_rate": 0.32755833333333334
+            },
+            {
+              "trigger": 56,
+              "value_bit": 2,
+              "read_rate": 0.851475,
+              "far64_rate": 0.32755833333333334
+            },
+            {
+              "trigger": 26,
+              "value_bit": 40,
+              "read_rate": 0.08420833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 42,
+              "read_rate": 0.08420833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 53,
+              "value_bit": 41,
+              "read_rate": 0.8598666666666667,
+              "far64_rate": 0.35231666666666667
+            },
+            {
+              "trigger": 8,
+              "value_bit": 30,
+              "read_rate": 0.12960833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 43,
+              "read_rate": 0.19003333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 27,
+              "read_rate": 0.10444166666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 37,
+              "read_rate": 0.366925,
+              "far64_rate": 0.0008
+            },
+            {
+              "trigger": 8,
+              "value_bit": 31,
+              "read_rate": 0.12960833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 10,
+              "read_rate": 0.3653,
+              "far64_rate": 0.000775
+            },
+            {
+              "trigger": 3,
+              "value_bit": 40,
+              "read_rate": 0.3198166666666667,
+              "far64_rate": 0.0004
+            },
+            {
+              "trigger": 3,
+              "value_bit": 42,
+              "read_rate": 0.3198166666666667,
+              "far64_rate": 0.0004
+            },
+            {
+              "trigger": 10,
+              "value_bit": 46,
+              "read_rate": 0.19003333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 11,
+              "read_rate": 0.08420833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 32,
+              "read_rate": 0.164275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 52,
+              "value_bit": 41,
+              "read_rate": 0.8199833333333333,
+              "far64_rate": 0.248225
+            },
+            {
+              "trigger": 2,
+              "value_bit": 44,
+              "read_rate": 0.07471666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 29,
+              "value_bit": 32,
+              "read_rate": 0.13523333333333334,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 37,
+              "value_bit": 12,
+              "read_rate": 0.13415,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 21,
+              "read_rate": 0.081,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 3,
+              "read_rate": 0.366925,
+              "far64_rate": 0.0008
+            },
+            {
+              "trigger": 8,
+              "value_bit": 19,
+              "read_rate": 0.12960833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 0,
+              "read_rate": 0.12960833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 5,
+              "value_bit": 27,
+              "read_rate": 0.7357666666666667,
+              "far64_rate": 0.093575
+            },
+            {
+              "trigger": 7,
+              "value_bit": 27,
+              "read_rate": 0.7357666666666667,
+              "far64_rate": 0.093575
+            },
+            {
+              "trigger": 33,
+              "value_bit": 47,
+              "read_rate": 0.8702916666666667,
+              "far64_rate": 0.3621666666666667
+            },
+            {
+              "trigger": 34,
+              "value_bit": 47,
+              "read_rate": 0.8702916666666667,
+              "far64_rate": 0.3621666666666667
+            },
+            {
+              "trigger": 35,
+              "value_bit": 10,
+              "read_rate": 0.851475,
+              "far64_rate": 0.32755833333333334
+            },
+            {
+              "trigger": 54,
+              "value_bit": 10,
+              "read_rate": 0.851475,
+              "far64_rate": 0.32755833333333334
+            },
+            {
+              "trigger": 56,
+              "value_bit": 10,
+              "read_rate": 0.851475,
+              "far64_rate": 0.32755833333333334
+            },
+            {
+              "trigger": 47,
+              "value_bit": 16,
+              "read_rate": 0.215125,
+              "far64_rate": 0.0
+            }
+          ],
+          "matrix_sha256": "fb121a098f4bb7926966f65a8b8f113416dde42f5d578084a542641826c6a46d"
+        },
+        "calibration": {
+          "read_union_rate": 0.9997,
+          "far64_union_rate": 0.986325,
+          "per_latch": [
+            {
+              "trigger": 45,
+              "value_bit": 5,
+              "read_rate": 0.397825,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 45,
+              "value_bit": 7,
+              "read_rate": 0.397825,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 45,
+              "value_bit": 29,
+              "read_rate": 0.397825,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 45,
+              "value_bit": 53,
+              "read_rate": 0.397825,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 23,
+              "value_bit": 6,
+              "read_rate": 0.089175,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 31,
+              "read_rate": 0.07715,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 8,
+              "read_rate": 0.089175,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 12,
+              "read_rate": 0.958525,
+              "far64_rate": 0.93105
+            },
+            {
+              "trigger": 2,
+              "value_bit": 5,
+              "read_rate": 0.07265,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 2,
+              "value_bit": 7,
+              "read_rate": 0.07265,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 55,
+              "value_bit": 34,
+              "read_rate": 0.8839,
+              "far64_rate": 0.782575
+            },
+            {
+              "trigger": 55,
+              "value_bit": 33,
+              "read_rate": 0.8839,
+              "far64_rate": 0.782575
+            },
+            {
+              "trigger": 49,
+              "value_bit": 3,
+              "read_rate": 0.958525,
+              "far64_rate": 0.93105
+            },
+            {
+              "trigger": 23,
+              "value_bit": 26,
+              "read_rate": 0.089175,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 48,
+              "read_rate": 0.089175,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 37,
+              "read_rate": 0.17595,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 44,
+              "read_rate": 0.958525,
+              "far64_rate": 0.93105
+            },
+            {
+              "trigger": 30,
+              "value_bit": 33,
+              "read_rate": 0.167325,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 34,
+              "read_rate": 0.167325,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 13,
+              "read_rate": 0.088275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 13,
+              "read_rate": 0.958525,
+              "far64_rate": 0.93105
+            },
+            {
+              "trigger": 38,
+              "value_bit": 4,
+              "read_rate": 0.321825,
+              "far64_rate": 0.00055
+            },
+            {
+              "trigger": 22,
+              "value_bit": 31,
+              "read_rate": 0.061675,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 55,
+              "value_bit": 21,
+              "read_rate": 0.8839,
+              "far64_rate": 0.782575
+            },
+            {
+              "trigger": 55,
+              "value_bit": 31,
+              "read_rate": 0.8839,
+              "far64_rate": 0.782575
+            },
+            {
+              "trigger": 13,
+              "value_bit": 8,
+              "read_rate": 0.413825,
+              "far64_rate": 0.000325
+            },
+            {
+              "trigger": 9,
+              "value_bit": 19,
+              "read_rate": 0.11345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 0,
+              "read_rate": 0.11345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 17,
+              "read_rate": 0.11345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 41,
+              "read_rate": 0.17595,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 29,
+              "read_rate": 0.167325,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 35,
+              "value_bit": 2,
+              "read_rate": 0.8505,
+              "far64_rate": 0.32385
+            },
+            {
+              "trigger": 54,
+              "value_bit": 2,
+              "read_rate": 0.8505,
+              "far64_rate": 0.32385
+            },
+            {
+              "trigger": 56,
+              "value_bit": 2,
+              "read_rate": 0.8505,
+              "far64_rate": 0.32385
+            },
+            {
+              "trigger": 26,
+              "value_bit": 40,
+              "read_rate": 0.088275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 42,
+              "read_rate": 0.088275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 53,
+              "value_bit": 41,
+              "read_rate": 0.847975,
+              "far64_rate": 0.318875
+            },
+            {
+              "trigger": 8,
+              "value_bit": 30,
+              "read_rate": 0.12495,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 43,
+              "read_rate": 0.17595,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 27,
+              "read_rate": 0.11345,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 37,
+              "read_rate": 0.3702,
+              "far64_rate": 0.000225
+            },
+            {
+              "trigger": 8,
+              "value_bit": 31,
+              "read_rate": 0.12495,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 10,
+              "read_rate": 0.329375,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 3,
+              "value_bit": 40,
+              "read_rate": 0.26615,
+              "far64_rate": 0.00135
+            },
+            {
+              "trigger": 3,
+              "value_bit": 42,
+              "read_rate": 0.26615,
+              "far64_rate": 0.00135
+            },
+            {
+              "trigger": 10,
+              "value_bit": 46,
+              "read_rate": 0.17595,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 11,
+              "read_rate": 0.088275,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 32,
+              "read_rate": 0.167325,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 52,
+              "value_bit": 41,
+              "read_rate": 0.828425,
+              "far64_rate": 0.284925
+            },
+            {
+              "trigger": 2,
+              "value_bit": 44,
+              "read_rate": 0.07265,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 29,
+              "value_bit": 32,
+              "read_rate": 0.1484,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 37,
+              "value_bit": 12,
+              "read_rate": 0.13095,
+              "far64_rate": 0.000125
+            },
+            {
+              "trigger": 44,
+              "value_bit": 21,
+              "read_rate": 0.07715,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 3,
+              "read_rate": 0.3702,
+              "far64_rate": 0.000225
+            },
+            {
+              "trigger": 8,
+              "value_bit": 19,
+              "read_rate": 0.12495,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 0,
+              "read_rate": 0.12495,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 5,
+              "value_bit": 27,
+              "read_rate": 0.728625,
+              "far64_rate": 0.105575
+            },
+            {
+              "trigger": 7,
+              "value_bit": 27,
+              "read_rate": 0.728625,
+              "far64_rate": 0.105575
+            },
+            {
+              "trigger": 33,
+              "value_bit": 47,
+              "read_rate": 0.888025,
+              "far64_rate": 0.444675
+            },
+            {
+              "trigger": 34,
+              "value_bit": 47,
+              "read_rate": 0.888025,
+              "far64_rate": 0.444675
+            },
+            {
+              "trigger": 35,
+              "value_bit": 10,
+              "read_rate": 0.8505,
+              "far64_rate": 0.32385
+            },
+            {
+              "trigger": 54,
+              "value_bit": 10,
+              "read_rate": 0.8505,
+              "far64_rate": 0.32385
+            },
+            {
+              "trigger": 56,
+              "value_bit": 10,
+              "read_rate": 0.8505,
+              "far64_rate": 0.32385
+            },
+            {
+              "trigger": 47,
+              "value_bit": 16,
+              "read_rate": 0.20115,
+              "far64_rate": 0.0
+            }
+          ],
+          "matrix_sha256": "0b52d5bd5d87cc95b122e1305ad4a1615fda939987f0c041cd8419ed037e0ee4"
+        },
+        "test": {
+          "read_union_rate": 1.0,
+          "far64_union_rate": 0.98,
+          "per_latch": [
+            {
+              "trigger": 45,
+              "value_bit": 5,
+              "read_rate": 0.4311833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 45,
+              "value_bit": 7,
+              "read_rate": 0.4311833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 45,
+              "value_bit": 29,
+              "read_rate": 0.4311833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 45,
+              "value_bit": 53,
+              "read_rate": 0.4311833333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 6,
+              "read_rate": 0.0846,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 31,
+              "read_rate": 0.10161666666666666,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 8,
+              "read_rate": 0.0846,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 12,
+              "read_rate": 0.71285,
+              "far64_rate": 0.7038833333333333
+            },
+            {
+              "trigger": 2,
+              "value_bit": 5,
+              "read_rate": 0.08101666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 2,
+              "value_bit": 7,
+              "read_rate": 0.08101666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 55,
+              "value_bit": 34,
+              "read_rate": 0.9654333333333334,
+              "far64_rate": 0.8096833333333333
+            },
+            {
+              "trigger": 55,
+              "value_bit": 33,
+              "read_rate": 0.9654333333333334,
+              "far64_rate": 0.8096833333333333
+            },
+            {
+              "trigger": 49,
+              "value_bit": 3,
+              "read_rate": 0.71285,
+              "far64_rate": 0.7038833333333333
+            },
+            {
+              "trigger": 23,
+              "value_bit": 26,
+              "read_rate": 0.0846,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 23,
+              "value_bit": 48,
+              "read_rate": 0.0846,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 37,
+              "read_rate": 0.21233333333333335,
+              "far64_rate": 0.00025
+            },
+            {
+              "trigger": 49,
+              "value_bit": 44,
+              "read_rate": 0.71285,
+              "far64_rate": 0.7038833333333333
+            },
+            {
+              "trigger": 30,
+              "value_bit": 33,
+              "read_rate": 0.15403333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 34,
+              "read_rate": 0.15403333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 13,
+              "read_rate": 0.0851,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 49,
+              "value_bit": 13,
+              "read_rate": 0.71285,
+              "far64_rate": 0.7038833333333333
+            },
+            {
+              "trigger": 38,
+              "value_bit": 4,
+              "read_rate": 0.3433333333333333,
+              "far64_rate": 0.0001
+            },
+            {
+              "trigger": 22,
+              "value_bit": 31,
+              "read_rate": 0.08598333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 55,
+              "value_bit": 21,
+              "read_rate": 0.9654333333333334,
+              "far64_rate": 0.8096833333333333
+            },
+            {
+              "trigger": 55,
+              "value_bit": 31,
+              "read_rate": 0.9654333333333334,
+              "far64_rate": 0.8096833333333333
+            },
+            {
+              "trigger": 13,
+              "value_bit": 8,
+              "read_rate": 0.4247666666666667,
+              "far64_rate": 0.0028166666666666665
+            },
+            {
+              "trigger": 9,
+              "value_bit": 19,
+              "read_rate": 0.09785,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 0,
+              "read_rate": 0.09785,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 9,
+              "value_bit": 17,
+              "read_rate": 0.09785,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 41,
+              "read_rate": 0.21233333333333335,
+              "far64_rate": 0.00025
+            },
+            {
+              "trigger": 30,
+              "value_bit": 29,
+              "read_rate": 0.15403333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 35,
+              "value_bit": 2,
+              "read_rate": 0.8703,
+              "far64_rate": 0.35391666666666666
+            },
+            {
+              "trigger": 54,
+              "value_bit": 2,
+              "read_rate": 0.8703,
+              "far64_rate": 0.35391666666666666
+            },
+            {
+              "trigger": 56,
+              "value_bit": 2,
+              "read_rate": 0.8703,
+              "far64_rate": 0.35391666666666666
+            },
+            {
+              "trigger": 26,
+              "value_bit": 40,
+              "read_rate": 0.0851,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 26,
+              "value_bit": 42,
+              "read_rate": 0.0851,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 53,
+              "value_bit": 41,
+              "read_rate": 0.8779333333333333,
+              "far64_rate": 0.3806
+            },
+            {
+              "trigger": 8,
+              "value_bit": 30,
+              "read_rate": 0.11005,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 10,
+              "value_bit": 43,
+              "read_rate": 0.21233333333333335,
+              "far64_rate": 0.00025
+            },
+            {
+              "trigger": 9,
+              "value_bit": 27,
+              "read_rate": 0.09785,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 37,
+              "read_rate": 0.35183333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 31,
+              "read_rate": 0.11005,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 12,
+              "value_bit": 10,
+              "read_rate": 0.41196666666666665,
+              "far64_rate": 0.0004333333333333333
+            },
+            {
+              "trigger": 3,
+              "value_bit": 40,
+              "read_rate": 0.37533333333333335,
+              "far64_rate": 0.00105
+            },
+            {
+              "trigger": 3,
+              "value_bit": 42,
+              "read_rate": 0.37533333333333335,
+              "far64_rate": 0.00105
+            },
+            {
+              "trigger": 10,
+              "value_bit": 46,
+              "read_rate": 0.21233333333333335,
+              "far64_rate": 0.00025
+            },
+            {
+              "trigger": 26,
+              "value_bit": 11,
+              "read_rate": 0.0851,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 30,
+              "value_bit": 32,
+              "read_rate": 0.15403333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 52,
+              "value_bit": 41,
+              "read_rate": 0.8482,
+              "far64_rate": 0.2853
+            },
+            {
+              "trigger": 2,
+              "value_bit": 44,
+              "read_rate": 0.08101666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 29,
+              "value_bit": 32,
+              "read_rate": 0.13181666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 37,
+              "value_bit": 12,
+              "read_rate": 0.13911666666666667,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 44,
+              "value_bit": 21,
+              "read_rate": 0.10161666666666666,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 31,
+              "value_bit": 3,
+              "read_rate": 0.35183333333333333,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 19,
+              "read_rate": 0.11005,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 8,
+              "value_bit": 0,
+              "read_rate": 0.11005,
+              "far64_rate": 0.0
+            },
+            {
+              "trigger": 5,
+              "value_bit": 27,
+              "read_rate": 0.7048166666666666,
+              "far64_rate": 0.06565
+            },
+            {
+              "trigger": 7,
+              "value_bit": 27,
+              "read_rate": 0.7048166666666666,
+              "far64_rate": 0.06565
+            },
+            {
+              "trigger": 33,
+              "value_bit": 47,
+              "read_rate": 0.86295,
+              "far64_rate": 0.3315666666666667
+            },
+            {
+              "trigger": 34,
+              "value_bit": 47,
+              "read_rate": 0.86295,
+              "far64_rate": 0.3315666666666667
+            },
+            {
+              "trigger": 35,
+              "value_bit": 10,
+              "read_rate": 0.8703,
+              "far64_rate": 0.35391666666666666
+            },
+            {
+              "trigger": 54,
+              "value_bit": 10,
+              "read_rate": 0.8703,
+              "far64_rate": 0.35391666666666666
+            },
+            {
+              "trigger": 56,
+              "value_bit": 10,
+              "read_rate": 0.8703,
+              "far64_rate": 0.35391666666666666
+            },
+            {
+              "trigger": 47,
+              "value_bit": 16,
+              "read_rate": 0.23453333333333334,
+              "far64_rate": 0.0
+            }
+          ],
+          "matrix_sha256": "8602485bd4a9ebda030f7271711482c04cea9b7c8910af33d5ed9ca099d672f8"
+        }
+      },
+      "causal_latch_audit": {
+        "parent_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "held_full_weights_without_latch_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "node_conditional_shuffle_minus_full": {
+          "delta_bpc": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "blocks": 235,
+          "block_examples": 256
+        },
+        "shuffled_latch_tree_coverage": 0.50785
+      },
+      "finite": true
+    }
+  },
+  "comparisons": {
+    "true_latch_gain_character_bpc": 0.0,
+    "shuffle_latch_gain_character_bpc": 0.0,
+    "token_latch_gain_character_bpc": 0.0,
+    "true_minus_shuffle_latch_gain_bpc": 0.0,
+    "true_minus_token_latch_gain_bpc": 0.0,
+    "shuffle_final_minus_true_final_bpc": 0.2165978875812069,
+    "token_final_minus_true_final_bpc": 0.463918596623877
+  },
+  "gates": {
+    "true_latch_gain_ge_0_10_bpc": false,
+    "true_minus_shuffle_latch_gain_ge_0_02_bpc": false,
+    "true_minus_token_latch_gain_ge_0_02_bpc": false,
+    "true_latch_weight_positive": false,
+    "true_node_shuffle_ci95_low_positive": false,
+    "true_far64_union_rate_ge_0_01": true,
+    "latch_invariant_exact": true,
+    "frame_multiset_equal": true,
+    "controls_fully_moved": true,
+    "all_finite": true
+  },
+  "claim_boundary": "single 100K mechanism falsification; not a complete model, scaling result, Transformer comparison, or GLIM4-02",
+  "provenance": {
+    "code_sha256": "e2bb5cb535294d4c9cd95d7340c95a7d6687f7979dce7db542aa1f217abcf2fb",
+    "design_sha256": "e64ab4e792001c3656c963a327c67bccb72b1133b502bafc00d1acb6bc74ece0",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_ids_sha256": "956823501f4335c33d8e7ccbebc9a8931de5590214d30a7f2830d39fc5ae5781",
+    "calibration_ids_sha256": "6c4e19b1d95d6b539727de12081a801c42394f0ed59958bba356c271d878360e",
+    "test_ids_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_code_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0c3b08874fe7c12057ba4241603e45883d6e55ff440b433a211d83c9208c56fb",
+      "lengths_sha256": "11a398f842e02429ed1759e300302b20c18659b6e9dfd211e69c3acaeef5a2e9"
+    },
+    "token_code_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "c8b8492728c8c0552f38baaa124de34fae6523806d42ab31d4636991cb6b06ab",
+      "lengths_sha256": "9e61cf0f9c702a2988952c7e2fdb92da424bb14bdeca8806a0ffb898bde0fe30"
+    }
+  },
+  "elapsed_seconds": 49.62964289996307
+}

@@ -1,0 +1,212 @@
+{
+  "code_version": "GLIM3_401P_CCTC_LENDER_RESIDUAL_IMPRINTER_V1",
+  "code_sha256": "58ab2422cb072d8535f47289e629b5fdd4b5b486a02f9404afa1686cf137adc6",
+  "card_sha256": "12ad08b18eddf85e4de8c9af5e72bb5d19e2bfb7f8e456ad3c8bf7da20702b62",
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus_20MB": "719024616418224b48ccb0cf6eca4b2a57cce6df7b486043a74ff228e1618089",
+    "vocabulary": "a08a2c0b269042f0f87bd7a24bd499b895ef92ae8e55b297319e7e1b7aacb112",
+    "labels": "d6dc493d69331756e6a1ef80455aee9b73d316287d5bedec611af3d60a2a61e2",
+    "graph_20MB_structural": "28bd4b31d3cc816dc329a8d194ed4f15cb902a4f7f17c3a25471fec7b4bc99f1",
+    "code": "58ab2422cb072d8535f47289e629b5fdd4b5b486a02f9404afa1686cf137adc6",
+    "card": "12ad08b18eddf85e4de8c9af5e72bb5d19e2bfb7f8e456ad3c8bf7da20702b62",
+    "base_399": "b75551b1ccf1e1cee7ec971183f1ce03083281440f943841820cc6a1e01b55c1"
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "device": "cuda",
+    "fit_bytes": 2000000,
+    "max_recurrent_batch_documents": 512,
+    "event_score_chunk": 2048,
+    "credit_bits": 24,
+    "q7_max": 127,
+    "bit_shuffle_seed": 401301,
+    "fp32_model": true,
+    "body_or_cctc_training": false,
+    "attachment_backprop": false,
+    "cctc_hops_changed": false,
+    "external_model_or_embedding": false,
+    "candidate_set_used": false,
+    "top_k_or_threshold": null,
+    "logit_evidence_coefficient": 1
+  },
+  "query_audit": {
+    "scan": {
+      "raw_lines": 75629,
+      "bytes_read": 19999462,
+      "duplicates_removed": 387,
+      "unique_documents": 75242,
+      "training_documents": 74493,
+      "test_documents": {
+        "기존": 390,
+        "추가": 346
+      },
+      "small_boundary_crossing_documents_excluded_from_10MB": 1,
+      "large_boundary_truncated_documents_excluded": 1,
+      "complete_line_boundary": true
+    },
+    "raw_direct_pairs": 694682,
+    "query_count": 512,
+    "eligible_documents": {
+      "기존": 256,
+      "추가": 256
+    },
+    "source_derangement": {
+      "seed": 334401,
+      "bins": 46,
+      "singletons": 7,
+      "fixed_points": 7
+    },
+    "source_activation": {
+      "source_activation_cache_size": 5064,
+      "source_activation_positive_count": 5061,
+      "source_control_activation_cache_size": 2881,
+      "source_control_activation_positive_count": 2880,
+      "all_selected_source_controls_positive": true,
+      "active_test_source_fixed_count": 6,
+      "active_test_source_fixed_rate": 0.0011855364552459987
+    }
+  },
+  "document_audit": {
+    "read_bytes": 19999462,
+    "raw_lines": 75629,
+    "duplicates_removed": 387,
+    "documents_recovered": 512,
+    "documents_missing": 0
+  },
+  "frequency_audit": {
+    "raw_lines": 75629,
+    "bytes_read": 19999462,
+    "duplicates_removed": 387,
+    "unique_documents": 75242,
+    "training_documents": 74493,
+    "test_documents": {
+      "기존": 390,
+      "추가": 346
+    },
+    "small_boundary_crossing_documents_excluded_from_10MB": 1,
+    "large_boundary_truncated_documents_excluded": 1,
+    "complete_line_boundary": true
+  },
+  "source_mapping_audit": {
+    "seed": 334401,
+    "bins": 46,
+    "singletons": 7,
+    "fixed_points": 7
+  },
+  "model_parity": {
+    "characters": 32,
+    "logits_bit_exact": true,
+    "state_bit_exact": true,
+    "max_logit_abs_difference": 0.0,
+    "max_state_abs_difference": 0.0
+  },
+  "fit_document_audit": {
+    "fit_bytes_limit": 2000000,
+    "read_bytes": 1999980,
+    "raw_lines": 6387,
+    "duplicates_removed": 9,
+    "test_documents_excluded": 62,
+    "fit_documents": 6192,
+    "fit_query_hash_overlap": 0,
+    "parser_mismatches": 0,
+    "unknown_input_characters": 0,
+    "raw_word_transitions": 186490,
+    "retained_word_transitions": 105004
+  },
+  "fit_replay_audit": {
+    "batches": 13,
+    "padded_character_cells": 913472,
+    "events": 105004,
+    "frozen_first_character_exact": 0.22272484857719707,
+    "frame_error_zero_on_wrong": 0,
+    "error_nonzero_fraction": 0.14925293486356514,
+    "sparse_event_scoring_contract": true
+  },
+  "training_audit": {
+    "fit_events": 105004,
+    "main_positive_contributor_events": 104957,
+    "shuffle_positive_contributor_events": 101004,
+    "common_contributor_events": 100984,
+    "common_contributor_event_rate": 0.9617157441621271,
+    "mean_main_contributors_per_common_event": 272.29123425493145,
+    "learned_main_lenders": 29768,
+    "learned_shuffle_lenders": 28412,
+    "learned_source_rows": 15572,
+    "source_shuffle_fixed_events": 3380,
+    "credit_right_shift_histogram": {
+      "0": 20,
+      "1": 21,
+      "2": 28,
+      "3": 61,
+      "4": 159,
+      "5": 271,
+      "6": 566,
+      "7": 1013,
+      "8": 2048,
+      "9": 3593,
+      "10": 5907,
+      "11": 8429,
+      "12": 10820,
+      "13": 13567,
+      "14": 20268,
+      "15": 28191,
+      "16": 30665,
+      "17": 31198,
+      "18": 23484,
+      "19": 14828,
+      "20": 6707,
+      "21": 124
+    }
+  },
+  "cross_split_consistency": {
+    "common_lenders": 29583,
+    "common_nonzero_components": 945238,
+    "rotated_nonzero_components": 883679,
+    "same_lender_sign_agreement": 0.8379434597424141,
+    "row_rotated_sign_agreement": 0.5554381172348782,
+    "same_minus_rotated_pp": 28.25053425075359
+  },
+  "activation": {
+    "strict_unseen_queries": 512,
+    "documents_recovered": 512,
+    "query_source_mapping_mismatches": 0,
+    "main_residual_activation_rate": 1.0,
+    "active_queries": 512,
+    "mean_active_lenders": 6464.087890625,
+    "main_vs_source_shuffle_residual_change_rate_active": 1.0,
+    "main_vs_source_only_residual_change_rate_active": 1.0,
+    "main_vs_bit_shuffle_residual_change_rate_active": 1.0,
+    "main_vs_frozen_argmax_change_rate": 0.01171875,
+    "main_correction_nonzero_fraction_active": 0.6991177262931034,
+    "main_correction_mean_absolute_active": 0.03084980968407392,
+    "finite_errors_all_arms": 0,
+    "output_frame_errors_all_arms": 0,
+    "q7_range_errors": 0,
+    "unknown_input_character_rate": 0.0,
+    "read_right_shift_histogram": {
+      "0": 1536
+    }
+  },
+  "activation_gates": {
+    "strict_unseen_512": true,
+    "documents_512": true,
+    "strict_checkpoint_load_and_fp32_full_step_exact": true,
+    "fit_query_document_overlap_zero": true,
+    "fit_events_ge_10000": true,
+    "common_contributor_event_rate_ge_20pct": true,
+    "learned_lenders_ge_1000": true,
+    "cross_split_residual_advantage_ge_2pp": true,
+    "main_activation_ge_20pct": true,
+    "source_shuffle_change_ge_50pct": true,
+    "source_only_change_ge_50pct": true,
+    "bit_shuffle_change_ge_50pct": true,
+    "main_output_change_ge_5pct": false,
+    "q7_range_exact": true,
+    "finite_all_arms": true,
+    "valid_output_frames": true
+  },
+  "verdict": "GLIM3_401P_DIRECT_ACTIVATION_FAIL_NO_SCORE_STOP",
+  "performance_opened": false,
+  "elapsed_seconds": 188.4898189000087
+}

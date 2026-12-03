@@ -1,0 +1,42 @@
+{
+  "status": "REJECT_NAIVE_SIZE_FIRST_ORDER",
+  "category": "symbolic_count_from_registered_grammar_not_corpus_measurement",
+  "formula": "2 * (5 char offsets + 3 word slots + D_word)^2 * (5 char offsets + D_char)",
+  "assumptions": [
+    "True guard, one write, one-component source/query keys, leaf value, all/latest mode",
+    "AST node count precedes every tie-breaker",
+    "No semantic equivalence pruning in registered v0",
+    "Field, Mask and Latest require more nodes than this nine-node family"
+  ],
+  "cases": [
+    {
+      "train_word_literals": 0,
+      "train_character_literals": 0,
+      "raw_leaf_choices": 8,
+      "value_leaf_choices": 5,
+      "nine_node_complete_programs": 640,
+      "proposal_budget": 10000,
+      "budget_exhausted_before_larger_ast": false
+    },
+    {
+      "train_word_literals": 16,
+      "train_character_literals": 16,
+      "raw_leaf_choices": 24,
+      "value_leaf_choices": 21,
+      "nine_node_complete_programs": 24192,
+      "proposal_budget": 10000,
+      "budget_exhausted_before_larger_ast": true
+    },
+    {
+      "train_word_literals": 256,
+      "train_character_literals": 256,
+      "raw_leaf_choices": 264,
+      "value_leaf_choices": 261,
+      "nine_node_complete_programs": 36381312,
+      "proposal_budget": 10000,
+      "budget_exhausted_before_larger_ast": true
+    }
+  ],
+  "conclusion": "At 16 or more word and character literals, the 10000-program cap can be filled before any required field/mask or read-derived write program is emitted.",
+  "limitation": "Conditional grammar arithmetic; not observed natural-data performance, not an impossibility theorem for other candidate generators."
+}

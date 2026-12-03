@@ -1,0 +1,220 @@
+{
+  "experiment": "GLIM3_683_GTQIM_LOCAL_V1",
+  "verdict": "KILL_GTQIM_SCREEN_GATE_FAIL",
+  "configuration": {
+    "output": ".\\GLIM3_683_GTQIM_FULL_PLATE_PROBE.json",
+    "arms": "TF,TRUE,SHUFFLE",
+    "train_chars": 100000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1,
+    "hidden": 480,
+    "layers": 7,
+    "heads": 12,
+    "basis": 8,
+    "tf_ff": 1280,
+    "gtqim_ff": 1152,
+    "lr": 0.0003,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 683101,
+    "checkpoint_blocks": true,
+    "allow_cpu": false,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "TRUE",
+      "SHUFFLE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "4c8f0083d9171c19c821c0efaa309268e84cc9f7c473cedac39626b80becc3d2",
+    "eval_starts_sha256": "61d31e840109b9a9a0097474bdd08895734b2a58d37547f4022cf9be3140a58c",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "5c5133ce5f3cce95a83ea3685cc4384afa0ab5f36a8d2b2dcb0bfb5ce6151ae2"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 20294400,
+      "TRUE": 20267541,
+      "SHUFFLE": 20267541
+    },
+    "role_step0_max_abs_error": 0.0,
+    "future_perturbation_prefix_max_abs_error": 5.811452865600586e-06
+  },
+  "arms": {
+    "TF": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.004079818725586,
+          "window_bpc": [
+            10.842166900634766,
+            10.956066131591797,
+            11.148494720458984,
+            11.069591522216797
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 9.201750755310059,
+          "window_bpc": [
+            9.242681503295898,
+            9.14724349975586,
+            9.194620132446289,
+            9.222457885742188
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 9.201750755310059,
+      "role_gate_max_abs_by_layer": [],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.2772328999999445
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.973772048950195,
+          "window_bpc": [
+            10.973040580749512,
+            10.987197875976562,
+            10.916314125061035,
+            11.018533706665039
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.960465431213379,
+          "window_bpc": [
+            10.963149070739746,
+            11.033415794372559,
+            10.90903091430664,
+            10.936267852783203
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.960465431213379,
+      "role_gate_max_abs_by_layer": [
+        0.0002999988791998476,
+        0.0002999979187734425,
+        0.0002999952994287014,
+        0.00029999439720995724,
+        0.0002999701537191868,
+        0.00029998249374330044,
+        0.0002999760617967695
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.46029009998892434
+    },
+    "SHUFFLE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.973772048950195,
+          "window_bpc": [
+            10.973040580749512,
+            10.987197875976562,
+            10.916314125061035,
+            11.018533706665039
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.960524559020996,
+          "window_bpc": [
+            10.96323013305664,
+            11.036813735961914,
+            10.907955169677734,
+            10.934101104736328
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.960524559020996,
+      "role_gate_max_abs_by_layer": [
+        0.0002999978023581207,
+        0.00029998808167874813,
+        0.000299994891975075,
+        0.0002999883145093918,
+        0.00029999393154866993,
+        0.0002999844728037715,
+        0.00029997367528267205
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.18267229999764822
+    }
+  },
+  "final_bpc": {
+    "TF": 9.201750755310059,
+    "TRUE": 10.960465431213379,
+    "SHUFFLE": 10.960524559020996
+  },
+  "gains": {
+    "TF_minus_TRUE": -1.7587146759033203,
+    "SHUFFLE_minus_TRUE": 5.91278076171875e-05
+  },
+  "gates": {
+    "finite": true,
+    "role_step0_exact": true,
+    "future_perturbation_causal": true,
+    "role_parameters_equal": true,
+    "true_role_path_used": true,
+    "tf_gap_ge_0_15": false,
+    "shuffle_ownership_ge_0_03": false
+  },
+  "claim_boundary": "Scratch local GTQIM mechanism test; only registered gates permit scale promotion."
+}

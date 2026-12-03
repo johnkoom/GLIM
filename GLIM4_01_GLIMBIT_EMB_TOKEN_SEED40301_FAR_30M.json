@@ -1,0 +1,203 @@
+{
+  "schema": "GLIM4_01_GLIMBIT_EMB_RESIDUAL_SCALING_V1",
+  "smoke": false,
+  "bpc": 3.657144883099634,
+  "verdict": "PASS_GLIMBIT_EMB_RUN",
+  "configuration": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "seed": 40301,
+    "arm": "token",
+    "context_characters": 64,
+    "markers": [
+      100000,
+      400000,
+      1000000,
+      2000000,
+      4000000,
+      10000000,
+      30000000
+    ],
+    "validation_chars": 200000,
+    "sample_positions": 1024,
+    "sample_rule": "unique linspace positions from 1 through validation_chars-1",
+    "tokens_per_step": 4096,
+    "width": 256,
+    "layers": 6,
+    "heads": 8,
+    "expansion": 1024,
+    "peak_lr": 0.0003,
+    "warmup_targets": 100000,
+    "lr_floor_ratio": 0.1,
+    "weight_decay": 0.1,
+    "bit_dim": 71,
+    "input_mode": "tied_legal_embedding_plus_frozen_glim_v2_bit_residual",
+    "single_continuous_corpus_pass": true,
+    "external_pretrained_model_weight_embedding_teacher": false,
+    "smoke": false
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_total_bytes": 8589410304,
+    "torch": "2.5.1+cu121",
+    "bf16": true,
+    "peak_allocated_bytes": 913204224,
+    "peak_reserved_bytes": 1149239296
+  },
+  "model": {
+    "architecture": "causal pre-LN Transformer, tied legal embedding + frozen GLIM v2 bit residual via bit_proj",
+    "parameter_count": 7623168,
+    "parameter_bytes_fp32": 30492672,
+    "checkpoint_bytes": 45142392,
+    "checkpoint_sha256": "3af635ac76298534af0ccfad11c687fbb6d4b266220c7e96de37541c5957edda"
+  },
+  "scale": [
+    {
+      "train_prefix_chars": 100000,
+      "target_exposures_cumulative": 99999,
+      "target_exposures_stage": 99999,
+      "optimizer_steps_cumulative": 26,
+      "sampled_validation_bpc": 9.641855465953435,
+      "train_stage_seconds": 0.8913945999956923,
+      "sample_eval_seconds": 0.06356389999564271,
+      "stage_targets_per_second": 112182.64055052976,
+      "learning_rate_end": 0.000299997
+    },
+    {
+      "train_prefix_chars": 400000,
+      "target_exposures_cumulative": 399999,
+      "target_exposures_stage": 300000,
+      "optimizer_steps_cumulative": 101,
+      "sampled_validation_bpc": 6.046505903386102,
+      "train_stage_seconds": 1.5270222999970429,
+      "sample_eval_seconds": 0.04800219999742694,
+      "stage_targets_per_second": 196460.78515066934,
+      "learning_rate_end": 0.00029993293980281775
+    },
+    {
+      "train_prefix_chars": 1000000,
+      "target_exposures_cumulative": 999999,
+      "target_exposures_stage": 600000,
+      "optimizer_steps_cumulative": 248,
+      "sampled_validation_bpc": 5.2601532613077735,
+      "train_stage_seconds": 3.017318099999102,
+      "sample_eval_seconds": 0.046603999988292344,
+      "stage_targets_per_second": 198852.08655997476,
+      "learning_rate_end": 0.000299396855220085
+    },
+    {
+      "train_prefix_chars": 2000000,
+      "target_exposures_cumulative": 1999999,
+      "target_exposures_stage": 1000000,
+      "optimizer_steps_cumulative": 493,
+      "sampled_validation_bpc": 4.972954128545937,
+      "train_stage_seconds": 5.027183300000615,
+      "sample_eval_seconds": 0.04710279998835176,
+      "stage_targets_per_second": 198918.54748958081,
+      "learning_rate_end": 0.00029731882539354255
+    },
+    {
+      "train_prefix_chars": 4000000,
+      "target_exposures_cumulative": 3999999,
+      "target_exposures_stage": 2000000,
+      "optimizer_steps_cumulative": 982,
+      "sampled_validation_bpc": 4.32866383882861,
+      "train_stage_seconds": 10.143504399995436,
+      "sample_eval_seconds": 0.04759119999653194,
+      "stage_targets_per_second": 197170.51633564627,
+      "learning_rate_end": 0.0002888235306172355
+    },
+    {
+      "train_prefix_chars": 10000000,
+      "target_exposures_cumulative": 9999999,
+      "target_exposures_stage": 6000000,
+      "optimizer_steps_cumulative": 2447,
+      "sampled_validation_bpc": 3.9617465375118557,
+      "train_stage_seconds": 30.75700460000371,
+      "sample_eval_seconds": 0.047013700008392334,
+      "stage_targets_per_second": 195077.51414776183,
+      "learning_rate_end": 0.00023331728505012554
+    },
+    {
+      "train_prefix_chars": 30000000,
+      "target_exposures_cumulative": 29999999,
+      "target_exposures_stage": 20000000,
+      "optimizer_steps_cumulative": 7330,
+      "sampled_validation_bpc": 3.657144883099634,
+      "train_stage_seconds": 103.58075399999507,
+      "sample_eval_seconds": 0.04669980000471696,
+      "stage_targets_per_second": 193086.06307307776,
+      "learning_rate_end": 2.9999999999999997e-05
+    }
+  ],
+  "slopes": {
+    "by_marker": {
+      "100000": 9.641855465953435,
+      "400000": 6.046505903386102,
+      "1000000": 5.2601532613077735,
+      "2000000": 4.972954128545937,
+      "4000000": 4.32866383882861,
+      "10000000": 3.9617465375118557,
+      "30000000": 3.657144883099634
+    },
+    "drop_1_to_10": 1.2984067237959178,
+    "beat_t64_1_to_10": false,
+    "drop_10_to_30": 0.30460165441222165,
+    "beat_t64_10_to_30": false
+  },
+  "t64_sheet": {
+    "1000000": 5.2907,
+    "10000000": 3.9898,
+    "30000000": 3.6492
+  },
+  "final_validation": {
+    "sampled_bpc": 3.657144883099634,
+    "full_bpc": null,
+    "full_scored_characters": null,
+    "full_eval_seconds": null,
+    "strict_loaded_sampled_bpc": 3.657144883099634,
+    "strict_load_error": 0.0
+  },
+  "timing": {
+    "load_seconds": 2.9495941999921342,
+    "training_seconds": 155.2935773000063,
+    "targets_per_second_overall": 193182.48392233273
+  },
+  "alphabet_audit": {
+    "source_vocab": 1817,
+    "legal_vocab": 11185,
+    "hangul_in_cache": 1804,
+    "specials": 13,
+    "mapping_sha256": "af461b83984cff6bebd903fe4c43575aa22057188200b91d97c7e5ffe6a2ca9c"
+  },
+  "bit_audit": {
+    "bit_dim": 71,
+    "hangul_bits": 58,
+    "special_bits": 13,
+    "codebook_sha256": "7acb2423790453c36287e97d993e210701e228229bc814429a7ed2f7a6d08f55",
+    "roundtrip_failures": 0
+  },
+  "arm_audit": {
+    "frequency_binned": false,
+    "moved_rate": 1.0,
+    "codebook_sha256": "3ee3c1bfb640979f2353db4052c45bf0db4dae220dcc7cf576c373a565a443f9",
+    "arm": "token"
+  },
+  "provenance": {
+    "code_sha256": "5d79f5f2b4c83b60d81f4951aca6c30cb4d0537aa10fdc0ff5f4b2b2421e0a1c",
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "train_prefix_sha256": "4c57e5ba5d31de47cd46d87071340380ac1ad7580351e5d7907dccfdd01ffc8a",
+    "validation_sha256": "e1e3422f56421b316be97fcbeea0022396c81c7b2b3ae15082287fe00b101672",
+    "sample_positions_sha256": "a3fea9d77c23834a0676cf19434592fead384f73da4d6dabe883f790f2b88d68"
+  },
+  "gates": {
+    "finite_scale_bpc": true,
+    "strict_checkpoint_load": true,
+    "same_legal_output_vocab_as_glim4_01": true,
+    "single_corpus_pass": true,
+    "no_external_model": true,
+    "tied_legal_embedding": true,
+    "frozen_glim_bit_codebook": true,
+    "bit_residual_on_embedding": true
+  },
+  "claim_boundary": "hyp96 emb+GLIM-bit residual vs locked T64 slopes. Absolute BPC win not required. Ownership needs TRUE < SHUFFLE and TOKEN."
+}

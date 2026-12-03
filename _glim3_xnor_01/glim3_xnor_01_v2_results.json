@@ -1,0 +1,205 @@
+{
+  "code_version": "GLIM3_XNOR_01_PACKED_CORE_V2_NUMBA_FUSED",
+  "verdict": "GLIM3_XNOR_01_EQUIVALENCE_PASS",
+  "performance_opened": true,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "stop_reason": "completed",
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "checkpoint_complete": true,
+    "data_m": 100,
+    "vocabulary": 2561,
+    "word_bits": 6,
+    "fraction_bits": 3,
+    "weight_bits": 1,
+    "long_horizon": 256,
+    "benchmark_order": "packed_first",
+    "device": "CPU actual packed direct probe",
+    "external_model_or_embedding": false,
+    "candidate_set": false,
+    "body_or_checkpoint_changed": false
+  },
+  "asset_hashes": {
+    "code": "5bcb1b8f3fd4dcc4f00636567010a5756a57d66c3b4628e756c4f4ac6bcee7ad",
+    "card": "b422e8180bd9c9e6a1a995f056122ac470217d4a29d3bf7eb321c718d8d1aef4",
+    "source": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "v2_card": "b75ede52f308f1c3ec7a66298754337f6a06d174bd6638938300fdd1e08098d4"
+  },
+  "shape_sweep": {
+    "module_count": 41,
+    "unique_shapes": [
+      [
+        58,
+        512,
+        true
+      ],
+      [
+        512,
+        512,
+        true
+      ],
+      [
+        512,
+        1,
+        true
+      ],
+      [
+        512,
+        2048,
+        true
+      ],
+      [
+        2048,
+        512,
+        true
+      ],
+      [
+        512,
+        256,
+        true
+      ]
+    ],
+    "tested_output_values": 30728,
+    "mismatches": 0,
+    "max_abs_error": 0.0,
+    "includes_non_multiple_64_width_58": true
+  },
+  "backward_optimizer": {
+    "output": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "loss_reference": 0.7249687910079956,
+    "loss_candidate": 0.7249687910079956,
+    "loss_abs_error": 0.0,
+    "gradients": {
+      "input": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "weight": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "bias": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "parameters_after_adamw": {
+      "weight": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "bias": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "packed_forward_with_reference_ste_surrogate": true,
+    "packed_backward_claimed": false,
+    "training_acceleration_claimed": false
+  },
+  "trajectory": {
+    "steps": 256,
+    "patched_modules": 41,
+    "states": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "cache_a": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "cache_b": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "final_logits": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "argmax_reference": 1684,
+    "argmax_packed": 1684,
+    "argmax_equal": true,
+    "reference_seconds": 19.55803139996715,
+    "packed_seconds": 4.4765239000553265,
+    "speed_ratio_reference_over_packed": 4.369021999352093
+  },
+  "packed_execution": {
+    "calls": 9738,
+    "xnor_words": 529837488,
+    "logical_xnor_bits": 33857528832,
+    "popcount_words": 529837488,
+    "weight_pack_calls": 42,
+    "input_pack_calls": 9738
+  },
+  "gates": {
+    "strict_checkpoint_and_frame_table": true,
+    "actual_packed_xnor_popcount": true,
+    "all_module_shapes_bit_exact": true,
+    "long_states_bit_exact": true,
+    "long_cache_a_bit_exact": true,
+    "long_cache_b_bit_exact": true,
+    "final_logits_bit_exact": true,
+    "final_argmax_exact": true,
+    "loss_exact": true,
+    "gradient_exact": true,
+    "optimizer_update_exact": true
+  },
+  "elapsed_seconds": 28.4354015000863,
+  "claim_boundary": "Bit-exact fused CPU inference values and measured CPU speed only; no semantic/BPC improvement, GPU speedup, packed backward, or training acceleration is claimed.",
+  "kernel": {
+    "name": "Numba fused six-plane XNOR-popcount Q3 kernel",
+    "compiled": true,
+    "fastmath": false,
+    "math_changed": false,
+    "output_and_accumulator_fused": true
+  },
+  "v1_v2_counterbalanced": {
+    "steps": 256,
+    "token_selection": {
+      "offset": 17,
+      "stride": 53,
+      "exploratory_trace_reused": false
+    },
+    "patched_modules": 41,
+    "rounds": [
+      {
+        "order": [
+          "v1",
+          "v2"
+        ],
+        "v1_seconds": 13.559165799990296,
+        "v2_seconds": 3.9782997999573126,
+        "speed_ratio_v1_over_v2": 3.4082815478450836
+      },
+      {
+        "order": [
+          "v2",
+          "v1"
+        ],
+        "v1_seconds": 13.672261200030334,
+        "v2_seconds": 3.9952531999442726,
+        "speed_ratio_v1_over_v2": 3.4221263373798285
+      }
+    ],
+    "minimum_speed_ratio_v1_over_v2": 3.4082815478450836,
+    "both_orders_improved": true
+  }
+}

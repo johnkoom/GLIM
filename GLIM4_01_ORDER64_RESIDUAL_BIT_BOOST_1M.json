@@ -1,0 +1,123 @@
+{
+  "schema": "GLIM4_01_ORDER64_RESIDUAL_BIT_BOOST_DIAGNOSTIC_V1",
+  "verdict": "PASS_RESIDUAL_BIT_BOOST_TO_BOOLEAN_IMPLEMENTATION",
+  "configuration": {
+    "base_train_chars": 500000,
+    "residual_train_chars": 500000,
+    "calibration_chars": 12500,
+    "test_chars": 12500,
+    "base_table_bits": 23,
+    "train_examples": 200000,
+    "features": 128,
+    "maximum_node_models": 64,
+    "weights": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_weight": 1.0,
+      "calibration_bpc_by_weight": {
+        "0.0": 5.911740848376972,
+        "0.125": 5.858923074971659,
+        "0.25": 5.8182046075196405,
+        "0.5": 5.759775736864973,
+        "0.75": 5.726997606491876,
+        "1.0": 5.722292235814908
+      },
+      "test_bpc_by_weight": {
+        "0.0": 5.116617553537828,
+        "0.125": 5.076025575781955,
+        "0.25": 5.045095541952643,
+        "0.5": 5.003203852248471,
+        "0.75": 4.9840634178787555,
+        "1.0": 4.989931476058093
+      },
+      "base_choice_bpc": 5.116617553537828,
+      "combined_choice_bpc": 4.989931476058093,
+      "gain_over_base_bpc": 0.12668607747973493,
+      "node_models": 51,
+      "calibration_coverage": 0.5823309085280917,
+      "test_coverage": 0.5874018668479941,
+      "selected_feature_count": 128,
+      "selected_far_feature_count": 19,
+      "finite": true,
+      "elapsed_seconds": 23.67772470001364
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_weight": 1.0,
+      "calibration_bpc_by_weight": {
+        "0.0": 6.102499229226276,
+        "0.125": 6.047877551783921,
+        "0.25": 6.005499249704397,
+        "0.5": 5.944747347108468,
+        "0.75": 5.910568687459999,
+        "1.0": 5.9062736341651485
+      },
+      "test_bpc_by_weight": {
+        "0.0": 5.240749393025031,
+        "0.125": 5.191451249468827,
+        "0.25": 5.157652051233443,
+        "0.5": 5.114561490165006,
+        "0.75": 5.097373127913542,
+        "1.0": 5.110019505477827
+      },
+      "base_choice_bpc": 5.240749393025031,
+      "combined_choice_bpc": 5.110019505477827,
+      "gain_over_base_bpc": 0.13072988754720427,
+      "node_models": 49,
+      "calibration_coverage": 0.5482402254824023,
+      "test_coverage": 0.5486704425458385,
+      "selected_feature_count": 128,
+      "selected_far_feature_count": 9,
+      "finite": true,
+      "elapsed_seconds": 18.74582709997776
+    }
+  },
+  "shuffle_minus_true_bpc": 0.12008802941973418,
+  "gates": {
+    "true_gain_ge_0_01": true,
+    "true_weight_positive": true,
+    "shuffle_worse_than_true": true,
+    "all_finite": true
+  },
+  "claim_boundary": "sklearn diagnostic only; no final GLIM model or 4-02 promotion",
+  "provenance": {
+    "code_sha256": "dd2a2acc6f787fc9fd302aa495173a9a20ffef02a889c8783c9450a92857cd76",
+    "design_sha256": "4e814c72c944dff88247cfc00f491902f1d4c91386294884ec8c8ff9d1b6c665",
+    "sealed_sha256": "aa327a14d3356239f155c1510b7e10d6c8254a2271fbc3db23407bd374172257",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "base_train_sha256": "0c7c4cfebaf00dc91a2e52ff4693ebbb3ba6c601d50a2d5f697e6cfaefb62611",
+    "residual_train_sha256": "6a2104c3ccae87ed3b96d2bd6ab1cfaad58aca602ac18b79d0951d2f559fada7",
+    "calibration_sha256": "150d393d12a924acc00b783eb6052f658538c8d5fd77dc5ae06a58e7ce9e2173",
+    "test_sha256": "ff307af1e0693b87b60f79378d066e0aa9c58784970ce1e19a0c3143e6d264a7",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0c3b08874fe7c12057ba4241603e45883d6e55ff440b433a211d83c9208c56fb",
+      "lengths_sha256": "11a398f842e02429ed1759e300302b20c18659b6e9dfd211e69c3acaeef5a2e9"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 43.66115269999136
+}

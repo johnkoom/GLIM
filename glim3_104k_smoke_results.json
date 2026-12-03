@@ -1,0 +1,793 @@
+{
+  "code_version": "GLIM3_104K_NATIVE_MLP_TEACHER_DISTILL_V1",
+  "status": "SMOKE",
+  "experiment_card": {
+    "question": "Can a GLIM1-style float structural MLP teach a one-bit-weight, six-bit fixed-word GLIM MLP a useful nonlinear 58-bit frame mapping?",
+    "invariant": "Frozen GLIM3 101 100M body/output, exact 58-bit frame addresses, 4/16 relation lanes, final role assembly, data/eval windows and seeds.",
+    "branch": "Residual 58->256->512 float teacher distilled into a matched BitSliceLinear 58->256->512 student.",
+    "control": "Identical CE-only and frame-row-deranged distillation students.",
+    "metrics": "BPC, accuracy, semantic continuation, prefix/order dependence, greedy repetition, frame-code collisions and exact output address.",
+    "claim_boundary": "A pass is teacher-credit evidence only; it is not general semantic understanding or actual packed recurrent-core execution."
+  },
+  "config": {
+    "teacher_steps": 2,
+    "student_steps": 2,
+    "batch_size": 2,
+    "train_seq": 16,
+    "train_chars": 100000,
+    "validation_windows": 4,
+    "validation_pool": 256,
+    "dependency_windows": 4,
+    "generation_prompts": 2,
+    "generation_tokens": 8,
+    "teacher_lr": 0.0008,
+    "student_lr": 0.0008
+  },
+  "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+  "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+  "device": "cuda",
+  "anchor": {
+    "official_validation": {
+      "context_mode": "full",
+      "windows": 50000,
+      "tokens": 12800000,
+      "glim_ce": 2.4839412800598146,
+      "glim_bpc": 3.5835697666016784,
+      "glim_ppl": 11.988421153095148,
+      "glim_accuracy": 0.4678996875,
+      "probe_ce": 2.429702714385986,
+      "probe_bpc": 3.505320056879116,
+      "probe_ppl": 11.355505749659878,
+      "probe_accuracy": 0.475648671875,
+      "glim_probe_agreement": 0.85193703125,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "state_positive_rate": 0.4745890118408203,
+      "state_flip_rate": 0.969550868872549,
+      "state_sign_flip_rate": 0.4494409050245098,
+      "state_identity_change_rate": 0.9684728607177734,
+      "slot_bit_accuracy": {
+        "cho_length": 0.859575609375,
+        "cho_payload": 0.90497802734375,
+        "jung_length": 0.84517037109375,
+        "jung_payload": 0.8794903828125,
+        "jong_length": 0.9086641875,
+        "jong_payload": 0.9231201736111111
+      },
+      "layer_write_rates": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "layer_memory_positive_rates": [
+        0.8300380082702636,
+        0.3762991160583496,
+        0.5698148626708984,
+        0.6192496360778809,
+        0.5196816896057129,
+        0.5261802046203613
+      ],
+      "layer_read_rates": [
+        0.32672249292373656,
+        0.5903649035644531,
+        0.44817680961608886,
+        0.5056387412643433,
+        0.4294356313228607,
+        0.3978479648399353
+      ],
+      "layer_bit_flip_rates": [
+        0.24753931732177734,
+        0.13619949035644532,
+        0.1377016731262207,
+        0.13191713745117187,
+        0.13835120315551758,
+        0.21919902877807618
+      ],
+      "layer_evidence_consensus": [
+        2.2935713790893555,
+        1.091829441871643,
+        2.214873960876465,
+        1.7342529681777954,
+        2.293833117828369,
+        2.350757658157349
+      ],
+      "layer_evidence_density": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "output_valid_rate": 1.0
+    },
+    "official_semantic": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747043609619,
+      "true_preferred_rate": 0.578125
+    }
+  },
+  "base": {
+    "validation": {
+      "context_mode": "full",
+      "windows": 4,
+      "tokens": 1024,
+      "glim_ce": 2.4265058040618896,
+      "glim_bpc": 3.5007078902083753,
+      "glim_ppl": 11.319261182278277,
+      "glim_accuracy": 0.4833984375,
+      "probe_ce": 2.365164041519165,
+      "probe_bpc": 3.412210433588598,
+      "probe_ppl": 10.645785025029037,
+      "probe_accuracy": 0.4853515625,
+      "glim_probe_agreement": 0.8525390625,
+      "frame_bit_accuracy": 0.900811557112069,
+      "state_positive_rate": 0.4761810302734375,
+      "state_flip_rate": 0.9697208180147059,
+      "state_sign_flip_rate": 0.4457012101715686,
+      "state_identity_change_rate": 0.9691944122314453,
+      "slot_bit_accuracy": {
+        "cho_length": 0.8625,
+        "cho_payload": 0.90771484375,
+        "jung_length": 0.84765625,
+        "jung_payload": 0.8857421875,
+        "jong_length": 0.9103515625,
+        "jong_payload": 0.9228515625
+      },
+      "layer_write_rates": [
+        0.2923240661621094,
+        0.11513982713222504,
+        0.13113975524902344,
+        0.1951424777507782,
+        0.2666476368904114,
+        0.11776433885097504
+      ],
+      "layer_memory_positive_rates": [
+        0.8298549652099609,
+        0.3955078125,
+        0.5690422058105469,
+        0.6197891235351562,
+        0.5021610260009766,
+        0.5216464996337891
+      ],
+      "layer_read_rates": [
+        0.32530897855758667,
+        0.5920019149780273,
+        0.44866320490837097,
+        0.5043464303016663,
+        0.42877063155174255,
+        0.3899638056755066
+      ],
+      "layer_bit_flip_rates": [
+        0.24691009521484375,
+        0.13563919067382812,
+        0.13749122619628906,
+        0.13236236572265625,
+        0.1401214599609375,
+        0.2182331085205078
+      ],
+      "layer_evidence_consensus": [
+        2.3001484870910645,
+        1.0602201223373413,
+        2.2294323444366455,
+        1.7382194995880127,
+        2.323824882507324,
+        2.4444403648376465
+      ],
+      "layer_evidence_density": [
+        0.2923240661621094,
+        0.11513982713222504,
+        0.13113975524902344,
+        0.1951424777507782,
+        0.2666476368904114,
+        0.11776433885097504
+      ],
+      "output_valid_rate": 1.0,
+      "bpc": 3.5007078902083753,
+      "accuracy": 0.4833984375
+    },
+    "semantic_continuation": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747341632843,
+      "true_preferred_rate": 0.578125
+    },
+    "prefix_dependency": {
+      "full_bpc": 3.788137679081163,
+      "swapped_bpc": 3.882534828556138,
+      "prefix_dependency_bpc": 0.09439714947497495,
+      "final_state_hamming": 0.0556640625
+    },
+    "order_dependency": {
+      "full_bpc": 4.084187926345798,
+      "reversed_bpc": 4.102022871205573,
+      "order_dependency_bpc": 0.017834944859774982,
+      "final_state_hamming": 0.06591796875
+    },
+    "generation": {
+      "continuations": {
+        "봄비가 내리는 저녁": " 한 마리가 되",
+        "오늘 아침에 일어나니": " 그 사람들이 "
+      },
+      "repeat4": 0.0,
+      "cycle": 0.0,
+      "unique": 0.75
+    },
+    "address": {
+      "active_rows": 2560,
+      "unique_input_words": 2560,
+      "input_word_collisions": 0,
+      "fixed_word_grid": true,
+      "exact_output_frame_addresses": true
+    }
+  },
+  "teacher": {
+    "validation": {
+      "context_mode": "full",
+      "windows": 4,
+      "tokens": 1024,
+      "glim_ce": 2.4265058040618896,
+      "glim_bpc": 3.5007078902083753,
+      "glim_ppl": 11.319261182278277,
+      "glim_accuracy": 0.4833984375,
+      "probe_ce": 2.365164041519165,
+      "probe_bpc": 3.412210433588598,
+      "probe_ppl": 10.645785025029037,
+      "probe_accuracy": 0.4853515625,
+      "glim_probe_agreement": 0.8525390625,
+      "frame_bit_accuracy": 0.900811557112069,
+      "state_positive_rate": 0.4761810302734375,
+      "state_flip_rate": 0.9697208180147059,
+      "state_sign_flip_rate": 0.4457012101715686,
+      "state_identity_change_rate": 0.9691944122314453,
+      "slot_bit_accuracy": {
+        "cho_length": 0.8625,
+        "cho_payload": 0.90771484375,
+        "jung_length": 0.84765625,
+        "jung_payload": 0.8857421875,
+        "jong_length": 0.9103515625,
+        "jong_payload": 0.9228515625
+      },
+      "layer_write_rates": [
+        0.2923240661621094,
+        0.11513982713222504,
+        0.13113975524902344,
+        0.1951424777507782,
+        0.2666476368904114,
+        0.11776433885097504
+      ],
+      "layer_memory_positive_rates": [
+        0.8298549652099609,
+        0.3955078125,
+        0.5690422058105469,
+        0.6197891235351562,
+        0.5021610260009766,
+        0.5216464996337891
+      ],
+      "layer_read_rates": [
+        0.32530897855758667,
+        0.5920019149780273,
+        0.44866320490837097,
+        0.5043464303016663,
+        0.42877063155174255,
+        0.3899638056755066
+      ],
+      "layer_bit_flip_rates": [
+        0.24691009521484375,
+        0.13563919067382812,
+        0.13749122619628906,
+        0.13236236572265625,
+        0.1401214599609375,
+        0.2182331085205078
+      ],
+      "layer_evidence_consensus": [
+        2.3001484870910645,
+        1.0602201223373413,
+        2.2294323444366455,
+        1.7382194995880127,
+        2.323824882507324,
+        2.4444403648376465
+      ],
+      "layer_evidence_density": [
+        0.2923240661621094,
+        0.11513982713222504,
+        0.13113975524902344,
+        0.1951424777507782,
+        0.2666476368904114,
+        0.11776433885097504
+      ],
+      "output_valid_rate": 1.0,
+      "bpc": 3.5007078902083753,
+      "accuracy": 0.4833984375
+    },
+    "semantic_continuation": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747341632843,
+      "true_preferred_rate": 0.578125
+    },
+    "prefix_dependency": {
+      "full_bpc": 3.788137679081163,
+      "swapped_bpc": 3.882534828556138,
+      "prefix_dependency_bpc": 0.09439714947497495,
+      "final_state_hamming": 0.0556640625
+    },
+    "order_dependency": {
+      "full_bpc": 4.084187926345798,
+      "reversed_bpc": 4.102022871205573,
+      "order_dependency_bpc": 0.017834944859774982,
+      "final_state_hamming": 0.06591796875
+    },
+    "generation": {
+      "continuations": {
+        "봄비가 내리는 저녁": " 한 마리가 되",
+        "오늘 아침에 일어나니": " 그 사람들이 "
+      },
+      "repeat4": 0.0,
+      "cycle": 0.0,
+      "unique": 0.75
+    },
+    "address": {
+      "active_rows": 2560,
+      "unique_input_words": 2560,
+      "input_word_collisions": 0,
+      "fixed_word_grid": true,
+      "exact_output_frame_addresses": true
+    },
+    "training": {
+      "history": [
+        {
+          "step": 1,
+          "ce": 3.7516818046569824,
+          "distill": 0.0,
+          "loss": 3.7516818046569824,
+          "grad": 0.20001690089702606
+        },
+        {
+          "step": 2,
+          "ce": 3.380495071411133,
+          "distill": 0.0,
+          "loss": 3.380495071411133,
+          "grad": 0.17231859266757965
+        }
+      ],
+      "elapsed_seconds": 0.4994678497314453
+    }
+  },
+  "students": {
+    "ce_only": {
+      "validation": {
+        "context_mode": "full",
+        "windows": 4,
+        "tokens": 1024,
+        "glim_ce": 2.424663543701172,
+        "glim_bpc": 3.4980500703219413,
+        "glim_ppl": 11.298427352651164,
+        "glim_accuracy": 0.4814453125,
+        "probe_ce": 2.363851547241211,
+        "probe_bpc": 3.4103169046025985,
+        "probe_ppl": 10.631821658523165,
+        "probe_accuracy": 0.4970703125,
+        "glim_probe_agreement": 0.8310546875,
+        "frame_bit_accuracy": 0.9017039331896551,
+        "state_positive_rate": 0.4760704040527344,
+        "state_flip_rate": 0.9694872089460784,
+        "state_sign_flip_rate": 0.4456763174019608,
+        "state_identity_change_rate": 0.9737968444824219,
+        "slot_bit_accuracy": {
+          "cho_length": 0.8654296875,
+          "cho_payload": 0.9080810546875,
+          "jung_length": 0.85009765625,
+          "jung_payload": 0.8876953125,
+          "jong_length": 0.9109375,
+          "jong_payload": 0.9227973090277778
+        },
+        "layer_write_rates": [
+          0.2946992814540863,
+          0.11800957471132278,
+          0.1332443803548813,
+          0.1962563693523407,
+          0.26838821172714233,
+          0.11825317144393921
+        ],
+        "layer_memory_positive_rates": [
+          0.8312721252441406,
+          0.3936901092529297,
+          0.5676021575927734,
+          0.6208705902099609,
+          0.5027256011962891,
+          0.5208644866943359
+        ],
+        "layer_read_rates": [
+          0.3282753825187683,
+          0.5925681591033936,
+          0.4506046175956726,
+          0.5052634477615356,
+          0.428358793258667,
+          0.3897113800048828
+        ],
+        "layer_bit_flip_rates": [
+          0.2532329559326172,
+          0.13509368896484375,
+          0.13678550720214844,
+          0.1329193115234375,
+          0.14052581787109375,
+          0.2198467254638672
+        ],
+        "layer_evidence_consensus": [
+          2.2847495079040527,
+          1.0432579517364502,
+          2.2173264026641846,
+          1.7353767156600952,
+          2.3171138763427734,
+          2.4335885047912598
+        ],
+        "layer_evidence_density": [
+          0.2946992814540863,
+          0.11800957471132278,
+          0.1332443803548813,
+          0.1962563693523407,
+          0.26838821172714233,
+          0.11825317144393921
+        ],
+        "output_valid_rate": 1.0,
+        "bpc": 3.4980500703219413,
+        "accuracy": 0.4814453125
+      },
+      "semantic_continuation": {
+        "true_bpc": 3.964920997619629,
+        "foil_bpc": 4.270266056060791,
+        "margin_bpc": 0.30534517765045166,
+        "true_preferred_rate": 0.59375
+      },
+      "prefix_dependency": {
+        "full_bpc": 3.771722966952213,
+        "swapped_bpc": 3.853195620214848,
+        "prefix_dependency_bpc": 0.08147265326263489,
+        "final_state_hamming": 0.0595703125
+      },
+      "order_dependency": {
+        "full_bpc": 4.085925295084814,
+        "reversed_bpc": 4.1862479348126165,
+        "order_dependency_bpc": 0.10032263972780216,
+        "final_state_hamming": 0.06396484375
+      },
+      "generation": {
+        "continuations": {
+          "봄비가 내리는 저녁": " 한 마리가 되",
+          "오늘 아침에 일어나니": " 그 사람들이 "
+        },
+        "repeat4": 0.0,
+        "cycle": 0.0,
+        "unique": 0.75
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      },
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "ce": 3.724888563156128,
+            "distill": 0.0,
+            "loss": 3.724888563156128,
+            "grad": 0.022926244884729385
+          },
+          {
+            "step": 2,
+            "ce": 3.446183443069458,
+            "distill": 0.0,
+            "loss": 3.446183443069458,
+            "grad": 0.02308572642505169
+          }
+        ],
+        "elapsed_seconds": 0.36416172981262207
+      }
+    },
+    "scrambled": {
+      "validation": {
+        "context_mode": "full",
+        "windows": 4,
+        "tokens": 1024,
+        "glim_ce": 2.427196741104126,
+        "glim_bpc": 3.501704701652776,
+        "glim_ppl": 11.327084781615909,
+        "glim_accuracy": 0.4833984375,
+        "probe_ce": 2.3669424057006836,
+        "probe_bpc": 3.4147760707741694,
+        "probe_ppl": 10.66473395185411,
+        "probe_accuracy": 0.498046875,
+        "glim_probe_agreement": 0.8505859375,
+        "frame_bit_accuracy": 0.9020911907327587,
+        "state_positive_rate": 0.47618865966796875,
+        "state_flip_rate": 0.9701037837009804,
+        "state_sign_flip_rate": 0.4462335324754902,
+        "state_identity_change_rate": 0.9739799499511719,
+        "slot_bit_accuracy": {
+          "cho_length": 0.8630859375,
+          "cho_payload": 0.90850830078125,
+          "jung_length": 0.85107421875,
+          "jung_payload": 0.8880859375,
+          "jong_length": 0.9111328125,
+          "jong_payload": 0.923828125
+        },
+        "layer_write_rates": [
+          0.2948344349861145,
+          0.11794690042734146,
+          0.1332070529460907,
+          0.19642694294452667,
+          0.2684756815433502,
+          0.1180921345949173
+        ],
+        "layer_memory_positive_rates": [
+          0.8314247131347656,
+          0.3938255310058594,
+          0.5674762725830078,
+          0.6192474365234375,
+          0.5032176971435547,
+          0.5211162567138672
+        ],
+        "layer_read_rates": [
+          0.3283011317253113,
+          0.5924026966094971,
+          0.45068639516830444,
+          0.5052047371864319,
+          0.4284783601760864,
+          0.38988667726516724
+        ],
+        "layer_bit_flip_rates": [
+          0.2534351348876953,
+          0.1352405548095703,
+          0.13688278198242188,
+          0.13282203674316406,
+          0.14113235473632812,
+          0.21969985961914062
+        ],
+        "layer_evidence_consensus": [
+          2.2825870513916016,
+          1.0434906482696533,
+          2.2162623405456543,
+          1.7337387800216675,
+          2.3180806636810303,
+          2.4343252182006836
+        ],
+        "layer_evidence_density": [
+          0.2948344349861145,
+          0.11794690042734146,
+          0.1332070529460907,
+          0.19642694294452667,
+          0.2684756815433502,
+          0.1180921345949173
+        ],
+        "output_valid_rate": 1.0,
+        "bpc": 3.501704701652776,
+        "accuracy": 0.4833984375
+      },
+      "semantic_continuation": {
+        "true_bpc": 3.9684853553771973,
+        "foil_bpc": 4.262847900390625,
+        "margin_bpc": 0.2943623661994934,
+        "true_preferred_rate": 0.609375
+      },
+      "prefix_dependency": {
+        "full_bpc": 3.7945643267786044,
+        "swapped_bpc": 3.8663571085200767,
+        "prefix_dependency_bpc": 0.07179278174147256,
+        "final_state_hamming": 0.0556640625
+      },
+      "order_dependency": {
+        "full_bpc": 4.063595755627391,
+        "reversed_bpc": 4.170187850909746,
+        "order_dependency_bpc": 0.10659209528235498,
+        "final_state_hamming": 0.0615234375
+      },
+      "generation": {
+        "continuations": {
+          "봄비가 내리는 저녁": " 한 마리가 되",
+          "오늘 아침에 일어나니": " 그 사람 같은"
+        },
+        "repeat4": 0.0,
+        "cycle": 0.0,
+        "unique": 0.75
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      },
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "ce": 3.724888563156128,
+            "distill": 0.8657970428466797,
+            "loss": 4.157787322998047,
+            "grad": 0.02294655703008175
+          },
+          {
+            "step": 2,
+            "ce": 3.422182083129883,
+            "distill": 0.9258747100830078,
+            "loss": 3.8851194381713867,
+            "grad": 0.02207089588046074
+          }
+        ],
+        "elapsed_seconds": 0.3785984516143799
+      }
+    },
+    "aligned": {
+      "validation": {
+        "context_mode": "full",
+        "windows": 4,
+        "tokens": 1024,
+        "glim_ce": 2.427901268005371,
+        "glim_bpc": 3.502721119119375,
+        "glim_ppl": 11.335067829362982,
+        "glim_accuracy": 0.478515625,
+        "probe_ce": 2.369546413421631,
+        "probe_bpc": 3.4185328597996163,
+        "probe_ppl": 10.692541190826004,
+        "probe_accuracy": 0.4853515625,
+        "glim_probe_agreement": 0.849609375,
+        "frame_bit_accuracy": 0.9006600215517241,
+        "state_positive_rate": 0.4766807556152344,
+        "state_flip_rate": 0.9700367647058824,
+        "state_sign_flip_rate": 0.4463465073529412,
+        "state_identity_change_rate": 0.9745712280273438,
+        "slot_bit_accuracy": {
+          "cho_length": 0.860546875,
+          "cho_payload": 0.90606689453125,
+          "jung_length": 0.848876953125,
+          "jung_payload": 0.8837890625,
+          "jong_length": 0.912109375,
+          "jong_payload": 0.9246961805555556
+        },
+        "layer_write_rates": [
+          0.2945818305015564,
+          0.11776870489120483,
+          0.13302722573280334,
+          0.1961386650800705,
+          0.26824435591697693,
+          0.11822237819433212
+        ],
+        "layer_memory_positive_rates": [
+          0.8311996459960938,
+          0.39304351806640625,
+          0.5672531127929688,
+          0.6199245452880859,
+          0.5030574798583984,
+          0.5209579467773438
+        ],
+        "layer_read_rates": [
+          0.32819515466690063,
+          0.5923140048980713,
+          0.45065516233444214,
+          0.5053455829620361,
+          0.4285440444946289,
+          0.3898380398750305
+        ],
+        "layer_bit_flip_rates": [
+          0.25411415100097656,
+          0.13530731201171875,
+          0.13685035705566406,
+          0.13280677795410156,
+          0.14107322692871094,
+          0.22013092041015625
+        ],
+        "layer_evidence_consensus": [
+          2.2857506275177,
+          1.0437906980514526,
+          2.217512607574463,
+          1.7366445064544678,
+          2.3186557292938232,
+          2.4338583946228027
+        ],
+        "layer_evidence_density": [
+          0.2945818305015564,
+          0.11776870489120483,
+          0.13302722573280334,
+          0.1961386650800705,
+          0.26824435591697693,
+          0.11822237819433212
+        ],
+        "output_valid_rate": 1.0,
+        "bpc": 3.502721119119375,
+        "accuracy": 0.478515625
+      },
+      "semantic_continuation": {
+        "true_bpc": 3.9656941890716553,
+        "foil_bpc": 4.266001224517822,
+        "margin_bpc": 0.3003069758415222,
+        "true_preferred_rate": 0.609375
+      },
+      "prefix_dependency": {
+        "full_bpc": 3.770802859770097,
+        "swapped_bpc": 3.8518410848566527,
+        "prefix_dependency_bpc": 0.08103822508655543,
+        "final_state_hamming": 0.0556640625
+      },
+      "order_dependency": {
+        "full_bpc": 4.080045208251815,
+        "reversed_bpc": 4.173650549602217,
+        "order_dependency_bpc": 0.09360534135040259,
+        "final_state_hamming": 0.0625
+      },
+      "generation": {
+        "continuations": {
+          "봄비가 내리는 저녁": " 한 마리가 되",
+          "오늘 아침에 일어나니": " 그 사람들이 "
+        },
+        "repeat4": 0.0,
+        "cycle": 0.0,
+        "unique": 0.75
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      },
+      "training": {
+        "history": [
+          {
+            "step": 1,
+            "ce": 3.724888563156128,
+            "distill": 0.032779693603515625,
+            "loss": 3.7412784099578857,
+            "grad": 0.023085840046405792
+          },
+          {
+            "step": 2,
+            "ce": 3.423129081726074,
+            "distill": 0.03348541259765625,
+            "loss": 3.4398717880249023,
+            "grad": 0.02212635986506939
+          }
+        ],
+        "elapsed_seconds": 0.37528371810913086
+      }
+    }
+  },
+  "controls": {
+    "frame_derangement_fixed_points": 0,
+    "same_student_initialization": true,
+    "same_training_schedule": true,
+    "frozen_anchor_digest_before": "b78ab0ea5438764e5345138127718b2774274ff63c351f86e8a5f42da4e4c12f",
+    "frozen_anchor_digest_after": "b78ab0ea5438764e5345138127718b2774274ff63c351f86e8a5f42da4e4c12f"
+  },
+  "compute": {
+    "binary_fixed_student": true,
+    "one_bit_forward_weights": true,
+    "six_bit_fixed_words": true,
+    "xnor_eligible": true,
+    "actual_packed_recurrent_core_xnor": 0,
+    "execution_note": "F.linear plus STE simulation; not packed core execution"
+  },
+  "deltas": {
+    "teacher_minus_base_bpc": 0.0,
+    "teacher_minus_base_semantic": 0.0,
+    "aligned_minus_base_bpc": 0.0020132289109997537,
+    "aligned_minus_base_semantic": 0.005932241678237915,
+    "aligned_minus_best_control_bpc": 0.004671048797433741,
+    "aligned_minus_best_control_semantic": -0.005038201808929443,
+    "aligned_minus_base_repeat4": 0.0
+  },
+  "gates": {
+    "teacher_viability": false,
+    "aligned_causality": false,
+    "final_preservation": true,
+    "meaning_gain": false,
+    "passed": false
+  },
+  "verdict": "FLOAT_TEACHER_SIGNAL_FAIL"
+}

@@ -1,0 +1,222 @@
+{
+  "verdict": "GLIM3_455R_QUALITY_FAIL_CLOSE_HORIZON_ROUTING",
+  "code_version": "GLIM3_455R_TIED_BINARY_HORIZON_PERMUTATION_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true,
+    "binary_query_key_address_bits_per_lane": 2,
+    "base_lanes": 16,
+    "horizon_banks": 4,
+    "all_native_writes_preserved_by_permutation": true,
+    "native_ab_memory_preserved": true,
+    "control": "same-coordinate_cross-document_key_address_roll",
+    "query_key_address_projection_tied": true,
+    "main_query_key_address_exact_same": true
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9999929070472717,
+      "relation_sign_flip_fraction": 0.06298828125,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.176900863647461
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.012987583875656
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.699184387922287
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.530523329973221
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9999929070472717,
+      "relation_sign_flip_fraction": 0.0546875,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.167090356349945
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.016513600945473
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.697375014424324
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.527303248643875
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9927384257316589,
+      "relation_sign_flip_fraction": 0.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.15253221988678
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.00037744641304
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.69167597591877
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.538083046674728
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "nonbinary_qk_values": 0,
+    "query_onehot_mismatches": 0,
+    "key_onehot_mismatches": 0,
+    "mass_permutation_mismatches": 0,
+    "weighted_value_permutation_mismatches": 0,
+    "zero_address_standard_memory_mismatches": 0,
+    "query_nonzero_fraction": 0.73974609375,
+    "key_nonzero_fraction": 0.73974609375,
+    "query_bucket_fractions": [
+      0.26025390625,
+      0.33154296875,
+      0.19970703125,
+      0.20849609375
+    ],
+    "key_bucket_fractions": [
+      0.26025390625,
+      0.33154296875,
+      0.19970703125,
+      0.20849609375
+    ],
+    "nonfinite_values": 0,
+    "tested_addresses": 8192
+  },
+  "activation": {
+    "selected_one_fraction": 0.7474899291992188,
+    "nonzero_gate_channel_fraction": 0.25,
+    "mid_q3_state_change_fraction": 0.7474899291992188,
+    "main_control_final_q3_difference_fraction": 0.8402509689331055,
+    "main_anchor_final_q3_difference_fraction": 0.8568506240844727,
+    "main_control_argmax_difference_fraction": 0.420166015625,
+    "main_anchor_argmax_difference_fraction": 0.347412109375
+  },
+  "direct_gate_pass": true,
+  "direct_gate_failures": [],
+  "quality": {
+    "arms": {
+      "main": {
+        "bpc": 6.703770611435175,
+        "accuracy": 0.254638671875
+      },
+      "control": {
+        "bpc": 6.719363680109382,
+        "accuracy": 0.24542236328125
+      },
+      "anchor": {
+        "bpc": 6.66339224204421,
+        "accuracy": 0.25335693359375
+      }
+    },
+    "comparisons": {
+      "anchor": {
+        "mean_bpc_difference": 0.04037836939096451,
+        "bpc_improvement": -0.04037836939096451,
+        "window_net_win_percentage_points": -24.21875,
+        "bootstrap_95_interval": [
+          0.02789587271399796,
+          0.05386543613858521
+        ]
+      },
+      "control": {
+        "mean_bpc_difference": -0.015593068674206734,
+        "bpc_improvement": 0.015593068674206734,
+        "window_net_win_percentage_points": 7.03125,
+        "bootstrap_95_interval": [
+          -0.02962052687071264,
+          -0.0019373146351426872
+        ]
+      }
+    },
+    "quality_gate_pass": false
+  },
+  "elapsed_seconds": 26.691351899993606,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "cc0a40a83e2bfc2a914f2b8a5d81c70e351025ba03ba1f65c3adce53697f7ab0",
+    "card": "0ba08c123030bcd62cd49cd5eafca54b64ca2a88712ad25c7453626db52bcf27"
+  },
+  "claim_boundary": "same-origin tied-binary-horizon-address structural repair; no official 58/66/38, packed-address speed, or quality claim before independent validation"
+}

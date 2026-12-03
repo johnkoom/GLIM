@@ -1,0 +1,324 @@
+{
+  "status": "PASS_BOUNDED_MECHANISM_DIAGNOSIS",
+  "natural_data_opened": false,
+  "gpu_calls": 0,
+  "natural_training_or_scoring_calls": 0,
+  "new_glim_operation_adopted": false,
+  "saved_artifact_audit": {
+    "candidate_variants": 64,
+    "true_better_than_field_removed_same_id": 15,
+    "true_worse_than_field_removed_same_id": 17,
+    "true_better_than_base": 0,
+    "highlighted": [
+      {
+        "arm": "TRUE",
+        "candidate_id": 235,
+        "mode": "latest",
+        "char_excess_bits_B": 253.61309397392324,
+        "eos_excess_bits_B": 3.0,
+        "total_excess_bits_B": 256.61309397392324,
+        "eos_active_reads_B_inferred": 3,
+        "char_active_reads_B_lower_bound": 254,
+        "source_rows_A_B": 27,
+        "derived_rows_A_B": 348,
+        "source_reuses_A_B_lower_bound": 321,
+        "output_write_ref": "[[\"lit\", 1], [\"word\", 2]]",
+        "output_query_ref": "[[\"lit\", 1], [\"word\", 3]]"
+      },
+      {
+        "arm": "TRUE",
+        "candidate_id": 1674,
+        "mode": "all",
+        "char_excess_bits_B": 0.0,
+        "eos_excess_bits_B": 0.0,
+        "total_excess_bits_B": 0.0,
+        "eos_active_reads_B_inferred": 0,
+        "char_active_reads_B_lower_bound": 0,
+        "source_rows_A_B": 14,
+        "derived_rows_A_B": 127,
+        "source_reuses_A_B_lower_bound": 113,
+        "output_write_ref": "[[\"lit\", 1], [\"word\", 1]]",
+        "output_query_ref": "[[\"lit\", 1], [\"char\", -4]]"
+      },
+      {
+        "arm": "TRUE",
+        "candidate_id": 7470,
+        "mode": "all",
+        "char_excess_bits_B": 300.7228106841576,
+        "eos_excess_bits_B": 51.0,
+        "total_excess_bits_B": 351.72281068416487,
+        "eos_active_reads_B_inferred": 51,
+        "char_active_reads_B_lower_bound": 301,
+        "source_rows_A_B": 21462,
+        "derived_rows_A_B": 21448,
+        "source_reuses_A_B_lower_bound": 0,
+        "output_write_ref": "[[\"lit\", 1], [\"field\", [\"char\", 0], \"cho\"]]",
+        "output_query_ref": "[[\"lit\", 1], [\"field\", [\"char\", -8], \"cho\"]]"
+      },
+      {
+        "arm": "TRUE",
+        "candidate_id": 8965,
+        "mode": "latest",
+        "char_excess_bits_B": 7895.588732176788,
+        "eos_excess_bits_B": 78.0,
+        "total_excess_bits_B": 7973.588732176795,
+        "eos_active_reads_B_inferred": 78,
+        "char_active_reads_B_lower_bound": 7896,
+        "source_rows_A_B": 22976,
+        "derived_rows_A_B": 31223,
+        "source_reuses_A_B_lower_bound": 8247,
+        "output_write_ref": "[[\"lit\", 1], [\"char\", -4]]",
+        "output_query_ref": "[[\"lit\", 1], [\"char\", -2]]"
+      }
+    ],
+    "limits": [
+      "Source-reuse bound spans A+B and all destinations; it does not establish same-address duplicate votes in B.",
+      "Aggregate loss does not recover per-character active reads, q(target), or optimal mixture.",
+      "Candidate 1674's zero difference does not by itself prove zero character-query activations.",
+      "Same-ID field effects also change coverage and stored evidence; positive relative margins alone do not establish semantic benefit."
+    ]
+  },
+  "copy_witness": {
+    "status": "PASS_SCOPED_COPY_MULTIPLICITY_WITNESS",
+    "program": {
+      "rules": [
+        "Rule(rid=0, guard=('mask', ('char', 0), 'cho', 1, 0), address=(('lit', 'source'),), value=('char', 0))",
+        "Rule(rid=1, guard=('lit', True), address=(('lit', 'output'),), value=('latest', (('lit', 'source'),)))"
+      ],
+      "query": "(('lit', 'output'),)"
+    },
+    "fixture_scalars": 83,
+    "scalar_execution_steps_engine_plus_reference": 332,
+    "cases": [
+      {
+        "fixture": "copy_0",
+        "text": "가나🙂",
+        "mode": "all",
+        "source_rows": 2,
+        "derived_rows": 2,
+        "actual_read_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 1,
+          "나": 1
+        },
+        "q_na_actual": 0.5,
+        "q_na_origin_reference": 0.5,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "copy_0",
+        "text": "가나🙂",
+        "mode": "latest",
+        "source_rows": 2,
+        "derived_rows": 2,
+        "actual_read_counts": {
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 1,
+          "나": 1
+        },
+        "q_na_actual": 1.0,
+        "q_na_origin_reference": 0.5,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "copy_7",
+        "text": "가🙂🙂🙂🙂🙂🙂🙂나🙂",
+        "mode": "all",
+        "source_rows": 2,
+        "derived_rows": 9,
+        "actual_read_counts": {
+          "가": 8,
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 1,
+          "나": 1
+        },
+        "q_na_actual": 0.1111111111111111,
+        "q_na_origin_reference": 0.5,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "copy_7",
+        "text": "가🙂🙂🙂🙂🙂🙂🙂나🙂",
+        "mode": "latest",
+        "source_rows": 2,
+        "derived_rows": 9,
+        "actual_read_counts": {
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 1,
+          "나": 1
+        },
+        "q_na_actual": 1.0,
+        "q_na_origin_reference": 0.5,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "copy_63",
+        "text": "가🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂나🙂",
+        "mode": "all",
+        "source_rows": 2,
+        "derived_rows": 65,
+        "actual_read_counts": {
+          "가": 64,
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 1,
+          "나": 1
+        },
+        "q_na_actual": 0.015384615384615385,
+        "q_na_origin_reference": 0.5,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "copy_63",
+        "text": "가🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂나🙂",
+        "mode": "latest",
+        "source_rows": 2,
+        "derived_rows": 65,
+        "actual_read_counts": {
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 1,
+          "나": 1
+        },
+        "q_na_actual": 1.0,
+        "q_na_origin_reference": 0.5,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "genuine_repeat",
+        "text": "가가나🙂",
+        "mode": "all",
+        "source_rows": 3,
+        "derived_rows": 3,
+        "actual_read_counts": {
+          "가": 2,
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 2,
+          "나": 1
+        },
+        "q_na_actual": 0.3333333333333333,
+        "q_na_origin_reference": 0.3333333333333333,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      },
+      {
+        "fixture": "genuine_repeat",
+        "text": "가가나🙂",
+        "mode": "latest",
+        "source_rows": 3,
+        "derived_rows": 3,
+        "actual_read_counts": {
+          "나": 1
+        },
+        "origin_count_reference": {
+          "가": 2,
+          "나": 1
+        },
+        "q_na_actual": 1.0,
+        "q_na_origin_reference": 0.3333333333333333,
+        "wrong_value_dedup_counts": {
+          "가": 1,
+          "나": 1
+        },
+        "full_rows_origins_and_read_contexts_equal_reference": true
+      }
+    ],
+    "scope": "All-mode bag counts can weight derivation residence. This is the specified behavior, not an implementation mismatch; natural causal impact is unmeasured."
+  },
+  "mixture_witness": {
+    "status": "PASS_FIXED_HALF_MIXTURE_COUNTEREXAMPLE",
+    "observed_distribution": [
+      "3/5",
+      "2/5"
+    ],
+    "expert": [
+      "1",
+      "0"
+    ],
+    "comparisons": [
+      {
+        "alpha": "0",
+        "probabilities": [
+          "1/2",
+          "1/2"
+        ],
+        "expected_bits": 1.0
+      },
+      {
+        "alpha": "1/2",
+        "probabilities": [
+          "3/4",
+          "1/4"
+        ],
+        "expected_bits": 1.0490224995673063
+      },
+      {
+        "alpha": "1/5",
+        "probabilities": [
+          "3/5",
+          "2/5"
+        ],
+        "expected_bits": 0.9709505944546686
+      }
+    ],
+    "scope": "Constructed two-outcome distribution; no learned natural mixture, no replay of closed candidates. A loss at alpha=1/2 does not imply every mixture fails.",
+    "q_target_zero_half_mixture_penalty_bits": 1
+  },
+  "protected_inputs_unchanged": true,
+  "protected_input_hashes": {
+    "D:\\글림파일들\\_glim_selection_check_20260908\\selector_probe.py": "f6d336e975a019ca69c2548519842dcc362958767f58be426648dce686370b59",
+    "D:\\글림파일들\\_glim_selection_check_20260908\\SELECTION_LOCK.json": "d8905f47a903045ad424f7117292a9049ec71adeeef391682fb825f44022f52d",
+    "D:\\글림파일들\\_glim_selection_check_20260908\\RESULT.json": "689ec7be1ae846c20b4d07b4e1c26fb9c61ee7b803c22b792eb34523011e7b88",
+    "D:\\글림파일들\\_glim_selection_check_20260908\\RESULT_AUDIT.json": "4d06b88e6187430d5e884365a91b485bfcecef1b09da71929b2e4f6a2ce88ac5",
+    "D:\\글림파일들\\_glim_selection_check_20260908\\CONTRACT.md": "0e5d799ac01b477c2ed2a7f21adb82fbfea205207965e0c1ba7b4060693b72a0",
+    "D:\\글림파일들\\_glim_rule_birth_check_20260908\\CANDIDATES_TYPED.jsonl": "1f9e45481cf5bd59b4aa3a1a0063dd87245d8c42b49acf654f46710c10cee9fd",
+    "D:\\글림파일들\\_glim_rule_birth_check_20260908\\verify_generator.py": "5268806e0aae1ad3c015b1b55b140db6f9484cf72b38c1b97433f517e3f7fdf3",
+    "D:\\글림파일들\\_glim_revision_check_20260907\\verify_revision.py": "53f285336983b69831523c2238b8853506021c00a0419d0c0d6e11f6fd9eabf0",
+    "D:\\글림파일들\\glim_encoder.py": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184"
+  },
+  "elapsed_seconds_before_result_serialization": 0.19994739990215749,
+  "peak_working_set_bytes": 26181632,
+  "energy_measured": false,
+  "contract_sha256": "821120d993bcee0f7a5121e05ca8e0e86a47ce1fbdea12f1779c11a4b035cac2",
+  "code_sha256": "2aea74e04f6d68befaa107d285d3ca852c4741e7054a5efda6ebf9ff078806d9"
+}

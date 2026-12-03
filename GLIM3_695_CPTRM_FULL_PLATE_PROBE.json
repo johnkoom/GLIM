@@ -1,0 +1,151 @@
+{
+  "experiment": "GLIM3_695_COMPOSITIONAL_PARTIAL_TENSOR_MEMORY_V1",
+  "verdict": "CPTRM_PARTIAL_MEASUREMENT",
+  "configuration": {
+    "output": ".\\GLIM3_695_CPTRM_FULL_PLATE_PROBE.json",
+    "arms": "TRUE",
+    "train_chars": 100000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1,
+    "hidden": 480,
+    "layers": 7,
+    "heads": 12,
+    "basis": 8,
+    "bank_width": 32,
+    "code_width": 8,
+    "tf_ff": 1280,
+    "cptrm_ff": 1768,
+    "lr": 0.0003,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 695101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "smoke": false,
+    "arms_parsed": [
+      "TRUE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "89b4d2771df0efd0667fa35b1e92850aa3cbf057137a1a2ec062898aabffc990",
+    "dependency_694_sha256": "0b650cff65acadd741dce18eefa687067c35413854363bb620c62c92e2dd4bd5",
+    "dependency_693_sha256": "9efecebd8973203a91928bf42f751b24113c33f0f16cedacfc39473d178e6d87",
+    "dependency_683_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "7b2bd6965ac551bcc2045637a604c7ef86610da0750329bd973adf39605c1d39",
+    "eval_starts_sha256": "61d31e840109b9a9a0097474bdd08895734b2a58d37547f4022cf9be3140a58c",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "5c5133ce5f3cce95a83ea3685cc4384afa0ab5f36a8d2b2dcb0bfb5ce6151ae2"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "TRUE": 20281205
+    },
+    "parameter_delta_true_vs_tf": null,
+    "wall_time_ratio_true_vs_tf": null,
+    "step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 2.562999725341797e-06
+  },
+  "arms": {
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.003864288330078,
+          "window_bpc": [
+            11.042961120605469,
+            10.993376731872559,
+            10.992913246154785,
+            10.9862060546875
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.410037994384766,
+          "window_bpc": [
+            10.349702835083008,
+            10.454734802246094,
+            10.39223861694336,
+            10.443475723266602
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.410037994384766,
+      "role_gate_max_abs_by_layer": [
+        0.00029999305843375623,
+        0.00029997521778568625,
+        0.0002995847025886178,
+        0.00029996875673532486,
+        0.000299938052194193,
+        0.0002999247517436743,
+        0.00029994314536452293
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.4447636999975657
+    }
+  },
+  "final_bpc": {
+    "TRUE": 10.410037994384766
+  },
+  "gains": {},
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": false,
+    "gi_partial_address_gain_ge_0_15": false,
+    "true_not_worse_than_shuffle": false
+  },
+  "claim_boundary": "One-seed fused coded partial-address tensor-memory screen."
+}

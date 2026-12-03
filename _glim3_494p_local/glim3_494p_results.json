@@ -1,0 +1,254 @@
+{
+  "verdict": "GLIM3_494P_NO_SCORE_STOP_SELF_SUPERVISED_NATIVE_RELATION",
+  "code_version": "GLIM3_494P_SELF_SUPERVISED_NATIVE_RELATION_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 32.44625849998556,
+  "configuration": {
+    "dim": 64,
+    "sequence_length": 256,
+    "train_windows": 64,
+    "direct_windows": 32,
+    "quality_windows": 32,
+    "epochs": 4,
+    "batch_size": 4,
+    "body_lr": 0.0008,
+    "parity_lr": 0.02,
+    "relation_mix": 0.125,
+    "output_helper_at_inference": false,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100279616
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_direct_quality_overlap": 0,
+    "direct_quality_overlap": 0,
+    "train_starts_sha256": "d690eeba9100c11f79611fd23771d4e744550bbca8fecf938241e11f5f8c688a",
+    "direct_starts_sha256": "d05d8db5609e5f0a7d9f28c6b1ee279871d9fa888c0ff31c2db3c3eb4008da58",
+    "quality_starts_sha256": "f7a98cc2a08487febd8b3a37578af6b7b3948c63f6dea3a92a9e7d7c8210ac32"
+  },
+  "preflight": {
+    "input_shape": [
+      4,
+      256
+    ],
+    "target_shape": [
+      4,
+      256
+    ],
+    "output_shapes": {
+      "main": [
+        4,
+        256,
+        2561
+      ],
+      "value_roll": [
+        4,
+        256,
+        2561
+      ],
+      "hidden_value": [
+        4,
+        256,
+        2561
+      ]
+    },
+    "dtype": "torch.float32",
+    "nonzero_backward": true,
+    "future_mutation_prefix_max_error": 0.0
+  },
+  "initialization": {
+    "native_relation_arms_equal": true,
+    "clean_equal": true,
+    "common_base_equal_all_arms": true
+  },
+  "training": {
+    "main": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.9999940991401672,
+      "parity_sign_flip_fraction": 0.015625,
+      "nonzero_gradient_batches": 64,
+      "relation_nonzero_gradient_batches": 64,
+      "relation_objective_gradient_batches": 64,
+      "relation_eligible_fraction": 0.999267578125,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_base_loss": 6.618033856153488,
+          "mean_relation_loss": 5.479898005723953
+        },
+        {
+          "epoch": 2,
+          "mean_base_loss": 5.458492666482925,
+          "mean_relation_loss": 4.7173430025577545
+        },
+        {
+          "epoch": 3,
+          "mean_base_loss": 5.041070133447647,
+          "mean_relation_loss": 4.35520938038826
+        },
+        {
+          "epoch": 4,
+          "mean_base_loss": 4.81339430809021,
+          "mean_relation_loss": 4.1340324729681015
+        }
+      ]
+    },
+    "value_roll": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.9999940991401672,
+      "parity_sign_flip_fraction": 0.578125,
+      "nonzero_gradient_batches": 64,
+      "relation_nonzero_gradient_batches": 64,
+      "relation_objective_gradient_batches": 64,
+      "relation_eligible_fraction": 0.7314605712890625,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_base_loss": 6.656039476394653,
+          "mean_relation_loss": 5.7964156568050385
+        },
+        {
+          "epoch": 2,
+          "mean_base_loss": 5.466445475816727,
+          "mean_relation_loss": 4.943700581789017
+        },
+        {
+          "epoch": 3,
+          "mean_base_loss": 5.062219172716141,
+          "mean_relation_loss": 4.554296582937241
+        },
+        {
+          "epoch": 4,
+          "mean_base_loss": 4.866724103689194,
+          "mean_relation_loss": 4.352208763360977
+        }
+      ]
+    },
+    "hidden_value": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.9999940991401672,
+      "parity_sign_flip_fraction": 0.0,
+      "nonzero_gradient_batches": 64,
+      "relation_nonzero_gradient_batches": 64,
+      "relation_objective_gradient_batches": 64,
+      "relation_eligible_fraction": 0.999267578125,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_base_loss": 6.6491990983486176,
+          "mean_relation_loss": 5.502262085676193
+        },
+        {
+          "epoch": 2,
+          "mean_base_loss": 5.4463247656822205,
+          "mean_relation_loss": 4.714943200349808
+        },
+        {
+          "epoch": 3,
+          "mean_base_loss": 5.0609330534935,
+          "mean_relation_loss": 4.362901359796524
+        },
+        {
+          "epoch": 4,
+          "mean_base_loss": 4.827280580997467,
+          "mean_relation_loss": 4.1477773785591125
+        }
+      ]
+    },
+    "clean": {
+      "steps": 64,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 0.999992847442627,
+      "parity_sign_flip_fraction": null,
+      "nonzero_gradient_batches": 64,
+      "relation_nonzero_gradient_batches": null,
+      "relation_objective_gradient_batches": null,
+      "relation_eligible_fraction": null,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_base_loss": 6.597660839557648,
+          "mean_relation_loss": null
+        },
+        {
+          "epoch": 2,
+          "mean_base_loss": 5.473726063966751,
+          "mean_relation_loss": null
+        },
+        {
+          "epoch": 3,
+          "mean_base_loss": 5.071440011262894,
+          "mean_relation_loss": null
+        },
+        {
+          "epoch": 4,
+          "mean_base_loss": 4.85316014289856,
+          "mean_relation_loss": null
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "tested_scores": 65536,
+    "packed_bytes_per_plane": 8,
+    "plane_pairs_per_score": 36,
+    "q3_dot_xnor_mismatches": 0,
+    "max_absolute_error": 0
+  },
+  "activation": {
+    "same_model_message_owner_difference": 0.8186893463134766,
+    "same_model_relation_state_owner_difference": 0.8175697326660156,
+    "same_model_final_state_owner_difference": 0.5816707611083984,
+    "same_model_argmax_owner_difference": 0.0714111328125,
+    "same_model_argmax_hidden_difference": 0.109619140625,
+    "trained_arm_argmax_owner_difference": 0.110595703125,
+    "trained_arm_argmax_hidden_difference": 0.3861083984375,
+    "future_attention_mass": 0.0,
+    "attention_row_sum_max_error": 2.384185791015625e-07,
+    "tested_states": 524288,
+    "tested_tokens": 8192
+  },
+  "target_mass": {
+    "main_target_attention_mass": 0.13827537558972836,
+    "value_roll_target_attention_mass": 0.05926192970946431,
+    "target_attention_mass_gap": 0.07901344588026404,
+    "eligible_fraction": 0.9996337890625
+  },
+  "direct_gate_pass": false,
+  "direct_gate_failures": [
+    "all_relation_signs_changed"
+  ],
+  "quality": null,
+  "cost": {
+    "unique_natural_characters": 32896,
+    "total_training_next_tokens": 262144,
+    "under_one_percent_of_50m_unique": true,
+    "tool_process_runs": 1,
+    "agents": 1
+  },
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "parent_493": "041e5f4e0c7e402e279983dffa6bcb64df5712b98406a3ea54ea33070ee5a61b",
+    "code": "827381118b6477075fb221eb694806a149fc908a6584b939aa81b480a4c5f0d0",
+    "card": "e9aac4eb2ac0086edb0633f4288273c8fcc8497b3fb38b166d0e4341e8f4a654"
+  },
+  "claim_boundary": "dim64 self-supervised native relation screen; no 100M, generation, no-BP, or fully-packed promotion claim"
+}

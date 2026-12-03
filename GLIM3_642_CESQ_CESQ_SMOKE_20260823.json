@@ -1,0 +1,71 @@
+{
+  "experiment": "GLIM3_642_CAUSAL_ERROR_SHAPED_TERNARY_BODY_V1",
+  "arm": "CESQ",
+  "smoke": true,
+  "verdict": "SMOKE_PASS",
+  "question": "Does causal cumulative error shaping beat independent ternary residual quantization at identical parameters and initialization?",
+  "configuration": {
+    "seq": 256,
+    "hidden": 256,
+    "layers": 4,
+    "heads": 4,
+    "train_chars": 131072,
+    "steps": 2,
+    "effective_batch": 8,
+    "micro_batch": 2,
+    "lr": 0.0008,
+    "seed": 642256004,
+    "gain_gate_IND_minus_CESQ_bpc": 0.03,
+    "external_pretrained_weights_embeddings_teachers": false
+  },
+  "hashes": {
+    "code": "891fd344e694b6e833aa7ee85bda365758d473a9455c2cb61dad9922b7f47a39",
+    "cache": "cf25de178962fb649f8301c8d785ac8c58bfa9a31cac28bfc0e8697c7389efed"
+  },
+  "self_test": {
+    "prefix_error_max": 0.4996650815010071,
+    "pulse_abs_max": 1.0,
+    "pulse_integer_max_abs": 0.0,
+    "future_prefix_max_abs": 0.0,
+    "finite": true,
+    "gradient_l1": 0.1309300810098648
+  },
+  "parameter_matching": {
+    "IND_params": 3816135,
+    "CESQ_params": 3816135,
+    "initial_parameter_max_abs": 0.0
+  },
+  "initial": {
+    "bpc": 11.608038500976217,
+    "tokens": 1024
+  },
+  "result": {
+    "params": 3816135,
+    "body": {
+      "kind": "glim_causal_error_shaped_ternary_transformer",
+      "mode": "CESQ",
+      "hidden": 256,
+      "layers": 4,
+      "heads": 4,
+      "ff_hidden": 1024,
+      "input": "raw_glim58_projection",
+      "output": "joint_token_softmax"
+    },
+    "steps": 2,
+    "seconds": 0.2764601707458496,
+    "rate": 7.234315144218745,
+    "first_loss": 8.046196222305298,
+    "last_loss": 6.735362768173218,
+    "metrics": {
+      "bpc": 9.159845859921939,
+      "tokens": 1024
+    },
+    "scale_mean_min_max": [
+      0.2501225471496582,
+      0.24975065886974335,
+      0.25045862793922424
+    ],
+    "peak_vram_bytes": 136043520
+  },
+  "claim_boundary": "H256x4 T256 body death gate. No GLIM ownership, full-50M, slope, or packed-speed claim."
+}

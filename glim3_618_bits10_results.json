@@ -1,0 +1,94 @@
+{
+  "experiment": "GLIM3_618_PREDICTIVE_EQUIVALENCE_AUTOMATON_V1",
+  "config": {
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "chars": 2000000,
+    "vocab": 384,
+    "context_order": 3,
+    "future_horizons": 4,
+    "minimum_induction_support": 4,
+    "state_bits": 10,
+    "maximum_states": 1024,
+    "state_alpha": 16.0,
+    "split": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "margin": 0.02,
+    "seed": 618001
+  },
+  "shuffle_audit": {
+    "hangul_rows": 373,
+    "moved_rows": 373,
+    "moved_rate": 1.0,
+    "frequency_window": 32
+  },
+  "arms": {
+    "T_GLIM": {
+      "arm": "T_GLIM",
+      "states": 205,
+      "valid_induction_contexts": 28809,
+      "compression_ratio": 0.0071158318580999,
+      "fit_state_coverage": 0.7320989953712327,
+      "heldout_state_coverage": 0.7783858378937842,
+      "occupied_fit_states": 193,
+      "mean_occupied_fit_support": 3034.5958549222796,
+      "flat_bpc": 5.621987363034757,
+      "flat_unigram_bpc": 6.321263593968856,
+      "flat_gain_over_unigram": 0.6992762309340996,
+      "trie_bpc": 5.617903820481009,
+      "trie_unigram_bpc": 6.321257605889427,
+      "trie_gain_over_unigram": 0.7033537854084182,
+      "trie_branches": 383,
+      "trie_normalization": 1.0,
+      "elapsed_sec": 3.8120548725128174
+    },
+    "S_SHUFFLED": {
+      "arm": "S_SHUFFLED",
+      "states": 200,
+      "valid_induction_contexts": 28809,
+      "compression_ratio": 0.006942274983512097,
+      "fit_state_coverage": 0.7320989953712327,
+      "heldout_state_coverage": 0.7783858378937842,
+      "occupied_fit_states": 177,
+      "mean_occupied_fit_support": 3308.909604519774,
+      "flat_bpc": 5.583016128781115,
+      "flat_unigram_bpc": 6.321263593968856,
+      "flat_gain_over_unigram": 0.7382474651877411,
+      "trie_bpc": 5.579327486732583,
+      "trie_unigram_bpc": 6.321257499834986,
+      "trie_gain_over_unigram": 0.7419300131024027,
+      "trie_branches": 383,
+      "trie_normalization": 0.9999999999999999,
+      "elapsed_sec": 4.132611036300659
+    },
+    "U_UNICODE": {
+      "arm": "U_UNICODE",
+      "states": 680,
+      "valid_induction_contexts": 28809,
+      "compression_ratio": 0.023603734943941128,
+      "fit_state_coverage": 0.7320989953712327,
+      "heldout_state_coverage": 0.7783858378937842,
+      "occupied_fit_states": 630,
+      "mean_occupied_fit_support": 929.6460317460318,
+      "flat_bpc": 5.328862021471265,
+      "flat_unigram_bpc": 6.321263593968856,
+      "flat_gain_over_unigram": 0.9924015724975916,
+      "trie_bpc": 5.299397457863205,
+      "trie_unigram_bpc": 6.321254266245077,
+      "trie_gain_over_unigram": 1.0218568083818722,
+      "trie_branches": 383,
+      "trie_normalization": 0.9999999999999998,
+      "elapsed_sec": 4.7807230949401855
+    }
+  },
+  "comparisons": {
+    "true_minus_shuffled_gain": -0.038576333748425284,
+    "true_minus_unicode_gain": -0.3185063626178035,
+    "mechanism_valid": true
+  },
+  "verdict": "NO_GLIM_CODE_ADVANTAGE",
+  "elapsed_sec": 13.863537788391113,
+  "claim_boundary": "A local predictive-state compression and BPC gate, not semantic understanding, long-context generation, 2.91/1.5, or Transformer superiority."
+}

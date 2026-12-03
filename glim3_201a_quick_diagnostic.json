@@ -1,0 +1,940 @@
+{
+  "code_version": "GLIM3_201A_GYEOPSSEM_RAW58_TRANSITION_READ_PREFLIGHT_V1",
+  "verdict": "QUICK_DIAGNOSTIC_ONLY",
+  "quick": true,
+  "question": "동결 K=8 음절전이 슬롯의 원시58비트 XNOR 읽기가 대응/값 뒤섞기와 최빈값보다 미본 다음음절을 더 잘 복원하는가",
+  "provenance": {
+    "code_sha256": "192b16f3329858a37b2b49a5d2c280144c1c19cfddf572ec96ac15d100ae5249",
+    "card_sha256": "e15ecd783085efaa824e5ee59a19ea964ed08be85673925b9e40929f4a0543c9",
+    "corpus_path": "D:\\GLIM_CORPUS_J25\\glim_j25_corpus_2x.txt",
+    "corpus_size": 2345562482,
+    "corpus_sha256": "627178c29cd4faeeeb4709969c6716df390377e9912b509856dac5864cc50440",
+    "train_window": {
+      "byte_offset": 67108864,
+      "requested_bytes": 16777216,
+      "read_bytes": 16777216,
+      "decoded_characters": 6860503
+    },
+    "eval_window": {
+      "byte_offset": 134217728,
+      "requested_bytes": 16777216,
+      "read_bytes": 16777216,
+      "decoded_characters": 6860611
+    },
+    "windows_overlap": false
+  },
+  "fixed": {
+    "slots": 8,
+    "frame_bits": 58,
+    "train_transition_limit": 100000,
+    "eval_transition_limit": 50000,
+    "control_seeds": [
+      201100,
+      201101,
+      201102,
+      201103,
+      201104,
+      201105,
+      201106,
+      201107,
+      201108,
+      201109,
+      201110,
+      201111,
+      201112,
+      201113,
+      201114,
+      201115,
+      201116,
+      201117,
+      201118,
+      201119,
+      201120,
+      201121,
+      201122,
+      201123,
+      201124,
+      201125,
+      201126,
+      201127,
+      201128,
+      201129,
+      201130,
+      201131
+    ],
+    "test_updates": 0,
+    "label_reads_before_prediction": 0,
+    "tie_rule": "abstain",
+    "primary_subset": "eval contexts excluding eight exact prototype keys"
+  },
+  "self_test": {
+    "all_hangul_inverse_mismatches": 0,
+    "packed_reference_xnor_mismatches": 0,
+    "sattolo_fixed_points": 0,
+    "sattolo_unique": 11172,
+    "passed": true
+  },
+  "data": {
+    "train_transitions": 100000,
+    "eval_transitions": 50000,
+    "nonexact_eval_queries": 43783,
+    "nonexact_unique_contexts": 1037,
+    "unique_contexts": 954,
+    "unique_targets": 784,
+    "majority_target": 1764,
+    "majority_target_count": 4805
+  },
+  "slots": [
+    {
+      "slot": 0,
+      "key": "하",
+      "key_frame_hex": "0bc0009e0000000",
+      "value": "는",
+      "value_frame_hex": "09c000500138000",
+      "key_count": 3857,
+      "value_support": 991
+    },
+    {
+      "slot": 1,
+      "key": "이",
+      "key_frame_hex": "020000580000000",
+      "value": "다",
+      "value_frame_hex": "0d70009e0000000",
+      "key_count": 3385,
+      "value_support": 1043
+    },
+    {
+      "slot": 2,
+      "key": "사",
+      "key_frame_hex": "09e0009e0000000",
+      "value": "람",
+      "value_frame_hex": "1577009e023b800",
+      "key_count": 1820,
+      "value_support": 811
+    },
+    {
+      "slot": 3,
+      "key": "있",
+      "key_frame_hex": "02000058023fc00",
+      "value": "다",
+      "value_frame_hex": "0d70009e0000000",
+      "key_count": 1651,
+      "value_support": 638
+    },
+    {
+      "slot": 4,
+      "key": "것",
+      "key_frame_hex": "0960009c013c000",
+      "value": "이",
+      "value_frame_hex": "020000580000000",
+      "key_count": 1636,
+      "value_support": 931
+    },
+    {
+      "slot": 5,
+      "key": "다",
+      "key_frame_hex": "0d70009e0000000",
+      "value": "면",
+      "value_frame_hex": "11dc011dc138000",
+      "key_count": 1613,
+      "value_support": 329
+    },
+    {
+      "slot": 6,
+      "key": "지",
+      "key_frame_hex": "0d7800580000000",
+      "value": "만",
+      "value_frame_hex": "11dc009e0138000",
+      "key_count": 1543,
+      "value_support": 337
+    },
+    {
+      "slot": 7,
+      "key": "에",
+      "key_frame_hex": "020000dd8000000",
+      "value": "서",
+      "value_frame_hex": "09e0009c0000000",
+      "key_count": 1340,
+      "value_support": 606
+    }
+  ],
+  "state_audit": {
+    "state_sha256_before": "186895c6b9a1019162e5946fd3139aa0b8a600bbb094fb93fde623a256e436f1",
+    "state_sha256_after": "186895c6b9a1019162e5946fd3139aa0b8a600bbb094fb93fde623a256e436f1",
+    "state_changed": false,
+    "test_updates": 0,
+    "slot_inverse_mismatches": 0
+  },
+  "arms": {
+    "raw58_xnor": {
+      "queries": 43783,
+      "fired": 34039,
+      "coverage": 0.7774478678939314,
+      "correct": 1398,
+      "conditional_accuracy": 0.04107053673727195,
+      "correct_yield": 0.03193020121965146
+    },
+    "geometry_deranged": [
+      {
+        "queries": 43783,
+        "fired": 35913,
+        "coverage": 0.8202498686704885,
+        "correct": 1269,
+        "conditional_accuracy": 0.03533539386851558,
+        "correct_yield": 0.02898385218006989,
+        "seed": 201100,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39734,
+        "coverage": 0.9075211840211954,
+        "correct": 1060,
+        "conditional_accuracy": 0.026677404741531182,
+        "correct_yield": 0.024210309937647032,
+        "seed": 201101,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39085,
+        "coverage": 0.8926980791631455,
+        "correct": 606,
+        "conditional_accuracy": 0.015504669310477165,
+        "correct_yield": 0.013840988511522738,
+        "seed": 201102,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 34600,
+        "coverage": 0.7902610602288559,
+        "correct": 796,
+        "conditional_accuracy": 0.023005780346820808,
+        "correct_yield": 0.01818057236827079,
+        "seed": 201103,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39039,
+        "coverage": 0.8916474430715118,
+        "correct": 1120,
+        "conditional_accuracy": 0.028689259458490227,
+        "correct_yield": 0.025580704839777996,
+        "seed": 201104,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39379,
+        "coverage": 0.8994130141835872,
+        "correct": 788,
+        "conditional_accuracy": 0.020010665583178853,
+        "correct_yield": 0.01799785304798666,
+        "seed": 201105,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39352,
+        "coverage": 0.8987963364776284,
+        "correct": 1347,
+        "conditional_accuracy": 0.03422951819475503,
+        "correct_yield": 0.030765365552840145,
+        "seed": 201106,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 36786,
+        "coverage": 0.840189114496494,
+        "correct": 345,
+        "conditional_accuracy": 0.009378567933452944,
+        "correct_yield": 0.007879770687253044,
+        "seed": 201107,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39511,
+        "coverage": 0.9024278829682754,
+        "correct": 1301,
+        "conditional_accuracy": 0.03292753916630812,
+        "correct_yield": 0.029714729461206405,
+        "seed": 201108,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 37607,
+        "coverage": 0.8589406847406528,
+        "correct": 1561,
+        "conditional_accuracy": 0.04150822985082565,
+        "correct_yield": 0.035653107370440584,
+        "seed": 201109,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39438,
+        "coverage": 0.9007605691706827,
+        "correct": 1931,
+        "conditional_accuracy": 0.04896292915462244,
+        "correct_yield": 0.044103875933581525,
+        "seed": 201110,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 38371,
+        "coverage": 0.876390379827787,
+        "correct": 1238,
+        "conditional_accuracy": 0.032263949336738686,
+        "correct_yield": 0.028275814813968892,
+        "seed": 201111,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 41512,
+        "coverage": 0.948130552954343,
+        "correct": 1821,
+        "conditional_accuracy": 0.043866833686644825,
+        "correct_yield": 0.04159148527967476,
+        "seed": 201112,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 38032,
+        "coverage": 0.8686476486307471,
+        "correct": 660,
+        "conditional_accuracy": 0.017353807320151453,
+        "correct_yield": 0.015074343923440604,
+        "seed": 201113,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39509,
+        "coverage": 0.9023822031382043,
+        "correct": 504,
+        "conditional_accuracy": 0.012756587106735174,
+        "correct_yield": 0.011511317177900098,
+        "seed": 201114,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 40145,
+        "coverage": 0.9169083891007925,
+        "correct": 840,
+        "conditional_accuracy": 0.020924149956408022,
+        "correct_yield": 0.019185528629833498,
+        "seed": 201115,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39717,
+        "coverage": 0.9071329054655917,
+        "correct": 741,
+        "conditional_accuracy": 0.018656998262708665,
+        "correct_yield": 0.016924377041317405,
+        "seed": 201116,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 36868,
+        "coverage": 0.8420619875294064,
+        "correct": 836,
+        "conditional_accuracy": 0.02267549094065314,
+        "correct_yield": 0.019094168969691433,
+        "seed": 201117,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39806,
+        "coverage": 0.9091656579037526,
+        "correct": 943,
+        "conditional_accuracy": 0.023689895995578556,
+        "correct_yield": 0.021538039878491653,
+        "seed": 201118,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 37972,
+        "coverage": 0.8672772537286161,
+        "correct": 844,
+        "conditional_accuracy": 0.022226904034551773,
+        "correct_yield": 0.01927688828997556,
+        "seed": 201119,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 35602,
+        "coverage": 0.8131466550944431,
+        "correct": 974,
+        "conditional_accuracy": 0.027358013594741867,
+        "correct_yield": 0.02224607724459265,
+        "seed": 201120,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 37696,
+        "coverage": 0.8609734371788137,
+        "correct": 840,
+        "conditional_accuracy": 0.02228353140916808,
+        "correct_yield": 0.019185528629833498,
+        "seed": 201121,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 38061,
+        "coverage": 0.869310006166777,
+        "correct": 845,
+        "conditional_accuracy": 0.022201203331494182,
+        "correct_yield": 0.019299728205011076,
+        "seed": 201122,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 33414,
+        "coverage": 0.7631729209967338,
+        "correct": 593,
+        "conditional_accuracy": 0.017747052133836115,
+        "correct_yield": 0.013544069616061027,
+        "seed": 201123,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 40184,
+        "coverage": 0.9177991457871777,
+        "correct": 1245,
+        "conditional_accuracy": 0.03098248058928927,
+        "correct_yield": 0.028435694219217506,
+        "seed": 201124,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 37801,
+        "coverage": 0.8633716282575429,
+        "correct": 730,
+        "conditional_accuracy": 0.019311658421734875,
+        "correct_yield": 0.01667313797592673,
+        "seed": 201125,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 41114,
+        "coverage": 0.9390402667702076,
+        "correct": 718,
+        "conditional_accuracy": 0.017463637690324465,
+        "correct_yield": 0.016399058995500537,
+        "seed": 201126,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39673,
+        "coverage": 0.906127949204029,
+        "correct": 552,
+        "conditional_accuracy": 0.01391374486426537,
+        "correct_yield": 0.01260763309960487,
+        "seed": 201127,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 36734,
+        "coverage": 0.8390014389146473,
+        "correct": 660,
+        "conditional_accuracy": 0.017967006043447486,
+        "correct_yield": 0.015074343923440604,
+        "seed": 201128,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 36571,
+        "coverage": 0.8352785327638581,
+        "correct": 1200,
+        "conditional_accuracy": 0.032812884525990536,
+        "correct_yield": 0.027407898042619283,
+        "seed": 201129,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 37046,
+        "coverage": 0.8461274924057283,
+        "correct": 836,
+        "conditional_accuracy": 0.022566538897586783,
+        "correct_yield": 0.019094168969691433,
+        "seed": 201130,
+        "mapping_fixed_points": 0
+      },
+      {
+        "queries": 43783,
+        "fired": 39444,
+        "coverage": 0.9008976086608957,
+        "correct": 578,
+        "conditional_accuracy": 0.014653686238718183,
+        "correct_yield": 0.013201470890528286,
+        "seed": 201131,
+        "mapping_fixed_points": 0
+      }
+    ],
+    "geometry_deranged_p95_yield": 0.04159148527967476,
+    "value_deranged": [
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 525,
+        "conditional_accuracy": 0.015423484826228738,
+        "correct_yield": 0.011990955393645936,
+        "seed": 201100,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 469,
+        "conditional_accuracy": 0.013778313111431005,
+        "correct_yield": 0.010711920151657036,
+        "seed": 201101,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 686,
+        "conditional_accuracy": 0.020153353506272217,
+        "correct_yield": 0.015668181714364023,
+        "seed": 201102,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 597,
+        "conditional_accuracy": 0.017538705602397252,
+        "correct_yield": 0.013635429276203093,
+        "seed": 201103,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 387,
+        "conditional_accuracy": 0.011369311671905755,
+        "correct_yield": 0.008839047118744718,
+        "seed": 201104,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 552,
+        "conditional_accuracy": 0.01621669261729193,
+        "correct_yield": 0.01260763309960487,
+        "seed": 201105,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 487,
+        "conditional_accuracy": 0.014307118305473134,
+        "correct_yield": 0.011123038622296326,
+        "seed": 201106,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 1135,
+        "conditional_accuracy": 0.033344105290989745,
+        "correct_yield": 0.025923303565310737,
+        "seed": 201107,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 7
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 1246,
+        "conditional_accuracy": 0.03660507065424954,
+        "correct_yield": 0.02845853413425302,
+        "seed": 201108,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 7
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 335,
+        "conditional_accuracy": 0.009841652222450719,
+        "correct_yield": 0.007651371536897883,
+        "seed": 201109,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 7
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 452,
+        "conditional_accuracy": 0.01327888598372455,
+        "correct_yield": 0.010323641596053262,
+        "seed": 201110,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 602,
+        "conditional_accuracy": 0.01768559593407562,
+        "correct_yield": 0.013749628851380672,
+        "seed": 201111,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 618,
+        "conditional_accuracy": 0.0181556449954464,
+        "correct_yield": 0.01411506749194893,
+        "seed": 201112,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 648,
+        "conditional_accuracy": 0.019036986985516615,
+        "correct_yield": 0.014800264943014412,
+        "seed": 201113,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 547,
+        "conditional_accuracy": 0.01606980228561356,
+        "correct_yield": 0.01249343352442729,
+        "seed": 201114,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 563,
+        "conditional_accuracy": 0.016539851346984342,
+        "correct_yield": 0.012858872164995545,
+        "seed": 201115,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 601,
+        "conditional_accuracy": 0.017656217867739944,
+        "correct_yield": 0.013726788936345156,
+        "seed": 201116,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 472,
+        "conditional_accuracy": 0.013866447310438026,
+        "correct_yield": 0.010780439896763585,
+        "seed": 201117,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 7
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 621,
+        "conditional_accuracy": 0.01824377919445342,
+        "correct_yield": 0.014183587237055479,
+        "seed": 201118,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 385,
+        "conditional_accuracy": 0.011310555539234407,
+        "correct_yield": 0.008793367288673686,
+        "seed": 201119,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 396,
+        "conditional_accuracy": 0.01163371426892682,
+        "correct_yield": 0.009044606354064363,
+        "seed": 201120,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 447,
+        "conditional_accuracy": 0.013131995652046183,
+        "correct_yield": 0.010209442020875682,
+        "seed": 201121,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 420,
+        "conditional_accuracy": 0.01233878786098299,
+        "correct_yield": 0.009592764314916749,
+        "seed": 201122,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 925,
+        "conditional_accuracy": 0.027174711360498253,
+        "correct_yield": 0.021126921407852363,
+        "seed": 201123,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 7
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 777,
+        "conditional_accuracy": 0.022826757542818533,
+        "correct_yield": 0.017746613982595985,
+        "seed": 201124,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 7
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 575,
+        "conditional_accuracy": 0.016892388143012426,
+        "correct_yield": 0.01313295114542174,
+        "seed": 201125,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 685,
+        "conditional_accuracy": 0.020123975439936544,
+        "correct_yield": 0.015645341799328506,
+        "seed": 201126,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 579,
+        "conditional_accuracy": 0.017009900408355122,
+        "correct_yield": 0.013224310805563803,
+        "seed": 201127,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 615,
+        "conditional_accuracy": 0.018067510796439378,
+        "correct_yield": 0.014046547746842383,
+        "seed": 201128,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 489,
+        "conditional_accuracy": 0.014365874438144481,
+        "correct_yield": 0.011168718452367356,
+        "seed": 201129,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 681,
+        "conditional_accuracy": 0.02000646317459385,
+        "correct_yield": 0.015553982139186443,
+        "seed": 201130,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      },
+      {
+        "queries": 43783,
+        "fired": 34039,
+        "coverage": 0.7774478678939314,
+        "correct": 470,
+        "conditional_accuracy": 0.01380769117776668,
+        "correct_yield": 0.010734760066692552,
+        "seed": 201131,
+        "slot_fixed_points": 0,
+        "changed_value_slots": 8
+      }
+    ],
+    "value_deranged_p95_yield": 0.025923303565310737,
+    "training_majority_target": {
+      "queries": 43783,
+      "fired": 43783,
+      "coverage": 1.0,
+      "correct": 2180,
+      "conditional_accuracy": 0.04979101477742503,
+      "correct_yield": 0.04979101477742503,
+      "target": "다"
+    },
+    "strongest_actual_control": {
+      "name": "학습최빈값",
+      "seed": null,
+      "correct_yield": 0.04979101477742503
+    }
+  },
+  "aggregate": {
+    "raw_minus_geometry_p95": -0.009661284060023298,
+    "raw_minus_value_p95": 0.006006897654340725,
+    "raw_minus_majority": -0.017860813557773567,
+    "raw_minus_strongest_actual": -0.017860813557773567,
+    "positive_geometry_seeds": 29,
+    "positive_value_seeds": 32,
+    "bootstrap_raw_minus_strongest": {
+      "block_size": 4096,
+      "blocks": 10,
+      "usable_queries": 40960,
+      "samples": 4000,
+      "mean": -0.01804840087890625,
+      "ci95_low": -0.02900390625,
+      "ci95_high": -0.008373413085937496
+    },
+    "margin_histogram": {
+      "0": 9744,
+      "1": 12505,
+      "2": 9483,
+      "3": 7864,
+      "4": 1069,
+      "5": 2159,
+      "6": 11,
+      "7": 149,
+      "8": 742,
+      "9": 57
+    },
+    "best_score_histogram": {
+      "35": 7,
+      "37": 4,
+      "38": 7,
+      "39": 41,
+      "40": 47,
+      "41": 69,
+      "42": 446,
+      "43": 615,
+      "44": 352,
+      "45": 1073,
+      "46": 947,
+      "47": 2263,
+      "48": 1822,
+      "49": 3666,
+      "50": 2865,
+      "51": 4007,
+      "52": 3775,
+      "53": 4014,
+      "54": 7254,
+      "55": 5059,
+      "56": 2179,
+      "57": 3271
+    }
+  },
+  "gates": {
+    "G1_train_and_query_count": true,
+    "G2_binary_and_inverse_integrity": true,
+    "G3_frozen_test_state": true,
+    "G4_raw_coverage": true,
+    "G5_geometry_p95_gap": false,
+    "G6_value_p95_gap": true,
+    "G7_majority_gap": false,
+    "G8_positive_control_seeds": true,
+    "G9_bootstrap_lower_positive": false
+  },
+  "failed_gates": [
+    "G5_geometry_p95_gap",
+    "G7_majority_gap",
+    "G9_bootstrap_lower_positive"
+  ],
+  "claim_boundary": "이 판은 원시58비트 비정확 음절전이 읽기만 판정한다. 쓰기정책, 사건의미, 역할결속, 자유생성, BPC, 101 환류는 판정하지 않는다."
+}

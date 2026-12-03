@@ -1,0 +1,147 @@
+{
+  "experiment": "GLIM_97_SELF_ERROR_RECOVERY_OUTPUT_DIRECT",
+  "mode": "preflight",
+  "status": "complete",
+  "sample_contract": {
+    "train_starts": [
+      123456,
+      123584,
+      123712,
+      123840,
+      123968,
+      124096,
+      124224,
+      124352,
+      124480,
+      124608,
+      124736,
+      124864,
+      124992,
+      125120,
+      125248,
+      125376,
+      125504,
+      125632,
+      125760,
+      125888,
+      126016,
+      126144,
+      126272,
+      126400
+    ],
+    "eval_starts": [
+      8489,
+      47779,
+      2665,
+      32581,
+      43012,
+      1726,
+      6545,
+      10502
+    ],
+    "train_starts_sha256": "d894b9a2ea151773bfb56cc94522fd676742eec8dacaa5851b0f043e83cfc496",
+    "eval_starts_sha256": "9e0dd0d03ee8519c3eff7f25902bab513f9568c9be0390275447d43980929630",
+    "raw_union": 4105,
+    "rare_sites": 24,
+    "pass": true
+  },
+  "authority_training": {
+    "steps": 3,
+    "loss_bpc_trace": [
+      11.879423684384712,
+      10.473148377573061,
+      9.267711658716584
+    ],
+    "loss_drop": 2.611712025668128,
+    "first_step_gradient_norms": {
+      "hgrn": 2.000701652231554,
+      "qkvfg": 2.8882530680776597,
+      "transition": 0.9875448747892904,
+      "forget": 0.030766398777767937,
+      "residual": 0.073592416726931,
+      "output": 1.1101587592814017
+    },
+    "all_registered_gradients_live": true,
+    "valid_target_characters": 3068,
+    "finite": true
+  },
+  "injection_contract": {
+    "rows": 24,
+    "eligible_rows": 24,
+    "eligible_rate": 1.0,
+    "suffix_tokens": 1735,
+    "self_vs_natural_state_change_rate": 1.0,
+    "self_vs_deranged_state_change_rate": 1.0,
+    "position_multiset_exact": true,
+    "id_multiset_exact": true,
+    "suffix_mass_exact": true,
+    "ownership_change_rate": 1.0
+  },
+  "training": {
+    "SELF_ERROR_RECOVERY": {
+      "steps": 3,
+      "loss_bpc_trace": [
+        17.850772767099187,
+        16.641667314334505,
+        15.864827183832025
+      ],
+      "loss_drop": 1.9859455832671618,
+      "first_head_gradient_norm": 11.81837667509019,
+      "valid_target_characters": 4803,
+      "finite": true
+    },
+    "OWNERSHIP_DERANGED_RECOVERY": {
+      "steps": 3,
+      "loss_bpc_trace": [
+        17.74335102750907,
+        16.692303134332136,
+        15.801741195773134
+      ],
+      "loss_drop": 1.9416098317359367,
+      "first_head_gradient_norm": 11.510754692787375,
+      "valid_target_characters": 4803,
+      "finite": true
+    },
+    "NATURAL_DUPLICATE_CE": {
+      "steps": 3,
+      "loss_bpc_trace": [
+        17.86153475345958,
+        16.62599487932668,
+        15.858452818860446
+      ],
+      "loss_drop": 2.003081934599134,
+      "first_head_gradient_norm": 11.957161453719579,
+      "valid_target_characters": 4803,
+      "finite": true
+    }
+  },
+  "activation": {
+    "continuous_logit_change_rates": {
+      "OWNERSHIP_DERANGED_RECOVERY": 1.0,
+      "NATURAL_DUPLICATE_CE": 1.0,
+      "GLIM93_BASE": 1.0
+    },
+    "body_hash_before": "bf1d0f9fd68c20e2a9f8d6414d140e34664b011145f1e60d7d480956e4eb2a29653b75f53369994ae246dd05cefec7bff06fc1a7aaaa600f223b8bf314636c41",
+    "body_hash_after": {
+      "SELF_ERROR_RECOVERY": "bf1d0f9fd68c20e2a9f8d6414d140e34664b011145f1e60d7d480956e4eb2a29653b75f53369994ae246dd05cefec7bff06fc1a7aaaa600f223b8bf314636c41",
+      "OWNERSHIP_DERANGED_RECOVERY": "bf1d0f9fd68c20e2a9f8d6414d140e34664b011145f1e60d7d480956e4eb2a29653b75f53369994ae246dd05cefec7bff06fc1a7aaaa600f223b8bf314636c41",
+      "NATURAL_DUPLICATE_CE": "bf1d0f9fd68c20e2a9f8d6414d140e34664b011145f1e60d7d480956e4eb2a29653b75f53369994ae246dd05cefec7bff06fc1a7aaaa600f223b8bf314636c41",
+      "GLIM93_BASE": "bf1d0f9fd68c20e2a9f8d6414d140e34664b011145f1e60d7d480956e4eb2a29653b75f53369994ae246dd05cefec7bff06fc1a7aaaa600f223b8bf314636c41"
+    },
+    "body_exact": true
+  },
+  "direct_gate_pass": true,
+  "performance_score_opened": false,
+  "cost_ledger": {
+    "wall_seconds": 35.12387739995029,
+    "raw_source_union_characters": 4105,
+    "training_characters": 17477,
+    "external_pretrained_calls": 0,
+    "agents": 1,
+    "evaluation_characters": 4032,
+    "generation_characters": 768
+  },
+  "verdict": "PASS_PREFLIGHT_AUTHORIZE_RUN",
+  "scorer_schema_pass": true,
+  "output_schema_pass": true
+}

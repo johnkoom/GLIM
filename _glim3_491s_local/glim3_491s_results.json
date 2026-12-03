@@ -1,0 +1,116 @@
+{
+  "verdict": "GLIM3_491S_QUALITY_FAIL_CLOSE_AB_DUAL_WRITE",
+  "code_version": "GLIM3_491S_Q3_XNOR_RELATION_SUCCESSOR_AB_DUAL_WRITE_GATE_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 7.5622785000596195,
+  "split_audit": {
+    "prior_minimum_distance": 390,
+    "within_minimum_distance": 1442,
+    "starts_sha256": "acf07712a303e921b8db4a5743e1bd1d0c8b4cf6e90fd259f467ea5460a9d99d",
+    "direct_quality_overlap": 0
+  },
+  "activation": {
+    "wrapper_state_mismatches": 0,
+    "wrapper_logit_mismatches": 0,
+    "message_ownership_difference_fraction": 0.8802008628845215,
+    "main_base_state_difference_fraction": 0.9104714393615723,
+    "main_control_state_difference_fraction": 0.8512020111083984,
+    "main_control_argmax_difference_fraction": 0.304931640625,
+    "causal_mask_nonzero": 0,
+    "message_q3_mismatches": 0,
+    "row_sum_max_error": 3.5762786865234375e-07,
+    "relation_write_mean": 1.6944392522176108,
+    "relation_write_nonzero_fraction": 0.7410944302876791,
+    "packed_xnor": {
+      "tested_scores": 65536,
+      "packed_bytes_per_plane": 64,
+      "plane_pairs_per_score": 36,
+      "q3_dot_xnor_mismatches": 0,
+      "max_absolute_error": 0
+    }
+  },
+  "direct_gates": {
+    "wrapper_exact": true,
+    "packed_xnor_exact": true,
+    "causal_q3_rows_exact": true,
+    "message_ownership_diff_ge_20pct": true,
+    "main_base_state_diff_ge_20pct": true,
+    "main_control_state_diff_ge_20pct": true,
+    "main_control_argmax_diff_ge_5pct": true,
+    "relation_write_active_finite": true
+  },
+  "quality": {
+    "tokens": 8192,
+    "arms": {
+      "base": {
+        "bpc": 3.401409335434437,
+        "accuracy": 0.4683837890625
+      },
+      "main": {
+        "bpc": 4.32797884196043,
+        "accuracy": 0.3516845703125
+      },
+      "value_roll": {
+        "bpc": 4.2775807455182076,
+        "accuracy": 0.35888671875
+      },
+      "self_repeat": {
+        "bpc": 3.8849593102931976,
+        "accuracy": 0.4053955078125
+      }
+    },
+    "comparisons": {
+      "base": {
+        "gain_bpc": -0.9265695065259933,
+        "wins": 0,
+        "losses": 32,
+        "ties": 0,
+        "net_win_fraction": -1.0,
+        "bootstrap_95": [
+          0.8507941586896777,
+          1.0037901328876613
+        ]
+      },
+      "value_roll": {
+        "gain_bpc": -0.050398096442222595,
+        "wins": 11,
+        "losses": 21,
+        "ties": 0,
+        "net_win_fraction": -0.3125,
+        "bootstrap_95": [
+          0.024648363515734673,
+          0.07497518621385098
+        ]
+      },
+      "self_repeat": {
+        "gain_bpc": -0.4430195316672325,
+        "wins": 0,
+        "losses": 32,
+        "ties": 0,
+        "net_win_fraction": -1.0,
+        "bootstrap_95": [
+          0.406489915587008,
+          0.4781614730134606
+        ]
+      }
+    }
+  },
+  "quality_gates": {
+    "gain_over_base_ge_001": false,
+    "gain_over_roll_ge_001": false,
+    "gain_over_self_ge_001": false,
+    "accuracy_noninferior_all": false,
+    "base_window_net_ge_10pct": false,
+    "roll_window_net_ge_10pct": false,
+    "self_window_net_ge_10pct": false,
+    "all_bootstrap_upper_lt_zero": false
+  },
+  "sign_sha256": "0ece3f1ed34c40b27fa99d5e04e0ceac82ef0d39c3501e52c1961cc55d249aa0",
+  "asset_hashes": {
+    "code": "005123cd3c8d35fa8c848a1de8dc730a86590fcf75b6cb075b5485e26f9607d6",
+    "card": "1efb94dc03daab349b486bce9cb3d27c329fd44eda2fd8306053f295ea5e1707",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a"
+  },
+  "claim_boundary": "frozen-body A/B dual-write direct gate; no body learning unless all gates pass"
+}

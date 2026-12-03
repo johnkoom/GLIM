@@ -1,0 +1,81 @@
+{
+  "code_version": "GLIM3_303Q_LOCAL_SUBGRAPH_TEACHER_CEILING_V1",
+  "status": "EXTERNAL_FLOAT_TEACHER_RECON_ONLY",
+  "verdict": "CLOSE_LOCAL_SUBGRAPH_FEATURE_LEARNING",
+  "split_audit": {
+    "source": "D:\\GLIM_CORPUS_J25\\glim_j25_lm_bulk_append.txt",
+    "requested_unique": 4000,
+    "unique": 4000,
+    "duplicates_removed": 0,
+    "train": 3233,
+    "test": 767,
+    "exact_train_test_overlap": 0
+  },
+  "integrity": {
+    "train_queries_each": [
+      300,
+      300
+    ],
+    "test_queries": 100,
+    "pair_leaks": 0,
+    "false_negatives": 0,
+    "finite_features": true,
+    "feature_columns": 29,
+    "address_audit": {
+      "words": 29989,
+      "roundtrip_mismatches": 0,
+      "address_collisions": 0,
+      "address_sha256": "CE122517DCFEA71A4FA572F26F090C9C230B071819365EA3A284C8B008EF6651"
+    }
+  },
+  "choice_difference": {
+    "CCTC": 0.69,
+    "가짜_303501": 0.92,
+    "가짜_303502": 0.86,
+    "가짜_303503": 0.98
+  },
+  "mechanism_gates": {
+    "S1_integrity": true,
+    "S2_teacher_differs_from_cctc_ge_20pct": true,
+    "S3_teacher_differs_from_each_fake_ge_20pct": true
+  },
+  "answer_accuracy_opened": true,
+  "accuracy_percent": {
+    "CCTC": 21.0,
+    "교사": 25.0,
+    "가짜_303501": 8.0,
+    "가짜_303502": 13.0,
+    "가짜_303503": 11.0
+  },
+  "strongest_fake": "가짜_303502",
+  "bootstrap": {
+    "vs_cctc": {
+      "sentences": 92,
+      "ci95": [
+        -3.9603960396039604,
+        12.121212121212121
+      ]
+    },
+    "vs_fake": {
+      "sentences": 92,
+      "ci95": [
+        1.9417475728155338,
+        22.857142857142858
+      ]
+    }
+  },
+  "performance_gates": {
+    "Q1_teacher_vs_cctc_ge_5pp": false,
+    "Q2_teacher_vs_fake_ge_10pp": true
+  },
+  "elapsed_seconds": 25.958159685134888,
+  "hashes": {
+    "card_sha256": "918C1A204BFB5D77B62724917FDB0BE7232CFB7FEB5CB5B936C2C0AE11432FA6",
+    "code_sha256": "203555F182F6750F16655533DC138139C3792CE29284DE0BC1E45DA9F7BAED69"
+  },
+  "claim_boundary": [
+    "GLIM 승격 아님",
+    "부동소수 외부교사 정보상한",
+    "통과해도 정수 번역 전 공식상승 0"
+  ]
+}

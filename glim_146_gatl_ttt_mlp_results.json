@@ -1,0 +1,39 @@
+{
+  "experiment_name": "GLIM146_GATL_TTT_MLP",
+  "code_version": "146_BITS58_XL12_MUON_GATL_TTT_MLP_PAIRED1K_V1",
+  "status": "PREFLIGHT_REJECT_PRIOR_DUPLICATE",
+  "efficacy_result": null,
+  "valid_work": {
+    "cpu_self_test": "pass",
+    "cuda_self_test": "pass",
+    "cuda_smoke_steps": 3,
+    "cuda_smoke_peak_gib": 4.24,
+    "baseline_reproduction": {
+      "step_200_loss": 2.9108,
+      "step_400_loss": 2.6138,
+      "matches_sealed_136_log": true
+    }
+  },
+  "rejection": {
+    "primary_prior": "GLIM_90_TTT_MLP_WEIGHT_STATE_DIRECT",
+    "primary_prior_verdict": "STOP_TTT_MLP_WEIGHT_STATE_NO_NUMERIC_REPAIR",
+    "primary_prior_bpc": {
+      "true": 9.670523920122626,
+      "owner_shuffle": 9.666513284704505,
+      "rwkv": 9.05379138240618
+    },
+    "secondary_prior": "GLIM3_50B_LOCAL_SHARED_FAST_WEIGHT_NATURAL_CONFIRM",
+    "secondary_prior_verdict": "SHARED_FAST_WEIGHT_NATURAL_REJECT",
+    "secondary_prior_delta": {
+      "candidate_minus_control_bpc": -0.05479951997501953,
+      "semantic_margin_gain_bpc": -0.0406830832362175
+    },
+    "review_findings": [
+      "GLIM146 dual-form TTT-MLP is not a new mechanism relative to GLIM90",
+      "causality self-test covered one 16-token chunk instead of T256 cross-chunk carry",
+      "proposed 0.020 early gate conflicted with the sealed 0.050 queue contract",
+      "step-zero function differed because one mLSTM C backend was replaced rather than identity-gated"
+    ]
+  },
+  "execution_boundary": "B146 efficacy training never started. No BPC gain, 50M, slope, 2G, semantic, or 1.5 claim."
+}

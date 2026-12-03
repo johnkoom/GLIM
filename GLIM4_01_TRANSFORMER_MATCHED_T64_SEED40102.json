@@ -1,0 +1,161 @@
+{
+  "schema": "GLIM4_01_TRANSFORMER_MATCHED_SCALING_V1",
+  "verdict": "PASS_MATCHED_TRANSFORMER_RUN",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "seed": 40102,
+    "context_characters": 64,
+    "markers": [
+      100000,
+      400000,
+      1000000,
+      2000000,
+      4000000,
+      10000000,
+      40000000
+    ],
+    "validation_chars": 200000,
+    "sample_positions": 1024,
+    "sample_rule": "unique linspace positions from 1 through validation_chars-1",
+    "tokens_per_step": 4096,
+    "width": 256,
+    "layers": 6,
+    "heads": 8,
+    "expansion": 1024,
+    "peak_lr": 0.0003,
+    "warmup_targets": 100000,
+    "lr_floor_ratio": 0.1,
+    "weight_decay": 0.1,
+    "single_continuous_corpus_pass": true,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_total_bytes": 8589410304,
+    "torch": "2.5.1+cu121",
+    "bf16": true,
+    "peak_allocated_bytes": 910246912,
+    "peak_reserved_bytes": 1151336448
+  },
+  "model": {
+    "architecture": "causal pre-LN Transformer, tied legal-character embedding/head",
+    "parameter_count": 7604992,
+    "parameter_bytes_fp32": 30419968,
+    "checkpoint_bytes": 41889527,
+    "checkpoint_sha256": "8aea9a6be8acb9441344290f55fe12ada8bf65d8e597843df620d16587cd847e"
+  },
+  "scale": [
+    {
+      "train_prefix_chars": 100000,
+      "target_exposures_cumulative": 99999,
+      "target_exposures_stage": 99999,
+      "optimizer_steps_cumulative": 26,
+      "sampled_validation_bpc": 9.743084951052731,
+      "train_stage_seconds": 0.9072226000134833,
+      "sample_eval_seconds": 0.06221850001020357,
+      "stage_targets_per_second": 110225.42868587466,
+      "learning_rate_end": 0.000299997
+    },
+    {
+      "train_prefix_chars": 400000,
+      "target_exposures_cumulative": 399999,
+      "target_exposures_stage": 300000,
+      "optimizer_steps_cumulative": 101,
+      "sampled_validation_bpc": 6.086887272101942,
+      "train_stage_seconds": 1.5097489000181668,
+      "sample_eval_seconds": 0.045898000011220574,
+      "stage_targets_per_second": 198708.54020585152,
+      "learning_rate_end": 0.0002999623402727905
+    },
+    {
+      "train_prefix_chars": 1000000,
+      "target_exposures_cumulative": 999999,
+      "target_exposures_stage": 600000,
+      "optimizer_steps_cumulative": 248,
+      "sampled_validation_bpc": 5.30392561598152,
+      "train_stage_seconds": 3.0322154000168666,
+      "sample_eval_seconds": 0.047707000019727275,
+      "stage_targets_per_second": 197875.12456953505,
+      "learning_rate_end": 0.00029966118700530236
+    },
+    {
+      "train_prefix_chars": 2000000,
+      "target_exposures_cumulative": 1999999,
+      "target_exposures_stage": 1000000,
+      "optimizer_steps_cumulative": 493,
+      "sampled_validation_bpc": 5.031234132973938,
+      "train_stage_seconds": 5.045470800017938,
+      "sample_eval_seconds": 0.04583340001408942,
+      "stage_targets_per_second": 198197.55967994992,
+      "learning_rate_end": 0.00029849216304918925
+    },
+    {
+      "train_prefix_chars": 4000000,
+      "target_exposures_cumulative": 3999999,
+      "target_exposures_stage": 2000000,
+      "optimizer_steps_cumulative": 982,
+      "sampled_validation_bpc": 4.429418055666583,
+      "train_stage_seconds": 9.973728300014045,
+      "sample_eval_seconds": 0.04588049999438226,
+      "stage_targets_per_second": 200526.81804026922,
+      "learning_rate_end": 0.00029368502770888127
+    },
+    {
+      "train_prefix_chars": 10000000,
+      "target_exposures_cumulative": 9999999,
+      "target_exposures_stage": 6000000,
+      "optimizer_steps_cumulative": 2447,
+      "sampled_validation_bpc": 3.983228367681128,
+      "train_stage_seconds": 31.078833200008376,
+      "sample_eval_seconds": 0.04634749999968335,
+      "stage_targets_per_second": 193057.44077928842,
+      "learning_rate_end": 0.00026102146502856953
+    },
+    {
+      "train_prefix_chars": 40000000,
+      "target_exposures_cumulative": 39999999,
+      "target_exposures_stage": 30000000,
+      "optimizer_steps_cumulative": 9772,
+      "sampled_validation_bpc": 3.501259286741258,
+      "train_stage_seconds": 150.71334789998946,
+      "sample_eval_seconds": 0.04578789998777211,
+      "stage_targets_per_second": 199053.3713039633,
+      "learning_rate_end": 2.9999999999999997e-05
+    }
+  ],
+  "final_validation": {
+    "sampled_bpc": 3.501259286741258,
+    "full_bpc": 3.406361996649985,
+    "full_scored_characters": 199999,
+    "full_eval_seconds": 8.774446199997328,
+    "strict_loaded_sampled_bpc": 3.501259286741258,
+    "strict_load_error": 0.0
+  },
+  "timing": {
+    "load_seconds": 1.3427009000151884,
+    "training_seconds": 202.60209039997426,
+    "targets_per_second_overall": 197431.32423279816
+  },
+  "alphabet_audit": {
+    "source_vocab": 1817,
+    "legal_vocab": 11185,
+    "hangul_in_cache": 1804,
+    "specials": 13,
+    "mapping_sha256": "af461b83984cff6bebd903fe4c43575aa22057188200b91d97c7e5ffe6a2ca9c"
+  },
+  "provenance": {
+    "code_sha256": "78d267c58b064d0b73a85f4074aaa587abbfcfae2650d8b0401e3d4641e798c6",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_prefix_sha256": "2fb4193ed928b850c0e85ee1a17d90c13b8cdae4de26060bc5f898a02132a734",
+    "validation_sha256": "b72da1731b03c680d9731081ec4d97c986e8a4946b161bf9c1d4a3a117a115cc",
+    "sample_positions_sha256": "a3fea9d77c23834a0676cf19434592fead384f73da4d6dabe883f790f2b88d68"
+  },
+  "gates": {
+    "finite_scale_bpc": true,
+    "strict_checkpoint_load": true,
+    "same_legal_output_vocab_as_glim4_01": true,
+    "single_corpus_pass": true,
+    "no_external_model": true
+  },
+  "claim_boundary": "One fixed Transformer configuration; compare both seeds and both context lanes before a winner claim."
+}

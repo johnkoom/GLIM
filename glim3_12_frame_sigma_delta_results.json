@@ -1,0 +1,882 @@
+{
+  "code_version": "GLIM3_12",
+  "question": "Can integer sigma-delta conservation of omitted GLIM frame mass turn sample diversity into deterministic binary-state generation?",
+  "formula": {
+    "target": "sum(rank_weight_i * sign(top8_frame_i))",
+    "residual": "R <- sat13(R + target - 255*sign(selected_frame))",
+    "selection": "max residual correlation among qmargin<=16 candidates",
+    "rank_weights": [
+      128,
+      64,
+      32,
+      16,
+      8,
+      4,
+      2,
+      1
+    ]
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_05_restored_frame_register.pt",
+    "code_version": "GLIM3_05",
+    "glim_bpc": 4.511639884166979
+  },
+  "paired_teacher_forced": {
+    "windows": 256,
+    "tokens": 65536,
+    "baseline_bpc": 4.49638837669714,
+    "debt_bpc": 4.496451580321332,
+    "debt_bpc_delta": 6.320362419208217e-05,
+    "teacher_top1_switch_rate": 0.134033203125,
+    "diagnostics": {
+      "ambiguous_rate": 0.2555999755859375,
+      "deposit_rate": 0.45832350963610224,
+      "repay_rate": 0.25007787149661453,
+      "nonzero_rate": 0.8256904324225616,
+      "saturation_rate": 0.027573684058211256,
+      "mean_abs_debt": 0.31999687813549826
+    }
+  },
+  "arms": {
+    "baseline": {
+      "runs": 4,
+      "text": {
+        "dominant_char_ratio": {
+          "mean": 0.28500000000000003,
+          "std": 0.01499999999999999,
+          "min": 0.27,
+          "max": 0.31
+        },
+        "repeat4": {
+          "mean": 0.34536082474226804,
+          "std": 0.08702032482543368,
+          "min": 0.24742268041237114,
+          "max": 0.4639175257731959
+        },
+        "suffix_cycle_ratio": {
+          "mean": 0.2505189255189255,
+          "std": 0.0971911746984072,
+          "min": 0.14285714285714285,
+          "max": 0.38461538461538464
+        },
+        "unique_char_ratio": {
+          "mean": 0.30500000000000005,
+          "std": 0.033541019662496854,
+          "min": 0.25,
+          "max": 0.34
+        },
+        "unique_token_ratio": {
+          "mean": 0.30500000000000005,
+          "std": 0.033541019662496854,
+          "min": 0.25,
+          "max": 0.34
+        },
+        "word_bigram_repeat": {
+          "mean": 0.2336822660098522,
+          "std": 0.0974634268813733,
+          "min": 0.1071428571428571,
+          "max": 0.3448275862068966
+        },
+        "word_trigram_repeat": {
+          "mean": 0.13392857142857142,
+          "std": 0.09235786100704108,
+          "min": 0.0,
+          "max": 0.25
+        }
+      },
+      "state": {
+        "adjacent_sign_flip_rate": {
+          "mean": 0.4441830413510101,
+          "std": 0.003438921255629486,
+          "min": 0.4388415404040404,
+          "max": 0.44823232323232326
+        },
+        "ambiguous_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "base_debt_top1_switch_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "coarse_effective_rank": {
+          "mean": 13.144967359955885,
+          "std": 0.610806685096714,
+          "min": 12.225682189745415,
+          "max": 13.93354370098574
+        },
+        "coarse_sign_unique_ratio": {
+          "mean": 0.8875000000000001,
+          "std": 0.03766629793329844,
+          "min": 0.83,
+          "max": 0.93
+        },
+        "debt_unique_ratio": {
+          "mean": 0.01,
+          "std": 0.0,
+          "min": 0.01,
+          "max": 0.01
+        },
+        "deposit_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "fixed_word_unique_ratio": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "mean_abs_debt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "nonzero_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "positive_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "repay_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "saturation_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "scorers": {
+        "glim": {
+          "chosen_nll": {
+            "mean": 1.4919089958257974,
+            "std": 0.059559852297062836,
+            "min": 1.4123619691282512,
+            "max": 1.5768068093806504
+          },
+          "effective_vocabulary": {
+            "mean": 127.72937869608401,
+            "std": 5.948345547544129,
+            "min": 122.85008064508438,
+            "max": 137.55962837457656
+          },
+          "entropy_nats": {
+            "mean": 3.68876153409481,
+            "std": 0.07277917787017565,
+            "min": 3.6134940475225448,
+            "max": 3.7976457083225252
+          },
+          "top1_probability": {
+            "mean": 0.3459165425994434,
+            "std": 0.01352212751553092,
+            "min": 0.3278339811228216,
+            "max": 0.3650245969928801
+          },
+          "top1_top2_margin": {
+            "mean": 0.24266028342070062,
+            "std": 0.01384109854513016,
+            "min": 0.2282243151590228,
+            "max": 0.26538970043882726
+          }
+        },
+        "probe": {
+          "chosen_nll": {
+            "mean": 1.6293675375171008,
+            "std": 0.044427802404619444,
+            "min": 1.5717586886137724,
+            "max": 1.676976322606206
+          },
+          "effective_vocabulary": {
+            "mean": 119.7812038719654,
+            "std": 5.223845567895939,
+            "min": 113.88215571641922,
+            "max": 128.21344037532808
+          },
+          "entropy_nats": {
+            "mean": 3.6659518437087537,
+            "std": 0.059852348973433604,
+            "min": 3.6104804372787473,
+            "max": 3.7603032857179643
+          },
+          "top1_probability": {
+            "mean": 0.35199944410007444,
+            "std": 0.01092306924148905,
+            "min": 0.3359761459194124,
+            "max": 0.36554791623726485
+          },
+          "top1_top2_margin": {
+            "mean": 0.249590590884909,
+            "std": 0.009378089024818436,
+            "min": 0.237688409332186,
+            "max": 0.263942081797868
+          }
+        }
+      },
+      "head_argmax_agreement": {
+        "mean": 0.73,
+        "std": 0.03741657386773945,
+        "min": 0.69,
+        "max": 0.79
+      },
+      "pairwise_6gram_jaccard": {
+        "mean": 0.17715315781353516,
+        "std": 0.0,
+        "min": 0.17715315781353516,
+        "max": 0.17715315781353516
+      }
+    },
+    "sigma_delta": {
+      "runs": 4,
+      "text": {
+        "dominant_char_ratio": {
+          "mean": 0.2675,
+          "std": 0.012990381056766568,
+          "min": 0.26,
+          "max": 0.29
+        },
+        "repeat4": {
+          "mean": 0.32989690721649484,
+          "std": 0.01630040031014628,
+          "min": 0.30927835051546393,
+          "max": 0.35051546391752575
+        },
+        "suffix_cycle_ratio": {
+          "mean": 0.22634508348794063,
+          "std": 0.037043372892410796,
+          "min": 0.17857142857142858,
+          "max": 0.2727272727272727
+        },
+        "unique_char_ratio": {
+          "mean": 0.2775,
+          "std": 0.017853571071357124,
+          "min": 0.25,
+          "max": 0.3
+        },
+        "unique_token_ratio": {
+          "mean": 0.2775,
+          "std": 0.017853571071357124,
+          "min": 0.25,
+          "max": 0.3
+        },
+        "word_bigram_repeat": {
+          "mean": 0.1908068783068783,
+          "std": 0.029612721342458927,
+          "min": 0.14814814814814814,
+          "max": 0.2222222222222222
+        },
+        "word_trigram_repeat": {
+          "mean": 0.08475783475783477,
+          "std": 0.031184870767791535,
+          "min": 0.038461538461538436,
+          "max": 0.11538461538461542
+        }
+      },
+      "state": {
+        "adjacent_sign_flip_rate": {
+          "mean": 0.4422841698232324,
+          "std": 0.0024972577677964815,
+          "min": 0.4390190972222222,
+          "max": 0.44604245580808083
+        },
+        "ambiguous_rate": {
+          "mean": 0.27728437361464886,
+          "std": 0.008085289402800714,
+          "min": 0.2636363636363636,
+          "max": 0.28440366972477066
+        },
+        "base_debt_top1_switch_rate": {
+          "mean": 0.1625,
+          "std": 0.014790199457749034,
+          "min": 0.14,
+          "max": 0.18
+        },
+        "coarse_effective_rank": {
+          "mean": 12.77680200931193,
+          "std": 0.11476570349045181,
+          "min": 12.582044721031304,
+          "max": 12.865327310874905
+        },
+        "coarse_sign_unique_ratio": {
+          "mean": 0.8674999999999999,
+          "std": 0.03112474899497186,
+          "min": 0.82,
+          "max": 0.9
+        },
+        "debt_unique_ratio": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "deposit_rate": {
+          "mean": 0.4419826466356134,
+          "std": 0.006568675010690144,
+          "min": 0.43260188170454716,
+          "max": 0.4507611071741259
+        },
+        "fixed_word_unique_ratio": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "mean_abs_debt": {
+          "mean": 0.12053730923833272,
+          "std": 0.011564378552220318,
+          "min": 0.10460490352389487,
+          "max": 0.1372926143433796
+        },
+        "nonzero_rate": {
+          "mean": 0.7704352128650555,
+          "std": 0.034676330441187675,
+          "min": 0.7181271484138769,
+          "max": 0.8128300593779968
+        },
+        "positive_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "repay_rate": {
+          "mean": 0.1673612767848846,
+          "std": 0.0066515054104432265,
+          "min": 0.1607086343024302,
+          "max": 0.17691829545540852
+        },
+        "saturation_rate": {
+          "mean": 0.0005899312623618815,
+          "std": 0.0006120884247441295,
+          "min": 0.0,
+          "max": 0.0014106583019549196
+        }
+      },
+      "scorers": {
+        "glim": {
+          "chosen_nll": {
+            "mean": 1.4678797841258349,
+            "std": 0.037322242158370315,
+            "min": 1.4244976356625556,
+            "max": 1.5275195328891278
+          },
+          "effective_vocabulary": {
+            "mean": 123.65167128324508,
+            "std": 4.11171904611738,
+            "min": 120.1319250035286,
+            "max": 130.66140528917313
+          },
+          "entropy_nats": {
+            "mean": 3.637558698952198,
+            "std": 0.05539492371199787,
+            "min": 3.594148404598236,
+            "max": 3.732125386595726
+          },
+          "top1_probability": {
+            "mean": 0.35449085333850233,
+            "std": 0.010536306631725213,
+            "min": 0.33644886530935764,
+            "max": 0.36297024089843033
+          },
+          "top1_top2_margin": {
+            "mean": 0.254317588165868,
+            "std": 0.014136899394019624,
+            "min": 0.23063088305294513,
+            "max": 0.26571450372226535
+          }
+        },
+        "probe": {
+          "chosen_nll": {
+            "mean": 1.6212063539680095,
+            "std": 0.039655662290279836,
+            "min": 1.5551078889146448,
+            "max": 1.6602668692171574
+          },
+          "effective_vocabulary": {
+            "mean": 117.95109033495187,
+            "std": 2.8161171760485284,
+            "min": 114.60994984269142,
+            "max": 122.4101463675499
+          },
+          "entropy_nats": {
+            "mean": 3.6196112811565397,
+            "std": 0.05385000256998328,
+            "min": 3.571450135707855,
+            "max": 3.7031554043293
+          },
+          "top1_probability": {
+            "mean": 0.3622482015425339,
+            "std": 0.009652433968514786,
+            "min": 0.3456517370790243,
+            "max": 0.3696812814474106
+          },
+          "top1_top2_margin": {
+            "mean": 0.2672437818464823,
+            "std": 0.013605576013650344,
+            "min": 0.24372454846277833,
+            "max": 0.2758674843609333
+          }
+        }
+      },
+      "head_argmax_agreement": {
+        "mean": 0.71,
+        "std": 0.0324037034920393,
+        "min": 0.67,
+        "max": 0.76
+      },
+      "pairwise_6gram_jaccard": {
+        "mean": 0.1483929988001815,
+        "std": 0.0,
+        "min": 0.1483929988001815,
+        "max": 0.1483929988001815
+      }
+    }
+  },
+  "effects": {
+    "repeat4_delta": -0.015463917525773196,
+    "repeat4_improvement": 0.015463917525773196,
+    "top1_switch_rate": 0.1625,
+    "residual_state_unique_ratio": 1.0
+  },
+  "gates": {
+    "quality": true,
+    "winner_switch": true,
+    "repetition": false
+  },
+  "efficiency": {
+    "logical_state_bits": 754,
+    "simulator_state_bytes": 116,
+    "rank_weighted_bit_adds_per_token": 464,
+    "candidate_bit_correlations_per_token": 464,
+    "parameters": 0,
+    "training_graph": 0,
+    "backward_calls": 0,
+    "optimizer_bytes": 0,
+    "packed_xnor_executed": 0
+  },
+  "verdict": "GLIM_FRAME_SIGMA_DELTA_REJECT",
+  "next": "reject this conservation rule without tuning its thresholds",
+  "runs": {
+    "baseline": [
+      {
+        "prompt": "봄비가 내리는 저녁",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": false,
+        "continuation": "이 있다.\n\"그러나 그 다른 자신의 눈을 가지고 있는 것이다. 그러나 그 자신의 기회에 대한 일이 있는 것이다.\n그러나 그 자기 위에 대해 주장 한 가지 않는 것이다.\n그러나 그 ",
+        "text": "봄비가 내리는 저녁이 있다.\n\"그러나 그 다른 자신의 눈을 가지고 있는 것이다. 그러나 그 자신의 기회에 대한 일이 있는 것이다.\n그러나 그 자기 위에 대해 주장 한 가지 않는 것이다.\n그러나 그 ",
+        "text_metrics": {
+          "repeat4": 0.24742268041237114,
+          "suffix_cycle_ratio": 0.3,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.32,
+          "unique_token_ratio": 0.32,
+          "word_bigram_repeat": 0.1724137931034483,
+          "word_trigram_repeat": 0.1071428571428571
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.93,
+          "adjacent_sign_flip_rate": 0.4388415404040404,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 13.93354370098574,
+          "debt_unique_ratio": 0.01,
+          "base_debt_top1_switch_rate": 0.0,
+          "ambiguous_rate": 0.0,
+          "deposit_rate": 0.0,
+          "repay_rate": 0.0,
+          "nonzero_rate": 0.0,
+          "saturation_rate": 0.0,
+          "mean_abs_debt": 0.0
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.7113310784101485,
+            "effective_vocabulary": 127.3555617260933,
+            "top1_probability": 0.34100100497715174,
+            "top1_top2_margin": 0.2366575132496655,
+            "chosen_nll": 1.5071196354925633
+          },
+          "probe": {
+            "entropy_nats": 3.674744029045105,
+            "effective_vocabulary": 118.66351717948913,
+            "top1_probability": 0.3491207787208259,
+            "top1_top2_margin": 0.24760192058980465,
+            "chosen_nll": 1.667982610538602
+          }
+        },
+        "head_argmax_agreement": 0.69
+      },
+      {
+        "prompt": "오늘 아침에 일어나니",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": false,
+        "continuation": " 그 다른 것이 아니라 나는 것이 아니다. 그러나 그 자신의 눈을 알고 있는 것이다. 그러나 그 자기 위에 있는 것이 아니라 나는 것이 아니라 하고 있는 것이다. 그러나 그 자기 ",
+        "text": "오늘 아침에 일어나니 그 다른 것이 아니라 나는 것이 아니다. 그러나 그 자신의 눈을 알고 있는 것이다. 그러나 그 자기 위에 있는 것이 아니라 나는 것이 아니라 하고 있는 것이다. 그러나 그 자기 ",
+        "text_metrics": {
+          "repeat4": 0.4639175257731959,
+          "suffix_cycle_ratio": 0.38461538461538464,
+          "dominant_char_ratio": 0.31,
+          "unique_char_ratio": 0.25,
+          "unique_token_ratio": 0.25,
+          "word_bigram_repeat": 0.31034482758620685,
+          "word_trigram_repeat": 0.1785714285714286
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.83,
+          "adjacent_sign_flip_rate": 0.44823232323232326,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 12.225682189745415,
+          "debt_unique_ratio": 0.01,
+          "base_debt_top1_switch_rate": 0.0,
+          "ambiguous_rate": 0.0,
+          "deposit_rate": 0.0,
+          "repay_rate": 0.0,
+          "nonzero_rate": 0.0,
+          "saturation_rate": 0.0,
+          "mean_abs_debt": 0.0
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.6134940475225448,
+            "effective_vocabulary": 123.15224403858184,
+            "top1_probability": 0.3650245969928801,
+            "top1_top2_margin": 0.26538970043882726,
+            "chosen_nll": 1.4123619691282512
+          },
+          "probe": {
+            "entropy_nats": 3.6104804372787473,
+            "effective_vocabulary": 118.36570221662521,
+            "top1_probability": 0.36554791623726485,
+            "top1_top2_margin": 0.263942081797868,
+            "chosen_nll": 1.5717586886137724
+          }
+        },
+        "head_argmax_agreement": 0.79
+      },
+      {
+        "prompt": "한글은 세종대왕이 만든",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": false,
+        "continuation": " 것이다.\n그러나 그 자신의 기업이 없는 것이 아니라 그 자기 위해 가장 중요한 것이다.\n\"그러나 그 다른 사람들이 아니라 나는 것이 아니라 하나 그 자기 위에 있는 것이 아니라 ",
+        "text": "한글은 세종대왕이 만든 것이다.\n그러나 그 자신의 기업이 없는 것이 아니라 그 자기 위해 가장 중요한 것이다.\n\"그러나 그 다른 사람들이 아니라 나는 것이 아니라 하나 그 자기 위에 있는 것이 아니라 ",
+        "text_metrics": {
+          "repeat4": 0.27835051546391754,
+          "suffix_cycle_ratio": 0.14285714285714285,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.34,
+          "unique_token_ratio": 0.34,
+          "word_bigram_repeat": 0.1071428571428571,
+          "word_trigram_repeat": 0.0
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.88,
+          "adjacent_sign_flip_rate": 0.4439512310606061,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 13.302133967150262,
+          "debt_unique_ratio": 0.01,
+          "base_debt_top1_switch_rate": 0.0,
+          "ambiguous_rate": 0.0,
+          "deposit_rate": 0.0,
+          "repay_rate": 0.0,
+          "nonzero_rate": 0.0,
+          "saturation_rate": 0.0,
+          "mean_abs_debt": 0.0
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.7976457083225252,
+            "effective_vocabulary": 137.55962837457656,
+            "top1_probability": 0.3278339811228216,
+            "top1_top2_margin": 0.2282243151590228,
+            "chosen_nll": 1.5768068093806504
+          },
+          "probe": {
+            "entropy_nats": 3.7603032857179643,
+            "effective_vocabulary": 128.21344037532808,
+            "top1_probability": 0.3359761459194124,
+            "top1_top2_margin": 0.237688409332186,
+            "chosen_nll": 1.676976322606206
+          }
+        },
+        "head_argmax_agreement": 0.71
+      },
+      {
+        "prompt": "인공지능이란 컴퓨터가",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": false,
+        "continuation": " 아니라 하지 않는 것이다.\n그러나 그 자기 위에 대해 가장 한 일이 없다. 그러나 그 다른 사람들이 아니라 나는 것이 아니라 나는 것이 아니라 하지 않는 것이다.\n그러나 그 자기",
+        "text": "인공지능이란 컴퓨터가 아니라 하지 않는 것이다.\n그러나 그 자기 위에 대해 가장 한 일이 없다. 그러나 그 다른 사람들이 아니라 나는 것이 아니라 나는 것이 아니라 하지 않는 것이다.\n그러나 그 자기",
+        "text_metrics": {
+          "repeat4": 0.3917525773195877,
+          "suffix_cycle_ratio": 0.1746031746031746,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.31,
+          "unique_token_ratio": 0.31,
+          "word_bigram_repeat": 0.3448275862068966,
+          "word_trigram_repeat": 0.25
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.91,
+          "adjacent_sign_flip_rate": 0.4457070707070707,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 13.118509581942124,
+          "debt_unique_ratio": 0.01,
+          "base_debt_top1_switch_rate": 0.0,
+          "ambiguous_rate": 0.0,
+          "deposit_rate": 0.0,
+          "repay_rate": 0.0,
+          "nonzero_rate": 0.0,
+          "saturation_rate": 0.0,
+          "mean_abs_debt": 0.0
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.6325753021240232,
+            "effective_vocabulary": 122.85008064508438,
+            "top1_probability": 0.34980658730492,
+            "top1_top2_margin": 0.24036960483528674,
+            "chosen_nll": 1.4713475693017244
+          },
+          "probe": {
+            "entropy_nats": 3.6182796227931977,
+            "effective_vocabulary": 113.88215571641922,
+            "top1_probability": 0.35735293552279473,
+            "top1_top2_margin": 0.24912995181977748,
+            "chosen_nll": 1.600752528309822
+          }
+        },
+        "head_argmax_agreement": 0.73
+      }
+    ],
+    "sigma_delta": [
+      {
+        "prompt": "봄비가 내리는 저녁",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": true,
+        "continuation": " 아이들이 없는 것이다.\n\"그러나 그 자신의 자기가 없는 것이 아니다. 그러나 그 다른 자신이 없다. 그러나 그 자신의 눈을 알고 있는 것이다.\n그러나 그 자신의 문제가 있는 것이",
+        "text": "봄비가 내리는 저녁 아이들이 없는 것이다.\n\"그러나 그 자신의 자기가 없는 것이 아니다. 그러나 그 다른 자신이 없다. 그러나 그 자신의 눈을 알고 있는 것이다.\n그러나 그 자신의 문제가 있는 것이",
+        "text_metrics": {
+          "repeat4": 0.30927835051546393,
+          "suffix_cycle_ratio": 0.2727272727272727,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.28,
+          "unique_token_ratio": 0.28,
+          "word_bigram_repeat": 0.14814814814814814,
+          "word_trigram_repeat": 0.038461538461538436
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.82,
+          "adjacent_sign_flip_rate": 0.4421756628787879,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 12.855165962334903,
+          "debt_unique_ratio": 1.0,
+          "base_debt_top1_switch_rate": 0.16,
+          "ambiguous_rate": 0.28440366972477066,
+          "deposit_rate": 0.4403669706998615,
+          "repay_rate": 0.1607086343024302,
+          "nonzero_rate": 0.7181271484138769,
+          "saturation_rate": 0.0009490667474926065,
+          "mean_abs_debt": 0.1372926143433796
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.6036561423540117,
+            "effective_vocabulary": 121.83617144584656,
+            "top1_probability": 0.3599503941088915,
+            "top1_top2_margin": 0.26452071845531466,
+            "chosen_nll": 1.4603567138314246
+          },
+          "probe": {
+            "entropy_nats": 3.5729871368408204,
+            "effective_vocabulary": 117.55149963855743,
+            "top1_probability": 0.366849996317178,
+            "top1_top2_margin": 0.2758674843609333,
+            "chosen_nll": 1.6386002422869206
+          }
+        },
+        "head_argmax_agreement": 0.71
+      },
+      {
+        "prompt": "오늘 아침에 일어나니",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": true,
+        "continuation": " 그 다른 것이다.\n그러나 그 자신의 자기가 없는 것이다. 그러나 그 자신이 다른 것이 아니라 하지 않았다.\n\"그러나 그 다른 자신의 마음을 가지고 있는 것이다. 그러나 그 자신이",
+        "text": "오늘 아침에 일어나니 그 다른 것이다.\n그러나 그 자신의 자기가 없는 것이다. 그러나 그 자신이 다른 것이 아니라 하지 않았다.\n\"그러나 그 다른 자신의 마음을 가지고 있는 것이다. 그러나 그 자신이",
+        "text_metrics": {
+          "repeat4": 0.31958762886597936,
+          "suffix_cycle_ratio": 0.17857142857142858,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.3,
+          "unique_token_ratio": 0.3,
+          "word_bigram_repeat": 0.2222222222222222,
+          "word_trigram_repeat": 0.11538461538461542
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.89,
+          "adjacent_sign_flip_rate": 0.4390190972222222,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 12.582044721031304,
+          "debt_unique_ratio": 1.0,
+          "base_debt_top1_switch_rate": 0.18,
+          "ambiguous_rate": 0.2818181818181818,
+          "deposit_rate": 0.43260188170454716,
+          "repay_rate": 0.1615987442433834,
+          "nonzero_rate": 0.7647335150025107,
+          "saturation_rate": 0.0,
+          "mean_abs_debt": 0.10460490352389487
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.594148404598236,
+            "effective_vocabulary": 121.97718339443207,
+            "top1_probability": 0.3585939130373299,
+            "top1_top2_margin": 0.25640424743294715,
+            "chosen_nll": 1.4591452541202308
+          },
+          "probe": {
+            "entropy_nats": 3.571450135707855,
+            "effective_vocabulary": 114.60994984269142,
+            "top1_probability": 0.3696812814474106,
+            "top1_top2_margin": 0.27369510593824087,
+            "chosen_nll": 1.6308504154533148
+          }
+        },
+        "head_argmax_agreement": 0.67
+      },
+      {
+        "prompt": "한글은 세종대왕이 만든",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": true,
+        "continuation": " 것이다.\n그러나 그 자기 위에서 나는 것이 아니라 하나가 아니라 다른 것이다.\n그러나 그 자신이 아니라 나는 것이 아니라 한 일이 없다.\n그러나 그 자신의 자기에 대한 일이 있는",
+        "text": "한글은 세종대왕이 만든 것이다.\n그러나 그 자기 위에서 나는 것이 아니라 하나가 아니라 다른 것이다.\n그러나 그 자신이 아니라 나는 것이 아니라 한 일이 없다.\n그러나 그 자신의 자기에 대한 일이 있는",
+        "text_metrics": {
+          "repeat4": 0.3402061855670103,
+          "suffix_cycle_ratio": 0.25,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.28,
+          "unique_token_ratio": 0.28,
+          "word_bigram_repeat": 0.1785714285714286,
+          "word_trigram_repeat": 0.07407407407407407
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.86,
+          "adjacent_sign_flip_rate": 0.4418994633838384,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 12.865327310874905,
+          "debt_unique_ratio": 1.0,
+          "base_debt_top1_switch_rate": 0.14,
+          "ambiguous_rate": 0.27927927927927926,
+          "deposit_rate": 0.4507611071741259,
+          "repay_rate": 0.17691829545540852,
+          "nonzero_rate": 0.8128300593779968,
+          "saturation_rate": 0.0,
+          "mean_abs_debt": 0.12002833395659386
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.732125386595726,
+            "effective_vocabulary": 130.66140528917313,
+            "top1_probability": 0.33644886530935764,
+            "top1_top2_margin": 0.23063088305294513,
+            "chosen_nll": 1.5275195328891278
+          },
+          "probe": {
+            "entropy_nats": 3.7031554043293,
+            "effective_vocabulary": 122.4101463675499,
+            "top1_probability": 0.3456517370790243,
+            "top1_top2_margin": 0.24372454846277833,
+            "chosen_nll": 1.6602668692171574
+          }
+        },
+        "head_argmax_agreement": 0.7
+      },
+      {
+        "prompt": "인공지능이란 컴퓨터가",
+        "driver_head": "glim",
+        "decode_mode": "greedy",
+        "seed": 2043,
+        "debt_enabled": true,
+        "continuation": " 있다. 그러나 그 자신이 아니라 나는 일이 없다. 그러나 그 다른 말이 아니라 아이가 없는 것이 아니다. 그러나 그 다른 말이 없다. 그러나 그 자신의 눈을 가지고 있는 것이다.",
+        "text": "인공지능이란 컴퓨터가 있다. 그러나 그 자신이 아니라 나는 일이 없다. 그러나 그 다른 말이 아니라 아이가 없는 것이 아니다. 그러나 그 다른 말이 없다. 그러나 그 자신의 눈을 가지고 있는 것이다.",
+        "text_metrics": {
+          "repeat4": 0.35051546391752575,
+          "suffix_cycle_ratio": 0.20408163265306123,
+          "dominant_char_ratio": 0.29,
+          "unique_char_ratio": 0.25,
+          "unique_token_ratio": 0.25,
+          "word_bigram_repeat": 0.2142857142857143,
+          "word_trigram_repeat": 0.11111111111111116
+        },
+        "state_metrics": {
+          "fixed_word_unique_ratio": 1.0,
+          "coarse_sign_unique_ratio": 0.9,
+          "adjacent_sign_flip_rate": 0.44604245580808083,
+          "positive_rate": 0.0,
+          "coarse_effective_rank": 12.804670043006611,
+          "debt_unique_ratio": 1.0,
+          "base_debt_top1_switch_rate": 0.17,
+          "ambiguous_rate": 0.2636363636363636,
+          "deposit_rate": 0.4442006269639189,
+          "repay_rate": 0.17021943313831633,
+          "nonzero_rate": 0.7860501286658373,
+          "saturation_rate": 0.0014106583019549196,
+          "mean_abs_debt": 0.1202233851294626
+        },
+        "scorers": {
+          "glim": {
+            "entropy_nats": 3.6203048622608183,
+            "effective_vocabulary": 120.1319250035286,
+            "top1_probability": 0.36297024089843033,
+            "top1_top2_margin": 0.26571450372226535,
+            "chosen_nll": 1.4244976356625556
+          },
+          "probe": {
+            "entropy_nats": 3.6308524477481843,
+            "effective_vocabulary": 117.23276549100876,
+            "top1_probability": 0.3668097913265228,
+            "top1_top2_margin": 0.2756879886239767,
+            "chosen_nll": 1.5551078889146448
+          }
+        },
+        "head_argmax_agreement": 0.76
+      }
+    ]
+  }
+}

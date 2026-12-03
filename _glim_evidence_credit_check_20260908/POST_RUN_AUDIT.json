@@ -1,0 +1,50 @@
+{
+  "status": "NEGATIVE_RULE_SUPPRESSION_CONFIRMED__POSITIVE_RULE_LEARNING_GAIN_NOT_DEMONSTRATED",
+  "audited_at_utc": "2026-09-08T10:27:23.078600+00:00",
+  "why_add_control": "The registered prior mean alpha=0.25 already nearly matches the supplied SIGNAL condition. Existing gates compare with alpha=0 and 0.5, not the actual initial predictor.",
+  "post_hoc_control": true,
+  "no_model_or_gate_or_dataset_changes": true,
+  "extra_training_calls": 0,
+  "extra_model_prediction_calls": 0,
+  "fixed_initial_control": [
+    {
+      "kind": "SIGNAL",
+      "events": 1280,
+      "fixed_initial_alpha": 0.25,
+      "fixed_initial_alpha_bits_per_target": 0.9712147845273165,
+      "learned_alpha": 0.24986184540876297,
+      "learned_bits_per_target": 0.9712148362934668,
+      "gain_from_learning_vs_initial_frozen_bits_per_target": -5.1766150366283625e-08
+    },
+    {
+      "kind": "REVERSED",
+      "events": 1280,
+      "fixed_initial_alpha": 0.25,
+      "fixed_initial_alpha_bits_per_target": 1.0882293026108592,
+      "learned_alpha": 2.329851451006173e-09,
+      "learned_bits_per_target": 1.000352263375134,
+      "gain_from_learning_vs_initial_frozen_bits_per_target": 0.0878770392357251
+    },
+    {
+      "kind": "NOISE",
+      "events": 1280,
+      "fixed_initial_alpha": 0.25,
+      "fixed_initial_alpha_bits_per_target": 1.029722043569088,
+      "learned_alpha": 0.0008575617245931389,
+      "learned_bits_per_target": 1.0003523003919483,
+      "gain_from_learning_vs_initial_frozen_bits_per_target": 0.029369743177139584
+    }
+  ],
+  "signal_inference": "Frozen SIGNAL benefit versus BASE does not establish a benefit from learning: the initial predictor is slightly better than the learned predictor here.",
+  "negative_inference": "With the same initialization, REVERSED and NOISE improve versus frozen initial confidence, establishing suppression in these controlled cases.",
+  "shift_inference": "The online reversal incurred +33.848755767 bits in the later block despite +0.995950974 bits over the full sequence. The one-bit bound is not a local-block guarantee.",
+  "result_sha256": "2b97588a1a47e263e19d5f2664b95a04c78b332ca9097290fbfd014b6724c3b5",
+  "input_hashes": {
+    "MODEL_LOCK.json": "8eafab514220baa9522b8e821995d36951c71d25aa8a08a11371bba05c27c1d6",
+    "TRAIN_STATE_SIGNAL.json": "14256a94bfda142807f725a5488dea021d4b594a0e53477508d0d2bab0c206c5",
+    "EVAL_SIGNAL.jsonl": "35ad14cf700876e9a512f84b1bc8f4dc48bd2d293f9e63f3ae30fa7bf337d97d",
+    "EVAL_REVERSED.jsonl": "f4f6ccb3947bd28a04b64382fc0c359d98f35a817bf2dd55d2485039ed6c3c88",
+    "EVAL_NOISE.jsonl": "25a21fbb3bec95dc2e06455de1f9ab785165ff247634107312da4da0ac2b829e"
+  },
+  "audit_elapsed_seconds": 0.01465470006223768
+}

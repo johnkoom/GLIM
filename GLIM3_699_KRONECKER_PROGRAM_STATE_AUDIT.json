@@ -1,0 +1,116 @@
+{
+  "experiment": "GLIM3_699_KRONECKER_PROGRAM_STATE_AUDIT_V1",
+  "verdict": "OPEN_KPS_IMPLEMENTATION",
+  "cpu_only": true,
+  "model_training": false,
+  "configuration": {
+    "mode_size": 4,
+    "lanes": 8,
+    "layers": 4,
+    "hidden": 512,
+    "shuffle_seed": 630078
+  },
+  "program_audit": {
+    "axis_unique_programs": [
+      19,
+      21,
+      28
+    ],
+    "legal_joint_programs": 11172,
+    "legal_unique_joint_programs": 11172,
+    "corpus_hangul_rows": 1804,
+    "shuffled_program_rows_moved": 1804,
+    "shuffled_program_moved_rate": 1.0,
+    "true_program_sha256": "d3aecb66d77702f66db20a9c22a5f3c929e5aba1a39adc17ce51c623c4a5d887",
+    "shuffle_program_sha256": "47f96c7fc6091b163a9061620aab9e0721032c4d5add206b2d8fb5ed7ed264a4"
+  },
+  "algebra_audit": {
+    "modewise_explicit_max_error": 4.440892098500626e-16,
+    "generator_commutator_norm": 0.08146700595607258,
+    "reversed_word_operator_distance": 0.0814670059560726,
+    "generator_orthogonal_max_error": 7.417885292814831e-16,
+    "step0_identity_error": 0.0
+  },
+  "engineering": {
+    "generator_params_per_layer": 768,
+    "explicit_token_factor_table_params_per_layer": 692736,
+    "explicit_token_full_operator_params_per_layer": 59113472,
+    "factor_table_to_generator_param_ratio": 902.0,
+    "full_operator_to_generator_param_ratio": 76970.66666666667,
+    "kps_transition_mac_per_token_layer": 6144,
+    "dense_h512_transition_mac_per_token_layer": 262144,
+    "transition_mac_saving_ratio": 42.666666666666664,
+    "observed_bpc_per_ln_scale": 0.09248,
+    "scale_ratio_needed_for_0_1_bpc": 2.948553994706954,
+    "note": "Core transition only; end-to-end wall time and BPC remain unproven."
+  },
+  "shuffle_audit": {
+    "bins": [
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "other",
+        "size": 6
+      },
+      {
+        "kind": "other",
+        "size": 6
+      }
+    ],
+    "movable_rows": 1816,
+    "moved_rows": 1816,
+    "moved_rate_excluding_unk": 1.0,
+    "column_sums_equal": true,
+    "true_row_multiset_sha256": "5aa96c2f521c50dd00e8dcc06e46c3cedea91a567f9ba425ab4c277639bb845f",
+    "row_multiset_equal": true
+  },
+  "provenance": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "frames_sha256": "221a845a0115c09a2669e2958c310a27a0879c207deb149c981c93877c408f26"
+  },
+  "gates": {
+    "axis_program_counts_19_21_28": true,
+    "all_11172_legal_programs_unique": true,
+    "modewise_equals_explicit_kronecker": true,
+    "bit_generators_noncommutative": true,
+    "bit_order_changes_operator": true,
+    "orthogonal_generators": true,
+    "step0_identity": true,
+    "shuffle_row_multiset_equal": true,
+    "shuffle_programs_moved_ge_90pct": true,
+    "transition_compute_headroom_ge_required_0_1_scale": true
+  },
+  "claim_boundary": "This proves a distinct, exact and cheap tensor-state primitive plus fair route maps. It does not prove learnability, heldout BPC, Transformer superiority, wall time, or GLIM ownership."
+}

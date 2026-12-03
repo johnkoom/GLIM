@@ -1,0 +1,327 @@
+{
+  "experiment": "GLIM150_GSI_HRM_MQAR",
+  "code_version": "150_GLIM_COMPOSITIONAL_SELF_INDEX_FENWICK_HRM_V1",
+  "smoke": false,
+  "bpc": 3.5,
+  "question": "Can content self-indexing make O(log T) relation states beat one fixed matrix on GLIM-address MQAR?",
+  "config": {
+    "train_t": 512,
+    "train_writes": 128,
+    "train_queries": 32,
+    "train_batch": 96,
+    "train_steps": 1000,
+    "address_dim": 64,
+    "value_classes": 32,
+    "max_t": 4096,
+    "levels": 13,
+    "optimizer": "AdamW",
+    "lr": 0.003,
+    "seed": 150001
+  },
+  "glim58_audit": {
+    "rows": 11172,
+    "bits": 58,
+    "unique_rows": 11172,
+    "collisions": 0,
+    "rank_float64": 38,
+    "sha256": "365f19916339b8aabdc646b762888e9044f98c85f0a09a55fefd2a0d2dacc208"
+  },
+  "address_audit": {
+    "formula": "normalize(Rcho[c] * Rjung[j] * Rjong[k])",
+    "role_vectors": 68,
+    "per_syllable_embedding_rows": 0,
+    "address_dim": 64,
+    "unique_rows": 11172,
+    "collisions": 0,
+    "sample_offdiag_abs_mean": 0.09964097291231155,
+    "sample_offdiag_abs_max": 0.5625,
+    "sha256": "d33d9b746e32e6e71eec79a8e82881e34505da125a928cd247c83a2bdb3571e8"
+  },
+  "self_tests": {
+    "step0_true_max_abs": 0.0,
+    "step0_shuffle_max_abs": 0.0,
+    "explicit_relation_read_max_abs": 0.0,
+    "explicit_self_index_energy_max_abs": 0.0,
+    "gate_grad_max_abs": 0.30768489837646484,
+    "causal_future_cells": 0
+  },
+  "history": [
+    {
+      "step": 1,
+      "fixed": {
+        "loss_bits": 0.3070535957813263,
+        "accuracy": 0.9527994990348816
+      },
+      "shuffled": {
+        "loss_bits": 0.3070535957813263,
+        "accuracy": 0.9527994990348816
+      },
+      "true": {
+        "loss_bits": 0.3070535957813263,
+        "accuracy": 0.9527994990348816
+      }
+    },
+    {
+      "step": 100,
+      "fixed": {
+        "loss_bits": 0.23424895107746124,
+        "accuracy": 0.9560546875
+      },
+      "shuffled": {
+        "loss_bits": 0.20789797604084015,
+        "accuracy": 0.9547526240348816
+      },
+      "true": {
+        "loss_bits": 0.06260828673839569,
+        "accuracy": 0.9873046875
+      }
+    },
+    {
+      "step": 200,
+      "fixed": {
+        "loss_bits": 0.20416831970214844,
+        "accuracy": 0.9524739980697632
+      },
+      "shuffled": {
+        "loss_bits": 0.1986505538225174,
+        "accuracy": 0.9534505605697632
+      },
+      "true": {
+        "loss_bits": 0.052039749920368195,
+        "accuracy": 0.9889323115348816
+      }
+    },
+    {
+      "step": 300,
+      "fixed": {
+        "loss_bits": 0.18565386533737183,
+        "accuracy": 0.9596354365348816
+      },
+      "shuffled": {
+        "loss_bits": 0.1787014901638031,
+        "accuracy": 0.9622396230697632
+      },
+      "true": {
+        "loss_bits": 0.03349969536066055,
+        "accuracy": 0.9934896230697632
+      }
+    },
+    {
+      "step": 400,
+      "fixed": {
+        "loss_bits": 0.18277698755264282,
+        "accuracy": 0.9635416865348816
+      },
+      "shuffled": {
+        "loss_bits": 0.18026627600193024,
+        "accuracy": 0.9635416865348816
+      },
+      "true": {
+        "loss_bits": 0.0447622574865818,
+        "accuracy": 0.9895833730697632
+      }
+    },
+    {
+      "step": 500,
+      "fixed": {
+        "loss_bits": 0.1749560385942459,
+        "accuracy": 0.9619140625
+      },
+      "shuffled": {
+        "loss_bits": 0.1699448823928833,
+        "accuracy": 0.9606119990348816
+      },
+      "true": {
+        "loss_bits": 0.04308417811989784,
+        "accuracy": 0.9925130605697632
+      }
+    },
+    {
+      "step": 600,
+      "fixed": {
+        "loss_bits": 0.22320279479026794,
+        "accuracy": 0.9485677480697632
+      },
+      "shuffled": {
+        "loss_bits": 0.21492618322372437,
+        "accuracy": 0.9527994990348816
+      },
+      "true": {
+        "loss_bits": 0.048783689737319946,
+        "accuracy": 0.9886068105697632
+      }
+    },
+    {
+      "step": 700,
+      "fixed": {
+        "loss_bits": 0.1810278445482254,
+        "accuracy": 0.9576823115348816
+      },
+      "shuffled": {
+        "loss_bits": 0.1698581576347351,
+        "accuracy": 0.9625651240348816
+      },
+      "true": {
+        "loss_bits": 0.030700558796525,
+        "accuracy": 0.9925130605697632
+      }
+    },
+    {
+      "step": 800,
+      "fixed": {
+        "loss_bits": 0.203120619058609,
+        "accuracy": 0.955078125
+      },
+      "shuffled": {
+        "loss_bits": 0.1984400749206543,
+        "accuracy": 0.9580078125
+      },
+      "true": {
+        "loss_bits": 0.03544509410858154,
+        "accuracy": 0.9934896230697632
+      }
+    },
+    {
+      "step": 900,
+      "fixed": {
+        "loss_bits": 0.22024652361869812,
+        "accuracy": 0.9573568105697632
+      },
+      "shuffled": {
+        "loss_bits": 0.20965485274791718,
+        "accuracy": 0.9606119990348816
+      },
+      "true": {
+        "loss_bits": 0.043486230075359344,
+        "accuracy": 0.9934896230697632
+      }
+    },
+    {
+      "step": 1000,
+      "fixed": {
+        "loss_bits": 0.18064410984516144,
+        "accuracy": 0.962890625
+      },
+      "shuffled": {
+        "loss_bits": 0.17489011585712433,
+        "accuracy": 0.9635416865348816
+      },
+      "true": {
+        "loss_bits": 0.044493403285741806,
+        "accuracy": 0.9918619990348816
+      }
+    }
+  ],
+  "evaluations": {
+    "train_like_T512_W128": {
+      "fixed": {
+        "ce_bits": 0.2078066375106573,
+        "accuracy": 0.95550537109375,
+        "queries": 49152,
+        "gate_mean": 0.0,
+        "gate_min": null,
+        "gate_max": null,
+        "logit_scale": 13.689915657043457
+      },
+      "shuffled": {
+        "ce_bits": 0.1995420934011539,
+        "accuracy": 0.9576619466145834,
+        "queries": 49152,
+        "gate_mean": 1.5734252838101117,
+        "gate_min": 1.3879358768463135,
+        "gate_max": 1.8162733316421509,
+        "logit_scale": 9.104618072509766
+      },
+      "true": {
+        "ce_bits": 0.048338972652951874,
+        "accuracy": 0.98974609375,
+        "queries": 49152,
+        "gate_mean": 0.7474672462885821,
+        "gate_min": 1.4628979442932177e-05,
+        "gate_max": 2.437500476837158,
+        "logit_scale": 8.076574325561523
+      }
+    },
+    "long_sparse_T4096_W128": {
+      "fixed": {
+        "ce_bits": 0.15889749924341837,
+        "accuracy": 0.96624755859375,
+        "queries": 98304,
+        "gate_mean": 0.0,
+        "gate_min": null,
+        "gate_max": null,
+        "logit_scale": 13.689915657043457
+      },
+      "shuffled": {
+        "ce_bits": 0.13927538879215717,
+        "accuracy": 0.9705403645833334,
+        "queries": 98304,
+        "gate_mean": 1.5879891964022925,
+        "gate_min": 1.3412961959838867,
+        "gate_max": 1.8180480003356934,
+        "logit_scale": 9.104618072509766
+      },
+      "true": {
+        "ce_bits": 0.015037783421576023,
+        "accuracy": 0.9969991048177084,
+        "queries": 98304,
+        "gate_mean": 0.5617363557660658,
+        "gate_min": 1.006200909614563e-05,
+        "gate_max": 2.491342782974243,
+        "logit_scale": 8.076574325561523
+      }
+    },
+    "long_heavy_T4096_W512": {
+      "fixed": {
+        "ce_bits": 3.7380489508310952,
+        "accuracy": 0.5747205946180556,
+        "queries": 73728,
+        "gate_mean": 0.0,
+        "gate_min": null,
+        "gate_max": null,
+        "logit_scale": 13.689915657043457
+      },
+      "shuffled": {
+        "ce_bits": 3.213202132119073,
+        "accuracy": 0.5895860460069444,
+        "queries": 73728,
+        "gate_mean": 1.494356452225975,
+        "gate_min": 1.1798665523529053,
+        "gate_max": 1.817076563835144,
+        "logit_scale": 9.104618072509766
+      },
+      "true": {
+        "ce_bits": 1.1526252395576901,
+        "accuracy": 0.8312717013888888,
+        "queries": 73728,
+        "gate_mean": 0.43422075301719515,
+        "gate_min": 6.7303226387593895e-06,
+        "gate_max": 2.5440335273742676,
+        "logit_scale": 8.076574325561523
+      }
+    }
+  },
+  "gains_long_heavy": {
+    "accuracy_vs_fixed": 0.25655110677083326,
+    "accuracy_vs_shuffled": 0.24168565538194442,
+    "ce_bits_vs_fixed": 2.585423711273405,
+    "ce_bits_vs_shuffled": 2.0605768925613828
+  },
+  "checks": {
+    "accuracy_gain_vs_fixed_ge_0p10": true,
+    "accuracy_gain_vs_shuffled_ge_0p05": true,
+    "ce_bit_gain_vs_fixed_ge_0p20": true,
+    "ce_bit_gain_vs_shuffled_ge_0p10": true,
+    "train_like_no_regression": true
+  },
+  "passed": true,
+  "verdict": "PROMOTE_NATURAL_LM_50M",
+  "next": "Insert one zero-init GSI-HRM residual into sealed XL+Muon and run 50M.",
+  "seconds": 27.169273853302002,
+  "claim_boundary": "Single-training-seed synthetic T512-to-T4096 mechanism probe with three evaluation seeds; not natural-language BPC, GLIM semantic ownership, 2G slope, meaning, or BPC 1.5.",
+  "sources": [
+    "https://arxiv.org/abs/2506.04761",
+    "https://arxiv.org/abs/2605.06946",
+    "https://arxiv.org/abs/2312.04927"
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "GLIM4_01_TO_02_BOOLEAN_STATE_GATE_V1",
+  "verdict": "KILL_BOOLEAN_MUX_RECURRENCE",
+  "config": {
+    "output": "D:\\글림파일들\\GLIM4_01_TO_02_BOOLEAN_STATE_GATE.json",
+    "device": "cuda:0",
+    "hidden": 64,
+    "sequence_length": 128,
+    "batch_size": 128,
+    "test_batch_size": 512,
+    "steps": 600,
+    "learning_rate": 0.003
+  },
+  "algorithm": {
+    "state": "binary -1/+1",
+    "linear": "XNOR-popcount identity",
+    "update": "binary proposal selected by binary Boolean MUX gate",
+    "training": "real shadow weights, binary forward, straight-through gradient",
+    "readout": "binary XNOR weight plus one scale and bias"
+  },
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "xnor_audit": {
+    "tested": 128,
+    "mismatches": 0,
+    "exact": true
+  },
+  "tasks": {
+    "COPY32": {
+      "task": "COPY32",
+      "test_accuracy": 0.4959920346736908,
+      "test_loss_bits": 1.0075780153274536,
+      "binary_final_state": true,
+      "binary_forward_weights": true,
+      "finite_parameters": true,
+      "curve": [
+        {
+          "step": 1,
+          "loss_bits": 1.1726148128509521,
+          "train_accuracy": 0.4995931088924408
+        },
+        {
+          "step": 150,
+          "loss_bits": 1.389451503753662,
+          "train_accuracy": 0.5030111074447632
+        },
+        {
+          "step": 300,
+          "loss_bits": 1.08975350856781,
+          "train_accuracy": 0.493408203125
+        },
+        {
+          "step": 450,
+          "loss_bits": 1.029276728630066,
+          "train_accuracy": 0.5018717646598816
+        },
+        {
+          "step": 600,
+          "loss_bits": 1.0112478733062744,
+          "train_accuracy": 0.4986979365348816
+        }
+      ],
+      "parameters": 8514
+    },
+    "XOR7_31": {
+      "task": "XOR7_31",
+      "test_accuracy": 0.5064030289649963,
+      "test_loss_bits": 1.0029044151306152,
+      "binary_final_state": true,
+      "binary_forward_weights": true,
+      "finite_parameters": true,
+      "curve": [
+        {
+          "step": 1,
+          "loss_bits": 1.1367104053497314,
+          "train_accuracy": 0.5027384161949158
+        },
+        {
+          "step": 150,
+          "loss_bits": 1.0739341974258423,
+          "train_accuracy": 0.493717759847641
+        },
+        {
+          "step": 300,
+          "loss_bits": 1.037432312965393,
+          "train_accuracy": 0.5032216310501099
+        },
+        {
+          "step": 450,
+          "loss_bits": 1.0252476930618286,
+          "train_accuracy": 0.493717759847641
+        },
+        {
+          "step": 600,
+          "loss_bits": 1.017411708831787,
+          "train_accuracy": 0.49677833914756775
+        }
+      ],
+      "parameters": 8514
+    },
+    "PREFIX_PARITY": {
+      "task": "PREFIX_PARITY",
+      "test_accuracy": 0.5050750374794006,
+      "test_loss_bits": 1.006489634513855,
+      "binary_final_state": true,
+      "binary_forward_weights": true,
+      "finite_parameters": true,
+      "curve": [
+        {
+          "step": 1,
+          "loss_bits": 1.1662027835845947,
+          "train_accuracy": 0.4929256737232208
+        },
+        {
+          "step": 150,
+          "loss_bits": 1.100985050201416,
+          "train_accuracy": 0.4996308982372284
+        },
+        {
+          "step": 300,
+          "loss_bits": 1.0776630640029907,
+          "train_accuracy": 0.5015379190444946
+        },
+        {
+          "step": 450,
+          "loss_bits": 1.0090410709381104,
+          "train_accuracy": 0.501660943031311
+        },
+        {
+          "step": 600,
+          "loss_bits": 1.0029654502868652,
+          "train_accuracy": 0.5020915269851685
+        }
+      ],
+      "parameters": 8514
+    }
+  },
+  "gates": {
+    "xnor_exact": true,
+    "all_task_accuracy_ge_0_98": false,
+    "all_states_binary": true,
+    "all_forward_weights_binary": true,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "74b6e40570ed010fff10ed1354400a79ddf05aed2274d9c91a72326fe85b3fcf"
+  },
+  "elapsed_seconds": 504.71577359999355
+}

@@ -1,0 +1,254 @@
+{
+  "experiment": "GLIM3_701_TRIAXIAL_PRIMITIVE_EXECUTION_STATE_V1",
+  "verdict": "TAPES_PARTIAL_MEASUREMENT",
+  "configuration": {
+    "output": ".\\GLIM3_701_TAPES_DUAL_FUSED_RUNTIME_PROBE.json",
+    "arms": "TF,TRUE",
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 10,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "tf_ff": 1365,
+    "tapes_ff": 1712,
+    "lr": 0.0003,
+    "eval_windows": 8,
+    "eval_batch": 2,
+    "eval_every": 10,
+    "seed": 701101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": false,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "TRUE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "66f91bd6c905aadc67f306268583e6016a0f20d9a338057ba3b3c2fb38327cea",
+    "dependency_692_sha256": "54527552c674c8ce6b80d27434f1bc4c65316d60bf25678451a5575a9cbb79c4",
+    "dependency_700_sha256": "407be1b071a5b214d731331fe9f58e0216ddcb1d15e49b75222546eca4b618fd",
+    "fused_cuda_code_sha256": "aaebbcc6c904239c0bb5f0c5de9097e4b18b9ae8d929336a6314a02c056094e9",
+    "fused_primitive_code_sha256": "0ca5e8446e30a1a4d89fb9217ea90ca1386d2bfaa2520722632b650aad30c145",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "66d66e55954e4b9fbe6685ee3d8b10da94d880beb91bab8c6544488cc03832e3",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "bd71e725ace4e0c0edd51c21be380e06d2ab665aa9f79062f974c075b5fb779f",
+    "eval_starts_sha256": "38a83ab926d180e556fa8bef5695b7d53165c0b42dd789ed096044a4cf287b93",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "67054f8f9eec28231c31dea2fd11f126108fe58bf740e5bac5cdc5465ddbb9c8"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 23020032,
+      "TRUE": 23022557
+    },
+    "parameter_delta_true_vs_tf": 0.0001096870760214408,
+    "role_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "same_scratch_token_embedding_for_all_role_arms": true,
+    "canonical_glim58_input_in_role_arms": false,
+    "learned_token_or_component_operator_table": false,
+    "trainable_role_atom_operators_only": true,
+    "primitive_program_audit": {
+      "atoms": [
+        "X",
+        "Y",
+        "O",
+        "UP",
+        "DOWN",
+        "LEFT",
+        "RIGHT"
+      ],
+      "role_sizes": [
+        19,
+        21,
+        28
+      ],
+      "unique_programs": [
+        19,
+        21,
+        28
+      ],
+      "maximum_program_length": 9,
+      "program_sha256": "1e4010ba8556b65ebe921e41a86c577ebe8566dce210479f006ab98fe4c5e94c"
+    },
+    "primitive_operator_audit": {
+      "atom_operator_orthogonal_max_abs_error": 6.661338147750939e-16,
+      "atom_noncommutator_max_abs": 0.0026468466853721596,
+      "zero_gate_component_identity_max_abs_error": 0.0,
+      "trainable_primitive_scalars_for_two_lanes": 252,
+      "compiler_forward_max_abs_error": 0.0,
+      "compiler_adjoint_max_abs_error": 1.3322676295501878e-15
+    },
+    "tensor_state_width": 64,
+    "tensor_lanes": 8,
+    "parallel_scan_sequential_max_abs_error": 2.220446049250313e-16,
+    "custom_adjoint_autograd_max_abs_error": 8.881784197001252e-16,
+    "fused_cuda_forward_max_abs_error": 2.9802322387695312e-08,
+    "fused_cuda_gradient_max_abs_error": 7.152557373046875e-07,
+    "fused_primitive_forward_max_abs_error": 1.7881393432617188e-07,
+    "fused_primitive_gradient_max_abs_error": 4.76837158203125e-06,
+    "wall_time_ratio_true_vs_tf": 1.0795407775632673
+  },
+  "arms": {
+    "TF": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.91882038116455,
+          "window_bpc": [
+            11.050259590148926,
+            11.011240005493164,
+            10.821992874145508,
+            11.021673202514648,
+            10.82751178741455,
+            10.882944107055664,
+            10.744821548461914,
+            10.990119934082031
+          ],
+          "finite": true
+        },
+        {
+          "step": 10,
+          "bpc": 7.640769958496094,
+          "window_bpc": [
+            7.480411529541016,
+            7.790706157684326,
+            7.592750072479248,
+            7.584772109985352,
+            7.674188613891602,
+            7.953295707702637,
+            7.660379409790039,
+            7.389651775360107
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 7.640769958496094,
+      "role_gate_max_abs_by_layer": [],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.415476199996192
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.943391799926758,
+          "window_bpc": [
+            10.835229873657227,
+            11.029827117919922,
+            10.941251754760742,
+            11.037137031555176,
+            10.824518203735352,
+            10.978195190429688,
+            10.868430137634277,
+            11.032546043395996
+          ],
+          "finite": true
+        },
+        {
+          "step": 10,
+          "bpc": 7.599397659301758,
+          "window_bpc": [
+            7.5038957595825195,
+            7.7169389724731445,
+            7.60215425491333,
+            7.534212589263916,
+            7.67147159576416,
+            7.92336368560791,
+            7.593032360076904,
+            7.2501139640808105
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 7.599397659301758,
+      "role_gate_max_abs_by_layer": [
+        0.0016973590245470405,
+        0.0021620390471071005,
+        0.0014066653093323112,
+        0.0006593851139768958,
+        0.0018630822887644172,
+        0.0011487785959616303,
+        0.0004913691664114594
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.4485235000029206,
+      "primitive_raw_max_abs_delta": 0.0022148117423057556,
+      "primitive_path_used": true
+    }
+  },
+  "final_bpc": {
+    "TF": 7.640769958496094,
+    "TRUE": 7.599397659301758
+  },
+  "gains": {
+    "TF_minus_TRUE": 0.04137229919433594
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "scan_exact": true,
+    "fused_cuda_exact": true,
+    "primitive_orthogonal": true,
+    "primitive_noncommutative": true,
+    "primitive_compiler_exact": true,
+    "fused_primitive_compiler_exact": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_program_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": false,
+    "gi_program_gain_ge_0_15": false,
+    "token_and_shuffle_ownership_ge_0_10": false
+  },
+  "claim_boundary": "One-seed scratch TAPES screen; only all registered gates permit scaling."
+}

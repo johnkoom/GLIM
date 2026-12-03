@@ -1,0 +1,104 @@
+{
+  "experiment_name": "GLIM130_BREM58_50M_SCOUT",
+  "code_version": "130_BREM58_XL_H768X12_T256_TOP16_V1",
+  "smoke": true,
+  "question": "BREM-58 top slot reader가 같은 50M GLIM129 xLSTM BPC를 이기는가.",
+  "config": {
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq_len": 256,
+    "effective_batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "vocab": 2247,
+    "brem_topk": 16,
+    "brem_value_dim": 192,
+    "brem_address_bits": 64,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_prefix_sha256": "21aaec8717afc55c1f57ae088ad4568a7868e2c582679111fd9b3501a8669839",
+    "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806"
+  },
+  "baseline": {
+    "name": "GLIM129_XL50M",
+    "bpc": 2.965800043491965,
+    "params": 102174855
+  },
+  "candidate": {
+    "track": "BREM50M",
+    "params": 102569609,
+    "body": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false,
+      "brem58": true,
+      "brem_layers": 1,
+      "brem_topk": 16,
+      "brem_value_dim": 192,
+      "brem_address_bits": 64,
+      "brem_location": "after_post_blocks_norm"
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.52245348232889
+    },
+    "metrics": {
+      "ce": 5.628379359841347,
+      "bpc": 8.12003499068491,
+      "ppl": 278.21087236637413,
+      "ce_front": 5.622499881071203,
+      "ce_mid": 5.625398748061237,
+      "ce_back": 5.637136642322984
+    },
+    "tail": {
+      "rare_ce": 8.213081348510016,
+      "rare_bpc": 11.848971731913041,
+      "rare_entropy": 7.010094245274861,
+      "rare_tokens": 42,
+      "head_ce": 5.627550868002556,
+      "head_tokens": 131030
+    },
+    "steps": 3,
+    "seconds": 9.789421796798706,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "train_chars": 50000000,
+    "arm": "BREM58",
+    "input": "bits58"
+  },
+  "identity": {
+    "max_abs_logit_difference": 0.0,
+    "pass": true
+  },
+  "brem_diagnostics": {
+    "mean_retrieved_age": 78.75863647460938,
+    "mean_top_weight": 0.08873586356639862,
+    "delta_rms": 0.06530436128377914,
+    "out_weight_rms": 0.0012282438110560179,
+    "address_scale": 4.048835754394531,
+    "age_penalty": 0.048605840653181076
+  },
+  "verdict": {
+    "bpc": 8.12003499068491,
+    "gain_vs_xl129": -5.154234947192945,
+    "beats_xl129": false,
+    "promote_controls": false,
+    "promote_gate": 0.03,
+    "next_if_promote": "matched local-sidecar + shuffled-phi, then 100M slope",
+    "next_if_fail": "BREM58 top-sidecar kill; no 2G"
+  },
+  "seconds": 11.156155824661255,
+  "claim_boundary": "Single-arm 50M engine scout against sealed same-recipe XL result. Candidate has small parameter overhead; not a matched-control or GLIM ownership claim."
+}

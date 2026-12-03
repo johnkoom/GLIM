@@ -1,0 +1,34 @@
+{
+  "files": {
+    "run_v2.py": "ab4e810c1acf87b886eac51bbf41fe3035a68d8006f17bdef5c3422c831362c1",
+    "MODEL.json": "b41ab3ac3d9e921816f57cd2f40b58bcc90f5e91020bece4386323ca4a638b22",
+    "FIT_SPLIT.json": "a41f2c31803c0a5091fd402fefe5d33cc615039ab66d5cda47a8bbe09c05f01c",
+    "TRAIN_FREEZE.json": "97a7353d54c0eecdd8bdc24f11e74c01a068ba6fbd9ef6101e852930acc0734c",
+    "LOG_PROBABILITIES.npz": "83fd7bd5481d72114b71199e579bee0e29136c0c0549b00edca717658c8de675",
+    "ELIGIBILITY.npz": "2d46df54a76c0711f671d21ca5ae8d646a6f2688b4b04d8d367977577becd019",
+    "recover_results.py": "cbd667452198532d113d3021196ba1e018112575e92feef9b619bfb661fea44b",
+    "REPORT_FIX_CONTRACT.md": "af3cca60228d8da13df0f64994df77267dd58ece35e729069f9a07ecb35bf74b",
+    "WATCH_04_run_v2.json": "5a756fd3c35798133ec42c23acce8907a9c434dae31fe6795a9860a5f606ac39",
+    "lock_recovery.py": "fcfb108a23464b8aa54c24847c1d92a2f9af28faa43395476c0d404d302e9cda"
+  },
+  "report_tail_sha256": "f3d0d84087e107124488271873ae1b60917b789d73a465059db11e13e7a2e66c",
+  "changes": [
+    [
+      "pred,valid=k.predict(model,rows)",
+      "pred={n:saved_pred[split+'_'+n] for n in k.NAMES};valid=saved_eligible[split]"
+    ],
+    [
+      "docs=sorted(set(doc))",
+      "docs=[int(d) for d in sorted(set(doc))]"
+    ],
+    [
+      ";np.savez_compressed(k.H/'LOG_PROBABILITIES.npz',**scoresaved);np.savez_compressed(k.H/'ELIGIBILITY.npz',**eligsaved)",
+      ""
+    ],
+    [
+      "runtime_seconds=time.perf_counter()-start",
+      "runtime_seconds=None"
+    ]
+  ],
+  "predictions_and_model_immutable": true
+}

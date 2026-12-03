@@ -1,0 +1,389 @@
+{
+  "experiment": "GLIM153_SHARP_HRM_FROZEN",
+  "code_version": "153_SURPRISE_KERNEL_LOG_RATIO_FENWICK_GLIM_OWNERSHIP_V1",
+  "smoke": false,
+  "bpc": 3.5,
+  "checkpoint": {
+    "path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_148_xl136_muon50m.pt",
+    "sha256": "0eb7addb8b1273379ccb0e6d3087a8ac02e825483fc46cdbae0b888a9bdd27dd",
+    "body_metrics_saved": {
+      "ce": 2.0108929499983788,
+      "bpc": 2.9011052867212395,
+      "ppl": 7.46998469289247,
+      "ce_front": 2.0910973941578583,
+      "ce_mid": 1.9890712709987866,
+      "ce_back": 1.9531891345977783
+    },
+    "params": 102174855,
+    "all_frozen": true
+  },
+  "config": {
+    "seq": 256,
+    "hidden": 768,
+    "key_dim": 64,
+    "steps": 1000,
+    "batch": 4,
+    "eval_windows": 128,
+    "lr": 0.002,
+    "seed": 153001,
+    "body_frozen": true
+  },
+  "formula": {
+    "kernel": "exp(temp*(cos(Pht,Phs)-1))*S_phi",
+    "write": "1+softplus(rho)*relu(body_surprise_bits-2)",
+    "residual": "sum_l gate_l*log1p(weighted_count_l/(prior*p_body))",
+    "combination": "joint_logits + zero_init_strength*residual"
+  },
+  "component_map_audit": {
+    "vocab": 2247,
+    "hangul_rows": 2234,
+    "nonhangul_rows": 13,
+    "shuffle_seed": 152019,
+    "frequency_bins": [
+      {
+        "rows": 224,
+        "freq_min": 0,
+        "freq_max": 1
+      },
+      {
+        "rows": 224,
+        "freq_min": 1,
+        "freq_max": 5
+      },
+      {
+        "rows": 224,
+        "freq_min": 5,
+        "freq_max": 36
+      },
+      {
+        "rows": 224,
+        "freq_min": 36,
+        "freq_max": 119
+      },
+      {
+        "rows": 223,
+        "freq_min": 119,
+        "freq_max": 359
+      },
+      {
+        "rows": 223,
+        "freq_min": 359,
+        "freq_max": 1051
+      },
+      {
+        "rows": 223,
+        "freq_min": 1057,
+        "freq_max": 2624
+      },
+      {
+        "rows": 223,
+        "freq_min": 2624,
+        "freq_max": 7911
+      },
+      {
+        "rows": 223,
+        "freq_min": 7934,
+        "freq_max": 28258
+      },
+      {
+        "rows": 223,
+        "freq_min": 28447,
+        "freq_max": 1349916
+      }
+    ],
+    "cho_moved_rate": 0.9391226768493652,
+    "true_counts": {
+      "cho": 19,
+      "jung": 21,
+      "jong": 28
+    }
+  },
+  "self_tests": {
+    "step0_identity_max_abs": {
+      "B_context": 0.0,
+      "D_true": 0.0,
+      "E_shuffle": 0.0
+    },
+    "probability_sum_max_error": {
+      "B_context": 4.76837158203125e-07,
+      "D_true": 4.76837158203125e-07,
+      "E_shuffle": 4.76837158203125e-07
+    },
+    "future_prefix_max_abs": 0.0,
+    "gradient_max": {
+      "strength": 0.30694741010665894,
+      "gate": 0.0158343855291605,
+      "projection": 0.002074343618005514,
+      "component": 0.00023020108346827328,
+      "temperature": 0.001361859031021595,
+      "prior": 0.0004186809528619051,
+      "surprise": 0.0013775682309642434
+    }
+  },
+  "history": [
+    {
+      "step": 1,
+      "A_body_bits": 2.5296220779418945,
+      "B_context": {
+        "bits": 2.5296220779418945,
+        "gain": 0.0
+      },
+      "D_true": {
+        "bits": 2.5296220779418945,
+        "gain": 0.0
+      },
+      "E_shuffle": {
+        "bits": 2.5296220779418945,
+        "gain": 0.0
+      }
+    },
+    {
+      "step": 100,
+      "A_body_bits": 3.0554094314575195,
+      "B_context": {
+        "bits": 3.053051471710205,
+        "gain": 0.0023578822147101164
+      },
+      "D_true": {
+        "bits": 3.0526413917541504,
+        "gain": 0.002767888829112053
+      },
+      "E_shuffle": {
+        "bits": 3.052461624145508,
+        "gain": 0.0029477826319634914
+      }
+    },
+    {
+      "step": 200,
+      "A_body_bits": 2.607334613800049,
+      "B_context": {
+        "bits": 2.59845232963562,
+        "gain": 0.008882387541234493
+      },
+      "D_true": {
+        "bits": 2.5975236892700195,
+        "gain": 0.009810921736061573
+      },
+      "E_shuffle": {
+        "bits": 2.597444772720337,
+        "gain": 0.00988986250013113
+      }
+    },
+    {
+      "step": 300,
+      "A_body_bits": 2.655243396759033,
+      "B_context": {
+        "bits": 2.6409919261932373,
+        "gain": 0.014251342043280602
+      },
+      "D_true": {
+        "bits": 2.6402931213378906,
+        "gain": 0.014950280077755451
+      },
+      "E_shuffle": {
+        "bits": 2.640044689178467,
+        "gain": 0.015198622830212116
+      }
+    },
+    {
+      "step": 400,
+      "A_body_bits": 2.4637889862060547,
+      "B_context": {
+        "bits": 2.4574968814849854,
+        "gain": 0.006292157340794802
+      },
+      "D_true": {
+        "bits": 2.457104206085205,
+        "gain": 0.006684793625026941
+      },
+      "E_shuffle": {
+        "bits": 2.4570398330688477,
+        "gain": 0.006749114952981472
+      }
+    },
+    {
+      "step": 500,
+      "A_body_bits": 2.613776206970215,
+      "B_context": {
+        "bits": 2.604278326034546,
+        "gain": 0.009497913531959057
+      },
+      "D_true": {
+        "bits": 2.604301691055298,
+        "gain": 0.00947435200214386
+      },
+      "E_shuffle": {
+        "bits": 2.604382276535034,
+        "gain": 0.009393864311277866
+      }
+    },
+    {
+      "step": 600,
+      "A_body_bits": 2.78358793258667,
+      "B_context": {
+        "bits": 2.7837839126586914,
+        "gain": -0.00019588823488447815
+      },
+      "D_true": {
+        "bits": 2.7835545539855957,
+        "gain": 3.353661668370478e-05
+      },
+      "E_shuffle": {
+        "bits": 2.7834575176239014,
+        "gain": 0.00013053482689429075
+      }
+    },
+    {
+      "step": 700,
+      "A_body_bits": 2.684075355529785,
+      "B_context": {
+        "bits": 2.6825459003448486,
+        "gain": 0.00152961362618953
+      },
+      "D_true": {
+        "bits": 2.681838035583496,
+        "gain": 0.002237322274595499
+      },
+      "E_shuffle": {
+        "bits": 2.681767702102661,
+        "gain": 0.002307663206011057
+      }
+    },
+    {
+      "step": 800,
+      "A_body_bits": 2.5235323905944824,
+      "B_context": {
+        "bits": 2.5145530700683594,
+        "gain": 0.00897921435534954
+      },
+      "D_true": {
+        "bits": 2.5126380920410156,
+        "gain": 0.01089424081146717
+      },
+      "E_shuffle": {
+        "bits": 2.512681722640991,
+        "gain": 0.010850729420781136
+      }
+    },
+    {
+      "step": 900,
+      "A_body_bits": 2.479888439178467,
+      "B_context": {
+        "bits": 2.47977614402771,
+        "gain": 0.00011230466770939529
+      },
+      "D_true": {
+        "bits": 2.479747772216797,
+        "gain": 0.0001406818046234548
+      },
+      "E_shuffle": {
+        "bits": 2.4796531200408936,
+        "gain": 0.00023527226585429162
+      }
+    },
+    {
+      "step": 1000,
+      "A_body_bits": 2.6729815006256104,
+      "B_context": {
+        "bits": 2.669719934463501,
+        "gain": 0.003261650912463665
+      },
+      "D_true": {
+        "bits": 2.669769048690796,
+        "gain": 0.0032124638091772795
+      },
+      "E_shuffle": {
+        "bits": 2.6697657108306885,
+        "gain": 0.0032157315872609615
+      }
+    }
+  ],
+  "evaluation": {
+    "arms": {
+      "A_body": {
+        "bpc": 2.877819738703332,
+        "tokens": 32768
+      },
+      "B_context": {
+        "bpc": 2.867959414385752,
+        "tokens": 32768
+      },
+      "D_true": {
+        "bpc": 2.866888688022685,
+        "tokens": 32768
+      },
+      "E_shuffle": {
+        "bpc": 2.8668620575840906,
+        "tokens": 32768
+      }
+    },
+    "repeated_token_slice": {
+      "hit_rate": 0.589599609375,
+      "tokens": 19320,
+      "bpc": {
+        "A_body": 3.3243325991967803,
+        "B_context": 3.308251091311831,
+        "D_true": 3.306463071082812,
+        "E_shuffle": 3.3064198001054264
+      }
+    }
+  },
+  "diagnostics": {
+    "B_context": {
+      "strength": 0.10991177707910538,
+      "temperature": 9.361344337463379,
+      "prior": 8.849126815795898,
+      "surprise_gain": 0.16665463149547577,
+      "component_weights": [
+        0.12692801654338837,
+        0.12692801654338837,
+        0.12692801654338837,
+        0.12692801654338837
+      ],
+      "gate_rms": 0.29976072907447815,
+      "projection_norm": 16.34006690979004
+    },
+    "D_true": {
+      "strength": 0.11242201924324036,
+      "temperature": 9.278313636779785,
+      "prior": 8.884085655212402,
+      "surprise_gain": 0.16121304035186768,
+      "component_weights": [
+        0.24777989089488983,
+        0.2482345551252365,
+        0.2050928920507431,
+        0.26584798097610474
+      ],
+      "gate_rms": 0.32836228609085083,
+      "projection_norm": 16.651796340942383
+    },
+    "E_shuffle": {
+      "strength": 0.11252795904874802,
+      "temperature": 9.27113151550293,
+      "prior": 8.881961822509766,
+      "surprise_gain": 0.16052837669849396,
+      "component_weights": [
+        0.24918611347675323,
+        0.24584747850894928,
+        0.2307499498128891,
+        0.2635519504547119
+      ],
+      "gate_rms": 0.32861238718032837,
+      "projection_norm": 16.665433883666992
+    }
+  },
+  "gains": {
+    "D_true_vs_A_body": 0.010931050680647036,
+    "D_true_vs_B_context": 0.0010707263630669317,
+    "D_true_vs_E_shuffle": -2.6630438594299477e-05
+  },
+  "checks": {
+    "true_gain_vs_body_ge_0p050": false,
+    "true_gain_vs_context_ge_0p020": false,
+    "true_gain_vs_shuffle_ge_0p020": false
+  },
+  "verdict": "NO_LARGE_NATURAL_LANGUAGE_GAIN",
+  "next": "Close SHARP-HRM; do not spend a joint 50M run.",
+  "seconds": 156.36611819267273,
+  "claim_boundary": "Frozen 50M body and 1000-step T256 final-logit memory scout; not joint pretraining, long-context proof, 2G slope, meaning, or BPC 1.5."
+}

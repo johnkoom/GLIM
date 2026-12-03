@@ -1,0 +1,175 @@
+{
+  "experiment": "GLIM3_692_PRIMITIVE_PROGRAM_STATE_RECURRENCE_V1",
+  "verdict": "PPSR_SMOKE_PASS",
+  "configuration": {
+    "output": "D:\\글림파일들\\GLIM3_692_PPSR_SMOKE.json",
+    "train_chars": 100000,
+    "seq_len": 16,
+    "batch_size": 2,
+    "steps": 2,
+    "hidden": 32,
+    "layers": 1,
+    "lr": 0.0004,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 692101,
+    "allow_cpu": false,
+    "smoke": true
+  },
+  "device": {
+    "type": "cuda",
+    "name": "NVIDIA GeForce RTX 3060",
+    "total_memory": 12884246528,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "54527552c674c8ce6b80d27434f1bc4c65316d60bf25678451a5575a9cbb79c4",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_ids_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_ids_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "train_starts_sha256": "072c40d4207d2e2193e2b4ce44be52561bb32a7c6e3321830d6483bca0654c40",
+    "eval_starts_sha256": "be4f921d2f3d45831e4e07d7068f93a7c8cd0e1b83371559b6b8e805bd38fe00",
+    "primitive_program_sha256": "cc6f24b79d36822b71ae27c05ee051a48038af27e826d085974ce23ca73213bb",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "shuffle_difference_rate": 1.0,
+    "frequency_quantile_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "sha256": {
+      "BASE": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "SHUFFLE": "c8ca24d455a841cbe1c94199a0c3d09ff8949715c4e6b64600e09a2f11c67aaa"
+    },
+    "target_or_future_used": false
+  },
+  "algebra_audit": {
+    "commutator_max_abs": 0.0002446770668029785,
+    "orthogonal_max_abs_error": 2.384185791015625e-07
+  },
+  "audits": {
+    "trainable_parameters_each_arm": 74481,
+    "step0_max_abs_difference": 0.0,
+    "target_or_future_used_in_program": false
+  },
+  "arms": {
+    "BASE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.655758183145819,
+          "accuracy": 0.0,
+          "tokens": 64
+        },
+        {
+          "step": 1,
+          "bpc": 11.572588061119168,
+          "accuracy": 0.0,
+          "tokens": 64
+        },
+        {
+          "step": 2,
+          "bpc": 11.495205499259352,
+          "accuracy": 0.0,
+          "tokens": 64
+        }
+      ],
+      "final_bpc": 11.495205499259352,
+      "finite": true,
+      "primitive_parameter_norms": [
+        0.0
+      ],
+      "program_used": false,
+      "elapsed_seconds": 0.5361879999982193
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.655758183145819,
+          "accuracy": 0.0,
+          "tokens": 64
+        },
+        {
+          "step": 1,
+          "bpc": 11.567755692595226,
+          "accuracy": 0.0,
+          "tokens": 64
+        },
+        {
+          "step": 2,
+          "bpc": 11.485049579760602,
+          "accuracy": 0.0,
+          "tokens": 64
+        }
+      ],
+      "final_bpc": 11.485049579760602,
+      "finite": true,
+      "primitive_parameter_norms": [
+        0.016403287649154663
+      ],
+      "program_used": true,
+      "elapsed_seconds": 0.2682053000025917
+    },
+    "SHUFFLE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.655758183145819,
+          "accuracy": 0.0,
+          "tokens": 64
+        },
+        {
+          "step": 1,
+          "bpc": 11.566222295280133,
+          "accuracy": 0.0,
+          "tokens": 64
+        },
+        {
+          "step": 2,
+          "bpc": 11.482131378140762,
+          "accuracy": 0.0,
+          "tokens": 64
+        }
+      ],
+      "final_bpc": 11.482131378140762,
+      "finite": true,
+      "primitive_parameter_norms": [
+        0.01674610748887062
+      ],
+      "program_used": true,
+      "elapsed_seconds": 0.2593756999995094
+    }
+  },
+  "final_bpc": {
+    "BASE": 11.495205499259352,
+    "TRUE": 11.485049579760602,
+    "SHUFFLE": 11.482131378140762
+  },
+  "gains": {
+    "BASE_minus_TRUE": 0.010155919498750166,
+    "SHUFFLE_minus_TRUE": -0.002918201619840133
+  },
+  "gates": {
+    "all_finite": true,
+    "true_and_shuffle_program_used": true,
+    "step0_exact": true,
+    "equal_trainable_parameters": true,
+    "noncommutative_primitive_program": true,
+    "orthogonal_primitive_operator": true,
+    "base_gain_ge_0_15": false,
+    "shuffle_ownership_ge_0_10": false
+  },
+  "claim_boundary": "One-seed primitive-program body scout; no Transformer superiority claim."
+}

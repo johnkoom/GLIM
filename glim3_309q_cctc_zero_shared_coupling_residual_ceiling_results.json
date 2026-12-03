@@ -1,0 +1,69 @@
+{
+  "code_version": "GLIM3_309Q_CCTC_ZERO_SHARED_COUPLING_RESIDUAL_CEILING_V1",
+  "verdict": "GLIM3_309Q_CCTC_ZERO_RESIDUAL_INFORMATION_CEILING_FAIL",
+  "configuration": {
+    "queries": 300,
+    "zero_path_queries": 48,
+    "source_307p_code_sha256": "30758F8DB3DE1C3174467623366756E60940DA943F3F0B3BDA409F468CE9BE0A",
+    "new_learning": false
+  },
+  "accuracy_percent": {
+    "CCTC": 36.666666666666664,
+    "주력": 38.333333333333336,
+    "문맥뒤섞기": 39.333333333333336,
+    "표지뒤섞기": 38.666666666666664,
+    "고정배선": 37.666666666666664
+  },
+  "original_307a_main_accuracy": 13.666666666666666,
+  "strongest_residual_control": "문맥뒤섞기",
+  "mechanism": {
+    "zero_path_activation_rates": {
+      "주력": 0.8125,
+      "문맥뒤섞기": 0.8333333333333334,
+      "표지뒤섞기": 0.8125,
+      "고정배선": 0.8541666666666666
+    },
+    "zero_path_choice_difference_rates": {
+      "문맥뒤섞기": 0.7916666666666666,
+      "표지뒤섞기": 0.8333333333333334,
+      "고정배선": 0.9791666666666666
+    },
+    "gates": {
+      "S1_integrity": true,
+      "S2_zero_path_queries_ge_30": true,
+      "S3_main_activation_on_zero_ge_30pct": true,
+      "S4_main_differs_each_control_ge_20pct": true,
+      "S5_exact_307a_reproduction": true,
+      "S6_unique_cctc_preserved": true
+    }
+  },
+  "bootstrap": {
+    "vs_cctc": {
+      "sentences": 236,
+      "ci95": [
+        0.33670033670033667,
+        3.322259136212625
+      ]
+    },
+    "vs_strongest_control": {
+      "sentences": 236,
+      "ci95": [
+        -2.922077922077922,
+        0.9933774834437087
+      ]
+    }
+  },
+  "performance_gates": {
+    "P1_gain_over_cctc_ge_5pp": false,
+    "P2_gain_over_strongest_control_ge_5pp": false,
+    "P3_cctc_bootstrap_low_gt_zero": true,
+    "P4_control_bootstrap_low_gt_zero": false
+  },
+  "elapsed_seconds": 49.122217999999975,
+  "provenance": {
+    "card_sha256": "A47479C7F82B1EDE9D6B9C74C6773C6C8ECC12C7E6A0B3CA21AA474B41A797A8",
+    "code_sha256": "B921FDDC2D3B20DA9ED6BFA7D257CDC47673D2A5159F3C0A55FF2EBF4CCD3BF4",
+    "cache_sha256": "3C085D5D20350110E71A33ADC5B10C297270D5542069FD20A9271D3152972214"
+  },
+  "claim_boundary": "같은 307A 결과의 잔차 역할부검이며 독립 성능승격이 아니다."
+}

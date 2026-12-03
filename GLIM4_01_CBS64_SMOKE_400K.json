@@ -1,0 +1,59 @@
+{
+  "schema": "GLIM4_01_CBS64_V1",
+  "verdict": "HOLD_CBS64_OWNERSHIP_CONTINUE",
+  "hypothesis": "char_bit_stride64_parity_fold16_plus_prefix",
+  "config": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "GLIM4_01_CBS64_SMOKE_400K.json",
+    "train_chars": 400000,
+    "val_chars": 8000,
+    "local_bits": 22,
+    "horizon_chars": 64
+  },
+  "t64_projected_hint": 6.099937,
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "vanilla_char_bpc": 5.9952354302601245,
+      "vanilla_long_hit_rate": 0.5147403787416005,
+      "cbs64_char_bpc": 7.670611921782257,
+      "cbs_minus_vanilla_bpc": 1.6753764915221327,
+      "cbs_long_hit_rate": 0.1991936469150886,
+      "cbs_short_hit_rate": 0.8006902871105681,
+      "cbs_dropped": 2208557,
+      "cbs_inserted": 4138432,
+      "elapsed_seconds": 6.467534099996556
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "vanilla_char_bpc": 6.306224887542339,
+      "vanilla_long_hit_rate": 0.5326458894742613,
+      "cbs64_char_bpc": 7.750124361401729,
+      "cbs_minus_vanilla_bpc": 1.4438994738593902,
+      "cbs_long_hit_rate": 0.19161680102020207,
+      "cbs_short_hit_rate": 0.8080946802924426,
+      "cbs_dropped": 2633889,
+      "cbs_inserted": 4162404,
+      "elapsed_seconds": 1.6110168999948655
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "vanilla_char_bpc": 6.406194218245386,
+      "vanilla_long_hit_rate": 0.5808847987581772,
+      "cbs64_char_bpc": 7.916880549649604,
+      "cbs_minus_vanilla_bpc": 1.5106863314042176,
+      "cbs_long_hit_rate": 0.15693852660256918,
+      "cbs_short_hit_rate": 0.842940036642221,
+      "cbs_dropped": 3658848,
+      "cbs_inserted": 4186315,
+      "elapsed_seconds": 1.8209814000001643
+    }
+  },
+  "gates": {
+    "cbs_beats_shuffle": true,
+    "cbs_beats_token": true,
+    "not_exploded": true
+  },
+  "passed_ownership": true,
+  "elapsed_seconds": 11.414222799998242
+}

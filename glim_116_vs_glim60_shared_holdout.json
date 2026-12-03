@@ -1,0 +1,66 @@
+{
+  "experiment": "GLIM60_VS_GLIM116_SHARED_UNSEEN_TAIL",
+  "verdict": "GLIM116_SHARED_HOLDOUT_WIN",
+  "fairness_contract": {
+    "corpus_characters": 962723852,
+    "shared_holdout_global_region": [
+      960723852,
+      962723852
+    ],
+    "shared_holdout_unseen_by_glim60": true,
+    "shared_holdout_unseen_by_glim116": true,
+    "seq_len": 512,
+    "windows": 512,
+    "tokens": 262144,
+    "seed": 1061,
+    "starts_sha256": "94e67152b0d74a8de24f673e839e8764294ff6803e0db11456374841c581d003",
+    "val_ids_sha256": "f6185d6c54d0db46b723443bbde4601b253bb1d10445be016714787b9ee0fec2",
+    "vocabulary": {
+      "glim116_vocab": 2362,
+      "glim60_vocab": 2561,
+      "glim116_unknown_tokens": 0,
+      "glim60_unknown_tokens_after_mapping": 0,
+      "shared_holdout_tokens": 2000000
+    },
+    "historical_glim60_windows_invalid_for_glim116": {
+      "reason": "GLIM116 trained inside GLIM60's historical final-10% test region",
+      "overlap_characters": 94272386,
+      "historical_test_span_characters": 96272386,
+      "overlap_fraction": 0.9792256109659524
+    }
+  },
+  "checkpoints": {
+    "glim60": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+    "glim60_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "glim116_result": "G:\\내 드라이브\\GLIM116\\glim_116_xlstm_2g_look_results.json"
+  },
+  "glim60_on_shared_holdout": {
+    "ce": 1.9239151030778885,
+    "bpc": 2.7756227783018486,
+    "ppl": 6.847715569011958,
+    "ce_front": 1.9862098806044635,
+    "ce_mid": 1.902490447549259,
+    "ce_back": 1.8835202289182087,
+    "top1": 0.5533790588378906,
+    "top5": 0.7726669311523438,
+    "tokens": 262144,
+    "windows": 512,
+    "seconds": 27.713438272476196
+  },
+  "glim116_on_shared_holdout": {
+    "ce": 1.6608665250241756,
+    "bpc": 2.3961238992308638,
+    "ppl": 5.263870143991819,
+    "ce_front": 1.7585319070255054,
+    "ce_mid": 1.626975788789637,
+    "ce_back": 1.597833328468855,
+    "top1": 0.6191215515136719,
+    "top5": 0.8242034912109375,
+    "rare_bpc": 10.500783047565623,
+    "windows": 512
+  },
+  "comparison": {
+    "glim116_gain_bpc": 0.3794988790709848,
+    "glim116_relative_bpc_improvement": 0.13672566821315887
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "GLIM4_01_SFB_V1",
+  "verdict": "HOLD_SFB_NO_FAR_HELP",
+  "hypothesis": "short_far_backoff_12plus8_lag8",
+  "config": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "GLIM4_01_SFB_SMOKE_400K.json",
+    "train_chars": 400000,
+    "val_chars": 8000,
+    "local_bits": 22,
+    "lag": 8
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "vanilla_char_bpc": 5.9952354302601245,
+      "sfb_char_bpc": 7.460022428414432,
+      "far_gain_bpc": -1.464786998154308,
+      "long_hit_rate": 0.5147403787416005,
+      "vanilla_short_hit_rate": 0.48284056200366526,
+      "sfb_short_hit_rate": 0.4771166768478925,
+      "elapsed_seconds": 3.483384200000728
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "vanilla_char_bpc": 6.288238733353856,
+      "sfb_char_bpc": 7.9859622452527175,
+      "far_gain_bpc": -1.6977235118988618,
+      "long_hit_rate": 0.5210276995332319,
+      "vanilla_short_hit_rate": 0.47613236085163485,
+      "sfb_short_hit_rate": 0.47099039279083355,
+      "elapsed_seconds": 0.8995081999964896
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "vanilla_char_bpc": 6.407052773410439,
+      "sfb_char_bpc": 8.45853936010425,
+      "far_gain_bpc": -2.0514865866938115,
+      "long_hit_rate": 0.6110242677395382,
+      "vanilla_short_hit_rate": 0.3864797683417472,
+      "sfb_short_hit_rate": 0.38269738359429056,
+      "elapsed_seconds": 1.0862994999988587
+    }
+  },
+  "gates": {
+    "far_helps_true": false,
+    "sfb_beats_shuffle": true,
+    "sfb_beats_token": true,
+    "does_not_hurt_local": false
+  },
+  "passed_smoke_gates": false,
+  "elapsed_seconds": 6.926396200004092
+}

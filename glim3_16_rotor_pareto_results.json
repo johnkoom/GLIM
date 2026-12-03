@@ -1,0 +1,2566 @@
+{
+  "code_version": "GLIM3_16",
+  "source_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_05_restored_frame_register.pt",
+  "source_result": {
+    "code_version": "GLIM3_05",
+    "pre_registered_lines": {
+      "prototype_unique_rate": 1.0,
+      "short_identity_change": 0.05,
+      "context_gain_bpc": 0.25,
+      "glim2_1k_dominance_bpc": 3.9198,
+      "glim5_07_500_bpc_reference": 6.2498,
+      "glim5_07_500_probe_bpc_reference": 4.7685,
+      "frame_output_bpc": 5.1,
+      "frame_output_gap_bpc": 0.35,
+      "frame_output_partial_gain_bpc": 0.5,
+      "historical_glim5_08_bpc": 4.5116,
+      "historical_glim5_08_probe_bpc": 4.5672,
+      "historical_glim5_08_context_gain": 0.8209,
+      "reproduction_bpc_tolerance": 0.1,
+      "repeat4": 0.4,
+      "suffix_cycle": 0.45,
+      "cross_prompt_6gram": 0.2,
+      "unique_char": 0.1
+    },
+    "configuration": {
+      "data_chars": 50000000,
+      "vocab_chars": 200000000,
+      "seq_len": 256,
+      "batch_size": 512,
+      "train_stride": 4,
+      "epochs": 1,
+      "max_train_steps": 500,
+      "binary_dim": 512,
+      "semantic_word_bits": 6,
+      "semantic_word_fraction_bits": 3,
+      "importance_bits": 3,
+      "composer_expansion": 4,
+      "context_layers": 6,
+      "time_horizons": [
+        4,
+        16,
+        64,
+        256
+      ],
+      "horizon_rotation_steps": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "memory_decay_shifts": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "memory_scan_chunk": 16,
+      "output_type": "GLIM-frame-addressed binary associative register",
+      "output_semantic_bits": 1,
+      "output_row_gain_bits": 3,
+      "output_frame_bias_bits": 6,
+      "training_scan_fused": true,
+      "probe_stride": 8,
+      "seed": 42,
+      "train_seed": 1043,
+      "gen_seed": 2043,
+      "common_val_range": [
+        45000000,
+        50000000
+      ]
+    },
+    "efficiency": {
+      "binary_core_parameters": 20541955,
+      "parameter_ratio_vs_glim2": 1.0161590015797939,
+      "binary_weight_parameters": 19196416,
+      "fixed_bias_parameters": 29185,
+      "frame_associative_bit_parameters": 1311232,
+      "frame_associative_gain_parameters": 2561,
+      "frame_associative_bias_parameters": 2561,
+      "binary_core_packed_bytes": 2588226,
+      "float_probe_parameters_excluded_from_core": 1313280,
+      "xnor_eligible_ops_per_token": 162364416,
+      "actual_packed_xnor_ops_per_token": 0,
+      "binary_counter_updates_per_token": 12288,
+      "simulation_backend": "torch STE bit-sliced words + float32 simulation of dyadic A/B",
+      "semantic_word_bits": 6,
+      "importance_bits": 3,
+      "time_horizons": [
+        4,
+        16,
+        64,
+        256
+      ],
+      "horizon_rotation_steps": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "memory_decay_shifts": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "memory_half_lives": [
+        2.409420839653209,
+        10.740053666281312,
+        44.01393630854736,
+        177.0988785574338
+      ],
+      "accumulator_bits_per_layer": 15360,
+      "simulated_accumulator_dtype": "float32",
+      "target_packed_accumulator_bits": {
+        "signed_a": 18,
+        "unsigned_b": 12
+      },
+      "position_bits_per_layer": 16,
+      "context_cache_bits": 92256,
+      "context_cache_bytes": 11532,
+      "transformer_kv_cache_bytes": 0,
+      "binary_trace_cache_bytes": 11532
+    },
+    "initial_prototypes": {
+      "unique_count": 2560,
+      "unique_rate": 1.0,
+      "positive_rate": 0.4661300778388977,
+      "word_level_count": 42,
+      "semantic_xor_positive_rate": 0.4990486204624176,
+      "row_gain_mean": 0.5714285969734192,
+      "frame_bias_std": 0.0
+    },
+    "final_prototypes": {
+      "unique_count": 2560,
+      "unique_rate": 1.0,
+      "positive_rate": 0.46761855483055115,
+      "word_level_count": 42,
+      "semantic_xor_positive_rate": 0.479827880859375,
+      "row_gain_mean": 0.4661272466182709,
+      "frame_bias_std": 0.0
+    },
+    "initial_validation": {
+      "context_mode": "full",
+      "windows": 1024,
+      "tokens": 262144,
+      "glim_ce": 8.505148947238922,
+      "glim_bpc": 12.270336208203581,
+      "glim_ppl": 4940.139987044753,
+      "glim_accuracy": 0.0,
+      "probe_ce": 8.231660306453705,
+      "probe_bpc": 11.875775502403284,
+      "probe_ppl": 3758.0681199303312,
+      "probe_accuracy": 0.000324249267578125,
+      "glim_probe_agreement": 0.0,
+      "frame_bit_accuracy": 0.7202238543280239,
+      "state_positive_rate": 0.3672655373811722,
+      "state_flip_rate": 0.9415647394516888,
+      "state_sign_flip_rate": 0.29988932142070696,
+      "state_identity_change_rate": 0.8852636739611626,
+      "slot_bit_accuracy": {
+        "cho_length": 0.6406097412109375,
+        "cho_payload": 0.7229535579681396,
+        "jung_length": 0.5607938766479492,
+        "jung_payload": 0.6411415100097656,
+        "jong_length": 0.7429244995117188,
+        "jong_payload": 0.8129702674018012
+      },
+      "layer_write_rates": [
+        0.5062053017318249,
+        0.5080292783677578,
+        0.5024112612009048,
+        0.5028612576425076,
+        0.5055352859199047,
+        0.5014873035252094
+      ],
+      "layer_memory_positive_rates": [
+        0.28032079339027405,
+        0.2625940218567848,
+        0.2893979325890541,
+        0.3363738879561424,
+        0.3647715151309967,
+        0.31556737422943115
+      ],
+      "layer_read_rates": [
+        0.5252210572361946,
+        0.5243142433464527,
+        0.5206646770238876,
+        0.5208140723407269,
+        0.5195761434733868,
+        0.5184947922825813
+      ],
+      "layer_bit_flip_rates": [
+        0.07465015351772308,
+        0.06796576082706451,
+        0.07315298914909363,
+        0.07017090171575546,
+        0.07105755060911179,
+        0.06915364414453506
+      ],
+      "layer_evidence_consensus": [
+        0.12804544437676668,
+        0.12663490697741508,
+        0.15694582648575306,
+        0.13364591263234615,
+        0.15469191502779722,
+        0.13506434485316277
+      ],
+      "layer_evidence_density": [
+        0.5062053017318249,
+        0.5080292783677578,
+        0.5024112612009048,
+        0.5028612576425076,
+        0.5055352859199047,
+        0.5014873035252094
+      ],
+      "output_valid_rate": 1.0
+    },
+    "last_only_validation": {
+      "context_mode": "last_only",
+      "windows": 1024,
+      "tokens": 262144,
+      "glim_ce": 3.6962468028068542,
+      "glim_bpc": 5.332556932311135,
+      "glim_ppl": 40.29578217506053,
+      "glim_accuracy": 0.3047447204589844,
+      "probe_ce": 3.786821037530899,
+      "probe_bpc": 5.463227931579827,
+      "probe_ppl": 44.11593422693106,
+      "probe_accuracy": 0.2978324890136719,
+      "glim_probe_agreement": 0.5734596252441406,
+      "frame_bit_accuracy": 0.8695070990200701,
+      "state_positive_rate": 0.46799246221780777,
+      "state_flip_rate": 0.9492623048670151,
+      "state_sign_flip_rate": 0.431210267310049,
+      "state_identity_change_rate": 0.9717908054590225,
+      "slot_bit_accuracy": {
+        "cho_length": 0.8199539184570312,
+        "cho_payload": 0.8642051219940186,
+        "jung_length": 0.7757740020751953,
+        "jung_payload": 0.8364048004150391,
+        "jong_length": 0.9067939758300781,
+        "jong_payload": 0.9168470170762804
+      },
+      "layer_write_rates": [
+        0.35503186471760273,
+        0.3373998627066612,
+        0.34821690805256367,
+        0.27617532573640347,
+        0.25671673752367496,
+        0.25340190529823303
+      ],
+      "layer_memory_positive_rates": [
+        0.6193892061710358,
+        0.20283962041139603,
+        0.3273872435092926,
+        0.2974947839975357,
+        0.2406032532453537,
+        0.2642604261636734
+      ],
+      "layer_read_rates": [
+        0.36359906755387783,
+        0.4190295245498419,
+        0.46120581217110157,
+        0.45650135166943073,
+        0.4848544541746378,
+        0.48813471570611
+      ],
+      "layer_bit_flip_rates": [
+        0.1371220499277115,
+        0.12145921587944031,
+        0.11853694170713425,
+        0.10531475394964218,
+        0.10579340904951096,
+        0.12038671225309372
+      ],
+      "layer_evidence_consensus": [
+        1.3693835213780403,
+        1.360147848725319,
+        1.4702730849385262,
+        1.6751378327608109,
+        1.600162386894226,
+        1.5899744033813477
+      ],
+      "layer_evidence_density": [
+        0.35503186471760273,
+        0.3373998627066612,
+        0.34821690805256367,
+        0.27617532573640347,
+        0.25671673752367496,
+        0.25340190529823303
+      ],
+      "output_valid_rate": 1.0
+    },
+    "mini_validation_history": [
+      {
+        "step": 0,
+        "context_mode": "full",
+        "windows": 1024,
+        "tokens": 262144,
+        "glim_ce": 8.505148947238922,
+        "glim_bpc": 12.270336208203581,
+        "glim_ppl": 4940.139987044753,
+        "glim_accuracy": 0.0,
+        "probe_ce": 8.231660306453705,
+        "probe_bpc": 11.875775502403284,
+        "probe_ppl": 3758.0681199303312,
+        "probe_accuracy": 0.000324249267578125,
+        "glim_probe_agreement": 0.0,
+        "frame_bit_accuracy": 0.7202238543280239,
+        "state_positive_rate": 0.3672655373811722,
+        "state_flip_rate": 0.9415647394516888,
+        "state_sign_flip_rate": 0.29988932142070696,
+        "state_identity_change_rate": 0.8852636739611626,
+        "slot_bit_accuracy": {
+          "cho_length": 0.6406097412109375,
+          "cho_payload": 0.7229535579681396,
+          "jung_length": 0.5607938766479492,
+          "jung_payload": 0.6411415100097656,
+          "jong_length": 0.7429244995117188,
+          "jong_payload": 0.8129702674018012
+        },
+        "layer_write_rates": [
+          0.5062053017318249,
+          0.5080292783677578,
+          0.5024112612009048,
+          0.5028612576425076,
+          0.5055352859199047,
+          0.5014873035252094
+        ],
+        "layer_memory_positive_rates": [
+          0.28032079339027405,
+          0.2625940218567848,
+          0.2893979325890541,
+          0.3363738879561424,
+          0.3647715151309967,
+          0.31556737422943115
+        ],
+        "layer_read_rates": [
+          0.5252210572361946,
+          0.5243142433464527,
+          0.5206646770238876,
+          0.5208140723407269,
+          0.5195761434733868,
+          0.5184947922825813
+        ],
+        "layer_bit_flip_rates": [
+          0.07465015351772308,
+          0.06796576082706451,
+          0.07315298914909363,
+          0.07017090171575546,
+          0.07105755060911179,
+          0.06915364414453506
+        ],
+        "layer_evidence_consensus": [
+          0.12804544437676668,
+          0.12663490697741508,
+          0.15694582648575306,
+          0.13364591263234615,
+          0.15469191502779722,
+          0.13506434485316277
+        ],
+        "layer_evidence_density": [
+          0.5062053017318249,
+          0.5080292783677578,
+          0.5024112612009048,
+          0.5028612576425076,
+          0.5055352859199047,
+          0.5014873035252094
+        ],
+        "output_valid_rate": 1.0
+      },
+      {
+        "step": 250,
+        "context_mode": "full",
+        "windows": 256,
+        "tokens": 65536,
+        "glim_ce": 3.5584002137184143,
+        "glim_bpc": 5.133686341829784,
+        "glim_ppl": 35.10698851758076,
+        "glim_accuracy": 0.3317413330078125,
+        "probe_ce": 3.6447508931159973,
+        "probe_bpc": 5.25826403877407,
+        "probe_ppl": 38.2732375370075,
+        "probe_accuracy": 0.314605712890625,
+        "glim_probe_agreement": 0.6959075927734375,
+        "frame_bit_accuracy": 0.8706325662547144,
+        "state_positive_rate": 0.4577160179615021,
+        "state_flip_rate": 0.9326220044902727,
+        "state_sign_flip_rate": 0.3786411061006434,
+        "state_identity_change_rate": 0.9732386469841003,
+        "slot_bit_accuracy": {
+          "cho_length": 0.821209716796875,
+          "cho_payload": 0.8717031478881836,
+          "jung_length": 0.8054122924804688,
+          "jung_payload": 0.8460906982421875,
+          "jong_length": 0.8934661865234375,
+          "jong_payload": 0.9051946004231771
+        },
+        "layer_write_rates": [
+          0.44592495262622833,
+          0.43731023371219635,
+          0.4314824044704437,
+          0.33666712790727615,
+          0.32231539487838745,
+          0.31605786830186844
+        ],
+        "layer_memory_positive_rates": [
+          0.7868518829345703,
+          0.22788676619529724,
+          0.3372412919998169,
+          0.6051580905914307,
+          0.47732794284820557,
+          0.600406140089035
+        ],
+        "layer_read_rates": [
+          0.41112224757671356,
+          0.41329652070999146,
+          0.4360543414950371,
+          0.44962620735168457,
+          0.471028633415699,
+          0.491284541785717
+        ],
+        "layer_bit_flip_rates": [
+          0.12122440338134766,
+          0.11991563439369202,
+          0.11084374785423279,
+          0.11310809850692749,
+          0.10211542248725891,
+          0.09746834635734558
+        ],
+        "layer_evidence_consensus": [
+          1.296594887971878,
+          1.3047235608100891,
+          1.4924565553665161,
+          2.4768839478492737,
+          2.369328498840332,
+          2.0982788801193237
+        ],
+        "layer_evidence_density": [
+          0.44592495262622833,
+          0.43731023371219635,
+          0.4314824044704437,
+          0.33666712790727615,
+          0.32231539487838745,
+          0.31605786830186844
+        ],
+        "output_valid_rate": 1.0
+      },
+      {
+        "step": 500,
+        "context_mode": "full",
+        "windows": 1024,
+        "tokens": 262144,
+        "glim_ce": 3.12723046541214,
+        "glim_bpc": 4.511639884166979,
+        "glim_ppl": 22.810716909398238,
+        "glim_accuracy": 0.3772850036621094,
+        "probe_ce": 3.1657394468784332,
+        "probe_bpc": 4.567196600758086,
+        "probe_ppl": 23.70626707854246,
+        "probe_accuracy": 0.3739204406738281,
+        "glim_probe_agreement": 0.6839637756347656,
+        "frame_bit_accuracy": 0.8831287910198343,
+        "state_positive_rate": 0.47387295961380005,
+        "state_flip_rate": 0.9400483224906173,
+        "state_sign_flip_rate": 0.4311678418926164,
+        "state_identity_change_rate": 0.9732334464788437,
+        "slot_bit_accuracy": {
+          "cho_length": 0.832861328125,
+          "cho_payload": 0.8846499919891357,
+          "jung_length": 0.822026252746582,
+          "jung_payload": 0.8602485656738281,
+          "jong_length": 0.9042915344238281,
+          "jong_payload": 0.9161508348253038
+        },
+        "layer_write_rates": [
+          0.35503186471760273,
+          0.33746211417019367,
+          0.34885571897029877,
+          0.2726209796965122,
+          0.25323220528662205,
+          0.2527579292654991
+        ],
+        "layer_memory_positive_rates": [
+          0.7994748651981354,
+          0.23368215560913086,
+          0.37082360684871674,
+          0.6104774996638298,
+          0.4864809736609459,
+          0.5888518616557121
+        ],
+        "layer_read_rates": [
+          0.3172252420336008,
+          0.3959078434854746,
+          0.4494702145457268,
+          0.4289050493389368,
+          0.46578073501586914,
+          0.48297146521508694
+        ],
+        "layer_bit_flip_rates": [
+          0.1394793838262558,
+          0.12982726097106934,
+          0.11897189170122147,
+          0.1172238141298294,
+          0.10850780457258224,
+          0.13372834026813507
+        ],
+        "layer_evidence_consensus": [
+          1.6899085938930511,
+          1.602277010679245,
+          1.7529002875089645,
+          2.974461555480957,
+          2.7733434438705444,
+          2.7247797399759293
+        ],
+        "layer_evidence_density": [
+          0.35503186471760273,
+          0.33746211417019367,
+          0.34885571897029877,
+          0.2726209796965122,
+          0.25323220528662205,
+          0.2527579292654991
+        ],
+        "output_valid_rate": 1.0
+      }
+    ],
+    "short_run_deltas": {
+      "glim_bpc_gain": 7.758696324036602,
+      "probe_bpc_gain": 7.308578901645198,
+      "context_bpc_gain": 0.8209170481441559,
+      "probe_context_bpc_gain": 0.8960313308217414,
+      "glim_probe_bpc_gap": -0.055556716591106614,
+      "output_gain_over_glim5_07_500": 1.7381601158330202,
+      "structural_pass": true
+    },
+    "train": {
+      "steps": 500,
+      "available_full_steps": 21973,
+      "sampled_windows": 256000,
+      "tokens": 65536000,
+      "seconds": 623.7762787779998,
+      "tokens_per_second": 105063.30912164116,
+      "raw_glim_ce_mean_batch": 3.9076642088890075,
+      "raw_probe_ce_mean_batch": 4.22101880979538
+    },
+    "validation": {
+      "context_mode": "full",
+      "windows": 1024,
+      "tokens": 262144,
+      "glim_ce": 3.12723046541214,
+      "glim_bpc": 4.511639884166979,
+      "glim_ppl": 22.810716909398238,
+      "glim_accuracy": 0.3772850036621094,
+      "probe_ce": 3.1657394468784332,
+      "probe_bpc": 4.567196600758086,
+      "probe_ppl": 23.70626707854246,
+      "probe_accuracy": 0.3739204406738281,
+      "glim_probe_agreement": 0.6839637756347656,
+      "frame_bit_accuracy": 0.8831287910198343,
+      "state_positive_rate": 0.47387295961380005,
+      "state_flip_rate": 0.9400483224906173,
+      "state_sign_flip_rate": 0.4311678418926164,
+      "state_identity_change_rate": 0.9732334464788437,
+      "slot_bit_accuracy": {
+        "cho_length": 0.832861328125,
+        "cho_payload": 0.8846499919891357,
+        "jung_length": 0.822026252746582,
+        "jung_payload": 0.8602485656738281,
+        "jong_length": 0.9042915344238281,
+        "jong_payload": 0.9161508348253038
+      },
+      "layer_write_rates": [
+        0.35503186471760273,
+        0.33746211417019367,
+        0.34885571897029877,
+        0.2726209796965122,
+        0.25323220528662205,
+        0.2527579292654991
+      ],
+      "layer_memory_positive_rates": [
+        0.7994748651981354,
+        0.23368215560913086,
+        0.37082360684871674,
+        0.6104774996638298,
+        0.4864809736609459,
+        0.5888518616557121
+      ],
+      "layer_read_rates": [
+        0.3172252420336008,
+        0.3959078434854746,
+        0.4494702145457268,
+        0.4289050493389368,
+        0.46578073501586914,
+        0.48297146521508694
+      ],
+      "layer_bit_flip_rates": [
+        0.1394793838262558,
+        0.12982726097106934,
+        0.11897189170122147,
+        0.1172238141298294,
+        0.10850780457258224,
+        0.13372834026813507
+      ],
+      "layer_evidence_consensus": [
+        1.6899085938930511,
+        1.602277010679245,
+        1.7529002875089645,
+        2.974461555480957,
+        2.7733434438705444,
+        2.7247797399759293
+      ],
+      "layer_evidence_density": [
+        0.35503186471760273,
+        0.33746211417019367,
+        0.34885571897029877,
+        0.2726209796965122,
+        0.25323220528662205,
+        0.2527579292654991
+      ],
+      "output_valid_rate": 1.0
+    },
+    "frame_output_verdict": "FRAME_OUTPUT_CLOSED",
+    "reproduction_pass": true,
+    "generation_metrics": {
+      "repeat4": 0.34536082474226804,
+      "dominant_char_ratio": 0.28500000000000003,
+      "unique_char_ratio": 0.30500000000000005,
+      "suffix_cycle_ratio": 0.2505189255189255,
+      "pairwise_6gram_jaccard": 0.17715315781353516,
+      "gates": {
+        "repeat4": true,
+        "suffix_cycle": true,
+        "cross_prompt": true,
+        "unique": true
+      },
+      "pass": true
+    },
+    "generation_metrics_history": {
+      "250": {
+        "repeat4": 0.8891752577319588,
+        "dominant_char_ratio": 0.3175,
+        "unique_char_ratio": 0.0775,
+        "suffix_cycle_ratio": 0.9443735827664399,
+        "pairwise_6gram_jaccard": 0.35224358974358977,
+        "gates": {
+          "repeat4": false,
+          "suffix_cycle": false,
+          "cross_prompt": false,
+          "unique": false
+        },
+        "pass": false
+      },
+      "500": {
+        "repeat4": 0.34536082474226804,
+        "dominant_char_ratio": 0.28500000000000003,
+        "unique_char_ratio": 0.30500000000000005,
+        "suffix_cycle_ratio": 0.2505189255189255,
+        "pairwise_6gram_jaccard": 0.17715315781353516,
+        "gates": {
+          "repeat4": true,
+          "suffix_cycle": true,
+          "cross_prompt": true,
+          "unique": true
+        },
+        "pass": true
+      }
+    },
+    "verdict": "GLIM3_05_LANGUAGE_ANCHOR_PASS",
+    "next": "preserve this body/output anchor; replace only the registered state transition in the next experiment",
+    "generations": {
+      "봄비가 내리는 저녁": {
+        "glim": {
+          "sampled": "봄비가 내리는 저녁이 있는 점을 지나 아니라.\n그러므로 신 같다. 마음은갖는 데 이것이라고 하며, 그리고 무리는 상품을 만들어.\"\n\"정도교 그 사람이 다르 사람에게 불안이 없고 있는 것이라도 더 아",
+          "greedy": "봄비가 내리는 저녁이 있다.\n\"그러나 그 다른 자신의 눈을 가지고 있는 것이다. 그러나 그 자신의 기회에 대한 일이 있는 것이다.\n그러나 그 자기 위에 대해 주장 한 가지 않는 것이다.\n그러나 그 "
+        },
+        "probe": {
+          "sampled": "봄비가 내리는 저녁 회사들이 모든 사람을 한, 상태사 일이 없다. 따라나고 어떤 아픔 일 거리기 어떤 고요한 것, 이는 말을 열심히 수 시간에 넣다. 아버스럽게 대한 사람이 나뭇 부인의 유소를 바라",
+          "greedy": "봄비가 내리는 저녁 사람이 없는 것이다. 그러나 이 아니라 나는 사람이 없는 것이 아니라 나는 것이 아니라 하나님께 나는 것이 아니라 나는 것이 아니라 하나님께 나는 사람이 없다. 그러나 그 사람이"
+        }
+      },
+      "오늘 아침에 일어나니": {
+        "glim": {
+          "sampled": "오늘 아침에 일어나니야.\"\n\"그것이요. 그러나 우리 우리는 그렇다. 또 안연에는 아침 방 가지 알 수 없는 것들을 이끌 수 있다. 그러자 인간 기억을 보며 보다 말의 내가 어느 얼마나 다른 전에 무엇",
+          "greedy": "오늘 아침에 일어나니 그 다른 것이 아니라 나는 것이 아니다. 그러나 그 자신의 눈을 알고 있는 것이다. 그러나 그 자기 위에 있는 것이 아니라 나는 것이 아니라 하고 있는 것이다. 그러나 그 자기 "
+        },
+        "probe": {
+          "sampled": "오늘 아침에 일어나니고 있는 것이다.\n그런 다이지 않고, 그러면서 하자 못된 그 사이나 어려운 지금에 관련할 정치하기 기회사가 있다.\n가지옥 상대의 모두지만가 무장될 수 없다. 수건 아니라는 사람들이",
+          "greedy": "오늘 아침에 일어나니라고 하는 것이 아니라 나는 것이 아니다. 그러나 그 사람이 없는 것이 아니라 나는 것이 아니라 나는 것이 아니다. 그러나 그 사람이 없는 것이 아니라 나는 사람이 없다. 그러나 "
+        }
+      },
+      "한글은 세종대왕이 만든": {
+        "glim": {
+          "sampled": "한글은 세종대왕이 만든 것이 아니다. 이 연구들은 의미들에서 자신이 이상 가져다고 있다. 또한 그들 다시 기록 기대의 문화를 다시 다른 전에서 인간이 정신다고서 상태해야 한다.\n지금 일단 위로 기업보다",
+          "greedy": "한글은 세종대왕이 만든 것이다.\n그러나 그 자신의 기업이 없는 것이 아니라 그 자기 위해 가장 중요한 것이다.\n\"그러나 그 다른 사람들이 아니라 나는 것이 아니라 하나 그 자기 위에 있는 것이 아니라 "
+        },
+        "probe": {
+          "sampled": "한글은 세종대왕이 만든 것이다. 따라지 않아. 한국 자극 적극적 관계, 이미들이 정확이 대해 주었고, 그리고, 정치관이 사람이다. 하지만 그마 없는 이러나, 다음 대개를 알아버렸다. 그의 영향 사람이 ",
+          "greedy": "한글은 세종대왕이 만든 것이 아니라 생각해야 한다. 이러한 사람이 되면 그 사람이 아니라 나는 사람이 없다. 그러나 그 사람이 아니라 나는 사람이 없다. 그러나 나는 사람이 없는 것이 아니라 나는 것이"
+        }
+      },
+      "인공지능이란 컴퓨터가": {
+        "glim": {
+          "sampled": "인공지능이란 컴퓨터가 필요하고 있는 것이다. 가지 사이 중요하다는 전략이가)의 사람과 정도로 가득하며 우리 다름다운 수단이 아니라 사람주의무 역시는 데에, 다른 목히 많이 자기의 이유가 불목이 있다.",
+          "greedy": "인공지능이란 컴퓨터가 아니라 하지 않는 것이다.\n그러나 그 자기 위에 대해 가장 한 일이 없다. 그러나 그 다른 사람들이 아니라 나는 것이 아니라 나는 것이 아니라 하지 않는 것이다.\n그러나 그 자기"
+        },
+        "probe": {
+          "sampled": "인공지능이란 컴퓨터가 전혀되어야 했네. 하지만 우리 전혀 있다는데 부인 가이에는 사실성이라고 하며, 부드시간 부모와 관료의 생활동 상태계산물을 정리고 있으므는 주가해야 한다. 따라서 어떤 여자 화에서",
+          "greedy": "인공지능이란 컴퓨터가 아니라 하나님께 가지 못한 것이 아니라 하나님께 나는 것이 아니라 나는 것이 아니다. 그러나 그 사람이 아니라 나는 사람이 없다. 그러나 그 사람이 아니라 나는 사람이 없다. 그"
+        }
+      }
+    },
+    "generation_history": {
+      "250": {
+        "봄비가 내리는 저녁": {
+          "glim": {
+            "sampled": "봄비가 내리는 저녁성을 만들어다. 이때 대의나 일이들이었다.\n그적보리 보어들의 이렇게 보내 자세의 상격인에서나 아치하나 모든 대로 지접하냐 관계로 성격적 일반 인전 제문을 수리하는 것이다.\"\n\"제가",
+            "greedy": "봄비가 내리는 저녁이 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 "
+          },
+          "probe": {
+            "sampled": "봄비가 내리는 저녁인 이들이 한다, 그렇게 부분을 지고 있다. 그때라 한위로부터 있다. 그리고객이 정확되지 이해하지 말이다.\n그런 생출이와 그러지는 사대에서 상을 생각하다.\n아자 없다. 내진 소간을",
+            "greedy": "봄비가 내리는 저녁의 그 있다. 그러나 그 있다.\n그러나 이루 그 있다.\n그러나 그 있다. 그러나 그 있다.\n그러나 그 있다.\n그러나 그 있다. 그러나 그 있다.\n그 있다.\n그러나 이루 그 있다.\n"
+          }
+        },
+        "오늘 아침에 일어나니": {
+          "glim": {
+            "sampled": "오늘 아침에 일어나니다. 아니라지 자신 자신적을 모두리고 있는다는 전혀 인경한 제대를 어떻게 대화의 의지하며 어떻이요.\n\"\n그 신대와 신간정이 나가는 일어 자신시회되어 되는 것인 일이 있다. 그 소 ",
+            "greedy": "오늘 아침에 일어나니다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다.\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\""
+          },
+          "probe": {
+            "sampled": "오늘 아침에 일어나니다. 우리의 그의 제계를 나라고 지도 있었다는 시정은 선물로 그들지만 아니다지는 것을 사람과 보하나나 안다.\n\n\n\"실이니 우리에게 있던데면 들 일이 같은 것도 있다.\n그리 말이 아",
+            "greedy": "오늘 아침에 일어나니다. 그러나 이루 그 있다.\n그러나 그 있다. 그러나 이루 그 있다.\n그러나 그 있다.\n그 있다. 그러나 그 있다.\n그러나 그 있다. 그러나 이루 그 있다.\n그러나 그 있다.\n그리"
+          }
+        },
+        "한글은 세종대왕이 만든": {
+          "glim": {
+            "sampled": "한글은 세종대왕이 만든 것이 신으로 어떻게 대인, 그러스트에 한 자신의' 정하게 인간은 부정적인 경우는 아이기 자신한다.\"\n\"그러나 주시고 성화를 것이다. 어이 상품요. 그런 사용대로 어떤 여러나는 것",
+            "greedy": "한글은 세종대왕이 만든 것이다.\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n\"\n"
+          },
+          "probe": {
+            "sampled": "한글은 세종대왕이 만든 부분은 조대를 하는 것은 사람을 나라고 하고 공대로를고의. 그것과 그러한 다시는 생각으로나 하던 상황이라 일반다. 그대로 그렇게 대신이지 중명시준 제계도 말음을 나는 시억이 자신",
+            "greedy": "한글은 세종대왕이 만든 것이다. 그러나 그 있다. 그러나 그 있다.\n그러나 그 있다.\n그러나 이루 그 있다.\n\"그러나 이루 그 있다.\n그러나 이루 그 있다.\n그러나 이루 그 있다.\n그러나 이루 그 있다"
+          }
+        },
+        "인공지능이란 컴퓨터가": {
+          "glim": {
+            "sampled": "인공지능이란 컴퓨터가 여기의 세험에면서 보다고 그 전은 그 이유. 신정을 나 한다.\n\"\n그렇게 보면 다신이다.\n그는 자시의 우리고 기술된다.\n\"\n나이 지기에서 오니나 문제적인 대각과 한다.\n이러나 그",
+            "greedy": "인공지능이란 컴퓨터가 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그 있다. 그러나 그"
+          },
+          "probe": {
+            "sampled": "인공지능이란 컴퓨터가 같은 비역인 다른 이런 전화 전리 가치 있었다. 그녀들이요.\n그로 가슴을 위해도 한 가장하고가서 보정과를 안다.\n셋이자 이렇이 고개서도도 살어한 인간을 이것이 가치하는 한 강이 ",
+            "greedy": "인공지능이란 컴퓨터가 이루 그 있다. 그러나 그 있다. 그러나 이루 그 있다.\n그러나 이루 그 있다.\n그러나 그 있다.\n그러나 그 있다.\n그러나 이루 그 있다.\n그러나 이루 그 있다.\n그러나 이루 그"
+          }
+        }
+      },
+      "500": {
+        "봄비가 내리는 저녁": {
+          "glim": {
+            "sampled": "봄비가 내리는 저녁이 있는 점을 지나 아니라.\n그러므로 신 같다. 마음은갖는 데 이것이라고 하며, 그리고 무리는 상품을 만들어.\"\n\"정도교 그 사람이 다르 사람에게 불안이 없고 있는 것이라도 더 아",
+            "greedy": "봄비가 내리는 저녁이 있다.\n\"그러나 그 다른 자신의 눈을 가지고 있는 것이다. 그러나 그 자신의 기회에 대한 일이 있는 것이다.\n그러나 그 자기 위에 대해 주장 한 가지 않는 것이다.\n그러나 그 "
+          },
+          "probe": {
+            "sampled": "봄비가 내리는 저녁 회사들이 모든 사람을 한, 상태사 일이 없다. 따라나고 어떤 아픔 일 거리기 어떤 고요한 것, 이는 말을 열심히 수 시간에 넣다. 아버스럽게 대한 사람이 나뭇 부인의 유소를 바라",
+            "greedy": "봄비가 내리는 저녁 사람이 없는 것이다. 그러나 이 아니라 나는 사람이 없는 것이 아니라 나는 것이 아니라 하나님께 나는 것이 아니라 나는 것이 아니라 하나님께 나는 사람이 없다. 그러나 그 사람이"
+          }
+        },
+        "오늘 아침에 일어나니": {
+          "glim": {
+            "sampled": "오늘 아침에 일어나니야.\"\n\"그것이요. 그러나 우리 우리는 그렇다. 또 안연에는 아침 방 가지 알 수 없는 것들을 이끌 수 있다. 그러자 인간 기억을 보며 보다 말의 내가 어느 얼마나 다른 전에 무엇",
+            "greedy": "오늘 아침에 일어나니 그 다른 것이 아니라 나는 것이 아니다. 그러나 그 자신의 눈을 알고 있는 것이다. 그러나 그 자기 위에 있는 것이 아니라 나는 것이 아니라 하고 있는 것이다. 그러나 그 자기 "
+          },
+          "probe": {
+            "sampled": "오늘 아침에 일어나니고 있는 것이다.\n그런 다이지 않고, 그러면서 하자 못된 그 사이나 어려운 지금에 관련할 정치하기 기회사가 있다.\n가지옥 상대의 모두지만가 무장될 수 없다. 수건 아니라는 사람들이",
+            "greedy": "오늘 아침에 일어나니라고 하는 것이 아니라 나는 것이 아니다. 그러나 그 사람이 없는 것이 아니라 나는 것이 아니라 나는 것이 아니다. 그러나 그 사람이 없는 것이 아니라 나는 사람이 없다. 그러나 "
+          }
+        },
+        "한글은 세종대왕이 만든": {
+          "glim": {
+            "sampled": "한글은 세종대왕이 만든 것이 아니다. 이 연구들은 의미들에서 자신이 이상 가져다고 있다. 또한 그들 다시 기록 기대의 문화를 다시 다른 전에서 인간이 정신다고서 상태해야 한다.\n지금 일단 위로 기업보다",
+            "greedy": "한글은 세종대왕이 만든 것이다.\n그러나 그 자신의 기업이 없는 것이 아니라 그 자기 위해 가장 중요한 것이다.\n\"그러나 그 다른 사람들이 아니라 나는 것이 아니라 하나 그 자기 위에 있는 것이 아니라 "
+          },
+          "probe": {
+            "sampled": "한글은 세종대왕이 만든 것이다. 따라지 않아. 한국 자극 적극적 관계, 이미들이 정확이 대해 주었고, 그리고, 정치관이 사람이다. 하지만 그마 없는 이러나, 다음 대개를 알아버렸다. 그의 영향 사람이 ",
+            "greedy": "한글은 세종대왕이 만든 것이 아니라 생각해야 한다. 이러한 사람이 되면 그 사람이 아니라 나는 사람이 없다. 그러나 그 사람이 아니라 나는 사람이 없다. 그러나 나는 사람이 없는 것이 아니라 나는 것이"
+          }
+        },
+        "인공지능이란 컴퓨터가": {
+          "glim": {
+            "sampled": "인공지능이란 컴퓨터가 필요하고 있는 것이다. 가지 사이 중요하다는 전략이가)의 사람과 정도로 가득하며 우리 다름다운 수단이 아니라 사람주의무 역시는 데에, 다른 목히 많이 자기의 이유가 불목이 있다.",
+            "greedy": "인공지능이란 컴퓨터가 아니라 하지 않는 것이다.\n그러나 그 자기 위에 대해 가장 한 일이 없다. 그러나 그 다른 사람들이 아니라 나는 것이 아니라 나는 것이 아니라 하지 않는 것이다.\n그러나 그 자기"
+          },
+          "probe": {
+            "sampled": "인공지능이란 컴퓨터가 전혀되어야 했네. 하지만 우리 전혀 있다는데 부인 가이에는 사실성이라고 하며, 부드시간 부모와 관료의 생활동 상태계산물을 정리고 있으므는 주가해야 한다. 따라서 어떤 여자 화에서",
+            "greedy": "인공지능이란 컴퓨터가 아니라 하나님께 가지 못한 것이 아니라 하나님께 나는 것이 아니라 나는 것이 아니다. 그러나 그 사람이 아니라 나는 사람이 없다. 그러나 그 사람이 아니라 나는 사람이 없다. 그"
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "repeat4": 0.1,
+    "cycle": 0.15,
+    "cross6": 0.15,
+    "unique": 0.4,
+    "switch": 0.2,
+    "chosen_nll": 2.6
+  },
+  "config_results": {
+    "k4_q8_p8": {
+      "configuration": {
+        "name": "k4_q8_p8",
+        "top_k": 4,
+        "mass_bits": 8,
+        "phase_bits": 8
+      },
+      "repeat4": 0.12757731958762888,
+      "cycle": 0.14933678745837697,
+      "unique": 0.34375,
+      "cross6": 0.008886741491499164,
+      "switch_rate": 0.37124999999999997,
+      "chosen_rank": 0.645,
+      "chosen_nll": 1.7399286010552895,
+      "state_unique": 1.0,
+      "logical_state_bits": 16,
+      "candidate_mass_adds_per_token": 4,
+      "gates": {
+        "repeat4": false,
+        "cycle": true,
+        "cross6": true,
+        "unique": false,
+        "active": true,
+        "chosen_nll": true
+      },
+      "pass": false
+    },
+    "k8_q8_p8": {
+      "configuration": {
+        "name": "k8_q8_p8",
+        "top_k": 8,
+        "mass_bits": 8,
+        "phase_bits": 8
+      },
+      "repeat4": 0.030283505154639165,
+      "cycle": 0.09879443797463733,
+      "unique": 0.3975,
+      "cross6": 0.002495098775421175,
+      "switch_rate": 0.464375,
+      "chosen_rank": 1.3050000000000002,
+      "chosen_nll": 1.9575268763618077,
+      "state_unique": 1.0,
+      "logical_state_bits": 16,
+      "candidate_mass_adds_per_token": 8,
+      "gates": {
+        "repeat4": true,
+        "cycle": true,
+        "cross6": true,
+        "unique": false,
+        "active": true,
+        "chosen_nll": true
+      },
+      "pass": false
+    },
+    "k16_q8_p8": {
+      "configuration": {
+        "name": "k16_q8_p8",
+        "top_k": 16,
+        "mass_bits": 8,
+        "phase_bits": 8
+      },
+      "repeat4": 0.025128865979381423,
+      "cycle": 0.09042396727214945,
+      "unique": 0.45999999999999996,
+      "cross6": 0.0031240023146300584,
+      "switch_rate": 0.51625,
+      "chosen_rank": 2.33875,
+      "chosen_nll": 2.1617345086089337,
+      "state_unique": 1.0,
+      "logical_state_bits": 16,
+      "candidate_mass_adds_per_token": 16,
+      "gates": {
+        "repeat4": true,
+        "cycle": true,
+        "cross6": true,
+        "unique": true,
+        "active": true,
+        "chosen_nll": true
+      },
+      "pass": true
+    },
+    "k16_q12_p12": {
+      "configuration": {
+        "name": "k16_q12_p12",
+        "top_k": 16,
+        "mass_bits": 12,
+        "phase_bits": 12
+      },
+      "repeat4": 0.025128865979381437,
+      "cycle": 0.08725009009588508,
+      "unique": 0.45499999999999996,
+      "cross6": 0.002243589743589744,
+      "switch_rate": 0.49124999999999996,
+      "chosen_rank": 2.3156250000000003,
+      "chosen_nll": 2.0824013968254436,
+      "state_unique": 1.0,
+      "logical_state_bits": 24,
+      "candidate_mass_adds_per_token": 16,
+      "gates": {
+        "repeat4": true,
+        "cycle": true,
+        "cross6": true,
+        "unique": true,
+        "active": true,
+        "chosen_nll": true
+      },
+      "pass": true
+    },
+    "k40_q16_p16": {
+      "configuration": {
+        "name": "k40_q16_p16",
+        "top_k": 40,
+        "mass_bits": 16,
+        "phase_bits": 16
+      },
+      "repeat4": 0.01739690721649484,
+      "cycle": 0.07125668914672387,
+      "unique": 0.4925,
+      "cross6": 0.0015547263681592038,
+      "switch_rate": 0.535625,
+      "chosen_rank": 4.75625,
+      "chosen_nll": 2.3737700850493275,
+      "state_unique": 1.0,
+      "logical_state_bits": 32,
+      "candidate_mass_adds_per_token": 40,
+      "gates": {
+        "repeat4": true,
+        "cycle": true,
+        "cross6": true,
+        "unique": true,
+        "active": true,
+        "chosen_nll": true
+      },
+      "pass": true
+    }
+  },
+  "selected": "k16_q8_p8",
+  "verdict": "ROTOR_PARETO_SURVIVOR",
+  "next": "GLIM3_17: long-horizon cycle test for k16_q8_p8",
+  "claims": {
+    "training": 0,
+    "backward": 0,
+    "optimizer": 0,
+    "random_calls": 0,
+    "packed_xnor_executed": 0
+  },
+  "runs": {
+    "k4_q8_p8": [
+      {
+        "config": "k4_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 0,
+        "continuation": "이라고 하는 것이라고 하는 것이 아니다. 그러므로 다시 말이 아니라고 생각했다.\n그러나 다른 자신의 눈빛을 가져야 한다. 그런 일이라고 말했다.\n그러나 이 그런데 아이가 없는 것이",
+        "text": "봄비가 내리는 저녁이라고 하는 것이라고 하는 것이 아니다. 그러므로 다시 말이 아니라고 생각했다.\n그러나 다른 자신의 눈빛을 가져야 한다. 그런 일이라고 말했다.\n그러나 이 그런데 아이가 없는 것이",
+        "metrics": {
+          "repeat4": 0.15463917525773196,
+          "suffix_cycle_ratio": 0.125,
+          "dominant_char_ratio": 0.23,
+          "unique_char_ratio": 0.37,
+          "unique_token_ratio": 0.37,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.3,
+        "chosen_rank": 0.51,
+        "chosen_nll": 1.5437813163548708,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 0,
+        "continuation": " 위해 아무 그런다. 그래서 그렇게 하지 않는다. 그래서 그가 나는 것이 좋아 하지 않는다.\n\"\n\"아이들이 그렇게 하면 아이에 가장을 가지 않는 것이다. 그런 사람들이 아이에는 아",
+        "text": "오늘 아침에 일어나니 위해 아무 그런다. 그래서 그렇게 하지 않는다. 그래서 그가 나는 것이 좋아 하지 않는다.\n\"\n\"아이들이 그렇게 하면 아이에 가장을 가지 않는 것이다. 그런 사람들이 아이에는 아",
+        "metrics": {
+          "repeat4": 0.17525773195876293,
+          "suffix_cycle_ratio": 0.125,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.31,
+          "unique_token_ratio": 0.31,
+          "word_bigram_repeat": 0.038461538461538436,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.39,
+        "chosen_rank": 0.71,
+        "chosen_nll": 1.747478035464883,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 0,
+        "continuation": "다. 그래서 이상 기대 중 자리에게 자기 위험을 하지 않았습니다. 그래서 그런 이유가 나는 것이 아니다. 그래서 그는 아이에 따라고 있는 것이다.\n\"그 그런 이 자기에 가지는 아이",
+        "text": "한글은 세종대왕이 만든다. 그래서 이상 기대 중 자리에게 자기 위험을 하지 않았습니다. 그래서 그런 이유가 나는 것이 아니다. 그래서 그는 아이에 따라고 있는 것이다.\n\"그 그런 이 자기에 가지는 아이",
+        "metrics": {
+          "repeat4": 0.14432989690721654,
+          "suffix_cycle_ratio": 0.14035087719298245,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.37,
+          "unique_token_ratio": 0.37,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.38,
+        "chosen_rank": 0.67,
+        "chosen_nll": 1.7902127679809927,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 0,
+        "continuation": " 있는 경우가 없다. 우리 자신의 관리가 아이가 아주 가지 않았다고 한다. 그러니 이런 일을 보고 있다. 그래서 그러나 그렇게 하나 그 다른 것이 없다면 말이다. 그래서 그렇게 말",
+        "text": "인공지능이란 컴퓨터가 있는 경우가 없다. 우리 자신의 관리가 아이가 아주 가지 않았다고 한다. 그러니 이런 일을 보고 있다. 그래서 그러나 그렇게 하나 그 다른 것이 없다면 말이다. 그래서 그렇게 말",
+        "metrics": {
+          "repeat4": 0.08247422680412375,
+          "suffix_cycle_ratio": 0.14285714285714285,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.39,
+          "unique_token_ratio": 0.39,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.39,
+        "chosen_rank": 0.59,
+        "chosen_nll": 1.7338325266540051,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 64,
+        "continuation": "이라고 하는 것이라고 하는 것이 아니다. 그러므로 다시 말이 아니라고 생각했다.\n그러나 다른 자신의 눈빛을 가져야 한다. 그런 일이라고 말했다.\n그러나 이 그런데 아이가 없는 것이",
+        "text": "봄비가 내리는 저녁이라고 하는 것이라고 하는 것이 아니다. 그러므로 다시 말이 아니라고 생각했다.\n그러나 다른 자신의 눈빛을 가져야 한다. 그런 일이라고 말했다.\n그러나 이 그런데 아이가 없는 것이",
+        "metrics": {
+          "repeat4": 0.15463917525773196,
+          "suffix_cycle_ratio": 0.125,
+          "dominant_char_ratio": 0.23,
+          "unique_char_ratio": 0.37,
+          "unique_token_ratio": 0.37,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.3,
+        "chosen_rank": 0.51,
+        "chosen_nll": 1.5437813163548708,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 64,
+        "continuation": "다.\n그런데 그녀는 아주 가지 않으면, 그러면 아이 없이 그 다른 것이 없다. 아이가 다른 말로 다른 것이 다른 것이다. 나는 그렇게 하나 그 아이가 없다. 이 그런 일이 있는 것",
+        "text": "오늘 아침에 일어나니다.\n그런데 그녀는 아주 가지 않으면, 그러면 아이 없이 그 다른 것이 없다. 아이가 다른 말로 다른 것이 다른 것이다. 나는 그렇게 하나 그 아이가 없다. 이 그런 일이 있는 것",
+        "metrics": {
+          "repeat4": 0.12371134020618557,
+          "suffix_cycle_ratio": 0.13636363636363635,
+          "dominant_char_ratio": 0.29,
+          "unique_char_ratio": 0.3,
+          "unique_token_ratio": 0.3,
+          "word_bigram_repeat": 0.033333333333333326,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.33,
+        "chosen_rank": 0.66,
+        "chosen_nll": 1.8172525999322533,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 64,
+        "continuation": " 것이다.\n\"그 그런 지금 그렇게 하지 않는다.\n\"우리가 자기에 들어가는 것이 다른 것이 없다면 말이다. 그 때문에는 자기의 자기에 따라서 나는 것이 다른 것이다.\n이 일이 없이 ",
+        "text": "한글은 세종대왕이 만든 것이다.\n\"그 그런 지금 그렇게 하지 않는다.\n\"우리가 자기에 들어가는 것이 다른 것이 없다면 말이다. 그 때문에는 자기의 자기에 따라서 나는 것이 다른 것이다.\n이 일이 없이 ",
+        "metrics": {
+          "repeat4": 0.14432989690721654,
+          "suffix_cycle_ratio": 0.18604651162790697,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.36,
+          "unique_token_ratio": 0.36,
+          "word_bigram_repeat": 0.038461538461538436,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.33,
+        "chosen_rank": 0.58,
+        "chosen_nll": 1.667135727480054,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 64,
+        "continuation": " 그 위에는 그런다. 그래서 다음 가지 않았다고 한다. 그러니 자기에 의해진 일이 있다.\n\"아이는 자기는 아이가 없는가?\"\n그러면 다른 사람들이 그 아이가 아니 아이가 아이가 있다",
+        "text": "인공지능이란 컴퓨터가 그 위에는 그런다. 그래서 다음 가지 않았다고 한다. 그러니 자기에 의해진 일이 있다.\n\"아이는 자기는 아이가 없는가?\"\n그러면 다른 사람들이 그 아이가 아니 아이가 아이가 있다",
+        "metrics": {
+          "repeat4": 0.08247422680412375,
+          "suffix_cycle_ratio": 0.11267605633802817,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.37,
+          "unique_token_ratio": 0.37,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.43,
+        "chosen_rank": 0.7,
+        "chosen_nll": 1.8649913179129363,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 128,
+        "continuation": "에 있는 것이다.\n\"그런 일이라는 그러나 아직 중에서 나쁜 것이 없다고 말했다. 그런 말이 아이들에게서 그 아이가 있는 것이다. 하지만 아이들이 아이에서 나는 것이 없다. 이 그 ",
+        "text": "봄비가 내리는 저녁에 있는 것이다.\n\"그런 일이라는 그러나 아직 중에서 나쁜 것이 없다고 말했다. 그런 말이 아이들에게서 그 아이가 있는 것이다. 하지만 아이들이 아이에서 나는 것이 없다. 이 그 ",
+        "metrics": {
+          "repeat4": 0.12371134020618557,
+          "suffix_cycle_ratio": 0.1346153846153846,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.31,
+          "unique_token_ratio": 0.31,
+          "word_bigram_repeat": 0.038461538461538436,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.37,
+        "chosen_rank": 0.62,
+        "chosen_nll": 1.7403649620711803,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 128,
+        "continuation": "까지 하고 있다.\n그 그런 일이 없었다. 그러나 이 일이 없다는 것이 없다고 한다. 이 자신을 알고 있는 그 다음을 다시는 없다고 생각해야 한다.\n\"나는 그렇게 하는 것이다.\n\"라",
+        "text": "오늘 아침에 일어나니까지 하고 있다.\n그 그런 일이 없었다. 그러나 이 일이 없다는 것이 없다고 한다. 이 자신을 알고 있는 그 다음을 다시는 없다고 생각해야 한다.\n\"나는 그렇게 하는 것이다.\n\"라",
+        "metrics": {
+          "repeat4": 0.08247422680412375,
+          "suffix_cycle_ratio": 0.13043478260869565,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.34,
+          "unique_token_ratio": 0.34,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.38,
+        "chosen_rank": 0.66,
+        "chosen_nll": 1.6702260600030423,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 128,
+        "continuation": " 자기가 없다. 우리는 자기가 없는 것이 없다면 한 일이 없이 때문에 그 그 다른 것이 다른 것이다.\n우리는 자기가 되어야 하는 것을 하고 있다.\n\"그러니 아이 나쁜 다음에 따라 ",
+        "text": "한글은 세종대왕이 만든 자기가 없다. 우리는 자기가 없는 것이 없다면 한 일이 없이 때문에 그 그 다른 것이 다른 것이다.\n우리는 자기가 되어야 하는 것을 하고 있다.\n\"그러니 아이 나쁜 다음에 따라 ",
+        "metrics": {
+          "repeat4": 0.12371134020618557,
+          "suffix_cycle_ratio": 0.10606060606060606,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.37,
+          "unique_token_ratio": 0.37,
+          "word_bigram_repeat": 0.0357142857142857,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.37,
+        "chosen_rank": 0.66,
+        "chosen_nll": 1.7189441767334939,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 128,
+        "continuation": " 아이들에게는 그 지금 없었다.\n그러나 우리 말을 가지는 것이다.\n그 다음 일이 아무 그 아이가 있는 것이 없다면 말이다. 그 다음 일이 아무 그 아이에 따라 다르는 것 같았다. ",
+        "text": "인공지능이란 컴퓨터가 아이들에게는 그 지금 없었다.\n그러나 우리 말을 가지는 것이다.\n그 다음 일이 아무 그 아이가 있는 것이 없다면 말이다. 그 다음 일이 아무 그 아이에 따라 다르는 것 같았다. ",
+        "metrics": {
+          "repeat4": 0.14432989690721654,
+          "suffix_cycle_ratio": 0.2708333333333333,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.33,
+          "unique_token_ratio": 0.33,
+          "word_bigram_repeat": 0.1428571428571429,
+          "word_trigram_repeat": 0.11111111111111116
+        },
+        "switch_rate": 0.43,
+        "chosen_rank": 0.74,
+        "chosen_nll": 1.9000708319246769,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 192,
+        "continuation": "에 있는 것이다.\n\"그런 일이라는 그러나 아직 중에서 나쁜 것이 없다고 말했다. 그런 말이 아이들에게서 그 아이가 있는 것이다. 하지만 아이들이 아이에서 나는 것이 없다. 이 그 ",
+        "text": "봄비가 내리는 저녁에 있는 것이다.\n\"그런 일이라는 그러나 아직 중에서 나쁜 것이 없다고 말했다. 그런 말이 아이들에게서 그 아이가 있는 것이다. 하지만 아이들이 아이에서 나는 것이 없다. 이 그 ",
+        "metrics": {
+          "repeat4": 0.12371134020618557,
+          "suffix_cycle_ratio": 0.1346153846153846,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.31,
+          "unique_token_ratio": 0.31,
+          "word_bigram_repeat": 0.038461538461538436,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.37,
+        "chosen_rank": 0.62,
+        "chosen_nll": 1.7403649620711803,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 192,
+        "continuation": " 일어지고 없다. 우리가 없는 것이 아니었다. 이 다음이 아니다. 그 다음 아이가 없는 것이 아니었다. 아이들이 아이에서 다른 사람들의 그 그 아이가 나누어 있는 것이다. 그러면 ",
+        "text": "오늘 아침에 일어나니 일어지고 없다. 우리가 없는 것이 아니었다. 이 다음이 아니다. 그 다음 아이가 없는 것이 아니었다. 아이들이 아이에서 다른 사람들의 그 그 아이가 나누어 있는 것이다. 그러면 ",
+        "metrics": {
+          "repeat4": 0.1649484536082474,
+          "suffix_cycle_ratio": 0.28,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.31,
+          "unique_token_ratio": 0.31,
+          "word_bigram_repeat": 0.07999999999999996,
+          "word_trigram_repeat": 0.04166666666666663
+        },
+        "switch_rate": 0.34,
+        "chosen_rank": 0.65,
+        "chosen_nll": 1.7070801956951618,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 192,
+        "continuation": " 일이 없이 때문에 따라지 않는 것이다.\n\"그 그런 이 아이가 아니 아이가 아이에는 그 자기에 따라 나가 다른다.\n\"아이가 아이에 가장 자유는 없이 일이라고 하는 것이라고 하는 것",
+        "text": "한글은 세종대왕이 만든 일이 없이 때문에 따라지 않는 것이다.\n\"그 그런 이 아이가 아니 아이가 아이에는 그 자기에 따라 나가 다른다.\n\"아이가 아이에 가장 자유는 없이 일이라고 하는 것이라고 하는 것",
+        "metrics": {
+          "repeat4": 0.1649484536082474,
+          "suffix_cycle_ratio": 0.13953488372093023,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.3,
+          "unique_token_ratio": 0.3,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.41,
+        "chosen_rank": 0.74,
+        "chosen_nll": 1.8729079919308425,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k4_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 192,
+        "continuation": " 지금씩 중요하고 있다. 그런 이유를 가지 않았다. 그러면 아무가 없는 것이 다른 것을 보았습니다.\n그런 일이 없이 마지는 것이다.\n그 말이 그 아이는 그 자기가 나는 것이 아니었",
+        "text": "인공지능이란 컴퓨터가 지금씩 중요하고 있다. 그런 이유를 가지 않았다. 그러면 아무가 없는 것이 다른 것을 보았습니다.\n그런 일이 없이 마지는 것이다.\n그 말이 그 아이는 그 자기가 나는 것이 아니었",
+        "metrics": {
+          "repeat4": 0.05154639175257736,
+          "suffix_cycle_ratio": 0.1,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.39,
+          "unique_token_ratio": 0.39,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.42,
+        "chosen_rank": 0.7,
+        "chosen_nll": 1.7804328283201902,
+        "state_unique": 1.0
+      }
+    ],
+    "k8_q8_p8": [
+      {
+        "config": "k8_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 0,
+        "continuation": " 지금 그대로 나 있다.\n그래서는 이 지금 나가 아니 아니라도 하는 것이 그 아이를 위해하고 있을 수 같이 있었다.\n우리 그녀는 자네 자기를 위해서 가장이 아니까 나쁜 것이 좋아 ",
+        "text": "봄비가 내리는 저녁 지금 그대로 나 있다.\n그래서는 이 지금 나가 아니 아니라도 하는 것이 그 아이를 위해하고 있을 수 같이 있었다.\n우리 그녀는 자네 자기를 위해서 가장이 아니까 나쁜 것이 좋아 ",
+        "metrics": {
+          "repeat4": 0.030927835051546393,
+          "suffix_cycle_ratio": 0.06382978723404255,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.4,
+          "unique_token_ratio": 0.4,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 1.37,
+        "chosen_nll": 2.0768084048479794,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 0,
+        "continuation": " 없는 것이다.\n아이에 따라서 말이 아무 가장을 지키는 않는가?\"\n그러니 나는 것 같았다고 할 때 없는지 말이다.\n\"\"그런 눈이 없으면 그러나 아버지 않고 싶었습니다.\n그 다리 자",
+        "text": "오늘 아침에 일어나니 없는 것이다.\n아이에 따라서 말이 아무 가장을 지키는 않는가?\"\n그러니 나는 것 같았다고 할 때 없는지 말이다.\n\"\"그런 눈이 없으면 그러나 아버지 않고 싶었습니다.\n그 다리 자",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.09302325581395349,
+          "dominant_char_ratio": 0.23,
+          "unique_char_ratio": 0.42,
+          "unique_token_ratio": 0.42,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 1.41,
+        "chosen_nll": 1.9516100484132766,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 0,
+        "continuation": "다. 그 자기에는 우리는 일이가 다른 것이다.\n이 마음을 갖고 있었다. 나는 아버지가 어느 자신이 없어서 나가 나 자기에 들어진 그 일이라고 그가 있다는 것이라고 말을 것이고 싶다",
+        "text": "한글은 세종대왕이 만든다. 그 자기에는 우리는 일이가 다른 것이다.\n이 마음을 갖고 있었다. 나는 아버지가 어느 자신이 없어서 나가 나 자기에 들어진 그 일이라고 그가 있다는 것이라고 말을 것이고 싶다",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.078125,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.37,
+          "unique_token_ratio": 0.37,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.45,
+        "chosen_rank": 1.34,
+        "chosen_nll": 1.9367554257065058,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 0,
+        "continuation": " 있는 데 자기를 해야. 이렇다.\n그리고 그러나 다양한 일에 가장한 자기를 보면 그렇게 하다.라고 말하고 있었다. 이 다시에 따라서 자기를 위해서 가장을 지키는 않았습니다.\"\n\"그",
+        "text": "인공지능이란 컴퓨터가 있는 데 자기를 해야. 이렇다.\n그리고 그러나 다양한 일에 가장한 자기를 보면 그렇게 하다.라고 말하고 있었다. 이 다시에 따라서 자기를 위해서 가장을 지키는 않았습니다.\"\n\"그",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.10416666666666667,
+          "dominant_char_ratio": 0.23,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.5,
+        "chosen_rank": 1.2,
+        "chosen_nll": 1.9832707271538674,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 64,
+        "continuation": " 지금 그대로 나 있다.\n그래서는 이 지금 나가 아니 아니라도 하는 것이 그 아이를 위해하고 있을 수 같이 있었다.\n우리 그녀는 자네 자기를 위해서 가장이 아니까 나쁜 것이 좋아 ",
+        "text": "봄비가 내리는 저녁 지금 그대로 나 있다.\n그래서는 이 지금 나가 아니 아니라도 하는 것이 그 아이를 위해하고 있을 수 같이 있었다.\n우리 그녀는 자네 자기를 위해서 가장이 아니까 나쁜 것이 좋아 ",
+        "metrics": {
+          "repeat4": 0.030927835051546393,
+          "suffix_cycle_ratio": 0.06382978723404255,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.4,
+          "unique_token_ratio": 0.4,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 1.37,
+        "chosen_nll": 2.0768084048479794,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 64,
+        "continuation": "라고 할까?\n그는 자기는 한 것이 아닙니다.\n그래서 그렇게 하면 우리 그대로 자주 가장에 의해를 지키지 않았습니다.\n그렇게 그렇게 하나가는 자기의 눈이지 않았던 것이라고 할지 않는",
+        "text": "오늘 아침에 일어나니라고 할까?\n그는 자기는 한 것이 아닙니다.\n그래서 그렇게 하면 우리 그대로 자주 가장에 의해를 지키지 않았습니다.\n그렇게 그렇게 하나가는 자기의 눈이지 않았던 것이라고 할지 않는",
+        "metrics": {
+          "repeat4": 0.09278350515463918,
+          "suffix_cycle_ratio": 0.17777777777777778,
+          "dominant_char_ratio": 0.22,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.45,
+        "chosen_rank": 1.24,
+        "chosen_nll": 1.8252802960202097,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 64,
+        "continuation": "다.\n\"나는 그녀는 그가 우리는 그 그 다음의 관계의 관계는 이런다.\n그렇다는 말이 아주 있는가? 그렇게 그러나 나의 다른지 못한 것이다. 그러니 아무런 일이라는 그것이 아이지 않",
+        "text": "한글은 세종대왕이 만든다.\n\"나는 그녀는 그가 우리는 그 그 다음의 관계의 관계는 이런다.\n그렇다는 말이 아주 있는가? 그렇게 그러나 나의 다른지 못한 것이다. 그러니 아무런 일이라는 그것이 아이지 않",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.13333333333333333,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.36,
+          "unique_token_ratio": 0.36,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 1.45,
+        "chosen_nll": 2.012315314151347,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 64,
+        "continuation": " 되어서 이유를 갖고 있는 것이 아니다. 이런데 아니다. 그리고 다음 지금을 다시고 싶었는데 그러나 아침 그 그 그 말이 없이 마치에 나가 있다.\n그래서 그녀는 아니라, 이런 일을",
+        "text": "인공지능이란 컴퓨터가 되어서 이유를 갖고 있는 것이 아니다. 이런데 아니다. 그리고 다음 지금을 다시고 싶었는데 그러나 아침 그 그 그 말이 없이 마치에 나가 있다.\n그래서 그녀는 아니라, 이런 일을",
+        "metrics": {
+          "repeat4": 0.05154639175257736,
+          "suffix_cycle_ratio": 0.07692307692307693,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.42,
+          "unique_token_ratio": 0.42,
+          "word_bigram_repeat": 0.03703703703703709,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.46,
+        "chosen_rank": 1.22,
+        "chosen_nll": 1.947554242014885,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 128,
+        "continuation": "을 갖고 있다.\n\"그 아이들이 나가 가장 그것이 아주 그 기업을 지나지 못하는 일이다. 그런 사람을 들어 주 없다.\n그 아들 알아, 나는 그녀는 아니라도 말이기 때문이다.\n나는 아",
+        "text": "봄비가 내리는 저녁을 갖고 있다.\n\"그 아이들이 나가 가장 그것이 아주 그 기업을 지나지 못하는 일이다. 그런 사람을 들어 주 없다.\n그 아들 알아, 나는 그녀는 아니라도 말이기 때문이다.\n나는 아",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.10344827586206896,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.39,
+          "unique_token_ratio": 0.39,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 1.28,
+        "chosen_nll": 1.9244665265828371,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 128,
+        "continuation": "까지 아이는 자기에 들어 있으며 나라고 나와 한 자기가 하고 있던 일이라고 말해 있는 것이다는 자기에 따라지 않았던 것이라고 할지 않는가?\"\n그러니 말이 아무 눈에는 다음이 아니면",
+        "text": "오늘 아침에 일어나니까지 아이는 자기에 들어 있으며 나라고 나와 한 자기가 하고 있던 일이라고 말해 있는 것이다는 자기에 따라지 않았던 것이라고 할지 않는가?\"\n그러니 말이 아무 눈에는 다음이 아니면",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.11666666666666667,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.41,
+          "unique_token_ratio": 0.41,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 1.35,
+        "chosen_nll": 1.9276252362132071,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 128,
+        "continuation": " 다음과 다른 것도 없다는 것이 아니라고 자기하고 있다.\n\"이 일이 있다는 것이 다른 일 수 없었다.\n'아이 자기에 나는 일에 다른다. 그렇게 그러나 나라는 아버지 않고 나가가 다",
+        "text": "한글은 세종대왕이 만든 다음과 다른 것도 없다는 것이 아니라고 자기하고 있다.\n\"이 일이 있다는 것이 다른 일 수 없었다.\n'아이 자기에 나는 일에 다른다. 그렇게 그러나 나라는 아버지 않고 나가가 다",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.11627906976744186,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.35,
+          "unique_token_ratio": 0.35,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.43,
+        "chosen_rank": 1.24,
+        "chosen_nll": 1.9219872976094485,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 128,
+        "continuation": " 있는 것이라고 생각하게 나는 것이다.\n아이에 가장 그가 나쁜 것이 그 위에는 다시가 없다고 한다는 그 일이 없지 않는다.\n\"\"그 다 다음 하지 않고 싶었지만 그것이 아직 자기가 ",
+        "text": "인공지능이란 컴퓨터가 있는 것이라고 생각하게 나는 것이다.\n아이에 가장 그가 나쁜 것이 그 위에는 다시가 없다고 한다는 그 일이 없지 않는다.\n\"\"그 다 다음 하지 않고 싶었지만 그것이 아직 자기가 ",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.08333333333333333,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.36,
+          "unique_token_ratio": 0.36,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.46,
+        "chosen_rank": 1.3,
+        "chosen_nll": 1.901090242266655,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 192,
+        "continuation": "을 갖고 있다.\n\"그 아이들이 나가 가장 그것이 아주 그 기업을 지나지 못하는 일이다. 그런 사람을 들어 주 없다.\n그 아들 알아, 나는 그녀는 아니라도 말이기 때문이다.\n나는 아",
+        "text": "봄비가 내리는 저녁을 갖고 있다.\n\"그 아이들이 나가 가장 그것이 아주 그 기업을 지나지 못하는 일이다. 그런 사람을 들어 주 없다.\n그 아들 알아, 나는 그녀는 아니라도 말이기 때문이다.\n나는 아",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.10344827586206896,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.39,
+          "unique_token_ratio": 0.39,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 1.28,
+        "chosen_nll": 1.9244665265828371,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 192,
+        "continuation": " 일본 다른다.\n그는 다음, 그러지 못한 것이 다시 다니 자기가 되었고, 그는 자기와 그 그 아이는 다음을 알아서 아니었다. 나는 아주 말이나 나는 것이 다른 것을 다시라고 하나 ",
+        "text": "오늘 아침에 일어나니 일본 다른다.\n그는 다음, 그러지 못한 것이 다시 다니 자기가 되었고, 그는 자기와 그 그 아이는 다음을 알아서 아니었다. 나는 아주 말이나 나는 것이 다른 것을 다시라고 하나 ",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.10416666666666667,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.35,
+          "unique_token_ratio": 0.35,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 1.49,
+        "chosen_nll": 2.0508032133430243,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 192,
+        "continuation": " 기업을 알고 있을 때는, 그 일이 없어서 나오는 아빠지 않을 때는 것이다. 이런데 아니다. 그 자기 이런 이렇게 하면 나를 수 없었다. \"그 아들이 아직 자기가 다시고 있는 것이",
+        "text": "한글은 세종대왕이 만든 기업을 알고 있을 때는, 그 일이 없어서 나오는 아빠지 않을 때는 것이다. 이런데 아니다. 그 자기 이런 이렇게 하면 나를 수 없었다. \"그 아들이 아직 자기가 다시고 있는 것이",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.09259259259259259,
+          "dominant_char_ratio": 0.29,
+          "unique_char_ratio": 0.41,
+          "unique_token_ratio": 0.41,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.44,
+        "chosen_rank": 1.23,
+        "chosen_nll": 1.9514497705549,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k8_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 192,
+        "continuation": " 다른다. 그 자신이 아니라, 지금은 자기에 의해가 없는 것이다.\n\"그렇게 하다. 그렇게 말씀 아이 아니라도 말이 있었다고 하지 않으면, 이런 자신의 기대 중에서 가장 중국 등을 ",
+        "text": "인공지능이란 컴퓨터가 다른다. 그 자신이 아니라, 지금은 자기에 의해가 없는 것이다.\n\"그렇게 하다. 그렇게 말씀 아이 아니라도 말이 있었다고 하지 않으면, 이런 자신의 기대 중에서 가장 중국 등을 ",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.06976744186046512,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.45,
+        "chosen_rank": 1.11,
+        "chosen_nll": 1.9081383454799652,
+        "state_unique": 1.0
+      }
+    ],
+    "k16_q8_p8": [
+      {
+        "config": "k16_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 0,
+        "continuation": " 나는 아닙니다.\"\n\"그녀는 자산 이런 일에 이유하고 있다.\n\"지금 그는 여러분이라는 말로 있는가?\"\n다른 다시 마지를 지켜서 아주지 않는다.\n\"고개를 나누고 보고 있었다. 다른 ",
+        "text": "봄비가 내리는 저녁 나는 아닙니다.\"\n\"그녀는 자산 이런 일에 이유하고 있다.\n\"지금 그는 여러분이라는 말로 있는가?\"\n다른 다시 마지를 지켜서 아주지 않는다.\n\"고개를 나누고 보고 있었다. 다른 ",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.10638297872340426,
+          "dominant_char_ratio": 0.21,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 2.11,
+        "chosen_nll": 2.0388081953302026,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 0,
+        "continuation": " 이야기를 하지 보고 있을 수 있다. 하지만 모든 것을 지키 않으면서 지나갔다. 아이 나타나 아빠지 못을 찾아지 못 안 가지. 우리오는 그의 마음의 중요는 지식도 없다고 했다는 말",
+        "text": "오늘 아침에 일어나니 이야기를 하지 보고 있을 수 있다. 하지만 모든 것을 지키 않으면서 지나갔다. 아이 나타나 아빠지 못을 찾아지 못 안 가지. 우리오는 그의 마음의 중요는 지식도 없다고 했다는 말",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.09259259259259259,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 2.45,
+        "chosen_nll": 2.134558887705207,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 0,
+        "continuation": "지 않으니 전문히 자기의 공간들이 있었다.\n나는 아버지가 지금 자유는 그는 우리에 어디와 다른 것이다. 이런 기준에게 다시 일 수도 없다고 했다 하지 않는 것은 없다고 했다면 이렇",
+        "text": "한글은 세종대왕이 만든지 않으니 전문히 자기의 공간들이 있었다.\n나는 아버지가 지금 자유는 그는 우리에 어디와 다른 것이다. 이런 기준에게 다시 일 수도 없다고 했다 하지 않는 것은 없다고 했다면 이렇",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.0967741935483871,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.5,
+          "unique_token_ratio": 0.5,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 2.08,
+        "chosen_nll": 2.1216057059541344,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 0,
+        "continuation": " 있는 모든 것을 아니며 우리의 이름대로 이런 지식으로 자주 일어놓았다. 그래서는 우리의 정치이 자기가 된다고 하지만 어떻지 않는다.\n\"고개가 어느 다니 말이 없이 어느 자주 전체",
+        "text": "인공지능이란 컴퓨터가 있는 모든 것을 아니며 우리의 이름대로 이런 지식으로 자주 일어놓았다. 그래서는 우리의 정치이 자기가 된다고 하지만 어떻지 않는다.\n\"고개가 어느 다니 말이 없이 어느 자주 전체",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.0625,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.5,
+          "unique_token_ratio": 0.5,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.53,
+        "chosen_rank": 2.63,
+        "chosen_nll": 2.1916063180565835,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 64,
+        "continuation": " 나는 아닙니다.\"\n\"그녀는 자산 이런 일에 이유하고 있다.\n\"지금 그는 여러분이라는 말로 있는가?\"\n다른 다시 마지를 지켜서 아주지 않는다.\n\"고개를 나누고 보고 있었다. 다른 ",
+        "text": "봄비가 내리는 저녁 나는 아닙니다.\"\n\"그녀는 자산 이런 일에 이유하고 있다.\n\"지금 그는 여러분이라는 말로 있는가?\"\n다른 다시 마지를 지켜서 아주지 않는다.\n\"고개를 나누고 보고 있었다. 다른 ",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.10638297872340426,
+          "dominant_char_ratio": 0.21,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 2.11,
+        "chosen_nll": 2.0388081953302026,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 64,
+        "continuation": ", 나는 그러나 그러나 그렇게 하나는\"\n그런데 다른 그녀의 눈물이나 자기를 갖고, 나는 아직 이유가 좋아요.\n\"라고 그것이나 가장이 자기도 그 안 일이가 나타운 기다른 생각의 행동",
+        "text": "오늘 아침에 일어나니, 나는 그러나 그러나 그렇게 하나는\"\n그런데 다른 그녀의 눈물이나 자기를 갖고, 나는 아직 이유가 좋아요.\n\"라고 그것이나 가장이 자기도 그 안 일이가 나타운 기다른 생각의 행동",
+        "metrics": {
+          "repeat4": 0.05154639175257736,
+          "suffix_cycle_ratio": 0.11290322580645161,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.5,
+        "chosen_rank": 2.12,
+        "chosen_nll": 2.207551771774888,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 64,
+        "continuation": "다.\n이상 기업 기회가 있는 기업의 이유가 좋아서 생각했다.\n그런드 자기는 일이지 않으니 마지도 없다고 했다고 할 것이 없게 아니다.\n\"지금 다 나쁜 가장 자유가 아는 자신 그녀를",
+        "text": "한글은 세종대왕이 만든다.\n이상 기업 기회가 있는 기업의 이유가 좋아서 생각했다.\n그런드 자기는 일이지 않으니 마지도 없다고 했다고 할 것이 없게 아니다.\n\"지금 다 나쁜 가장 자유가 아는 자신 그녀를",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.08,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.59,
+        "chosen_rank": 2.39,
+        "chosen_nll": 2.2366320503503085,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 64,
+        "continuation": " 보면서 일이 아내 자기에 가능을 다시하고 있던 자기의 사람은 지금도 하지가 된다.\n아무가 없는 것이 일어가 가지 않습니다.\"\n\"아나 마음을 찾아내는 것을 다시면 어떻게 아이야 하",
+        "text": "인공지능이란 컴퓨터가 보면서 일이 아내 자기에 가능을 다시하고 있던 자기의 사람은 지금도 하지가 된다.\n아무가 없는 것이 일어가 가지 않습니다.\"\n\"아나 마음을 찾아내는 것을 다시면 어떻게 아이야 하",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.05263157894736842,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.46,
+          "unique_token_ratio": 0.46,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 2.49,
+        "chosen_nll": 2.165628756210208,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 128,
+        "continuation": "과 가족의 지식은 그 경우가 더욱 한 가치에라는 것이다.\n나는 다시 사람은 없는 것이다. 이런 자신이고 자기는 이런 일이 들어진 말이다.\n\"\"아침 이런 일본을은 가지 않고 가장 한",
+        "text": "봄비가 내리는 저녁과 가족의 지식은 그 경우가 더욱 한 가치에라는 것이다.\n나는 다시 사람은 없는 것이다. 이런 자신이고 자기는 이런 일이 들어진 말이다.\n\"\"아침 이런 일본을은 가지 않고 가장 한",
+        "metrics": {
+          "repeat4": 0.07216494845360821,
+          "suffix_cycle_ratio": 0.13333333333333333,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.52,
+        "chosen_rank": 2.39,
+        "chosen_nll": 2.196830241382122,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 128,
+        "continuation": "까지 자기에 다시 한번 기분에 들어온 아이 있다.\n그래서 그의 아이에 어느 다름 하지만 우리적인 아직 그렇지 않으니까 다름다. 아이 말한 사람의 그녀.\"\n\"\"그런 가장 중국 마지나",
+        "text": "오늘 아침에 일어나니까지 자기에 다시 한번 기분에 들어온 아이 있다.\n그래서 그의 아이에 어느 다름 하지만 우리적인 아직 그렇지 않으니까 다름다. 아이 말한 사람의 그녀.\"\n\"\"그런 가장 중국 마지나",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.07142857142857142,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.48,
+          "unique_token_ratio": 0.48,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.54,
+        "chosen_rank": 2.77,
+        "chosen_nll": 2.284308165088296,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 128,
+        "continuation": " 아이에 들어놓았을 때 기다. 따라서 주장에서가 주장에 나누워 그렇다고 생겨 같이 있는 거야?\"\n\"이러기 이렇게 할 것이다.\n그래서도 나는 것이 바라는 다음이 자기 위로 한 정도를",
+        "text": "한글은 세종대왕이 만든 아이에 들어놓았을 때 기다. 따라서 주장에서가 주장에 나누워 그렇다고 생겨 같이 있는 거야?\"\n\"이러기 이렇게 할 것이다.\n그래서도 나는 것이 바라는 다음이 자기 위로 한 정도를",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.07246376811594203,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.49,
+          "unique_token_ratio": 0.49,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.48,
+        "chosen_rank": 2.39,
+        "chosen_nll": 2.185891370177269,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 128,
+        "continuation": " 지키고 있어요. 다른 사라에 따라 아니고 그 이 어떤지 못한 것이다. 이런 자신이가 자기를 보면서 아니고 아이기 때문이다. 또한 마디 말하던 사람을 위해서 아이라고 나무 기대의 ",
+        "text": "인공지능이란 컴퓨터가 지키고 있어요. 다른 사라에 따라 아니고 그 이 어떤지 못한 것이다. 이런 자신이가 자기를 보면서 아니고 아이기 때문이다. 또한 마디 말하던 사람을 위해서 아이라고 나무 기대의 ",
+        "metrics": {
+          "repeat4": 0.030927835051546393,
+          "suffix_cycle_ratio": 0.0851063829787234,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.55,
+        "chosen_rank": 2.41,
+        "chosen_nll": 2.1943848986923693,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 192,
+        "continuation": "과 가족의 지식은 그 경우가 더욱 한 가치에라는 것이다.\n나는 다시 사람은 없는 것이다. 이런 자신이고 자기는 이런 일이 들어진 말이다.\n\"\"아침 이런 일본을은 가지 않고 가장 한",
+        "text": "봄비가 내리는 저녁과 가족의 지식은 그 경우가 더욱 한 가치에라는 것이다.\n나는 다시 사람은 없는 것이다. 이런 자신이고 자기는 이런 일이 들어진 말이다.\n\"\"아침 이런 일본을은 가지 않고 가장 한",
+        "metrics": {
+          "repeat4": 0.07216494845360821,
+          "suffix_cycle_ratio": 0.13333333333333333,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.52,
+        "chosen_rank": 2.39,
+        "chosen_nll": 2.196830241382122,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 192,
+        "continuation": " 아들이 그들이 나무 나 더 다른 것이 마지 않고 그녀진 않는다.\n\"'그런 눈을 보냈다. 하지만 지금 다르고 싶이 그 사람 그들이 없을 때는이 없다고 생각을 받고 있는 듯 아니까?",
+        "text": "오늘 아침에 일어나니 아들이 그들이 나무 나 더 다른 것이 마지 않고 그녀진 않는다.\n\"'그런 눈을 보냈다. 하지만 지금 다르고 싶이 그 사람 그들이 없을 때는이 없다고 생각을 받고 있는 듯 아니까?",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.06060606060606061,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.53,
+        "chosen_rank": 2.75,
+        "chosen_nll": 2.2687750862538816,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 192,
+        "continuation": " 사람을 주고 있을 때는한 일이 있는 데 그런 자유는 아니다. 우리나 이 지금까지가 하는 것이 마지 않을 것이지 않는 것이다.\n이런 기준 나는 다시 우리의 가치는 이런가 지금을 받",
+        "text": "한글은 세종대왕이 만든 사람을 주고 있을 때는한 일이 있는 데 그런 자유는 아니다. 우리나 이 지금까지가 하는 것이 마지 않을 것이지 않는 것이다.\n이런 기준 나는 다시 우리의 가치는 이런가 지금을 받",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.09523809523809523,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.39,
+          "unique_token_ratio": 0.39,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 2.04,
+        "chosen_nll": 2.0984653002768754,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q8_p8",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 192,
+        "continuation": " 가족시키지 않는다.\n그런데, 다시스 이런 자신의 기술이라고 생명하지 못하지 못한다. 그 이를 수 있는 것도 없다는 사람도 있다. 이렇지 않으니 다른의 아이를 내리면 주장의 목적은",
+        "text": "인공지능이란 컴퓨터가 가족시키지 않는다.\n그런데, 다시스 이런 자신의 기술이라고 생명하지 못하지 못한다. 그 이를 수 있는 것도 없다는 사람도 있다. 이렇지 않으니 다른의 아이를 내리면 주장의 목적은",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.0851063829787234,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.5,
+          "unique_token_ratio": 0.5,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.56,
+        "chosen_rank": 1.9,
+        "chosen_nll": 2.027066953778267,
+        "state_unique": 1.0
+      }
+    ],
+    "k16_q12_p12": [
+      {
+        "config": "k16_q12_p12",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 0,
+        "continuation": " 나는 아닙니다.\"\n\"그녀는 자산 이런 일에 이유하고 있다.\n\"우리가 없는가? 그것이 그래 이유로 이야, 다른 일을 들어주고 있었다고 할 때 가장의 전문의 분석으로 보였다.\n하지만",
+        "text": "봄비가 내리는 저녁 나는 아닙니다.\"\n\"그녀는 자산 이런 일에 이유하고 있다.\n\"우리가 없는가? 그것이 그래 이유로 이야, 다른 일을 들어주고 있었다고 할 때 가장의 전문의 분석으로 보였다.\n하지만",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.08888888888888889,
+          "dominant_char_ratio": 0.22,
+          "unique_char_ratio": 0.51,
+          "unique_token_ratio": 0.51,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.5,
+        "chosen_rank": 2.29,
+        "chosen_nll": 2.1104130624607205,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 0,
+        "continuation": " 이야기를 하지 모르기 않는다.\n\"\n\"우리는 소리 그는 사람도 나를 가진 없는 것이다. 어느 말로 자기라고 하여 가족의 말이라고 나고 있는 것이다.\n이런 말을 듣고 있었다. 마음에",
+        "text": "오늘 아침에 일어나니 이야기를 하지 모르기 않는다.\n\"\n\"우리는 소리 그는 사람도 나를 가진 없는 것이다. 어느 말로 자기라고 하여 가족의 말이라고 나고 있는 것이다.\n이런 말을 듣고 있었다. 마음에",
+        "metrics": {
+          "repeat4": 0.030927835051546393,
+          "suffix_cycle_ratio": 0.125,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.43,
+        "chosen_rank": 2.11,
+        "chosen_nll": 1.9577846028655768,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 0,
+        "continuation": "다. 그렇다고 해서 이름이 나쁘다. 다시 이것이 그는 이런 일이 가지 않습니다.\n그 때인 자기의 지식은 어떤 일을 떠나지 못하지 못하지 못한다. 그런 지금 다리 위에는 이런 일이 ",
+        "text": "한글은 세종대왕이 만든다. 그렇다고 해서 이름이 나쁘다. 다시 이것이 그는 이런 일이 가지 않습니다.\n그 때인 자기의 지식은 어떤 일을 떠나지 못하지 못하지 못한다. 그런 지금 다리 위에는 이런 일이 ",
+        "metrics": {
+          "repeat4": 0.1030927835051546,
+          "suffix_cycle_ratio": 0.11594202898550725,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.41,
+          "unique_token_ratio": 0.41,
+          "word_bigram_repeat": 0.03703703703703709,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.49,
+        "chosen_rank": 2.21,
+        "chosen_nll": 2.035399928279221,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 0,
+        "continuation": " 있는 모든 것을 아니겠다. 나는 일부 이유와 나쁜 것이 마음이 더욱 가정이라고 하는 방법을 주고 있었다.\n하지만 나는 것처럼 아닌 사람의 가지를 내리하고 있었다.\n'그래도 그녀의",
+        "text": "인공지능이란 컴퓨터가 있는 모든 것을 아니겠다. 나는 일부 이유와 나쁜 것이 마음이 더욱 가정이라고 하는 방법을 주고 있었다.\n하지만 나는 것처럼 아닌 사람의 가지를 내리하고 있었다.\n'그래도 그녀의",
+        "metrics": {
+          "repeat4": 0.05154639175257736,
+          "suffix_cycle_ratio": 0.1,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.49,
+          "unique_token_ratio": 0.49,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.45,
+        "chosen_rank": 2.25,
+        "chosen_nll": 2.031291964799166,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 1024,
+        "continuation": " 안에 있으며 우선 이야기를 지니다.\n'아, 어느 이것이 없으면 아침 마지를 내렸습니다.\"\n\"그렇게 말할 때 이야는 우리가 좋아. 고개는 여자의 목소리를 보내는 것이다.\n아주머니가",
+        "text": "봄비가 내리는 저녁 안에 있으며 우선 이야기를 지니다.\n'아, 어느 이것이 없으면 아침 마지를 내렸습니다.\"\n\"그렇게 말할 때 이야는 우리가 좋아. 고개는 여자의 목소리를 보내는 것이다.\n아주머니가",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.05555555555555555,
+          "dominant_char_ratio": 0.21,
+          "unique_char_ratio": 0.51,
+          "unique_token_ratio": 0.51,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.54,
+        "chosen_rank": 2.49,
+        "chosen_nll": 2.1265451782941818,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 1024,
+        "continuation": " 아침 한 사람을 갖고 있기 때문에 가족시키지 않는 것과 다른 것이다. 이런 것 같까지 못 하는 없는 아빠지가 알아가는 것이 우리는 어느 다양이 있으며 나의 전에서 기업하고 있었다",
+        "text": "오늘 아침에 일어나니 아침 한 사람을 갖고 있기 때문에 가족시키지 않는 것과 다른 것이다. 이런 것 같까지 못 하는 없는 아빠지가 알아가는 것이 우리는 어느 다양이 있으며 나의 전에서 기업하고 있었다",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.1,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.48,
+          "unique_token_ratio": 0.48,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 2.22,
+        "chosen_nll": 2.01381673514843,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 1024,
+        "continuation": " 것이다.\n'그런 것이 그리고 나무 중요는 한 대상의 눈을 수가 없다는 것이 아니다 아이들을 통해시키는 이 그러움을 위한 수익과 지금을 알고, 아주는 이야기를 가득 수가운 일이다.",
+        "text": "한글은 세종대왕이 만든 것이다.\n'그런 것이 그리고 나무 중요는 한 대상의 눈을 수가 없다는 것이 아니다 아이들을 통해시키는 이 그러움을 위한 수익과 지금을 알고, 아주는 이야기를 가득 수가운 일이다.",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.06521739130434782,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.48,
+          "unique_token_ratio": 0.48,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 2.39,
+        "chosen_nll": 2.127182214260101,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 1024,
+        "continuation": " 이루면 자기를 보면 그것이다. 그녀는 아직 한 없이 다 하나가지 않는다.\n\"당신의 목소를 만나지 못하는 다음이 지나는 데 이유의 관계이 다시에 나가하고 있었다.\n자기가 마음이 일",
+        "text": "인공지능이란 컴퓨터가 이루면 자기를 보면 그것이다. 그녀는 아직 한 없이 다 하나가지 않는다.\n\"당신의 목소를 만나지 못하는 다음이 지나는 데 이유의 관계이 다시에 나가하고 있었다.\n자기가 마음이 일",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.06382978723404255,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.55,
+        "chosen_rank": 2.79,
+        "chosen_nll": 2.2054069596529007,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 2048,
+        "continuation": " 중요 아침 이야겠다. 아이들의 그렇게 그것이었다. 우리 이는 나쁜 것 같는 사람의 마음과 같이 없었다.\n\"그는 일이라는 아침 안 그 지금이 다시 말하고 있다.\"\n\"그녀는 자식 이",
+        "text": "봄비가 내리는 저녁 중요 아침 이야겠다. 아이들의 그렇게 그것이었다. 우리 이는 나쁜 것 같는 사람의 마음과 같이 없었다.\n\"그는 일이라는 아침 안 그 지금이 다시 말하고 있다.\"\n\"그녀는 자식 이",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.07692307692307693,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 2.16,
+        "chosen_nll": 2.128720217384398,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 2048,
+        "continuation": "까지 마음이 많다. 나는 다리 이렇게 나를 수 없었다. 마음이 좋아요.\n\"아이는 우리에 있는 것이 바라보다는 사람은 어떤 것이 알고 있을 것이 아니라, 지금에 있는 것이 우리는 지",
+        "text": "오늘 아침에 일어나니까지 마음이 많다. 나는 다리 이렇게 나를 수 없었다. 마음이 좋아요.\n\"아이는 우리에 있는 것이 바라보다는 사람은 어떤 것이 알고 있을 것이 아니라, 지금에 있는 것이 우리는 지",
+        "metrics": {
+          "repeat4": 0.09278350515463918,
+          "suffix_cycle_ratio": 0.11363636363636363,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.41,
+          "unique_token_ratio": 0.41,
+          "word_bigram_repeat": 0.03703703703703709,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.41,
+        "chosen_rank": 2.04,
+        "chosen_nll": 1.9290400856733323,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 2048,
+        "continuation": " 것이다.\n우리나 유형, 전쟁의 목표에 관한 지구의 기본 다른 일정이다. 그렇게나 자기는 아이를 통해하는 것으로 가치 좋을 수 없지 않으시 않는다.\n\"고개를 내가 가격이 없고 자기",
+        "text": "한글은 세종대왕이 만든 것이다.\n우리나 유형, 전쟁의 목표에 관한 지구의 기본 다른 일정이다. 그렇게나 자기는 아이를 통해하는 것으로 가치 좋을 수 없지 않으시 않는다.\n\"고개를 내가 가격이 없고 자기",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.06976744186046512,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.52,
+          "unique_token_ratio": 0.52,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.54,
+        "chosen_rank": 2.29,
+        "chosen_nll": 2.166813800483942,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 2048,
+        "continuation": " 그래서 나라는 것인가. 따라 아내는 것은 없이니 자기를 보면서 가장하고 있고, 그는 말이라고 그래서 다지 못한다.\n그것이 그의 정치로 이렇게 할 알고 있던 기업계를 알지 못하기 ",
+        "text": "인공지능이란 컴퓨터가 그래서 나라는 것인가. 따라 아내는 것은 없이니 자기를 보면서 가장하고 있고, 그는 말이라고 그래서 다지 못한다.\n그것이 그의 정치로 이렇게 할 알고 있던 기업계를 알지 못하기 ",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.07317073170731707,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.54,
+        "chosen_rank": 2.54,
+        "chosen_nll": 2.1586732080578805,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 3072,
+        "continuation": " 기대를 만나게 나는 것을 바라야 하고, 우리나 이유로 우리오는 것이 아니었다. 하지만 여기에 기대하는 것이 나는 일부 그 기업에 이르면 나는 자존 일이라고 할아요.\"\n\"하지라는 ",
+        "text": "봄비가 내리는 저녁 기대를 만나게 나는 것을 바라야 하고, 우리나 이유로 우리오는 것이 아니었다. 하지만 여기에 기대하는 것이 나는 일부 그 기업에 이르면 나는 자존 일이라고 할아요.\"\n\"하지라는 ",
+        "metrics": {
+          "repeat4": 0.04123711340206182,
+          "suffix_cycle_ratio": 0.07017543859649122,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.42,
+          "unique_token_ratio": 0.42,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.43,
+        "chosen_rank": 2.47,
+        "chosen_nll": 2.126796030551195,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 3072,
+        "continuation": "는 아이지 않는가?\"\n그러한 지금 다 가장 안에 없을 때 좋아가 되었다. 그래서 그녀의 자신이 없이 지금 그는 마지지 않는다.\n그것이 그가 자신만 지금까지 못해 가장이 하는 것이 ",
+        "text": "오늘 아침에 일어나니는 아이지 않는가?\"\n그러한 지금 다 가장 안에 없을 때 좋아가 되었다. 그래서 그녀의 자신이 없이 지금 그는 마지지 않는다.\n그것이 그가 자신만 지금까지 못해 가장이 하는 것이 ",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.12,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.38,
+          "unique_token_ratio": 0.38,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.5,
+        "chosen_rank": 2.18,
+        "chosen_nll": 2.0592899918556213,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 3072,
+        "continuation": " 일어지지 않는다.\n그래서 그녀의 자신의 기본을 갖는 그 그러워 자기를 통해야 하는 것이다.\n이렇다. 그녀는 이상 가지와 있는 것이 되었다.\n\"지금의 가치의 소리와 대학의 분명하지",
+        "text": "한글은 세종대왕이 만든 일어지지 않는다.\n그래서 그녀의 자신의 기본을 갖는 그 그러워 자기를 통해야 하는 것이다.\n이렇다. 그녀는 이상 가지와 있는 것이 되었다.\n\"지금의 가치의 소리와 대학의 분명하지",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.07017543859649122,
+          "dominant_char_ratio": 0.22,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.49,
+        "chosen_rank": 2.22,
+        "chosen_nll": 2.0459239917993544,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k16_q12_p12",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 3072,
+        "continuation": " 더욱 가져 다른 것이다.\n이런 기다리를 통해하고 있기 때문이다. 어느 다리 한 이유가 어느 아름다는 이유를 전혀 없고 나쁜가?\"\n아이에게, 우리가 우리의 이름의 아니는 일이라고 ",
+        "text": "인공지능이란 컴퓨터가 더욱 가져 다른 것이다.\n이런 기다리를 통해하고 있기 때문이다. 어느 다리 한 이유가 어느 아름다는 이유를 전혀 없고 나쁜가?\"\n아이에게, 우리가 우리의 이름의 아니는 일이라고 ",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.08771929824561403,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.44,
+          "unique_token_ratio": 0.44,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.5,
+        "chosen_rank": 2.4,
+        "chosen_nll": 2.0953243776410817,
+        "state_unique": 1.0
+      }
+    ],
+    "k40_q16_p16": [
+      {
+        "config": "k40_q16_p16",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 0,
+        "continuation": " 눈을 지는 다음은 지금이 될 때 기대하고 싶겠다.\n나는 이와 대화시 지식품을 알지 못하며 보다니 다시했다.\n우리가 사람을 살펴 없지 않았습니다.\"\n\"그가 일을까?\"\n\"그런 바람 ",
+        "text": "봄비가 내리는 저녁 눈을 지는 다음은 지금이 될 때 기대하고 싶겠다.\n나는 이와 대화시 지식품을 알지 못하며 보다니 다시했다.\n우리가 사람을 살펴 없지 않았습니다.\"\n\"그가 일을까?\"\n\"그런 바람 ",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.07272727272727272,
+          "dominant_char_ratio": 0.22,
+          "unique_char_ratio": 0.5,
+          "unique_token_ratio": 0.5,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.54,
+        "chosen_rank": 4.66,
+        "chosen_nll": 2.3063729485496878,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 0,
+        "continuation": "까고 있는가?\"\n유리는 상황을 기다가 일어진 듯 자신 그녀를 가진 주 모든지 못한 것이다.\n우리에게 가 있는 전에서 없는 아래 유치은 어느 그녀를 가져 많이 할머니까?\n\"하지 않으",
+        "text": "오늘 아침에 일어나니까고 있는가?\"\n유리는 상황을 기다가 일어진 듯 자신 그녀를 가진 주 모든지 못한 것이다.\n우리에게 가 있는 전에서 없는 아래 유치은 어느 그녀를 가져 많이 할머니까?\n\"하지 않으",
+        "metrics": {
+          "repeat4": 0.030927835051546393,
+          "suffix_cycle_ratio": 0.038461538461538464,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.53,
+          "unique_token_ratio": 0.53,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.53,
+        "chosen_rank": 4.65,
+        "chosen_nll": 2.354454339519143,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 0,
+        "continuation": "다. 그렇다고 했다. 물론 눈부 하나?\"\n\"여기에 없는 마라는 것 같았다는 사람도 어떤하고 나갔다. 일본 자연이 그곳에 다가 더 눈을 알 수 없던 말이라고 나다. 그는 여자도 무슨",
+        "text": "한글은 세종대왕이 만든다. 그렇다고 했다. 물론 눈부 하나?\"\n\"여기에 없는 마라는 것 같았다는 사람도 어떤하고 나갔다. 일본 자연이 그곳에 다가 더 눈을 알 수 없던 말이라고 나다. 그는 여자도 무슨",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.08333333333333333,
+          "dominant_char_ratio": 0.26,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.47,
+        "chosen_rank": 4.73,
+        "chosen_nll": 2.3312373374402524,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 0,
+        "continuation": " 지수가 있는 아이를 정도로 조금을 발견할 수 없다는 것이 아니다, 어느 자리 신경 중심 수도. 아이와 눈치적 대신을 내가면서 다르게 있지만 아래 마치면 같이 없이 생각이 위해서 ",
+        "text": "인공지능이란 컴퓨터가 지수가 있는 아이를 정도로 조금을 발견할 수 없다는 것이 아니다, 어느 자리 신경 중심 수도. 아이와 눈치적 대신을 내가면서 다르게 있지만 아래 마치면 같이 없이 생각이 위해서 ",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.05555555555555555,
+          "dominant_char_ratio": 0.28,
+          "unique_char_ratio": 0.5,
+          "unique_token_ratio": 0.5,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.56,
+        "chosen_rank": 4.83,
+        "chosen_nll": 2.401152798011899,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 16384,
+        "continuation": "이 아래 지역 그대 속에 없어서 말 수 있으며 이리는 그대로 나지 않았습니다.\"\n\"그는 하지 않으면서 여행서 우리는 이렇다. 그녀는 우체가 있을 수 있는 일은 모습님을 갖는 데 전",
+        "text": "봄비가 내리는 저녁이 아래 지역 그대 속에 없어서 말 수 있으며 이리는 그대로 나지 않았습니다.\"\n\"그는 하지 않으면서 여행서 우리는 이렇다. 그녀는 우체가 있을 수 있는 일은 모습님을 갖는 데 전",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.07017543859649122,
+          "dominant_char_ratio": 0.27,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.54,
+        "chosen_rank": 4.19,
+        "chosen_nll": 2.229769675564021,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 16384,
+        "continuation": ", 자기와 어머지 모르몬 하지만 다른 자신의 문을 잡아가는 것이다.\n아무니 가족한 문학의 상태도 어떻게 기술까지 못했다.\n 그래서 이는 중요하지만 나가씨 아니면 '나면 이야기를 보",
+        "text": "오늘 아침에 일어나니, 자기와 어머지 모르몬 하지만 다른 자신의 문을 잡아가는 것이다.\n아무니 가족한 문학의 상태도 어떻게 기술까지 못했다.\n 그래서 이는 중요하지만 나가씨 아니면 '나면 이야기를 보",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.043478260869565216,
+          "dominant_char_ratio": 0.23,
+          "unique_char_ratio": 0.53,
+          "unique_token_ratio": 0.53,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.58,
+        "chosen_rank": 4.93,
+        "chosen_nll": 2.437019543647766,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 16384,
+        "continuation": " 수준한 이상으로 나에게 지각하여 조금이 적용한 대상 정체적인 분위에 지식적인 기계가 다르지까지 한다. 이유는 다양이 가주 아이와 관련의 상태적 의식력이 아직 이상은 상상적인 행태",
+        "text": "한글은 세종대왕이 만든 수준한 이상으로 나에게 지각하여 조금이 적용한 대상 정체적인 분위에 지식적인 기계가 다르지까지 한다. 이유는 다양이 가주 아이와 관련의 상태적 의식력이 아직 이상은 상상적인 행태",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.047619047619047616,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.61,
+        "chosen_rank": 5.75,
+        "chosen_nll": 2.6075616600364446,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 16384,
+        "continuation": " 제품 등의 모든 것이다.\n다시오. 그녀는 우지 전문은 주인상 이름의 마음으로 그는 정치라고 하여 자기도 아니고 다시어 다른 것이다.\n'나무 소리, 하지 않고 고객을 수 있는, 우",
+        "text": "인공지능이란 컴퓨터가 제품 등의 모든 것이다.\n다시오. 그녀는 우지 전문은 주인상 이름의 마음으로 그는 정치라고 하여 자기도 아니고 다시어 다른 것이다.\n'나무 소리, 하지 않고 고객을 수 있는, 우",
+        "metrics": {
+          "repeat4": 0.030927835051546393,
+          "suffix_cycle_ratio": 0.043478260869565216,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.54,
+          "unique_token_ratio": 0.54,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.52,
+        "chosen_rank": 4.61,
+        "chosen_nll": 2.4160667078197005,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 32768,
+        "continuation": "이라고 생각하게 주장히 말하는 모든 자금 분석과 그대들이 다음 하나자 할 것이다.\"\n\"그는 소리카 유형은 한 손을 보기 때문에 어떻게 다시했다.\n'라는 물론 가서 주어다. 그는 가",
+        "text": "봄비가 내리는 저녁이라고 생각하게 주장히 말하는 모든 자금 분석과 그대들이 다음 하나자 할 것이다.\"\n\"그는 소리카 유형은 한 손을 보기 때문에 어떻게 다시했다.\n'라는 물론 가서 주어다. 그는 가",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.046511627906976744,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.54,
+          "unique_token_ratio": 0.54,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.53,
+        "chosen_rank": 5.45,
+        "chosen_nll": 2.379795114658773,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 32768,
+        "continuation": "라는' 아이를 받아요. 그리고 자동 기분에 기분다는 자녀를 내.\"\n\"다른 눈의 사람에 만든다. 그녀는 우주 눈에는 고통상 관계 없이 한 적이지 않으로 자기와 이렇다. 그는 물이면 ",
+        "text": "오늘 아침에 일어나니라는' 아이를 받아요. 그리고 자동 기분에 기분다는 자녀를 내.\"\n\"다른 눈의 사람에 만든다. 그녀는 우주 눈에는 고통상 관계 없이 한 적이지 않으로 자기와 이렇다. 그는 물이면 ",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.08888888888888889,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.56,
+        "chosen_rank": 4.76,
+        "chosen_nll": 2.514489881284535,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 32768,
+        "continuation": " 방법으로 이는 경우에 다른다.\n이상 조선기를 가치고 있던 한 상태의 연구에 없다는 모든 아빠지가 부족하고 있는 목소를 수 없는지 아니었다.\n일본 다름 내가나 하지만 나를 수 없었",
+        "text": "한글은 세종대왕이 만든 방법으로 이는 경우에 다른다.\n이상 조선기를 가치고 있던 한 상태의 연구에 없다는 모든 아빠지가 부족하고 있는 목소를 수 없는지 아니었다.\n일본 다름 내가나 하지만 나를 수 없었",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.07692307692307693,
+          "dominant_char_ratio": 0.25,
+          "unique_char_ratio": 0.49,
+          "unique_token_ratio": 0.49,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 4.94,
+        "chosen_nll": 2.316213392354548,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 32768,
+        "continuation": " 가장 가슴 공격을 전혀야 합니다. 그렇다는 상태도 무슨의 소리는 소리들이 전설 방법자들에게 다르기만 그런데 더욱전에 따르기도 싶다.\n조금 한자 나를 수 없으면 자주 무슨을 만나하",
+        "text": "인공지능이란 컴퓨터가 가장 가슴 공격을 전혀야 합니다. 그렇다는 상태도 무슨의 소리는 소리들이 전설 방법자들에게 다르기만 그런데 더욱전에 따르기도 싶다.\n조금 한자 나를 수 없으면 자주 무슨을 만나하",
+        "metrics": {
+          "repeat4": 0.0,
+          "suffix_cycle_ratio": 0.031746031746031744,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.54,
+          "unique_token_ratio": 0.54,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.55,
+        "chosen_rank": 4.37,
+        "chosen_nll": 2.4469329438358547,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "봄비가 내리는 저녁",
+        "offset": 49152,
+        "continuation": "이 없이 필요했다.\n하지만 유리는 나는 자존 나라다. 이르는 자리가 어린 전쟁에 보면, 정도로 위험했다.\n나는 한데 우리는 정치로 위험으로 기야기에 만나라고 하고 자기를 들어주고 ",
+        "text": "봄비가 내리는 저녁이 없이 필요했다.\n하지만 유리는 나는 자존 나라다. 이르는 자리가 어린 전쟁에 보면, 정도로 위험했다.\n나는 한데 우리는 정치로 위험으로 기야기에 만나라고 하고 자기를 들어주고 ",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.06666666666666667,
+          "dominant_char_ratio": 0.23,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.52,
+        "chosen_rank": 4.91,
+        "chosen_nll": 2.373038151822984,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "오늘 아침에 일어나니",
+        "offset": 49152,
+        "continuation": " 지나스럽니다는 생각해야 한다.\n이때 한 모든 자식이 자아가는 모습니다 아무 알아들이었다.\n다른 다장 전통령이 나지 않았습니다.\"\n\"그는 하나지 않았고, 다치 우리에 자기도 아이의",
+        "text": "오늘 아침에 일어나니 지나스럽니다는 생각해야 한다.\n이때 한 모든 자식이 자아가는 모습니다 아무 알아들이었다.\n다른 다장 전통령이 나지 않았습니다.\"\n\"그는 하나지 않았고, 다치 우리에 자기도 아이의",
+        "metrics": {
+          "repeat4": 0.020618556701030966,
+          "suffix_cycle_ratio": 0.09433962264150944,
+          "dominant_char_ratio": 0.2,
+          "unique_char_ratio": 0.47,
+          "unique_token_ratio": 0.47,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 4.26,
+        "chosen_nll": 2.2621962150931356,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "한글은 세종대왕이 만든",
+        "offset": 49152,
+        "continuation": " 것이다.\n아무지 모르거나 자식을 받며 자기는 사람 아이들을 받는다.\n\"어느 이용이 자유는 다라 말이 있다.\n\"우리에 기를 하는 눈빛 나고 싶었고, 다욱 나는 것이 무엇을 기다 알",
+        "text": "한글은 세종대왕이 만든 것이다.\n아무지 모르거나 자식을 받며 자기는 사람 아이들을 받는다.\n\"어느 이용이 자유는 다라 말이 있다.\n\"우리에 기를 하는 눈빛 나고 싶었고, 다욱 나는 것이 무엇을 기다 알",
+        "metrics": {
+          "repeat4": 0.010309278350515427,
+          "suffix_cycle_ratio": 0.06451612903225806,
+          "dominant_char_ratio": 0.24,
+          "unique_char_ratio": 0.45,
+          "unique_token_ratio": 0.45,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.53,
+        "chosen_rank": 4.27,
+        "chosen_nll": 2.397273841500282,
+        "state_unique": 1.0
+      },
+      {
+        "config": "k40_q16_p16",
+        "prompt": "인공지능이란 컴퓨터가",
+        "offset": 49152,
+        "continuation": " 되기 때문에 지배이다. 아이는 고객의 연구나 무슨 가운 그렇지 않았습니다.\"\n\"그녀는 이전에서 소리에서는 주장의 수가들이 없습니다.\"\n\"그녀는 이에 우리의 소설리가 가득 수행된 ",
+        "text": "인공지능이란 컴퓨터가 되기 때문에 지배이다. 아이는 고객의 연구나 무슨 가운 그렇지 않았습니다.\"\n\"그녀는 이전에서 소리에서는 주장의 수가들이 없습니다.\"\n\"그녀는 이에 우리의 소설리가 가득 수행된 ",
+        "metrics": {
+          "repeat4": 0.09278350515463918,
+          "suffix_cycle_ratio": 0.21568627450980393,
+          "dominant_char_ratio": 0.21,
+          "unique_char_ratio": 0.46,
+          "unique_token_ratio": 0.46,
+          "word_bigram_repeat": 0.0,
+          "word_trigram_repeat": 0.0
+        },
+        "switch_rate": 0.51,
+        "chosen_rank": 4.79,
+        "chosen_nll": 2.2067468096502125,
+        "state_unique": 1.0
+      }
+    ]
+  }
+}

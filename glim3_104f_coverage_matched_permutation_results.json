@@ -1,0 +1,1585 @@
+{
+  "code_version": "GLIM3_104F_COVERAGE_MATCHED_PERMUTATION_LOCAL",
+  "objective": "Determine whether 104E transfer comes from the correct binary-context neighbor identity rather than unequal coverage or extra output candidates.",
+  "experiment_card": {
+    "question": "Does ordered contextual transfer beat 32 label permutations when every source retains identical coverage, neighbor count, similarity scores, and fixed-32 output opportunity?",
+    "invariant": "104E corpus/split/vocabulary/exact graph/PPMI signature/LSH neighbors and threshold",
+    "branch": "104E ordered neighbor-to-exact-word mapping",
+    "control": "Neighbor identities permuted within frequency-log2 and PPMI-feature strata; ordered query rows and scores retained",
+    "metrics": "rare-tail borrowed recall, exact+borrowed recall, 95th-percentile permutation control, opportunity audits",
+    "gate": "32 controls; all opportunity audits exact; >=99% mapped neighbor identities changed; ordered exceeds control p95 by >=0.5%p for borrowed and hybrid recall and exact by >=0.5%p",
+    "claim_boundary": "A pass establishes causal bounded contextual transfer under this corpus and split. It does not prove human meaning, compression, BPC, reasoning, or generation gain."
+  },
+  "source": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "source_104e_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104e_bounded_context_knn_results.json",
+    "source_104e_results_sha256": "fa7fef25d6f96a2bf75c7e0913e0cef03a2e6996af8a19a48b06c3a2975e344a",
+    "source_104e_verdict": "BOUNDED_CONTEXT_KNN_TRANSFER_PASS",
+    "external_model": null,
+    "pretrained_embedding": null
+  },
+  "configuration": {
+    "seed": 1050101,
+    "reused_104e_train_seed": 1049102,
+    "reused_104e_validation_seed": 1049103,
+    "train_chars": 24999893,
+    "val_chars": 4999949,
+    "vocabulary": 20000,
+    "control_repeats": 32,
+    "frequency_bin": "floor(log2(train_count))",
+    "ppmi_feature_bin_width": 8,
+    "output_candidate_budget": 32,
+    "maximum_neighbors": 4,
+    "minimum_similarity_bits": 167,
+    "maximum_lsh_candidates_per_word": 2048,
+    "backward_calls": 0
+  },
+  "verification": {
+    "control_repeats": 32,
+    "per_source_coverage_preserved_by_construction": true,
+    "per_source_neighbor_count_preserved_by_construction": true,
+    "per_source_similarity_scores_preserved_by_construction": true,
+    "fixed_output_candidate_budget": 32,
+    "frequency_log2_bin_preserved": true,
+    "ppmi_feature_bin_preserved": true,
+    "vocabulary_pair_matrix_allocated": false
+  },
+  "data": {
+    "train_words": 6088985,
+    "train_exact_transitions": 2701129,
+    "validation_exact_transitions": 524641,
+    "validation_pairs": 524641,
+    "tail_validation_pairs": 78766,
+    "validation_context_valid_words_audit": 5399
+  },
+  "matched_opportunity": {
+    "ordered_index": {
+      "covered_sources": 10164,
+      "neighbor_count_checksum": 24883,
+      "neighbor_count_histogram": {
+        "0": 9836,
+        "1": 3583,
+        "2": 1942,
+        "3": 1140,
+        "4": 3499
+      },
+      "similarity_score_count": 24883,
+      "similarity_score_sum": 4419129,
+      "similarity_score_min": 167,
+      "similarity_score_max": 256
+    },
+    "branch_candidate_budget": {
+      "mapped_neighbor_references": 24883,
+      "nonself_mapped_neighbor_references": 0,
+      "nonself_mapped_neighbor_fraction": 0.0,
+      "covered_sources": 10164,
+      "candidate_count_checksum": 325248,
+      "all_covered_sources_have_fixed_budget": true
+    },
+    "all_control_candidate_count_checksums": [
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248,
+      325248
+    ],
+    "all_candidate_budgets_match": true,
+    "minimum_nonself_mapped_neighbor_fraction": 0.9999598119197846
+  },
+  "branch": {
+    "all": {
+      "pairs": 524641,
+      "exact_top16_recall": 0.2604657279930467,
+      "borrowed_fixed32_recall": 0.13942295779399627,
+      "exact_plus_borrowed_fixed32_recall": 0.28343381474189017,
+      "hybrid_minus_exact": 0.022968086748843486
+    },
+    "tail": {
+      "pairs": 78766,
+      "exact_top16_recall": 0.2716146560698779,
+      "borrowed_fixed32_recall": 0.146065561282787,
+      "exact_plus_borrowed_fixed32_recall": 0.2971967600233603,
+      "hybrid_minus_exact": 0.025582103953482427
+    }
+  },
+  "controls": {
+    "rows": [
+      {
+        "repeat": 0,
+        "seed": 1050201,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014549424878754793,
+          "exact_plus_borrowed_fixed32_recall": 0.27629941853083817,
+          "hybrid_minus_exact": 0.004684762460960279
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.013855188595630155,
+          "exact_plus_borrowed_fixed32_recall": 0.2649697602741684,
+          "hybrid_minus_exact": 0.004504032281121728
+        }
+      },
+      {
+        "repeat": 1,
+        "seed": 1050202,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012518091562349237,
+          "exact_plus_borrowed_fixed32_recall": 0.2759820227001498,
+          "hybrid_minus_exact": 0.004367366630271929
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.01262577648334766,
+          "exact_plus_borrowed_fixed32_recall": 0.26484777209558535,
+          "hybrid_minus_exact": 0.004382044102538674
+        }
+      },
+      {
+        "repeat": 2,
+        "seed": 1050203,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012505395729121703,
+          "exact_plus_borrowed_fixed32_recall": 0.2755757560368687,
+          "hybrid_minus_exact": 0.003961099966990789
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.014440350639770816,
+          "exact_plus_borrowed_fixed32_recall": 0.26471244145996975,
+          "hybrid_minus_exact": 0.004246713466923069
+        }
+      },
+      {
+        "repeat": 3,
+        "seed": 1050204,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013114795724043369,
+          "exact_plus_borrowed_fixed32_recall": 0.2758931518675571,
+          "hybrid_minus_exact": 0.004278495797679194
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.013748448939369969,
+          "exact_plus_borrowed_fixed32_recall": 0.26480393259390705,
+          "hybrid_minus_exact": 0.004338204600860374
+        }
+      },
+      {
+        "repeat": 4,
+        "seed": 1050205,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014117766549018612,
+          "exact_plus_borrowed_fixed32_recall": 0.27555036437041364,
+          "hybrid_minus_exact": 0.003935708300535745
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.013174723286971472,
+          "exact_plus_borrowed_fixed32_recall": 0.2645885472160963,
+          "hybrid_minus_exact": 0.004122819223049634
+        }
+      },
+      {
+        "repeat": 5,
+        "seed": 1050206,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.016529974862250208,
+          "exact_plus_borrowed_fixed32_recall": 0.2761597643653353,
+          "hybrid_minus_exact": 0.004545108295457401
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.017575828042413765,
+          "exact_plus_borrowed_fixed32_recall": 0.26491067225016723,
+          "hybrid_minus_exact": 0.004444944257120553
+        }
+      },
+      {
+        "repeat": 6,
+        "seed": 1050207,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012962445725312952,
+          "exact_plus_borrowed_fixed32_recall": 0.27617246019856284,
+          "hybrid_minus_exact": 0.00455780412868495
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.012715361551994602,
+          "exact_plus_borrowed_fixed32_recall": 0.2651565546726238,
+          "hybrid_minus_exact": 0.004690826679577098
+        }
+      },
+      {
+        "repeat": 7,
+        "seed": 1050208,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013901937384150522,
+          "exact_plus_borrowed_fixed32_recall": 0.27581697686819184,
+          "hybrid_minus_exact": 0.004202320798313952
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.013573090932656807,
+          "exact_plus_borrowed_fixed32_recall": 0.2647353142434541,
+          "hybrid_minus_exact": 0.004269586250407409
+        }
+      },
+      {
+        "repeat": 8,
+        "seed": 1050209,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.01427011654774903,
+          "exact_plus_borrowed_fixed32_recall": 0.27563923520300637,
+          "hybrid_minus_exact": 0.004024579133128481
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.012776355641286137,
+          "exact_plus_borrowed_fixed32_recall": 0.2647639052228095,
+          "hybrid_minus_exact": 0.004298177229762834
+        }
+      },
+      {
+        "repeat": 9,
+        "seed": 1050210,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013216362389863647,
+          "exact_plus_borrowed_fixed32_recall": 0.2757534977020542,
+          "hybrid_minus_exact": 0.0041388416321763155
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.015261864779916172,
+          "exact_plus_borrowed_fixed32_recall": 0.26468956867648546,
+          "hybrid_minus_exact": 0.004223840683438784
+        }
+      },
+      {
+        "repeat": 10,
+        "seed": 1050211,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013673412386054897,
+          "exact_plus_borrowed_fixed32_recall": 0.2757534977020542,
+          "hybrid_minus_exact": 0.0041388416321763155
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.014979767116942823,
+          "exact_plus_borrowed_fixed32_recall": 0.2645847350855156,
+          "hybrid_minus_exact": 0.004119007092468929
+        }
+      },
+      {
+        "repeat": 11,
+        "seed": 1050212,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013889241550922988,
+          "exact_plus_borrowed_fixed32_recall": 0.2757281060355991,
+          "hybrid_minus_exact": 0.0041134499657212165
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.028038220421202308,
+          "exact_plus_borrowed_fixed32_recall": 0.266157238950063,
+          "hybrid_minus_exact": 0.00569151095701631
+        }
+      },
+      {
+        "repeat": 12,
+        "seed": 1050213,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014562120711982327,
+          "exact_plus_borrowed_fixed32_recall": 0.27633750603052076,
+          "hybrid_minus_exact": 0.004722849960642872
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.014203998543766118,
+          "exact_plus_borrowed_fixed32_recall": 0.2646800383500336,
+          "hybrid_minus_exact": 0.004214310356986939
+        }
+      },
+      {
+        "repeat": 13,
+        "seed": 1050214,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.011629383236421806,
+          "exact_plus_borrowed_fixed32_recall": 0.27563923520300637,
+          "hybrid_minus_exact": 0.004024579133128481
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.011434485676872375,
+          "exact_plus_borrowed_fixed32_recall": 0.2648115568550685,
+          "hybrid_minus_exact": 0.004345828862021839
+        }
+      },
+      {
+        "repeat": 14,
+        "seed": 1050215,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.015438133204682224,
+          "exact_plus_borrowed_fixed32_recall": 0.2759820227001498,
+          "hybrid_minus_exact": 0.004367366630271929
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.016489370826908305,
+          "exact_plus_borrowed_fixed32_recall": 0.264845866030295,
+          "hybrid_minus_exact": 0.004380138037248293
+        }
+      },
+      {
+        "repeat": 15,
+        "seed": 1050216,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.011591295736739202,
+          "exact_plus_borrowed_fixed32_recall": 0.27584236853464694,
+          "hybrid_minus_exact": 0.004227712464769051
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.010929378374926855,
+          "exact_plus_borrowed_fixed32_recall": 0.2644951500168687,
+          "hybrid_minus_exact": 0.004029422023822005
+        }
+      },
+      {
+        "repeat": 16,
+        "seed": 1050217,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014206637381611355,
+          "exact_plus_borrowed_fixed32_recall": 0.2761978518650179,
+          "hybrid_minus_exact": 0.004583195795139994
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.01580128125708818,
+          "exact_plus_borrowed_fixed32_recall": 0.2650116937105564,
+          "hybrid_minus_exact": 0.0045459657175097035
+        }
+      },
+      {
+        "repeat": 17,
+        "seed": 1050218,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.01381306655155778,
+          "exact_plus_borrowed_fixed32_recall": 0.27577888936850925,
+          "hybrid_minus_exact": 0.004164233298631359
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.015120815948429497,
+          "exact_plus_borrowed_fixed32_recall": 0.26533000661404654,
+          "hybrid_minus_exact": 0.004864278620999862
+        }
+      },
+      {
+        "repeat": 18,
+        "seed": 1050219,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014790645710077953,
+          "exact_plus_borrowed_fixed32_recall": 0.27596932686692227,
+          "hybrid_minus_exact": 0.00435467079704438
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.015860369281089356,
+          "exact_plus_borrowed_fixed32_recall": 0.2650917484527515,
+          "hybrid_minus_exact": 0.004626020459704838
+        }
+      },
+      {
+        "repeat": 19,
+        "seed": 1050220,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012137216565523195,
+          "exact_plus_borrowed_fixed32_recall": 0.27552497270395854,
+          "hybrid_minus_exact": 0.003910316634080646
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.016862959623818955,
+          "exact_plus_borrowed_fixed32_recall": 0.26537765824630555,
+          "hybrid_minus_exact": 0.004911930253258867
+        }
+      },
+      {
+        "repeat": 20,
+        "seed": 1050221,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.011819820734834827,
+          "exact_plus_borrowed_fixed32_recall": 0.2756011477033238,
+          "hybrid_minus_exact": 0.003986491633445888
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.013748448939369969,
+          "exact_plus_borrowed_fixed32_recall": 0.26519086384785023,
+          "hybrid_minus_exact": 0.004725135854803553
+        }
+      },
+      {
+        "repeat": 21,
+        "seed": 1050222,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013914633217378056,
+          "exact_plus_borrowed_fixed32_recall": 0.2762740268643831,
+          "hybrid_minus_exact": 0.004659370794505235
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.014617614711774337,
+          "exact_plus_borrowed_fixed32_recall": 0.2650917484527515,
+          "hybrid_minus_exact": 0.004626020459704838
+        }
+      },
+      {
+        "repeat": 22,
+        "seed": 1050223,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012302262397481147,
+          "exact_plus_borrowed_fixed32_recall": 0.27577888936850925,
+          "hybrid_minus_exact": 0.004164233298631359
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.013992425296536107,
+          "exact_plus_borrowed_fixed32_recall": 0.2647353142434541,
+          "hybrid_minus_exact": 0.004269586250407409
+        }
+      },
+      {
+        "repeat": 23,
+        "seed": 1050224,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012022954066475383,
+          "exact_plus_borrowed_fixed32_recall": 0.2755757560368687,
+          "hybrid_minus_exact": 0.003961099966990789
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.012599091569282614,
+          "exact_plus_borrowed_fixed32_recall": 0.26500216338410454,
+          "hybrid_minus_exact": 0.004536435391057858
+        }
+      },
+      {
+        "repeat": 24,
+        "seed": 1050225,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014447858212934515,
+          "exact_plus_borrowed_fixed32_recall": 0.27588045603432954,
+          "hybrid_minus_exact": 0.004265799964451644
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.016876302080851478,
+          "exact_plus_borrowed_fixed32_recall": 0.2648897055319733,
+          "hybrid_minus_exact": 0.004423977538926593
+        }
+      },
+      {
+        "repeat": 25,
+        "seed": 1050226,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.014600208211664932,
+          "exact_plus_borrowed_fixed32_recall": 0.27613437269888025,
+          "hybrid_minus_exact": 0.004519716629002357
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.014579493405967129,
+          "exact_plus_borrowed_fixed32_recall": 0.26527473072062613,
+          "hybrid_minus_exact": 0.004809002727579448
+        }
+      },
+      {
+        "repeat": 26,
+        "seed": 1050227,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.01443516237970698,
+          "exact_plus_borrowed_fixed32_recall": 0.276058197699515,
+          "hybrid_minus_exact": 0.0044435416296371155
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.015076976446751208,
+          "exact_plus_borrowed_fixed32_recall": 0.26490114192371544,
+          "hybrid_minus_exact": 0.0044354139306687634
+        }
+      },
+      {
+        "repeat": 27,
+        "seed": 1050228,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.013622629053144758,
+          "exact_plus_borrowed_fixed32_recall": 0.2762867226976106,
+          "hybrid_minus_exact": 0.004672066627732729
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.012719173682575323,
+          "exact_plus_borrowed_fixed32_recall": 0.26461713819545174,
+          "hybrid_minus_exact": 0.004151410202405059
+        }
+      },
+      {
+        "repeat": 28,
+        "seed": 1050229,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012391133230073889,
+          "exact_plus_borrowed_fixed32_recall": 0.2756900185359165,
+          "hybrid_minus_exact": 0.004075362466038623
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.011045648357638842,
+          "exact_plus_borrowed_fixed32_recall": 0.26437697396886634,
+          "hybrid_minus_exact": 0.003911245975819655
+        }
+      },
+      {
+        "repeat": 29,
+        "seed": 1050230,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.012632354061397049,
+          "exact_plus_borrowed_fixed32_recall": 0.27585506436787444,
+          "hybrid_minus_exact": 0.004240408297996545
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.01609862744238441,
+          "exact_plus_borrowed_fixed32_recall": 0.2649087661848769,
+          "hybrid_minus_exact": 0.004443038191830229
+        }
+      },
+      {
+        "repeat": 30,
+        "seed": 1050231,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.01277200822689993,
+          "exact_plus_borrowed_fixed32_recall": 0.27541071020491076,
+          "hybrid_minus_exact": 0.003796054135032867
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.014409853595125047,
+          "exact_plus_borrowed_fixed32_recall": 0.26489161159726365,
+          "hybrid_minus_exact": 0.004425883604216974
+        }
+      },
+      {
+        "repeat": 31,
+        "seed": 1050232,
+        "mapping_audit": {
+          "strata": 39,
+          "singleton_words": 5,
+          "frequency_log2_bin_preserved": true,
+          "ppmi_feature_bin_preserved": true
+        },
+        "opportunity": {
+          "mapped_neighbor_references": 24883,
+          "nonself_mapped_neighbor_references": 24882,
+          "nonself_mapped_neighbor_fraction": 0.9999598119197846,
+          "covered_sources": 10164,
+          "candidate_count_checksum": 325248,
+          "all_covered_sources_have_fixed_budget": true
+        },
+        "tail": {
+          "pairs": 78766,
+          "exact_top16_recall": 0.2716146560698779,
+          "borrowed_fixed32_recall": 0.01193408323388264,
+          "exact_plus_borrowed_fixed32_recall": 0.2756011477033238,
+          "hybrid_minus_exact": 0.003986491633445888
+        },
+        "all": {
+          "pairs": 524641,
+          "exact_top16_recall": 0.2604657279930467,
+          "borrowed_fixed32_recall": 0.012374175865020081,
+          "exact_plus_borrowed_fixed32_recall": 0.2645923593466771,
+          "hybrid_minus_exact": 0.0041266313536303945
+        }
+      }
+    ],
+    "tail_neighbor_recall_mean": 0.013447267856689434,
+    "tail_neighbor_recall_p95_higher": 0.015438133204682224,
+    "tail_neighbor_recall_max": 0.016529974862250208,
+    "tail_hybrid_recall_mean": 0.2758669667115253,
+    "tail_hybrid_recall_p95_higher": 0.27629941853083817,
+    "tail_hybrid_recall_max": 0.27633750603052076
+  },
+  "gains": {
+    "tail_ordered_neighbor_minus_control_p95": 0.13062742807810476,
+    "tail_ordered_hybrid_minus_control_p95": 0.020897341492522148,
+    "tail_ordered_hybrid_minus_exact": 0.025582103953482427
+  },
+  "frequency_stratified_targets": {
+    "head_frequent": {
+      "있는": {
+        "train_frequency": 35696,
+        "ordered_neighbors": [
+          {
+            "word": "깨닫는",
+            "xnor_bits": 167
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "책으로",
+            "xnor_bits_preserved": 167
+          }
+        ]
+      },
+      "있다": {
+        "train_frequency": 32809,
+        "ordered_neighbors": [
+          {
+            "word": "있었다",
+            "xnor_bits": 169
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "했다",
+            "xnor_bits_preserved": 169
+          }
+        ]
+      },
+      "것이다": {
+        "train_frequency": 28820,
+        "ordered_neighbors": [
+          {
+            "word": "터였다",
+            "xnor_bits": 169
+          },
+          {
+            "word": "것입니다",
+            "xnor_bits": 167
+          },
+          {
+            "word": "걸세",
+            "xnor_bits": 167
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "엉뚱한",
+            "xnor_bits_preserved": 169
+          },
+          {
+            "word": "직접",
+            "xnor_bits_preserved": 167
+          },
+          {
+            "word": "웬",
+            "xnor_bits_preserved": 167
+          }
+        ]
+      },
+      "한다": {
+        "train_frequency": 19735,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "것이": {
+        "train_frequency": 17630,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "것은": {
+        "train_frequency": 17315,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "하는": {
+        "train_frequency": 16112,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "있었다": {
+        "train_frequency": 15405,
+        "ordered_neighbors": [
+          {
+            "word": "있다",
+            "xnor_bits": 169
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "있는",
+            "xnor_bits_preserved": 169
+          }
+        ]
+      },
+      "나는": {
+        "train_frequency": 14458,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "것을": {
+        "train_frequency": 13942,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "그러나": {
+        "train_frequency": 13055,
+        "ordered_neighbors": [
+          {
+            "word": "불행하게도",
+            "xnor_bits": 174
+          },
+          {
+            "word": "여기서는",
+            "xnor_bits": 168
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "하겠다고",
+            "xnor_bits_preserved": 174
+          },
+          {
+            "word": "가면서",
+            "xnor_bits_preserved": 168
+          }
+        ]
+      },
+      "대한": {
+        "train_frequency": 12937,
+        "ordered_neighbors": [
+          {
+            "word": "대해",
+            "xnor_bits": 171
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "하지",
+            "xnor_bits_preserved": 171
+          }
+        ]
+      }
+    },
+    "frequent_content_diagnostic": {
+      "사람": {
+        "train_frequency": 2312,
+        "ordered_neighbors": [
+          {
+            "word": "대중",
+            "xnor_bits": 182
+          },
+          {
+            "word": "대가",
+            "xnor_bits": 175
+          },
+          {
+            "word": "지점을",
+            "xnor_bits": 173
+          },
+          {
+            "word": "마리를",
+            "xnor_bits": 172
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "바위를",
+            "xnor_bits_preserved": 182
+          },
+          {
+            "word": "열매가",
+            "xnor_bits_preserved": 175
+          },
+          {
+            "word": "사회자",
+            "xnor_bits_preserved": 173
+          },
+          {
+            "word": "팀을",
+            "xnor_bits_preserved": 172
+          }
+        ]
+      },
+      "시간": {
+        "train_frequency": 1471,
+        "ordered_neighbors": [
+          {
+            "word": "시간이나",
+            "xnor_bits": 167
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "바지를",
+            "xnor_bits_preserved": 167
+          }
+        ]
+      },
+      "사회": {
+        "train_frequency": 971,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "세계": {
+        "train_frequency": 857,
+        "ordered_neighbors": [
+          {
+            "word": "혼란",
+            "xnor_bits": 167
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "관계하는",
+            "xnor_bits_preserved": 167
+          }
+        ]
+      },
+      "한국": {
+        "train_frequency": 803,
+        "ordered_neighbors": [
+          {
+            "word": "대다수의",
+            "xnor_bits": 172
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "다루고",
+            "xnor_bits_preserved": 172
+          }
+        ]
+      },
+      "문제": {
+        "train_frequency": 630,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "생각": {
+        "train_frequency": 605,
+        "ordered_neighbors": [
+          {
+            "word": "고민",
+            "xnor_bits": 196
+          },
+          {
+            "word": "일",
+            "xnor_bits": 176
+          },
+          {
+            "word": "노력",
+            "xnor_bits": 168
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "게다",
+            "xnor_bits_preserved": 196
+          },
+          {
+            "word": "받고",
+            "xnor_bits_preserved": 176
+          },
+          {
+            "word": "힘껏",
+            "xnor_bits_preserved": 168
+          }
+        ]
+      },
+      "학교": {
+        "train_frequency": 583,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "교육": {
+        "train_frequency": 510,
+        "ordered_neighbors": [
+          {
+            "word": "텍스트에",
+            "xnor_bits": 175
+          },
+          {
+            "word": "텍스트가",
+            "xnor_bits": 174
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "웃음소리가",
+            "xnor_bits_preserved": 175
+          },
+          {
+            "word": "없다며",
+            "xnor_bits_preserved": 174
+          }
+        ]
+      },
+      "경제": {
+        "train_frequency": 488,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "문화": {
+        "train_frequency": 457,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "역사": {
+        "train_frequency": 400,
+        "ordered_neighbors": [
+          {
+            "word": "환상",
+            "xnor_bits": 175
+          },
+          {
+            "word": "마차",
+            "xnor_bits": 168
+          },
+          {
+            "word": "꿈",
+            "xnor_bits": 167
+          }
+        ],
+        "first_control_mapped_neighbors": [
+          {
+            "word": "처음의",
+            "xnor_bits_preserved": 175
+          },
+          {
+            "word": "동료들은",
+            "xnor_bits_preserved": 168
+          },
+          {
+            "word": "조직이",
+            "xnor_bits_preserved": 167
+          }
+        ]
+      }
+    },
+    "registered_stress": {
+      "한글": {
+        "train_frequency": 12,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "한국어": {
+        "train_frequency": 17,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "언어": {
+        "train_frequency": 281,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "문자": {
+        "train_frequency": 115,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "학교": {
+        "train_frequency": 583,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "병원": {
+        "train_frequency": 215,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      },
+      "경제": {
+        "train_frequency": 488,
+        "ordered_neighbors": [],
+        "first_control_mapped_neighbors": []
+      }
+    }
+  },
+  "complexity": {
+    "sequence_processing": "O(tokens * K)",
+    "exact_edge_storage": "O(VK)",
+    "neighbor_search": "O(V * fixed_candidates)",
+    "control_construction": "O(repeats * V * neighbors * K)",
+    "vocabulary_pair_storage": 0,
+    "global_vocabulary_pair_scan": false,
+    "actual_max_lsh_candidates_per_word": 1911,
+    "actual_packed_xnor_comparisons": 32278836,
+    "exact_address_bytes": 488446
+  },
+  "gates": {
+    "thirty_two_independent_controls": true,
+    "query_coverage_identical_per_source": true,
+    "neighbor_count_identical_per_source": true,
+    "similarity_scores_identical_per_source": true,
+    "output_candidate_budget_identical_per_source": true,
+    "frequency_bins_preserved": true,
+    "ppmi_feature_bins_preserved": true,
+    "neighbor_identity_actually_broken": true,
+    "ordered_neighbor_beats_control_p95": true,
+    "ordered_hybrid_beats_control_p95": true,
+    "ordered_hybrid_beats_exact": true,
+    "exact_addresses_preserved": true,
+    "bounded_candidate_search": true,
+    "no_vocabulary_pair_matrix": true,
+    "passed": true
+  },
+  "verdict": "COVERAGE_MATCHED_CONTEXT_TRANSFER_PASS",
+  "meaning_proven": false,
+  "compression_authorized": true,
+  "colab_candidate": true
+}

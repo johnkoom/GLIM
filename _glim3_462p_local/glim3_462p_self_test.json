@@ -1,0 +1,141 @@
+{
+  "verdict": "GLIM3_462P_NO_SCORE_STOP_CLOSE_ROLE_HORIZON_ATTENTION",
+  "code_version": "GLIM3_462P_ROLE_PRESERVING_Q3_BITSLICE_HORIZON_ATTENTION_GATE_V1",
+  "configuration": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "official_glim_frame_bits": 58,
+    "official_state_word_bits": 6,
+    "official_output_address_bits": 38,
+    "frozen_101_body": true,
+    "human_semantic_or_role_labels": false,
+    "external_models_weights_embeddings": false,
+    "natural_next_character_only": true,
+    "qkv_q3_six_bit": true,
+    "q3_dot_xnor_plane_pairs": 36,
+    "attention_normalization_float_softmax": true,
+    "train_windows": 4,
+    "validation_windows": 4,
+    "sequence_length": 64,
+    "epochs": 1
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100263428
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 4,
+    "validation_windows": 4,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "11f8ac2e8e0ad830a602a9e0d60c4d674319bedcbf69b268b41a3bb24716918f",
+    "validation_starts_sha256": "e0b1541905250f35a81b0f80144ea2b723e695ceeb4cdb640472fe69174c7ed8"
+  },
+  "training": {
+    "main": {
+      "mode": "main",
+      "steps": 1,
+      "seen_next_tokens": 256,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 3.382380962371826
+        }
+      ],
+      "adapter_initial_digest": "731ca264afefce9d9e773f813d78a6cc0a46d29829869165fc5ca3038859a07d",
+      "adapter_final_digest": "2293e8e6189c2fe1d0ca57c489ee8fd9c411a5943d89c672f090dd940fa58a46",
+      "adapter_sign_flip_fraction": 0.00582122802734375
+    },
+    "ownership": {
+      "mode": "ownership",
+      "steps": 1,
+      "seen_next_tokens": 256,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 3.3839406967163086
+        }
+      ],
+      "adapter_initial_digest": "731ca264afefce9d9e773f813d78a6cc0a46d29829869165fc5ca3038859a07d",
+      "adapter_final_digest": "5f445303a9a92b2e967c30ff5169c62d7945dce06bb3116cdeed3df5758fac6f",
+      "adapter_sign_flip_fraction": 0.005889892578125
+    },
+    "self": {
+      "mode": "self",
+      "steps": 1,
+      "seen_next_tokens": 256,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 3.3815536499023438
+        }
+      ],
+      "adapter_initial_digest": "731ca264afefce9d9e773f813d78a6cc0a46d29829869165fc5ca3038859a07d",
+      "adapter_final_digest": "145eddaa0227fd30fbe7efea351be5e7c8cd289028d48f7638fa06ea9e4796a4",
+      "adapter_sign_flip_fraction": 0.005859375
+    }
+  },
+  "audit": {
+    "q3_dot_xnor_mismatches": 0,
+    "qkv_q3_grid_mismatches": 0,
+    "attention_row_sum_max_error": 1.7881393432617188e-07,
+    "four_source_active_fraction": 0.82421875,
+    "nonfinite_values": 0,
+    "tested_scores": 1024,
+    "xnor_plane_pairs_per_score": 36,
+    "nonzero_gate_fraction": 1.0,
+    "nonzero_message_fraction": 0.36871337890625
+  },
+  "activation": {
+    "ownership": {
+      "state_difference_fraction": 0.12827301025390625,
+      "argmax_difference_fraction": 0.01953125
+    },
+    "self": {
+      "state_difference_fraction": 0.26157379150390625,
+      "argmax_difference_fraction": 0.02734375
+    },
+    "frozen": {
+      "state_difference_fraction": 0.238800048828125,
+      "argmax_difference_fraction": 0.0234375
+    }
+  },
+  "direct_checks": {
+    "initial_adapters_equal": true,
+    "checkpoint_frozen": true,
+    "q3_xnor_exact": true,
+    "qkv_q3_exact": true,
+    "rows_normalized": true,
+    "four_sources_active": true,
+    "finite": true,
+    "gate_active": true,
+    "message_active": true,
+    "qkv_learn": true,
+    "ownership_state_changes": true,
+    "ownership_argmax_changes": false,
+    "self_state_changes": true,
+    "self_argmax_changes": false,
+    "frozen_state_changes": true,
+    "frozen_argmax_changes": false
+  },
+  "direct_failures": [
+    "ownership_argmax_changes",
+    "self_argmax_changes",
+    "frozen_argmax_changes"
+  ],
+  "direct_gate_pass": false,
+  "quality": null,
+  "elapsed_seconds": 8.521949999965727,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "code": "9b5e1a423836a85328f96635b1f999f5fe2a010b17591c47be209cdb1ac920ee",
+    "card": "8efeb09b2e4f2e2e2ead7fa3387a68b4d808ac381cfced18f764d732c73c1a31",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30"
+  },
+  "claim_boundary": "frozen 101 role-horizon Q3 XNOR scout with float softmax; not full training, packed speed, or official promotion before independent validation"
+}

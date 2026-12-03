@@ -1,0 +1,1725 @@
+{
+  "code_version": "GLIM3_33_LOCAL_MEANING_FOUNDRY_V1",
+  "experiment": "GLIM3_33_LOCAL_MEANING_FOUNDRY",
+  "question": "Can a cheap GLIM-native Boolean recurrence preserve human-use context well enough to select continuations sharing the same recent surface suffix?",
+  "device": "cuda",
+  "seed": 33000,
+  "completed_rounds": 1,
+  "candidate_count": 12,
+  "baseline": {
+    "next_frame_balanced_bit_accuracy": 0.6391397714614868,
+    "next_frame_bit_nll": 0.44329535961151123,
+    "same_suffix_pair_accuracy": 0.5,
+    "same_suffix_pair_margin": 0.0,
+    "state_ablation_pair_accuracy": 0.5,
+    "state_ablation_drop": 0.0,
+    "order_sensitivity": 0.0,
+    "state_signature_unique": 0.083984375,
+    "calibration_scale": 4.0,
+    "state_bits": 0,
+    "boolean_ops_per_token": 0
+  },
+  "baseline_continuation": {
+    "true_continuation_bit_bpc": 0.44814300537109375,
+    "foil_continuation_bit_bpc": 0.4439341425895691,
+    "semantic_margin_bpc": -0.004208910744637251,
+    "semantic_win_rate": 0.5208333730697632
+  },
+  "gates": {
+    "search_pair_gain": 0.03,
+    "search_ablation_drop": 0.02,
+    "search_bit_gain": 0.002,
+    "confirm_pair_gain": 0.025,
+    "confirm_ablation_drop": 0.015,
+    "confirm_semantic_margin_gain": 0.006,
+    "confirm_semantic_win_gain": 0.035,
+    "max_boolean_ops": 4096
+  },
+  "leaderboard": [
+    {
+      "name": "xor_rotor",
+      "key": "ea412e6235d7ca36",
+      "label": "xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5 | xor_rotor:current:raw@11/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 11,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6397455930709839,
+        "next_frame_bit_nll": 0.4626082181930542,
+        "same_suffix_pair_accuracy": 0.51171875,
+        "same_suffix_pair_margin": 0.0032978232564597294,
+        "state_ablation_pair_accuracy": 0.48828125,
+        "state_ablation_drop": 0.0234375,
+        "order_sensitivity": 0.3755219578742981,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 174
+      },
+      "search_score": 0.3709447568655014,
+      "search_pass": false
+    },
+    {
+      "name": "r01_00",
+      "key": "a9f1565d1bdf8c43",
+      "label": "xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "xor_rotor",
+            "source": "current",
+            "read": "raw",
+            "a": 5,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6400049924850464,
+        "next_frame_bit_nll": 0.4542522728443146,
+        "same_suffix_pair_accuracy": 0.509765625,
+        "same_suffix_pair_margin": 0.0034299282164409243,
+        "state_ablation_pair_accuracy": 0.490234375,
+        "state_ablation_drop": 0.01953125,
+        "order_sensitivity": 0.3367456793785095,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 174,
+        "boolean_ops_per_token": 116
+      },
+      "search_score": 0.3470465213060379,
+      "search_pass": false
+    },
+    {
+      "name": "feistel_and",
+      "key": "7795217c2b48bb68",
+      "label": "feistel_and:current:raw@1/5/11 | feistel_and:current:raw@7/5/11 | feistel_and:current:raw@13/5/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 7,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 13,
+            "b": 5,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6441369652748108,
+        "next_frame_bit_nll": 0.4604300558567047,
+        "same_suffix_pair_accuracy": 0.50390625,
+        "same_suffix_pair_margin": -0.0019390152703071463,
+        "state_ablation_pair_accuracy": 0.49609375,
+        "state_ablation_drop": 0.0078125,
+        "order_sensitivity": 0.37173357605934143,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 348
+      },
+      "search_score": 0.3237367579340935,
+      "search_pass": false
+    },
+    {
+      "name": "r01_01",
+      "key": "883eb9e1cea54c97",
+      "label": "selective:delta:raw@1/3/5 | selective:delta:raw@7/3/5 | pair_xnor:delta:raw@17/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "selective",
+            "source": "delta",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "selective",
+            "source": "delta",
+            "read": "raw",
+            "a": 7,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "pair_xnor",
+            "source": "delta",
+            "read": "raw",
+            "a": 17,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6518880128860474,
+        "next_frame_bit_nll": 0.452381432056427,
+        "same_suffix_pair_accuracy": 0.5078125,
+        "same_suffix_pair_margin": 0.003000428450518641,
+        "state_ablation_pair_accuracy": 0.4921875,
+        "state_ablation_drop": 0.015625,
+        "order_sensitivity": 0.2698511481285095,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 696
+      },
+      "search_score": 0.31246958076953885,
+      "search_pass": false
+    },
+    {
+      "name": "form_semantic_split",
+      "key": "5c321ce1a6edc0c4",
+      "label": "pair_xnor:current:raw@1/3/5 | feistel_and:delta:directed@7/11/17 | feistel_event:bound:bind@13/5/19",
+      "config": {
+        "banks": [
+          {
+            "op": "pair_xnor",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "feistel_and",
+            "source": "delta",
+            "read": "directed",
+            "a": 7,
+            "b": 11,
+            "c": 17
+          },
+          {
+            "op": "feistel_event",
+            "source": "bound",
+            "read": "bind",
+            "a": 13,
+            "b": 5,
+            "c": 19
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6512281894683838,
+        "next_frame_bit_nll": 0.448974072933197,
+        "same_suffix_pair_accuracy": 0.5078125,
+        "same_suffix_pair_margin": 0.0021489105861762473,
+        "state_ablation_pair_accuracy": 0.4921875,
+        "state_ablation_drop": 0.015625,
+        "order_sensitivity": 0.28262224793434143,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 957
+      },
+      "search_score": 0.31118198603391645,
+      "search_pass": false
+    },
+    {
+      "name": "mixed_reversible",
+      "key": "522ae1c1684d8ae4",
+      "label": "feistel_and:current:raw@1/5/11 | feistel_event:delta:delta_bind@7/13/3 | feistel_majority:bound:bind@17/5/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_and",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_event",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 13,
+            "c": 3
+          },
+          {
+            "op": "feistel_majority",
+            "source": "bound",
+            "read": "bind",
+            "a": 17,
+            "b": 5,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6423997282981873,
+        "next_frame_bit_nll": 0.46492740511894226,
+        "same_suffix_pair_accuracy": 0.5,
+        "same_suffix_pair_margin": -0.0026190270637643748,
+        "state_ablation_pair_accuracy": 0.5,
+        "state_ablation_drop": 0.0,
+        "order_sensitivity": 0.3751683831214905,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 870
+      },
+      "search_score": 0.28956889092922206,
+      "search_pass": false
+    },
+    {
+      "name": "feistel_majority",
+      "key": "29f5e258cfdfef21",
+      "label": "feistel_majority:bound:raw@1/5/11 | feistel_majority:bound:raw@7/5/11 | feistel_majority:bound:raw@13/5/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_majority",
+            "source": "bound",
+            "read": "raw",
+            "a": 1,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_majority",
+            "source": "bound",
+            "read": "raw",
+            "a": 7,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_majority",
+            "source": "bound",
+            "read": "raw",
+            "a": 13,
+            "b": 5,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6429629921913147,
+        "next_frame_bit_nll": 0.462263822555542,
+        "same_suffix_pair_accuracy": 0.49609375,
+        "same_suffix_pair_margin": -0.0011603522660403416,
+        "state_ablation_pair_accuracy": 0.50390625,
+        "state_ablation_drop": -0.0078125,
+        "order_sensitivity": 0.3746464252471924,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 783
+      },
+      "search_score": 0.2682111883163452,
+      "search_pass": false
+    },
+    {
+      "name": "feistel_xnor",
+      "key": "cf823383f43acebf",
+      "label": "feistel_xnor:current:bind@1/5/11 | feistel_xnor:current:bind@7/5/11 | feistel_xnor:current:bind@13/5/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_xnor",
+            "source": "current",
+            "read": "bind",
+            "a": 1,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_xnor",
+            "source": "current",
+            "read": "bind",
+            "a": 7,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_xnor",
+            "source": "current",
+            "read": "bind",
+            "a": 13,
+            "b": 5,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6457916498184204,
+        "next_frame_bit_nll": 0.46050745248794556,
+        "same_suffix_pair_accuracy": 0.494140625,
+        "same_suffix_pair_margin": 0.002714244969959917,
+        "state_ablation_pair_accuracy": 0.505859375,
+        "state_ablation_drop": -0.01171875,
+        "order_sensitivity": 0.37686893343925476,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 696
+      },
+      "search_score": 0.26179819256067277,
+      "search_pass": false
+    },
+    {
+      "name": "selective_event",
+      "key": "f3dd5d9c88ad8561",
+      "label": "selective:delta:raw@1/3/5 | selective:delta:raw@7/3/5 | selective:delta:raw@17/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "selective",
+            "source": "delta",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "selective",
+            "source": "delta",
+            "read": "raw",
+            "a": 7,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "selective",
+            "source": "delta",
+            "read": "raw",
+            "a": 17,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.657188892364502,
+        "next_frame_bit_nll": 0.44952812790870667,
+        "same_suffix_pair_accuracy": 0.501953125,
+        "same_suffix_pair_margin": 0.0056336193249143405,
+        "state_ablation_pair_accuracy": 0.498046875,
+        "state_ablation_drop": 0.00390625,
+        "order_sensitivity": 0.2048003077507019,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 696
+      },
+      "search_score": 0.2598464161157608,
+      "search_pass": false
+    },
+    {
+      "name": "pair_xnor",
+      "key": "eadd14f5cd5ce3e8",
+      "label": "pair_xnor:current:bind@1/3/5 | pair_xnor:current:bind@7/3/5 | pair_xnor:current:bind@13/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "pair_xnor",
+            "source": "current",
+            "read": "bind",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "pair_xnor",
+            "source": "current",
+            "read": "bind",
+            "a": 7,
+            "b": 3,
+            "c": 5
+          },
+          {
+            "op": "pair_xnor",
+            "source": "current",
+            "read": "bind",
+            "a": 13,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6453274488449097,
+        "next_frame_bit_nll": 0.46284809708595276,
+        "same_suffix_pair_accuracy": 0.4921875,
+        "same_suffix_pair_margin": -7.867376352178639e-05,
+        "state_ablation_pair_accuracy": 0.5078125,
+        "state_ablation_drop": -0.015625,
+        "order_sensitivity": 0.3722892105579376,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 870
+      },
+      "search_score": 0.244613901078701,
+      "search_pass": false
+    },
+    {
+      "name": "feistel_event",
+      "key": "c6eb27b15e35aa38",
+      "label": "feistel_event:delta:delta_bind@1/5/11 | feistel_event:delta:delta_bind@7/5/11 | feistel_event:delta:delta_bind@13/5/11",
+      "config": {
+        "banks": [
+          {
+            "op": "feistel_event",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 1,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_event",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 7,
+            "b": 5,
+            "c": 11
+          },
+          {
+            "op": "feistel_event",
+            "source": "delta",
+            "read": "delta_bind",
+            "a": 13,
+            "b": 5,
+            "c": 11
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.6444883346557617,
+        "next_frame_bit_nll": 0.4658571481704712,
+        "same_suffix_pair_accuracy": 0.4921875,
+        "same_suffix_pair_margin": -0.0004818092646269963,
+        "state_ablation_pair_accuracy": 0.5078125,
+        "state_ablation_drop": -0.015625,
+        "order_sensitivity": 0.3757239878177643,
+        "state_signature_unique": 0.61328125,
+        "calibration_scale": 4.0,
+        "state_bits": 232,
+        "boolean_ops_per_token": 1131
+      },
+      "search_score": 0.2398793026804924,
+      "search_pass": false
+    },
+    {
+      "name": "last_bank",
+      "key": "1b3a9372dfc3df1d",
+      "label": "last:current:raw@1/3/5",
+      "config": {
+        "banks": [
+          {
+            "op": "last",
+            "source": "current",
+            "read": "raw",
+            "a": 1,
+            "b": 3,
+            "c": 5
+          }
+        ]
+      },
+      "metrics": {
+        "next_frame_balanced_bit_accuracy": 0.640886664390564,
+        "next_frame_bit_nll": 0.4422295093536377,
+        "same_suffix_pair_accuracy": 0.5,
+        "same_suffix_pair_margin": 0.0,
+        "state_ablation_pair_accuracy": 0.5,
+        "state_ablation_drop": 0.0,
+        "order_sensitivity": 0.0,
+        "state_signature_unique": 0.083984375,
+        "calibration_scale": 4.0,
+        "state_bits": 116,
+        "boolean_ops_per_token": 0
+      },
+      "search_score": 0.09434454917907716,
+      "search_pass": false
+    }
+  ],
+  "confirmations": [
+    {
+      "candidate": {
+        "name": "r01_00",
+        "key": "a9f1565d1bdf8c43",
+        "label": "xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5",
+        "config": {
+          "banks": [
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 1,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 5,
+              "b": 3,
+              "c": 5
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6400049924850464,
+          "next_frame_bit_nll": 0.4542522728443146,
+          "same_suffix_pair_accuracy": 0.509765625,
+          "same_suffix_pair_margin": 0.0034299282164409243,
+          "state_ablation_pair_accuracy": 0.490234375,
+          "state_ablation_drop": 0.01953125,
+          "order_sensitivity": 0.3367456793785095,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 174,
+          "boolean_ops_per_token": 116
+        },
+        "search_score": 0.3470465213060379,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.633056640625,
+            "next_frame_bit_nll": 0.45988085865974426,
+            "same_suffix_pair_accuracy": 0.513671875,
+            "same_suffix_pair_margin": 0.0009964003131307405,
+            "state_ablation_pair_accuracy": 0.486328125,
+            "state_ablation_drop": 0.02734375,
+            "order_sensitivity": 0.3319638967514038,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 174,
+            "boolean_ops_per_token": 116
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4832713007926941,
+            "foil_continuation_bit_bpc": 0.49353331327438354,
+            "semantic_margin_bpc": 0.010262040421366692,
+            "semantic_win_rate": 0.6041666865348816
+          },
+          "pair_gain": 0.013671875,
+          "semantic_margin_gain": 0.006256759166717529,
+          "semantic_win_gain": 0.04166668653488159
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6324324011802673,
+            "next_frame_bit_nll": 0.4676596522331238,
+            "same_suffix_pair_accuracy": 0.50390625,
+            "same_suffix_pair_margin": 0.0018136850718794197,
+            "state_ablation_pair_accuracy": 0.49609375,
+            "state_ablation_drop": 0.0078125,
+            "order_sensitivity": 0.33530890941619873,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 174,
+            "boolean_ops_per_token": 116
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4978053569793701,
+            "foil_continuation_bit_bpc": 0.4937628209590912,
+            "semantic_margin_bpc": -0.0040425932966172695,
+            "semantic_win_rate": 0.5
+          },
+          "pair_gain": 0.00390625,
+          "semantic_margin_gain": 0.0007495451718568802,
+          "semantic_win_gain": 0.020833313465118408
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.03142036683857441
+    },
+    {
+      "candidate": {
+        "name": "mixed_reversible",
+        "key": "522ae1c1684d8ae4",
+        "label": "feistel_and:current:raw@1/5/11 | feistel_event:delta:delta_bind@7/13/3 | feistel_majority:bound:bind@17/5/11",
+        "config": {
+          "banks": [
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 1,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_event",
+              "source": "delta",
+              "read": "delta_bind",
+              "a": 7,
+              "b": 13,
+              "c": 3
+            },
+            {
+              "op": "feistel_majority",
+              "source": "bound",
+              "read": "bind",
+              "a": 17,
+              "b": 5,
+              "c": 11
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6423997282981873,
+          "next_frame_bit_nll": 0.46492740511894226,
+          "same_suffix_pair_accuracy": 0.5,
+          "same_suffix_pair_margin": -0.0026190270637643748,
+          "state_ablation_pair_accuracy": 0.5,
+          "state_ablation_drop": 0.0,
+          "order_sensitivity": 0.3751683831214905,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 870
+        },
+        "search_score": 0.28956889092922206,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6407416462898254,
+            "next_frame_bit_nll": 0.46533215045928955,
+            "same_suffix_pair_accuracy": 0.51953125,
+            "same_suffix_pair_margin": 0.002134867012500763,
+            "state_ablation_pair_accuracy": 0.48046875,
+            "state_ablation_drop": 0.0390625,
+            "order_sensitivity": 0.3766416311264038,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 870
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4906988739967346,
+            "foil_continuation_bit_bpc": 0.4931860864162445,
+            "semantic_margin_bpc": 0.002487272722646594,
+            "semantic_win_rate": 0.5625
+          },
+          "pair_gain": 0.01953125,
+          "semantic_margin_gain": -0.0015180085320025682,
+          "semantic_win_gain": 0.0
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6386376023292542,
+            "next_frame_bit_nll": 0.47384482622146606,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.003096726690900737,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.37239864468574524,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 870
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5007855892181396,
+            "foil_continuation_bit_bpc": 0.5008044242858887,
+            "semantic_margin_bpc": 1.8828859538189135e-05,
+            "semantic_win_rate": 0.5208333730697632
+          },
+          "pair_gain": 0.0,
+          "semantic_margin_gain": 0.004810967328012339,
+          "semantic_win_gain": 0.04166668653488159
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.02347525542973017
+    },
+    {
+      "candidate": {
+        "name": "feistel_and",
+        "key": "7795217c2b48bb68",
+        "label": "feistel_and:current:raw@1/5/11 | feistel_and:current:raw@7/5/11 | feistel_and:current:raw@13/5/11",
+        "config": {
+          "banks": [
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 1,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 7,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_and",
+              "source": "current",
+              "read": "raw",
+              "a": 13,
+              "b": 5,
+              "c": 11
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6441369652748108,
+          "next_frame_bit_nll": 0.4604300558567047,
+          "same_suffix_pair_accuracy": 0.50390625,
+          "same_suffix_pair_margin": -0.0019390152703071463,
+          "state_ablation_pair_accuracy": 0.49609375,
+          "state_ablation_drop": 0.0078125,
+          "order_sensitivity": 0.37173357605934143,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 348
+        },
+        "search_score": 0.3237367579340935,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6400113105773926,
+            "next_frame_bit_nll": 0.4665897488594055,
+            "same_suffix_pair_accuracy": 0.51171875,
+            "same_suffix_pair_margin": 0.0004499496185574038,
+            "state_ablation_pair_accuracy": 0.48828125,
+            "state_ablation_drop": 0.0234375,
+            "order_sensitivity": 0.3733162581920624,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 348
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.49393361806869507,
+            "foil_continuation_bit_bpc": 0.5012251734733582,
+            "semantic_margin_bpc": 0.007291555404663086,
+            "semantic_win_rate": 0.5833333730697632
+          },
+          "pair_gain": 0.01171875,
+          "semantic_margin_gain": 0.0032862741500139236,
+          "semantic_win_gain": 0.020833373069763184
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6390999555587769,
+            "next_frame_bit_nll": 0.4715172350406647,
+            "same_suffix_pair_accuracy": 0.498046875,
+            "same_suffix_pair_margin": 0.006285802043717483,
+            "state_ablation_pair_accuracy": 0.501953125,
+            "state_ablation_drop": -0.00390625,
+            "order_sensitivity": 0.37378770112991333,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 348
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5039480924606323,
+            "foil_continuation_bit_bpc": 0.5024633407592773,
+            "semantic_margin_bpc": -0.00148475612513721,
+            "semantic_win_rate": 0.5
+          },
+          "pair_gain": -0.001953125,
+          "semantic_margin_gain": 0.00330738234333694,
+          "semantic_win_gain": 0.020833313465118408
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.02189314062707126
+    },
+    {
+      "candidate": {
+        "name": "r01_01",
+        "key": "883eb9e1cea54c97",
+        "label": "selective:delta:raw@1/3/5 | selective:delta:raw@7/3/5 | pair_xnor:delta:raw@17/3/5",
+        "config": {
+          "banks": [
+            {
+              "op": "selective",
+              "source": "delta",
+              "read": "raw",
+              "a": 1,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "selective",
+              "source": "delta",
+              "read": "raw",
+              "a": 7,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "pair_xnor",
+              "source": "delta",
+              "read": "raw",
+              "a": 17,
+              "b": 3,
+              "c": 5
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6518880128860474,
+          "next_frame_bit_nll": 0.452381432056427,
+          "same_suffix_pair_accuracy": 0.5078125,
+          "same_suffix_pair_margin": 0.003000428450518641,
+          "state_ablation_pair_accuracy": 0.4921875,
+          "state_ablation_drop": 0.015625,
+          "order_sensitivity": 0.2698511481285095,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 696
+        },
+        "search_score": 0.31246958076953885,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6523515582084656,
+            "next_frame_bit_nll": 0.4515300989151001,
+            "same_suffix_pair_accuracy": 0.509765625,
+            "same_suffix_pair_margin": 0.0015540481384458214,
+            "state_ablation_pair_accuracy": 0.490234375,
+            "state_ablation_drop": 0.01953125,
+            "order_sensitivity": 0.27624091506004333,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 696
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4747546911239624,
+            "foil_continuation_bit_bpc": 0.47744283080101013,
+            "semantic_margin_bpc": 0.002688109874725342,
+            "semantic_win_rate": 0.5625
+          },
+          "pair_gain": 0.009765625,
+          "semantic_margin_gain": -0.0013171713799238205,
+          "semantic_win_gain": 0.0
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.654970109462738,
+            "next_frame_bit_nll": 0.4540054500102997,
+            "same_suffix_pair_accuracy": 0.509765625,
+            "same_suffix_pair_margin": -0.001364179726304679,
+            "state_ablation_pair_accuracy": 0.490234375,
+            "state_ablation_drop": 0.01953125,
+            "order_sensitivity": 0.2742120027542114,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 696
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4932958781719208,
+            "foil_continuation_bit_bpc": 0.48956871032714844,
+            "semantic_margin_bpc": -0.003727131290361285,
+            "semantic_win_rate": 0.5208333730697632
+          },
+          "pair_gain": 0.009765625,
+          "semantic_margin_gain": 0.0010650071781128645,
+          "semantic_win_gain": 0.04166668653488159
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.019930132431909442
+    },
+    {
+      "candidate": {
+        "name": "xor_rotor",
+        "key": "ea412e6235d7ca36",
+        "label": "xor_rotor:current:raw@1/3/5 | xor_rotor:current:raw@5/3/5 | xor_rotor:current:raw@11/3/5",
+        "config": {
+          "banks": [
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 1,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 5,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "xor_rotor",
+              "source": "current",
+              "read": "raw",
+              "a": 11,
+              "b": 3,
+              "c": 5
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6397455930709839,
+          "next_frame_bit_nll": 0.4626082181930542,
+          "same_suffix_pair_accuracy": 0.51171875,
+          "same_suffix_pair_margin": 0.0032978232564597294,
+          "state_ablation_pair_accuracy": 0.48828125,
+          "state_ablation_drop": 0.0234375,
+          "order_sensitivity": 0.3755219578742981,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 174
+        },
+        "search_score": 0.3709447568655014,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6391781568527222,
+            "next_frame_bit_nll": 0.46519845724105835,
+            "same_suffix_pair_accuracy": 0.49609375,
+            "same_suffix_pair_margin": -0.0002937394290648658,
+            "state_ablation_pair_accuracy": 0.50390625,
+            "state_ablation_drop": -0.0078125,
+            "order_sensitivity": 0.37260910868644714,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 174
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4932249188423157,
+            "foil_continuation_bit_bpc": 0.5024077892303467,
+            "semantic_margin_bpc": 0.009182900190353394,
+            "semantic_win_rate": 0.6041666865348816
+          },
+          "pair_gain": -0.00390625,
+          "semantic_margin_gain": 0.005177618935704231,
+          "semantic_win_gain": 0.04166668653488159
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.636612057685852,
+            "next_frame_bit_nll": 0.476832777261734,
+            "same_suffix_pair_accuracy": 0.5078125,
+            "same_suffix_pair_margin": -0.00015258525723013384,
+            "state_ablation_pair_accuracy": 0.4921875,
+            "state_ablation_drop": 0.015625,
+            "order_sensitivity": 0.37732353806495667,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 174
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5055080056190491,
+            "foil_continuation_bit_bpc": 0.5026800632476807,
+            "semantic_margin_bpc": -0.0028279107064008713,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "pair_gain": 0.0078125,
+          "semantic_margin_gain": 0.0019642277620732784,
+          "semantic_win_gain": 0.0
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": 0.019511643331497908
+    },
+    {
+      "candidate": {
+        "name": "feistel_xnor",
+        "key": "cf823383f43acebf",
+        "label": "feistel_xnor:current:bind@1/5/11 | feistel_xnor:current:bind@7/5/11 | feistel_xnor:current:bind@13/5/11",
+        "config": {
+          "banks": [
+            {
+              "op": "feistel_xnor",
+              "source": "current",
+              "read": "bind",
+              "a": 1,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_xnor",
+              "source": "current",
+              "read": "bind",
+              "a": 7,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_xnor",
+              "source": "current",
+              "read": "bind",
+              "a": 13,
+              "b": 5,
+              "c": 11
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6457916498184204,
+          "next_frame_bit_nll": 0.46050745248794556,
+          "same_suffix_pair_accuracy": 0.494140625,
+          "same_suffix_pair_margin": 0.002714244969959917,
+          "state_ablation_pair_accuracy": 0.505859375,
+          "state_ablation_drop": -0.01171875,
+          "order_sensitivity": 0.37686893343925476,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 696
+        },
+        "search_score": 0.26179819256067277,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.638330340385437,
+            "next_frame_bit_nll": 0.4648904800415039,
+            "same_suffix_pair_accuracy": 0.513671875,
+            "same_suffix_pair_margin": 0.00029709247936462535,
+            "state_ablation_pair_accuracy": 0.486328125,
+            "state_ablation_drop": 0.02734375,
+            "order_sensitivity": 0.3776266276836395,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 696
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.495331734418869,
+            "foil_continuation_bit_bpc": 0.49729299545288086,
+            "semantic_margin_bpc": 0.001961246132850647,
+            "semantic_win_rate": 0.5208333730697632
+          },
+          "pair_gain": 0.013671875,
+          "semantic_margin_gain": -0.0020440351217985153,
+          "semantic_win_gain": -0.041666626930236816
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6392232775688171,
+            "next_frame_bit_nll": 0.4729424715042114,
+            "same_suffix_pair_accuracy": 0.509765625,
+            "same_suffix_pair_margin": 0.003821264053213185,
+            "state_ablation_pair_accuracy": 0.490234375,
+            "state_ablation_drop": 0.01953125,
+            "order_sensitivity": 0.37267646193504333,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 696
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.5084841251373291,
+            "foil_continuation_bit_bpc": 0.49864301085472107,
+            "semantic_margin_bpc": -0.00984112173318863,
+            "semantic_win_rate": 0.5
+          },
+          "pair_gain": 0.009765625,
+          "semantic_margin_gain": -0.0050489832647144794,
+          "semantic_win_gain": 0.020833313465118408
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": -0.0005825967527925968
+    },
+    {
+      "candidate": {
+        "name": "form_semantic_split",
+        "key": "5c321ce1a6edc0c4",
+        "label": "pair_xnor:current:raw@1/3/5 | feistel_and:delta:directed@7/11/17 | feistel_event:bound:bind@13/5/19",
+        "config": {
+          "banks": [
+            {
+              "op": "pair_xnor",
+              "source": "current",
+              "read": "raw",
+              "a": 1,
+              "b": 3,
+              "c": 5
+            },
+            {
+              "op": "feistel_and",
+              "source": "delta",
+              "read": "directed",
+              "a": 7,
+              "b": 11,
+              "c": 17
+            },
+            {
+              "op": "feistel_event",
+              "source": "bound",
+              "read": "bind",
+              "a": 13,
+              "b": 5,
+              "c": 19
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6512281894683838,
+          "next_frame_bit_nll": 0.448974072933197,
+          "same_suffix_pair_accuracy": 0.5078125,
+          "same_suffix_pair_margin": 0.0021489105861762473,
+          "state_ablation_pair_accuracy": 0.4921875,
+          "state_ablation_drop": 0.015625,
+          "order_sensitivity": 0.28262224793434143,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 957
+        },
+        "search_score": 0.31118198603391645,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6471278071403503,
+            "next_frame_bit_nll": 0.45669257640838623,
+            "same_suffix_pair_accuracy": 0.4921875,
+            "same_suffix_pair_margin": -0.0009105158006322795,
+            "state_ablation_pair_accuracy": 0.5078125,
+            "state_ablation_drop": -0.015625,
+            "order_sensitivity": 0.2808290719985962,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 957
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4832104444503784,
+            "foil_continuation_bit_bpc": 0.4849960207939148,
+            "semantic_margin_bpc": 0.00178554467856884,
+            "semantic_win_rate": 0.5416666865348816
+          },
+          "pair_gain": -0.0078125,
+          "semantic_margin_gain": -0.0022197365760803223,
+          "semantic_win_gain": -0.020833313465118408
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.643036425113678,
+            "next_frame_bit_nll": 0.46231597661972046,
+            "same_suffix_pair_accuracy": 0.505859375,
+            "same_suffix_pair_margin": 0.0013171453671208743,
+            "state_ablation_pair_accuracy": 0.494140625,
+            "state_ablation_drop": 0.01171875,
+            "order_sensitivity": 0.28974440693855286,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 957
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.4966835379600525,
+            "foil_continuation_bit_bpc": 0.49401378631591797,
+            "semantic_margin_bpc": -0.0026697709690779448,
+            "semantic_win_rate": 0.4583333432674408
+          },
+          "pair_gain": 0.005859375,
+          "semantic_margin_gain": 0.002122367499396205,
+          "semantic_win_gain": -0.020833343267440796
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": -0.011490595759823918
+    },
+    {
+      "candidate": {
+        "name": "feistel_majority",
+        "key": "29f5e258cfdfef21",
+        "label": "feistel_majority:bound:raw@1/5/11 | feistel_majority:bound:raw@7/5/11 | feistel_majority:bound:raw@13/5/11",
+        "config": {
+          "banks": [
+            {
+              "op": "feistel_majority",
+              "source": "bound",
+              "read": "raw",
+              "a": 1,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_majority",
+              "source": "bound",
+              "read": "raw",
+              "a": 7,
+              "b": 5,
+              "c": 11
+            },
+            {
+              "op": "feistel_majority",
+              "source": "bound",
+              "read": "raw",
+              "a": 13,
+              "b": 5,
+              "c": 11
+            }
+          ]
+        },
+        "metrics": {
+          "next_frame_balanced_bit_accuracy": 0.6429629921913147,
+          "next_frame_bit_nll": 0.462263822555542,
+          "same_suffix_pair_accuracy": 0.49609375,
+          "same_suffix_pair_margin": -0.0011603522660403416,
+          "state_ablation_pair_accuracy": 0.50390625,
+          "state_ablation_drop": -0.0078125,
+          "order_sensitivity": 0.3746464252471924,
+          "state_signature_unique": 0.61328125,
+          "calibration_scale": 4.0,
+          "state_bits": 232,
+          "boolean_ops_per_token": 783
+        },
+        "search_score": 0.2682111883163452,
+        "search_pass": false
+      },
+      "replicates": [
+        {
+          "replicate": 0,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6301208138465881,
+            "next_frame_bit_nll": 0.44558602571487427,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.0703125,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.46925219893455505,
+            "foil_continuation_bit_bpc": 0.47325751185417175,
+            "semantic_margin_bpc": 0.004005281254649162,
+            "semantic_win_rate": 0.5625
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6331645846366882,
+            "next_frame_bit_nll": 0.470310777425766,
+            "same_suffix_pair_accuracy": 0.509765625,
+            "same_suffix_pair_margin": -0.0026588203578159727,
+            "state_ablation_pair_accuracy": 0.490234375,
+            "state_ablation_drop": 0.01953125,
+            "order_sensitivity": 0.37387189269065857,
+            "state_signature_unique": 0.58203125,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 783
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.49554523825645447,
+            "foil_continuation_bit_bpc": 0.5000802874565125,
+            "semantic_margin_bpc": 0.004535065498203039,
+            "semantic_win_rate": 0.5625
+          },
+          "pair_gain": 0.009765625,
+          "semantic_margin_gain": 0.0005297842435538769,
+          "semantic_win_gain": 0.0
+        },
+        {
+          "replicate": 1,
+          "baseline": {
+            "next_frame_balanced_bit_accuracy": 0.6306433081626892,
+            "next_frame_bit_nll": 0.45184269547462463,
+            "same_suffix_pair_accuracy": 0.5,
+            "same_suffix_pair_margin": 0.0,
+            "state_ablation_pair_accuracy": 0.5,
+            "state_ablation_drop": 0.0,
+            "order_sensitivity": 0.0,
+            "state_signature_unique": 0.06640625,
+            "calibration_scale": 4.0,
+            "state_bits": 0,
+            "boolean_ops_per_token": 0
+          },
+          "baseline_semantic": {
+            "true_continuation_bit_bpc": 0.48252975940704346,
+            "foil_continuation_bit_bpc": 0.4777376055717468,
+            "semantic_margin_bpc": -0.00479213846847415,
+            "semantic_win_rate": 0.4791666865348816
+          },
+          "metrics": {
+            "next_frame_balanced_bit_accuracy": 0.6365324258804321,
+            "next_frame_bit_nll": 0.47340306639671326,
+            "same_suffix_pair_accuracy": 0.484375,
+            "same_suffix_pair_margin": -0.0011688265307196256,
+            "state_ablation_pair_accuracy": 0.515625,
+            "state_ablation_drop": -0.03125,
+            "order_sensitivity": 0.3761870265007019,
+            "state_signature_unique": 0.591796875,
+            "calibration_scale": 4.0,
+            "state_bits": 232,
+            "boolean_ops_per_token": 783
+          },
+          "semantic": {
+            "true_continuation_bit_bpc": 0.504127025604248,
+            "foil_continuation_bit_bpc": 0.49756520986557007,
+            "semantic_margin_bpc": -0.006561843678355217,
+            "semantic_win_rate": 0.4375
+          },
+          "pair_gain": -0.015625,
+          "semantic_margin_gain": -0.0017697052098810673,
+          "semantic_win_gain": -0.04166668653488159
+        }
+      ],
+      "confirmed": false,
+      "confirmation_score": -0.014586280100047588
+    }
+  ],
+  "verdict": "NO_CONFIRMED_MEANING_OPERATOR",
+  "winner": null,
+  "claim_boundary": "No actual packed kernel, corpus BPC, sentence generation, or no-BP learning claim is made by this local foundry."
+}

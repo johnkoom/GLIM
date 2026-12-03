@@ -1,0 +1,86 @@
+{
+  "schema": "GLIM4_01_PROGRAM_LOGIT_COMPRESSIBILITY_ORACLE_V1",
+  "verdict": "KILL_PROGRAM_LOGIT_COMPRESSION_ORACLE_FAIL",
+  "configuration": {
+    "checkpoint": "GLIM4_01_FLAT_FULL_10M_SEED4012601_20260826.pt",
+    "validation_chars": 200000,
+    "window": 64,
+    "batch_size": 32,
+    "retained_branch_coefficients": 1024,
+    "row_dimension": 257
+  },
+  "scores": {
+    "full_bpc": 4.346696629752582,
+    "true_1024_bpc": 5.543355309186537,
+    "shuffle_1024_bpc": 5.4843681120779735,
+    "true_minus_full_bpc": 1.1966586794339547,
+    "shuffle_minus_true_bpc": -0.05898719710856337
+  },
+  "compression": {
+    "full_row_parameters": 2874545,
+    "retained_row_parameters": 263425,
+    "retained_parameter_ratio": 0.09164059007599464,
+    "arms": {
+      "TRUE": {
+        "branches": 11184,
+        "retained": 1024,
+        "retained_energy_fraction": 0.5865125539078683,
+        "full_reconstruction_max_abs_error": 2.220446049250313e-16,
+        "energy_audit": {
+          "input_energy": 30046.566379730568,
+          "transform_energy": 30046.56637973057,
+          "energy_relative_error": 1.2107802139900737e-16
+        }
+      },
+      "SHUFFLE": {
+        "branches": 11184,
+        "retained": 1024,
+        "retained_energy_fraction": 0.5884210437725227,
+        "full_reconstruction_max_abs_error": 3.3306690738754696e-16,
+        "energy_audit": {
+          "input_energy": 30046.566379730568,
+          "transform_energy": 30046.566379730568,
+          "energy_relative_error": 0.0
+        }
+      }
+    }
+  },
+  "shuffle_audit": {
+    "active_hangul": 1804,
+    "moved": 1804,
+    "moved_rate": 1.0,
+    "choice_length_mismatches": 0,
+    "observed_codeword_multiset_equal": true,
+    "full_mapping_unique": true,
+    "mean_within_bucket_rank_span": 1.8913525498891353,
+    "mapping_sha256": "d77707252fd4d0388d0051e0667579b5a432a123be9063444798d7fab65a9fbb"
+  },
+  "exact_gates": {
+    "checkpoint_sha_exact": true,
+    "full_head_bpc_replay_le_1e_8": true,
+    "true_full_reconstruction_le_1e_5": true,
+    "shuffle_full_reconstruction_le_1e_5": true,
+    "true_energy_error_le_1e_6": true,
+    "shuffle_energy_error_le_1e_6": true,
+    "shuffle_moved_rate_one": true,
+    "shuffle_choice_length_mismatch_zero": true
+  },
+  "result_gates": {
+    "true_minus_full_le_0_10": false,
+    "shuffle_minus_true_ge_0_05": false,
+    "retained_parameter_ratio_le_0_10": true
+  },
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "provenance": {
+    "code_sha256": "79c351c6ec6ca6c481fa3013518a1b46c957c20fb4cfe78fb90dfd53ed9436bb",
+    "checkpoint_sha256": "a377c20a4dcad21f12845f181c64f2cbbbb884f67ff15291a7ee874439ef5f70",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "experiment_code_sha256": "0df54c8a5183b1a090eacbe563f4685596f374e68701bb3a641f1a5825326b6c",
+    "external_pretrained_model_weight_embedding_teacher": false
+  }
+}

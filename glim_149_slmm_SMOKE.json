@@ -1,0 +1,206 @@
+{
+  "experiment_name": "GLIM149_SLMM",
+  "code_version": "149_XL136_JONG12_PLUS_NONHANGUL_STRUCTURAL_LANE_MEMORY_V2",
+  "smoke": true,
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "lanes": 13,
+    "lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "steps": 3
+  },
+  "formula": {
+    "write": "C[g,t]=f[t,g]C[g,t-1]+1[g=g_t]i_t k_t v_t^T",
+    "read": "sum_g a[t,g] q_t^T C[g,t] with joint normalization",
+    "group": "GLIM58 jong payload length remapped to 13 lanes",
+    "step0": "a=1 and forget_offset=0, exactly sealed mLSTM"
+  },
+  "group_audit": {
+    "raw_lengths": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      18
+    ],
+    "lanes": 13,
+    "hangul_lanes": 12,
+    "nonhangul_lane": 0,
+    "partition_contract": "lane0=non-Hangul; lane1..12=Hangul jong payload lengths",
+    "hangul_rows": 2234,
+    "counts_all": [
+      13,
+      346,
+      221,
+      663,
+      24,
+      66,
+      580,
+      8,
+      244,
+      5,
+      23,
+      14,
+      40
+    ],
+    "counts_hangul": [
+      0,
+      346,
+      221,
+      663,
+      24,
+      66,
+      580,
+      8,
+      244,
+      5,
+      23,
+      14,
+      40
+    ],
+    "group_sha256": "cb86b4e7ad02b0443308447568d1088210c7c4a3a424b72c4f06d677fd299db4"
+  },
+  "shuffle_audit": {
+    "seed": 149013,
+    "frequency_bins": 10,
+    "moved_rate": 0.780662477016449,
+    "global_multiset_preserved": true,
+    "nonhangul_fixed": true,
+    "bins": [
+      {
+        "rows": 224,
+        "freq_min": 0,
+        "freq_max": 1
+      },
+      {
+        "rows": 224,
+        "freq_min": 1,
+        "freq_max": 5
+      },
+      {
+        "rows": 224,
+        "freq_min": 5,
+        "freq_max": 36
+      },
+      {
+        "rows": 224,
+        "freq_min": 36,
+        "freq_max": 119
+      },
+      {
+        "rows": 223,
+        "freq_min": 119,
+        "freq_max": 359
+      },
+      {
+        "rows": 223,
+        "freq_min": 359,
+        "freq_max": 1051
+      },
+      {
+        "rows": 223,
+        "freq_min": 1057,
+        "freq_max": 2624
+      },
+      {
+        "rows": 223,
+        "freq_min": 2624,
+        "freq_max": 7911
+      },
+      {
+        "rows": 223,
+        "freq_min": 7934,
+        "freq_max": 28258
+      },
+      {
+        "rows": 223,
+        "freq_min": 28447,
+        "freq_max": 1349916
+      }
+    ],
+    "group_sha256": "64e363b643604e2f87cabe4d01da56a8816f0919506a03642391b998a123e519"
+  },
+  "self_tests": {
+    "common_parameter_max_abs": 0.0,
+    "step0_logit_max_abs": 0.0,
+    "active_true_shuffle_mean_abs": 9.212092845700681e-05,
+    "future_prefix_max_abs": 0.0,
+    "read_gradient_max": 3.91155481338501e-07,
+    "forget_gradient_max": 6.007030606269836e-08,
+    "optimizer_split": {
+      "total_params": 102654087,
+      "extra_params": 479232,
+      "muon_params": 100498944,
+      "adamw_params": 2155143,
+      "lane_muon_tensors": 24,
+      "lane_muon_params": 479232
+    }
+  },
+  "optimizer_split": {
+    "total_params": 102654087,
+    "extra_params": 479232,
+    "muon_params": 100498944,
+    "adamw_params": 2155143,
+    "lane_muon_tensors": 24,
+    "lane_muon_params": 479232
+  },
+  "baseline": {
+    "name": "same-day reproduced sealed GLIM136 Muon step1000",
+    "bpc": 3.540730015886322,
+    "source": "glim_148_xl136_jbl_arem_results.json body_reproduction.step1000"
+  },
+  "true": {
+    "mode": "true_jong_length",
+    "steps": 3,
+    "params": 102654087,
+    "metrics": {
+      "ce": 7.823248386383057,
+      "bpc": 11.286561650677422,
+      "ppl": 2498.0067338615154,
+      "ce_front": 7.816172162224265,
+      "ce_mid": 7.810061465992647,
+      "ce_back": 7.843274493550146
+    },
+    "diagnostics": {
+      "read_weight_rms": 4.268368684279267e-06,
+      "read_weight_max_abs": 8.845378761179745e-05,
+      "forget_weight_rms": 3.8317816688504536e-06,
+      "forget_weight_max_abs": 8.724416693439707e-05
+    }
+  },
+  "seconds": 6.398796558380127,
+  "track": {
+    "metrics": {
+      "ce": 7.823248386383057,
+      "bpc": 11.286561650677422,
+      "ppl": 2498.0067338615154,
+      "ce_front": 7.816172162224265,
+      "ce_mid": 7.810061465992647,
+      "ce_back": 7.843274493550146
+    },
+    "steps": 3
+  },
+  "verdict": {
+    "status": "SMOKE_PASS",
+    "bpc": 11.286561650677422,
+    "efficacy": null
+  },
+  "claim_boundary": "Three-step CUDA integration smoke only."
+}

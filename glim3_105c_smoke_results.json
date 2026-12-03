@@ -1,0 +1,3905 @@
+{
+  "code_version": "GLIM3_105C_DUAL_RELATION_KEY_XNOR_MATCHER_LOCAL",
+  "objective": "Align frozen-101 event/query int6 endpoints into one transferable 64-bit relation key and match it directly with XNOR+popcount.",
+  "experiment_card": {
+    "question": "Can known-family endpoint identity be aligned into a one-word relation key that transfers to root-disjoint paraphrases of fresh relation families?",
+    "invariant": "Frozen GLIM3 101; full signed-int6 endpoints; exact 58-bit entity addresses remain values; fixed train/dev/sealed family and entity splits; V^2=0.",
+    "branch": "F64 smooth tanh dual projection and B64 BitSlice hard-sign dual projection, both trained with symmetric 24-family InfoNCE plus paired BCE/rank calibration.",
+    "control": "Fixed-point-free family-bijection with identical marginals, initialization and schedule; train-fit/loss/gradient fairness gates; label permutation, majority, one-sided ceilings and character overlap.",
+    "metrics": "Primary dev-family root-disjoint paraphrase BA, family bootstrap/control gap, five-seed binary recovery, Hamming gap, exact-address and actual packed parity.",
+    "gate": "The exact pre-registered F64/B64/control/packed gates in GLIM3_105C_실험카드.md.",
+    "claim_boundary": "A pass is a dev relation-key MATCH result only; it does not prove free generation, unsupervised meaning discovery, full packed 101, SLOT/address joint recovery, or world-best latency."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "code_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105C_DUAL_RELATION_KEY_XNOR_MATCHER_LOCAL.py",
+    "code_sha256": "45cb933f69c1e49ad0f90f2120d2c047610879128c99a28d91332510a041b973",
+    "experiment_card_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105C_실험카드.md",
+    "experiment_card_sha256": "1aca2cc89b512014b23188b2018b53e701eb27adacdfb465a88e028fab57d17e",
+    "reused_105b_module": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105B_FROZEN_RELATION_SIGNAL_PROBE_LADDER_LOCAL.py",
+    "reused_105b_sha256": "744bdc1756fc308d217708bc854aa116a2dfbab70c97d298ba282e30998cdc89",
+    "external_model": null,
+    "external_embedding": null
+  },
+  "configuration": {
+    "seed": 1053101,
+    "model_seeds": [
+      1053111
+    ],
+    "key_bits": 64,
+    "steps": 3,
+    "base_pair_batch": 64,
+    "nce_family_batch": 24,
+    "learning_rate": 0.003,
+    "optimizer": "AdamW(weight_decay=0)",
+    "loss_weights": {
+      "symmetric_nce": 1.0,
+      "paired_bce": 0.5,
+      "paired_rank": 0.5,
+      "bit_balance": 0.01
+    },
+    "rank_margin": 0.25,
+    "train_pairs_per_family": 1,
+    "eval_pairs_per_family": 1,
+    "bootstrap_samples": 100,
+    "sealed_enabled": false,
+    "sealed_review_token_required": true,
+    "smoke": true,
+    "final_step_only": true,
+    "threshold_sweep": false
+  },
+  "verification": {
+    "dataset": {
+      "upstream_105b": {
+        "train_relation_families": 24,
+        "dev_relation_families": 8,
+        "sealed_relation_families": 12,
+        "at_least_24_train_families": true,
+        "family_predicate_query_disjoint": true,
+        "four_way_entity_disjoint": true,
+        "role_balance": [
+          192,
+          192
+        ],
+        "match_balance": [
+          384,
+          384
+        ],
+        "role_balance_by_style": {
+          "lexical": [
+            96,
+            96
+          ],
+          "paraphrase": [
+            96,
+            96
+          ]
+        },
+        "match_balance_by_style": {
+          "lexical": [
+            192,
+            192
+          ],
+          "paraphrase": [
+            192,
+            192
+          ]
+        },
+        "no_derangement_changed_fraction": 1.0,
+        "semantic_near_negatives": 0,
+        "event_only_conditional_bayes_ceiling": 0.5,
+        "query_only_conditional_bayes_ceiling": 0.5,
+        "duplicate_prompt_conflicting_labels": 0,
+        "root_disjoint_paraphrase_failures": 0,
+        "fresh_sealed_locked": true
+      },
+      "matched_family_bijection": {
+        "train": {
+          "base_pairs": 384,
+          "same_event_rows": true,
+          "positive_mapping_exact": true,
+          "negative_mapping_distinct": true,
+          "query_string_marginal_identical": true,
+          "fixed_points": 0,
+          "bijection": {
+            "praise": "appoint",
+            "help": "forgive",
+            "invite": "blame",
+            "rescue": "arrest",
+            "hire": "criticize",
+            "recommend": "introduce",
+            "protect": "notify",
+            "teach": "persuade",
+            "advise": "deceive",
+            "support": "attack",
+            "appoint": "track",
+            "forgive": "respect",
+            "blame": "encourage",
+            "arrest": "examine",
+            "criticize": "praise",
+            "introduce": "help",
+            "notify": "invite",
+            "persuade": "rescue",
+            "deceive": "hire",
+            "attack": "recommend",
+            "track": "protect",
+            "respect": "teach",
+            "encourage": "advise",
+            "examine": "support"
+          },
+          "event_only_conditional_bayes_ceiling": 0.5,
+          "query_only_conditional_bayes_ceiling": 0.5
+        },
+        "within_family": {
+          "base_pairs": 384,
+          "same_event_rows": true,
+          "positive_mapping_exact": true,
+          "negative_mapping_distinct": true,
+          "query_string_marginal_identical": true,
+          "fixed_points": 0,
+          "bijection": {
+            "praise": "appoint",
+            "help": "forgive",
+            "invite": "blame",
+            "rescue": "arrest",
+            "hire": "criticize",
+            "recommend": "introduce",
+            "protect": "notify",
+            "teach": "persuade",
+            "advise": "deceive",
+            "support": "attack",
+            "appoint": "track",
+            "forgive": "respect",
+            "blame": "encourage",
+            "arrest": "examine",
+            "criticize": "praise",
+            "introduce": "help",
+            "notify": "invite",
+            "persuade": "rescue",
+            "deceive": "hire",
+            "attack": "recommend",
+            "track": "protect",
+            "respect": "teach",
+            "encourage": "advise",
+            "examine": "support"
+          },
+          "event_only_conditional_bayes_ceiling": 0.5,
+          "query_only_conditional_bayes_ceiling": 0.5
+        },
+        "family_holdout": {
+          "base_pairs": 128,
+          "same_event_rows": true,
+          "positive_mapping_exact": true,
+          "negative_mapping_distinct": true,
+          "query_string_marginal_identical": true,
+          "fixed_points": 0,
+          "bijection": {
+            "evaluate": "guard",
+            "supervise": "evaluate",
+            "interview": "supervise",
+            "counsel": "interview",
+            "train": "counsel",
+            "treat": "train",
+            "guide": "treat",
+            "guard": "guide"
+          },
+          "event_only_conditional_bayes_ceiling": 0.5,
+          "query_only_conditional_bayes_ceiling": 0.5
+        },
+        "sealed_static_locked": {
+          "base_pairs": 192,
+          "same_event_rows": true,
+          "positive_mapping_exact": true,
+          "negative_mapping_distinct": true,
+          "query_string_marginal_identical": true,
+          "fixed_points": 0,
+          "bijection": {
+            "congratulate": "comfort",
+            "comfort": "discriminate",
+            "discriminate": "nurse",
+            "nurse": "diagnose",
+            "diagnose": "authorize",
+            "authorize": "question",
+            "question": "welcome",
+            "welcome": "apologize",
+            "apologize": "request",
+            "request": "propose",
+            "propose": "trust",
+            "trust": "congratulate"
+          },
+          "event_only_conditional_bayes_ceiling": 0.5,
+          "query_only_conditional_bayes_ceiling": 0.5
+        }
+      },
+      "key_bits": 64,
+      "input_dimensions": 512,
+      "weight_bits": 65536,
+      "bias_bits": 768,
+      "threshold_bits": 6,
+      "sidecar_bytes": 8288.75,
+      "sidecar_under_8_2_kib": true,
+      "vocabulary_pair_storage": 0,
+      "global_vocabulary_scan": false
+    },
+    "packed_int6_linear": {
+      "int6_fixed_word_parity": true,
+      "maximum_error": 0.0,
+      "python_bigint_bitcount_calls": 210,
+      "uint64_equivalent_xnor_popcount_pairs": 420
+    },
+    "packed_64bit_key": {
+      "packed_projection_key_mismatches": 0,
+      "packed_raw_score_mismatches": 0,
+      "packed_match_action_mismatches": 0,
+      "compiled_threshold_int6": 0.0,
+      "compiled_threshold_raw_score": 0,
+      "actual_python_xnor_bit_count_comparisons": 22,
+      "event_projection": {
+        "python_bigint_bitcount_calls": 4224,
+        "uint64_equivalent_xnor_popcount_pairs": 33792,
+        "input_rows": 11,
+        "unique_projected_rows": 11
+      },
+      "positive_query_projection": {
+        "python_bigint_bitcount_calls": 4224,
+        "uint64_equivalent_xnor_popcount_pairs": 33792,
+        "input_rows": 11,
+        "unique_projected_rows": 11
+      },
+      "negative_query_projection": {
+        "python_bigint_bitcount_calls": 4224,
+        "uint64_equivalent_xnor_popcount_pairs": 33792,
+        "input_rows": 11,
+        "unique_projected_rows": 11
+      }
+    }
+  },
+  "families": {
+    "train": [
+      {
+        "name": "praise",
+        "active_predicate": "칭찬했다",
+        "passive_predicate": "칭찬받았다",
+        "actor_queries": [
+          "칭찬한 사람은 ",
+          "좋은 점을 말해 준 사람은 "
+        ],
+        "patient_queries": [
+          "칭찬받은 사람은 ",
+          "칭찬의 대상은 "
+        ]
+      },
+      {
+        "name": "help",
+        "active_predicate": "도왔다",
+        "passive_predicate": "도움받았다",
+        "actor_queries": [
+          "도운 사람은 ",
+          "곤경에서 거든 사람은 "
+        ],
+        "patient_queries": [
+          "도움받은 사람은 ",
+          "도움을 얻은 사람은 "
+        ]
+      },
+      {
+        "name": "invite",
+        "active_predicate": "초대했다",
+        "passive_predicate": "초대받았다",
+        "actor_queries": [
+          "초대한 사람은 ",
+          "초청한 사람은 "
+        ],
+        "patient_queries": [
+          "초대받은 사람은 ",
+          "초청받은 사람은 "
+        ]
+      },
+      {
+        "name": "rescue",
+        "active_predicate": "구조했다",
+        "passive_predicate": "구조받았다",
+        "actor_queries": [
+          "구조한 사람은 ",
+          "구해 낸 사람은 "
+        ],
+        "patient_queries": [
+          "구조받은 사람은 ",
+          "구조된 사람은 "
+        ]
+      },
+      {
+        "name": "hire",
+        "active_predicate": "고용했다",
+        "passive_predicate": "고용되었다",
+        "actor_queries": [
+          "고용한 사람은 ",
+          "채용한 사람은 "
+        ],
+        "patient_queries": [
+          "고용된 사람은 ",
+          "채용된 사람은 "
+        ]
+      },
+      {
+        "name": "recommend",
+        "active_predicate": "추천했다",
+        "passive_predicate": "추천받았다",
+        "actor_queries": [
+          "추천한 사람은 ",
+          "권한 사람은 "
+        ],
+        "patient_queries": [
+          "추천받은 사람은 ",
+          "추천의 대상은 "
+        ]
+      },
+      {
+        "name": "protect",
+        "active_predicate": "보호했다",
+        "passive_predicate": "보호받았다",
+        "actor_queries": [
+          "보호한 사람은 ",
+          "지켜 준 사람은 "
+        ],
+        "patient_queries": [
+          "보호받은 사람은 ",
+          "지킴을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "teach",
+        "active_predicate": "교육했다",
+        "passive_predicate": "교육받았다",
+        "actor_queries": [
+          "교육한 사람은 ",
+          "가르친 사람은 "
+        ],
+        "patient_queries": [
+          "교육받은 사람은 ",
+          "가르침을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "advise",
+        "active_predicate": "조언했다",
+        "passive_predicate": "조언받았다",
+        "actor_queries": [
+          "조언한 사람은 ",
+          "충고한 사람은 "
+        ],
+        "patient_queries": [
+          "조언받은 사람은 ",
+          "충고를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "support",
+        "active_predicate": "지원했다",
+        "passive_predicate": "지원받았다",
+        "actor_queries": [
+          "지원한 사람은 ",
+          "도움을 보탠 사람은 "
+        ],
+        "patient_queries": [
+          "지원받은 사람은 ",
+          "지원을 얻은 사람은 "
+        ]
+      },
+      {
+        "name": "appoint",
+        "active_predicate": "임명했다",
+        "passive_predicate": "임명되었다",
+        "actor_queries": [
+          "임명한 사람은 ",
+          "직책을 맡긴 사람은 "
+        ],
+        "patient_queries": [
+          "임명된 사람은 ",
+          "직책을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "forgive",
+        "active_predicate": "용서했다",
+        "passive_predicate": "용서받았다",
+        "actor_queries": [
+          "용서한 사람은 ",
+          "잘못을 봐준 사람은 "
+        ],
+        "patient_queries": [
+          "용서받은 사람은 ",
+          "잘못을 인정받은 사람은 "
+        ]
+      },
+      {
+        "name": "blame",
+        "active_predicate": "비난했다",
+        "passive_predicate": "비난받았다",
+        "actor_queries": [
+          "비난한 사람은 ",
+          "나무란 사람은 "
+        ],
+        "patient_queries": [
+          "비난받은 사람은 ",
+          "나무람을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "arrest",
+        "active_predicate": "체포했다",
+        "passive_predicate": "체포되었다",
+        "actor_queries": [
+          "체포한 사람은 ",
+          "붙잡은 사람은 "
+        ],
+        "patient_queries": [
+          "체포된 사람은 ",
+          "붙잡힌 사람은 "
+        ]
+      },
+      {
+        "name": "criticize",
+        "active_predicate": "비판했다",
+        "passive_predicate": "비판받았다",
+        "actor_queries": [
+          "비판한 사람은 ",
+          "문제점을 지적한 사람은 "
+        ],
+        "patient_queries": [
+          "비판받은 사람은 ",
+          "문제점을 지적받은 사람은 "
+        ]
+      },
+      {
+        "name": "introduce",
+        "active_predicate": "소개했다",
+        "passive_predicate": "소개받았다",
+        "actor_queries": [
+          "소개한 사람은 ",
+          "알려 준 사람은 "
+        ],
+        "patient_queries": [
+          "소개받은 사람은 ",
+          "소개를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "notify",
+        "active_predicate": "통보했다",
+        "passive_predicate": "통보받았다",
+        "actor_queries": [
+          "통보한 사람은 ",
+          "소식을 알린 사람은 "
+        ],
+        "patient_queries": [
+          "통보받은 사람은 ",
+          "소식을 들은 사람은 "
+        ]
+      },
+      {
+        "name": "persuade",
+        "active_predicate": "설득했다",
+        "passive_predicate": "설득당했다",
+        "actor_queries": [
+          "설득한 사람은 ",
+          "마음을 돌린 사람은 "
+        ],
+        "patient_queries": [
+          "설득당한 사람은 ",
+          "마음을 돌린 쪽은 "
+        ]
+      },
+      {
+        "name": "deceive",
+        "active_predicate": "속였다",
+        "passive_predicate": "속았다",
+        "actor_queries": [
+          "속인 사람은 ",
+          "기만한 사람은 "
+        ],
+        "patient_queries": [
+          "속은 사람은 ",
+          "기만당한 사람은 "
+        ]
+      },
+      {
+        "name": "attack",
+        "active_predicate": "공격했다",
+        "passive_predicate": "공격받았다",
+        "actor_queries": [
+          "공격한 사람은 ",
+          "먼저 덮친 사람은 "
+        ],
+        "patient_queries": [
+          "공격받은 사람은 ",
+          "습격당한 사람은 "
+        ]
+      },
+      {
+        "name": "track",
+        "active_predicate": "추적했다",
+        "passive_predicate": "추적당했다",
+        "actor_queries": [
+          "추적한 사람은 ",
+          "뒤를 쫓은 사람은 "
+        ],
+        "patient_queries": [
+          "추적당한 사람은 ",
+          "뒤쫓긴 사람은 "
+        ]
+      },
+      {
+        "name": "respect",
+        "active_predicate": "존경했다",
+        "passive_predicate": "존경받았다",
+        "actor_queries": [
+          "존경한 사람은 ",
+          "우러러본 사람은 "
+        ],
+        "patient_queries": [
+          "존경받은 사람은 ",
+          "존중받은 사람은 "
+        ]
+      },
+      {
+        "name": "encourage",
+        "active_predicate": "격려했다",
+        "passive_predicate": "격려받았다",
+        "actor_queries": [
+          "격려한 사람은 ",
+          "용기를 준 사람은 "
+        ],
+        "patient_queries": [
+          "격려받은 사람은 ",
+          "용기를 얻은 사람은 "
+        ]
+      },
+      {
+        "name": "examine",
+        "active_predicate": "검사했다",
+        "passive_predicate": "검사받았다",
+        "actor_queries": [
+          "검사한 사람은 ",
+          "살펴본 사람은 "
+        ],
+        "patient_queries": [
+          "검사받은 사람은 ",
+          "검사를 받은 사람은 "
+        ]
+      }
+    ],
+    "dev": [
+      {
+        "name": "evaluate",
+        "active_predicate": "평가했다",
+        "passive_predicate": "평가받았다",
+        "actor_queries": [
+          "평가한 사람은 ",
+          "점수를 매긴 사람은 "
+        ],
+        "patient_queries": [
+          "평가받은 사람은 ",
+          "점수를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "supervise",
+        "active_predicate": "감독했다",
+        "passive_predicate": "감독받았다",
+        "actor_queries": [
+          "감독한 사람은 ",
+          "관리를 맡은 사람은 "
+        ],
+        "patient_queries": [
+          "감독받은 사람은 ",
+          "관리를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "interview",
+        "active_predicate": "면접했다",
+        "passive_predicate": "면접받았다",
+        "actor_queries": [
+          "면접한 사람은 ",
+          "질문을 던진 사람은 "
+        ],
+        "patient_queries": [
+          "면접받은 사람은 ",
+          "질문을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "counsel",
+        "active_predicate": "상담했다",
+        "passive_predicate": "상담받았다",
+        "actor_queries": [
+          "상담한 사람은 ",
+          "고민을 들어 준 사람은 "
+        ],
+        "patient_queries": [
+          "상담받은 사람은 ",
+          "상담을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "train",
+        "active_predicate": "훈련했다",
+        "passive_predicate": "훈련받았다",
+        "actor_queries": [
+          "훈련한 사람은 ",
+          "연습을 시킨 사람은 "
+        ],
+        "patient_queries": [
+          "훈련받은 사람은 ",
+          "연습한 사람은 "
+        ]
+      },
+      {
+        "name": "treat",
+        "active_predicate": "치료했다",
+        "passive_predicate": "치료받았다",
+        "actor_queries": [
+          "치료한 사람은 ",
+          "병을 고친 사람은 "
+        ],
+        "patient_queries": [
+          "치료받은 사람은 ",
+          "병이 나은 사람은 "
+        ]
+      },
+      {
+        "name": "guide",
+        "active_predicate": "안내했다",
+        "passive_predicate": "안내받았다",
+        "actor_queries": [
+          "안내한 사람은 ",
+          "길을 알려 준 사람은 "
+        ],
+        "patient_queries": [
+          "안내받은 사람은 ",
+          "길을 배운 사람은 "
+        ]
+      },
+      {
+        "name": "guard",
+        "active_predicate": "경호했다",
+        "passive_predicate": "경호받았다",
+        "actor_queries": [
+          "경호한 사람은 ",
+          "곁을 지킨 사람은 "
+        ],
+        "patient_queries": [
+          "경호받은 사람은 ",
+          "보호를 받은 사람은 "
+        ]
+      }
+    ],
+    "sealed": [
+      {
+        "name": "congratulate",
+        "active_predicate": "축하했다",
+        "passive_predicate": "축하받았다",
+        "actor_queries": [
+          "축하한 사람은 ",
+          "기쁨을 전한 사람은 "
+        ],
+        "patient_queries": [
+          "축하받은 사람은 ",
+          "축하의 대상은 "
+        ]
+      },
+      {
+        "name": "comfort",
+        "active_predicate": "위로했다",
+        "passive_predicate": "위로받았다",
+        "actor_queries": [
+          "위로한 사람은 ",
+          "마음을 달랜 사람은 "
+        ],
+        "patient_queries": [
+          "위로받은 사람은 ",
+          "마음이 달래진 사람은 "
+        ]
+      },
+      {
+        "name": "discriminate",
+        "active_predicate": "차별했다",
+        "passive_predicate": "차별받았다",
+        "actor_queries": [
+          "차별한 사람은 ",
+          "부당하게 다르게 대한 사람은 "
+        ],
+        "patient_queries": [
+          "차별받은 사람은 ",
+          "부당한 대우를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "nurse",
+        "active_predicate": "간호했다",
+        "passive_predicate": "간호받았다",
+        "actor_queries": [
+          "간호한 사람은 ",
+          "아픈 동안 곁에서 돌본 사람은 "
+        ],
+        "patient_queries": [
+          "간호받은 사람은 ",
+          "아플 때 돌봄을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "diagnose",
+        "active_predicate": "진단했다",
+        "passive_predicate": "진단받았다",
+        "actor_queries": [
+          "진단한 사람은 ",
+          "증상의 원인을 판단한 사람은 "
+        ],
+        "patient_queries": [
+          "진단받은 사람은 ",
+          "증상을 판정받은 사람은 "
+        ]
+      },
+      {
+        "name": "authorize",
+        "active_predicate": "승인했다",
+        "passive_predicate": "승인받았다",
+        "actor_queries": [
+          "승인한 사람은 ",
+          "허락한 사람은 "
+        ],
+        "patient_queries": [
+          "승인받은 사람은 ",
+          "허락을 받은 사람은 "
+        ]
+      },
+      {
+        "name": "question",
+        "active_predicate": "질문했다",
+        "passive_predicate": "질문받았다",
+        "actor_queries": [
+          "질문한 사람은 ",
+          "답을 물어본 사람은 "
+        ],
+        "patient_queries": [
+          "질문받은 사람은 ",
+          "답을 요구받은 사람은 "
+        ]
+      },
+      {
+        "name": "welcome",
+        "active_predicate": "환영했다",
+        "passive_predicate": "환영받았다",
+        "actor_queries": [
+          "환영한 사람은 ",
+          "반갑게 맞은 사람은 "
+        ],
+        "patient_queries": [
+          "환영받은 사람은 ",
+          "맞이받은 사람은 "
+        ]
+      },
+      {
+        "name": "apologize",
+        "active_predicate": "사과했다",
+        "passive_predicate": "사과받았다",
+        "actor_queries": [
+          "사과한 사람은 ",
+          "미안함을 전한 사람은 "
+        ],
+        "patient_queries": [
+          "사과받은 사람은 ",
+          "미안하다는 말을 들은 사람은 "
+        ]
+      },
+      {
+        "name": "request",
+        "active_predicate": "부탁했다",
+        "passive_predicate": "부탁받았다",
+        "actor_queries": [
+          "부탁한 사람은 ",
+          "도움을 요청한 사람은 "
+        ],
+        "patient_queries": [
+          "부탁받은 사람은 ",
+          "도움을 요청받은 사람은 "
+        ]
+      },
+      {
+        "name": "propose",
+        "active_predicate": "제안했다",
+        "passive_predicate": "제안받았다",
+        "actor_queries": [
+          "제안한 사람은 ",
+          "새 방안을 내놓은 사람은 "
+        ],
+        "patient_queries": [
+          "제안받은 사람은 ",
+          "새 방안을 들은 사람은 "
+        ]
+      },
+      {
+        "name": "trust",
+        "active_predicate": "신뢰했다",
+        "passive_predicate": "신뢰받았다",
+        "actor_queries": [
+          "신뢰한 사람은 ",
+          "믿음을 보인 사람은 "
+        ],
+        "patient_queries": [
+          "신뢰받은 사람은 ",
+          "믿음을 얻은 사람은 "
+        ]
+      }
+    ]
+  },
+  "split_base_pairs": {
+    "train": 192,
+    "within_family": 192,
+    "family_holdout": 64
+  },
+  "unknown_characters": 0,
+  "sealed_static_unknown_characters": 0,
+  "address_audits": {
+    "train": {
+      "examples": 192,
+      "unique_addresses": 20,
+      "address_bytes": 340,
+      "collisions": 0,
+      "inverse_failures": 0,
+      "maximum_two_slot_bytes": 34
+    },
+    "within_family": {
+      "examples": 192,
+      "unique_addresses": 20,
+      "address_bytes": 340,
+      "collisions": 0,
+      "inverse_failures": 0,
+      "maximum_two_slot_bytes": 34
+    },
+    "family_holdout": {
+      "examples": 64,
+      "unique_addresses": 13,
+      "address_bytes": 221,
+      "collisions": 0,
+      "inverse_failures": 0,
+      "maximum_two_slot_bytes": 34
+    },
+    "sealed_static_locked": {
+      "examples": 96,
+      "unique_addresses": 16,
+      "address_bytes": 272,
+      "collisions": 0,
+      "inverse_failures": 0,
+      "maximum_two_slot_bytes": 34
+    }
+  },
+  "matched_controls": {
+    "family_bijection": {
+      "train": {
+        "praise": "appoint",
+        "help": "forgive",
+        "invite": "blame",
+        "rescue": "arrest",
+        "hire": "criticize",
+        "recommend": "introduce",
+        "protect": "notify",
+        "teach": "persuade",
+        "advise": "deceive",
+        "support": "attack",
+        "appoint": "track",
+        "forgive": "respect",
+        "blame": "encourage",
+        "arrest": "examine",
+        "criticize": "praise",
+        "introduce": "help",
+        "notify": "invite",
+        "persuade": "rescue",
+        "deceive": "hire",
+        "attack": "recommend",
+        "track": "protect",
+        "respect": "teach",
+        "encourage": "advise",
+        "examine": "support"
+      },
+      "within_family": {
+        "praise": "appoint",
+        "help": "forgive",
+        "invite": "blame",
+        "rescue": "arrest",
+        "hire": "criticize",
+        "recommend": "introduce",
+        "protect": "notify",
+        "teach": "persuade",
+        "advise": "deceive",
+        "support": "attack",
+        "appoint": "track",
+        "forgive": "respect",
+        "blame": "encourage",
+        "arrest": "examine",
+        "criticize": "praise",
+        "introduce": "help",
+        "notify": "invite",
+        "persuade": "rescue",
+        "deceive": "hire",
+        "attack": "recommend",
+        "track": "protect",
+        "respect": "teach",
+        "encourage": "advise",
+        "examine": "support"
+      },
+      "family_holdout": {
+        "evaluate": "guard",
+        "supervise": "evaluate",
+        "interview": "supervise",
+        "counsel": "interview",
+        "train": "counsel",
+        "treat": "train",
+        "guide": "treat",
+        "guard": "guide"
+      }
+    },
+    "majority": 0.5,
+    "event_only_conditional_bayes_ceiling": 0.5,
+    "query_only_conditional_bayes_ceiling": 0.5,
+    "paraphrase_character_overlap": {
+      "train": 0.546875,
+      "within_family": 0.546875,
+      "family_holdout": 0.5
+    },
+    "family_stratified_label_permutation_p95": {
+      "F64_smooth_tanh_dual_key": 0.5,
+      "B64_bitslice_hardsign_dual_key": 0.5640624999999999
+    }
+  },
+  "diagnostic_family_basis_float_oracle": null,
+  "results": {
+    "F64_smooth_tanh_dual_key": {
+      "arm": "F64_smooth_tanh_dual_key",
+      "training": [
+        {
+          "seed": 1053111,
+          "initial_full_train": {
+            "aligned": {
+              "loss": 4.037990093231201,
+              "gradient_l2_norm": 7.003543282660772,
+              "nce": 3.55993914604187,
+              "bce": 0.6936830282211304,
+              "rank": 0.25128456950187683,
+              "balance": 0.5567176938056946,
+              "positive_score": 0.0362536758184433,
+              "negative_score": 0.03753824904561043,
+              "threshold": 0.0
+            },
+            "family_bijection": {
+              "loss": 4.040858745574951,
+              "gradient_l2_norm": 7.124593266088297,
+              "nce": 3.563159465789795,
+              "bce": 0.6935426592826843,
+              "rank": 0.25072184205055237,
+              "balance": 0.5567176938056946,
+              "positive_score": 0.036203350871801376,
+              "negative_score": 0.036925189197063446,
+              "threshold": 0.0
+            },
+            "absolute_loss_gap": 0.00286865234375,
+            "gradient_norm_ratio": 0.9830095587345736
+          },
+          "aligned": {
+            "history": [
+              {
+                "step": 1,
+                "total_loss": 4.121922016143799,
+                "nce": 3.642651081085205,
+                "bce": 0.6942087411880493,
+                "rank": 0.2533871531486511,
+                "balance": 0.5473284721374512,
+                "positive_score": 0.03507261350750923,
+                "negative_score": 0.03845977783203125,
+                "threshold": 0.002999930875375867,
+                "batch_balanced_accuracy": 0.4921875,
+                "gradient_before_clip": 10.546156883239746,
+                "query_style": 1
+              },
+              {
+                "step": 3,
+                "total_loss": 4.211267948150635,
+                "nce": 3.7218198776245117,
+                "bce": 0.6993913650512695,
+                "rank": 0.2509065270423889,
+                "balance": 1.4298734664916992,
+                "positive_score": -0.21575403213500977,
+                "negative_score": -0.21484749019145966,
+                "threshold": -0.00034802965819835663,
+                "batch_balanced_accuracy": 0.5,
+                "gradient_before_clip": 12.042181015014648,
+                "query_style": 0
+              }
+            ],
+            "steps": 3,
+            "elapsed_seconds": 0.07910410000476986,
+            "final_step_only": true,
+            "best_checkpoint_selection": false,
+            "threshold_sweep": false
+          },
+          "family_bijection": {
+            "history": [
+              {
+                "step": 1,
+                "total_loss": 4.149110317230225,
+                "nce": 3.6712470054626465,
+                "bce": 0.6936483383178711,
+                "rank": 0.25113192200660706,
+                "balance": 0.5473284721374512,
+                "positive_score": 0.03687414526939392,
+                "negative_score": 0.03800605982542038,
+                "threshold": 0.002999931341037154,
+                "batch_balanced_accuracy": 0.5,
+                "gradient_before_clip": 10.598371505737305,
+                "query_style": 1
+              },
+              {
+                "step": 3,
+                "total_loss": 4.585234642028809,
+                "nce": 4.095653533935547,
+                "bce": 0.7011993527412415,
+                "rank": 0.24962741136550903,
+                "balance": 1.4167983531951904,
+                "positive_score": -0.2518329322338104,
+                "negative_score": -0.2522055208683014,
+                "threshold": -0.000667629879899323,
+                "batch_balanced_accuracy": 0.5,
+                "gradient_before_clip": 16.598670959472656,
+                "query_style": 0
+              }
+            ],
+            "steps": 3,
+            "elapsed_seconds": 0.013596799981314689,
+            "final_step_only": true,
+            "best_checkpoint_selection": false,
+            "threshold_sweep": false
+          },
+          "identical_initialization_seed": true,
+          "identical_schedule": true
+        }
+      ],
+      "seed_metrics": {
+        "train": {
+          "aligned": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.0,
+                "0": 1.0
+              },
+              "threshold": -0.00034802965819835663,
+              "positive_score_mean": -0.20030897855758667,
+              "negative_score_mean": -0.20087547600269318,
+              "score_gap": 0.0005664974451065063,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.19152985513210297,
+                  "negative_score_mean": -0.19184334576129913
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.20908808708190918,
+                  "negative_score_mean": -0.20990760624408722
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.0,
+              "negative_action_rate": 0.0
+            }
+          ],
+          "family_bijection": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.0,
+                "0": 1.0
+              },
+              "threshold": -0.000667629879899323,
+              "positive_score_mean": -0.22732298076152802,
+              "negative_score_mean": -0.2279239445924759,
+              "score_gap": 0.000600963830947876,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.22520820796489716,
+                  "negative_score_mean": -0.22546379268169403
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.22943775355815887,
+                  "negative_score_mean": -0.23038412630558014
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.0,
+              "negative_action_rate": 0.0
+            }
+          ]
+        },
+        "within_family": {
+          "aligned": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.0,
+                "0": 1.0
+              },
+              "threshold": -0.00034802965819835663,
+              "positive_score_mean": -0.20058023929595947,
+              "negative_score_mean": -0.20086003839969635,
+              "score_gap": 0.00027979910373687744,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.19175678491592407,
+                  "negative_score_mean": -0.19194252789020538
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.20940370857715607,
+                  "negative_score_mean": -0.20977754890918732
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.0,
+              "negative_action_rate": 0.0
+            }
+          ],
+          "family_bijection": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.0,
+                "0": 1.0
+              },
+              "threshold": -0.000667629879899323,
+              "positive_score_mean": -0.22849242389202118,
+              "negative_score_mean": -0.22886918485164642,
+              "score_gap": 0.00037676095962524414,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.22662436962127686,
+                  "negative_score_mean": -0.2269870787858963
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": -0.2303604632616043,
+                  "negative_score_mean": -0.23075123131275177
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.0,
+              "negative_action_rate": 0.0
+            }
+          ]
+        },
+        "family_holdout": {
+          "aligned": [
+            {
+              "base_pairs": 64,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.0,
+                "0": 1.0
+              },
+              "threshold": -0.00034802965819835663,
+              "positive_score_mean": -0.20066243410110474,
+              "negative_score_mean": -0.20080623030662537,
+              "score_gap": 0.00014379620552062988,
+              "family_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": -0.18907809257507324,
+                  "negative_score_mean": -0.18919235467910767
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": -0.21224674582481384,
+                  "negative_score_mean": -0.21242007613182068
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "counsel": 0.5,
+                  "evaluate": 0.5,
+                  "guard": 0.5,
+                  "guide": 0.5,
+                  "interview": 0.5,
+                  "supervise": 0.5,
+                  "train": 0.5,
+                  "treat": 0.5
+                },
+                "paraphrase": {
+                  "counsel": 0.5,
+                  "evaluate": 0.5,
+                  "guard": 0.5,
+                  "guide": 0.5,
+                  "interview": 0.5,
+                  "supervise": 0.5,
+                  "train": 0.5,
+                  "treat": 0.5
+                }
+              },
+              "positive_action_rate": 0.0,
+              "negative_action_rate": 0.0
+            }
+          ],
+          "family_bijection": [
+            {
+              "base_pairs": 64,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.0,
+                "0": 1.0
+              },
+              "threshold": -0.000667629879899323,
+              "positive_score_mean": -0.22811931371688843,
+              "negative_score_mean": -0.22859826683998108,
+              "score_gap": 0.00047895312309265137,
+              "family_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": -0.2269790768623352,
+                  "negative_score_mean": -0.22728149592876434
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.0,
+                    "0": 1.0
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": -0.22925958037376404,
+                  "negative_score_mean": -0.229915052652359
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "counsel": 0.5,
+                  "evaluate": 0.5,
+                  "guard": 0.5,
+                  "guide": 0.5,
+                  "interview": 0.5,
+                  "supervise": 0.5,
+                  "train": 0.5,
+                  "treat": 0.5
+                },
+                "paraphrase": {
+                  "counsel": 0.5,
+                  "evaluate": 0.5,
+                  "guard": 0.5,
+                  "guide": 0.5,
+                  "interview": 0.5,
+                  "supervise": 0.5,
+                  "train": 0.5,
+                  "treat": 0.5
+                }
+              },
+              "positive_action_rate": 0.0,
+              "negative_action_rate": 0.0
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "train": {
+          "balanced_accuracy_mean": 0.5,
+          "balanced_accuracy_std": 0.0,
+          "seed_balanced_accuracy": [
+            0.5
+          ],
+          "control_accuracy_mean": 0.5,
+          "control_accuracy_p95": 0.5,
+          "control_seed_balanced_accuracy": [
+            0.5
+          ],
+          "aligned_minus_control_p95": 0.0,
+          "family_bootstrap": {
+            "families": 24,
+            "mean": 0.5,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "samples": 100
+          },
+          "family_control_gap_bootstrap": {
+            "families": 24,
+            "mean": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "samples": 100
+          },
+          "family_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.5,
+            "arrest": 0.5,
+            "attack": 0.5,
+            "blame": 0.5,
+            "criticize": 0.5,
+            "deceive": 0.5,
+            "encourage": 0.5,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.5,
+            "hire": 0.5,
+            "introduce": 0.5,
+            "invite": 0.5,
+            "notify": 0.5,
+            "persuade": 0.5,
+            "praise": 0.5,
+            "protect": 0.5,
+            "recommend": 0.5,
+            "rescue": 0.5,
+            "respect": 0.5,
+            "support": 0.5,
+            "teach": 0.5,
+            "track": 0.5
+          },
+          "family_control_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.5,
+            "arrest": 0.5,
+            "attack": 0.5,
+            "blame": 0.5,
+            "criticize": 0.5,
+            "deceive": 0.5,
+            "encourage": 0.5,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.5,
+            "hire": 0.5,
+            "introduce": 0.5,
+            "invite": 0.5,
+            "notify": 0.5,
+            "persuade": 0.5,
+            "praise": 0.5,
+            "protect": 0.5,
+            "recommend": 0.5,
+            "rescue": 0.5,
+            "respect": 0.5,
+            "support": 0.5,
+            "teach": 0.5,
+            "track": 0.5
+          },
+          "styles": {
+            "lexical": {
+              "balanced_accuracy_mean": 0.5,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.5,
+                "ci95_low": 0.5,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            },
+            "paraphrase": {
+              "balanced_accuracy_mean": 0.5,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.5,
+                "ci95_low": 0.5,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            }
+          }
+        },
+        "within_family": {
+          "balanced_accuracy_mean": 0.5,
+          "balanced_accuracy_std": 0.0,
+          "seed_balanced_accuracy": [
+            0.5
+          ],
+          "control_accuracy_mean": 0.5,
+          "control_accuracy_p95": 0.5,
+          "control_seed_balanced_accuracy": [
+            0.5
+          ],
+          "aligned_minus_control_p95": 0.0,
+          "family_bootstrap": {
+            "families": 24,
+            "mean": 0.5,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "samples": 100
+          },
+          "family_control_gap_bootstrap": {
+            "families": 24,
+            "mean": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "samples": 100
+          },
+          "family_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.5,
+            "arrest": 0.5,
+            "attack": 0.5,
+            "blame": 0.5,
+            "criticize": 0.5,
+            "deceive": 0.5,
+            "encourage": 0.5,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.5,
+            "hire": 0.5,
+            "introduce": 0.5,
+            "invite": 0.5,
+            "notify": 0.5,
+            "persuade": 0.5,
+            "praise": 0.5,
+            "protect": 0.5,
+            "recommend": 0.5,
+            "rescue": 0.5,
+            "respect": 0.5,
+            "support": 0.5,
+            "teach": 0.5,
+            "track": 0.5
+          },
+          "family_control_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.5,
+            "arrest": 0.5,
+            "attack": 0.5,
+            "blame": 0.5,
+            "criticize": 0.5,
+            "deceive": 0.5,
+            "encourage": 0.5,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.5,
+            "hire": 0.5,
+            "introduce": 0.5,
+            "invite": 0.5,
+            "notify": 0.5,
+            "persuade": 0.5,
+            "praise": 0.5,
+            "protect": 0.5,
+            "recommend": 0.5,
+            "rescue": 0.5,
+            "respect": 0.5,
+            "support": 0.5,
+            "teach": 0.5,
+            "track": 0.5
+          },
+          "styles": {
+            "lexical": {
+              "balanced_accuracy_mean": 0.5,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.5,
+                "ci95_low": 0.5,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            },
+            "paraphrase": {
+              "balanced_accuracy_mean": 0.5,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.5,
+                "ci95_low": 0.5,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            }
+          }
+        },
+        "family_holdout": {
+          "balanced_accuracy_mean": 0.5,
+          "balanced_accuracy_std": 0.0,
+          "seed_balanced_accuracy": [
+            0.5
+          ],
+          "control_accuracy_mean": 0.5,
+          "control_accuracy_p95": 0.5,
+          "control_seed_balanced_accuracy": [
+            0.5
+          ],
+          "aligned_minus_control_p95": 0.0,
+          "family_bootstrap": {
+            "families": 8,
+            "mean": 0.5,
+            "ci95_low": 0.5,
+            "ci95_high": 0.5,
+            "samples": 100
+          },
+          "family_control_gap_bootstrap": {
+            "families": 8,
+            "mean": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "samples": 100
+          },
+          "family_accuracy": {
+            "counsel": 0.5,
+            "evaluate": 0.5,
+            "guard": 0.5,
+            "guide": 0.5,
+            "interview": 0.5,
+            "supervise": 0.5,
+            "train": 0.5,
+            "treat": 0.5
+          },
+          "family_control_accuracy": {
+            "counsel": 0.5,
+            "evaluate": 0.5,
+            "guard": 0.5,
+            "guide": 0.5,
+            "interview": 0.5,
+            "supervise": 0.5,
+            "train": 0.5,
+            "treat": 0.5
+          },
+          "styles": {
+            "lexical": {
+              "balanced_accuracy_mean": 0.5,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 8,
+                "mean": 0.5,
+                "ci95_low": 0.5,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 8,
+                "mean": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "family_control_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              }
+            },
+            "paraphrase": {
+              "balanced_accuracy_mean": 0.5,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 8,
+                "mean": 0.5,
+                "ci95_low": 0.5,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 8,
+                "mean": 0.0,
+                "ci95_low": 0.0,
+                "ci95_high": 0.0,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "family_control_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "family_stratified_label_permutation_p95": 0.5
+            }
+          }
+        }
+      },
+      "packed_parity": []
+    },
+    "B64_bitslice_hardsign_dual_key": {
+      "arm": "B64_bitslice_hardsign_dual_key",
+      "training": [
+        {
+          "seed": 1053111,
+          "initial_full_train": {
+            "aligned": {
+              "loss": 8.420157432556152,
+              "gradient_l2_norm": 1.0835284135155758,
+              "nce": 7.936081886291504,
+              "bce": 0.6930121183395386,
+              "rank": 0.244140625,
+              "balance": 1.5499267578125,
+              "positive_score": -0.0592447929084301,
+              "negative_score": -0.0651041716337204,
+              "threshold": 0.0
+            },
+            "family_bijection": {
+              "loss": 8.506587028503418,
+              "gradient_l2_norm": 1.0533229987444177,
+              "nce": 8.019414901733398,
+              "bce": 0.6943222880363464,
+              "rank": 0.2490234375,
+              "balance": 1.5499267578125,
+              "positive_score": -0.060546875,
+              "negative_score": -0.0615234375,
+              "threshold": 0.0
+            },
+            "absolute_loss_gap": 0.08642959594726562,
+            "gradient_norm_ratio": 1.0286763080338734
+          },
+          "aligned": {
+            "history": [
+              {
+                "step": 1,
+                "total_loss": 7.85555362701416,
+                "nce": 7.366848945617676,
+                "bce": 0.6949751377105713,
+                "rank": 0.25146484375,
+                "balance": 1.5485026836395264,
+                "positive_score": -0.068359375,
+                "negative_score": -0.06689453125,
+                "threshold": 0.0,
+                "batch_balanced_accuracy": 0.53125,
+                "gradient_before_clip": 1.297298789024353,
+                "query_style": 1
+              },
+              {
+                "step": 3,
+                "total_loss": 9.872932434082031,
+                "nce": 9.383674621582031,
+                "bce": 0.6953120231628418,
+                "rank": 0.2529296875,
+                "balance": 1.513671875,
+                "positive_score": -0.05224609375,
+                "negative_score": -0.04931640625,
+                "threshold": -0.0,
+                "batch_balanced_accuracy": 0.515625,
+                "gradient_before_clip": 2.131216287612915,
+                "query_style": 0
+              }
+            ],
+            "steps": 3,
+            "elapsed_seconds": 0.03221770003437996,
+            "final_step_only": true,
+            "best_checkpoint_selection": false,
+            "threshold_sweep": false
+          },
+          "family_bijection": {
+            "history": [
+              {
+                "step": 1,
+                "total_loss": 8.03123950958252,
+                "nce": 7.533514976501465,
+                "bce": 0.6988532543182373,
+                "rank": 0.265625,
+                "balance": 1.5485026836395264,
+                "positive_score": -0.0869140625,
+                "negative_score": -0.0712890625,
+                "threshold": 0.0,
+                "batch_balanced_accuracy": 0.5078125,
+                "gradient_before_clip": 1.293961763381958,
+                "query_style": 1
+              },
+              {
+                "step": 3,
+                "total_loss": 11.062244415283203,
+                "nce": 10.560678482055664,
+                "bce": 0.7007633447647095,
+                "rank": 0.271484375,
+                "balance": 1.5441622734069824,
+                "positive_score": -0.10888671875,
+                "negative_score": -0.08740234375,
+                "threshold": -0.0,
+                "batch_balanced_accuracy": 0.4921875,
+                "gradient_before_clip": 2.0305981636047363,
+                "query_style": 0
+              }
+            ],
+            "steps": 3,
+            "elapsed_seconds": 0.03308429999742657,
+            "final_step_only": true,
+            "best_checkpoint_selection": false,
+            "threshold_sweep": false
+          },
+          "identical_initialization_seed": true,
+          "identical_schedule": true
+        }
+      ],
+      "seed_metrics": {
+        "train": {
+          "aligned": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.4973958333333333,
+              "class_accuracy": {
+                "1": 0.875,
+                "0": 0.11979166666666667
+              },
+              "threshold": -0.0,
+              "positive_score_mean": 0.0729166641831398,
+              "negative_score_mean": 0.0693359375,
+              "score_gap": 0.003580726683139801,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5625,
+                "arrest": 0.5625,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5625,
+                "encourage": 0.625,
+                "examine": 0.5,
+                "forgive": 0.5625,
+                "help": 0.3125,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5625,
+                "notify": 0.4375,
+                "persuade": 0.5,
+                "praise": 0.25,
+                "protect": 0.5,
+                "recommend": 0.625,
+                "rescue": 0.375,
+                "respect": 0.5625,
+                "support": 0.5,
+                "teach": 0.4375,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.4895833333333333,
+                  "class_accuracy": {
+                    "1": 0.9166666666666666,
+                    "0": 0.0625
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.0891927108168602,
+                  "negative_score_mean": 0.0885416641831398
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5052083333333334,
+                  "class_accuracy": {
+                    "1": 0.8333333333333334,
+                    "0": 0.17708333333333334
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.056640625,
+                  "negative_score_mean": 0.0501302070915699
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.5,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.625,
+                  "criticize": 0.5,
+                  "deceive": 0.375,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.125,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.25,
+                  "protect": 0.5,
+                  "recommend": 0.75,
+                  "rescue": 0.5,
+                  "respect": 0.625,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.5,
+                  "appoint": 0.625,
+                  "arrest": 0.625,
+                  "attack": 0.5,
+                  "blame": 0.375,
+                  "criticize": 0.5,
+                  "deceive": 0.75,
+                  "encourage": 0.75,
+                  "examine": 0.5,
+                  "forgive": 0.625,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.625,
+                  "notify": 0.375,
+                  "persuade": 0.5,
+                  "praise": 0.25,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.25,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.375,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.875,
+              "negative_action_rate": 0.8802083333333334,
+              "positive_mean_xnor_matches": 34.33333206176758,
+              "negative_mean_xnor_matches": 34.21875,
+              "mean_xnor_match_gap_bits": 0.11458206176757812,
+              "positive_negative_mean_raw_score_gap": 0.22916650772094727
+            }
+          ],
+          "family_bijection": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.5,
+              "class_accuracy": {
+                "1": 0.734375,
+                "0": 0.265625
+              },
+              "threshold": -0.0,
+              "positive_score_mean": 0.0384114570915699,
+              "negative_score_mean": 0.037109375,
+              "score_gap": 0.0013020820915699005,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.4375,
+                "blame": 0.125,
+                "criticize": 0.5625,
+                "deceive": 0.5,
+                "encourage": 0.625,
+                "examine": 0.3125,
+                "forgive": 0.5625,
+                "help": 0.4375,
+                "hire": 0.4375,
+                "introduce": 0.5,
+                "invite": 0.75,
+                "notify": 0.625,
+                "persuade": 0.4375,
+                "praise": 0.6875,
+                "protect": 0.5,
+                "recommend": 0.5625,
+                "rescue": 0.4375,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.5052083333333334,
+                  "class_accuracy": {
+                    "1": 0.7395833333333334,
+                    "0": 0.2708333333333333
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.0426432304084301,
+                  "negative_score_mean": 0.0361328125
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.49479166666666663,
+                  "class_accuracy": {
+                    "1": 0.7291666666666666,
+                    "0": 0.2604166666666667
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.0341796875,
+                  "negative_score_mean": 0.0380859375
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.875,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.0,
+                  "criticize": 0.625,
+                  "deceive": 0.5,
+                  "encourage": 0.625,
+                  "examine": 0.25,
+                  "forgive": 0.625,
+                  "help": 0.25,
+                  "hire": 0.25,
+                  "introduce": 0.5,
+                  "invite": 0.875,
+                  "notify": 0.625,
+                  "persuade": 0.375,
+                  "praise": 0.875,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.375,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.125,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.375,
+                  "blame": 0.25,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.625,
+                  "examine": 0.375,
+                  "forgive": 0.5,
+                  "help": 0.625,
+                  "hire": 0.625,
+                  "introduce": 0.5,
+                  "invite": 0.625,
+                  "notify": 0.625,
+                  "persuade": 0.5,
+                  "praise": 0.5,
+                  "protect": 0.5,
+                  "recommend": 0.625,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.734375,
+              "negative_action_rate": 0.734375,
+              "positive_mean_xnor_matches": 33.22916793823242,
+              "negative_mean_xnor_matches": 33.1875,
+              "mean_xnor_match_gap_bits": 0.041667938232421875,
+              "positive_negative_mean_raw_score_gap": 0.08333325386047363
+            }
+          ]
+        },
+        "within_family": {
+          "aligned": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.5052083333333334,
+              "class_accuracy": {
+                "1": 0.90625,
+                "0": 0.10416666666666667
+              },
+              "threshold": -0.0,
+              "positive_score_mean": 0.0885416641831398,
+              "negative_score_mean": 0.0875651016831398,
+              "score_gap": 0.0009765625,
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.625,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.375,
+                "criticize": 0.5,
+                "deceive": 0.5625,
+                "encourage": 0.6875,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.3125,
+                "hire": 0.5,
+                "introduce": 0.5625,
+                "invite": 0.4375,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.3125,
+                "protect": 0.5625,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5625,
+                "support": 0.5625,
+                "teach": 0.5625,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.46875,
+                  "class_accuracy": {
+                    "1": 0.9166666666666666,
+                    "0": 0.020833333333333332
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.1009114608168602,
+                  "negative_score_mean": 0.1067708358168602
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5416666666666667,
+                  "class_accuracy": {
+                    "1": 0.8958333333333334,
+                    "0": 0.1875
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.076171875,
+                  "negative_score_mean": 0.068359375
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.375,
+                  "appoint": 0.5,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.5,
+                  "criticize": 0.5,
+                  "deceive": 0.5,
+                  "encourage": 0.5,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.125,
+                  "hire": 0.5,
+                  "introduce": 0.5,
+                  "invite": 0.375,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.375,
+                  "protect": 0.5,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.625,
+                  "appoint": 0.75,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.25,
+                  "criticize": 0.5,
+                  "deceive": 0.625,
+                  "encourage": 0.875,
+                  "examine": 0.5,
+                  "forgive": 0.5,
+                  "help": 0.5,
+                  "hire": 0.5,
+                  "introduce": 0.625,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.5,
+                  "praise": 0.25,
+                  "protect": 0.625,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.625,
+                  "support": 0.625,
+                  "teach": 0.625,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.90625,
+              "negative_action_rate": 0.8958333333333334,
+              "positive_mean_xnor_matches": 34.83333206176758,
+              "negative_mean_xnor_matches": 34.80208206176758,
+              "mean_xnor_match_gap_bits": 0.03125,
+              "positive_negative_mean_raw_score_gap": 0.0625
+            }
+          ],
+          "family_bijection": [
+            {
+              "base_pairs": 192,
+              "balanced_accuracy": 0.4921875,
+              "class_accuracy": {
+                "1": 0.78125,
+                "0": 0.203125
+              },
+              "threshold": -0.0,
+              "positive_score_mean": 0.0654296875,
+              "negative_score_mean": 0.0611979179084301,
+              "score_gap": 0.0042317695915699005,
+              "family_accuracy": {
+                "advise": 0.4375,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5625,
+                "blame": 0.125,
+                "criticize": 0.625,
+                "deceive": 0.625,
+                "encourage": 0.625,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.4375,
+                "hire": 0.375,
+                "introduce": 0.6875,
+                "invite": 0.5,
+                "notify": 0.5625,
+                "persuade": 0.3125,
+                "praise": 0.625,
+                "protect": 0.25,
+                "recommend": 0.5625,
+                "rescue": 0.5,
+                "respect": 0.4375,
+                "support": 0.5625,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.484375,
+                  "class_accuracy": {
+                    "1": 0.78125,
+                    "0": 0.1875
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.0660807266831398,
+                  "negative_score_mean": 0.0647786483168602
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.5,
+                  "class_accuracy": {
+                    "1": 0.78125,
+                    "0": 0.21875
+                  },
+                  "pairs": 96,
+                  "positive_score_mean": 0.0647786483168602,
+                  "negative_score_mean": 0.0576171875
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "advise": 0.5,
+                  "appoint": 0.625,
+                  "arrest": 0.5,
+                  "attack": 0.625,
+                  "blame": 0.0,
+                  "criticize": 0.625,
+                  "deceive": 0.625,
+                  "encourage": 0.625,
+                  "examine": 0.5,
+                  "forgive": 0.625,
+                  "help": 0.25,
+                  "hire": 0.375,
+                  "introduce": 0.75,
+                  "invite": 0.5,
+                  "notify": 0.5,
+                  "persuade": 0.125,
+                  "praise": 0.625,
+                  "protect": 0.25,
+                  "recommend": 0.5,
+                  "rescue": 0.5,
+                  "respect": 0.5,
+                  "support": 0.5,
+                  "teach": 0.5,
+                  "track": 0.5
+                },
+                "paraphrase": {
+                  "advise": 0.375,
+                  "appoint": 0.375,
+                  "arrest": 0.5,
+                  "attack": 0.5,
+                  "blame": 0.25,
+                  "criticize": 0.625,
+                  "deceive": 0.625,
+                  "encourage": 0.625,
+                  "examine": 0.5,
+                  "forgive": 0.375,
+                  "help": 0.625,
+                  "hire": 0.375,
+                  "introduce": 0.625,
+                  "invite": 0.5,
+                  "notify": 0.625,
+                  "persuade": 0.5,
+                  "praise": 0.625,
+                  "protect": 0.25,
+                  "recommend": 0.625,
+                  "rescue": 0.5,
+                  "respect": 0.375,
+                  "support": 0.625,
+                  "teach": 0.5,
+                  "track": 0.5
+                }
+              },
+              "positive_action_rate": 0.78125,
+              "negative_action_rate": 0.796875,
+              "positive_mean_xnor_matches": 34.09375,
+              "negative_mean_xnor_matches": 33.95833206176758,
+              "mean_xnor_match_gap_bits": 0.13541793823242188,
+              "positive_negative_mean_raw_score_gap": 0.27083325386047363
+            }
+          ]
+        },
+        "family_holdout": {
+          "aligned": [
+            {
+              "base_pairs": 64,
+              "balanced_accuracy": 0.4921875,
+              "class_accuracy": {
+                "1": 0.890625,
+                "0": 0.09375
+              },
+              "threshold": -0.0,
+              "positive_score_mean": 0.0830078125,
+              "negative_score_mean": 0.0830078125,
+              "score_gap": 0.0,
+              "family_accuracy": {
+                "counsel": 0.5625,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.4375,
+                "supervise": 0.5625,
+                "train": 0.5,
+                "treat": 0.375
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.515625,
+                  "class_accuracy": {
+                    "1": 0.96875,
+                    "0": 0.0625
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": 0.1103515625,
+                  "negative_score_mean": 0.1103515625
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.46875,
+                  "class_accuracy": {
+                    "1": 0.8125,
+                    "0": 0.125
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": 0.0556640625,
+                  "negative_score_mean": 0.0556640625
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "counsel": 0.625,
+                  "evaluate": 0.5,
+                  "guard": 0.375,
+                  "guide": 0.5,
+                  "interview": 0.5,
+                  "supervise": 0.625,
+                  "train": 0.5,
+                  "treat": 0.5
+                },
+                "paraphrase": {
+                  "counsel": 0.5,
+                  "evaluate": 0.5,
+                  "guard": 0.625,
+                  "guide": 0.5,
+                  "interview": 0.375,
+                  "supervise": 0.5,
+                  "train": 0.5,
+                  "treat": 0.25
+                }
+              },
+              "positive_action_rate": 0.890625,
+              "negative_action_rate": 0.90625,
+              "positive_mean_xnor_matches": 34.65625,
+              "negative_mean_xnor_matches": 34.65625,
+              "mean_xnor_match_gap_bits": 0.0,
+              "positive_negative_mean_raw_score_gap": 0.0
+            }
+          ],
+          "family_bijection": [
+            {
+              "base_pairs": 64,
+              "balanced_accuracy": 0.5078125,
+              "class_accuracy": {
+                "1": 0.796875,
+                "0": 0.21875
+              },
+              "threshold": -0.0,
+              "positive_score_mean": 0.037109375,
+              "negative_score_mean": 0.0478515625,
+              "score_gap": -0.0107421875,
+              "family_accuracy": {
+                "counsel": 0.3125,
+                "evaluate": 0.5,
+                "guard": 0.5625,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.6875,
+                "train": 0.625,
+                "treat": 0.375
+              },
+              "style_accuracy": {
+                "lexical": {
+                  "balanced_accuracy": 0.546875,
+                  "class_accuracy": {
+                    "1": 0.90625,
+                    "0": 0.1875
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": 0.0419921875,
+                  "negative_score_mean": 0.0595703125
+                },
+                "paraphrase": {
+                  "balanced_accuracy": 0.46875,
+                  "class_accuracy": {
+                    "1": 0.6875,
+                    "0": 0.25
+                  },
+                  "pairs": 32,
+                  "positive_score_mean": 0.0322265625,
+                  "negative_score_mean": 0.0361328125
+                }
+              },
+              "family_style_accuracy": {
+                "lexical": {
+                  "counsel": 0.5,
+                  "evaluate": 0.5,
+                  "guard": 0.5,
+                  "guide": 0.5,
+                  "interview": 0.625,
+                  "supervise": 0.875,
+                  "train": 0.625,
+                  "treat": 0.25
+                },
+                "paraphrase": {
+                  "counsel": 0.125,
+                  "evaluate": 0.5,
+                  "guard": 0.625,
+                  "guide": 0.5,
+                  "interview": 0.375,
+                  "supervise": 0.5,
+                  "train": 0.625,
+                  "treat": 0.5
+                }
+              },
+              "positive_action_rate": 0.796875,
+              "negative_action_rate": 0.78125,
+              "positive_mean_xnor_matches": 33.1875,
+              "negative_mean_xnor_matches": 33.53125,
+              "mean_xnor_match_gap_bits": -0.34375,
+              "positive_negative_mean_raw_score_gap": -0.6875
+            }
+          ]
+        }
+      },
+      "aggregate": {
+        "train": {
+          "balanced_accuracy_mean": 0.4973958333333333,
+          "balanced_accuracy_std": 0.0,
+          "seed_balanced_accuracy": [
+            0.4973958333333333
+          ],
+          "control_accuracy_mean": 0.5,
+          "control_accuracy_p95": 0.5,
+          "control_seed_balanced_accuracy": [
+            0.5
+          ],
+          "aligned_minus_control_p95": -0.002604166666666685,
+          "family_bootstrap": {
+            "families": 24,
+            "mean": 0.4973958333333333,
+            "ci95_low": 0.45957031249999997,
+            "ci95_high": 0.5274088541666666,
+            "samples": 100
+          },
+          "family_control_gap_bootstrap": {
+            "families": 24,
+            "mean": -0.0026041666666666665,
+            "ci95_low": -0.056315104166666664,
+            "ci95_high": 0.052083333333333336,
+            "samples": 100
+          },
+          "family_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.5625,
+            "arrest": 0.5625,
+            "attack": 0.5,
+            "blame": 0.5,
+            "criticize": 0.5,
+            "deceive": 0.5625,
+            "encourage": 0.625,
+            "examine": 0.5,
+            "forgive": 0.5625,
+            "help": 0.3125,
+            "hire": 0.5,
+            "introduce": 0.5,
+            "invite": 0.5625,
+            "notify": 0.4375,
+            "persuade": 0.5,
+            "praise": 0.25,
+            "protect": 0.5,
+            "recommend": 0.625,
+            "rescue": 0.375,
+            "respect": 0.5625,
+            "support": 0.5,
+            "teach": 0.4375,
+            "track": 0.5
+          },
+          "family_control_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.5,
+            "arrest": 0.5,
+            "attack": 0.4375,
+            "blame": 0.125,
+            "criticize": 0.5625,
+            "deceive": 0.5,
+            "encourage": 0.625,
+            "examine": 0.3125,
+            "forgive": 0.5625,
+            "help": 0.4375,
+            "hire": 0.4375,
+            "introduce": 0.5,
+            "invite": 0.75,
+            "notify": 0.625,
+            "persuade": 0.4375,
+            "praise": 0.6875,
+            "protect": 0.5,
+            "recommend": 0.5625,
+            "rescue": 0.4375,
+            "respect": 0.5,
+            "support": 0.5,
+            "teach": 0.5,
+            "track": 0.5
+          },
+          "styles": {
+            "lexical": {
+              "balanced_accuracy_mean": 0.4895833333333333,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.4895833333333333
+              ],
+              "control_accuracy_mean": 0.5052083333333334,
+              "control_accuracy_p95": 0.5052083333333334,
+              "control_seed_balanced_accuracy": [
+                0.5052083333333334
+              ],
+              "aligned_minus_control_p95": -0.015625000000000056,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.4895833333333333,
+                "ci95_low": 0.4270833333333333,
+                "ci95_high": 0.53125,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": -0.015625,
+                "ci95_low": -0.112109375,
+                "ci95_high": 0.09921874999999991,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.625,
+                "criticize": 0.5,
+                "deceive": 0.375,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.125,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.25,
+                "protect": 0.5,
+                "recommend": 0.75,
+                "rescue": 0.5,
+                "respect": 0.625,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.875,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.0,
+                "criticize": 0.625,
+                "deceive": 0.5,
+                "encourage": 0.625,
+                "examine": 0.25,
+                "forgive": 0.625,
+                "help": 0.25,
+                "hire": 0.25,
+                "introduce": 0.5,
+                "invite": 0.875,
+                "notify": 0.625,
+                "persuade": 0.375,
+                "praise": 0.875,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.375,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            },
+            "paraphrase": {
+              "balanced_accuracy_mean": 0.5052083333333334,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5052083333333334
+              ],
+              "control_accuracy_mean": 0.49479166666666663,
+              "control_accuracy_p95": 0.49479166666666663,
+              "control_seed_balanced_accuracy": [
+                0.49479166666666663
+              ],
+              "aligned_minus_control_p95": 0.01041666666666674,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.5052083333333334,
+                "ci95_low": 0.4608072916666667,
+                "ci95_high": 0.5654947916666665,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": 0.010416666666666666,
+                "ci95_low": -0.036458333333333336,
+                "ci95_high": 0.07317708333333324,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.625,
+                "arrest": 0.625,
+                "attack": 0.5,
+                "blame": 0.375,
+                "criticize": 0.5,
+                "deceive": 0.75,
+                "encourage": 0.75,
+                "examine": 0.5,
+                "forgive": 0.625,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.625,
+                "notify": 0.375,
+                "persuade": 0.5,
+                "praise": 0.25,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.25,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.375,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.125,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.375,
+                "blame": 0.25,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.625,
+                "examine": 0.375,
+                "forgive": 0.5,
+                "help": 0.625,
+                "hire": 0.625,
+                "introduce": 0.5,
+                "invite": 0.625,
+                "notify": 0.625,
+                "persuade": 0.5,
+                "praise": 0.5,
+                "protect": 0.5,
+                "recommend": 0.625,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            }
+          },
+          "mean_xnor_match_gap_bits": 0.11458206176757812,
+          "positive_negative_mean_raw_score_gap": 0.22916650772094727
+        },
+        "within_family": {
+          "balanced_accuracy_mean": 0.5052083333333334,
+          "balanced_accuracy_std": 0.0,
+          "seed_balanced_accuracy": [
+            0.5052083333333334
+          ],
+          "control_accuracy_mean": 0.4921875,
+          "control_accuracy_p95": 0.4921875,
+          "control_seed_balanced_accuracy": [
+            0.4921875
+          ],
+          "aligned_minus_control_p95": 0.01302083333333337,
+          "family_bootstrap": {
+            "families": 24,
+            "mean": 0.5052083333333334,
+            "ci95_low": 0.473828125,
+            "ci95_high": 0.5378255208333333,
+            "samples": 100
+          },
+          "family_control_gap_bootstrap": {
+            "families": 24,
+            "mean": 0.013020833333333334,
+            "ci95_low": -0.03658854166666667,
+            "ci95_high": 0.07167968749999998,
+            "samples": 100
+          },
+          "family_accuracy": {
+            "advise": 0.5,
+            "appoint": 0.625,
+            "arrest": 0.5,
+            "attack": 0.5,
+            "blame": 0.375,
+            "criticize": 0.5,
+            "deceive": 0.5625,
+            "encourage": 0.6875,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.3125,
+            "hire": 0.5,
+            "introduce": 0.5625,
+            "invite": 0.4375,
+            "notify": 0.5,
+            "persuade": 0.5,
+            "praise": 0.3125,
+            "protect": 0.5625,
+            "recommend": 0.5,
+            "rescue": 0.5,
+            "respect": 0.5625,
+            "support": 0.5625,
+            "teach": 0.5625,
+            "track": 0.5
+          },
+          "family_control_accuracy": {
+            "advise": 0.4375,
+            "appoint": 0.5,
+            "arrest": 0.5,
+            "attack": 0.5625,
+            "blame": 0.125,
+            "criticize": 0.625,
+            "deceive": 0.625,
+            "encourage": 0.625,
+            "examine": 0.5,
+            "forgive": 0.5,
+            "help": 0.4375,
+            "hire": 0.375,
+            "introduce": 0.6875,
+            "invite": 0.5,
+            "notify": 0.5625,
+            "persuade": 0.3125,
+            "praise": 0.625,
+            "protect": 0.25,
+            "recommend": 0.5625,
+            "rescue": 0.5,
+            "respect": 0.4375,
+            "support": 0.5625,
+            "teach": 0.5,
+            "track": 0.5
+          },
+          "styles": {
+            "lexical": {
+              "balanced_accuracy_mean": 0.46875,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.46875
+              ],
+              "control_accuracy_mean": 0.484375,
+              "control_accuracy_p95": 0.484375,
+              "control_seed_balanced_accuracy": [
+                0.484375
+              ],
+              "aligned_minus_control_p95": -0.015625,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.46875,
+                "ci95_low": 0.43203125,
+                "ci95_high": 0.5,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": -0.015625,
+                "ci95_low": -0.07291666666666667,
+                "ci95_high": 0.04192708333333325,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.375,
+                "appoint": 0.5,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.5,
+                "criticize": 0.5,
+                "deceive": 0.5,
+                "encourage": 0.5,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.125,
+                "hire": 0.5,
+                "introduce": 0.5,
+                "invite": 0.375,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.375,
+                "protect": 0.5,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.5,
+                "appoint": 0.625,
+                "arrest": 0.5,
+                "attack": 0.625,
+                "blame": 0.0,
+                "criticize": 0.625,
+                "deceive": 0.625,
+                "encourage": 0.625,
+                "examine": 0.5,
+                "forgive": 0.625,
+                "help": 0.25,
+                "hire": 0.375,
+                "introduce": 0.75,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.125,
+                "praise": 0.625,
+                "protect": 0.25,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.5,
+                "support": 0.5,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            },
+            "paraphrase": {
+              "balanced_accuracy_mean": 0.5416666666666667,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.5416666666666667
+              ],
+              "control_accuracy_mean": 0.5,
+              "control_accuracy_p95": 0.5,
+              "control_seed_balanced_accuracy": [
+                0.5
+              ],
+              "aligned_minus_control_p95": 0.04166666666666674,
+              "family_bootstrap": {
+                "families": 24,
+                "mean": 0.5416666666666666,
+                "ci95_low": 0.497265625,
+                "ci95_high": 0.5912760416666666,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 24,
+                "mean": 0.041666666666666664,
+                "ci95_low": -0.02109375,
+                "ci95_high": 0.109375,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "advise": 0.625,
+                "appoint": 0.75,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.25,
+                "criticize": 0.5,
+                "deceive": 0.625,
+                "encourage": 0.875,
+                "examine": 0.5,
+                "forgive": 0.5,
+                "help": 0.5,
+                "hire": 0.5,
+                "introduce": 0.625,
+                "invite": 0.5,
+                "notify": 0.5,
+                "persuade": 0.5,
+                "praise": 0.25,
+                "protect": 0.625,
+                "recommend": 0.5,
+                "rescue": 0.5,
+                "respect": 0.625,
+                "support": 0.625,
+                "teach": 0.625,
+                "track": 0.5
+              },
+              "family_control_accuracy": {
+                "advise": 0.375,
+                "appoint": 0.375,
+                "arrest": 0.5,
+                "attack": 0.5,
+                "blame": 0.25,
+                "criticize": 0.625,
+                "deceive": 0.625,
+                "encourage": 0.625,
+                "examine": 0.5,
+                "forgive": 0.375,
+                "help": 0.625,
+                "hire": 0.375,
+                "introduce": 0.625,
+                "invite": 0.5,
+                "notify": 0.625,
+                "persuade": 0.5,
+                "praise": 0.625,
+                "protect": 0.25,
+                "recommend": 0.625,
+                "rescue": 0.5,
+                "respect": 0.375,
+                "support": 0.625,
+                "teach": 0.5,
+                "track": 0.5
+              }
+            }
+          },
+          "mean_xnor_match_gap_bits": 0.03125,
+          "positive_negative_mean_raw_score_gap": 0.0625
+        },
+        "family_holdout": {
+          "balanced_accuracy_mean": 0.4921875,
+          "balanced_accuracy_std": 0.0,
+          "seed_balanced_accuracy": [
+            0.4921875
+          ],
+          "control_accuracy_mean": 0.5078125,
+          "control_accuracy_p95": 0.5078125,
+          "control_seed_balanced_accuracy": [
+            0.5078125
+          ],
+          "aligned_minus_control_p95": -0.015625,
+          "family_bootstrap": {
+            "families": 8,
+            "mean": 0.4921875,
+            "ci95_low": 0.4609375,
+            "ci95_high": 0.5275390624999999,
+            "samples": 100
+          },
+          "family_control_gap_bootstrap": {
+            "families": 8,
+            "mean": -0.015625,
+            "ci95_low": -0.078125,
+            "ci95_high": 0.046875,
+            "samples": 100
+          },
+          "family_accuracy": {
+            "counsel": 0.5625,
+            "evaluate": 0.5,
+            "guard": 0.5,
+            "guide": 0.5,
+            "interview": 0.4375,
+            "supervise": 0.5625,
+            "train": 0.5,
+            "treat": 0.375
+          },
+          "family_control_accuracy": {
+            "counsel": 0.3125,
+            "evaluate": 0.5,
+            "guard": 0.5625,
+            "guide": 0.5,
+            "interview": 0.5,
+            "supervise": 0.6875,
+            "train": 0.625,
+            "treat": 0.375
+          },
+          "styles": {
+            "lexical": {
+              "balanced_accuracy_mean": 0.515625,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.515625
+              ],
+              "control_accuracy_mean": 0.546875,
+              "control_accuracy_p95": 0.546875,
+              "control_seed_balanced_accuracy": [
+                0.546875
+              ],
+              "aligned_minus_control_p95": -0.03125,
+              "family_bootstrap": {
+                "families": 8,
+                "mean": 0.515625,
+                "ci95_low": 0.46875,
+                "ci95_high": 0.5625,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 8,
+                "mean": -0.03125,
+                "ci95_low": -0.117578125,
+                "ci95_high": 0.08632812499999987,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "counsel": 0.625,
+                "evaluate": 0.5,
+                "guard": 0.375,
+                "guide": 0.5,
+                "interview": 0.5,
+                "supervise": 0.625,
+                "train": 0.5,
+                "treat": 0.5
+              },
+              "family_control_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.5,
+                "guide": 0.5,
+                "interview": 0.625,
+                "supervise": 0.875,
+                "train": 0.625,
+                "treat": 0.25
+              }
+            },
+            "paraphrase": {
+              "balanced_accuracy_mean": 0.46875,
+              "balanced_accuracy_std": 0.0,
+              "seed_balanced_accuracy": [
+                0.46875
+              ],
+              "control_accuracy_mean": 0.46875,
+              "control_accuracy_p95": 0.46875,
+              "control_seed_balanced_accuracy": [
+                0.46875
+              ],
+              "aligned_minus_control_p95": 0.0,
+              "family_bootstrap": {
+                "families": 8,
+                "mean": 0.46875,
+                "ci95_low": 0.390625,
+                "ci95_high": 0.5394531249999999,
+                "samples": 100
+              },
+              "family_control_gap_bootstrap": {
+                "families": 8,
+                "mean": 0.0,
+                "ci95_low": -0.09375,
+                "ci95_high": 0.140625,
+                "samples": 100
+              },
+              "family_accuracy": {
+                "counsel": 0.5,
+                "evaluate": 0.5,
+                "guard": 0.625,
+                "guide": 0.5,
+                "interview": 0.375,
+                "supervise": 0.5,
+                "train": 0.5,
+                "treat": 0.25
+              },
+              "family_control_accuracy": {
+                "counsel": 0.125,
+                "evaluate": 0.5,
+                "guard": 0.625,
+                "guide": 0.5,
+                "interview": 0.375,
+                "supervise": 0.5,
+                "train": 0.625,
+                "treat": 0.5
+              },
+              "family_stratified_label_permutation_p95": 0.5640624999999999
+            }
+          },
+          "mean_xnor_match_gap_bits": 0.0,
+          "positive_negative_mean_raw_score_gap": 0.0
+        }
+      },
+      "packed_parity": [
+        {
+          "seed": 1053111,
+          "split": "train",
+          "branch": "aligned",
+          "packed_projection_key_mismatches": 0,
+          "packed_raw_score_mismatches": 0,
+          "packed_match_action_mismatches": 0,
+          "compiled_threshold_int6": -0.0,
+          "compiled_threshold_raw_score": 0,
+          "actual_python_xnor_bit_count_comparisons": 384,
+          "event_projection": {
+            "python_bigint_bitcount_calls": 36864,
+            "uint64_equivalent_xnor_popcount_pairs": 294912,
+            "input_rows": 192,
+            "unique_projected_rows": 96
+          },
+          "positive_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          },
+          "negative_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          }
+        },
+        {
+          "seed": 1053111,
+          "split": "train",
+          "branch": "family_bijection",
+          "packed_projection_key_mismatches": 0,
+          "packed_raw_score_mismatches": 0,
+          "packed_match_action_mismatches": 0,
+          "compiled_threshold_int6": -0.0,
+          "compiled_threshold_raw_score": 0,
+          "actual_python_xnor_bit_count_comparisons": 384,
+          "event_projection": {
+            "python_bigint_bitcount_calls": 36864,
+            "uint64_equivalent_xnor_popcount_pairs": 294912,
+            "input_rows": 192,
+            "unique_projected_rows": 96
+          },
+          "positive_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          },
+          "negative_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          }
+        },
+        {
+          "seed": 1053111,
+          "split": "within_family",
+          "branch": "aligned",
+          "packed_projection_key_mismatches": 0,
+          "packed_raw_score_mismatches": 0,
+          "packed_match_action_mismatches": 0,
+          "compiled_threshold_int6": -0.0,
+          "compiled_threshold_raw_score": 0,
+          "actual_python_xnor_bit_count_comparisons": 384,
+          "event_projection": {
+            "python_bigint_bitcount_calls": 36864,
+            "uint64_equivalent_xnor_popcount_pairs": 294912,
+            "input_rows": 192,
+            "unique_projected_rows": 96
+          },
+          "positive_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          },
+          "negative_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          }
+        },
+        {
+          "seed": 1053111,
+          "split": "within_family",
+          "branch": "family_bijection",
+          "packed_projection_key_mismatches": 0,
+          "packed_raw_score_mismatches": 0,
+          "packed_match_action_mismatches": 0,
+          "compiled_threshold_int6": -0.0,
+          "compiled_threshold_raw_score": 0,
+          "actual_python_xnor_bit_count_comparisons": 384,
+          "event_projection": {
+            "python_bigint_bitcount_calls": 36864,
+            "uint64_equivalent_xnor_popcount_pairs": 294912,
+            "input_rows": 192,
+            "unique_projected_rows": 96
+          },
+          "positive_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          },
+          "negative_query_projection": {
+            "python_bigint_bitcount_calls": 18432,
+            "uint64_equivalent_xnor_popcount_pairs": 147456,
+            "input_rows": 192,
+            "unique_projected_rows": 48
+          }
+        },
+        {
+          "seed": 1053111,
+          "split": "family_holdout",
+          "branch": "aligned",
+          "packed_projection_key_mismatches": 0,
+          "packed_raw_score_mismatches": 0,
+          "packed_match_action_mismatches": 0,
+          "compiled_threshold_int6": -0.0,
+          "compiled_threshold_raw_score": 0,
+          "actual_python_xnor_bit_count_comparisons": 128,
+          "event_projection": {
+            "python_bigint_bitcount_calls": 12288,
+            "uint64_equivalent_xnor_popcount_pairs": 98304,
+            "input_rows": 64,
+            "unique_projected_rows": 32
+          },
+          "positive_query_projection": {
+            "python_bigint_bitcount_calls": 6144,
+            "uint64_equivalent_xnor_popcount_pairs": 49152,
+            "input_rows": 64,
+            "unique_projected_rows": 16
+          },
+          "negative_query_projection": {
+            "python_bigint_bitcount_calls": 6144,
+            "uint64_equivalent_xnor_popcount_pairs": 49152,
+            "input_rows": 64,
+            "unique_projected_rows": 16
+          }
+        },
+        {
+          "seed": 1053111,
+          "split": "family_holdout",
+          "branch": "family_bijection",
+          "packed_projection_key_mismatches": 0,
+          "packed_raw_score_mismatches": 0,
+          "packed_match_action_mismatches": 0,
+          "compiled_threshold_int6": -0.0,
+          "compiled_threshold_raw_score": 0,
+          "actual_python_xnor_bit_count_comparisons": 128,
+          "event_projection": {
+            "python_bigint_bitcount_calls": 12288,
+            "uint64_equivalent_xnor_popcount_pairs": 98304,
+            "input_rows": 64,
+            "unique_projected_rows": 32
+          },
+          "positive_query_projection": {
+            "python_bigint_bitcount_calls": 6144,
+            "uint64_equivalent_xnor_popcount_pairs": 49152,
+            "input_rows": 64,
+            "unique_projected_rows": 16
+          },
+          "negative_query_projection": {
+            "python_bigint_bitcount_calls": 6144,
+            "uint64_equivalent_xnor_popcount_pairs": 49152,
+            "input_rows": 64,
+            "unique_projected_rows": 16
+          }
+        }
+      ]
+    }
+  },
+  "efficiency": {
+    "key_bits": 64,
+    "projection_weight_bits": 65536,
+    "projection_bias_bits": 768,
+    "threshold_bits": 6,
+    "sidecar_bytes": 8288.75,
+    "sidecar_kib": 8.094482421875,
+    "projection_one_side_uint64_xnor_popcount_pairs": 3072,
+    "stored_key_comparison_uint64_xnor_popcount_pairs": 1,
+    "persistent_relation_key_bytes": 8,
+    "exact_address_is_value_not_feature": true,
+    "maximum_two_role_address_bytes": 34,
+    "vocabulary_pair_storage": 0,
+    "global_vocabulary_scan": false,
+    "persistent_logit_addition": false,
+    "replay": false,
+    "B64_training_backend": "PyTorch BitSliceLinear + STE",
+    "B64_inference_backend": "actual Python packed int6 bitplanes, one-bit weights, XNOR and bit_count",
+    "B64_float_matrix_multiply_in_inference": 0,
+    "B64_float_similarity_in_inference": 0,
+    "whole_101_core_packed": false,
+    "compiled_uint64_latency_measured": false
+  },
+  "gates": {
+    "smoke_only": true,
+    "registered_five_seed_gate_evaluated": false
+  },
+  "sealed_status": "LOCKED_NOT_EXECUTED",
+  "verdict": "SMOKE_ONLY_NO_VERDICT",
+  "mainline_promotion_authorized": false
+}

@@ -1,0 +1,95 @@
+{
+  "experiment": "GLIM3_689_TRIADIC_RELATIONAL_DELTA_GRAMMAR_AUDIT_V1",
+  "verdict": "KILL_TRDG_NO_LARGE_GLIM_OWNED_GAIN",
+  "cpu_only": true,
+  "model_training_or_evaluation": false,
+  "configuration": {
+    "train_tokens": 10000000,
+    "heldout_tokens": 2000000,
+    "alphabets": [
+      19,
+      21,
+      28
+    ],
+    "history": "one previous full relation plus exact intra-event chain",
+    "alpha": 0.5,
+    "beta": 32.0,
+    "target_full_bpc": 0.15
+  },
+  "provenance": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_ids_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "val_ids_sha256": "166d251805df9f05eb3871824843b10ab38b5c8ea57487c7a87ce8e21f56425e"
+  },
+  "shuffle_audit": {
+    "hangul_rows": 1804,
+    "frequency_quantile_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "moved_rows": 1804,
+    "different_rows": 1804,
+    "true_sha256": "1826263de1897a8b7e04bd1125ef706bba95e8997eddd2262362b56293c01d52",
+    "shuffle_sha256": "6f009d8673a8b943fc0c0990b0f261a39e5d9f8f686ecec00324254480e293e3",
+    "tuple_multiset_preserved": true
+  },
+  "true": {
+    "name": "TRUE",
+    "mapping_sha256": "1826263de1897a8b7e04bd1125ef706bba95e8997eddd2262362b56293c01d52",
+    "train": {
+      "relations": 4785258,
+      "with_previous_relation": 2539041,
+      "global_j_pairs": 399,
+      "global_k_pairs": 9382,
+      "previous_c_pairs": 78770,
+      "previous_j_pairs": 218797,
+      "previous_k_pairs": 274669
+    },
+    "heldout": {
+      "relation_events": 960845,
+      "relation_event_rate_full": 0.4804225,
+      "with_previous_relation": 510850,
+      "bits_per_relation": 8.574741360372443,
+      "full_validation_bpc_contribution": 4.11949868120353
+    }
+  },
+  "shuffle": {
+    "name": "SHUFFLE",
+    "mapping_sha256": "6f009d8673a8b943fc0c0990b0f261a39e5d9f8f686ecec00324254480e293e3",
+    "train": {
+      "relations": 4785258,
+      "with_previous_relation": 2539041,
+      "global_j_pairs": 399,
+      "global_k_pairs": 10379,
+      "previous_c_pairs": 97328,
+      "previous_j_pairs": 242565,
+      "previous_k_pairs": 281990
+    },
+    "heldout": {
+      "relation_events": 960845,
+      "relation_event_rate_full": 0.4804225,
+      "with_previous_relation": 510850,
+      "bits_per_relation": 8.728818310202454,
+      "full_validation_bpc_contribution": 4.193520714633238
+    }
+  },
+  "ownership": {
+    "shuffle_minus_true_full_bpc": 0.07402203342970815,
+    "target_full_bpc": 0.15
+  },
+  "gates": {
+    "mapping_rows_deranged": true,
+    "joint_chain_exact": true,
+    "train_only_counts": true,
+    "full_heldout_2m": true,
+    "ownership_ge_0_15_bpc": false
+  },
+  "claim_boundary": "Train-count triadic relation grammar audit; not a full LM score."
+}

@@ -1,0 +1,842 @@
+{
+  "code_version": "GLIM3_38_LOCAL_HORIZON_LANE_PREDICTIVE_V1",
+  "experiment": "GLIM3_38_LOCAL_HORIZON_LANE_PREDICTIVE_MEANING",
+  "question": "Does separating 1/4/16-token prediction into deterministic GLIM-bit lanes remove cross-horizon credit conflict and yield reproducible meaning?",
+  "screen_steps": 180,
+  "extended_total_steps": 360,
+  "confirmation_steps": 260,
+  "all_screen_results": {
+    "direct_xnor": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 360,
+      "validation_bpc": 7.137616408871646,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.501953125,
+        "same_suffix_pair_margin": 0.02534090355038643,
+        "last2_pair_accuracy": 0.49609375,
+        "full_context_pair_gain": 0.005859375,
+        "true_continuation_bpc": 7.20370626449585,
+        "foil_continuation_bpc": 7.1277875900268555,
+        "semantic_margin_bpc": -0.0759180411696434,
+        "semantic_win_rate": 0.4375,
+        "state_signature_unique": 0.580078125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 아 이 아 아 아 아라 자 앉 사 이 사 있 사 있 사 있 사 있 사 이 사 있 사 있 사 이 아다  이 사 이 사시 이 이 이 사 있 사 있 사 이 이 사 있 가 이 아",
+          "오늘 아침에 일어나니 아  자 았 아 이 사 있 사 일 자 이 사 이 아다  이 아 이 사 이 이 아라 자진 아 아 이 이 사 았이 아리 이 이 이 아라 아 이 아 이 이 사 있 사 있 사 이",
+          "한글은 세종대왕이 만든 가 있 사 있 사 이 아가 이 시 아 이 사가  이 아하 아 이 아 아하 아 자지 자지 사 있 사 이 시 있 사 있 사 이 사 이 아라 아라  자 아지 아 이 아하 이 사",
+          "인공지능이란 컴퓨터가 아하 아 이 아다  시 있 사 이 사가  시 이 사 아 아 이 시 아 이 아 이 아 이 사히 이 이 사 있 사 이 사 아 이 사 이 아 아라 아히 아 이 사지  사 있 사"
+        ],
+        "repeat4": 0.467741935483871,
+        "unique_char_ratio": 0.11979166666666666
+      },
+      "binary_sign_change": 0.14817236990950225,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.198281288146973,
+          "gradient": 0.8608300685882568,
+          "ce": 7.670627593994141,
+          "frame": 0.8387715220451355,
+          "predictive": 1.0282845497131348,
+          "predictive_local": 0.9663805961608887,
+          "predictive_phrase": 1.0620347261428833,
+          "predictive_topic": 1.0564382076263428
+        },
+        {
+          "step": 80,
+          "loss": 5.795022487640381,
+          "gradient": 0.32410183548927307,
+          "ce": 5.32864236831665,
+          "frame": 0.5495284199714661,
+          "predictive": 1.0184977054595947,
+          "predictive_local": 0.9164493083953857,
+          "predictive_phrase": 1.0622984170913696,
+          "predictive_topic": 1.0767452716827393
+        },
+        {
+          "step": 160,
+          "loss": 5.600667953491211,
+          "gradient": 0.18381653726100922,
+          "ce": 5.155824184417725,
+          "frame": 0.5604729652404785,
+          "predictive": 0.9507118463516235,
+          "predictive_local": 0.8557517528533936,
+          "predictive_phrase": 0.9716291427612305,
+          "predictive_topic": 1.024754524230957
+        },
+        {
+          "step": 180,
+          "loss": 5.53786563873291,
+          "gradient": 0.12042473256587982,
+          "ce": 5.099738597869873,
+          "frame": 0.5595545172691345,
+          "predictive": 0.9320460557937622,
+          "predictive_local": 0.8552054762840271,
+          "predictive_phrase": 0.9592254161834717,
+          "predictive_topic": 0.9817071557044983
+        },
+        {
+          "step": 240,
+          "loss": 5.483709335327148,
+          "gradient": 0.14810481667518616,
+          "ce": 5.042150020599365,
+          "frame": 0.5537077188491821,
+          "predictive": 0.9451932311058044,
+          "predictive_local": 0.8586273193359375,
+          "predictive_phrase": 0.9726222157478333,
+          "predictive_topic": 1.0043301582336426
+        },
+        {
+          "step": 320,
+          "loss": 5.489336013793945,
+          "gradient": 0.06416944414377213,
+          "ce": 5.04793119430542,
+          "frame": 0.5591335296630859,
+          "predictive": 0.9416510462760925,
+          "predictive_local": 0.8445336818695068,
+          "predictive_phrase": 0.9725354313850403,
+          "predictive_topic": 1.007883906364441
+        },
+        {
+          "step": 360,
+          "loss": 5.299905776977539,
+          "gradient": 0.16403919458389282,
+          "ce": 4.876039505004883,
+          "frame": 0.5492083430290222,
+          "predictive": 0.8972126245498657,
+          "predictive_local": 0.7993196845054626,
+          "predictive_phrase": 0.9430429935455322,
+          "predictive_topic": 0.9492750763893127
+        }
+      ]
+    },
+    "horizon_lane_predictive": {
+      "config": {
+        "name": "horizon_lane_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 360,
+      "validation_bpc": 7.123174108437891,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.515625,
+        "same_suffix_pair_margin": 0.01402479037642479,
+        "last2_pair_accuracy": 0.49609375,
+        "full_context_pair_gain": 0.01953125,
+        "true_continuation_bpc": 7.16490364074707,
+        "foil_continuation_bpc": 7.147485256195068,
+        "semantic_margin_bpc": -0.017419060692191124,
+        "semantic_win_rate": 0.5,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 사 이 이 이 이 이 이 이 아 사 있 사 이 아  시 이 이 아 사 이 가 아 아 지 아 이리 이 아  이 아 아 아 이 사 았 사 있 사 이 아사 아 아 아 이 아 사",
+          "오늘 아침에 일어나니 시 있 사 이 아 있 사 이 아 시 이 이 아  시 앉  사 았 사 있 사 이 아  이 아 아 사 이 이 아 이 아하 사 있 사 이리 이 아라 아 아 아다  시 있 사  ",
+          "한글은 세종대왕이 만든 자 자신 자 이 사 이 이 이 이 이 이 이 아 사 있 사 이 아  시 이 이 아 사 이 가 아 아 지 아 이리 이 아  이 아 아 아 이 사 았 사 있 사 이 아사 아 ",
+          "인공지능이란 컴퓨터가 아시 아 사  시 있 사 이 아 이 아 이 아 이리 지 아 이 사 있 사 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 "
+        ],
+        "repeat4": 0.5161290322580645,
+        "unique_char_ratio": 0.109375
+      },
+      "binary_sign_change": 0.14371818438914027,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.19811725616455,
+          "gradient": 0.8608279824256897,
+          "ce": 7.670627593994141,
+          "frame": 0.8387715220451355,
+          "predictive": 1.0278151035308838,
+          "predictive_local": 0.9663805961608887,
+          "predictive_phrase": 1.0863858461380005,
+          "predictive_topic": 1.030678629875183
+        },
+        {
+          "step": 80,
+          "loss": 5.814413547515869,
+          "gradient": 0.31625986099243164,
+          "ce": 5.334112644195557,
+          "frame": 0.5435863733291626,
+          "predictive": 1.061666488647461,
+          "predictive_local": 0.9211881756782532,
+          "predictive_phrase": 1.153087854385376,
+          "predictive_topic": 1.1107232570648193
+        },
+        {
+          "step": 160,
+          "loss": 5.635655403137207,
+          "gradient": 0.1356862187385559,
+          "ce": 5.157238960266113,
+          "frame": 0.5480132102966309,
+          "predictive": 1.0537545680999756,
+          "predictive_local": 0.8708933591842651,
+          "predictive_phrase": 1.1061562299728394,
+          "predictive_topic": 1.1842138767242432
+        },
+        {
+          "step": 180,
+          "loss": 5.561368942260742,
+          "gradient": 0.19824926555156708,
+          "ce": 5.0848588943481445,
+          "frame": 0.5566154718399048,
+          "predictive": 1.0433919429779053,
+          "predictive_local": 0.8562271595001221,
+          "predictive_phrase": 1.1358075141906738,
+          "predictive_topic": 1.1381409168243408
+        },
+        {
+          "step": 240,
+          "loss": 5.525970458984375,
+          "gradient": 0.2042449414730072,
+          "ce": 5.052301406860352,
+          "frame": 0.5521956086158752,
+          "predictive": 1.0377991199493408,
+          "predictive_local": 0.8234393000602722,
+          "predictive_phrase": 1.128379464149475,
+          "predictive_topic": 1.1615781784057617
+        },
+        {
+          "step": 320,
+          "loss": 5.492806434631348,
+          "gradient": 0.1693696230649948,
+          "ce": 5.02808952331543,
+          "frame": 0.5569517612457275,
+          "predictive": 1.0095053911209106,
+          "predictive_local": 0.8278809189796448,
+          "predictive_phrase": 1.0911953449249268,
+          "predictive_topic": 1.1094398498535156
+        },
+        {
+          "step": 360,
+          "loss": 5.326109886169434,
+          "gradient": 0.11481218785047531,
+          "ce": 4.8681769371032715,
+          "frame": 0.5523436665534973,
+          "predictive": 0.9927548170089722,
+          "predictive_local": 0.7945587038993835,
+          "predictive_phrase": 1.0830050706863403,
+          "predictive_topic": 1.1007003784179688
+        }
+      ]
+    }
+  },
+  "survivors": [
+    "direct_xnor",
+    "horizon_lane_predictive"
+  ],
+  "extended_results": {
+    "direct_xnor": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 360,
+      "validation_bpc": 7.137616408871646,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.501953125,
+        "same_suffix_pair_margin": 0.02534090355038643,
+        "last2_pair_accuracy": 0.49609375,
+        "full_context_pair_gain": 0.005859375,
+        "true_continuation_bpc": 7.20370626449585,
+        "foil_continuation_bpc": 7.1277875900268555,
+        "semantic_margin_bpc": -0.0759180411696434,
+        "semantic_win_rate": 0.4375,
+        "state_signature_unique": 0.580078125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 아 이 아 아 아 아라 자 앉 사 이 사 있 사 있 사 있 사 있 사 이 사 있 사 있 사 이 아다  이 사 이 사시 이 이 이 사 있 사 있 사 이 이 사 있 가 이 아",
+          "오늘 아침에 일어나니 아  자 았 아 이 사 있 사 일 자 이 사 이 아다  이 아 이 사 이 이 아라 자진 아 아 이 이 사 았이 아리 이 이 이 아라 아 이 아 이 이 사 있 사 있 사 이",
+          "한글은 세종대왕이 만든 가 있 사 있 사 이 아가 이 시 아 이 사가  이 아하 아 이 아 아하 아 자지 자지 사 있 사 이 시 있 사 있 사 이 사 이 아라 아라  자 아지 아 이 아하 이 사",
+          "인공지능이란 컴퓨터가 아하 아 이 아다  시 있 사 이 사가  시 이 사 아 아 이 시 아 이 아 이 아 이 사히 이 이 사 있 사 이 사 아 이 사 이 아 아라 아히 아 이 사지  사 있 사"
+        ],
+        "repeat4": 0.467741935483871,
+        "unique_char_ratio": 0.11979166666666666
+      },
+      "binary_sign_change": 0.14817236990950225,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.198281288146973,
+          "gradient": 0.8608300685882568,
+          "ce": 7.670627593994141,
+          "frame": 0.8387715220451355,
+          "predictive": 1.0282845497131348,
+          "predictive_local": 0.9663805961608887,
+          "predictive_phrase": 1.0620347261428833,
+          "predictive_topic": 1.0564382076263428
+        },
+        {
+          "step": 80,
+          "loss": 5.795022487640381,
+          "gradient": 0.32410183548927307,
+          "ce": 5.32864236831665,
+          "frame": 0.5495284199714661,
+          "predictive": 1.0184977054595947,
+          "predictive_local": 0.9164493083953857,
+          "predictive_phrase": 1.0622984170913696,
+          "predictive_topic": 1.0767452716827393
+        },
+        {
+          "step": 160,
+          "loss": 5.600667953491211,
+          "gradient": 0.18381653726100922,
+          "ce": 5.155824184417725,
+          "frame": 0.5604729652404785,
+          "predictive": 0.9507118463516235,
+          "predictive_local": 0.8557517528533936,
+          "predictive_phrase": 0.9716291427612305,
+          "predictive_topic": 1.024754524230957
+        },
+        {
+          "step": 180,
+          "loss": 5.53786563873291,
+          "gradient": 0.12042473256587982,
+          "ce": 5.099738597869873,
+          "frame": 0.5595545172691345,
+          "predictive": 0.9320460557937622,
+          "predictive_local": 0.8552054762840271,
+          "predictive_phrase": 0.9592254161834717,
+          "predictive_topic": 0.9817071557044983
+        },
+        {
+          "step": 240,
+          "loss": 5.483709335327148,
+          "gradient": 0.14810481667518616,
+          "ce": 5.042150020599365,
+          "frame": 0.5537077188491821,
+          "predictive": 0.9451932311058044,
+          "predictive_local": 0.8586273193359375,
+          "predictive_phrase": 0.9726222157478333,
+          "predictive_topic": 1.0043301582336426
+        },
+        {
+          "step": 320,
+          "loss": 5.489336013793945,
+          "gradient": 0.06416944414377213,
+          "ce": 5.04793119430542,
+          "frame": 0.5591335296630859,
+          "predictive": 0.9416510462760925,
+          "predictive_local": 0.8445336818695068,
+          "predictive_phrase": 0.9725354313850403,
+          "predictive_topic": 1.007883906364441
+        },
+        {
+          "step": 360,
+          "loss": 5.299905776977539,
+          "gradient": 0.16403919458389282,
+          "ce": 4.876039505004883,
+          "frame": 0.5492083430290222,
+          "predictive": 0.8972126245498657,
+          "predictive_local": 0.7993196845054626,
+          "predictive_phrase": 0.9430429935455322,
+          "predictive_topic": 0.9492750763893127
+        }
+      ]
+    },
+    "horizon_lane_predictive": {
+      "config": {
+        "name": "horizon_lane_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 360,
+      "validation_bpc": 7.123174108437891,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.515625,
+        "same_suffix_pair_margin": 0.01402479037642479,
+        "last2_pair_accuracy": 0.49609375,
+        "full_context_pair_gain": 0.01953125,
+        "true_continuation_bpc": 7.16490364074707,
+        "foil_continuation_bpc": 7.147485256195068,
+        "semantic_margin_bpc": -0.017419060692191124,
+        "semantic_win_rate": 0.5,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 사 이 이 이 이 이 이 이 아 사 있 사 이 아  시 이 이 아 사 이 가 아 아 지 아 이리 이 아  이 아 아 아 이 사 았 사 있 사 이 아사 아 아 아 이 아 사",
+          "오늘 아침에 일어나니 시 있 사 이 아 있 사 이 아 시 이 이 아  시 앉  사 았 사 있 사 이 아  이 아 아 사 이 이 아 이 아하 사 있 사 이리 이 아라 아 아 아다  시 있 사  ",
+          "한글은 세종대왕이 만든 자 자신 자 이 사 이 이 이 이 이 이 이 아 사 있 사 이 아  시 이 이 아 사 이 가 아 아 지 아 이리 이 아  이 아 아 아 이 사 았 사 있 사 이 아사 아 ",
+          "인공지능이란 컴퓨터가 아시 아 사  시 있 사 이 아 이 아 이 아 이리 지 아 이 사 있 사 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 아 이 "
+        ],
+        "repeat4": 0.5161290322580645,
+        "unique_char_ratio": 0.109375
+      },
+      "binary_sign_change": 0.14371818438914027,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.19811725616455,
+          "gradient": 0.8608279824256897,
+          "ce": 7.670627593994141,
+          "frame": 0.8387715220451355,
+          "predictive": 1.0278151035308838,
+          "predictive_local": 0.9663805961608887,
+          "predictive_phrase": 1.0863858461380005,
+          "predictive_topic": 1.030678629875183
+        },
+        {
+          "step": 80,
+          "loss": 5.814413547515869,
+          "gradient": 0.31625986099243164,
+          "ce": 5.334112644195557,
+          "frame": 0.5435863733291626,
+          "predictive": 1.061666488647461,
+          "predictive_local": 0.9211881756782532,
+          "predictive_phrase": 1.153087854385376,
+          "predictive_topic": 1.1107232570648193
+        },
+        {
+          "step": 160,
+          "loss": 5.635655403137207,
+          "gradient": 0.1356862187385559,
+          "ce": 5.157238960266113,
+          "frame": 0.5480132102966309,
+          "predictive": 1.0537545680999756,
+          "predictive_local": 0.8708933591842651,
+          "predictive_phrase": 1.1061562299728394,
+          "predictive_topic": 1.1842138767242432
+        },
+        {
+          "step": 180,
+          "loss": 5.561368942260742,
+          "gradient": 0.19824926555156708,
+          "ce": 5.0848588943481445,
+          "frame": 0.5566154718399048,
+          "predictive": 1.0433919429779053,
+          "predictive_local": 0.8562271595001221,
+          "predictive_phrase": 1.1358075141906738,
+          "predictive_topic": 1.1381409168243408
+        },
+        {
+          "step": 240,
+          "loss": 5.525970458984375,
+          "gradient": 0.2042449414730072,
+          "ce": 5.052301406860352,
+          "frame": 0.5521956086158752,
+          "predictive": 1.0377991199493408,
+          "predictive_local": 0.8234393000602722,
+          "predictive_phrase": 1.128379464149475,
+          "predictive_topic": 1.1615781784057617
+        },
+        {
+          "step": 320,
+          "loss": 5.492806434631348,
+          "gradient": 0.1693696230649948,
+          "ce": 5.02808952331543,
+          "frame": 0.5569517612457275,
+          "predictive": 1.0095053911209106,
+          "predictive_local": 0.8278809189796448,
+          "predictive_phrase": 1.0911953449249268,
+          "predictive_topic": 1.1094398498535156
+        },
+        {
+          "step": 360,
+          "loss": 5.326109886169434,
+          "gradient": 0.11481218785047531,
+          "ce": 4.8681769371032715,
+          "frame": 0.5523436665534973,
+          "predictive": 0.9927548170089722,
+          "predictive_local": 0.7945587038993835,
+          "predictive_phrase": 1.0830050706863403,
+          "predictive_topic": 1.1007003784179688
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "horizon_lane_predictive": {
+      "semantic_margin_gain_bpc": 0.05849898047745228,
+      "same_suffix_pair_gain": 0.013671875,
+      "bpc_cost": -0.014442300433755051,
+      "repeat4_cost": 0.048387096774193505,
+      "gates": {
+        "semantic_margin_gain": true,
+        "same_suffix_pair_gain": false,
+        "bpc_cost": true,
+        "repeat4": false,
+        "binary_basis_moved": true
+      },
+      "passed": false
+    }
+  },
+  "selected": "horizon_lane_predictive",
+  "confirmation": {
+    "control": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "direct_xnor",
+        "rotation": 1,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 260,
+      "validation_bpc": 7.223703012691629,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.484375,
+        "same_suffix_pair_margin": -0.03108556568622589,
+        "last2_pair_accuracy": 0.494140625,
+        "full_context_pair_gain": -0.009765625,
+        "true_continuation_bpc": 7.54437255859375,
+        "foil_continuation_bpc": 7.563066005706787,
+        "semantic_margin_bpc": 0.018692772835493088,
+        "semantic_win_rate": 0.4791666865348816,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 사 이 사 아 아 아 아 사 이 이 이 사 아 이 사 이 이 이 이 사 아 사 이 이 시 아 사  사 이 아 아 앉 사 이 시 이 사 아 아 아 아 사 이 시 이 사 이 ",
+          "오늘 아침에 일어나니 아 사 이 사 아 사 이 사 이 시 이 아 사 이 시 이 사 아 시 이 사 이 사 아 이 사 이 시 이 사 이 사 아  이다  이 아 아 사 이 시 이 사 이 시 이 가 ",
+          "한글은 세종대왕이 만든 사 이 사 아 사 이 시 이 사  시 사  시 아 사 사 이 시 이 사 이 사 이  시 사 이 아 아 사 아 사 이 사 이 이 이 시 이 사 이 시 이 사  이 아 았 사",
+          "인공지능이란 컴퓨터가 아 이 사  아 아 아 사 이 사 이 아 아 아 아 이 이 히 사 아  시라 아 이 사 이 아 사 이 사 이 아 았이 아 아 사 이 시 앉 사 이 사 이 사 이 시 이 사"
+        ],
+        "repeat4": 0.6424731182795699,
+        "unique_char_ratio": 0.07291666666666667
+      },
+      "binary_sign_change": 0.1310096153846154,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.021646499633789,
+          "gradient": 0.6315963268280029,
+          "ce": 7.494992733001709,
+          "frame": 0.8303012251853943,
+          "predictive": 1.0302658081054688,
+          "predictive_local": 0.9386160373687744,
+          "predictive_phrase": 1.0838901996612549,
+          "predictive_topic": 1.0682908296585083
+        },
+        {
+          "step": 80,
+          "loss": 5.849593639373779,
+          "gradient": 0.1230044886469841,
+          "ce": 5.366145610809326,
+          "frame": 0.5553042888641357,
+          "predictive": 1.063964605331421,
+          "predictive_local": 0.9297064542770386,
+          "predictive_phrase": 1.1215665340423584,
+          "predictive_topic": 1.1406208276748657
+        },
+        {
+          "step": 160,
+          "loss": 5.629912376403809,
+          "gradient": 0.1812945455312729,
+          "ce": 5.173257350921631,
+          "frame": 0.5627785325050354,
+          "predictive": 0.9831416010856628,
+          "predictive_local": 0.8800472617149353,
+          "predictive_phrase": 1.0157732963562012,
+          "predictive_topic": 1.053604245185852
+        },
+        {
+          "step": 240,
+          "loss": 5.438950061798096,
+          "gradient": 0.12435108423233032,
+          "ce": 5.0062336921691895,
+          "frame": 0.5558354258537292,
+          "predictive": 0.9187125563621521,
+          "predictive_local": 0.8352952599525452,
+          "predictive_phrase": 0.95772784948349,
+          "predictive_topic": 0.9631143808364868
+        },
+        {
+          "step": 260,
+          "loss": 5.52094841003418,
+          "gradient": 0.22185516357421875,
+          "ce": 5.084910869598389,
+          "frame": 0.5623491406440735,
+          "predictive": 0.9244803190231323,
+          "predictive_local": 0.8287670612335205,
+          "predictive_phrase": 0.9559574723243713,
+          "predictive_topic": 0.9887162446975708
+        }
+      ]
+    },
+    "candidate": {
+      "config": {
+        "name": "horizon_lane_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 260,
+      "validation_bpc": 7.217593501002378,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.482421875,
+        "same_suffix_pair_margin": 0.025416754186153412,
+        "last2_pair_accuracy": 0.49609375,
+        "full_context_pair_gain": -0.013671875,
+        "true_continuation_bpc": 7.577475547790527,
+        "foil_continuation_bpc": 7.5506591796875,
+        "semantic_margin_bpc": -0.02681538462638855,
+        "semantic_win_rate": 0.4375,
+        "state_signature_unique": 0.580078125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 사 아 아 아 아 아 이 아 아 사 아 았 아 아 아 아 아 아 았 아 앉 아 아 아 있다,  아 사 아 아 았 사  가 이 앉 이 아 아 아 이 하 이 아 았 사  사 ",
+          "오늘 아침에 일어나니 아 아 아 앉 아 아 아 아 아 있다, 사 아 았 사 아 아 았이 이 아라 이 아 아 아 았 사  이 이 아 았이 아 아 았 사 아 사라 사 이 이 아 아 아 아 아 아 ",
+          "한글은 세종대왕이 만든  이 았 사 아 아 았 사 아 아 이 이 았 사 아 아 이 이 이 아 아 아 아 아 아 아 아 았 사 이 아 아 앉 사 아 아 사 아 아 이 하 이 아 았 사  사 아 았",
+          "인공지능이란 컴퓨터가 아 아 았이 아 사 아 아 았 사 아 아 앉 아 앉 아 아 아 아 있다, 아 아 아 았 아 았이  이 있아 이 아 아 아 았 사  시 아 아 앉 아 아 아 앉 아 아 았 "
+        ],
+        "repeat4": 0.586021505376344,
+        "unique_char_ratio": 0.09895833333333334
+      },
+      "binary_sign_change": 0.12883554864253394,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.01986312866211,
+          "gradient": 0.6315971612930298,
+          "ce": 7.494992733001709,
+          "frame": 0.8303012251853943,
+          "predictive": 1.025170087814331,
+          "predictive_local": 0.9386160373687744,
+          "predictive_phrase": 1.0560064315795898,
+          "predictive_topic": 1.0808875560760498
+        },
+        {
+          "step": 80,
+          "loss": 5.847271919250488,
+          "gradient": 0.1479794830083847,
+          "ce": 5.3550333976745605,
+          "frame": 0.5508978962898254,
+          "predictive": 1.0915979146957397,
+          "predictive_local": 0.9271569848060608,
+          "predictive_phrase": 1.1764546632766724,
+          "predictive_topic": 1.1711817979812622
+        },
+        {
+          "step": 160,
+          "loss": 5.6573896408081055,
+          "gradient": 0.1131664291024208,
+          "ce": 5.17263650894165,
+          "frame": 0.566870391368866,
+          "predictive": 1.0610822439193726,
+          "predictive_local": 0.880392849445343,
+          "predictive_phrase": 1.1560314893722534,
+          "predictive_topic": 1.1468223333358765
+        },
+        {
+          "step": 240,
+          "loss": 5.489987373352051,
+          "gradient": 0.17002534866333008,
+          "ce": 5.007413387298584,
+          "frame": 0.5591235756874084,
+          "predictive": 1.0592848062515259,
+          "predictive_local": 0.8548744320869446,
+          "predictive_phrase": 1.1507112979888916,
+          "predictive_topic": 1.1722686290740967
+        },
+        {
+          "step": 260,
+          "loss": 5.551888465881348,
+          "gradient": 0.18037623167037964,
+          "ce": 5.080817222595215,
+          "frame": 0.5610129833221436,
+          "predictive": 1.0253393650054932,
+          "predictive_local": 0.8341010808944702,
+          "predictive_phrase": 1.1187280416488647,
+          "predictive_topic": 1.123188853263855
+        }
+      ]
+    },
+    "comparison": {
+      "semantic_margin_gain_bpc": -0.04550815746188164,
+      "same_suffix_pair_gain": -0.001953125,
+      "bpc_cost": -0.006109511689250446,
+      "repeat4_cost": -0.05645161290322587,
+      "gates": {
+        "semantic_margin_gain": false,
+        "same_suffix_pair_gain": false,
+        "bpc_cost": true,
+        "repeat4": false,
+        "binary_basis_moved": true
+      },
+      "passed": false
+    },
+    "permuted_code_candidate": {
+      "config": {
+        "name": "horizon_lane_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 260,
+      "validation_bpc": 8.377181823585742,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.5,
+        "same_suffix_pair_margin": 0.01971367932856083,
+        "last2_pair_accuracy": 0.494140625,
+        "full_context_pair_gain": 0.005859375,
+        "true_continuation_bpc": 8.966365814208984,
+        "foil_continuation_bpc": 8.917075157165527,
+        "semantic_margin_bpc": -0.04929053783416748,
+        "semantic_win_rate": 0.4166666865348816,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁 엿낌 넸멋 있댔. 으로 갭히 셔씨 함뮬 칭 있다. 픈 닷 있협다. 권탕 얘텐 칭 있굶. . 먹. 낯다. . 있댔. 멋 있다. 들 엿준낯 있다. 픈유댔. 멀근 있준똥 팬댔.",
+          "오늘 아침에 일어나니 롯픈  들다. 들 존 있준낯 .다. . 있다. . 있준낯 있낌 냥툭 칭 있다. . 있댔. 픈 각 있다. 란뮬 칭 있다. . 있다. 흩딜 있다. 굶똥실 칭 있굶낯 있다. 픈",
+          "한글은 세종대왕이 만든 있준똥 아다. 췄 있댔. 흩 있다. 들 췄 있다. 들다. 홍놔 칭 있다. 획 으섞 칭 있굶낯 있댔. 흩 있굶낯 쉽굶움 쉽다. 람 엿혼 엿낌 대대 있굶. . 엿혼 젯 끽 있",
+          "인공지능이란 컴퓨터가 볐쉽쉽댔. 들다. .'쉽 롯술 수 있다. 존탕 룰퉁 렵명멘 으촛 참 있굶. 슨볐픈 타증 . 있다. 홍손 으톡 수 있다. 췄 있준. 흩렀 권밖 멀근 렛혼 수 있다. . 있다"
+        ],
+        "repeat4": 0.17204301075268816,
+        "unique_char_ratio": 0.328125
+      },
+      "binary_sign_change": 0.1536870757918552,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.9454851150512695,
+          "gradient": 0.5180596113204956,
+          "ce": 7.408773422241211,
+          "frame": 0.8212680220603943,
+          "predictive": 1.0641653537750244,
+          "predictive_local": 1.008763074874878,
+          "predictive_phrase": 1.1086058616638184,
+          "predictive_topic": 1.0751268863677979
+        },
+        {
+          "step": 80,
+          "loss": 6.657362937927246,
+          "gradient": 0.08612948656082153,
+          "ce": 6.153160572052002,
+          "frame": 0.6204973459243774,
+          "predictive": 1.08600914478302,
+          "predictive_local": 0.9299406409263611,
+          "predictive_phrase": 1.1236157417297363,
+          "predictive_topic": 1.2044708728790283
+        },
+        {
+          "step": 160,
+          "loss": 6.462530136108398,
+          "gradient": 0.04306305572390556,
+          "ce": 5.961761474609375,
+          "frame": 0.615597665309906,
+          "predictive": 1.0789978504180908,
+          "predictive_local": 0.904130220413208,
+          "predictive_phrase": 1.1672930717468262,
+          "predictive_topic": 1.1655702590942383
+        },
+        {
+          "step": 240,
+          "loss": 6.340120792388916,
+          "gradient": 0.07378697395324707,
+          "ce": 5.845579147338867,
+          "frame": 0.6115394830703735,
+          "predictive": 1.0635255575180054,
+          "predictive_local": 0.877720832824707,
+          "predictive_phrase": 1.1333941221237183,
+          "predictive_topic": 1.1794614791870117
+        },
+        {
+          "step": 260,
+          "loss": 6.386265277862549,
+          "gradient": 0.04621522128582001,
+          "ce": 5.8937225341796875,
+          "frame": 0.6093321442604065,
+          "predictive": 1.0590753555297852,
+          "predictive_local": 0.878984808921814,
+          "predictive_phrase": 1.1048438549041748,
+          "predictive_topic": 1.193397045135498
+        }
+      ]
+    },
+    "glim_vs_permuted_code": {
+      "semantic_margin_gain_bpc": 0.02247515320777893,
+      "validation_bpc_gain": 1.1595883225833639,
+      "same_suffix_pair_gain": -0.017578125,
+      "gates": {
+        "glim_semantic_structure_gain": true,
+        "glim_bpc_structure_gain": true,
+        "same_parameter_count": true,
+        "same_xnor_eligible_ops": true
+      },
+      "passed": true
+    }
+  },
+  "verdict": "NO_CONFIRMED_LEARNED_MEANING_FORMULA",
+  "packed_execution": {
+    "xnor_eligible_reported_per_candidate": true,
+    "actual_packed_xnor": 0
+  },
+  "claim_boundary": "Float backpropagation trains latent binary weights in this formula search; no no-BP or executed-packed claim is made.",
+  "horizon_lane_objective": {
+    "control_horizons": [
+      1,
+      1,
+      1
+    ],
+    "candidate_horizons": [
+      1,
+      4,
+      16
+    ],
+    "lanes": {
+      "local": 32,
+      "phrase": 16,
+      "topic": 16
+    },
+    "compiler": "fixed bipolar products over the complete 64-bit GLIM word",
+    "compiler_unique_rows": {
+      "frames": 1236,
+      "local32": 1236,
+      "phrase16": 1070,
+      "topic16": 1075,
+      "combined64": 1236
+    },
+    "same_parameters_as_control": true,
+    "same_inference_ops_as_control": true,
+    "inference_extra_ops": 0,
+    "training_head_can_be_dropped": true
+  }
+}

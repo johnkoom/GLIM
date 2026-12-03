@@ -1,0 +1,127 @@
+{
+  "experiment_name": "GLIM115_MIXER_HYENA",
+  "question": "같은 58비트 50M T256에서 Hyena 장거리 합성곱이 본체 B를 이기는가.",
+  "smoke": false,
+  "config": {
+    "seq_len": 256,
+    "batch": 24,
+    "hidden": 512,
+    "layers": 6,
+    "lr": 0.0008,
+    "bf16": true,
+    "seed": 1061,
+    "vocab": 1817,
+    "body_b": "RWKV + s=log2τ",
+    "body_hyena": "implicit FFT Hyena, causal short conv, no Safari",
+    "cache": "/content/drive/MyDrive/GLIM105/glim_105_corpus_cache_50m.npz",
+    "parent": "114 FAIL XLSTM slope -0.118"
+  },
+  "tracks": {
+    "B": {
+      "track": "B",
+      "desc": "본체 B RWKV bits58 + s=log2τ",
+      "config": {
+        "sub": "bits58",
+        "decay": "s"
+      },
+      "params": 19877657,
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.153879717673064
+      },
+      "glim_init_max_error": NaN,
+      "halflife_init": {
+        "median": 16.00023651123047,
+        "p10": 1.7392126321792603,
+        "p90": 147.19305419921875,
+        "max": 256.0,
+        "frac_lt2": 0.125,
+        "frac_5_50": 0.4140625,
+        "frac_ge256": 0.001953125
+      },
+      "halflife_final": {
+        "median": 13.616374015808105,
+        "p10": 1.3111785650253296,
+        "p90": 122.62821960449219,
+        "max": 247.12107849121094,
+        "frac_lt2": 0.17740885416666666,
+        "frac_5_50": 0.3951822916666667,
+        "frac_ge256": 0.0
+      },
+      "metrics": {
+        "ce": 2.362917449325323,
+        "bpc": 3.4089692861716423,
+        "ppl": 10.621895132965038,
+        "ce_front": 2.4252264780156754,
+        "ce_mid": 2.344758182413438,
+        "ce_back": 2.3192810457806257
+      },
+      "tail": {
+        "rare_ce": 9.401574492454529,
+        "rare_bpc": 13.563604896812322,
+        "rare_entropy": 4.827327388525009,
+        "rare_tokens": 80,
+        "head_ce": 2.3586187664370724,
+        "head_tokens": 130992
+      },
+      "residual_norm": 0.0,
+      "steps": 8138,
+      "seconds": 850.7345104217529
+    },
+    "HYENA": {
+      "track": "HYENA",
+      "desc": "bits58 + Hyena implicit FFT long conv",
+      "params": 19966745,
+      "hyena": {
+        "blocks": 6,
+        "ff_factor": 4,
+        "short_kernel": 3,
+        "filter_emb": 16,
+        "implicit_fft": true,
+        "safari": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.153879717673064
+      },
+      "metrics": {
+        "ce": 2.402915596961975,
+        "bpc": 3.466674415411785,
+        "ppl": 11.055362418164593,
+        "ce_front": 2.4496472302605126,
+        "ce_mid": 2.383811378479004,
+        "ce_back": 2.3756094505620555
+      },
+      "tail": {
+        "rare_ce": 9.374392753839492,
+        "rare_bpc": 13.52438993730967,
+        "rare_entropy": 4.8164301931858065,
+        "rare_tokens": 80,
+        "head_ce": 2.3986579444916005,
+        "head_tokens": 130992
+      },
+      "steps": 8138,
+      "seconds": 381.45920395851135
+    }
+  },
+  "glim60_bpc": 2.9125728549,
+  "seconds": 1232.8791263103485,
+  "partial": false,
+  "verdict": {
+    "pass": false,
+    "bpc_gain_hyena_vs_b": -0.05770512924014248,
+    "back_gain_hyena_vs_b": -0.056328404781429864,
+    "b_bpc": 3.4089692861716423,
+    "hyena_bpc": 3.466674415411785,
+    "b_vs_glim60_pct_behind": 17.04322796377519,
+    "hyena_vs_glim60_pct_behind": 19.024470394949457,
+    "params_b": 19877657,
+    "params_hyena": 19966745,
+    "thin_mixer": false,
+    "rule": "같은 런 HYENA BPC ≤ B BPC − 0.010 이고 파라미터 ≥ B",
+    "next_if_pass": "HYENA로 T512 기울기. 50M 승리가 2G 1.5는 아님.",
+    "next_if_fail": "이 Hyena 접음. 20M 순환+비트 줄은 여기까지. v44/v45 아님."
+  }
+}

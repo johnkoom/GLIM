@@ -1,0 +1,226 @@
+{
+  "config": {
+    "experiment": "GLIM3_617_CONTEXTUAL_OPERATOR_METRIC_SCOUT_V1",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "chars": 2000000,
+    "vocab": 384,
+    "dim": 128,
+    "rounds": 6,
+    "seq_len": 24,
+    "burn_in": 4,
+    "batch_size": 8,
+    "negative_samples": 64,
+    "half_lives": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "tbptt": 4,
+    "round_grad_scale": 0.5,
+    "control_margin": 0.05,
+    "steps": 300,
+    "lr": 0.002,
+    "device": "cuda",
+    "coverage_train": 0.9501050114631653,
+    "coverage_eval": 0.9408699870109558,
+    "shuffle": {
+      "hangul_rows": 373,
+      "moved_hangul_rows": 373,
+      "moved_rate": 1.0,
+      "unique_true": 384,
+      "unique_shuffled": 384
+    },
+    "parameters_per_arm": 36609,
+    "context_dependence_self_test": {
+      "token_pair": [
+        5,
+        57
+      ],
+      "program_hamming": 227,
+      "distances": [
+        55,
+        65,
+        71,
+        69,
+        65,
+        69,
+        57,
+        57,
+        65,
+        60,
+        66,
+        68,
+        67,
+        67,
+        72,
+        64
+      ],
+      "unique_distances": [
+        55,
+        57,
+        60,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        71,
+        72
+      ],
+      "pass": true
+    },
+    "binary_contract": {
+      "token_input": "fixed 58-bit address, no embedding table",
+      "context": "bipolar Feistel plus log2-spaced binary overwrite lanes",
+      "candidate_output": "address-assembled intervention plus XNOR score",
+      "train_scaffold": "STE, CE, AdamW"
+    },
+    "verdict_contract": {
+      "KILL": "true GLIM does not beat both controls by 0.050 BPC",
+      "PARK_PENDING_101": "true GLIM beats both controls by >= 0.050; absolute 101 gate remains",
+      "PROMOTE": "reserved for a paired GLIM3-101 absolute BPC win"
+    }
+  },
+  "initial": {
+    "true_bpc": 8.955109600486486,
+    "shuffled_bpc": 8.940812138108532,
+    "commuting_bpc": 8.930064282989287,
+    "gain_vs_shuffled": -0.014297462377953707,
+    "gain_vs_commuting": -0.025045317497198738
+  },
+  "history": [
+    {
+      "step": 50,
+      "train_true_bpc": 6.211563442549991,
+      "train_shuffled_bpc": 6.353473207082929,
+      "train_commuting_bpc": 6.327393069975489,
+      "grad_norm_true": 0.1278422325849533,
+      "grad_norm_shuffled": 0.13841940462589264,
+      "grad_norm_commuting": 0.6695011854171753,
+      "heldout_true_bpc": 8.959615574602866,
+      "heldout_shuffled_bpc": 8.950861657673949,
+      "heldout_commuting_bpc": 8.858475157370211,
+      "gain_vs_shuffled": -0.00875391692891725,
+      "gain_vs_commuting": -0.10114041723265466,
+      "excess_vs_shuffled": 0.005543545449036458,
+      "excess_vs_commuting": -0.07609509973545592,
+      "elapsed_sec": 54.74533939361572
+    },
+    {
+      "step": 100,
+      "train_true_bpc": 6.3665321937282435,
+      "train_shuffled_bpc": 6.2267446951069525,
+      "train_commuting_bpc": 6.21603223975001,
+      "grad_norm_true": 0.13662280142307281,
+      "grad_norm_shuffled": 0.12368451803922653,
+      "grad_norm_commuting": 0.6162591576576233,
+      "heldout_true_bpc": 8.935785343197788,
+      "heldout_shuffled_bpc": 8.924113969907186,
+      "heldout_commuting_bpc": 8.852648929770707,
+      "gain_vs_shuffled": -0.01167137329060175,
+      "gain_vs_commuting": -0.08313641342708067,
+      "excess_vs_shuffled": 0.002626089087351957,
+      "excess_vs_commuting": -0.05809109592988193,
+      "elapsed_sec": 103.67654991149902
+    },
+    {
+      "step": 150,
+      "train_true_bpc": 6.309743522413345,
+      "train_shuffled_bpc": 6.396340226775786,
+      "train_commuting_bpc": 6.3167879317926845,
+      "grad_norm_true": 0.12759138643741608,
+      "grad_norm_shuffled": 0.13563738763332367,
+      "grad_norm_commuting": 0.7065722346305847,
+      "heldout_true_bpc": 8.908000886684073,
+      "heldout_shuffled_bpc": 8.932022477452012,
+      "heldout_commuting_bpc": 8.84653219481012,
+      "gain_vs_shuffled": 0.02402159076793886,
+      "gain_vs_commuting": -0.06146869187395332,
+      "excess_vs_shuffled": 0.03831905314589257,
+      "excess_vs_commuting": -0.03642337437675458,
+      "elapsed_sec": 153.50011658668518
+    },
+    {
+      "step": 200,
+      "train_true_bpc": 6.328947793139289,
+      "train_shuffled_bpc": 6.2764889570425115,
+      "train_commuting_bpc": 6.138276819503124,
+      "grad_norm_true": 0.1311446726322174,
+      "grad_norm_shuffled": 0.12263285368680954,
+      "grad_norm_commuting": 0.5618098378181458,
+      "heldout_true_bpc": 8.913193157568722,
+      "heldout_shuffled_bpc": 8.893663925623972,
+      "heldout_commuting_bpc": 8.805671008774276,
+      "gain_vs_shuffled": -0.01952923194474998,
+      "gain_vs_commuting": -0.10752214879444644,
+      "excess_vs_shuffled": -0.005231769566796274,
+      "excess_vs_commuting": -0.0824768312972477,
+      "elapsed_sec": 203.50616097450256
+    },
+    {
+      "step": 250,
+      "train_true_bpc": 6.36701787273428,
+      "train_shuffled_bpc": 6.3261768086685874,
+      "train_commuting_bpc": 6.075272007255439,
+      "grad_norm_true": 0.1327948272228241,
+      "grad_norm_shuffled": 0.11820004135370255,
+      "grad_norm_commuting": 0.6218521595001221,
+      "heldout_true_bpc": 8.914929322429183,
+      "heldout_shuffled_bpc": 8.8952389140768,
+      "heldout_commuting_bpc": 8.791893249303456,
+      "gain_vs_shuffled": -0.01969040835238367,
+      "gain_vs_commuting": -0.12303607312572673,
+      "excess_vs_shuffled": -0.0053929459744299635,
+      "excess_vs_commuting": -0.09799075562852799,
+      "elapsed_sec": 252.86604619026184
+    },
+    {
+      "step": 300,
+      "train_true_bpc": 6.348429987829028,
+      "train_shuffled_bpc": 6.245462598896258,
+      "train_commuting_bpc": 6.302670219948658,
+      "grad_norm_true": 0.12432197481393814,
+      "grad_norm_shuffled": 0.1112888902425766,
+      "grad_norm_commuting": 0.6660781502723694,
+      "heldout_true_bpc": 8.893133531128711,
+      "heldout_shuffled_bpc": 8.8911726709349,
+      "heldout_commuting_bpc": 8.77206301905592,
+      "gain_vs_shuffled": -0.0019608601938116976,
+      "gain_vs_commuting": -0.12107051207279085,
+      "excess_vs_shuffled": 0.01233660218414201,
+      "excess_vs_commuting": -0.09602519457559211,
+      "elapsed_sec": 302.020033121109
+    }
+  ],
+  "final": {
+    "true_bpc": 8.893133531128711,
+    "shuffled_bpc": 8.8911726709349,
+    "commuting_bpc": 8.77206301905592,
+    "gain_vs_shuffled": -0.0019608601938116976,
+    "gain_vs_commuting": -0.12107051207279085,
+    "excess_vs_shuffled": 0.01233660218414201,
+    "excess_vs_commuting": -0.09602519457559211,
+    "verdict": "KILL"
+  },
+  "generations": [
+    {
+      "prompt": "오늘 연구실에서 우리는",
+      "true": "험라현좋거걸완'병초얼사영후사속열우언법나활분초번살드인갔처알심남받판명냐구(엄했처명를졌방면피동\"국겠소적토주된도금동등속점째급새많울론예싶모통냐평군어내체올모법청느활번하물치항계은가누활 예충국사",
+      "shuffled": "행참후태동연내별매채금은라까눈대모력얼되목회까또째론민있할석랑정는있원순했오격역두찬쳐써든필터이활책떤엇자날항국발님인에형하마언재럼트해드화표렸긴된북번아목설록투우와통차수히기타체러등쳐포에해다한악않",
+      "commuting": "운과어든하알일험의차누수회새권특앉터귀학서외결네는게앉어권답북히에해매?버자갈던몸네따존트금이포상금귀매일열 재제스날귀의졌의해할권제점두로목?심자학증격이라길후스져통새관인몸최요뒤래언말\n조사른없래"
+    },
+    {
+      "prompt": "인공지능이 긴 문맥을 기억하려면",
+      "true": "린대같심찾된라강받주져입고계실확)사경강막쪽먼라위달신귀미물설격채잘싶나달목족였처체당알앞론아련우(학와째위산존견너몸이돈래것요못키른그살후불라식사약예아재반움반석신높디추취잠길늘예설언건린야힘습리전",
+      "shuffled": "갔향렸견환문환신장지품필그갔람지알포양혼울육렸언째연아파녀록림편영와작또바던손히변평겠가계두떠달미을조긴올?전중추김권\n호함있죽그피족다데까북배민화엇끝불출러경후반길본엄노저된하상르간경루프족쳐라택번",
+      "commuting": "장이효림알 주은?약든술매게을매작든끼남예갔식증안원.네므격른아무감힘장차성등는허며애보예누습할법람업여편방통무료눈높속답능할거듯또받은금완허냐않청갈충특막난일?경이당힘계졌차편인재비의그.추안다개서"
+    }
+  ]
+}

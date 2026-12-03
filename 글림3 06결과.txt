@@ -1,0 +1,174 @@
+ Mounted at /content/drive
+[DEVICE] cuda | AMP=True dtype=torch.bfloat16
+[DATA] reading /content/drive/MyDrive/korean_corpus.txt
+[GLIM-FRAME] shape=(2561, 58) valid_vocab=2560 raw_unique=100.000% (<UNK> excluded)
+[DATA] vocab=2,561 train_windows=11,249,936 val_windows=4,999,744 unk=0.000000%
+[SEED] model_init=42
+[VERIFY-REPEAT] loop word2=0.915 word3=0.914 varied-word2=0.000
+[VERIFY] fixed-word invariants, frame uniqueness, and full/step equivalence
+[VERIFY-CA] associative scan, one-step recurrence, and reversibility
+[VERIFY-CA] scan=0.00e+00 previous=0.00e+00 reverse=0.00e+00 levels=[0.0, 1.0]
+[VERIFY-CA] six-bit word roundtrip=0.00e+00
+[VERIFY] FP32 state=0.00e+00 logits=0.00e+00 | AMP state=0.00e+00 logits=0.00e+00 argmax-mismatch=0.000e+00 | levels=42
+[PRICE] binary_params=20,541,955 (1.016x GLIM2) packed=2.468 MiB | XNOR-eligible/tok=162,364,416 CA-Boolean/tok=73,728 actual-packed=0
+[STATE] binary context cache=36,960 bits/4,620 bytes | transformer KV=0
+[MEMORY] effective-batch=512 micro=256 accum=2 logits/micro=0.313 GiB VxV=0
+[PROTOTYPE-INIT] unique=100.0000% positive=46.6130% xor+=49.9049% gain=0.571
+[STEP-0] GLIM BPC=12.4777 probe BPC=12.0982 adj-word=0.966 adj-sign=0.385 identity-change=0.939 write=0.470
+[SEED] training=1043
+[TRAIN] short-run steps=500/21,973 batch=512 micro=256 accum=2 seq=256 sampled_windows=256,000
+[TRAIN] 1/500 glim=8.6214 probe=8.3687 grad=26612.785
+[TRAIN] 100/500 glim=6.1132 probe=7.2989 grad=932.104
+[TRAIN] 200/500 glim=5.3290 probe=5.2447 grad=1000.769
+  [MINI-VAL] GLIM BPC=6.9695 probe BPC=6.8457 state+=0.406 adj-flip=0.817 identity-change=0.915 write=0.490 consensus=0.503 density=0.490
+[GENERATE-250/GLIM/sample] 봄비가 내리는 저녁,  하 보하 은    가어   가 한  이이 서은 
+서의하  하고 에   
+이  
+ 
+ 는 에어 어  이     자 시   의  을의.에 보지기    는 을     보한지  서 
+[GENERATE-250/GLIM/greedy] 봄비가 내리는 저녁                                                                                                    
+[GENERATE-250/PROBE/sample] 봄비가 내리는 저녁한  는 없에 .  는 고를  를한 있  다다자한지 은를가고  의 적한   가다하 하의에 하 에기이의  다 , 를 으 
+   의 신는에다에 라시어    그 .도 기  니,  자서 
+[GENERATE-250/PROBE/greedy] 봄비가 내리는 저녁                                                                                                    
+[GENERATE-250/GLIM/sample] 오늘 아침에 일어나니어  에  에 에    아로   어 로  .이 으은 하한에고  의  의   어 의 의 아 을 의있 은  고   어 니 일   의   하이하 수인로 보  
+ 하"     어그  그 
+[GENERATE-250/GLIM/greedy] 오늘 아침에 일어나니                                                                                                    
+[GENERATE-250/PROBE/sample] 오늘 아침에 일어나니를  의 적있 에    고한 나 고 수  이이있어하 의그을로  의  하   가이에 . 가 하 가그 에 도서 게 고 리 게   가 적을하는하 게도서   사
+ 의 을 가 인있그 것  
+[GENERATE-250/PROBE/greedy] 오늘 아침에 일어나니                                                                                                    
+[GENERATE-250/GLIM/sample] 한글은 세종대왕이 만든   을 여  지    가,   는 한  이이 로
+ 하있의로  하  하   은 의 하 은 하 는것 은  .     들 것   을   하.다 게있를    아 을     해한"  고 
+[GENERATE-250/GLIM/greedy] 한글은 세종대왕이 만든                                                                                                    
+[GENERATE-250/PROBE/sample] 한글은 세종대왕이 만든   하게시하 지  사 어서  나로 서  이다,은하 지사가고  하에 .   가 의 지에에 의 는그 에  도  을  으 리서  . 정는하는하 리사어 으 
+  의  서  정해사 리그 
+[GENERATE-250/PROBE/greedy] 한글은 세종대왕이 만든                                                                                                    
+[GENERATE-250/GLIM/sample] 인공지능이란 컴퓨터가으  을  의 지    고아   한 기  이이 가가 
+으에고  
+은 에   , 다 의 은 하 하리 어  이     것 해   에   하이에 었나리 도  은 는      인  있으 
+[GENERATE-250/GLIM/greedy] 인공지능이란 컴퓨터가                                                                                                    
+[GENERATE-250/PROBE/sample] 인공지능이란 컴퓨터가
+서 의 라가 가    도서 아 한 있  이는 고로 가
+.의  하가 의   지는  에 가 하 하한 지 서사 아 한 었 게   의 보는의는
+ 자나기 적 로에 을     들그   사 
+[GENERATE-250/PROBE/greedy] 인공지능이란 컴퓨터가                                                                                                    
+[3-06-COLLAPSE/250] repeat4=0.9897 dominant=1.0000 unique=0.0100 cycle=0.0000 cross6=0.0000 word2=0.0000 word3=0.0000 cross-word2=0.0000 gates={'repeat4': False, 'suffix_cycle': True, 'cross_prompt': True, 'unique': False, 'word_bigram': True, 'word_trigram': True, 'cross_prompt_word_bigram': True} pass=False
+---------------------------------------------------------------------------
+KeyboardInterrupt                         Traceback (most recent call last)
+/tmp/ipykernel_6478/2810212785.py in <cell line: 0>()
+   2685 
+   2686 if __name__ == "__main__":
+-> 2687     main()
+
+15 frames/tmp/ipykernel_6478/2810212785.py in main()
+   2681     print(f"[DEVICE] {DEVICE} | AMP={USE_AMP} dtype={AMP_DTYPE}")
+   2682     data = load_data()
+-> 2683     train(data)
+   2684 
+   2685 
+
+/tmp/ipykernel_6478/2810212785.py in train(data)
+   2265                 micro_weight = len(micro_starts) / len(starts)
+   2266                 with autocast_ctx():
+-> 2267                     glim_logits, binary_states = train_model(
+   2268                         x, return_states=True
+   2269                     )
+
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)
+   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]
+   1778         else:
+-> 1779             return self._call_impl(*args, **kwargs)
+   1780 
+   1781     # torchrec tests the code consistency with the following code
+
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)
+   1788                 or _global_backward_pre_hooks or _global_backward_hooks
+   1789                 or _global_forward_hooks or _global_forward_pre_hooks):
+-> 1790             return forward_call(*args, **kwargs)
+   1791 
+   1792         result = None
+
+/tmp/ipykernel_6478/2810212785.py in forward(self, token_ids, return_states, return_diagnostics, context_mode)
+   1335         context_mode="full",
+   1336     ):
+-> 1337         return self.forward_frames(
+   1338             self.frame_table[token_ids],
+   1339             return_states=return_states,
+
+/tmp/ipykernel_6478/2810212785.py in forward_frames(self, frames01, return_states, return_diagnostics, context_mode)
+   1321         context_mode="full",
+   1322     ):
+-> 1323         return self._forward_words(
+   1324             self.encode_frames(frames01),
+   1325             return_states=return_states,
+
+/tmp/ipykernel_6478/2810212785.py in _forward_words(self, identity, return_states, return_diagnostics, context_mode)
+   1298                 diagnostics.append(layer_diagnostics)
+   1299             elif self.training and USE_LAYER_CHECKPOINT and states.requires_grad:
+-> 1300                 states = checkpoint(
+   1301                     lambda state, active_layer=layer: active_layer(
+   1302                         state, context_mode=context_mode
+
+/usr/local/lib/python3.12/dist-packages/torch/_compile.py in inner(*args, **kwargs)
+     52                 fn.__dynamo_disable = disable_fn  # type: ignore[attr-defined]
+     53 
+---> 54             return disable_fn(*args, **kwargs)
+     55 
+     56         return inner
+
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py in _fn(*args, **kwargs)
+   1261                         ):
+   1262                             return fn(*args, **kwargs)
+-> 1263                     return fn(*args, **kwargs)
+   1264                 finally:
+   1265                     set_eval_frame(None)
+
+/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py in checkpoint(function, use_reentrant, context_fn, determinism_check, debug, early_stop, *args, **kwargs)
+    510         # Runs pre-forward logic
+    511         next(gen)
+--> 512         ret = function(*args, **kwargs)
+    513         # Runs post-forward logic
+    514         try:
+
+/tmp/ipykernel_6478/2810212785.py in <lambda>(state, active_layer)
+   1299             elif self.training and USE_LAYER_CHECKPOINT and states.requires_grad:
+   1300                 states = checkpoint(
+-> 1301                     lambda state, active_layer=layer: active_layer(
+   1302                         state, context_mode=context_mode
+   1303                     ),
+
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _wrapped_call_impl(self, *args, **kwargs)
+   1777             return self._compiled_call_impl(*args, **kwargs)  # type: ignore[misc]
+   1778         else:
+-> 1779             return self._call_impl(*args, **kwargs)
+   1780 
+   1781     # torchrec tests the code consistency with the following code
+
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py in _call_impl(self, *args, **kwargs)
+   1788                 or _global_backward_pre_hooks or _global_backward_hooks
+   1789                 or _global_forward_hooks or _global_forward_pre_hooks):
+-> 1790             return forward_call(*args, **kwargs)
+   1791 
+   1792         result = None
+
+/tmp/ipykernel_6478/2810212785.py in forward(***failed resolving arguments***)
+   1151     ):
+   1152         del identity
+-> 1153         memory, transition_bits, stats = self._memory_from_sequence(
+   1154             current, context_mode, return_diagnostics
+   1155         )
+
+/tmp/ipykernel_6478/2810212785.py in _memory_from_sequence(self, current, context_mode, return_diagnostics)
+   1106             state_bits = _phase_horizons(state_bits, inverse=True)
+   1107             previous_bits = _phase_horizons(previous_bits, inverse=True)
+-> 1108             memory = bits_to_fixed_word(state_bits)
+   1109         else:
+   1110             raise ValueError(f"unknown context mode: {context_mode}")
+
+/tmp/ipykernel_6478/2810212785.py in bits_to_fixed_word(bits)
+    937 
+    938 def bits_to_fixed_word(bits):
+--> 939     weights = torch.tensor(
+    940         [1, 2, 4, 8, 16, -32], device=bits.device, dtype=bits.dtype
+    941     ) / (1 << WORD_FRAC_BITS)
+
+KeyboardInterrupt: 

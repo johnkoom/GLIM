@@ -1,0 +1,119 @@
+{
+  "experiment_name": "GLIM121_MEANING_RANK",
+  "code_version": "121_RANK_FT_V2",
+  "question": "120 ckpt에 글자보존 가짜 순위를 얹으면 미학습 쌍 순위가 오르고 복사 초과압축이 줄면서 val이 안 무너지는가.",
+  "config": {
+    "ckpt120": "G:\\내 드라이브\\GLIM120\\glim_120_xlstm_2g_12l.pt",
+    "ckpt121": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_121_meaning_rank.pt",
+    "steps": 2500,
+    "lr": 0.0002,
+    "rank_lambda": 0.5,
+    "margin": 0.05,
+    "micro": 2,
+    "seq": 512,
+    "pairs": 60,
+    "not": "empty splice, pronoun swap, char shuffle, Seoul contrast, inverse-freq, LS, 2G scratch"
+  },
+  "frozen": {
+    "ckpt_step": 156367,
+    "rank": {
+      "n": 60,
+      "acc": 0.95,
+      "kind_acc": {
+        "swap": 1.0,
+        "clause_shuffle": 0.9,
+        "repeat_insert": 0.95
+      }
+    },
+    "probe": {
+      "bpc": {
+        "coherent_market": 2.7497224275580545,
+        "echo_price": 2.442063179377529,
+        "coref_ok": 1.7524498976702525,
+        "coref_break": 2.486313799496577,
+        "village_ok": 1.805501729947205,
+        "village_loop": 2.0374829363206164
+      },
+      "coref_penalty": 0.7338639018263244,
+      "loop_residual": -2.4897332991703056,
+      "event_residual": -1.7911522916295417,
+      "copy_gap": 0.6985810075407639
+    },
+    "val_bpc": 2.1098609360581557,
+    "mini_bpc": 2.1057764515584774,
+    "gen": [
+      {
+        "prompt": "어제 시장에서",
+        "generated": "는 이미 시장 규모가 아주 큰 편이라 어리둥절했다. 하지만 시장의 기업들은 그 이상의 경쟁력을 갖추었다.\n오늘날 대부분의 업종에서 이러한 경쟁은 아직도 많은 분야에서 발생하고 있다. 특히 대부업의 경우 그 중심에는 "
+      },
+      {
+        "prompt": "인공지능이 긴 문맥을 기억하려면",
+        "generated": " 언어 활동을 통해 인간의 경험과 지식을 기술해야 한다. 인간은 경험하는 것보다는 그것을 기초로 한 삶 속에서 삶을 살아간다. 이렇게 되면 우리는 자신의 삶에 대해 가치있는 것을 알게 된다. 자신이 어떤 사람인지를 "
+      },
+      {
+        "prompt": "서울의 날씨는",
+        "generated": " 이천이십삼년보다 오점이도 떨어졌다. 이천팔년 이후, 이천십오년 같은 행사의 삼점이도는 이점구도였다. 특히 이천년 이점이도(이점팔도)와 이천사년 이용자 수는 이백십삼점칠도로 역대 최저치를 기록했다.\n\n이천십육년 이월"
+      }
+    ]
+  },
+  "after": {
+    "rank": {
+      "n": 60,
+      "acc": 0.9333333333333333,
+      "kind_acc": {
+        "swap": 1.0,
+        "clause_shuffle": 0.9,
+        "repeat_insert": 0.9
+      }
+    },
+    "probe": {
+      "bpc": {
+        "coherent_market": 2.9739996710860668,
+        "echo_price": 2.4919880230964937,
+        "coref_ok": 1.7597283754374176,
+        "coref_break": 2.4963467513999604,
+        "village_ok": 1.8816033650233943,
+        "village_loop": 2.0777535339333975
+      },
+      "coref_penalty": 0.7366183759625429,
+      "loop_residual": -2.4494627015575245,
+      "event_residual": -1.5668750481015294,
+      "copy_gap": 0.8825876534559951
+    },
+    "val_bpc": 2.1485249523634438,
+    "mini_bpc": 2.141009344111101,
+    "gen": [
+      {
+        "prompt": "어제 시장에서",
+        "generated": "는 이백만원 이상 결제 시 최대 오백만원까지 혜택을 주고 있다.\n\n이와 함께 고물가 시대에 최고의 주거 상품을 찾기 위해 지난 오년간 육십만원 상당의 주택을 구입했다.\n부동산을 구매하면 오년 거치 삼년 거래를 통해 "
+      },
+      {
+        "prompt": "인공지능이 긴 문맥을 기억하려면",
+        "generated": " 언어 활동을 통해 인간의 감정과 인생의 감성이 어떻게 작용하는지 이해하고 그 문맥 속에 감추어 둔 감각을 파악해야 한다.\n\n이천이십사 함영민\n\n인생의모임 안내 주제\n\n한 가지 사실을 알려드리자면 \" \"이라고 하면 "
+      },
+      {
+        "prompt": "서울의 날씨는",
+        "generated": " 온화하게 변했다. 사람들은 모두 자신의 행동을 지탄하기 시작했다.\n아프리카 여행을 떠나는 것도 나쁘지는 않았다.\n나는 비가 많이 와서 오랫동안 고생했던 일본 사람도 있었다. 하지만 그들이 나에게 어떻게 대했는지는 "
+      }
+    ]
+  },
+  "verdict": {
+    "pass": false,
+    "rank_up": false,
+    "copy_down": false,
+    "coref_ok": true,
+    "val_ok_vs_sealed": false,
+    "val_ok_vs_frozen": false,
+    "gate": {
+      "rank_acc_up": true,
+      "copy_gap_down": true,
+      "coref_penalty_ge": 0.5,
+      "val_bpc_le": 2.1399
+    },
+    "rule": "held-out rank acc up AND copy_gap down AND coref>=0.50 AND val <= frozen+0.030",
+    "next_if_pass": "주제 이탈이 줄었는지 생성 로그를 사람이 본다. 2G는 사람.",
+    "next_if_fail": "순위만 맞으면 화장. 2G로 안 키움."
+  },
+  "claim_boundary": "120 short meaning-rank finetune. Not 2G, not slope, not 1.5. 120 ckpt not overwritten.",
+  "seconds": 1101.3920900821686
+}

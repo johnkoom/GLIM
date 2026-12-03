@@ -1,0 +1,216 @@
+{
+  "verdict": "GLIM3_442R_QUALITY_FAIL_CLOSE_KV_LINEAR_ATTENTION",
+  "code_version": "GLIM3_442R_XNOR_NONNEGATIVE_KV_LINEAR_ATTENTION_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true,
+    "address_bits_per_head": 4,
+    "address_buckets_per_head": 16,
+    "value_bits_per_head": 16,
+    "single_winner": false,
+    "all_exact_address_matches_accumulated": true,
+    "integer_value_ledger": true,
+    "second_glim_native_read_compose": true,
+    "key_query_bits_per_head": 8,
+    "exact_address_buckets": false,
+    "integer_kv_outer_product_ledger": true,
+    "softmax": false,
+    "signed_similarity": false,
+    "nonnegative_xnor_count_weight": true,
+    "integer_weight_range": [
+      0,
+      8
+    ],
+    "normalized_by_total_xnor_count": true
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9707337617874146,
+      "relation_sign_flip_fraction": 0.04150390625,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.155634880065918
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.0025098621845245
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.706575229763985
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.533838555216789
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9707337617874146,
+      "relation_sign_flip_fraction": 0.0384114570915699,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.164239749312401
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 4.993862137198448
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.682356640696526
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.523504689335823
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9855884313583374,
+      "relation_sign_flip_fraction": 0.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.15253221988678
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.00037744641304
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.69167597591877
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.538083046674728
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "qk_dot_xnor_mismatches": 0,
+    "xnor_numerator_mismatches": 0,
+    "xnor_denominator_mismatches": 0,
+    "nonbinary_qkv_values": 0,
+    "tested_scores": 16384,
+    "nonempty_read_fraction": 1.0
+  },
+  "activation": {
+    "mid_q3_state_change_fraction": 0.9687156677246094,
+    "main_control_final_q3_difference_fraction": 0.8445062637329102,
+    "main_anchor_final_q3_difference_fraction": 0.8609275817871094,
+    "main_control_argmax_difference_fraction": 0.40087890625,
+    "main_anchor_argmax_difference_fraction": 0.3671875,
+    "linear_read_nonempty_fraction": 0.9982329532504082,
+    "linear_memory_nonzero_fraction": 0.9442424774169922
+  },
+  "direct_gate_pass": true,
+  "direct_gate_failures": [],
+  "quality": {
+    "arms": {
+      "main": {
+        "bpc": 6.698547068983316,
+        "accuracy": 0.25555419921875
+      },
+      "control": {
+        "bpc": 6.666913529857993,
+        "accuracy": 0.25250244140625
+      },
+      "anchor": {
+        "bpc": 6.66339224204421,
+        "accuracy": 0.25335693359375
+      }
+    },
+    "comparisons": {
+      "anchor": {
+        "mean_bpc_difference": 0.03515482693910599,
+        "bpc_improvement": -0.03515482693910599,
+        "window_net_win_percentage_points": -21.875,
+        "bootstrap_95_interval": [
+          0.02197191072627902,
+          0.048693707073107356
+        ]
+      },
+      "control": {
+        "mean_bpc_difference": 0.031633539125323296,
+        "bpc_improvement": -0.031633539125323296,
+        "window_net_win_percentage_points": -22.65625,
+        "bootstrap_95_interval": [
+          0.01849776804447174,
+          0.04448031317442655
+        ]
+      }
+    },
+    "quality_gate_pass": false
+  },
+  "elapsed_seconds": 21.981379500008188,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "787e84954f6c9d6e1f9617d5cb3b00bc78db6e6d853c0d58aa5a54760a511a6c",
+    "card": "7c3bf9c42acd460737ec2e8e1d8f09836f405cf967b2594411b5b33217efbed2"
+  },
+  "claim_boundary": "same-origin dim64 nonnegative-XNOR-linear-attention primary screen; no official 58/66/38 or quality-improvement claim before independent split"
+}

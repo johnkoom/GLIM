@@ -1,0 +1,124 @@
+{
+  "config": {
+    "experiment": "GLIM3_617_CONTEXTUAL_OPERATOR_METRIC_SCOUT_V1",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "chars": 300000,
+    "vocab": 192,
+    "dim": 32,
+    "rounds": 4,
+    "seq_len": 12,
+    "burn_in": 2,
+    "batch_size": 6,
+    "negative_samples": 16,
+    "half_lives": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "steps": 3,
+    "lr": 0.002,
+    "device": "cpu",
+    "coverage_train": 0.900866687297821,
+    "coverage_eval": 0.835266649723053,
+    "shuffle": {
+      "hangul_rows": 187,
+      "moved_hangul_rows": 187,
+      "moved_rate": 1.0,
+      "unique_true": 192,
+      "unique_shuffled": 192
+    },
+    "parameters_per_arm": 3009,
+    "binary_contract": {
+      "token_input": "fixed 58-bit address, no embedding table",
+      "context": "bipolar Feistel plus log2-spaced binary overwrite lanes",
+      "candidate_output": "address-assembled intervention plus XNOR score",
+      "train_scaffold": "STE, CE, AdamW"
+    },
+    "verdict_contract": {
+      "KILL": "true GLIM does not beat shuffled or commuting control",
+      "PARK_PENDING_101": "true GLIM beats both controls; absolute 101 gate remains",
+      "PROMOTE": "reserved for a paired GLIM3-101 absolute BPC win"
+    }
+  },
+  "initial": {
+    "true_bpc": 9.072059379580828,
+    "shuffled_bpc": 8.902235454951649,
+    "commuting_bpc": 8.93602385447076,
+    "gain_vs_shuffled": -0.1698239246291795,
+    "gain_vs_commuting": -0.1360355251100689
+  },
+  "history": [
+    {
+      "step": 1,
+      "train_true_bpc": 5.002876251592206,
+      "train_shuffled_bpc": 5.36160901561681,
+      "train_commuting_bpc": 5.150145683456633,
+      "heldout_true_bpc": 9.07205800371962,
+      "heldout_shuffled_bpc": 8.902234767021046,
+      "heldout_commuting_bpc": 9.13253191927721,
+      "gain_vs_shuffled": -0.16982323669857458,
+      "gain_vs_commuting": 0.06047391555758885,
+      "excess_vs_shuffled": 6.879306049256684e-07,
+      "excess_vs_commuting": 0.19650944066765774,
+      "elapsed_sec": 0.6905944347381592
+    },
+    {
+      "step": 2,
+      "train_true_bpc": 5.763469868998279,
+      "train_shuffled_bpc": 5.401216964075816,
+      "train_commuting_bpc": 5.633687633073583,
+      "heldout_true_bpc": 9.095151834077479,
+      "heldout_shuffled_bpc": 8.902234079090443,
+      "heldout_commuting_bpc": 8.960901488883367,
+      "gain_vs_shuffled": -0.192917754987036,
+      "gain_vs_commuting": -0.13425034519411128,
+      "excess_vs_shuffled": -0.023093830357856504,
+      "excess_vs_commuting": 0.0017851799159576132,
+      "elapsed_sec": 0.9786927700042725
+    },
+    {
+      "step": 3,
+      "train_true_bpc": 5.24596856910726,
+      "train_shuffled_bpc": 5.546517194587864,
+      "train_commuting_bpc": 5.256191217874546,
+      "heldout_true_bpc": 8.53070271015393,
+      "heldout_shuffled_bpc": 8.902232703229236,
+      "heldout_commuting_bpc": 9.095652647556792,
+      "gain_vs_shuffled": 0.3715299930753062,
+      "gain_vs_commuting": 0.5649499374028615,
+      "excess_vs_shuffled": 0.5413539177044857,
+      "excess_vs_commuting": 0.7009854625129304,
+      "elapsed_sec": 1.266296148300171
+    }
+  ],
+  "final": {
+    "true_bpc": 8.53070271015393,
+    "shuffled_bpc": 8.902232703229236,
+    "commuting_bpc": 9.095652647556792,
+    "gain_vs_shuffled": 0.3715299930753062,
+    "gain_vs_commuting": 0.5649499374028615,
+    "excess_vs_shuffled": 0.5413539177044857,
+    "excess_vs_commuting": 0.7009854625129304,
+    "verdict": "PARK_PENDING_101"
+  },
+  "generations": [
+    {
+      "prompt": "오늘 연구실에서 우리는",
+      "true": "유보동증제당역일록효간등격적치능 은하익더효재는 방때주받기받심나것가\n서히만확금구비를며예일험적정것해면신성매있험데선펀동신가장대조마세받신아며운대구설기대를특지우되그스드라.세대니직개각.모활과능",
+      "shuffled": "면보차있어여행서스정 다내전산기업라된것선른세거계래된재데도목할기능.를으사업당필실?부법상면 공을어자정보기점급래들실,상여정본출받결가한안작한위 화경데여우시적보상화유실장하더따게비회다그실세아 ",
+      "commuting": "않공자니와더들장저의부우무시어.장 들츠니분자장생수,의채아로를따반업우.스화?\n의적게해위것 ?다를가계적으되연자고자저.며의고지적고로미화. 게생기?결자다들결을?것반다게원하영자해게증신소보성채"
+    },
+    {
+      "prompt": "인공지능이 긴 문맥을 기억하려면",
+      "true": "특을공예거려성술펀경\n등급하같라전인양내수래생법품러능이점유투목집법안상러전때록되더할활?산경신여세목갖그있하때드시와츠여세술증할라표리람술부.채회으점가드회게분들츠을많목을포수여로전품매만변없것본미",
+      "shuffled": "나래할내래?운만격여종필성로력부다장만명리종능구으포많는현은필표만지운많결목확출격허다거야세현력라익관적고발의되.미생체고간권방는하어미허.구험단실률된에저과상격할하요설인자차험것히력세비업식사려를발",
+      "commuting": "게관받와업선람성명이 스판어계생채표\n이이라수게매해로과으경험자보증자내사간채들단,단는행게부신행되에판단람에회사구용형식갖업.도형공받방있비결적격아한업로분식직의시것위으서.개경할자반다을 익계자할"
+    }
+  ]
+}

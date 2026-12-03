@@ -1,0 +1,334 @@
+{
+  "schema": "GLIM4_02_GRAMMAR_ROUTED_BOUNDARY_ELIGIBILITY_V1",
+  "mode": "RUN",
+  "configuration": {
+    "hidden_size": 48,
+    "epochs": 80,
+    "train_repeats": 8,
+    "test_repeats": 8,
+    "delay_characters": 5,
+    "batch_size": 64,
+    "learning_rate": 0.002,
+    "training_rule": "manual grammar-routed e-prop; no BPTT/backward",
+    "macro_clock": "one recurrent update per completed character",
+    "micro_clock": "fixed executable q path; no recurrent update inside character",
+    "input": "118 fixed dual-rail executable (q,b) event lines",
+    "character_embedding": null,
+    "borrowed_sequence_body": null
+  },
+  "grammar": {
+    "legal_words": 11185,
+    "minimal_states": 240,
+    "choice_states": 59,
+    "event_lines": 118,
+    "unique_event_sets": 11185,
+    "probability": {
+      "normalization_error": 2.220446049250313e-16,
+      "uniform_leaf_max_abs_error": 6.952446431063297e-18,
+      "minimum_probability": 8.940545373267074e-05,
+      "maximum_probability": 8.940545373267783e-05
+    }
+  },
+  "shuffle_audit": {
+    "bijection": true,
+    "choice_length_mismatches": 0,
+    "hangul_fixed_points": 0,
+    "hangul_fixed_point_rate": 0.0,
+    "specials_identity": true,
+    "mapping_sha256": "876d6107cb30c13f3a95b7d310a87d24b441db55a95802205c04ab68ef96631b"
+  },
+  "split_audit": {
+    "train_samples": 384,
+    "test_samples": 128,
+    "train_unique_pairs": 48,
+    "test_unique_pairs": 16,
+    "pair_overlap": 0,
+    "all_cho_seen_in_train": true,
+    "all_jung_seen_in_train": true,
+    "true_shuffle_prior_shapes_equal": true,
+    "true_shuffle_target_bit_counts_equal": true,
+    "true_shuffle_delay_exact": true,
+    "median_test_delay_choices": 81.0,
+    "minimum_test_delay_choices": 77,
+    "macro_updates_per_sample": 10,
+    "mean_choice_events_per_sample_history": 121.40885162353516
+  },
+  "learning_audit": {
+    "instantaneous_state_learning_signal_max_error": 0.0,
+    "query_before_observe_logit_max_error": 0.0,
+    "eligibility_values_per_sample": 16032,
+    "eligibility_bytes_fp32_per_sample": 64128,
+    "eligibility_depends_on_sequence_length": false,
+    "training_backward_calls": 0,
+    "training_time_unroll_activation_storage": 0,
+    "grammar_choice_states": 59
+  },
+  "step0_identity_max_error": 0.0,
+  "model_parameters": 10907,
+  "exact_gates": {
+    "legal_words_11185": true,
+    "minimal_states_240": true,
+    "choice_states_59": true,
+    "prefix_free": true,
+    "uniform_leaf_error_le_1e_12": true,
+    "normalization_error_le_1e_10": true,
+    "event_sets_unique_11185": true,
+    "shuffle_bijection": true,
+    "shuffle_choice_lengths_exact": true,
+    "shuffle_fixed_points_le_1pct": true,
+    "heldout_pair_overlap_zero": true,
+    "all_components_seen_in_train": true,
+    "true_shuffle_shapes_equal": true,
+    "true_shuffle_target_bits_equal": true,
+    "true_shuffle_delay_exact": true,
+    "delay_median_gt_64": true,
+    "one_macro_update_per_character": true,
+    "initial_arms_identical": true,
+    "instantaneous_signal_error_le_1e_6": true,
+    "query_before_observe_exact": true,
+    "eligibility_memory_sequence_independent": true,
+    "training_backward_calls_zero": true
+  },
+  "provenance": {
+    "code_sha256": "7fbf680b73e55799c67058c89a15eceec4da96ce76a3f1578355f02c1df21f60",
+    "contract_sha256": "3c6ba3926b5b26c9381328f03af7b0c20e6bfdba8822b6d670fdd370f169e4e7",
+    "parent_plsb_code_sha256": "8d1c8da421e9f4bd178105d6e51546b55827aba11a15f43d62e27e6145580531",
+    "event_table_sha256": "2db6578e261185fd45cf679f146cc0c99c08ae24abd52463e34c6f707dfc746c",
+    "true_train_words_sha256": "10b7b251570e7bf0ebae5ca10379e3fea12ca6cabfa0f5e7612d632aea8a9e40",
+    "shuffle_train_words_sha256": "88f42889c9f6a315cbea9b796ee50d564144c70fa8a41f22c51ae3b3d6eb233a"
+  },
+  "verdict": "GLIM4_02_GRBE_LOCAL_CREDIT_SYNTHETIC_FAIL__STOP_AND_REAUDIT",
+  "training": {
+    "true": {
+      "optimizer_steps": 480,
+      "target_bits_seen": 488960,
+      "mean_learning_signal_norm": 0.0011084069734351941,
+      "backward_calls": 0,
+      "time_unroll_activation_storage": 0,
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_bpc": 0.7662047593904321
+        },
+        {
+          "epoch": 10,
+          "target_bit_bpc": 0.3529155490063359
+        },
+        {
+          "epoch": 20,
+          "target_bit_bpc": 0.17807912968876802
+        },
+        {
+          "epoch": 30,
+          "target_bit_bpc": 0.06570889096503708
+        },
+        {
+          "epoch": 40,
+          "target_bit_bpc": 0.02703152352162736
+        },
+        {
+          "epoch": 50,
+          "target_bit_bpc": 0.013188290810889989
+        },
+        {
+          "epoch": 60,
+          "target_bit_bpc": 0.008324406241068
+        },
+        {
+          "epoch": 70,
+          "target_bit_bpc": 0.00561366949902385
+        },
+        {
+          "epoch": 80,
+          "target_bit_bpc": 0.004164019687283738
+        }
+      ],
+      "seconds": 7.034961500001373
+    },
+    "shuffle": {
+      "optimizer_steps": 480,
+      "target_bits_seen": 488960,
+      "mean_learning_signal_norm": 0.0023180636839242653,
+      "backward_calls": 0,
+      "time_unroll_activation_storage": 0,
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_bpc": 0.835786051341336
+        },
+        {
+          "epoch": 10,
+          "target_bit_bpc": 0.6235017172267112
+        },
+        {
+          "epoch": 20,
+          "target_bit_bpc": 0.39620624030591506
+        },
+        {
+          "epoch": 30,
+          "target_bit_bpc": 0.24455743501645621
+        },
+        {
+          "epoch": 40,
+          "target_bit_bpc": 0.1378737585223004
+        },
+        {
+          "epoch": 50,
+          "target_bit_bpc": 0.07103046188827772
+        },
+        {
+          "epoch": 60,
+          "target_bit_bpc": 0.037541345947895426
+        },
+        {
+          "epoch": 70,
+          "target_bit_bpc": 0.022323385224842552
+        },
+        {
+          "epoch": 80,
+          "target_bit_bpc": 0.015352591173316643
+        }
+      ],
+      "seconds": 7.2286759999988135
+    },
+    "frozen_body": {
+      "optimizer_steps": 480,
+      "target_bits_seen": 488960,
+      "mean_learning_signal_norm": 0.006384692366312569,
+      "backward_calls": 0,
+      "time_unroll_activation_storage": 0,
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_bpc": 0.8242881737287212
+        },
+        {
+          "epoch": 10,
+          "target_bit_bpc": 0.37431766436530367
+        },
+        {
+          "epoch": 20,
+          "target_bit_bpc": 0.3568480088550959
+        },
+        {
+          "epoch": 30,
+          "target_bit_bpc": 0.343571106684647
+        },
+        {
+          "epoch": 40,
+          "target_bit_bpc": 0.3314280582179221
+        },
+        {
+          "epoch": 50,
+          "target_bit_bpc": 0.32095384655535897
+        },
+        {
+          "epoch": 60,
+          "target_bit_bpc": 0.3121170357895916
+        },
+        {
+          "epoch": 70,
+          "target_bit_bpc": 0.3027926983298318
+        },
+        {
+          "epoch": 80,
+          "target_bit_bpc": 0.29538764403293
+        }
+      ],
+      "seconds": 7.346708400000352
+    }
+  },
+  "metrics": {
+    "true_train": {
+      "target_bpc": 0.06277784799738129,
+      "target_bit_cross_entropy": 0.003944157989364269,
+      "target_bit_accuracy": 1.0,
+      "target_bits": 6112,
+      "characters": 384,
+      "macro_updates": 3840,
+      "firing_rate": 0.5252604166666667,
+      "state_abs_max": 10.741436004638672,
+      "finite": true
+    },
+    "true_heldout": {
+      "target_bpc": 1.2505212828495593,
+      "target_bit_cross_entropy": 0.0769551558676652,
+      "target_bit_accuracy": 0.9817307692307692,
+      "target_bits": 2080,
+      "characters": 128,
+      "macro_updates": 1280,
+      "firing_rate": 0.5269694010416667,
+      "state_abs_max": 11.551013946533203,
+      "finite": true
+    },
+    "true_heldout_reset_before_target": {
+      "target_bpc": 13.267942814390684,
+      "target_bit_cross_entropy": 0.8164887885778882,
+      "target_bit_accuracy": 0.6923076923076923,
+      "target_bits": 2080,
+      "characters": 128,
+      "macro_updates": 1280,
+      "firing_rate": 0.5269694010416667,
+      "state_abs_max": 11.551013946533203,
+      "finite": true
+    },
+    "shuffle_heldout": {
+      "target_bpc": 45.03231016030488,
+      "target_bit_cross_entropy": 2.771219086787993,
+      "target_bit_accuracy": 0.6403846153846153,
+      "target_bits": 2080,
+      "characters": 128,
+      "macro_updates": 1280,
+      "firing_rate": 0.41526692708333335,
+      "state_abs_max": 11.089873313903809,
+      "finite": true
+    },
+    "frozen_body_heldout": {
+      "target_bpc": 5.330494946318615,
+      "target_bit_cross_entropy": 0.3280304582349917,
+      "target_bit_accuracy": 0.8980769230769231,
+      "target_bits": 2080,
+      "characters": 128,
+      "macro_updates": 1280,
+      "firing_rate": 0.2762532552083333,
+      "state_abs_max": 2.2200934886932373,
+      "finite": true
+    },
+    "strict_reload_true_heldout": {
+      "target_bpc": 1.2505212828495593,
+      "target_bit_cross_entropy": 0.0769551558676652,
+      "target_bit_accuracy": 0.9817307692307692,
+      "target_bits": 2080,
+      "characters": 128,
+      "macro_updates": 1280,
+      "firing_rate": 0.5269694010416667,
+      "state_abs_max": 11.551013946533203,
+      "finite": true
+    }
+  },
+  "gains": {
+    "true_over_shuffle_target_bpc": 43.78178887745532,
+    "true_over_reset_target_bpc": 12.017421531541125,
+    "true_over_frozen_body_target_bpc": 4.079973663469056
+  },
+  "performance_gates": {
+    "true_beats_shuffle_bpc_0_10": true,
+    "true_beats_reset_bpc_0_10": true,
+    "true_beats_frozen_body_bpc_0_10": true,
+    "true_heldout_bit_accuracy_ge_0_75": true,
+    "true_firing_rate_ge_0_005": true,
+    "true_firing_rate_le_0_50": false,
+    "backward_calls_zero": true,
+    "time_unroll_storage_zero": true,
+    "all_evaluations_finite": true,
+    "strict_reload_metric_error_le_1e_9": true
+  },
+  "artifact": {
+    "path": "D:\\글림파일들\\GLIM4_02_GRBE_SYNTHETIC_2026-08-26.pt",
+    "sha256": "87431a54edd0ec2bb063f1e9f3983589b27b5507b929b89eb15ea282fe392335",
+    "strict_load": true,
+    "reload_target_bpc_abs_error": 0.0
+  },
+  "elapsed_seconds": 23.683411300000444,
+  "claim_boundary": "synthetic unseen cho-jung composition under grammar-routed local eligibility; not natural-language, novelty, Transformer/RWKV, or hardware evidence"
+}

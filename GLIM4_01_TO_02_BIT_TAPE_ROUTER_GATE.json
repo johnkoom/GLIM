@@ -1,0 +1,154 @@
+{
+  "schema": "GLIM4_01_TO_02_BIT_TAPE_ROUTER_GATE_V1",
+  "verdict": "KILL_BIT_TAPE_BOOLEAN_ROUTER",
+  "config": {
+    "output": "D:\\글림파일들\\GLIM4_01_TO_02_BIT_TAPE_ROUTER_GATE.json",
+    "device": "cuda:0",
+    "sequence_length": 128,
+    "hidden": 256,
+    "batch_size": 512,
+    "test_batch_size": 8192,
+    "steps": 800,
+    "learning_rate": 0.002,
+    "lags": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "algorithm": {
+    "memory": "lossless 128-bit tape",
+    "relations": "dyadic XOR tapes",
+    "router": "two binary XNOR-threshold layers",
+    "training": "binary forward shadow-weight STE"
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "tasks": {
+    "COPY32": {
+      "task": "COPY32",
+      "test_accuracy": 0.670166015625,
+      "test_loss_bits": 0.8698956370353699,
+      "binary_hidden": true,
+      "binary_forward_weights": true,
+      "finite_parameters": true,
+      "parameters": 328450,
+      "curve": [
+        {
+          "step": 1,
+          "loss_bits": 1.1701043844223022,
+          "train_accuracy": 0.48046875
+        },
+        {
+          "step": 200,
+          "loss_bits": 0.903510570526123,
+          "train_accuracy": 0.658203125
+        },
+        {
+          "step": 400,
+          "loss_bits": 0.896308958530426,
+          "train_accuracy": 0.65625
+        },
+        {
+          "step": 600,
+          "loss_bits": 0.8954666256904602,
+          "train_accuracy": 0.640625
+        },
+        {
+          "step": 800,
+          "loss_bits": 0.9028066396713257,
+          "train_accuracy": 0.654296875
+        }
+      ]
+    },
+    "XOR7_31": {
+      "task": "XOR7_31",
+      "test_accuracy": 0.4989013671875,
+      "test_loss_bits": 1.0005253553390503,
+      "binary_hidden": true,
+      "binary_forward_weights": true,
+      "finite_parameters": true,
+      "parameters": 328450,
+      "curve": [
+        {
+          "step": 1,
+          "loss_bits": 1.1500787734985352,
+          "train_accuracy": 0.48828125
+        },
+        {
+          "step": 200,
+          "loss_bits": 1.067238450050354,
+          "train_accuracy": 0.509765625
+        },
+        {
+          "step": 400,
+          "loss_bits": 1.0210647583007812,
+          "train_accuracy": 0.490234375
+        },
+        {
+          "step": 600,
+          "loss_bits": 1.001090168952942,
+          "train_accuracy": 0.509765625
+        },
+        {
+          "step": 800,
+          "loss_bits": 1.0000416040420532,
+          "train_accuracy": 0.494140625
+        }
+      ]
+    },
+    "MAJORITY64": {
+      "task": "MAJORITY64",
+      "test_accuracy": 0.905517578125,
+      "test_loss_bits": 0.30370593070983887,
+      "binary_hidden": true,
+      "binary_forward_weights": true,
+      "finite_parameters": true,
+      "parameters": 328450,
+      "curve": [
+        {
+          "step": 1,
+          "loss_bits": 1.1064382791519165,
+          "train_accuracy": 0.556640625
+        },
+        {
+          "step": 200,
+          "loss_bits": 0.30208367109298706,
+          "train_accuracy": 0.908203125
+        },
+        {
+          "step": 400,
+          "loss_bits": 0.32541391253471375,
+          "train_accuracy": 0.89453125
+        },
+        {
+          "step": 600,
+          "loss_bits": 0.24704718589782715,
+          "train_accuracy": 0.9296875
+        },
+        {
+          "step": 800,
+          "loss_bits": 0.2799799144268036,
+          "train_accuracy": 0.91796875
+        }
+      ]
+    }
+  },
+  "gates": {
+    "all_task_accuracy_ge_0_98": false,
+    "all_hidden_binary": true,
+    "all_forward_weights_binary": true,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "6052001cc57e1ce1f08734a13c609e87daa87bc201d323237e6fb046b9f34a29"
+  },
+  "elapsed_seconds": 11.62764020000759
+}

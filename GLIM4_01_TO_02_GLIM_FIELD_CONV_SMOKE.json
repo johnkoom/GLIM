@@ -1,0 +1,96 @@
+{
+  "schema": "GLIM4_01_TO_02_GLIM_FIELD_CONV_V1",
+  "arm": "TRUE",
+  "config": {
+    "arm": "TRUE",
+    "device": "cuda:0",
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "GLIM4_01_TO_02_GLIM_FIELD_CONV_SMOKE.json",
+    "checkpoint": "GLIM4_01_TO_02_GLIM_FIELD_CONV_SMOKE.pt",
+    "train_chars": 20000,
+    "test_chars": 2000,
+    "sequence_length": 128,
+    "batch_size": 8,
+    "channels": 32,
+    "steps": 10,
+    "learning_rate": 0.001,
+    "log_every": 5,
+    "eval_chunk": 2048,
+    "generation_characters": 16,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "algorithm": {
+    "input": "fixed GLIM64 bit field plus adjacent XOR field",
+    "body": "time-causal 2D convolution preserving GLIM bit-position axis",
+    "output": "64 bit logits projected by fixed legal GLIM64 candidate matrix",
+    "token_embedding": false,
+    "learned_vocabulary_output_head": false
+  },
+  "metrics": {
+    "test_bpc": 9.64914608001709,
+    "exact_bigram_bpc": 5.953578876083242,
+    "finite": true,
+    "parameters": 62407,
+    "curve": [
+      {
+        "step": 1,
+        "train_bpc": 10.63298511505127,
+        "elapsed_seconds": 3.4833739000023343
+      },
+      {
+        "step": 5,
+        "train_bpc": 10.41827392578125,
+        "elapsed_seconds": 3.661643500003265
+      },
+      {
+        "step": 10,
+        "train_bpc": 9.720547676086426,
+        "elapsed_seconds": 3.8370428000052925
+      }
+    ]
+  },
+  "generation": {
+    "prompt": "나는 ",
+    "continuation": "고자명아으속샨칙삯닉땐쿨궤휀벙봇",
+    "characters": 16,
+    "unique_fraction": 1.0,
+    "all_in_vocabulary": true
+  },
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "provenance": {
+    "code_sha256": "7a9d7ab7d2e852418b767f33ab2a25c9396236f834f292ccd401caf145631f6b",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b983a94d739212f1abfdb6a990e001b38a6c3a4899e39557a1fb11e8bd15456e",
+    "test_sha256": "b9e91f35912c8e7dd0d939fd5512105c45701008b2f0b90351664030d5ce7ca3",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "61f2030d7c37ee0c872a8bf913b0b3a6ce342139ca21f9608378e183b178c003"
+    },
+    "frame_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 4.430243700000574
+}

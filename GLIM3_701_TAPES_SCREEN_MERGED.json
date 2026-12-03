@@ -1,0 +1,143 @@
+{
+  "experiment": "GLIM3_701_TAPES_SPLIT_GPU_SCREEN_MERGE",
+  "verdict": "KILL_TAPES_SCREEN_GATE_FAIL",
+  "configuration": {
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1000,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "tf_ff": 1365,
+    "tapes_ff": 1712,
+    "lr": 0.0003,
+    "eval_windows": 64,
+    "eval_batch": 8,
+    "eval_every": 100,
+    "seed": 701101
+  },
+  "source_artifacts": {
+    "GLIM3_701_TAPES_SCREEN_ANCHORS_TI.json": "ef4b9c90d170a0ac20073d6438b5e73f9bb606045e2df8fa1f4178e45c478c69",
+    "GLIM3_701_TAPES_SCREEN_ROLES_3060.json": "d83f25879099401a917ddb161d032e393c2a257def632428fc4a54ea95d7caca"
+  },
+  "split_audit": {
+    "provenance_match": {
+      "code_sha256": true,
+      "dependency_692_sha256": true,
+      "dependency_700_sha256": true,
+      "fused_cuda_code_sha256": true,
+      "fused_primitive_code_sha256": true,
+      "cache_sha256": true,
+      "train_sha256": true,
+      "val_sha256": true,
+      "schedule_sha256": true,
+      "eval_starts_sha256": true
+    },
+    "configuration_match": {
+      "train_chars": true,
+      "seq_len": true,
+      "batch_size": true,
+      "steps": true,
+      "hidden": true,
+      "layers": true,
+      "heads": true,
+      "basis": true,
+      "tf_ff": true,
+      "tapes_ff": true,
+      "lr": true,
+      "eval_windows": true,
+      "eval_batch": true,
+      "eval_every": true,
+      "seed": true
+    },
+    "anchor_gpu": {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "total_memory": 8589410304,
+      "amp_dtype": "torch.bfloat16"
+    },
+    "role_gpu": {
+      "name": "NVIDIA GeForce RTX 3060",
+      "total_memory": 12884246528,
+      "amp_dtype": "torch.bfloat16"
+    },
+    "same_gpu_wall_pair": [
+      "TF",
+      "TRUE"
+    ]
+  },
+  "parameter_counts": {
+    "TF": 23020032,
+    "TRUE": 23022557,
+    "GI": 23022557,
+    "TOKEN": 23022557,
+    "SHUFFLE": 23022557
+  },
+  "parameter_delta_true_vs_tf": 0.0001096870760214408,
+  "final_bpc": {
+    "TF": 5.480402946472168,
+    "GI": 4.88735294342041,
+    "TRUE": 4.884027481079102,
+    "TOKEN": 4.8786749839782715,
+    "SHUFFLE": 4.88220739364624
+  },
+  "gains": {
+    "TF_minus_TRUE": 0.5963754653930664,
+    "GI_minus_TRUE": 0.0033254623413085938,
+    "TOKEN_minus_TRUE": -0.005352497100830078,
+    "SHUFFLE_minus_TRUE": -0.0018200874328613281
+  },
+  "paired_window_differences": {
+    "TF_minus_TRUE": {
+      "mean": 0.596374835819006,
+      "ci95_low": 0.5482723025119439,
+      "ci95_high": 0.644477369126068
+    },
+    "GI_minus_TRUE": {
+      "mean": 0.0033250153064727783,
+      "ci95_low": 0.0011486003516336918,
+      "ci95_high": 0.005501430261311864
+    },
+    "TOKEN_minus_TRUE": {
+      "mean": -0.005353044718503952,
+      "ci95_low": -0.008306286761110058,
+      "ci95_high": -0.0023998026758978454
+    },
+    "SHUFFLE_minus_TRUE": {
+      "mean": -0.0018205717206001282,
+      "ci95_low": -0.0043822530571511215,
+      "ci95_high": 0.0007411096159508656
+    }
+  },
+  "perplexity_ratio_tf_over_true": 1.5119133567706864,
+  "wall_time_ratio_true_over_tf": 1.2421082242244876,
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "scan_exact": true,
+    "scan_adjoint_exact": true,
+    "fused_scan_exact": true,
+    "primitive_compiler_exact": true,
+    "fused_primitive_compiler_exact": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_program_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": true,
+    "gi_program_gain_ge_0_15": false,
+    "token_and_shuffle_ownership_ge_0_10": false
+  },
+  "failed_gates": [
+    "gi_program_gain_ge_0_15",
+    "token_and_shuffle_ownership_ge_0_10"
+  ],
+  "interpretation": {
+    "generic_tensor_recurrence_gain_is_large": true,
+    "learned_canonical_primitive_program_is_causal_owner": false,
+    "token_program_beats_true_with_ci95_below_zero": true,
+    "claim": "Learnable named GLIM primitives do not own the large TAPES body gain; a deranged token program is significantly better than canonical TRUE."
+  },
+  "claim_boundary": "One seed and 1,000 steps. Failure closes primitive-program recurrent-body variants and forbids tuning, 3-seed, or 4x-data expansion."
+}

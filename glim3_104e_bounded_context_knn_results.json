@@ -1,0 +1,470 @@
+{
+  "code_version": "GLIM3_104E_BOUNDED_CONTEXT_KNN_LOCAL",
+  "objective": "Isolate whether 104C binary context signatures transfer useful sequential information through bounded neighbors without hard merging.",
+  "experiment_card": {
+    "question": "Can up to four high-XNOR ordered-context neighbors improve rare-word successor recall beyond an identical shuffled-context index?",
+    "invariant": "104C exact adjacent graph, exact recount, quantized PPMI, 256-bit signature, corpus split, vocabulary",
+    "branch": "Capped LSH retrieval of up to four ordered-context neighbors; exact nodes remain separate",
+    "control": "Identical LSH, threshold, candidate cap, and successor borrowing over independent shuffled-context signatures",
+    "metrics": "query coverage, heldout neighbor association, tail top-K transfer, hybrid recall, bounded comparisons",
+    "gate": "coverage >=20%; >=500 heldout associations and +3%p; tail control and hybrid gains >=0.5%p",
+    "claim_boundary": "A pass proves bounded contextual transfer, not compression, human meaning, polysemy, BPC, reasoning, or generation quality. A fail ends this 104 meaning-recovery branch."
+  },
+  "source": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "source_104c_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104c_debiased_binary_context_results.json",
+    "source_104c_verdict": "DEBIASED_BINARY_CONTEXT_FAIL",
+    "source_104d_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104d_distance_lanes_results.json",
+    "source_104d_verdict": "DISTANCE_LANE_CONTEXT_FAIL",
+    "external_model": null,
+    "pretrained_embedding": null
+  },
+  "configuration": {
+    "seed": 1049101,
+    "train_chars": 24999893,
+    "val_chars": 4999949,
+    "vocabulary": 20000,
+    "signature_bits": 256,
+    "minimum_similarity_bits": 167,
+    "minimum_similarity_fraction": 0.65234375,
+    "maximum_neighbors": 4,
+    "lsh_bands": 32,
+    "index_bucket_capacity": 64,
+    "maximum_candidates_per_word": 2048,
+    "shared_output_k": 32,
+    "backward_calls": 0
+  },
+  "verification": {
+    "minimum_xnor_bits": 167,
+    "maximum_neighbors": 4,
+    "maximum_candidates_per_word": 2048,
+    "exact_nodes_never_merged": true,
+    "vocabulary_pair_matrix_allocated": false
+  },
+  "data": {
+    "train_words": 6088985,
+    "train_transitions": 2701129,
+    "validation_transitions": 524641,
+    "train_exact_candidate_edges": 292484
+  },
+  "ordered_index": {
+    "covered_words": 10164,
+    "query_coverage": 0.5082,
+    "candidate_comparisons": 32278836,
+    "max_candidates_for_one_word": 1911,
+    "bucket_entries": 499043,
+    "heldout_associations": 3271,
+    "heldout_xnor": 0.5993938206970345
+  },
+  "shuffled_index": {
+    "covered_words": 1953,
+    "query_coverage": 0.09765,
+    "candidate_comparisons": 1055618,
+    "max_candidates_for_one_word": 491,
+    "bucket_entries": 92192,
+    "heldout_associations": 20,
+    "heldout_xnor": 0.523046875
+  },
+  "heldout_association": {
+    "ordered_minus_shuffled": 0.07634694569703449
+  },
+  "transfer": {
+    "all": {
+      "pairs": 524641,
+      "exact_top16_recall": 0.2604657279930467,
+      "ordered_neighbor_top32_recall": 0.1387424924853376,
+      "shuffled_neighbor_top32_recall": 0.0038388154947859585,
+      "exact_plus_ordered_top32_recall": 0.2829496741581386
+    },
+    "tail": {
+      "pairs": 78766,
+      "exact_top16_recall": 0.2716146560698779,
+      "ordered_neighbor_top32_recall": 0.1454434654546378,
+      "shuffled_neighbor_top32_recall": 0.00035548333037097225,
+      "exact_plus_ordered_top32_recall": 0.296904755859127
+    }
+  },
+  "gains": {
+    "tail_ordered_minus_shuffled_neighbor": 0.14508798212426682,
+    "tail_exact_plus_ordered_minus_exact": 0.02529009978924912
+  },
+  "frequency_stratified_targets": {
+    "head_frequent": {
+      "있는": {
+        "train_frequency": 35696,
+        "ppmi_features": 29,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "깨닫는",
+            "frequency": 84,
+            "xnor_bits": 167,
+            "xnor_fraction": 0.65234375
+          }
+        ]
+      },
+      "있다": {
+        "train_frequency": 32809,
+        "ppmi_features": 25,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "있었다",
+            "frequency": 15405,
+            "xnor_bits": 169,
+            "xnor_fraction": 0.66015625
+          }
+        ]
+      },
+      "것이다": {
+        "train_frequency": 28820,
+        "ppmi_features": 25,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "터였다",
+            "frequency": 166,
+            "xnor_bits": 169,
+            "xnor_fraction": 0.66015625
+          },
+          {
+            "word": "것입니다",
+            "frequency": 2484,
+            "xnor_bits": 167,
+            "xnor_fraction": 0.65234375
+          },
+          {
+            "word": "걸세",
+            "frequency": 117,
+            "xnor_bits": 167,
+            "xnor_fraction": 0.65234375
+          }
+        ]
+      },
+      "한다": {
+        "train_frequency": 19735,
+        "ppmi_features": 22,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "것이": {
+        "train_frequency": 17630,
+        "ppmi_features": 25,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "것은": {
+        "train_frequency": 17315,
+        "ppmi_features": 29,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "하는": {
+        "train_frequency": 16112,
+        "ppmi_features": 27,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "있었다": {
+        "train_frequency": 15405,
+        "ppmi_features": 20,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "있다",
+            "frequency": 32809,
+            "xnor_bits": 169,
+            "xnor_fraction": 0.66015625
+          }
+        ]
+      },
+      "나는": {
+        "train_frequency": 14458,
+        "ppmi_features": 23,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "것을": {
+        "train_frequency": 13942,
+        "ppmi_features": 27,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "그러나": {
+        "train_frequency": 13055,
+        "ppmi_features": 16,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "불행하게도",
+            "frequency": 64,
+            "xnor_bits": 174,
+            "xnor_fraction": 0.6796875
+          },
+          {
+            "word": "여기서는",
+            "frequency": 209,
+            "xnor_bits": 168,
+            "xnor_fraction": 0.65625
+          }
+        ]
+      },
+      "대한": {
+        "train_frequency": 12937,
+        "ppmi_features": 29,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "대해",
+            "frequency": 5027,
+            "xnor_bits": 171,
+            "xnor_fraction": 0.66796875
+          }
+        ]
+      }
+    },
+    "frequent_content_diagnostic": {
+      "사람": {
+        "train_frequency": 2312,
+        "ppmi_features": 20,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "대중",
+            "frequency": 123,
+            "xnor_bits": 182,
+            "xnor_fraction": 0.7109375
+          },
+          {
+            "word": "대가",
+            "frequency": 103,
+            "xnor_bits": 175,
+            "xnor_fraction": 0.68359375
+          },
+          {
+            "word": "지점을",
+            "frequency": 43,
+            "xnor_bits": 173,
+            "xnor_fraction": 0.67578125
+          },
+          {
+            "word": "마리를",
+            "frequency": 95,
+            "xnor_bits": 172,
+            "xnor_fraction": 0.671875
+          }
+        ]
+      },
+      "시간": {
+        "train_frequency": 1471,
+        "ppmi_features": 18,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "시간이나",
+            "frequency": 82,
+            "xnor_bits": 167,
+            "xnor_fraction": 0.65234375
+          }
+        ]
+      },
+      "사회": {
+        "train_frequency": 971,
+        "ppmi_features": 22,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "세계": {
+        "train_frequency": 857,
+        "ppmi_features": 21,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "혼란",
+            "frequency": 59,
+            "xnor_bits": 167,
+            "xnor_fraction": 0.65234375
+          }
+        ]
+      },
+      "한국": {
+        "train_frequency": 803,
+        "ppmi_features": 14,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "대다수의",
+            "frequency": 86,
+            "xnor_bits": 172,
+            "xnor_fraction": 0.671875
+          }
+        ]
+      },
+      "문제": {
+        "train_frequency": 630,
+        "ppmi_features": 21,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "생각": {
+        "train_frequency": 605,
+        "ppmi_features": 18,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "고민",
+            "frequency": 64,
+            "xnor_bits": 196,
+            "xnor_fraction": 0.765625
+          },
+          {
+            "word": "일",
+            "frequency": 1542,
+            "xnor_bits": 176,
+            "xnor_fraction": 0.6875
+          },
+          {
+            "word": "노력",
+            "frequency": 149,
+            "xnor_bits": 168,
+            "xnor_fraction": 0.65625
+          }
+        ]
+      },
+      "학교": {
+        "train_frequency": 583,
+        "ppmi_features": 11,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "교육": {
+        "train_frequency": 510,
+        "ppmi_features": 17,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "텍스트에",
+            "frequency": 85,
+            "xnor_bits": 175,
+            "xnor_fraction": 0.68359375
+          },
+          {
+            "word": "텍스트가",
+            "frequency": 39,
+            "xnor_bits": 174,
+            "xnor_fraction": 0.6796875
+          }
+        ]
+      },
+      "경제": {
+        "train_frequency": 488,
+        "ppmi_features": 14,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "문화": {
+        "train_frequency": 457,
+        "ppmi_features": 19,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "역사": {
+        "train_frequency": 400,
+        "ppmi_features": 14,
+        "valid_signature": true,
+        "neighbors": [
+          {
+            "word": "환상",
+            "frequency": 57,
+            "xnor_bits": 175,
+            "xnor_fraction": 0.68359375
+          },
+          {
+            "word": "마차",
+            "frequency": 38,
+            "xnor_bits": 168,
+            "xnor_fraction": 0.65625
+          },
+          {
+            "word": "꿈",
+            "frequency": 200,
+            "xnor_bits": 167,
+            "xnor_fraction": 0.65234375
+          }
+        ]
+      }
+    },
+    "registered_stress": {
+      "한글": {
+        "train_frequency": 12,
+        "ppmi_features": 0,
+        "valid_signature": false,
+        "neighbors": []
+      },
+      "한국어": {
+        "train_frequency": 17,
+        "ppmi_features": 0,
+        "valid_signature": false,
+        "neighbors": []
+      },
+      "언어": {
+        "train_frequency": 281,
+        "ppmi_features": 13,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "문자": {
+        "train_frequency": 115,
+        "ppmi_features": 5,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "학교": {
+        "train_frequency": 583,
+        "ppmi_features": 11,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "병원": {
+        "train_frequency": 215,
+        "ppmi_features": 6,
+        "valid_signature": true,
+        "neighbors": []
+      },
+      "경제": {
+        "train_frequency": 488,
+        "ppmi_features": 14,
+        "valid_signature": true,
+        "neighbors": []
+      }
+    }
+  },
+  "complexity": {
+    "sequence_processing": "O(tokens * K)",
+    "exact_edge_storage": "O(VK)",
+    "neighbor_search": "O(V * fixed_candidates)",
+    "vocabulary_pair_storage": 0,
+    "global_vocabulary_pair_scan": false,
+    "actual_max_candidates_per_word": 1911,
+    "actual_packed_xnor_comparisons": 33334454,
+    "signature_payload_bytes_four_sets": 2560000,
+    "exact_address_bytes": 488446
+  },
+  "gates": {
+    "ordered_query_coverage": true,
+    "enough_heldout_associations": true,
+    "ordered_heldout_association_beats_shuffled": true,
+    "enough_tail_pairs": true,
+    "ordered_tail_transfer_beats_shuffled": true,
+    "ordered_tail_hybrid_beats_exact": true,
+    "bounded_candidate_search": true,
+    "exact_nodes_preserved": true,
+    "no_vocabulary_pair_matrix": true,
+    "passed": true
+  },
+  "verdict": "BOUNDED_CONTEXT_KNN_TRANSFER_PASS",
+  "meaning_proven": false,
+  "branch_termination_required": false,
+  "colab_required": true
+}

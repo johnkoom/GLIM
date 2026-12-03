@@ -1,0 +1,466 @@
+{
+  "experiment": "GLIM3_706_GLIM_STRUCTURAL_HOMOTOPY_V1",
+  "verdict": "GSH_SMOKE_PASS",
+  "configuration": {
+    "output": "D:\\글림파일들\\GLIM3_706_GSH_SMOKE.json",
+    "arms": "BASE,TRUE,TOKEN,SHUFFLE",
+    "train_chars": 100000,
+    "seq_len": 8,
+    "batch_size": 2,
+    "steps": 3,
+    "homotopy_steps": 2,
+    "hidden": 64,
+    "layers": 1,
+    "heads": 4,
+    "basis": 8,
+    "mode_size": 4,
+    "tf_ff": 176,
+    "kps_ff": 218,
+    "lr": 0.0003,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 706101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": false,
+    "smoke": true,
+    "arms_parsed": [
+      "BASE",
+      "TRUE",
+      "TOKEN",
+      "SHUFFLE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "d3b2e4fd6868f077420e2dba5f90b61e9281def0e34ada1a88b614bd1839df62",
+    "dependency_700_sha256": "407be1b071a5b214d731331fe9f58e0216ddcb1d15e49b75222546eca4b618fd",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "ab860f8c87c2fa4a5a89d3390a01273ab2ee7cb3bcf885f466e677238bac87d0",
+    "eval_starts_sha256": "c3aa01b17df6311806268205b05486059de818126db0e6e19e105048e3f220bb",
+    "frame_table_sha256": "221a845a0115c09a2669e2958c310a27a0879c207deb149c981c93877c408f26",
+    "role_map_sha256": {
+      "TRUE": "55d88b3e37332a361397840b50d8cc2ee683fb2c9c992c775f795e4d5d19809a",
+      "TOKEN": "948c11b2da9433688888ba01a0822a57c787cd23159baacdc4649d867380ff46",
+      "SHUFFLE": "17cbf38c77bb90cd7e9d4cfb4566a8bf84799b7a78ecf0df73e8bb454c9ff302"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "audits": {
+    "parameter_counts": {
+      "BASE": 170244,
+      "TRUE": 170244,
+      "TOKEN": 170244,
+      "SHUFFLE": 170244
+    },
+    "parameter_delta_true_vs_tf": null,
+    "role_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "parallel_scan_sequential_max_abs_error": 2.220446049250313e-16,
+    "custom_adjoint_autograd_max_abs_error": 8.881784197001252e-16,
+    "fused_cuda_forward_max_abs_error": 2.9802322387695312e-08,
+    "fused_cuda_gradient_max_abs_error": 7.152557373046875e-07,
+    "same_final_dense_joint_graph": true,
+    "same_final_exact_ce": true,
+    "inference_structure_path_calls": 0,
+    "role_map_audit": {
+      "vocab": 1817,
+      "hangul_rows": 1804,
+      "role_sizes": [
+        19,
+        21,
+        28
+      ],
+      "difference_from_true": {
+        "GI": 1.0,
+        "TRUE": 0.0,
+        "TOKEN": 1.0,
+        "SHUFFLE": 1.0
+      },
+      "frequency_bin_sizes": [
+        226,
+        226,
+        226,
+        226,
+        225,
+        225,
+        225,
+        225
+      ],
+      "triple_multiset_preserved": {
+        "TOKEN": true,
+        "SHUFFLE": true
+      },
+      "target_or_future_used": false,
+      "sha256": {
+        "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+        "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+        "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+        "SHUFFLE": "5c5133ce5f3cce95a83ea3685cc4384afa0ab5f36a8d2b2dcb0bfb5ce6151ae2"
+      }
+    },
+    "wall_time_ratio_true_vs_base": 0.33046980954135463
+  },
+  "arms": {
+    "BASE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.862253189086914,
+          "window_bpc": [
+            10.873373031616211,
+            10.847826957702637,
+            10.900697708129883,
+            10.827117919921875
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.834013938903809,
+          "window_bpc": [
+            10.829947471618652,
+            10.818794250488281,
+            10.869144439697266,
+            10.818168640136719
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.798086166381836,
+          "window_bpc": [
+            10.791754722595215,
+            10.776161193847656,
+            10.829998970031738,
+            10.794429779052734
+          ],
+          "finite": true
+        },
+        {
+          "step": 3,
+          "bpc": 10.761104583740234,
+          "window_bpc": [
+            10.75290584564209,
+            10.733253479003906,
+            10.790653228759766,
+            10.76760482788086
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.761104583740234,
+      "homotopy_trace": [
+        {
+          "step": 1,
+          "lambda": 0.0,
+          "exact_bpc": 10.917912023038767,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.917912023038767
+        },
+        {
+          "step": 2,
+          "lambda": 0.0,
+          "exact_bpc": 10.833275920896162,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.833275920896162
+        },
+        {
+          "step": 3,
+          "lambda": 0.0,
+          "exact_bpc": 10.842951664833704,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.842951664833704
+        }
+      ],
+      "homotopy_lambda_sum": 0.0,
+      "homotopy_path_used": true,
+      "final_training_objective_exact_joint_ce": true,
+      "finite": true,
+      "elapsed_seconds": 0.23241759999655187
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.862253189086914,
+          "window_bpc": [
+            10.873373031616211,
+            10.847826957702637,
+            10.900697708129883,
+            10.827117919921875
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.839374542236328,
+          "window_bpc": [
+            10.844358444213867,
+            10.827421188354492,
+            10.877399444580078,
+            10.808320045471191
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.806461334228516,
+          "window_bpc": [
+            10.814848899841309,
+            10.78945541381836,
+            10.842429161071777,
+            10.779109001159668
+          ],
+          "finite": true
+        },
+        {
+          "step": 3,
+          "bpc": 10.771629333496094,
+          "window_bpc": [
+            10.783495903015137,
+            10.750652313232422,
+            10.802811622619629,
+            10.749556541442871
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.771629333496094,
+      "homotopy_trace": [
+        {
+          "step": 1,
+          "lambda": 1.0,
+          "exact_bpc": 10.917912023038767,
+          "group_bpc": 4.095713859641322,
+          "optimized_bpc_scaled": 10.917912023038767
+        },
+        {
+          "step": 2,
+          "lambda": 0.0,
+          "exact_bpc": 10.836703191162556,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.836703191162556
+        },
+        {
+          "step": 3,
+          "lambda": 0.0,
+          "exact_bpc": 10.851341666473393,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.851341666473393
+        }
+      ],
+      "homotopy_lambda_sum": 1.0,
+      "homotopy_path_used": true,
+      "final_training_objective_exact_joint_ce": true,
+      "finite": true,
+      "elapsed_seconds": 0.07680700000491925
+    },
+    "TOKEN": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.862253189086914,
+          "window_bpc": [
+            10.873373031616211,
+            10.847826957702637,
+            10.900697708129883,
+            10.827117919921875
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.844139099121094,
+          "window_bpc": [
+            10.850241661071777,
+            10.827411651611328,
+            10.889472961425781,
+            10.809428215026855
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.812795639038086,
+          "window_bpc": [
+            10.821643829345703,
+            10.787826538085938,
+            10.860136032104492,
+            10.781578063964844
+          ],
+          "finite": true
+        },
+        {
+          "step": 3,
+          "bpc": 10.779528617858887,
+          "window_bpc": [
+            10.790847778320312,
+            10.749246597290039,
+            10.824845314025879,
+            10.753174781799316
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.779528617858887,
+      "homotopy_trace": [
+        {
+          "step": 1,
+          "lambda": 1.0,
+          "exact_bpc": 10.917912023038767,
+          "group_bpc": 4.473997955381311,
+          "optimized_bpc_scaled": 10.917912023038767
+        },
+        {
+          "step": 2,
+          "lambda": 0.0,
+          "exact_bpc": 10.842041532645338,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.842041532645338
+        },
+        {
+          "step": 3,
+          "lambda": 0.0,
+          "exact_bpc": 10.859826602536362,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.859826602536362
+        }
+      ],
+      "homotopy_lambda_sum": 1.0,
+      "homotopy_path_used": true,
+      "final_training_objective_exact_joint_ce": true,
+      "finite": true,
+      "elapsed_seconds": 0.05368479999015108
+    },
+    "SHUFFLE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.862253189086914,
+          "window_bpc": [
+            10.873373031616211,
+            10.847826957702637,
+            10.900697708129883,
+            10.827117919921875
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.840616226196289,
+          "window_bpc": [
+            10.850835800170898,
+            10.82618522644043,
+            10.87956428527832,
+            10.805879592895508
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.80971908569336,
+          "window_bpc": [
+            10.825439453125,
+            10.790663719177246,
+            10.845670700073242,
+            10.777098655700684
+          ],
+          "finite": true
+        },
+        {
+          "step": 3,
+          "bpc": 10.777097702026367,
+          "window_bpc": [
+            10.797712326049805,
+            10.753355979919434,
+            10.808650970458984,
+            10.748674392700195
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.777097702026367,
+      "homotopy_trace": [
+        {
+          "step": 1,
+          "lambda": 1.0,
+          "exact_bpc": 10.917912023038767,
+          "group_bpc": 4.245702681181191,
+          "optimized_bpc_scaled": 10.917912023038767
+        },
+        {
+          "step": 2,
+          "lambda": 0.0,
+          "exact_bpc": 10.837741278443163,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.837741278443163
+        },
+        {
+          "step": 3,
+          "lambda": 0.0,
+          "exact_bpc": 10.851007332200117,
+          "group_bpc": null,
+          "optimized_bpc_scaled": 10.851007332200117
+        }
+      ],
+      "homotopy_lambda_sum": 1.0,
+      "homotopy_path_used": true,
+      "final_training_objective_exact_joint_ce": true,
+      "finite": true,
+      "elapsed_seconds": 0.050291400009882636
+    }
+  },
+  "final_bpc": {
+    "BASE": 10.761104583740234,
+    "TRUE": 10.771629333496094,
+    "TOKEN": 10.779528617858887,
+    "SHUFFLE": 10.777097702026367
+  },
+  "gains": {
+    "BASE_minus_TRUE": -0.010524749755859375,
+    "TOKEN_minus_TRUE": 0.007899284362792969,
+    "SHUFFLE_minus_TRUE": 0.0054683685302734375
+  },
+  "paired_window_ci95": {
+    "BASE_minus_TRUE": {
+      "mean": -0.010524749755859375,
+      "ci95_low": -0.030680031183828657,
+      "ci95_high": 0.009630531672109907
+    },
+    "TOKEN_minus_TRUE": {
+      "mean": 0.00789952278137207,
+      "ci95_low": -0.001981668517966389,
+      "ci95_high": 0.01778071408071053
+    },
+    "SHUFFLE_minus_TRUE": {
+      "mean": 0.005469322204589844,
+      "ci95_low": -0.0008474024742952928,
+      "ci95_high": 0.01178604688347498
+    }
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "scan_exact": true,
+    "fused_cuda_exact": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_homotopy_path_used": true,
+    "final_objective_exact_joint": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": false,
+    "base_gain_ge_0_15": false,
+    "token_ownership_ge_0_10_ci_low_positive": false,
+    "shuffle_ownership_ge_0_10_ci_low_positive": false
+  },
+  "claim_boundary": "One-seed scratch structural-homotopy screen; all gates required for scaling."
+}

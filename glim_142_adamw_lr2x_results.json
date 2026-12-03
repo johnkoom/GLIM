@@ -1,0 +1,78 @@
+{
+  "experiment_name": "GLIM142_ADAMW_LR2X",
+  "code_version": "142_BITS58_XL12_MUON_ADAMW_LR2X_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "change": "AdamW backup-group LR x2; Muon branch sealed"
+  },
+  "optimizer": {
+    "name": "GLIM136 hybrid Muon, AdamW-group LR x2",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "0.2*sqrt(max(shape))",
+    "muon_lr_mult": 1.0,
+    "adamw_lr_mult": 2.0,
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "branch_multiplier": {
+      "muon_update_max_abs_vs_136": 0.0,
+      "adamw_update_norm_ratio_vs_136": 2.0000033378601074,
+      "adamw_double_relative_error": 3.0559553124476224e-05
+    },
+    "muon_lr_mult": 1.0,
+    "adamw_lr_mult": 2.0,
+    "actual_state_routing": "pass"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322,
+    "full_bpc": 2.9011052867212395
+  },
+  "claim_boundary": "50M AdamW-group-LR scout vs sealed 136; not TF slope, not 2G, not 1.5.",
+  "smoke": false,
+  "early": {
+    "adamw_lr2x": {
+      "ce": 2.4641209542751312,
+      "bpc": 3.5549750808833123,
+      "ppl": 11.753146056900771,
+      "ce_front": 2.5020124323227826,
+      "ce_mid": 2.4578829821418315,
+      "ce_back": 2.4328357009000556
+    },
+    "sealed_136": 3.540730015886322,
+    "gain_bpc": -0.014245064996990298,
+    "promote_gain_bpc": 0.02
+  },
+  "seconds": 654.3048057556152,
+  "verdict": {
+    "status": "EARLY_NO_LARGE_SIGNAL",
+    "bpc": 3.5549750808833123,
+    "next": "close AdamW LR split; open one orthogonal Muon knob"
+  }
+}

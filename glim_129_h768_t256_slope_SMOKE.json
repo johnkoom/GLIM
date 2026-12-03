@@ -1,0 +1,238 @@
+{
+  "experiment_name": "GLIM129_H768_T256_SLOPE",
+  "code_version": "129_H768_XL12_LS0_DO0_T256_SLOPE_V1",
+  "question": "128 승자 H768x12 drop0가 T256에서 데이터를 부을 때 TF44만큼 받아먹나.",
+  "smoke": true,
+  "config": {
+    "seq_len": 256,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "vocab": 2247,
+    "body": "XLSTM H768x12 drop0",
+    "val_chars": 2000000,
+    "parent": "128 PASS drop0 on 122 width",
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "cache_mode": "read_only_104_450m",
+    "not": "119 cache, 128 inject, T512, 2G, heads16, 1.5"
+  },
+  "tracks": {
+    "50M": {
+      "track": "XL768DO0_50M",
+      "desc": "bits58 + XLSTM H768x12 drop0 T256 50M",
+      "params": 102174855,
+      "xlstm": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 5.464056521654129,
+        "bpc": 7.882967246927411,
+        "ppl": 236.0530390834893,
+        "ce_front": 5.4714585248161764,
+        "ce_mid": 5.4638371187097885,
+        "ce_back": 5.4569572238034985
+      },
+      "tail": {
+        "rare_ce": 8.270407778876168,
+        "rare_bpc": 11.931676288714154,
+        "rare_entropy": 6.754404283705211,
+        "rare_tokens": 42,
+        "head_ce": 5.463156904668778,
+        "head_tokens": 131030
+      },
+      "steps": 3,
+      "seconds": 8.655737161636353,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "rollback_snapshot": false,
+      "train_chars": 50000000,
+      "hidden": 768,
+      "blocks": 12,
+      "dropout": 0.0
+    },
+    "100M": {
+      "track": "XL768DO0_100M",
+      "desc": "bits58 + XLSTM H768x12 drop0 T256 100M",
+      "params": 102174855,
+      "xlstm": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 5.512854270637035,
+        "bpc": 7.9533675173915945,
+        "ppl": 247.85757098397835,
+        "ce_front": 5.520895082810346,
+        "ce_mid": 5.511579390133129,
+        "ce_back": 5.506166934967041
+      },
+      "tail": {
+        "rare_ce": 8.39774530584162,
+        "rare_bpc": 12.115385507386275,
+        "rare_entropy": 6.6998326128179375,
+        "rare_tokens": 22,
+        "head_ce": 5.512369972994563,
+        "head_tokens": 131050
+      },
+      "steps": 3,
+      "seconds": 8.383790016174316,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "rollback_snapshot": false,
+      "train_chars": 100000000,
+      "hidden": 768,
+      "blocks": 12,
+      "dropout": 0.0
+    },
+    "200M": {
+      "track": "XL768DO0_200M",
+      "desc": "bits58 + XLSTM H768x12 drop0 T256 200M",
+      "params": 102174855,
+      "xlstm": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 5.483844131231308,
+        "bpc": 7.911514733135454,
+        "ppl": 240.7704840145356,
+        "ce_front": 5.4908370018005375,
+        "ce_mid": 5.483867370381075,
+        "ce_back": 5.476909570915755
+      },
+      "tail": {
+        "rare_ce": 8.50540554523468,
+        "rare_bpc": 12.270706400859563,
+        "rare_entropy": 6.617178380489349,
+        "rare_tokens": 8,
+        "head_ce": 5.483659640996002,
+        "head_tokens": 131064
+      },
+      "steps": 3,
+      "seconds": 8.437704801559448,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "rollback_snapshot": false,
+      "train_chars": 200000000,
+      "hidden": 768,
+      "blocks": 12,
+      "dropout": 0.0
+    }
+  },
+  "bpc_by_m": {
+    "50": 7.882967246927411,
+    "100": 7.9533675173915945,
+    "200": 7.911514733135454
+  },
+  "v44": {
+    "glim43": {
+      "50": 2.9115,
+      "100": 2.7814,
+      "200": 2.6991,
+      "400": 2.6446
+    },
+    "tf44": {
+      "50": 3.256,
+      "100": 3.0086,
+      "200": 2.8096,
+      "400": 2.6696
+    }
+  },
+  "b107": {
+    "bpc": {
+      "50": 3.094,
+      "100": 2.9605,
+      "200": 2.8636
+    },
+    "slope": -0.115,
+    "seq": 512,
+    "note": "other exam"
+  },
+  "x114": {
+    "bpc": {
+      "50": 3.0116,
+      "100": 2.8717,
+      "200": 2.775
+    },
+    "slope": -0.118,
+    "seq": 512,
+    "note": "6L H512 T512, other exam"
+  },
+  "b118": {
+    "bpc": {
+      "50": 3.1675,
+      "100": 3.0405,
+      "200": 2.9381
+    },
+    "slope": -0.106,
+    "seq": 256,
+    "note": "RWKV 6L other cache"
+  },
+  "glim60_bpc": 2.9125728549,
+  "seconds": 37.29054379463196,
+  "partial": false,
+  "claim_boundary": "T256 3-point slope of H768x12 drop0 on 104 cache. Not 114 T512, not 128 50M exam, not 2G, not 1.5.",
+  "verdict": {
+    "slope_per_doubling": 0.01427374310402114,
+    "tf44_slope": -0.196,
+    "glim43_slope": -0.088,
+    "b107_slope": -0.115,
+    "x114_slope": -0.118,
+    "b118_slope": -0.106,
+    "pass": false,
+    "estimate": "50/100/200. 400M 없음.",
+    "rule": "2배당 BPC 기울기 ≤ −0.137 (TF44 −0.196의 70%).",
+    "vs_glim60_200M_pct_behind": 171.63319605294777,
+    "gap_vs_tf44": {
+      "50": 4.626967246927411,
+      "100": 4.944767517391595,
+      "200": 5.1019147331354535
+    },
+    "gap_vs_b118": {
+      "50": 4.71546724692741,
+      "100": 4.912867517391595,
+      "200": 4.973414733135455
+    },
+    "next_if_pass": "400M 한 칸은 사람. 그다음 2G도 사람. 1.5 아님.",
+    "next_if_fail": "기울기 절편. 2G는 보기만 사람. TF 이겼다고 말하지 마."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "code_version": "GLIM3_205_NATURAL_FLOW_HEBBIAN_CONNECTION_V1",
+  "question": "자연 코퍼스 산란 흐름 헤비안 연결이 뒤섞기와 FIFO를 이기는가",
+  "corpus": {
+    "path": "D:\\GLIM_CORPUS_J25\\glim_j25_corpus_2x.txt",
+    "sha256": "627178c29cd4faeeeb4709969c6716df390377e9912b509856dac5864cc50440",
+    "train_window": {
+      "offset": 67108864,
+      "requested_bytes": 16777216,
+      "read_bytes": 16777216,
+      "decoded_characters": 6860503,
+      "matched_words": 1671328,
+      "used_words": 50000
+    },
+    "eval_window": {
+      "offset": 134217728,
+      "requested_bytes": 16777216,
+      "read_bytes": 16777216,
+      "decoded_characters": 6860611,
+      "matched_words": 1675106,
+      "used_words": 20000
+    }
+  },
+  "config": {
+    "field_dim": 2048,
+    "lanes": 8,
+    "carrier_ones": 8,
+    "context_words": 4,
+    "distance_rotations": [
+      17,
+      283,
+      719,
+      1423
+    ],
+    "counter_max": 31,
+    "train_words": 50000,
+    "eval_words": 20000,
+    "max_queries": 5000,
+    "choices": 8,
+    "fifo_words": 8,
+    "control_seeds": [
+      205401,
+      205402,
+      205403,
+      205404
+    ],
+    "model_learned_word_entries": 0,
+    "model_learned_pair_entries": 0,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "float_learned_parameters": 0,
+    "deterministic_carrier_cache_is_model_state": false
+  },
+  "training_health": {
+    "blocks": 98,
+    "derangement_word_fixed_points": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "context_density_min": 28,
+    "context_density_max": 32,
+    "fields": {
+      "aligned": {
+        "maximum": 31,
+        "nonzero_fraction": 0.9021365642547607,
+        "saturated_fraction": 0.0003781318664550781,
+        "sum": 12685236
+      },
+      "random_hash": {
+        "maximum": 31,
+        "nonzero_fraction": 0.902794361114502,
+        "saturated_fraction": 0.00035881996154785156,
+        "sum": 12687313
+      },
+      "deranged": [
+        {
+          "maximum": 31,
+          "nonzero_fraction": 0.9078254699707031,
+          "saturated_fraction": 9.298324584960938e-05,
+          "sum": 12722238
+        },
+        {
+          "maximum": 31,
+          "nonzero_fraction": 0.9078719615936279,
+          "saturated_fraction": 9.632110595703125e-05,
+          "sum": 12721828
+        },
+        {
+          "maximum": 31,
+          "nonzero_fraction": 0.9078538417816162,
+          "saturated_fraction": 0.00010156631469726562,
+          "sum": 12721759
+        },
+        {
+          "maximum": 31,
+          "nonzero_fraction": 0.907752275466919,
+          "saturated_fraction": 9.083747863769531e-05,
+          "sum": 12721824
+        }
+      ]
+    }
+  },
+  "integrity": {
+    "roundtrip_mismatches": 0,
+    "scatter": {
+      "active_count_errors": 0,
+      "lane_errors": 0,
+      "nondeterminism": 0
+    },
+    "random_hash": {
+      "active_count_errors": 0,
+      "lane_errors": 0,
+      "nondeterminism": 0
+    },
+    "derangement_word_fixed_points": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "evaluation": {
+    "queries": 5000,
+    "skipped_oov": 5107,
+    "skipped_candidate_pool": 0,
+    "accuracy": {
+      "aligned": 0.2418,
+      "deranged_0": 0.2214,
+      "deranged_1": 0.2258,
+      "deranged_2": 0.2242,
+      "deranged_3": 0.2208,
+      "fifo": 0.017,
+      "frequency": 0.1928,
+      "random_hash": 0.2568,
+      "zero": 0.0
+    },
+    "answered_rate": {
+      "aligned": 0.9966,
+      "deranged_0": 0.9964,
+      "deranged_1": 0.9964,
+      "deranged_2": 0.996,
+      "deranged_3": 0.9974,
+      "fifo": 0.0294,
+      "frequency": 0.5912,
+      "random_hash": 0.997,
+      "zero": 0.0
+    },
+    "support_counts": {
+      "support_0": 4497,
+      "support_1plus": 503
+    },
+    "support_accuracy": {
+      "support_0": {
+        "aligned": 0.2072492772959751,
+        "deranged_0": 0.20435846119635312,
+        "deranged_1": 0.2092506115187903,
+        "deranged_2": 0.20813875917278185,
+        "deranged_3": 0.2025794974427396,
+        "fifo": 0.017567267066933512,
+        "frequency": 0.16833444518567933,
+        "random_hash": 0.2201467645096731,
+        "zero": 0.0
+      },
+      "support_1plus": {
+        "aligned": 0.5506958250497018,
+        "deranged_0": 0.37375745526838966,
+        "deranged_1": 0.37375745526838966,
+        "deranged_2": 0.36779324055666,
+        "deranged_3": 0.3836978131212724,
+        "fifo": 0.011928429423459244,
+        "frequency": 0.4115308151093439,
+        "random_hash": 0.584493041749503,
+        "zero": 0.0
+      }
+    },
+    "candidate_frequency_ratio_mean": null
+  },
+  "strongest_control": "deranged_1",
+  "control_gap": 0.015999999999999986,
+  "bootstrap": {
+    "mean": 0.016831341911764705,
+    "lower_95": 0.009017980238970588,
+    "upper_95": 0.025034466911764707,
+    "blocks": 20
+  },
+  "maximum_saturated_fraction": 0.0003781318664550781,
+  "scatter_minus_random_hash": -0.014999999999999986,
+  "gates": {
+    "sample_size": true,
+    "integrity": true,
+    "bounded_state": true,
+    "aligned_accuracy": true,
+    "control_gap": false,
+    "bootstrap_lower": true,
+    "beats_fifo_and_deranged": true
+  },
+  "failed_gates": [
+    "control_gap"
+  ],
+  "verdict": "GLIM3_205_NATURAL_FLOW_HEBBIAN_FAIL__ALLOW_206_LAST_REPLICATION",
+  "claim_boundary": "자연 다음어절 후보선택 판이며 사건삼항·의미합성·BPC·자유생성을 증명하지 않는다",
+  "provenance": {
+    "source_sha256": "3df29f7ab6912ccdecbd6e72106b638dcd25ddeb4e8de01accefc8b59dac42fb",
+    "card_sha256": "51a0d603509b088a14008f317485dcc6b5e775a8984b7952d18d0ab60a969ec6"
+  }
+}

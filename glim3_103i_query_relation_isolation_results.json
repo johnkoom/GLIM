@@ -1,0 +1,1193 @@
+{
+  "code_version": "GLIM3_103I_QUERY_RELATION_ISOLATION_LOCAL",
+  "objective": "Remove entity/event contamination from the explicitly credited query-role selector.",
+  "experiment_card": {
+    "question": "Which GLIM relation representation transfers query role across unseen predicates?",
+    "invariant": "103H data size, head, labels, optimizer, schedule, frozen 101",
+    "branch": "query-only, full XNOR prefix, or fixed-word full-prefix representation",
+    "control": "balanced shuffled label per representation",
+    "metrics": "template-disjoint accuracy, shuffled gap, entity-swap consistency",
+    "gate": "accuracy >=75%, shuffled gap >=20%p, swap consistency >=95%",
+    "claim_boundary": "A pass authorizes exact-address retrieval only."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1039101,
+    "train_steps": 1000,
+    "batch_size": 64,
+    "learning_rate": 0.003,
+    "packed_xnor_executed": 0,
+    "backbone_trainable_parameters": 0
+  },
+  "verification": {
+    "split_audit": {
+      "train_families": [
+        "call",
+        "find",
+        "help",
+        "praise",
+        "wait"
+      ],
+      "primary_families": [
+        "chase",
+        "follow",
+        "hit",
+        "invite",
+        "rescue"
+      ],
+      "entity_disjoint": true,
+      "family_disjoint": true,
+      "shared_query_phrases": [],
+      "label_balance_by_split": {
+        "train": 0.5,
+        "predicate_holdout": 0.5,
+        "entity_holdout": 0.5,
+        "triple_holdout": 0.5
+      }
+    },
+    "examples": {
+      "train": 640,
+      "predicate_holdout": 640,
+      "entity_holdout": 640,
+      "triple_holdout": 640
+    },
+    "xnor_algebra": "PASS"
+  },
+  "split_audit": {
+    "train_families": [
+      "call",
+      "find",
+      "help",
+      "praise",
+      "wait"
+    ],
+    "primary_families": [
+      "chase",
+      "follow",
+      "hit",
+      "invite",
+      "rescue"
+    ],
+    "entity_disjoint": true,
+    "family_disjoint": true,
+    "shared_query_phrases": [],
+    "label_balance_by_split": {
+      "train": 0.5,
+      "predicate_holdout": 0.5,
+      "entity_holdout": 0.5,
+      "triple_holdout": 0.5
+    }
+  },
+  "unknown_characters": {
+    "full_prompt": 0,
+    "query_only": 0,
+    "event_prefix": 0
+  },
+  "training": {
+    "query_only_aligned": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.7163047790527344,
+          "batch_accuracy": 0.46875,
+          "gradient": 0.08206361532211304
+        },
+        {
+          "step": 100,
+          "loss": 0.2881629765033722,
+          "batch_accuracy": 1.0,
+          "gradient": 0.022807009518146515
+        },
+        {
+          "step": 250,
+          "loss": 0.2701164186000824,
+          "batch_accuracy": 1.0,
+          "gradient": 0.019089197739958763
+        },
+        {
+          "step": 500,
+          "loss": 0.2571474313735962,
+          "batch_accuracy": 1.0,
+          "gradient": 0.015189568512141705
+        },
+        {
+          "step": 750,
+          "loss": 0.27340275049209595,
+          "batch_accuracy": 1.0,
+          "gradient": 0.01190659124404192
+        },
+        {
+          "step": 1000,
+          "loss": 0.3125916123390198,
+          "batch_accuracy": 1.0,
+          "gradient": 0.01242851372808218
+        }
+      ],
+      "steps": 1000
+    },
+    "query_only_shuffled": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.6967735290527344,
+          "batch_accuracy": 0.59375,
+          "gradient": 0.14642639458179474
+        },
+        {
+          "step": 100,
+          "loss": 0.6927422285079956,
+          "batch_accuracy": 0.53125,
+          "gradient": 0.039659105241298676
+        },
+        {
+          "step": 250,
+          "loss": 0.7209492325782776,
+          "batch_accuracy": 0.5,
+          "gradient": 0.03609827905893326
+        },
+        {
+          "step": 500,
+          "loss": 0.6771719455718994,
+          "batch_accuracy": 0.5625,
+          "gradient": 0.013261196203529835
+        },
+        {
+          "step": 750,
+          "loss": 0.6739208698272705,
+          "batch_accuracy": 0.59375,
+          "gradient": 0.042797915637493134
+        },
+        {
+          "step": 1000,
+          "loss": 0.7077310681343079,
+          "batch_accuracy": 0.484375,
+          "gradient": 0.05217551812529564
+        }
+      ],
+      "steps": 1000
+    },
+    "xnor_delta_aligned": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.9046692848205566,
+          "batch_accuracy": 0.453125,
+          "gradient": 0.15503747761249542
+        },
+        {
+          "step": 100,
+          "loss": 0.4336696267127991,
+          "batch_accuracy": 0.890625,
+          "gradient": 0.024436641484498978
+        },
+        {
+          "step": 250,
+          "loss": 0.4489268660545349,
+          "batch_accuracy": 0.875,
+          "gradient": 0.025147167965769768
+        },
+        {
+          "step": 500,
+          "loss": 0.4340558648109436,
+          "batch_accuracy": 0.90625,
+          "gradient": 0.03723011165857315
+        },
+        {
+          "step": 750,
+          "loss": 0.454738050699234,
+          "batch_accuracy": 0.90625,
+          "gradient": 0.026628881692886353
+        },
+        {
+          "step": 1000,
+          "loss": 0.4495575726032257,
+          "batch_accuracy": 0.875,
+          "gradient": 0.01892741397023201
+        }
+      ],
+      "steps": 1000
+    },
+    "xnor_delta_shuffled": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.9984194040298462,
+          "batch_accuracy": 0.359375,
+          "gradient": 0.1922254115343094
+        },
+        {
+          "step": 100,
+          "loss": 0.5821291208267212,
+          "batch_accuracy": 0.71875,
+          "gradient": 0.02742469124495983
+        },
+        {
+          "step": 250,
+          "loss": 0.6321406364440918,
+          "batch_accuracy": 0.59375,
+          "gradient": 0.04449237510561943
+        },
+        {
+          "step": 500,
+          "loss": 0.6115477085113525,
+          "batch_accuracy": 0.640625,
+          "gradient": 0.02647474594414234
+        },
+        {
+          "step": 750,
+          "loss": 0.5934144258499146,
+          "batch_accuracy": 0.71875,
+          "gradient": 0.042597755789756775
+        },
+        {
+          "step": 1000,
+          "loss": 0.58725506067276,
+          "batch_accuracy": 0.765625,
+          "gradient": 0.03571074828505516
+        }
+      ],
+      "steps": 1000
+    },
+    "word_delta_aligned": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.7447677254676819,
+          "batch_accuracy": 0.5625,
+          "gradient": 0.11684882640838623
+        },
+        {
+          "step": 100,
+          "loss": 0.355474054813385,
+          "batch_accuracy": 0.859375,
+          "gradient": 0.05021962523460388
+        },
+        {
+          "step": 250,
+          "loss": 0.3345533311367035,
+          "batch_accuracy": 0.984375,
+          "gradient": 0.021846173331141472
+        },
+        {
+          "step": 500,
+          "loss": 0.3249537944793701,
+          "batch_accuracy": 0.984375,
+          "gradient": 0.019750220701098442
+        },
+        {
+          "step": 750,
+          "loss": 0.37227070331573486,
+          "batch_accuracy": 0.953125,
+          "gradient": 0.02403247356414795
+        },
+        {
+          "step": 1000,
+          "loss": 0.37874189019203186,
+          "batch_accuracy": 0.9375,
+          "gradient": 0.02806849591434002
+        }
+      ],
+      "steps": 1000
+    },
+    "word_delta_shuffled": {
+      "history": [
+        {
+          "step": 1,
+          "loss": 0.7017989754676819,
+          "batch_accuracy": 0.625,
+          "gradient": 0.05564179643988609
+        },
+        {
+          "step": 100,
+          "loss": 0.6224875450134277,
+          "batch_accuracy": 0.703125,
+          "gradient": 0.03148416429758072
+        },
+        {
+          "step": 250,
+          "loss": 0.7536026239395142,
+          "batch_accuracy": 0.515625,
+          "gradient": 0.14356283843517303
+        },
+        {
+          "step": 500,
+          "loss": 0.5802547931671143,
+          "batch_accuracy": 0.75,
+          "gradient": 0.022500835359096527
+        },
+        {
+          "step": 750,
+          "loss": 0.6059985160827637,
+          "batch_accuracy": 0.734375,
+          "gradient": 0.032485801726579666
+        },
+        {
+          "step": 1000,
+          "loss": 0.5943893194198608,
+          "batch_accuracy": 0.703125,
+          "gradient": 0.03810844197869301
+        }
+      ],
+      "steps": 1000
+    }
+  },
+  "evaluation": {
+    "query_only_aligned": {
+      "train": {
+        "accuracy": 1.0,
+        "signed_margin": 1.274999976158142,
+        "mean_confidence": 1.274999976158142,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "call": {
+            "accuracy": 1.0,
+            "signed_margin": 0.8125,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 1.0,
+            "signed_margin": 1.09375,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 1.0,
+            "signed_margin": 1.59375,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 1.0,
+            "signed_margin": 1.21875,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 1.0,
+            "signed_margin": 1.65625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "predicate_holdout": {
+        "accuracy": 0.6000000238418579,
+        "signed_margin": 0.11249999701976776,
+        "mean_confidence": 0.5375000238418579,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.5,
+            "signed_margin": 0.09375,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5,
+            "signed_margin": -0.25,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.75,
+            "signed_margin": 0.375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.5,
+            "signed_margin": -0.0625,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.75,
+            "signed_margin": 0.40625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "entity_holdout": {
+        "accuracy": 1.0,
+        "signed_margin": 1.274999976158142,
+        "mean_confidence": 1.274999976158142,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "call": {
+            "accuracy": 1.0,
+            "signed_margin": 0.8125,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 1.0,
+            "signed_margin": 1.09375,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 1.0,
+            "signed_margin": 1.59375,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 1.0,
+            "signed_margin": 1.21875,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 1.0,
+            "signed_margin": 1.65625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "triple_holdout": {
+        "accuracy": 0.6000000238418579,
+        "signed_margin": 0.11249999701976776,
+        "mean_confidence": 0.5375000238418579,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.5,
+            "signed_margin": 0.09375,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5,
+            "signed_margin": -0.25,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.75,
+            "signed_margin": 0.375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.5,
+            "signed_margin": -0.0625,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.75,
+            "signed_margin": 0.40625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      }
+    },
+    "query_only_shuffled": {
+      "train": {
+        "accuracy": 0.6499999761581421,
+        "signed_margin": 0.13124999403953552,
+        "mean_confidence": 0.3187499940395355,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "call": {
+            "accuracy": 0.75,
+            "signed_margin": 0.25,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 1.0,
+            "signed_margin": 0.5625,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.5,
+            "signed_margin": -0.0625,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.5,
+            "signed_margin": -0.09375,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 0.5,
+            "signed_margin": 0.0,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "predicate_holdout": {
+        "accuracy": 0.5,
+        "signed_margin": 0.02500000037252903,
+        "mean_confidence": 0.26249998807907104,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.5,
+            "signed_margin": -0.03125,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5,
+            "signed_margin": 0.0625,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.5,
+            "signed_margin": 0.09375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.25,
+            "signed_margin": -0.1875,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.75,
+            "signed_margin": 0.1875,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "entity_holdout": {
+        "accuracy": 0.6499999761581421,
+        "signed_margin": 0.13124999403953552,
+        "mean_confidence": 0.3187499940395355,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "call": {
+            "accuracy": 0.75,
+            "signed_margin": 0.25,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 1.0,
+            "signed_margin": 0.5625,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.5,
+            "signed_margin": -0.0625,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.5,
+            "signed_margin": -0.09375,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 0.5,
+            "signed_margin": 0.0,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "triple_holdout": {
+        "accuracy": 0.5,
+        "signed_margin": 0.02500000037252903,
+        "mean_confidence": 0.26249998807907104,
+        "entity_swap_prediction_consistency": 1.0,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.5,
+            "signed_margin": -0.03125,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5,
+            "signed_margin": 0.0625,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.5,
+            "signed_margin": 0.09375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.25,
+            "signed_margin": -0.1875,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.75,
+            "signed_margin": 0.1875,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      }
+    },
+    "xnor_delta_aligned": {
+      "train": {
+        "accuracy": 0.890625,
+        "signed_margin": 0.718945324420929,
+        "mean_confidence": 0.7720702886581421,
+        "entity_swap_prediction_consistency": 0.85625,
+        "by_family": {
+          "call": {
+            "accuracy": 0.8125,
+            "signed_margin": 0.359375,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.875,
+            "signed_margin": 0.68359375,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.96875,
+            "signed_margin": 0.904296875,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.796875,
+            "signed_margin": 0.3955078125,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 1.0,
+            "signed_margin": 1.251953125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "predicate_holdout": {
+        "accuracy": 0.543749988079071,
+        "signed_margin": 0.08261718600988388,
+        "mean_confidence": 0.44316405057907104,
+        "entity_swap_prediction_consistency": 0.6625,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.421875,
+            "signed_margin": -0.09375,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5078125,
+            "signed_margin": 0.0224609375,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.53125,
+            "signed_margin": 0.07421875,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.609375,
+            "signed_margin": 0.1748046875,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.6484375,
+            "signed_margin": 0.2353515625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "entity_holdout": {
+        "accuracy": 0.823437511920929,
+        "signed_margin": 0.627734363079071,
+        "mean_confidence": 0.751953125,
+        "entity_swap_prediction_consistency": 0.796875,
+        "by_family": {
+          "call": {
+            "accuracy": 0.7265625,
+            "signed_margin": 0.3125,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.7734375,
+            "signed_margin": 0.5859375,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.9140625,
+            "signed_margin": 0.8115234375,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.703125,
+            "signed_margin": 0.322265625,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 1.0,
+            "signed_margin": 1.1064453125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "triple_holdout": {
+        "accuracy": 0.5218750238418579,
+        "signed_margin": 0.06191406399011612,
+        "mean_confidence": 0.4681640565395355,
+        "entity_swap_prediction_consistency": 0.65625,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.390625,
+            "signed_margin": -0.1064453125,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.484375,
+            "signed_margin": 0.0185546875,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.515625,
+            "signed_margin": 0.0693359375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.5859375,
+            "signed_margin": 0.1259765625,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.6328125,
+            "signed_margin": 0.2021484375,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      }
+    },
+    "xnor_delta_shuffled": {
+      "train": {
+        "accuracy": 0.5218750238418579,
+        "signed_margin": 0.01328125037252903,
+        "mean_confidence": 0.39531248807907104,
+        "entity_swap_prediction_consistency": 0.5875,
+        "by_family": {
+          "call": {
+            "accuracy": 0.546875,
+            "signed_margin": 0.0576171875,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.5390625,
+            "signed_margin": 0.07421875,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.625,
+            "signed_margin": 0.0849609375,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.4609375,
+            "signed_margin": -0.072265625,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 0.4375,
+            "signed_margin": -0.078125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "predicate_holdout": {
+        "accuracy": 0.5390625,
+        "signed_margin": 0.044921875,
+        "mean_confidence": 0.4273437559604645,
+        "entity_swap_prediction_consistency": 0.671875,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.625,
+            "signed_margin": 0.15234375,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.3359375,
+            "signed_margin": -0.2080078125,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.515625,
+            "signed_margin": 0.005859375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.6640625,
+            "signed_margin": 0.2138671875,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.5546875,
+            "signed_margin": 0.060546875,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "entity_holdout": {
+        "accuracy": 0.4828124940395355,
+        "signed_margin": -0.00390625,
+        "mean_confidence": 0.36015623807907104,
+        "entity_swap_prediction_consistency": 0.565625,
+        "by_family": {
+          "call": {
+            "accuracy": 0.5234375,
+            "signed_margin": 0.052734375,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.53125,
+            "signed_margin": 0.0703125,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.5078125,
+            "signed_margin": 0.03125,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.390625,
+            "signed_margin": -0.1298828125,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 0.4609375,
+            "signed_margin": -0.0439453125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "triple_holdout": {
+        "accuracy": 0.557812511920929,
+        "signed_margin": 0.08515624701976776,
+        "mean_confidence": 0.44999998807907104,
+        "entity_swap_prediction_consistency": 0.665625,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.609375,
+            "signed_margin": 0.17578125,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.4296875,
+            "signed_margin": -0.103515625,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.53125,
+            "signed_margin": 0.0166015625,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.6484375,
+            "signed_margin": 0.244140625,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.5703125,
+            "signed_margin": 0.0927734375,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      }
+    },
+    "word_delta_aligned": {
+      "train": {
+        "accuracy": 0.9296875,
+        "signed_margin": 1.0324218273162842,
+        "mean_confidence": 1.0625,
+        "entity_swap_prediction_consistency": 0.953125,
+        "by_family": {
+          "call": {
+            "accuracy": 0.84375,
+            "signed_margin": 0.5419921875,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.8046875,
+            "signed_margin": 0.8388671875,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 1.0,
+            "signed_margin": 1.201171875,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 1.0,
+            "signed_margin": 0.89453125,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 1.0,
+            "signed_margin": 1.685546875,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "predicate_holdout": {
+        "accuracy": 0.590624988079071,
+        "signed_margin": 0.08203125,
+        "mean_confidence": 0.675000011920929,
+        "entity_swap_prediction_consistency": 0.8625,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.484375,
+            "signed_margin": 0.01171875,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5,
+            "signed_margin": -0.42578125,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.59375,
+            "signed_margin": 0.2255859375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.578125,
+            "signed_margin": 0.2109375,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.796875,
+            "signed_margin": 0.3876953125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "entity_holdout": {
+        "accuracy": 0.9312499761581421,
+        "signed_margin": 1.0148437023162842,
+        "mean_confidence": 1.037500023841858,
+        "entity_swap_prediction_consistency": 0.94375,
+        "by_family": {
+          "call": {
+            "accuracy": 0.8671875,
+            "signed_margin": 0.53515625,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.8203125,
+            "signed_margin": 0.8544921875,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 1.0,
+            "signed_margin": 1.162109375,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.96875,
+            "signed_margin": 0.8642578125,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 1.0,
+            "signed_margin": 1.658203125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "triple_holdout": {
+        "accuracy": 0.590624988079071,
+        "signed_margin": 0.09042968600988388,
+        "mean_confidence": 0.6712890863418579,
+        "entity_swap_prediction_consistency": 0.8375,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.4921875,
+            "signed_margin": 0.0263671875,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.5,
+            "signed_margin": -0.396484375,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.59375,
+            "signed_margin": 0.21484375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.578125,
+            "signed_margin": 0.2236328125,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.7890625,
+            "signed_margin": 0.3837890625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      }
+    },
+    "word_delta_shuffled": {
+      "train": {
+        "accuracy": 0.5140625238418579,
+        "signed_margin": 0.01738281175494194,
+        "mean_confidence": 0.32792967557907104,
+        "entity_swap_prediction_consistency": 0.596875,
+        "by_family": {
+          "call": {
+            "accuracy": 0.6171875,
+            "signed_margin": 0.1220703125,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.65625,
+            "signed_margin": 0.125,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.3359375,
+            "signed_margin": -0.1181640625,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.46875,
+            "signed_margin": -0.029296875,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 0.4921875,
+            "signed_margin": -0.0126953125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "predicate_holdout": {
+        "accuracy": 0.546875,
+        "signed_margin": 0.03398437425494194,
+        "mean_confidence": 0.34101563692092896,
+        "entity_swap_prediction_consistency": 0.7,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.6015625,
+            "signed_margin": 0.029296875,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.6171875,
+            "signed_margin": 0.083984375,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.5625,
+            "signed_margin": 0.0693359375,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.40625,
+            "signed_margin": -0.080078125,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.546875,
+            "signed_margin": 0.0673828125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "entity_holdout": {
+        "accuracy": 0.45781248807907104,
+        "signed_margin": -0.007031249813735485,
+        "mean_confidence": 0.3062500059604645,
+        "entity_swap_prediction_consistency": 0.578125,
+        "by_family": {
+          "call": {
+            "accuracy": 0.59375,
+            "signed_margin": 0.1103515625,
+            "examples": 128
+          },
+          "find": {
+            "accuracy": 0.53125,
+            "signed_margin": 0.0888671875,
+            "examples": 128
+          },
+          "help": {
+            "accuracy": 0.328125,
+            "signed_margin": -0.150390625,
+            "examples": 128
+          },
+          "praise": {
+            "accuracy": 0.421875,
+            "signed_margin": -0.0478515625,
+            "examples": 128
+          },
+          "wait": {
+            "accuracy": 0.4140625,
+            "signed_margin": -0.0361328125,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      },
+      "triple_holdout": {
+        "accuracy": 0.5640624761581421,
+        "signed_margin": 0.05585937574505806,
+        "mean_confidence": 0.36015623807907104,
+        "entity_swap_prediction_consistency": 0.659375,
+        "by_family": {
+          "chase": {
+            "accuracy": 0.546875,
+            "signed_margin": 0.02734375,
+            "examples": 128
+          },
+          "follow": {
+            "accuracy": 0.640625,
+            "signed_margin": 0.1240234375,
+            "examples": 128
+          },
+          "hit": {
+            "accuracy": 0.6015625,
+            "signed_margin": 0.1015625,
+            "examples": 128
+          },
+          "invite": {
+            "accuracy": 0.4453125,
+            "signed_margin": -0.076171875,
+            "examples": 128
+          },
+          "rescue": {
+            "accuracy": 0.5859375,
+            "signed_margin": 0.1025390625,
+            "examples": 128
+          }
+        },
+        "examples": 640
+      }
+    }
+  },
+  "gates": {
+    "query_only": {
+      "primary_accuracy": false,
+      "shuffled_separation": false,
+      "entity_swap_consistency": true,
+      "passed": false
+    },
+    "xnor_delta": {
+      "primary_accuracy": false,
+      "shuffled_separation": false,
+      "entity_swap_consistency": false,
+      "passed": false
+    },
+    "word_delta": {
+      "primary_accuracy": false,
+      "shuffled_separation": false,
+      "entity_swap_consistency": false,
+      "passed": false
+    }
+  },
+  "selected_representation": "query_only",
+  "verdict": "QUERY_RELATION_ISOLATION_FAIL",
+  "retrieval_authorized": false,
+  "colab_authorized": false,
+  "branch_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103i_query_relation_selector.pt"
+}

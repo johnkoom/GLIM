@@ -1,0 +1,197 @@
+{
+  "experiment_name": "GLIM3_639_XL136_BINARY_STRUCTURAL_RESIDUAL_V1",
+  "smoke": true,
+  "config": {
+    "train_chars": 100000,
+    "val_windows": 8,
+    "seq": 256,
+    "hidden": 768,
+    "bits": 58,
+    "batch": 8,
+    "epochs": 1,
+    "seed": 639136
+  },
+  "checkpoint": {
+    "path": "D:\\글림파일들\\glim_148_xl136_muon50m.pt",
+    "sha256": "0eb7addb8b1273379ccb0e6d3087a8ac02e825483fc46cdbae0b888a9bdd27dd",
+    "strict": true,
+    "state_key": "model_state",
+    "params": 102174855,
+    "chars_sha256": "96ab6287349785a6221a86005ca46acac34fe3542bfd7549899f9afdd4e10bee"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "visible_devices": "GPU-05c876f0-2ac7-8e9f-f7b0-55d4d0b9aa13"
+  },
+  "codebook_audit": {
+    "shape": [
+      2247,
+      58
+    ],
+    "hangul_rows": 2234,
+    "hangul_unique_true_rows": 2234,
+    "moved_rate": 1.0,
+    "frequency_bands": [
+      {
+        "size": 280,
+        "multiset_equal": true
+      },
+      {
+        "size": 280,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      },
+      {
+        "size": 279,
+        "multiset_equal": true
+      }
+    ],
+    "band_multisets_equal": true,
+    "nonhangul_unchanged": true
+  },
+  "step0": {
+    "main_max_abs": 0.0,
+    "control_max_abs": 0.0
+  },
+  "training": {
+    "steps": 2,
+    "tokens": 4096,
+    "mean_loss": {
+      "main": 1.589133083820343,
+      "control": 1.5890856385231018
+    },
+    "seconds": 0.3720858097076416,
+    "head_lr": 0.001,
+    "head_params_each": 44602
+  },
+  "body_unchanged": true,
+  "validation": {
+    "source_half": [
+      1000000,
+      2000000
+    ],
+    "starts_sha256": "28d277d4148aa14ad41c16ee40a85218e1de9e51d24ee6387a54480eec703d4e",
+    "windows": 8,
+    "tokens": 2048,
+    "finite": true,
+    "bpc": {
+      "A_body": 2.7920684218406677,
+      "D_float_true": 2.794563502073288,
+      "E_float_shuffle": 2.8001268804073334,
+      "Q_true": 2.7920684218406677,
+      "R_q3_shuffle": 2.7920684218406677
+    },
+    "gains": {
+      "body_minus_float_true": -0.0024950802326202393,
+      "shuffle_minus_float_true": 0.00556337833404541,
+      "body_minus_q3_true": 0.0,
+      "q3_shuffle_minus_q3_true": 0.0
+    },
+    "window_bpc": {
+      "A_body": [
+        3.2545742988586426,
+        2.6483371257781982,
+        2.823261022567749,
+        2.757701873779297,
+        2.5415475368499756,
+        3.227271556854248,
+        2.534780502319336,
+        2.5490734577178955
+      ],
+      "D_float_true": [
+        3.2612953186035156,
+        2.637263774871826,
+        2.8303256034851074,
+        2.759855031967163,
+        2.5412352085113525,
+        3.2394115924835205,
+        2.5306899547576904,
+        2.556431531906128
+      ],
+      "E_float_shuffle": [
+        3.2688119411468506,
+        2.6534109115600586,
+        2.8357043266296387,
+        2.766615867614746,
+        2.5414016246795654,
+        3.245882511138916,
+        2.533494710922241,
+        2.5556931495666504
+      ],
+      "Q_true": [
+        3.2545742988586426,
+        2.6483371257781982,
+        2.823261022567749,
+        2.757701873779297,
+        2.5415475368499756,
+        3.227271556854248,
+        2.534780502319336,
+        2.5490734577178955
+      ],
+      "R_q3_shuffle": [
+        3.2545742988586426,
+        2.6483371257781982,
+        2.823261022567749,
+        2.757701873779297,
+        2.5415475368499756,
+        3.227271556854248,
+        2.534780502319336,
+        2.5490734577178955
+      ]
+    },
+    "bootstrap": {
+      "utility": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_window_rate": 0.0
+      },
+      "ownership": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "positive_window_rate": 0.0
+      }
+    }
+  },
+  "verdict": {
+    "status": "SMOKE_PASS",
+    "valid": true,
+    "utility_gate_bpc": 0.02,
+    "ownership_gate_bpc": 0.005,
+    "body_minus_float_true": -0.0024950802326202393,
+    "shuffle_minus_float_true": 0.00556337833404541,
+    "body_minus_q3_true": 0.0,
+    "q3_shuffle_minus_q3_true": 0.0
+  },
+  "audits": {
+    "external_pretrained_model_weight_embedding_teacher": false,
+    "sealed_body_frozen": true,
+    "validation_targets_not_used_for_training": true,
+    "float_upper_bound_and_q3_both_measured": true
+  },
+  "claim_boundary": "Frozen GLIM136 body-transfer preflight with a 1M-token trained 58-channel structural residual. Not joint body training, packed-XNOR core, slope, 2G, or BPC1.5."
+}

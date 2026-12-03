@@ -1,0 +1,15 @@
+{
+  "schema": "GLIM4_01_STEPS_WINDOW_V1",
+  "verdict": "ORACLE_STEPS_WINDOW",
+  "source": {
+    "t64_ctx64": "GLIM4_01_TRANSFORMER_T64_SEED40101_FAR_30M.json",
+    "t64_ctx4_eval": "GLIM4_01_T64_CTX4_SLICE_40101.json",
+    "glim4_01": "GLIM4_01_BOUNDARY_BPC_ORACLE_1M10M30M.json"
+  },
+  "optimizer_steps": {"1m": 248, "2m": 493, "4m": 982, "10m": 2447, "30m": 7330},
+  "tokens_per_step": 4096,
+  "bpc_1m": {"glim4_01": 4.997555, "ctx4": 4.869834, "ctx64": 5.279635},
+  "bpc_10m": {"glim4_01": 4.096600, "ctx4": 4.048862, "ctx64": 3.989827},
+  "claim": "Same 248 steps: ctx4 already beats 4-01 at 1M. ctx64 1M deficit is long-window underfit, not generic SGD poverty.",
+  "claim_boundary": "No extra 1M epochs; T64 retrain forbidden. Bit-clause W=32/64 stays ctx4-like."
+}

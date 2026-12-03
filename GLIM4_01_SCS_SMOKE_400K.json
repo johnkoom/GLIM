@@ -1,0 +1,65 @@
+{
+  "schema": "GLIM4_01_SCS_V1",
+  "verdict": "HOLD_SCS_DEAD",
+  "hypothesis": "structural_content_suffix_skip_length_fields",
+  "config": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "GLIM4_01_SCS_SMOKE_400K.json",
+    "train_chars": 400000,
+    "val_chars": 8000,
+    "local_bits": 22,
+    "content_order": 64
+  },
+  "t64_projected_hint": 6.099937,
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "vanilla_char_bpc": 5.9952354302601245,
+      "vanilla_long_hit_rate": 0.5147403787416005,
+      "scs_char_bpc": 12.095149134069088,
+      "scs_minus_vanilla_bpc": 6.099913703808964,
+      "scs_long_hit_rate": 0.07274893097128894,
+      "scs_short_hit_rate": 0.9027244960293219,
+      "scs_dropped": 721587,
+      "scs_inserted": 3579163,
+      "content_bits_trained": 4173020,
+      "length_bits_skipped_from_key": 4097590,
+      "elapsed_seconds": 4.664852599998994
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "vanilla_char_bpc": 6.298981970252722,
+      "vanilla_long_hit_rate": 0.5519883356977189,
+      "scs_char_bpc": 12.657327435015638,
+      "scs_minus_vanilla_bpc": 6.358345464762917,
+      "scs_long_hit_rate": 0.1327377333423405,
+      "scs_short_hit_rate": 0.8504582404467563,
+      "scs_dropped": 757056,
+      "scs_inserted": 3606259,
+      "content_bits_trained": 4830418,
+      "length_bits_skipped_from_key": 4097590,
+      "elapsed_seconds": 1.6003932999956305
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "vanilla_char_bpc": 6.37838914850346,
+      "vanilla_long_hit_rate": 0.612518950587147,
+      "scs_char_bpc": 13.347931502800453,
+      "scs_minus_vanilla_bpc": 6.969542354296994,
+      "scs_long_hit_rate": 0.21745252717321478,
+      "scs_short_hit_rate": 0.7681064830279827,
+      "scs_dropped": 692993,
+      "scs_inserted": 3568442,
+      "content_bits_trained": 5724579,
+      "length_bits_skipped_from_key": 4097590,
+      "elapsed_seconds": 1.7767347000044538
+    }
+  },
+  "gates": {
+    "scs_beats_shuffle": true,
+    "scs_beats_token": true,
+    "not_exploded": false,
+    "beats_vanilla": false
+  },
+  "elapsed_seconds": 9.564869600006205
+}

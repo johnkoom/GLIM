@@ -1,0 +1,285 @@
+{
+  "code_version": "GLIM3_104L_BOUNDED_RESIDUAL_COUPLING_V1",
+  "profile": "smoke",
+  "experiment_card": {
+    "question": "Can the saved GLIM3 104K aligned binary/fixed branch preserve its semantic gain and the GLIM3 101 language trajectory at a smaller inference-only residual scale?",
+    "invariant": "Frozen GLIM3 101 100M body/output/register, frozen 104K aligned branch, exact 58-bit frame addresses, corpus, decoder and seeds. Training/backward/optimizer/parameter updates are all zero.",
+    "branch": "Only the dyadic residual scale alpha changes at inference.",
+    "control": "Alpha=0 must reproduce the frozen 101 path exactly; alpha=0.25 must reproduce the saved 104K aligned endpoint before the sweep is valid.",
+    "metrics": "Paired BPC/accuracy/top1 flips, semantic margin, prefix/order dependence, greedy repeat/cycle/unique, effective changed frame rate, fixed-word delta, collisions and exact output addresses.",
+    "gate": "BPC delta <= +0.002, semantic delta >= +0.010, repeat4 delta <= +0.020, prefix/order delta >= -0.005, collisions=0 and exact frame addresses. Registered dev selects one alpha; only disjoint sealed confirmation can issue the final PASS.",
+    "claim_boundary": "A pass establishes bounded coupling for this saved branch only. It does not prove fair teacher-alignment causality, general semantic understanding, packed recurrent XNOR execution or long-training stability."
+  },
+  "configuration": {
+    "profile": {
+      "validation_windows": 4,
+      "semantic_pairs": 8,
+      "dependency_windows": 4,
+      "generation_prompts": 2,
+      "generation_tokens": 16,
+      "validation_pool": 128,
+      "bootstrap_samples": 100
+    },
+    "alphas": [
+      0.0
+    ],
+    "gates": {
+      "bpc_cost": 0.002,
+      "semantic_gain": 0.01,
+      "repeat4_cost": 0.02,
+      "prefix_drop": 0.005,
+      "order_drop": 0.005
+    },
+    "split": "dev",
+    "split_pool_hash": "ebad30e7e606d690c7ad4707e01f68d680f2dd8a966d6486a5df96e710a6fa63",
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "adapter": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104k_aligned_student.pt",
+    "adapter_sha256": "7e3dbc6923a9bd6447889f4eaa3617166f6807f7d3dec18d3a6ade06d131f000",
+    "reference": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104k_native_mlp_distill_results.json",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "device": "cuda"
+  },
+  "anchor": {
+    "official_validation": {
+      "context_mode": "full",
+      "windows": 50000,
+      "tokens": 12800000,
+      "glim_ce": 2.4839412800598146,
+      "glim_bpc": 3.5835697666016784,
+      "glim_ppl": 11.988421153095148,
+      "glim_accuracy": 0.4678996875,
+      "probe_ce": 2.429702714385986,
+      "probe_bpc": 3.505320056879116,
+      "probe_ppl": 11.355505749659878,
+      "probe_accuracy": 0.475648671875,
+      "glim_probe_agreement": 0.85193703125,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "state_positive_rate": 0.4745890118408203,
+      "state_flip_rate": 0.969550868872549,
+      "state_sign_flip_rate": 0.4494409050245098,
+      "state_identity_change_rate": 0.9684728607177734,
+      "slot_bit_accuracy": {
+        "cho_length": 0.859575609375,
+        "cho_payload": 0.90497802734375,
+        "jung_length": 0.84517037109375,
+        "jung_payload": 0.8794903828125,
+        "jong_length": 0.9086641875,
+        "jong_payload": 0.9231201736111111
+      },
+      "layer_write_rates": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "layer_memory_positive_rates": [
+        0.8300380082702636,
+        0.3762991160583496,
+        0.5698148626708984,
+        0.6192496360778809,
+        0.5196816896057129,
+        0.5261802046203613
+      ],
+      "layer_read_rates": [
+        0.32672249292373656,
+        0.5903649035644531,
+        0.44817680961608886,
+        0.5056387412643433,
+        0.4294356313228607,
+        0.3978479648399353
+      ],
+      "layer_bit_flip_rates": [
+        0.24753931732177734,
+        0.13619949035644532,
+        0.1377016731262207,
+        0.13191713745117187,
+        0.13835120315551758,
+        0.21919902877807618
+      ],
+      "layer_evidence_consensus": [
+        2.2935713790893555,
+        1.091829441871643,
+        2.214873960876465,
+        1.7342529681777954,
+        2.293833117828369,
+        2.350757658157349
+      ],
+      "layer_evidence_density": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "output_valid_rate": 1.0
+    },
+    "official_semantic": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747043609619,
+      "true_preferred_rate": 0.578125
+    }
+  },
+  "adapter": {
+    "code_version": "GLIM3_104K_NATIVE_MLP_TEACHER_DISTILL_V1",
+    "source_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "104k_verdict": "TEACHER_TRANSFER_PRESERVATION_FAIL"
+  },
+  "endpoint_audit": {
+    "logit_identity": {
+      "alpha_zero_logit_max_error": 0.0,
+      "alpha_zero_argmax_mismatch": 0.0,
+      "passed": true
+    },
+    "passed": true,
+    "generation_batch_parity": {
+      "prompts": 2,
+      "tokens": 16,
+      "exact": true,
+      "batched_hash": "aedd030519a3ba5e2aa93c7a4eca089b0291c9ac5d15087e6722da11bbd0b187",
+      "sequential_hash": "aedd030519a3ba5e2aa93c7a4eca089b0291c9ac5d15087e6722da11bbd0b187"
+    }
+  },
+  "base": {
+    "validation": {
+      "windows": 4,
+      "tokens": 1024,
+      "bpc": 3.978558589942973,
+      "accuracy": 0.4267578125
+    },
+    "semantic_margin_bpc": 0.4371328353881836,
+    "prefix_dependency_bpc": 0.12735384089451324,
+    "order_dependency_bpc": 0.03479174630424446,
+    "generation": {
+      "repeat4": 0.0,
+      "cycle": 0.0,
+      "unique": 0.75,
+      "continuations": [
+        " 한 마리가 되었다. 그러나 ",
+        " 그 사람들이 어디 있는지 알"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "alpha": 0.0,
+      "frame_words": {
+        "alpha": 0.0,
+        "active_rows": 2560,
+        "effective_changed_frame_rate": 0.0,
+        "token_weighted_changed_frame_rate": 0.0,
+        "mean_fixed_word_delta_levels": 0.0,
+        "mean_fixed_word_delta": 0.0,
+        "token_weighted_mean_fixed_word_delta_levels": 0.0,
+        "token_weighted_mean_fixed_word_delta": 0.0,
+        "max_fixed_word_delta_levels": 0,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true,
+        "word_table_hash": "890f6a51b164400527503884f69541b5c59b05fab97b5cb5a83014552aaa33ea",
+        "base_word_table_hash": "890f6a51b164400527503884f69541b5c59b05fab97b5cb5a83014552aaa33ea"
+      },
+      "validation": {
+        "base_bpc": 3.978558589942973,
+        "candidate_bpc": 3.978558589942973,
+        "bpc_delta": 0.0,
+        "bpc_delta_bootstrap": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 4,
+          "bootstrap_samples": 100
+        },
+        "base_accuracy": 0.4267578125,
+        "candidate_accuracy": 0.4267578125,
+        "accuracy_delta": 0.0,
+        "top1_flip_rate": 0.0,
+        "helpful_top1_flips": 0,
+        "harmful_top1_flips": 0,
+        "neutral_top1_flips": 0,
+        "net_helpful_flips": 0
+      },
+      "semantic": {
+        "pairs": 8,
+        "base_margin_bpc": 0.4371328353881836,
+        "candidate_margin_bpc": 0.4371328353881836,
+        "margin_delta": 0.0,
+        "base_true_preferred_rate": 0.375,
+        "candidate_true_preferred_rate": 0.375,
+        "delta_bootstrap": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 8,
+          "bootstrap_samples": 100
+        }
+      },
+      "dependency": {
+        "base_prefix": 0.12735384089451324,
+        "candidate_prefix": 0.12735384089451324,
+        "prefix_delta": 0.0,
+        "base_order": 0.03479174630424446,
+        "candidate_order": 0.03479174630424446,
+        "order_delta": 0.0
+      },
+      "generation": {
+        "prompts": 2,
+        "base_repeat4": 0.0,
+        "candidate_repeat4": 0.0,
+        "repeat4_delta": 0.0,
+        "repeat4_delta_bootstrap": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 2,
+          "bootstrap_samples": 100
+        },
+        "base_cycle": 0.0,
+        "candidate_cycle": 0.0,
+        "cycle_delta": 0.0,
+        "base_unique": 0.75,
+        "candidate_unique": 0.75,
+        "unique_delta": 0.0,
+        "continuation_hash": "aedd030519a3ba5e2aa93c7a4eca089b0291c9ac5d15087e6722da11bbd0b187"
+      },
+      "gates": {
+        "bpc": true,
+        "semantic": false,
+        "repeat4": true,
+        "prefix": true,
+        "order": true,
+        "collision_free": true,
+        "fixed_word_grid": true,
+        "exact_output_addresses": true,
+        "passed": false
+      }
+    }
+  ],
+  "selected_alpha": null,
+  "selected_safety_margin": null,
+  "integrity": {
+    "anchor_digest_before": "b78ab0ea5438764e5345138127718b2774274ff63c351f86e8a5f42da4e4c12f",
+    "anchor_digest_after": "b78ab0ea5438764e5345138127718b2774274ff63c351f86e8a5f42da4e4c12f",
+    "anchor_unchanged": true,
+    "branch_digest_before": "d197f20713c5017aed5c7c1fb36d3ddb8e87a30fc65bad2f0ca15432424fb025",
+    "branch_digest_after": "d197f20713c5017aed5c7c1fb36d3ddb8e87a30fc65bad2f0ca15432424fb025",
+    "branch_unchanged": true,
+    "training_steps": 0,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "new_parameters": 0
+  },
+  "compute": {
+    "binary_fixed_student": true,
+    "one_bit_forward_weights": true,
+    "six_bit_fixed_words": true,
+    "actual_packed_recurrent_core_xnor": 0,
+    "execution_note": "F.linear plus STE simulation; not packed execution"
+  },
+  "verdict": "DIAGNOSTIC_ONLY",
+  "claim_boundary": "A pass establishes bounded coupling for this saved branch only. It does not prove fair teacher-alignment causality, general semantic understanding, packed recurrent XNOR execution or long-training stability."
+}

@@ -1,0 +1,92 @@
+🧹 GPU 메모리 정리 완료. 현재 사용: 0.00 GB
+Mounted at /content/drive
+🔧 Device: cuda | GPU: NVIDIA L4
+🧱 Raw GLIM table built! V=2114, cho=16+19, jung=7+21, jong=20+28, dim=130
+📚 어절 사전 구축 중...
+📚 어절 사전: 1,219,036개
+📖 Corpus: 50,000,000 chars (50.0M) | Vocab: 2,114
+📊 Train: 512 x 87,889 | Val: 512 x 9,764
+📊 Train chunks/EP: 1,373 | Val chunks: 152
+📊 Raw GLIM dim: 130
+
+🚀 GLIM v18.0 — Hebbian Memory + SpikeGPT/RWKV backend
+   Total Params: 2,153,110
+   Raw GLIM:     130 dims / char (no learned input embedding)
+   Phase/LIF:    removed
+   FiLM:         removed
+   Mamba:        0 (0층, removed)
+   CommitGate:   0 (removed)
+   RWKV+Spike:   1,876,176 (8층)
+   ★ Hebbian:    key_dim=32, M=32x32=1024 per layer
+   Aux heads:    0 (removed)
+   SEQ_LEN: 64 | State Passing: True
+   BATCH: 512 | ACCUM: 1 | EFF_BATCH: 512 | LR: 0.0004 | RAW_DIM: 130
+   HAMMING_ALPHA: 0.0 | AUX_ALPHA: 0.0→0.0
+   Batches/EP: 1,373
+   비교 기준: BPE baseline Val BPC 2.7596 (EP1)
+   비교 기준: GLIM v3.0  Val BPC 3.2375 (EP1)
+   비교 기준: GLIM v7.0  Val BPC 3.3746 (EP1)
+
+EP 1 | Batch 0/1373 | CE: 7.8623 | PPL: 2597.40 | Hebb: d=0.500 g=0.269 | 197 smp/s | raw: 54ms | mamba: 0ms | commit: 0ms | rwkv: 1175ms
+EP 1 | Batch 100/1373 | CE: 3.8347 | PPL: 46.28 | Hebb: d=0.497 g=0.269 | 400 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 369ms
+EP 1 | Batch 200/1373 | CE: 3.5224 | PPL: 33.87 | Hebb: d=0.492 g=0.269 | 395 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 390ms
+EP 1 | Batch 300/1373 | CE: 3.3368 | PPL: 28.13 | Hebb: d=0.486 g=0.269 | 395 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 369ms
+EP 1 | Batch 400/1373 | CE: 3.2272 | PPL: 25.21 | Hebb: d=0.483 g=0.270 | 396 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 380ms
+EP 1 | Batch 500/1373 | CE: 3.1702 | PPL: 23.81 | Hebb: d=0.479 g=0.270 | 401 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 370ms
+EP 1 | Batch 600/1373 | CE: 3.1031 | PPL: 22.27 | Hebb: d=0.475 g=0.270 | 390 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 376ms
+EP 1 | Batch 700/1373 | CE: 3.0157 | PPL: 20.40 | Hebb: d=0.472 g=0.271 | 398 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 382ms
+EP 1 | Batch 800/1373 | CE: 3.0012 | PPL: 20.11 | Hebb: d=0.468 g=0.271 | 390 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 378ms
+EP 1 | Batch 900/1373 | CE: 2.9659 | PPL: 19.41 | Hebb: d=0.465 g=0.271 | 402 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 365ms
+EP 1 | Batch 1000/1373 | CE: 2.9288 | PPL: 18.71 | Hebb: d=0.462 g=0.272 | 398 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 370ms
+[MiniVal] BPC: 4.1648 | PPL: 17.94
+EP 1 | Batch 1100/1373 | CE: 2.9026 | PPL: 18.22 | Hebb: d=0.459 g=0.272 | 389 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 367ms
+EP 1 | Batch 1200/1373 | CE: 2.8737 | PPL: 17.70 | Hebb: d=0.455 g=0.272 | 398 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 373ms
+EP 1 | Batch 1300/1373 | CE: 2.8278 | PPL: 16.91 | Hebb: d=0.452 g=0.273 | 403 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 372ms
+✅ EP 1 | Train CE: 3.1914 | Ham: 0.0000 | Aux: 0.0000 | Val CE: 2.7978 | Val PPL: 16.41 | Val BPC: 4.0363
+💾 Latest checkpoint saved! (/content/drive/MyDrive/glim_v18_hebbian_latest.pt)
+💾 Best checkpoint saved! (/content/drive/MyDrive/glim_v18_hebbian_best.pt)
+
+============================================================
+📝 EP 1 — 시 생성 테스트 (GLIM v18.0 Hebbian Memory)
+============================================================
+
+[1] 프롬프트: 봄비가 내리는 저녁,
+----------------------------------------
+봄비가 내리는 저녁, 어느 없는 일이니까? 어떤 사람들은 지금을 들고 다시 기다리며 고통히 가는 것이다.
+나는 시나무의 삶은 가장 그녀의 말에 있는 일이 없습니다.
+"지금을 주시옵니다. 그렇게 해서 우리가 말하지면 말을 걸어갔는데도 이
+  📊 코퍼스재현: 76.7% | 조사정합: 81.8% | 유효구길이: 3.3
+  🧠 주제일관: 0.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 15.4% | 최장일치: 12자 | 평균일치: 6.0자
+
+[2] 프롬프트: 창문에 맺힌 물방울이
+----------------------------------------
+창문에 맺힌 물방울이 결정되고 있다. 이렇게 해야 하는 것이다.
+그러자 이들의 이론이었던 사이의 연구가 중요한 거야. 내가 여러 지역보다 아니면 우리가 시하는 것 아니라 소설을 받는 것으로 보이고 있는 것만이다.
+다음날 나무가 있는 것
+  📊 코퍼스재현: 90.3% | 조사정합: 70.0% | 유효구길이: 7.0
+  🧠 주제일관: 25.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 10.3% | 최장일치: 13자 | 평균일치: 6.9자
+
+[3] 프롬프트: 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 일반적으로 분동, 지식자,가 의미로 자본스들의 성격을 사용하는 것은 유지한 형태로 이르기가 이런 것보다 전혀 있다. 이는 반드시 가능해져 있는 모든 것이 소련이다.
+"시장, 그러므로 어떻게 조금씩 주지 않는 사람이
+  📊 코퍼스재현: 82.8% | 조사정합: 77.8% | 유효구길이: 6.0
+  🧠 주제일관: 0.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 30.8% | 최장일치: 10자 | 평균일치: 4.5자
+
+[4] 프롬프트: 너 없는 방 안에서
+----------------------------------------
+너 없는 방 안에서 그것을 대신한다. 그러나 부모들은 소리가 그녀를 통해 가장 큰 정도의 생명도 다 오라지 않으면 지구금 없이 이해되어 있는 것이다.
+이 때 그만큼 그 대학사 그러다 어느 정도 알고 있는 것이다.
+그리고 고객에 있는 
+  📊 코퍼스재현: 90.9% | 조사정합: 62.5% | 유효구길이: 7.5
+  🧠 주제일관: 66.7% | 프롬프트관련: 0.0%
+  🔬 신규성: 12.8% | 최장일치: 14자 | 평균일치: 6.9자
+
+📊 EP 1 평균 — 재현: 85.2% | 조사: 73.0% | 유효구: 5.9
+🧠 EP 1 평균 — 주제일관: 22.9% | 프롬프트관련: 0.0%
+🔬 EP 1 평균 — 신규성: 17.3% | 최장일치: 12자 | 평균일치: 6.1자
+✅ EP 1 시 생성 완료!
+EP 2 | Batch 0/1373 | CE: 2.9290 | PPL: 18.71 | Hebb: d=0.450 g=0.273 | 400 smp/s | raw: 0ms | mamba: 0ms | commit: 0ms | rwkv: 381ms

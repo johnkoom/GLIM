@@ -1,0 +1,387 @@
+Mounted at /content/drive
+[DEVICE] cuda | GPU: NVIDIA A100-SXM4-80GB
+[STRUCT] table built: V=1950, dim=58, nonzero_rows=1949, nonhangul_mode=True
+[RARE-POOL] mode=train_freq<5 | candidates=235 | freq_range=[1, 4]
+[COMMON-VAL] range=[9,000,000, 10,000,000) chars=1,000,000 windows=999,744 | rare_pool=235 (200M-ref, fixed all tracks)
+
+[TEMPLATE] v31 init 순서 재현 → RWKV+head 초기 템플릿 생성 (학습 전 가중치)...
+[TEMPLATE] Captured 98 RWKV+head 초기 가중치 (3트랙 공정 비교용).
+[DATA-base] chars=10,000,000 | train~9,000,000 val=1,000,000(shared) | starts=1,124,968/999,744 | batches=2,198 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: base (data_chars=10,000,000, ep=1, stride=8)
+######################################################################
+[RNG] glim43/base/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] base/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=base | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[VERIFY] RWKV chunked scan vs naive per-t loop...
+[VERIFY] max_err=5.38e-06 | mean_err=4.75e-08
+[VERIFY] PASS — chunked scan numerically equivalent to naive loop.
+[VERIFY] RWKV step (recurrent) vs forward (parallel)...
+[VERIFY] max_err=5.40e-06 | mean_err=1.32e-07
+[VERIFY] PASS — step recurrent equivalent to forward parallel.
+[RNG] glim43/base/train: seed=1043
+
+[START-glim43-base]
+  Params: 19,945,886
+  Batches/EP: 2198
+[glim43-base] B 0/2198 | CE: 7.9040 | PPL: 2708.23
+[glim43-base] B 100/2198 | CE: 4.3075 | PPL: 74.25
+[glim43-base] B 200/2198 | CE: 3.9081 | PPL: 49.80
+[glim43-base] B 300/2198 | CE: 3.6445 | PPL: 38.26
+[glim43-base] B 400/2198 | CE: 3.4731 | PPL: 32.24
+[glim43-base] B 500/2198 | CE: 3.3706 | PPL: 29.10
+[glim43-base] B 600/2198 | CE: 3.2669 | PPL: 26.23
+[glim43-base] B 700/2198 | CE: 3.1719 | PPL: 23.85
+[glim43-base] B 800/2198 | CE: 3.1434 | PPL: 23.18
+[glim43-base] B 900/2198 | CE: 3.0554 | PPL: 21.23
+[glim43-base] B 1000/2198 | CE: 3.0099 | PPL: 20.28
+  [MiniVal-glim43-base] CE: 2.4985 | PPL: 12.16
+[glim43-base] B 1100/2198 | CE: 3.0010 | PPL: 20.11
+[glim43-base] B 1200/2198 | CE: 2.9543 | PPL: 19.19
+[glim43-base] B 1300/2198 | CE: 2.9253 | PPL: 18.64
+[glim43-base] B 1400/2198 | CE: 2.8998 | PPL: 18.17
+[glim43-base] B 1500/2198 | CE: 2.8756 | PPL: 17.74
+[glim43-base] B 1600/2198 | CE: 2.8773 | PPL: 17.77
+[glim43-base] B 1700/2198 | CE: 2.8442 | PPL: 17.19
+[glim43-base] B 1800/2198 | CE: 2.8171 | PPL: 16.73
+[glim43-base] B 1900/2198 | CE: 2.8270 | PPL: 16.89
+[glim43-base] B 2000/2198 | CE: 2.8371 | PPL: 17.07
+  [MiniVal-glim43-base] CE: 2.4258 | PPL: 11.31
+[glim43-base] B 2100/2198 | CE: 2.8179 | PPL: 16.74
+
+[RESULT-glim43-base] Train CE: 3.2068 (raw 2.4773) | Val CE: 2.4228 | Val PPL: 11.28 | BPC: 3.4953
+[DECAY-STATS] base/learned
+  L0: decay min=0.0691 med=0.5935 max=0.9990 | >0.9: 27.5% | >0.99: 11.1%
+  L1: decay min=0.0700 med=0.5760 max=0.9990 | >0.9: 27.5% | >0.99: 9.2%
+  L2: decay min=0.0695 med=0.5833 max=0.9990 | >0.9: 25.2% | >0.99: 7.2%
+  L3: decay min=0.0776 med=0.5787 max=0.9990 | >0.9: 26.4% | >0.99: 7.0%
+  L4: decay min=0.0803 med=0.5834 max=0.9990 | >0.9: 26.8% | >0.99: 7.0%
+  L5: decay min=0.0817 med=0.6054 max=0.9990 | >0.9: 25.4% | >0.99: 8.8%
+
+[NATIVE-glim43-base] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=63 close=0.6946 | far_n=63 far=0.2460 | gap=0.4486
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.4894 (낮을수록 자신감)
+[DIST-PRED] front=2.4691 | mid=2.3943 | back=2.3879 | back-front=-0.0812 (음수 클수록 먼 문맥 활용)
+[SAVE-glim43-base] /content/drive/MyDrive/glim43b_base.pt
+[RNG] glim43/base/generation: seed=2043
+
+============================================================
+[GEN-glim43-base] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=26.398 | a=12105.068 | b=6829.527
+[STATE] step=  1 | prev_x=25.176 | a=7239.743 | b=4897.607
+[STATE] step=  5 | prev_x=25.124 | a=25229.922 | b=15716.824
+[STATE] step= 10 | prev_x=25.026 | a=7021.136 | b=4157.346
+[STATE] step= 20 | prev_x=25.840 | a=71535.352 | b=20407.719
+[STATE] step= 50 | prev_x=25.094 | a=96551.680 | b=31559.375
+[STATE] step=100 | prev_x=26.093 | a=116560.422 | b=33502.703
+[RESCALE] '봄비가 내리는 저녁' hits=0 max_scale=1.000e+00
+봄비가 내리는 저녁 무렵, 정원으로 가는 길도 있었다. 그는 이만 내려다보며 잠을 자고, 그 가운데 사람이 누워 있는 곳에서 집 안으로 오라고 부탁했다. 마침내 우리는 그 집안의 사람들이 찾아와 그 사람을 찾았다. 마침내 그들은 그리
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=25.887 | a=7760.136 | b=3706.405
+[STATE] step=  1 | prev_x=25.116 | a=25856.691 | b=13354.741
+[STATE] step=  5 | prev_x=25.057 | a=8572.074 | b=4753.412
+[STATE] step= 10 | prev_x=25.884 | a=2868.181 | b=4661.831
+[STATE] step= 20 | prev_x=26.627 | a=159468.500 | b=67766.633
+[STATE] step= 50 | prev_x=26.126 | a=109872.594 | b=32384.555
+[STATE] step=100 | prev_x=26.254 | a=186502.922 | b=57020.637
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이 환하게 뜨기도 하였다. 나는 그 꽃을 보고 그 꽃상을 그렇게 부른다. 나는 그 꽃의 향기를 느끼면서 춤을 추는 것이 아니라 오히려 그 꿈을 그만두고 이것과 같은 사랑의 실체를 깨닫는다. 이런 세상을 바라보는 자신이
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니 누가 그녀에게 달려들기 시작했다.
+"아니, 전에 나는 기회를 보고 싶었어. 그냥 오늘 밤을 새로 기다려야 해. 이제 내 방에 있는 나를 만나 새로운 사람을 만났으니까. 오히려 이 사람을 이제 만났으니까!"
+나는 그
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=0 max_scale=1.000e+00
+엄마가 전화를 걸어왔다. 이 전화를 받은 선전 사람인 브라움은 내가 미쓰에에 대해 이야기를 했었다.
+전화를 끊은 동안 나는 한 치 앞서 설명했다. 그 일이 바로 나와 있었다. 나는 얼마 전 그녀를 불러올 수 있었다. 그녀는 전화를 걸어 
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=0 max_scale=1.000e+00
+한글은 세종대왕이 만든 왕이라는 사실을 알고 계십니다."
+고개를 살짝 끄덕이며 대답했다.
+"세종께서는 참 대단한 일이라고 생각합니다. 그러나 조고가 그 세력을 모으면 대왕을 모시고 장이가 왕을 처치할 것입니다."
+"조성하기 위한 조왕이 
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=0 max_scale=1.000e+00
+인공지능이란 컴퓨터가 가장 어울리는 일이라 불리는 것이다. 하지만 일단 정보를 잘 실시하면 다음과 같다.
+정보를 정확히 할 필요가 있다. 정보를 제공할 때 그 어떤 정보를 실현할까?
+이에 반해, 일반적으로 가능한 정보 정보에 대한 다양
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해 그녀는 오로지 내 고백을 믿지 않고 있다. 그는 "그녀는 진정한 도시를 지킬 때 그것과 만날 수 있느냐"고 말하였다. "자신의 아이가 어떤 것을 아이에게 주길 바라는 것이다."
+그는 아이스크림을 그대로 유지하기 위
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=0 max_scale=1.000e+00
+눈물이 멈추지 않았다.
+나는 시간이 갈수록 그리 멀어지는 산 속으로 잠시 잠이 들었다. 이 세상에는 그런 것들을 자아내는 사람들이 많았다. 어떤 일을 할 때는 어떤 물건은 매우 어려운 일이 아니고, 사람들의 어떤 물건에 가장 소중한 일
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=0 max_scale=1.000e+00
+서울의 새벽 지하철은 전혀 보이지 않았다.
+"저는 시기를 보내 이곳 사람들이 새벽녘에 이르러서야 아직 사람을 만났는데 그 중에서 가장 중요한 것은 새로운 공동 업무를 포기하게 되었다."
+이 새로운 시대 속에서 새로운 지리산 입구가 왔다
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 나타났다. 그리고 그녀는 전화기 앞에 걸려 있는 호텔 로비에 있는 한 인기를 내어 그녀에게 아주 큰 호숫가에 놓여 있었다.
+"저 녀석, 그것보다 더 잘못하면 자네가 얼마나 나를 많이 보았느냐. 어서 오려고 하지 않
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=0 max_scale=1.000e+00
+교육이 중요한 이유는 무엇인가?
+여러분이 원하는 것을 모두 원하는 것이 무엇인가? 무엇을 하라고 하는가? 교회는 여러분을 원하는가?
+여러분에게 어떤 일을 하든 여러분의 교회와 성취감을 주기 위해서라도 여러분의 목적을 위해 준비해야 할 
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 경영의 핵심 요소를 검토하고, 이를 추진하는 경영진 과정에 주요한 기준으로 진행되어야 하기 때문이다.
+필자는 이 책의 내용과 보다 다른 수필에 맞바라는 점이다. 수필 역시 수필가 이유를 명확히 판단하는 데 큰 영향
+
+[GEN-glim43-base] EP 1 완료!
+[DATA-fourier] chars=10,000,000 | train~9,000,000 val=1,000,000(shared) | starts=1,124,968/999,744 | batches=2,198 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: fourier (data_chars=10,000,000, ep=1, stride=8)
+######################################################################
+[RNG] glim43/fourier/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] fourier/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=fourier | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[RNG] glim43/fourier/train: seed=1043
+
+[START-glim43-fourier]
+  Params: 19,945,886
+  Batches/EP: 2198
+[glim43-fourier] B 0/2198 | CE: 7.9942 | PPL: 2963.78
+[glim43-fourier] B 100/2198 | CE: 4.4533 | PPL: 85.91
+[glim43-fourier] B 200/2198 | CE: 3.9277 | PPL: 50.79
+[glim43-fourier] B 300/2198 | CE: 3.6624 | PPL: 38.95
+[glim43-fourier] B 400/2198 | CE: 3.4854 | PPL: 32.64
+[glim43-fourier] B 500/2198 | CE: 3.3764 | PPL: 29.26
+[glim43-fourier] B 600/2198 | CE: 3.2672 | PPL: 26.24
+[glim43-fourier] B 700/2198 | CE: 3.1728 | PPL: 23.88
+[glim43-fourier] B 800/2198 | CE: 3.1460 | PPL: 23.24
+[glim43-fourier] B 900/2198 | CE: 3.0549 | PPL: 21.22
+[glim43-fourier] B 1000/2198 | CE: 3.0107 | PPL: 20.30
+  [MiniVal-glim43-fourier] CE: 2.4962 | PPL: 12.14
+[glim43-fourier] B 1100/2198 | CE: 3.0009 | PPL: 20.10
+[glim43-fourier] B 1200/2198 | CE: 2.9556 | PPL: 19.21
+[glim43-fourier] B 1300/2198 | CE: 2.9274 | PPL: 18.68
+[glim43-fourier] B 1400/2198 | CE: 2.9044 | PPL: 18.25
+[glim43-fourier] B 1500/2198 | CE: 2.8761 | PPL: 17.74
+[glim43-fourier] B 1600/2198 | CE: 2.8831 | PPL: 17.87
+[glim43-fourier] B 1700/2198 | CE: 2.8482 | PPL: 17.26
+[glim43-fourier] B 1800/2198 | CE: 2.8233 | PPL: 16.83
+[glim43-fourier] B 1900/2198 | CE: 2.8324 | PPL: 16.99
+[glim43-fourier] B 2000/2198 | CE: 2.8380 | PPL: 17.08
+  [MiniVal-glim43-fourier] CE: 2.4250 | PPL: 11.30
+[glim43-fourier] B 2100/2198 | CE: 2.8203 | PPL: 16.78
+
+[RESULT-glim43-fourier] Train CE: 3.2164 (raw 2.4886) | Val CE: 2.4215 | Val PPL: 11.26 | BPC: 3.4935
+[DECAY-STATS] fourier/learned
+  L0: decay min=0.0591 med=0.6136 max=0.9990 | >0.9: 28.9% | >0.99: 11.9%
+  L1: decay min=0.0650 med=0.5903 max=0.9990 | >0.9: 27.5% | >0.99: 11.3%
+  L2: decay min=0.0729 med=0.5800 max=0.9990 | >0.9: 28.5% | >0.99: 8.0%
+  L3: decay min=0.0786 med=0.5891 max=0.9990 | >0.9: 24.8% | >0.99: 6.8%
+  L4: decay min=0.0802 med=0.5915 max=0.9990 | >0.9: 26.6% | >0.99: 10.2%
+  L5: decay min=0.0841 med=0.5942 max=0.9990 | >0.9: 24.2% | >0.99: 7.0%
+
+[NATIVE-glim43-fourier] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=63 close=0.7484 | far_n=63 far=0.2873 | gap=0.4611
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.3139 (낮을수록 자신감)
+[DIST-PRED] front=2.4668 | mid=2.3914 | back=2.3871 | back-front=-0.0797 (음수 클수록 먼 문맥 활용)
+[SAVE-glim43-fourier] /content/drive/MyDrive/glim43b_fourier.pt
+[RNG] glim43/fourier/generation: seed=2043
+
+============================================================
+[GEN-glim43-fourier] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=26.008 | a=1979.395 | b=3068.019
+[STATE] step=  1 | prev_x=24.370 | a=1796.874 | b=2946.419
+[STATE] step=  5 | prev_x=25.741 | a=1395.527 | b=1790.612
+[STATE] step= 10 | prev_x=25.601 | a=1260.488 | b=1158.987
+[STATE] step= 20 | prev_x=25.317 | a=72760.188 | b=29017.896
+[STATE] step= 50 | prev_x=24.104 | a=6262774.000 | b=1793875.375
+[STATE] step=100 | prev_x=25.339 | a=878879.875 | b=272244.344
+[RESCALE] '봄비가 내리는 저녁' hits=0 max_scale=1.000e+00
+봄비가 내리는 저녁 무렵 경찰관들로부터 내려갔다. 내가 말했다.
+"장관님, 지금 그래요? 아무쪼록 그곳에서 관중에 다시 돌아오십시오. 그에게 내 자리를 빌어 영국으로 가서 그 책임을 물어보셨습니다."
+그러자 장빈은 장수 곁에 있는 말
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=25.165 | a=642.849 | b=531.918
+[STATE] step=  1 | prev_x=24.320 | a=7853.949 | b=8908.598
+[STATE] step=  5 | prev_x=25.107 | a=2578.182 | b=2794.389
+[STATE] step= 10 | prev_x=25.798 | a=81121.812 | b=33380.820
+[STATE] step= 20 | prev_x=25.774 | a=31717.496 | b=15792.293
+[STATE] step= 50 | prev_x=24.672 | a=17919.855 | b=11806.504
+[STATE] step=100 | prev_x=25.238 | a=124093.719 | b=58796.984
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이 일으켰다.
+그 문을 열자 문득 지켜보던 문득 한 손으로 나가 무슨 일이 있었는지 눈앞이 캄캄했다. 서울역 어디론가 사라지고 만 병달이는 거문고 이야기 안 들었는지 자리에 앉았다.
+그제야 눈앞이 아래로 내려갔다. 어
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니 걱정하지?
+조금만 더 늦게 나가면 너무 쉽게 걱정할 필요는 없다. 그러나 우리는 모두 그럴 필요가 없다. 어차피 상황은 조금 달라진다. 상대가 자기 앞에 드러내려면 상대방의 마음을 정확하게 파악해야 한다. 상대방이
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=0 max_scale=1.000e+00
+엄마가 전화를 걸어왔다. 엄마는 자주 아이를 보며 아이를 맞았다. 재엄치 웃는 아이가 있었다. 아이는 손을 잡고 주머니에 넣었다.
+아이가 엄마의 옷을 사용하느라 몸도 잘 맞지 않았다. 선생님이 고모님에게 물었다.
+"아이고, 이모가 불쌍해
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=0 max_scale=1.000e+00
+한글은 세종대왕이 만든 이후, 왕조에 대해 충성심을 가지고 있었던 것이다.
+영조는 왕건의 기록을 갖추지 않는 왕건과 왕건 사이에는 조선 시대에 남겨진 전쟁이 벌어졌다. 왕조에서 세력을 높이기 위해 부활시키는 정책으로 변해가는 장군이 없다
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=0 max_scale=1.000e+00
+인공지능이란 컴퓨터가 발달하지만 이는 아직도 공자를 발견한 이유이다. 그러나 공자는 공자의 말에 입장을 지키지 않는다. 공자가 공자는 공자의 말에 고개를 끄덕이며 공자의 입에서 물러난 뒤 고개를 갸웃거렸다.
+그러나 공자는 곧 공자에게 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해 그녀는 고개를 돌려 자신의 일을 이루고 싶은 것이다.
+'우리 모두가 사랑한다는 것은 당신이 사랑하는 것'이니까 하는 말이다. 사랑에 대한 당신의 마음을 강하게 한다면 그 사랑은 사랑을 위한 것이다. '사랑, 사랑,
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=0 max_scale=1.000e+00
+눈물이 멈추지 않았다.
+덕수는 마미산 구역의 한 구절에도 잠깐 동안 숨을 쉬었다. 덕수는 조금도 마음이 조금 전에 스스로 물러섰다.
+덕수는 얼굴을 붉히며 옹주를 바라보았다. 그 아래 눈에서는 아들의 목소리가 절실하게 소리 내어 들렸다.
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=0 max_scale=1.000e+00
+서울의 새벽 지하철은 자신이 이미 한 번도 생각해 보지 않았던 기억들을 떠올리고 있었다.
+안용복은 이 지점을 보고 눈물을 흘리며 말했다.
+"그렇습니다. 저는 이해할 수가 없소이다. 그러니 그 동안 지금 그곳에 있는 저의 동의와 무관하지
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 있었다. 그녀는 자신이 돌아올 때마다 사라져버렸다. 그는 이런 말을 하고 있었다.
+"하지만 실제로는 자기가 어제 병원에 가서 사진을 찍어주었기 때문에 나는 그다지 마음이 불편할 수 없었다."
+그녀는 자기가 원한다는
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=0 max_scale=1.000e+00
+교육이 중요한 이유는 무엇일까? 교육에 대한 최대의 교육이라고 말할 수 있는 대상이라고 할 수 있다.
+교육 전략이 모두 충실하다. 교육과정과 교육 방법에 대하여 살펴보면 다음과 같다.
+전략적 교육 능력은 교육과정이다. 지역교육이 적절한
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 개인적으로 자기 자신이 원하는 개인이 되어야 한다는 특성을 갖게 된다. 따라서 자기 자신이 자신의 욕구를 충족시켜 줄 수 있는 유일한 방법이다. 특히 기존 채권의 시장 유형에 따라 투자 전략이 부족하기 때문에, 자
+
+[GEN-glim43-fourier] EP 1 완료!
+
+
+========================================================================================================================================================
+GLIM 43 — Data Scaling Curve EP1 (fixed vocab/body/eval, data size only)
+========================================================================================================================================================
+
+Track           DataM     SeenM     Windows       Params  TrainRaw    ValCE  ValPPL     BPC   GahGap  RareEnt    DistF    DistB     ΔB-F   UNKRate
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+base               10       9.0   1,124,968   19,945,886    2.4773   2.4228   11.28  3.4953   0.4486   4.4894   2.4691   2.3879  -0.0812  0.000000
+fourier            10       9.0   1,124,968   19,945,886    2.4886   2.4215   11.26  3.4935   0.4611   4.3139   2.4668   2.3871  -0.0797  0.000000
+
+Track         |   iMedHL   iTop10   iMaxHL  i>.9% i>.99% |   lMedHL   lTop10   lMaxHL  l>.9% l>.99%
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+base          |    1.611    71.18    256.0   32.4   10.4 |    1.299    38.29    693.1   26.5    8.4
+fourier       |    1.611    71.18    256.0   32.4   10.4 |    1.319    43.17    693.1   26.8    9.2
+
+[DATA SCALING SLOPES] Δmetric / Δlog10(data_chars)
+  base->fourier: BPC=+nan | ValCE=+nan | RareEnt=+nan | GahGap=+nan | DistB=+nan
+  global bpc: slope=+0.2496 | r2=0.0000
+  global val_ce: slope=+0.1730 | r2=0.0000
+  global rare_entropy: slope=+0.3144 | r2=0.0000
+  global gahwoek_gap: slope=+0.0325 | r2=-0.0000
+  global dist_back: slope=+0.1705 | r2=0.0000
+
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+/tmp/ipykernel_1394/2042197093.py:2270: RankWarning: Polyfit may be poorly conditioned
+  slope, intercept = np.polyfit(np.asarray(xs), np.asarray(ys), 1)
+[SAVE] All results → /content/drive/MyDrive/glim43b_results.json

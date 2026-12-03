@@ -1,0 +1,73 @@
+{
+  "experiment": "GLIM3_685_GRTG_ORACLE_AUDIT_V1",
+  "verdict": "PASS_GRTG_TO_CAUSAL_SELECTOR_AUDIT",
+  "cpu_only": true,
+  "model_training_or_evaluation": false,
+  "cache": "glim_61_corpus_cache_50m.npz",
+  "cache_sha256": "C731CECF6E6C6B1918D874D315913C48F2A13722FB318A50E5223A09069B4E6D",
+  "configuration": {
+    "horizon": 64,
+    "vocabulary": 1817,
+    "train_tokens_for_frequency_only": 50000000,
+    "heldout_tokens": 2000000,
+    "shuffle_seed": 685101,
+    "uniform_bpc": 10.827342704234116,
+    "target_bpc": 0.15
+  },
+  "mapping": {
+    "true_sha256": "1826263DE1897A8B7E04BD1125EF706BBA95E8997EDDD2262362B56293C01D52",
+    "shuffle_sha256": "9FEC8BE6EFD2D774B3D0428221FC8EF9C78095150D99431F4388B8999E22B9F5",
+    "shuffle_audit": {
+      "groups": 22,
+      "singleton_rows": 7,
+      "hangul_rows": 1804,
+      "changed_hangul_rows": 1804,
+      "fixed_hangul_rows": 0,
+      "donor_sha256": "8AD37A694E3404CFA8BF9A7C9F588BAC33A9AF94AF198F34114FC9353E27D4F9"
+    }
+  },
+  "true": {
+    "tokens": 2000000,
+    "hangul_targets": 1447447,
+    "hangul_target_rate": 0.7237235,
+    "exact_copy_tokens": 1055387,
+    "exact_copy_rate": 0.5276935,
+    "one_edit_tokens": 1210643,
+    "one_edit_rate": 0.6053215,
+    "one_edit_extra_without_copy_tokens": 735357,
+    "one_edit_extra_without_copy_rate": 0.3676785,
+    "route_availability_tokens": {
+      "replace_cho": 831459,
+      "replace_jung": 764903,
+      "replace_jong": 433678
+    }
+  },
+  "frequency_matched_shuffle": {
+    "tokens": 2000000,
+    "hangul_targets": 1447447,
+    "hangul_target_rate": 0.7237235,
+    "exact_copy_tokens": 1055387,
+    "exact_copy_rate": 0.5276935,
+    "one_edit_tokens": 1198962,
+    "one_edit_rate": 0.599481,
+    "one_edit_extra_without_copy_tokens": 719940,
+    "one_edit_extra_without_copy_rate": 0.35997,
+    "route_availability_tokens": {
+      "replace_cho": 813699,
+      "replace_jung": 762453,
+      "replace_jong": 424588
+    }
+  },
+  "oracle_ceiling": {
+    "true_extra_perfect_from_uniform_full_bpc": 3.9809811244787436,
+    "true_minus_shuffle_extra_reach_rate": 0.007708500000000007,
+    "bits_per_reached_event_needed_for_0_15": 0.40796511082372233
+  },
+  "gates": {
+    "full_2m_heldout_scanned": true,
+    "shuffle_changes_every_nonsingleton_hangul": true,
+    "perfect_extra_reach_ceiling_ge_0_15_bpc": true,
+    "true_extra_reach_exceeds_shuffle": true
+  },
+  "claim_boundary": "Reachability and an intentionally impossible perfect-prediction ceiling only. No selector learnability, model BPC gain, generation, or scaling claim."
+}

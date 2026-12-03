@@ -1,0 +1,347 @@
+{
+  "experiment": "GLIM_82_RWKV_DECAY_SPECTRUM_DIRECT",
+  "mode": "run",
+  "status": "stop",
+  "verdict": "STOP_RWKV_OFFICIAL_DECAY_SPECTRUM_NO_NUMERIC_REPAIR",
+  "authorize_glim83": false,
+  "score_opened": true,
+  "source_hashes": {
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_82_RWKV_DECAY_SPECTRUM_DIRECT_CARD.md": "ffa55d5b4b54a5d63b2f9eccc567878c2d8649d8d0e4394d3e1f1e09855f3843",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_81_RWKV_CONTEXT_128_256_DIRECT.py": "e01402ec955dd8ee940157096353a610bc304bd5a49f91951d5a4b19e52685b9",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_61P_BACKBONE_TOURNAMENT.py": "974b76d5d3efce10985931098dab35eea8d48dc91d58b3f29838a6153efc6236",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_82_RWKV_DECAY_SPECTRUM_DIRECT.py": "71cc50ceb8bb2cfb2a7f36c6de848817207ead87fdc0eb37fa63e2145d1b6f9a"
+  },
+  "preflight_receipt": {
+    "sha256": "d1ddf40cd5a2fae4cf9112669327aa5e0e2d0a185f88096d1de8750213966acc",
+    "verdict": "PASS_PREFLIGHT_AUTHORIZE_DIRECT_RUN"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "cuda:0",
+    "float32_matmul_precision": "highest",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "autocast_enabled": false,
+    "device_index": 0,
+    "device_name": "NVIDIA GeForce RTX 3060 Ti",
+    "device_capability": [
+      8,
+      6
+    ],
+    "device_total_memory": 8589279232
+  },
+  "sample_contract": {
+    "train_long_starts": [
+      123456,
+      123712,
+      123968,
+      124224,
+      124480,
+      124736,
+      124992,
+      125248
+    ],
+    "train_short_starts": [
+      123456,
+      123584,
+      123712,
+      123840,
+      123968,
+      124096,
+      124224,
+      124352,
+      124480,
+      124608,
+      124736,
+      124864,
+      124992,
+      125120,
+      125248,
+      125376
+    ],
+    "eval_long_starts": [
+      8361,
+      47651,
+      2537,
+      32453,
+      42884,
+      1598,
+      6417,
+      10374
+    ],
+    "eval_short_starts": [
+      8361,
+      8489,
+      47651,
+      47779,
+      2537,
+      2665,
+      32453,
+      32581,
+      42884,
+      43012,
+      1598,
+      1726,
+      6417,
+      6545,
+      10374,
+      10502
+    ],
+    "target_ids_exact": true,
+    "target_ids_sha256": "c45ef4ffed81a6e5a63ab4384b51227ca62a069ba6bc42c2b262e03cb358311f",
+    "heldout_ids_sha256": "a36f7704db734e0f8f3defc3eecf1b2797837eed6054f8ce9ddd222a3a01e5e2",
+    "heldout_count": 24,
+    "registered_rare_sites": 26,
+    "model_exposed_raw_union": 4105,
+    "within_one_percent": true
+  },
+  "metrics": {
+    "parameter_contract": {
+      "counts": {
+        "RWKV_OFFICIAL_SPECTRUM": {
+          "total": 477953,
+          "body": 223680
+        },
+        "RWKV_MEAN_DECAY": {
+          "total": 477953,
+          "body": 223680
+        },
+        "RWKV_LEGACY_FLAT": {
+          "total": 477953,
+          "body": 223680
+        }
+      },
+      "non_decay_state_sha256": {
+        "RWKV_OFFICIAL_SPECTRUM": "bfe86b7dd5b68e7d6b53e613e5bea1123dde951280c4573e663f7512b80a4b23",
+        "RWKV_MEAN_DECAY": "bfe86b7dd5b68e7d6b53e613e5bea1123dde951280c4573e663f7512b80a4b23",
+        "RWKV_LEGACY_FLAT": "bfe86b7dd5b68e7d6b53e613e5bea1123dde951280c4573e663f7512b80a4b23"
+      },
+      "full_state_sha256": {
+        "RWKV_OFFICIAL_SPECTRUM": "e4726b5cf350a0b402688b3bf0d86c55ae1bbc02ce6736304e54d51d7a11c68f",
+        "RWKV_MEAN_DECAY": "1d45a2b92b90993620bab853ffb5b4ef7b3b36e5ff8ea82c082b28a61cfc665e",
+        "RWKV_LEGACY_FLAT": "4f87bbb02afb9d3feb93089e03f1001f1097aa4e78972b91cfc689dc4a5477df"
+      },
+      "one_step_mean_preservation": {
+        "RWKV_OFFICIAL_SPECTRUM": [
+          0.44190213084220886,
+          0.7304158210754395
+        ],
+        "RWKV_MEAN_DECAY": [
+          0.44190213084220886,
+          0.7304158210754395
+        ],
+        "RWKV_LEGACY_FLAT": [
+          0.6065306663513184,
+          0.6065306663513184
+        ]
+      },
+      "spectrum_mean_match_max_abs": 0.0,
+      "pass": true
+    },
+    "activation": {
+      "RWKV_OFFICIAL_SPECTRUM": {
+        "quartile_changed_rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tail_33_128_changed_rate": 1.0,
+        "max_abs_logit_difference": 0.10300886631011963
+      },
+      "RWKV_MEAN_DECAY": {
+        "quartile_changed_rates": [
+          0.87890625,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_33_128_changed_rate": 0.0,
+        "max_abs_logit_difference": 0.09071497619152069
+      },
+      "RWKV_LEGACY_FLAT": {
+        "quartile_changed_rates": [
+          0.6328125,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tail_33_128_changed_rate": 0.0,
+        "max_abs_logit_difference": 0.10131876170635223
+      },
+      "pass": true,
+      "spectrum_minus_mean_tail": 1.0
+    },
+    "training": {
+      "RWKV_OFFICIAL_SPECTRUM": {
+        "steps": 2,
+        "loss_bpc_trace": [
+          11.388878257259327,
+          10.70776023057407
+        ],
+        "loss_drop": 0.6811180266852563,
+        "preclip_gradient_norms": [
+          81.35906982421875,
+          2.2696335315704346
+        ],
+        "valid_target_characters": 2044,
+        "finite": true
+      },
+      "RWKV_MEAN_DECAY": {
+        "steps": 2,
+        "loss_bpc_trace": [
+          11.390194268503729,
+          10.710738970087014
+        ],
+        "loss_drop": 0.6794552984167144,
+        "preclip_gradient_norms": [
+          182.625244140625,
+          2.2604987621307373
+        ],
+        "valid_target_characters": 2044,
+        "finite": true
+      },
+      "RWKV_LEGACY_FLAT": {
+        "steps": 2,
+        "loss_bpc_trace": [
+          11.390020222061056,
+          10.710029713634855
+        ],
+        "loss_drop": 0.6799905084262008,
+        "preclip_gradient_norms": [
+          104.56863403320312,
+          2.262051582336426
+        ],
+        "valid_target_characters": 2044,
+        "finite": true
+      }
+    },
+    "score": {
+      "full": {
+        "RWKV_OFFICIAL_SPECTRUM": 10.051217148835901,
+        "RWKV_MEAN_DECAY": 10.060937608262668,
+        "RWKV_LEGACY_FLAT": 10.057696767189809,
+        "tokens": 2022,
+        "gain_vs_mean": 0.009720459426766581,
+        "gain_vs_legacy": 0.006479618353907313,
+        "paired_vs_mean": {
+          "eligible": 2022,
+          "non_ties": 2022,
+          "candidate_wins": 1174,
+          "control_wins": 848,
+          "ties": 0,
+          "signed_gap": 0.16122650840751732
+        },
+        "paired_vs_legacy": {
+          "eligible": 2022,
+          "non_ties": 2022,
+          "candidate_wins": 1099,
+          "control_wins": 923,
+          "ties": 0,
+          "signed_gap": 0.08704253214638971
+        }
+      },
+      "second_half": {
+        "RWKV_OFFICIAL_SPECTRUM": 10.069910975054086,
+        "RWKV_MEAN_DECAY": 10.08028909613775,
+        "RWKV_LEGACY_FLAT": 10.077767830476102,
+        "tokens": 1008,
+        "gain_vs_mean": 0.010378121083665093,
+        "gain_vs_legacy": 0.007856855422016196,
+        "paired_vs_mean": {
+          "eligible": 1008,
+          "non_ties": 1008,
+          "candidate_wins": 577,
+          "control_wins": 431,
+          "ties": 0,
+          "signed_gap": 0.14484126984126985
+        },
+        "paired_vs_legacy": {
+          "eligible": 1008,
+          "non_ties": 1008,
+          "candidate_wins": 561,
+          "control_wins": 447,
+          "ties": 0,
+          "signed_gap": 0.1130952380952381
+        },
+        "ownership_shuffle_bpc": 10.06994193193124,
+        "ownership_gain": 3.095687715415352e-05
+      },
+      "unlearned_context": {
+        "RWKV_OFFICIAL_SPECTRUM": 11.195999714316686,
+        "RWKV_MEAN_DECAY": 11.19463898758306,
+        "RWKV_LEGACY_FLAT": 11.193065690292967,
+        "tokens": 26,
+        "gain_vs_mean": -0.0013607267336261941,
+        "gain_vs_legacy": -0.0029340240237196724,
+        "paired_vs_mean": {
+          "eligible": 26,
+          "non_ties": 26,
+          "candidate_wins": 11,
+          "control_wins": 15,
+          "ties": 0,
+          "signed_gap": -0.15384615384615385
+        },
+        "paired_vs_legacy": {
+          "eligible": 26,
+          "non_ties": 26,
+          "candidate_wins": 10,
+          "control_wins": 16,
+          "ties": 0,
+          "signed_gap": -0.23076923076923078
+        }
+      }
+    },
+    "output": {
+      "RWKV_OFFICIAL_SPECTRUM": {
+        "valid_character_rate": 1.0,
+        "trigram_repetition_rate": 0.9,
+        "unique_character_rate": 0.0625
+      },
+      "RWKV_MEAN_DECAY": {
+        "valid_character_rate": 1.0,
+        "trigram_repetition_rate": 0.9166666666666667,
+        "unique_character_rate": 0.0625
+      },
+      "RWKV_LEGACY_FLAT": {
+        "valid_character_rate": 1.0,
+        "trigram_repetition_rate": 0.9166666666666667,
+        "unique_character_rate": 0.0625
+      },
+      "valid_gain_over_strongest": 0.0
+    }
+  },
+  "judgment": {
+    "checks": {
+      "parameter_contract": true,
+      "long_memory_direct_activation": true,
+      "all_arms_learn": true,
+      "full_beats_mean_0.02": false,
+      "full_beats_legacy_0.02": false,
+      "second_beats_mean_0.02": false,
+      "second_beats_legacy_0.02": false,
+      "true_prefix_beats_shuffle_0.02": false,
+      "unlearned_sites_24": true,
+      "unlearned_beats_mean_0.02": false,
+      "unlearned_beats_legacy_0.02": false,
+      "unlearned_direction_vs_mean": false,
+      "unlearned_direction_vs_legacy": false,
+      "output_valid_non_regression": true
+    },
+    "pass": false,
+    "verdict": "STOP_RWKV_OFFICIAL_DECAY_SPECTRUM_NO_NUMERIC_REPAIR"
+  },
+  "expanded_output": "REDACTED_NOT_AUTHORIZED",
+  "cost": {
+    "model_exposed_raw_union": 4105,
+    "optimizer_steps_per_arm": 2,
+    "elapsed_seconds": 8.273525399970822,
+    "cuda_peak_bytes": 111010816,
+    "external_pretrained_calls": 0,
+    "candidate_or_fallback_calls": 0
+  }
+}

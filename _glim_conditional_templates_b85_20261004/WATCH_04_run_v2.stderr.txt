@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "D:\글림파일들\_glim_conditional_templates_b85_20261004\run_v2.py", line 16, in <module>
+    weightsbytes=sum(np.asarray(model[n],dtype=float).nbytes for n in ('joint','random_joint','source_class','context_class'))+sum(np.asarray(v,dtype=float).nbytes for v in model['models'].values())+8*len(model['global_weights']);membershipentries=len(model['source'])+len(model['context']);result=dict(status=status,gates=gates,scores=summaries,strongest_control_doc_CI_bits=docCIs,support=supports,FIT_events=len(fit),HIDDEN_events=int(hide.sum()),vocab_words=len(model['vocab']),source_memberships=len(model['source']),context_memberships=len(model['context']),all_arm_float64_table_payload_bytes=weightsbytes,learned_source_context_membership_entries=membershipentries,MODEL_file_bytes=(k.H/'MODEL.json').stat().st_size,certificates={n:dict(updates=c['updates'],gap_nats=c['gap_nats'],groups=c['groups']) for n,c in model['certificates'].items()},class_pi_certificates=[dict(epoch=t['epoch'],gap_nats=t['certificate']['gap_nats'],updates=t['certificate']['updates']) for t in model['class_trace'] if 'certificate' in t],runtime_seconds=time.perf_counter()-start,stage2_checklist_percent=83,goal_percent=0,scope='generic learned conditional templates; hidden input-combination development; fresh legal standalone char/word BASE, no strongBASE/GLIMownership/Transformer claim');k.write('RESULT.json',result);print(json.dumps(result,ensure_ascii=False))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_conditional_templates_b85_20261004\core.py", line 10, in write
+    def write(n,x):(H/n).write_text(json.dumps(x,ensure_ascii=False,indent=2),encoding='utf8')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\kenlu\AppData\Local\Programs\Python\Python312\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

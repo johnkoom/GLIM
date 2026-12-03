@@ -1,0 +1,71 @@
+{
+  "experiment": "GLIM3_642_CAUSAL_ERROR_SHAPED_TERNARY_BODY_V1",
+  "arm": "CESQ",
+  "smoke": false,
+  "verdict": "AWAIT_PAIRED_MERGE",
+  "question": "Does causal cumulative error shaping beat independent ternary residual quantization at identical parameters and initialization?",
+  "configuration": {
+    "seq": 256,
+    "hidden": 256,
+    "layers": 4,
+    "heads": 4,
+    "train_chars": 1000000,
+    "steps": 300,
+    "effective_batch": 8,
+    "micro_batch": 2,
+    "lr": 0.0008,
+    "seed": 642256004,
+    "gain_gate_IND_minus_CESQ_bpc": 0.03,
+    "external_pretrained_weights_embeddings_teachers": false
+  },
+  "hashes": {
+    "code": "891fd344e694b6e833aa7ee85bda365758d473a9455c2cb61dad9922b7f47a39",
+    "cache": "cf25de178962fb649f8301c8d785ac8c58bfa9a31cac28bfc0e8697c7389efed"
+  },
+  "self_test": {
+    "prefix_error_max": 0.4996650815010071,
+    "pulse_abs_max": 1.0,
+    "pulse_integer_max_abs": 0.0,
+    "future_prefix_max_abs": 0.0,
+    "finite": true,
+    "gradient_l1": 0.1309300810098648
+  },
+  "parameter_matching": {
+    "IND_params": 3816135,
+    "CESQ_params": 3816135,
+    "initial_parameter_max_abs": 0.0
+  },
+  "initial": {
+    "bpc": 11.626534289171934,
+    "tokens": 8192
+  },
+  "result": {
+    "params": 3816135,
+    "body": {
+      "kind": "glim_causal_error_shaped_ternary_transformer",
+      "mode": "CESQ",
+      "hidden": 256,
+      "layers": 4,
+      "heads": 4,
+      "ff_hidden": 1024,
+      "input": "raw_glim58_projection",
+      "output": "joint_token_softmax"
+    },
+    "steps": 300,
+    "seconds": 19.93065071105957,
+    "rate": 15.05219294388262,
+    "first_loss": 8.031229019165039,
+    "last_loss": 3.633677840232849,
+    "metrics": {
+      "bpc": 5.50499755147536,
+      "tokens": 8192
+    },
+    "scale_mean_min_max": [
+      0.2519388794898987,
+      0.23890559375286102,
+      0.26720550656318665
+    ],
+    "peak_vram_bytes": 136043520
+  },
+  "claim_boundary": "H256x4 T256 body death gate. No GLIM ownership, full-50M, slope, or packed-speed claim."
+}

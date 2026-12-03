@@ -1,0 +1,111 @@
+{
+  "schema": "GLIM4_02_GLIM_BITPLANE_SKIP_V1",
+  "verdict": "HOLD_GLIM4_02_BITPLANE_SKIP",
+  "algorithm": {
+    "state": "character-aligned GLIM v2 58-bit frames",
+    "address": "same-slot bit pairs, lags 1/2/3/4/8/16",
+    "not": "cho/jung/jong identity table, 64-bit exact key, word ledger",
+    "float_boundary": "Laplace and log2 reporting only"
+  },
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_02_GLIM_BITPLANE_SKIP_SMOKE.json",
+    "train_chars": 20000,
+    "val_chars": 5000,
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      16
+    ],
+    "pairs": 746,
+    "slots": [
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        21
+      ],
+      [
+        21,
+        25
+      ],
+      [
+        25,
+        35
+      ],
+      [
+        35,
+        40
+      ],
+      [
+        40,
+        58
+      ]
+    ]
+  },
+  "provenance": {
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b983a94d739212f1abfdb6a990e001b38a6c3a4899e39557a1fb11e8bd15456e",
+    "val_sha256": "0f6e59be871a58f4474d389a3cef141c9b43caa8b093884478faa1014d18102e",
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "codes_sha256": "9eb5602431557beb0486a9ecd51d6fe02e70c9c065e94dfe29db56227bbd7b68"
+    }
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "learned_bpc": 14.328578792380732,
+      "unigram_bpc": 7.419781947592881,
+      "near_only_bpc": 14.302019581772768,
+      "far_gain_bpc": -0.026559210607963735,
+      "unigram_gain_bpc": -6.908796844787851,
+      "positions": 4984,
+      "nonzero_cells": 16403,
+      "table_bytes": 143232,
+      "codes_sha256": "59559129faaae1715521f67e92f7377ed2122fb2986995461d2995492d5d44bd"
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "learned_bpc": 15.908661364330573,
+      "unigram_bpc": 7.419781947592881,
+      "near_only_bpc": 15.8794025190638,
+      "far_gain_bpc": -0.029258845266772582,
+      "unigram_gain_bpc": -8.488879416737692,
+      "positions": 4984,
+      "nonzero_cells": 16358,
+      "table_bytes": 143232,
+      "codes_sha256": "e229c71d5b3d3606cee99cb89adeee69b265125ef9ff0d07a64b5043436d1a28"
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "learned_bpc": 8.805733651264985,
+      "unigram_bpc": 7.419781947592881,
+      "near_only_bpc": 8.777681352560334,
+      "far_gain_bpc": -0.02805229870465098,
+      "unigram_gain_bpc": -1.385951703672104,
+      "positions": 4984,
+      "nonzero_cells": 7578,
+      "table_bytes": 143232,
+      "codes_sha256": "042d64c81b8d7184e5d9b637a5a29f20258f989d518e0c9f7adf3b540407235e"
+    }
+  },
+  "true_minus_shuffle_bpc": 1.5800825719498413,
+  "true_minus_token_bpc": -5.522845141115747,
+  "gates": {
+    "true_beats_unigram": false,
+    "true_beats_shuffle": true,
+    "true_beats_token": false,
+    "far_bits_used": false,
+    "table_under_8mb": true,
+    "glim58_layout": true,
+    "no_embedding": true
+  },
+  "elapsed_seconds": 10.891335000000254
+}

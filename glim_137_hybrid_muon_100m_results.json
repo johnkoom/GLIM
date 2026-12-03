@@ -1,0 +1,162 @@
+{
+  "experiment_name": "GLIM137_HYBRID_MUON_100M_SLOPE",
+  "code_version": "137_BITS58_XL12_HYBRID_MUON_100M_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 100000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "steps": 16276,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "base_lr": 0.0008,
+    "warmup_ratio": 0.02,
+    "dropout": 0.0,
+    "seed": 1061,
+    "checkpoint_inheritance": false
+  },
+  "optimizer": {
+    "name": "BLaLM-style hybrid Muon",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "0.2*sqrt(max(shape))",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "sealed_contract": {
+    "checks": {
+      "cache": true,
+      "train_chars": true,
+      "val_chars": true,
+      "steps": true,
+      "params": true,
+      "context": true,
+      "hidden": true,
+      "blocks": true,
+      "heads": true,
+      "ff_factor": true,
+      "effective_batch": true,
+      "micro_batch": true,
+      "grad_accum": true,
+      "lr": true,
+      "dropout": true,
+      "label_smooth": true,
+      "logit_clamp": true,
+      "input": true,
+      "seed": true,
+      "baseline_bpc": true
+    },
+    "all_pass": true,
+    "data_contract": {
+      "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+      "train_region": [
+        0,
+        100000000
+      ],
+      "train_prefix_sha256": "483df410f443faecc319c8fbfe847cb2edf4b1f5f2bc2b8b8e935ac986d9e0f8",
+      "validation_region": [
+        0,
+        2000000
+      ],
+      "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+      "stride": 256,
+      "start_order_seed": 1061
+    },
+    "baseline_metrics": {
+      "ce": 1.9465092290192842,
+      "bpc": 2.808219211750721,
+      "ppl": 7.004194816137488,
+      "ce_front": 2.0343882560729982,
+      "ce_mid": 1.9199096511392033,
+      "ce_back": 1.8859423260356105
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.6467196941375732
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.6306205987930298
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.6678889989852905
+      }
+    },
+    "shape_lr_ratios": {
+      "768x58": 5.542562584220407,
+      "768x768": 5.542562584220407,
+      "3072x768": 11.085125168440815
+    },
+    "actual_state_routing": "pass"
+  },
+  "smoke": false,
+  "seconds": 10976.882867336273,
+  "track": {
+    "track": "MUON100M",
+    "metrics": {
+      "ce": 1.9098665826022625,
+      "bpc": 2.755355047479836,
+      "ppl": 6.752187879097596,
+      "ce_front": 2.000064316917868,
+      "ce_mid": 1.882574821920956,
+      "ce_back": 1.8476920820945917
+    },
+    "steps": 16276,
+    "params": 102174855,
+    "tail": {
+      "rare_ce": 15.065857063640248,
+      "rare_bpc": 21.735437272455748,
+      "rare_entropy": 4.131072120233015,
+      "rare_tokens": 22,
+      "head_ce": 1.9076580198099484,
+      "head_tokens": 131050
+    }
+  },
+  "verdict": {
+    "status": "INTERCEPT_ONLY_OR_WEAKER_SLOPE",
+    "muon_50_100_drop_bpc": 0.14575023924140362,
+    "xl_50_100_drop_bpc": 0.1575808317412437,
+    "tf_50_100_drop_bpc": 0.25536980962039024,
+    "slope_gain_vs_xl": -0.011830592499840087,
+    "slope_gain_vs_tf": -0.10961957037898662,
+    "threshold_bpc_to_beat_xl_slope": 2.7435244549799958,
+    "threshold_bpc_to_beat_tf_slope": 2.645735477100849,
+    "absolute_gain_vs_xl100": 0.05286416427088536
+  },
+  "claim_boundary": "Single-seed same-condition 50M-to-100M slope test; not 200M, 2G, a scaling-law exponent, or BPC 1.5 evidence."
+}

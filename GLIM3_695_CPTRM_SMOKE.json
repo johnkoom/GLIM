@@ -1,0 +1,301 @@
+{
+  "experiment": "GLIM3_695_COMPOSITIONAL_PARTIAL_TENSOR_MEMORY_V1",
+  "verdict": "CPTRM_SMOKE_PASS",
+  "configuration": {
+    "output": "D:\\글림파일들\\GLIM3_695_CPTRM_SMOKE.json",
+    "arms": "GI,TRUE,TOKEN,SHUFFLE",
+    "train_chars": 100000,
+    "seq_len": 16,
+    "batch_size": 2,
+    "steps": 2,
+    "hidden": 64,
+    "layers": 1,
+    "heads": 4,
+    "basis": 4,
+    "bank_width": 8,
+    "code_width": 4,
+    "tf_ff": 176,
+    "cptrm_ff": 240,
+    "lr": 0.0003,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 695101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "smoke": true,
+    "arms_parsed": [
+      "GI",
+      "TRUE",
+      "TOKEN",
+      "SHUFFLE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "89b4d2771df0efd0667fa35b1e92850aa3cbf057137a1a2ec062898aabffc990",
+    "dependency_694_sha256": "0b650cff65acadd741dce18eefa687067c35413854363bb620c62c92e2dd4bd5",
+    "dependency_693_sha256": "9efecebd8973203a91928bf42f751b24113c33f0f16cedacfc39473d178e6d87",
+    "dependency_683_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "12212162bff3a5e485e82e9f1d4a6db92b88aa61d6f7ad252dc24fb3282e2fd1",
+    "eval_starts_sha256": "be4f921d2f3d45831e4e07d7068f93a7c8cd0e1b83371559b6b8e805bd38fe00",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "5c5133ce5f3cce95a83ea3685cc4384afa0ab5f36a8d2b2dcb0bfb5ce6151ae2"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "GI": 174611,
+      "TRUE": 174611,
+      "TOKEN": 174611,
+      "SHUFFLE": 174611
+    },
+    "parameter_delta_true_vs_tf": null,
+    "wall_time_ratio_true_vs_tf": null,
+    "step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 1.1920928955078125e-07
+  },
+  "arms": {
+    "GI": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.845026016235352,
+          "window_bpc": [
+            10.80537223815918,
+            10.862333297729492,
+            10.835766792297363,
+            10.87663459777832
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.840458869934082,
+          "window_bpc": [
+            10.794075012207031,
+            10.86108684539795,
+            10.832937240600586,
+            10.873738288879395
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.8328857421875,
+          "window_bpc": [
+            10.781953811645508,
+            10.854886054992676,
+            10.829378128051758,
+            10.865325927734375
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.8328857421875,
+      "role_gate_max_abs_by_layer": [
+        0.0
+      ],
+      "role_path_used": false,
+      "finite": true,
+      "elapsed_seconds": 0.3964425000012852
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.845026016235352,
+          "window_bpc": [
+            10.80537223815918,
+            10.862333297729492,
+            10.835766792297363,
+            10.87663459777832
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.840474128723145,
+          "window_bpc": [
+            10.794092178344727,
+            10.86108684539795,
+            10.832937240600586,
+            10.873783111572266
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.832781791687012,
+          "window_bpc": [
+            10.781981468200684,
+            10.85477066040039,
+            10.829265594482422,
+            10.865107536315918
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.832781791687012,
+      "role_gate_max_abs_by_layer": [
+        0.0005959717673249543
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.037501099999644794
+    },
+    "TOKEN": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.845026016235352,
+          "window_bpc": [
+            10.80537223815918,
+            10.862333297729492,
+            10.835766792297363,
+            10.87663459777832
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.840471267700195,
+          "window_bpc": [
+            10.794078826904297,
+            10.861128807067871,
+            10.832937240600586,
+            10.873739242553711
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.832834243774414,
+          "window_bpc": [
+            10.782052993774414,
+            10.85494613647461,
+            10.82928466796875,
+            10.865052223205566
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.832834243774414,
+      "role_gate_max_abs_by_layer": [
+        0.0006003293674439192
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.04214680001314264
+    },
+    "SHUFFLE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.845026016235352,
+          "window_bpc": [
+            10.80537223815918,
+            10.862333297729492,
+            10.835766792297363,
+            10.87663459777832
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.840460777282715,
+          "window_bpc": [
+            10.79408073425293,
+            10.861085891723633,
+            10.832937240600586,
+            10.873738288879395
+          ],
+          "finite": true
+        },
+        {
+          "step": 2,
+          "bpc": 10.832782745361328,
+          "window_bpc": [
+            10.781946182250977,
+            10.85468578338623,
+            10.829354286193848,
+            10.86514663696289
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.832782745361328,
+      "role_gate_max_abs_by_layer": [
+        0.0005886919097974896
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.040527999997721054
+    }
+  },
+  "final_bpc": {
+    "GI": 10.8328857421875,
+    "TRUE": 10.832781791687012,
+    "TOKEN": 10.832834243774414,
+    "SHUFFLE": 10.832782745361328
+  },
+  "gains": {
+    "GI_minus_TRUE": 0.00010395050048828125,
+    "TOKEN_minus_TRUE": 5.245208740234375e-05,
+    "SHUFFLE_minus_TRUE": 9.5367431640625e-07
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": false,
+    "gi_partial_address_gain_ge_0_15": false,
+    "true_not_worse_than_shuffle": true
+  },
+  "claim_boundary": "One-seed fused coded partial-address tensor-memory screen."
+}

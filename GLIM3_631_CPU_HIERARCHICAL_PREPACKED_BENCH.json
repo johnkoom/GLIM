@@ -1,0 +1,335 @@
+{
+  "bootstrap": {
+    "dense_minus_true": {
+      "ci95": [
+        -0.010939472456081845,
+        -0.010939472456081845
+      ],
+      "mean": -0.010939472456081845,
+      "positive_window_rate": 0.0
+    },
+    "shuffle_minus_true": {
+      "ci95": [
+        -0.041757387629489884,
+        -0.041757387629489884
+      ],
+      "mean": -0.041757387629489884,
+      "positive_window_rate": 0.0
+    }
+  },
+  "configuration": {
+    "body_context": "frozen GLIM3-101 states; output-engine isolation",
+    "cal_region": [
+      40000000,
+      45000000
+    ],
+    "cal_windows": 1,
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "cpu_threads": 1,
+    "dense_parameter_bytes_fp32": 797444,
+    "dense_parameters": 199361,
+    "epochs": 0,
+    "external_pretrained_model": false,
+    "group_values": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      18,
+      31
+    ],
+    "hidden_injection": false,
+    "hierarchical_parameter_bytes_fp32": 800824,
+    "hierarchical_parameters": 200206,
+    "joint_softmax_preserved": true,
+    "learning_rate": 0.002,
+    "packed_word": "one uint64 per GLIM58 character",
+    "rank": 64,
+    "seed": 631001,
+    "seq_len": 128,
+    "step0_identity": true,
+    "test_region": [
+      45000000,
+      50000000
+    ],
+    "test_windows": 1,
+    "train_region": [
+      0,
+      40000000
+    ],
+    "train_windows": 1
+  },
+  "cpu_head_benchmark": {
+    "batch": 1,
+    "eager": {
+      "dense": {
+        "median_microseconds_per_token": 88.46620004624128,
+        "median_seconds_per_token": 8.846620004624128e-05,
+        "round_seconds_per_token": [
+          9.071950009092689e-05,
+          8.927080011926592e-05,
+          9.250050014816225e-05,
+          8.846620004624128e-05,
+          8.679840015247464e-05,
+          8.629130013287067e-05,
+          8.493410004302859e-05
+        ],
+        "tokens_per_second": 11303.752161586008
+      },
+      "hierarchical_dynamic": {
+        "median_microseconds_per_token": 207.186299841851,
+        "median_seconds_per_token": 0.000207186299841851,
+        "round_seconds_per_token": [
+          0.0002152207000181079,
+          0.00020510939997620881,
+          0.000207186299841851,
+          0.00020662999991327523,
+          0.0002084522999357432,
+          0.00020788850006647408,
+          0.00020715249981731178
+        ],
+        "tokens_per_second": 4826.573961518295
+      },
+      "speedup": 0.42698865761765675
+    },
+    "states_sampled": 64,
+    "threads": 1,
+    "torchscript": {
+      "dense": {
+        "median_microseconds_per_token": 82.35469995997846,
+        "median_seconds_per_token": 8.235469995997847e-05,
+        "round_seconds_per_token": [
+          8.026680001057685e-05,
+          8.078519999980927e-05,
+          8.03862998727709e-05,
+          8.235469995997847e-05,
+          8.264050004072487e-05,
+          8.287920011207462e-05,
+          8.424459979869425e-05
+        ],
+        "tokens_per_second": 12142.597817561906
+      },
+      "hierarchical_padded": {
+        "median_microseconds_per_token": 176.06299999170005,
+        "median_seconds_per_token": 0.00017606299999170006,
+        "round_seconds_per_token": [
+          0.00017212970019318162,
+          0.00017411989998072385,
+          0.00017486630007624627,
+          0.00018537480011582375,
+          0.00018261780007742347,
+          0.00017606299999170006,
+          0.00018859030003659427
+        ],
+        "tokens_per_second": 5679.785077200444
+      },
+      "hierarchical_prepacked": {
+        "median_microseconds_per_token": 198.02569993771613,
+        "median_seconds_per_token": 0.00019802569993771613,
+        "round_seconds_per_token": [
+          0.00020077829994261264,
+          0.00023108320008032024,
+          0.00020008040009997786,
+          0.0001957629001699388,
+          0.00019802569993771613,
+          0.00019576240004971624,
+          0.0001973062998149544
+        ],
+        "tokens_per_second": 5049.849591818254
+      },
+      "padded_speedup": 0.46775699587000574,
+      "prepacked_leaf_bytes": 2447120,
+      "prepacked_speedup": 0.4158788479772121
+    }
+  },
+  "elapsed_seconds": 14.804909706115723,
+  "experiment": "GLIM3_631_GLIM64_CPU_HIERARCHICAL_LM_V1",
+  "final_calibration": {
+    "accuracy": {
+      "body101": 0.375,
+      "dense": 0.0,
+      "shuffle_jong": 0.0,
+      "true_jong": 0.0
+    },
+    "bpc": {
+      "body101": 4.421824708064966,
+      "dense": 11.465767927590685,
+      "shuffle_jong": 11.112315235176968,
+      "true_jong": 11.16572667242796
+    },
+    "gains": {
+      "dense_minus_true": 0.30004125516272495,
+      "shuffle_minus_true": -0.05341143725099151
+    },
+    "tokens": 128,
+    "window_bpc": {
+      "body101": [
+        4.421824610484966
+      ],
+      "dense": [
+        11.465767572876468
+      ],
+      "shuffle_jong": [
+        11.112315708129259
+      ],
+      "true_jong": [
+        11.165727328111815
+      ]
+    }
+  },
+  "group_audit": {
+    "multiset_equal": true,
+    "shuffle": {
+      "group_count": 13,
+      "max_size": 724,
+      "min_size": 11,
+      "row_multiset_sha256": "2c69f1290f2d85972e462329853d3f96c26316c5c700a17f0900f8ab33f97ff5",
+      "sizes": [
+        360,
+        244,
+        724,
+        39,
+        92,
+        689,
+        15,
+        259,
+        11,
+        36,
+        19,
+        60,
+        13
+      ]
+    },
+    "true": {
+      "group_count": 13,
+      "max_size": 724,
+      "min_size": 11,
+      "row_multiset_sha256": "2c69f1290f2d85972e462329853d3f96c26316c5c700a17f0900f8ab33f97ff5",
+      "sizes": [
+        360,
+        244,
+        724,
+        39,
+        92,
+        689,
+        15,
+        259,
+        11,
+        36,
+        19,
+        60,
+        13
+      ]
+    },
+    "weighted_target_leaf_size": 329.5859375
+  },
+  "initial_calibration": {
+    "accuracy": {
+      "body101": 0.375,
+      "dense": 0.0,
+      "shuffle_jong": 0.0,
+      "true_jong": 0.0
+    },
+    "bpc": {
+      "body101": 4.421824708064966,
+      "dense": 11.465767927590685,
+      "shuffle_jong": 11.112315235176968,
+      "true_jong": 11.16572667242796
+    },
+    "gains": {
+      "dense_minus_true": 0.30004125516272495,
+      "shuffle_minus_true": -0.05341143725099151
+    },
+    "tokens": 128,
+    "window_bpc": {
+      "body101": [
+        4.421824610484966
+      ],
+      "dense": [
+        11.465767572876468
+      ],
+      "shuffle_jong": [
+        11.112315708129259
+      ],
+      "true_jong": [
+        11.165727328111815
+      ]
+    }
+  },
+  "packed_length_extract_benchmark": {
+    "characters_per_second": 189863199.36249685,
+    "checksum": 0,
+    "median_seconds": 0.005266950116492808,
+    "nanoseconds_per_character": 5.266950116492808,
+    "words": 1000000
+  },
+  "question": "Can packed GLIM64 and jong-length hierarchical softmax reduce CPU output cost without destroying LM quality?",
+  "self_test": {
+    "greedy_in_range": true,
+    "jong_extract_all_equal": true,
+    "nll_identity_max_error": 0.0,
+    "packed_dtype": "uint64",
+    "packed_max_bits": 56,
+    "padded_greedy_equal": true,
+    "passed": true,
+    "prepacked_greedy_equal": true,
+    "probability_sum_max_error": 5.960464477539063e-08,
+    "projection_gradient_max": 0.7235822677612305,
+    "registered_group_values": [
+      0,
+      4,
+      8,
+      31
+    ]
+  },
+  "test": {
+    "accuracy": {
+      "body101": 0.4296875,
+      "dense": 0.0,
+      "shuffle_jong": 0.0,
+      "true_jong": 0.0
+    },
+    "bpc": {
+      "body101": 3.701281862449052,
+      "dense": 11.538134223102665,
+      "shuffle_jong": 11.507316533656486,
+      "true_jong": 11.549072733530792
+    },
+    "gains": {
+      "dense_minus_true": -0.010938510428127657,
+      "shuffle_minus_true": -0.04175619987430679
+    },
+    "tokens": 128,
+    "window_bpc": {
+      "body101": [
+        3.701281968846522
+      ],
+      "dense": [
+        11.53813443270652
+      ],
+      "shuffle_jong": [
+        11.507316517533113
+      ],
+      "true_jong": [
+        11.549073905162603
+      ]
+    }
+  },
+  "theoretical_macs_per_token": {
+    "dense": 196672,
+    "hierarchical_expected_teacher_forced": 54693.5,
+    "note": "head projection plus output only; recurrent body excluded",
+    "ratio_dense_over_hierarchical": 3.595893479115434
+  },
+  "training_curve": [],
+  "verdict": "GLIM3_631_CPU_HIERARCHY_TRADEOFF"
+}

@@ -1,0 +1,75 @@
+{
+  "experiment_name": "GLIM145_MUON_TO_ADAMW_HANDOFF",
+  "code_version": "145_BITS58_XL12_MUON_TO_ADAMW_HANDOFF_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "scout_steps": 1000,
+    "scout_switch_step": 500,
+    "proposed_100m_switch_step": 8138,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "base_lr": 0.0008,
+    "warmup_ratio": 0.02,
+    "dropout": 0.0,
+    "seed": 1061
+  },
+  "optimizer": {
+    "name": "temporal Muon-to-AdamW handoff",
+    "before": "sealed GLIM136 hybrid Muon",
+    "after": "AdamW for all parameters",
+    "existing_adamw_state": "preserved",
+    "new_matrix_adamw_state": "cold-started at handoff",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "sealed 136: 0.2*sqrt(max(shape))",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "first_step_input_route": "muon",
+    "second_step_input_route": "adamw",
+    "head_adamw_step_after_two_updates": 2,
+    "switched_tensors": 73,
+    "muon_buffer_released": true,
+    "actual_state_routing": "pass"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322
+  },
+  "claim_boundary": "One-thousand-step temporal handoff scout only; not a 50M-to-100M slope result, not 200M, not 2G, and not BPC 1.5 evidence.",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.4184184074401855,
+      "bpc": 10.702515447653358,
+      "ppl": 1666.3958631561754,
+      "ce_front": 7.425410012637868,
+      "ce_mid": 7.409066233915441,
+      "ce_back": 7.4207508175872094
+    },
+    "steps": 3,
+    "switch_step": 2,
+    "switched_tensors": 73
+  }
+}

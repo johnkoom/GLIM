@@ -1,0 +1,720 @@
+{
+  "schema": "GLIM4_P_RPC_NATURAL_1M_FULL_LOOP_V1",
+  "status": "FATAL_IMPLEMENTATION",
+  "scope": "natural 1M known-component full-loop baseline; no GLIM ownership or scale claim",
+  "code_sha256": "390c53fa3fa4932972afb38cf1010e724d12f1bdbb9a14c874fbffb5f34e946e",
+  "configuration": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "train_symbols": 1000000,
+    "calibration_symbols": 100000,
+    "validation_symbols": 200000,
+    "table_bits": 24,
+    "threads": 8,
+    "backoff_mass": 8.0,
+    "maximum_word_symbols": 16,
+    "validation_rule": "frozen cache val[-200000:], cold start, cache symbols not Python string length",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "provenance": {
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "slice_sha256": {
+      "train_900k": "d23058166b94cf7246cb9f6b44a35f396e335146cf150340826864b9ca13d265",
+      "cal_100k": "62d22b066edafd003dd3555ff5d7bf169bb81ea0d61d65e054afd48963cd03c0",
+      "train_1m": "20c79a357a67b61f515ef4fd2801b42aad7dde38d02d2e18f117b8388a6f1c98",
+      "val_last_200k": "092f165149bacc6fa3cf4564df403e46446b90d508c42c7ae330c517cf32c39c"
+    },
+    "vocabulary_text_sha256": "c8555fa2145dc2ce6375a2243df5b29864ad5d60e98320db4426ffd8819e951f",
+    "validation_unk_symbols": 1,
+    "train_unk_symbols": 4
+  },
+  "adapter_regression": {
+    "passed": true,
+    "passed_count": 20,
+    "gate_count": 20,
+    "failed": [],
+    "gates": {
+      "actual_glim_programs_exact": true,
+      "representation_subtree_conservation": true,
+      "representation_leaf_probability": true,
+      "representation_known_nll": true,
+      "q_rows_normalized": true,
+      "outside_distribution_normalized": true,
+      "outside_expected": true,
+      "inside_distributions_normalized": true,
+      "after_ga_expected": true,
+      "sequential_direct_paths": true,
+      "q_state_advances": true,
+      "wrong_implementations_detected": true,
+      "reset_oov_direct": true,
+      "reset_oov_compose": true,
+      "reset_oov_digest_different": true,
+      "oov_preserves_d2": true,
+      "reset_breaks_d2": true,
+      "relation_edges_known_only": true,
+      "toy_source_hash": true,
+      "toy_result_hash": true
+    }
+  },
+  "character_audit": {
+    "vocab": 1817,
+    "hangul": 1804,
+    "specials": 13,
+    "unique_code_length_pairs": 1817,
+    "roundtrip_failures": 0,
+    "minimum_bits": 5,
+    "maximum_bits": 49,
+    "mean_vocab_bits": 31.56191524490919,
+    "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+    "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+  },
+  "legal_audit": {
+    "codewords": 11185,
+    "unique_codewords": 11185,
+    "prefix_free": true,
+    "minimum_bits": 5,
+    "maximum_bits": 59,
+    "mean_bits": 38.05426911041574,
+    "fair_bit_kraft_mass": 0.4062894047275821,
+    "fair_bit_projection_gain_bpc": 1.2994203526326227,
+    "codes_sha256": "6269c5975cabae460fbea0a2bbd6dad2110923472f4b1a581b97da5ab566f1aa",
+    "lengths_sha256": "c0b2bd746093f49a4c9db9906ea67dece251e0ca49937df22c722b69fe37f580"
+  },
+  "relation_build": {
+    "calibration": {
+      "vocabulary": 62983,
+      "word_events": 216888,
+      "oov_events": 0,
+      "reset_events": 25791,
+      "compose": {
+        "direct_edge_keys": 336395,
+        "direct_total": 377845,
+        "segments": {
+          "2": {
+            "exact": true,
+            "missing": 0,
+            "extra": 0,
+            "edge_keys": 336395
+          },
+          "3": {
+            "exact": true,
+            "missing": 0,
+            "extra": 0,
+            "edge_keys": 336395
+          },
+          "5": {
+            "exact": true,
+            "missing": 0,
+            "extra": 0,
+            "edge_keys": 336395
+          }
+        },
+        "all_exact": true
+      },
+      "word_program_audit": {
+        "word_program_roundtrip_failures": 0,
+        "minimum_word_program_bits": 18,
+        "maximum_word_program_bits": 353,
+        "mean_word_program_bits": 101.36271692361431,
+        "preliminary_roundtrip_failures": 0
+      },
+      "files": {
+        "d1_counts.npy": 674912,
+        "d1_offsets.npy": 504000,
+        "d1_targets.npy": 674912,
+        "d2_counts.npy": 670924,
+        "d2_offsets.npy": 504000,
+        "d2_targets.npy": 670924,
+        "metadata.json": 930,
+        "unigram_counts.npy": 252060,
+        "words.json": 973036
+      },
+      "total_file_bytes": 4925698,
+      "elapsed_seconds": 4.9160989000229165
+    },
+    "final": {
+      "vocabulary": 68719,
+      "word_events": 241944,
+      "oov_events": 0,
+      "reset_events": 28608,
+      "compose": {
+        "direct_edge_keys": 375680,
+        "direct_total": 421534,
+        "segments": {
+          "2": {
+            "exact": true,
+            "missing": 0,
+            "extra": 0,
+            "edge_keys": 375680
+          },
+          "3": {
+            "exact": true,
+            "missing": 0,
+            "extra": 0,
+            "edge_keys": 375680
+          },
+          "5": {
+            "exact": true,
+            "missing": 0,
+            "extra": 0,
+            "edge_keys": 375680
+          }
+        },
+        "all_exact": true
+      },
+      "word_program_audit": {
+        "word_program_roundtrip_failures": 0,
+        "minimum_word_program_bits": 18,
+        "maximum_word_program_bits": 353,
+        "mean_word_program_bits": 101.46793463234332,
+        "preliminary_roundtrip_failures": 0
+      },
+      "files": {
+        "d1_counts.npy": 753544,
+        "d1_offsets.npy": 549888,
+        "d1_targets.npy": 753544,
+        "d2_counts.npy": 749432,
+        "d2_offsets.npy": 549888,
+        "d2_targets.npy": 749432,
+        "metadata.json": 930,
+        "unigram_counts.npy": 275004,
+        "words.json": 1062424
+      },
+      "total_file_bytes": 5444086,
+      "elapsed_seconds": 5.448086200049147
+    }
+  },
+  "fallback": {
+    "calibration": {
+      "table_bits": 24,
+      "inserted": 4992934,
+      "matched_updates": 13513265,
+      "dropped_updates": 1301,
+      "load": 0.2976020574569702,
+      "drop_rate": 7.02958260164798e-05,
+      "bits_seen": 18507564,
+      "score_symbols": 100000,
+      "q_normalization_error_max": 3.3306690738754696e-14,
+      "q_target_min": 1.123917956172088e-12,
+      "q_target_all_finite": true,
+      "hangul_mass_min": 1.159061829282936e-08,
+      "hangul_mass_max": 0.9998473152548614,
+      "fallback_files": {},
+      "trace_files": {
+        "calibration_100k_q_target.npy": 800128,
+        "calibration_100k_q_hangul.npy": 800128,
+        "calibration_100k_q_error.npy": 800128
+      },
+      "elapsed_seconds": 211.21068269998068
+    },
+    "final": {
+      "table_bits": 24,
+      "inserted": 5456796,
+      "matched_updates": 15075852,
+      "dropped_updates": 2553,
+      "load": 0.32525038719177246,
+      "drop_rate": 0.00012432310742904344,
+      "bits_seen": 20535265,
+      "score_symbols": 200000,
+      "q_normalization_error_max": 2.375877272697835e-14,
+      "q_target_min": 2.2497035814635404e-13,
+      "q_target_all_finite": true,
+      "hangul_mass_min": 6.483012046852459e-09,
+      "hangul_mass_max": 0.9998622721942687,
+      "fallback_files": {
+        "keys.npy": 134217856,
+        "used.npy": 16777344,
+        "long_zero.npy": 67108992,
+        "long_one.npy": 67108992,
+        "short_zero.npy": 4194432,
+        "short_one.npy": 4194432,
+        "stats.npy": 176
+      },
+      "trace_files": {
+        "validation_last_200k_q_target.npy": 1600128,
+        "validation_last_200k_q_hangul.npy": 1600128,
+        "validation_last_200k_q_error.npy": 1600128
+      },
+      "elapsed_seconds": 415.3873426000355
+    },
+    "physical_hash_compose_claim": false
+  },
+  "calibration": {
+    "d1_log_a": 0.48253909928645833,
+    "d1_d2_log_a": 0.47653364701522943,
+    "d1_d2_log_b": 0.11786825462602575,
+    "d1": {
+      "success": true,
+      "status": 0,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "loss_bits": 606827.9522804527,
+      "iterations": 8,
+      "evaluations": 30
+    },
+    "d1_d2": {
+      "success": true,
+      "status": 0,
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "loss_bits": 606667.1536131027,
+      "iterations": 10,
+      "evaluations": 54
+    },
+    "finite": true
+  },
+  "scores": {
+    "U": {
+      "loss_bits": 1202362.9305309034,
+      "symbols": 200000,
+      "bpc": 6.011814652654517,
+      "minimum_target_probability": 1.0811065085662794e-21,
+      "all_finite": true,
+      "word_onsets": 48981,
+      "mass_error_max": 2.220446049250313e-16,
+      "direct_path_error_max": 1.734723475976807e-18,
+      "partition_loss_error_bits": 9.080395102500916e-09,
+      "category": {
+        "known_word_characters": {
+          "loss_bits": 451375.9587221353,
+          "symbols": 91639,
+          "bpc": 4.925587999892352
+        },
+        "oov_word_characters": {
+          "loss_bits": 662373.7293483339,
+          "symbols": 52090,
+          "bpc": 12.715947962148856
+        },
+        "non_hangul": {
+          "loss_bits": 88613.24246044338,
+          "symbols": 56271,
+          "bpc": 1.57475862274428
+        }
+      },
+      "role": {
+        "word_start": {
+          "loss_bits": 406299.0253590342,
+          "symbols": 48981,
+          "bpc": 8.295033285539988
+        },
+        "word_interior": {
+          "loss_bits": 707450.6627114337,
+          "symbols": 94748,
+          "bpc": 7.466655366988578
+        },
+        "outside_or_boundary": {
+          "loss_bits": 88613.24246044338,
+          "symbols": 56271,
+          "bpc": 1.57475862274428
+        }
+      },
+      "a": 0.0,
+      "b": 0.0,
+      "elapsed_seconds": 55.98097080003936
+    },
+    "D1_ARITH": {
+      "loss_bits": 1229510.3500156424,
+      "symbols": 200000,
+      "bpc": 6.147551750078212,
+      "minimum_target_probability": 1.0811065085662792e-21,
+      "all_finite": true,
+      "word_onsets": 48981,
+      "mass_error_max": 2.220446049250313e-16,
+      "direct_path_error_max": 5.551115123125783e-17,
+      "partition_loss_error_bits": 8.149072527885437e-09,
+      "category": {
+        "known_word_characters": {
+          "loss_bits": 455259.06819813926,
+          "symbols": 91639,
+          "bpc": 4.967961983414695
+        },
+        "oov_word_characters": {
+          "loss_bits": 683247.6206579795,
+          "symbols": 52090,
+          "bpc": 13.116675382184287
+        },
+        "non_hangul": {
+          "loss_bits": 91003.66115951537,
+          "symbols": 56271,
+          "bpc": 1.6172390957956206
+        }
+      },
+      "role": {
+        "word_start": {
+          "loss_bits": 396336.8437168425,
+          "symbols": 48981,
+          "bpc": 8.09164459110354
+        },
+        "word_interior": {
+          "loss_bits": 742169.8451392765,
+          "symbols": 94748,
+          "bpc": 7.833092467801711
+        },
+        "outside_or_boundary": {
+          "loss_bits": 91003.66115951537,
+          "symbols": 56271,
+          "bpc": 1.6172390957956206
+        }
+      },
+      "a": 1.0,
+      "b": 0.0,
+      "elapsed_seconds": 56.6727319000056
+    },
+    "D1_LOG": {
+      "loss_bits": 1186019.669494269,
+      "symbols": 200000,
+      "bpc": 5.930098347471345,
+      "minimum_target_probability": 1.0811065085662794e-21,
+      "all_finite": true,
+      "word_onsets": 48981,
+      "mass_error_max": 2.220446049250313e-16,
+      "direct_path_error_max": 2.7755575615628914e-17,
+      "partition_loss_error_bits": 7.450580596923828e-09,
+      "category": {
+        "known_word_characters": {
+          "loss_bits": 433410.8585270816,
+          "symbols": 91639,
+          "bpc": 4.729545919609354
+        },
+        "oov_word_characters": {
+          "loss_bits": 664736.232543867,
+          "symbols": 52090,
+          "bpc": 12.761302218158322
+        },
+        "non_hangul": {
+          "loss_bits": 87872.57842332781,
+          "symbols": 56271,
+          "bpc": 1.5615961760645414
+        }
+      },
+      "role": {
+        "word_start": {
+          "loss_bits": 389546.4176084076,
+          "symbols": 48981,
+          "bpc": 7.953010710447064
+        },
+        "word_interior": {
+          "loss_bits": 708600.6734625389,
+          "symbols": 94748,
+          "bpc": 7.478792939824998
+        },
+        "outside_or_boundary": {
+          "loss_bits": 87872.57842332781,
+          "symbols": 56271,
+          "bpc": 1.5615961760645414
+        }
+      },
+      "a": 0.48253909928645833,
+      "b": 0.0,
+      "elapsed_seconds": 55.07591189997038
+    },
+    "D1_D2_LOG": {
+      "loss_bits": 1185505.7429177512,
+      "symbols": 200000,
+      "bpc": 5.927528714588756,
+      "minimum_target_probability": 1.0811065085662794e-21,
+      "all_finite": true,
+      "word_onsets": 48981,
+      "mass_error_max": 2.220446049250313e-16,
+      "direct_path_error_max": 2.7755575615628914e-17,
+      "partition_loss_error_bits": 1.234002411365509e-08,
+      "category": {
+        "known_word_characters": {
+          "loss_bits": 432827.49355516816,
+          "symbols": 91639,
+          "bpc": 4.7231800167523454
+        },
+        "oov_word_characters": {
+          "loss_bits": 664957.9316034248,
+          "symbols": 52090,
+          "bpc": 12.765558295323956
+        },
+        "non_hangul": {
+          "loss_bits": 87720.31775917068,
+          "symbols": 56271,
+          "bpc": 1.5588903299953916
+        }
+      },
+      "role": {
+        "word_start": {
+          "loss_bits": 389131.9358748584,
+          "symbols": 48981,
+          "bpc": 7.944548618338915
+        },
+        "word_interior": {
+          "loss_bits": 708653.4892837299,
+          "symbols": 94748,
+          "bpc": 7.479350374506374
+        },
+        "outside_or_boundary": {
+          "loss_bits": 87720.31775917068,
+          "symbols": 56271,
+          "bpc": 1.5588903299953916
+        }
+      },
+      "a": 0.47653364701522943,
+      "b": 0.11786825462602575,
+      "elapsed_seconds": 55.98402639996493
+    }
+  },
+  "deltas_bpc": {
+    "relation": 0.08428593806576146,
+    "d1": 0.08171630518317219,
+    "d2": 0.002569632882589268,
+    "d1_arith": -0.13573709742369466
+  },
+  "representation_invariance": {
+    "contexts": 64,
+    "direct_known_nll_bits": 791.4067783967819,
+    "arm_known_nll_bits": {
+      "TRUE_GLIM": 791.4067783967819,
+      "TOKEN_LEX_CHAR": 791.4067783967819,
+      "ARBITRARY_BINARY": 791.4067783967819,
+      "JAMO_CJT": 791.4067783967819
+    },
+    "nll_errors": {
+      "TRUE_GLIM": 0.0,
+      "TOKEN_LEX_CHAR": 0.0,
+      "ARBITRARY_BINARY": 0.0,
+      "JAMO_CJT": 0.0
+    },
+    "maximum_nll_error": 0.0,
+    "maximum_leaf_probability_error": 1.3877787807814457e-17
+  },
+  "generation": {
+    "greedy": {
+      "symbols": [
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>",
+        "<unk>"
+      ],
+      "surface": "<unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk><unk>",
+      "symbol_count": 64,
+      "legal_rate": 1.0,
+      "mass_error_max": 1.1102230246251565e-15
+    },
+    "sampled": {
+      "symbols": [
+        " ",
+        ",",
+        ")",
+        "<unk>",
+        "?",
+        " ",
+        "?",
+        "\"",
+        "\n",
+        "두",
+        "어",
+        " ",
+        "영",
+        "국",
+        "인",
+        "이",
+        "라",
+        "는",
+        " ",
+        "현",
+        "대",
+        "에",
+        " ",
+        "들",
+        "지",
+        "<unk>",
+        "\n",
+        ",",
+        "?",
+        "(",
+        "\n",
+        ".",
+        "직",
+        "위",
+        "에",
+        " ",
+        "\"",
+        "교",
+        "류",
+        "는",
+        " ",
+        "달",
+        "라",
+        "졌",
+        "다",
+        "며",
+        " ",
+        "가",
+        "속",
+        "화",
+        "시",
+        "켜",
+        " ",
+        "일",
+        "부",
+        "나",
+        " ",
+        "즐",
+        "길",
+        " ",
+        "성",
+        "과",
+        "는",
+        " "
+      ],
+      "surface": " ,)<unk>? ?\"\n두어 영국인이라는 현대에 들지<unk>\n,?(\n.직위에 \"교류는 달라졌다며 가속화시켜 일부나 즐길 성과는 ",
+      "symbol_count": 64,
+      "legal_rate": 1.0,
+      "mass_error_max": 6.8185457280378614e-12
+    }
+  },
+  "read_benchmark": {
+    "samples": 4096,
+    "p50_us": 247.6,
+    "p95_us": 4947.4,
+    "checksum": 15.473080528414382
+  },
+  "engineering": {
+    "stage_seconds": {
+      "input": 0.28438480000477284,
+      "relation_calibration": 4.935675899963826,
+      "fallback_calibration": 211.24439140001778,
+      "scalar_calibration": 1790.0149438999943,
+      "relation_final": 5.470712699985597,
+      "fallback_final": 415.41131229995517,
+      "adapter_scoring": 224.10549079999328,
+      "representation_and_read_benchmark": 6.4297718000016175,
+      "generation": 14.9270088999765
+    },
+    "q_validation_symbols_per_second": 481.478320326612,
+    "deployed_files": {
+      "fallback_final_1m\\keys.npy": 134217856,
+      "fallback_final_1m\\long_one.npy": 67108992,
+      "fallback_final_1m\\long_zero.npy": 67108992,
+      "fallback_final_1m\\short_one.npy": 4194432,
+      "fallback_final_1m\\short_zero.npy": 4194432,
+      "fallback_final_1m\\stats.npy": 176,
+      "fallback_final_1m\\used.npy": 16777344,
+      "traces\\calibration_100k_q_error.npy": 800128,
+      "traces\\calibration_100k_q_hangul.npy": 800128,
+      "traces\\calibration_100k_q_target.npy": 800128,
+      "traces\\validation_last_200k_q_error.npy": 1600128,
+      "traces\\validation_last_200k_q_hangul.npy": 1600128,
+      "traces\\validation_last_200k_q_target.npy": 1600128,
+      "relation\\calibration_900k\\d1_counts.npy": 674912,
+      "relation\\calibration_900k\\d1_offsets.npy": 504000,
+      "relation\\calibration_900k\\d1_targets.npy": 674912,
+      "relation\\calibration_900k\\d2_counts.npy": 670924,
+      "relation\\calibration_900k\\d2_offsets.npy": 504000,
+      "relation\\calibration_900k\\d2_targets.npy": 670924,
+      "relation\\calibration_900k\\metadata.json": 930,
+      "relation\\calibration_900k\\unigram_counts.npy": 252060,
+      "relation\\calibration_900k\\words.json": 973036,
+      "relation\\final_1m\\d1_counts.npy": 753544,
+      "relation\\final_1m\\d1_offsets.npy": 549888,
+      "relation\\final_1m\\d1_targets.npy": 753544,
+      "relation\\final_1m\\d2_counts.npy": 749432,
+      "relation\\final_1m\\d2_offsets.npy": 549888,
+      "relation\\final_1m\\d2_targets.npy": 749432,
+      "relation\\final_1m\\metadata.json": 930,
+      "relation\\final_1m\\unigram_counts.npy": 275004,
+      "relation\\final_1m\\words.json": 1062424
+    },
+    "artifact_bytes_before_worker_result": 311172776,
+    "trainable_scalar_parameters_selected_arm": 2,
+    "external_ledger_separate_from_parameters": true,
+    "energy": null
+  },
+  "score_arm_gates": {
+    "U": false,
+    "D1_ARITH": false,
+    "D1_LOG": false,
+    "D1_D2_LOG": false
+  },
+  "gates": {
+    "adapter_regression_20_of_20": true,
+    "input_hashes_exact": true,
+    "character_roundtrip": true,
+    "legal_language_prefix_free": true,
+    "calibration_word_program_roundtrip": true,
+    "final_word_program_roundtrip": true,
+    "calibration_relation_compose_2_3_5": true,
+    "final_relation_compose_2_3_5": true,
+    "calibration_q_mass": true,
+    "final_q_mass": true,
+    "q_target_positive_finite": true,
+    "calibration_finite": true,
+    "all_four_arms_score_200k": false,
+    "representation_leaf_probability": true,
+    "representation_known_nll": true,
+    "greedy_generation_legal_mass": true,
+    "sampled_generation_legal_mass": true
+  },
+  "failed_gates": [
+    "all_four_arms_score_200k"
+  ],
+  "local_quality": {
+    "relation": "LOCAL_POSITIVE",
+    "d1": "LOCAL_POSITIVE",
+    "d2": "LOCAL_POSITIVE",
+    "d1_arith": "LOCAL_NEGATIVE"
+  },
+  "gpu_calls": 0,
+  "elapsed_seconds_worker": 2673.3385268999846
+}

@@ -1,0 +1,117 @@
+{
+  "experiment_name": "GLIM135_HEDGEHOG_MLSTM",
+  "code_version": "135_BITS58_XL12_STABLE_HEDGEHOG_QK_V1",
+  "question": "Can spiky positive Hedgehog Q/K addresses beat sealed XL by >=0.050 BPC?",
+  "smoke": true,
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "inner_dim": 1536,
+    "head_dim": 192,
+    "feature_dim": 384,
+    "ff_factor": 4,
+    "batch": 24,
+    "lr": 0.0008,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "seed": 1061,
+    "single_change": "shared per-head Q/K Hedgehog feature map inside every mLSTM cell",
+    "feature_formula": "192*concat(softmax(Wx+b),softmax(-Wx-b))",
+    "gate_inputs": "raw q,k,v unchanged",
+    "state_shape_per_head": [
+      384,
+      192
+    ],
+    "extra_params": 3557376
+  },
+  "baseline": {
+    "name": "129_XL50M_104cache",
+    "bpc": 2.965800043491965,
+    "params": 102174855,
+    "tf50_bpc": 3.1581203522477352
+  },
+  "prior_evidence": {
+    "paper": "BLaLM, arXiv:2511.05560, Table 6",
+    "strict_100m_ppl_base": 7.95,
+    "strict_100m_ppl_hedgehog": 6.68,
+    "conditions_not_identical_to_glim": true
+  },
+  "self_tests": {
+    "identity_weight_max_error": 0.0,
+    "identity_bias_max_error": 0.0,
+    "phi_min": 0.0100397989153862,
+    "phi_sum_max_error": 6.103515625e-05,
+    "active_delta_max": 7.557235240936279,
+    "forward_step_max_error": 0.000345379114151001,
+    "future_perturb_prefix_max_error": 0.0
+  },
+  "track": {
+    "track": "HH50M",
+    "params": 105732231,
+    "extra_params_vs_xl": 3557376,
+    "body": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false,
+      "kind": "stable_hedgehog_mlstm",
+      "feature_map": "D*concat(softmax(Wx+b),softmax(-Wx-b))",
+      "qk_map_shared": true,
+      "raw_gate_inputs": true,
+      "rectangular_state": "2DH x DH",
+      "extra_params": 3557376,
+      "glim_bits58": true,
+      "full_transformer": false,
+      "parent": "sealed 12-layer MixerXLSTM"
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.52245348232889
+    },
+    "metrics": {
+      "ce": 6.025044910609722,
+      "bpc": 8.692302413669934,
+      "ppl": 413.6602193385345,
+      "ce_front": 6.028923573213465,
+      "ce_mid": 6.0220942777745865,
+      "ce_back": 6.024127472278684
+    },
+    "tail": {
+      "rare_ce": 8.199959982009162,
+      "rare_bpc": 11.830041601532571,
+      "rare_entropy": 7.1388837950570245,
+      "rare_tokens": 42,
+      "head_ce": 6.0243477683426505,
+      "head_tokens": 131030
+    },
+    "feature_map_gradients": {
+      "finite": 1.0,
+      "sum_param_grad_norm": 6.406931341018662e-07
+    },
+    "steps": 3,
+    "seconds": 68.90387153625488,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "logit_clamp": false
+  },
+  "seconds": 71.65514516830444,
+  "verdict": {
+    "excellent": false,
+    "bpc": 8.692302413669934,
+    "gain_vs_xl50": -5.726502370177968,
+    "gate": 0.05,
+    "rule": "BPC <= 2.9158000435",
+    "next_if_pass": "Stop hunt and report. 100/200 and 2G remain human-gated.",
+    "next_if_fail": "Hedgehog closes on this plate; do not tune its temperature post hoc."
+  },
+  "claim_boundary": "50M T256 Hedgehog-mLSTM scout; not parameter-matched, not slope, not 2G, not 1.5."
+}

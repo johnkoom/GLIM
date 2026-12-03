@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\글림파일들\_glim_one_predicate_domains_b64_20261003\run.py", line 40, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\글림파일들\_glim_one_predicate_domains_b64_20261003\run.py", line 10, in main
+    lock=json.loads((H/'LOCK.json').read_text());assert all(o.sha(Path(e['path']))==e['sha256'] for e in lock['files']);b63=R/'_glim_nested_source_credit_b63_20261003';old=json.loads((b63/'RESULT.json').read_text());assert o.sha(b63/'RESULT.json')==json.loads((b63/'AUDIT.json').read_text())['result_sha256'];book=o.codebooks()['TRUE'];features,desc,perms=c.features(book);np.savez(H/'FEATURES.npz',**features);(H/'FEATURE_DESCRIPTOR.json').write_text(json.dumps(dict(features=desc,permutations=perms,seed=6401),indent=2));parts=np.load(R/'_glim_unseen_pair_transfer_b61_20261003/PARTITIONS.npz',allow_pickle=False);representatives={}
+                                                                                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_one_predicate_domains_b64_20261003\core.py", line 19, in features
+    for bit in range(lo,hi):columns.append(((source>>np.uint64(bit))&np.uint64(1)).astype(np.int8));labels.append(dict(type='BIT',bit=bit))
+                                             ~~~~~~^^~~~~~~~~~~~~~~
+TypeError: ufunc 'right_shift' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''

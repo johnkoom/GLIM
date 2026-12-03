@@ -1,0 +1,647 @@
+Mounted at /content/drive
+[DEVICE] cuda | GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition
+[STRUCT] table built: V=2561, dim=58, nonzero_rows=2560, nonhangul_mode=True
+[DATA] Train: 180,000,000 | Val: 20,000,000
+[DATA] Train starts: 22,499,968 | Val starts: 19,999,744
+[RARE-POOL] mode=train_freq<5 | candidates=484 | freq_range=[0, 4]
+
+[TEMPLATE] v31 init 순서 재현 → RWKV+head 초기 템플릿 생성 (학습 전 가중치)...
+[TEMPLATE] Captured 98 RWKV+head 초기 가중치 (3트랙 공정 비교용).
+
+
+######################################################################
+# EXPERIMENT: both (decay_spread=True, nonhangul=True)
+######################################################################
+[RNG] glim35/both/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] both/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=both | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[VERIFY] RWKV chunked scan vs naive per-t loop...
+[VERIFY] max_err=5.39e-06 | mean_err=8.25e-08
+[VERIFY] PASS — chunked scan numerically equivalent to naive loop.
+[VERIFY] RWKV step (recurrent) vs forward (parallel)...
+[VERIFY] max_err=6.05e-06 | mean_err=3.95e-07
+[VERIFY] PASS — step recurrent equivalent to forward parallel.
+[RNG] glim35/both/train: seed=1043
+
+[START-glim35-both]
+  Params: 20,259,329
+  Batches/EP: 43946
+[glim35-both] B 0/43946 | CE: 8.1985 | PPL: 3635.40
+[glim35-both] B 100/43946 | CE: 4.3679 | PPL: 78.88
+[glim35-both] B 200/43946 | CE: 3.9404 | PPL: 51.44
+[glim35-both] B 300/43946 | CE: 3.7363 | PPL: 41.94
+[glim35-both] B 400/43946 | CE: 3.5616 | PPL: 35.22
+[glim35-both] B 500/43946 | CE: 3.4608 | PPL: 31.84
+[glim35-both] B 600/43946 | CE: 3.3591 | PPL: 28.76
+[glim35-both] B 700/43946 | CE: 3.3179 | PPL: 27.60
+[glim35-both] B 800/43946 | CE: 3.2808 | PPL: 26.60
+[glim35-both] B 900/43946 | CE: 3.2303 | PPL: 25.29
+[glim35-both] B 1000/43946 | CE: 3.2126 | PPL: 24.84
+  [MiniVal-glim35-both] CE: 2.3703 | PPL: 10.70
+[glim35-both] B 1100/43946 | CE: 3.1664 | PPL: 23.72
+[glim35-both] B 1200/43946 | CE: 3.1534 | PPL: 23.42
+[glim35-both] B 1300/43946 | CE: 3.1256 | PPL: 22.77
+[glim35-both] B 1400/43946 | CE: 3.0996 | PPL: 22.19
+[glim35-both] B 1500/43946 | CE: 3.0933 | PPL: 22.05
+[glim35-both] B 1600/43946 | CE: 3.0587 | PPL: 21.30
+[glim35-both] B 1700/43946 | CE: 3.0550 | PPL: 21.22
+[glim35-both] B 1800/43946 | CE: 3.0517 | PPL: 21.15
+[glim35-both] B 1900/43946 | CE: 3.0348 | PPL: 20.80
+[glim35-both] B 2000/43946 | CE: 3.0278 | PPL: 20.65
+  [MiniVal-glim35-both] CE: 2.1954 | PPL: 8.98
+[glim35-both] B 2100/43946 | CE: 3.0294 | PPL: 20.69
+[glim35-both] B 2200/43946 | CE: 3.0035 | PPL: 20.16
+[glim35-both] B 2300/43946 | CE: 3.0113 | PPL: 20.31
+[glim35-both] B 2400/43946 | CE: 2.9956 | PPL: 20.00
+[glim35-both] B 2500/43946 | CE: 2.9765 | PPL: 19.62
+[glim35-both] B 2600/43946 | CE: 2.9734 | PPL: 19.56
+[glim35-both] B 2700/43946 | CE: 2.9825 | PPL: 19.74
+[glim35-both] B 2800/43946 | CE: 2.9687 | PPL: 19.47
+[glim35-both] B 2900/43946 | CE: 2.9486 | PPL: 19.08
+[glim35-both] B 3000/43946 | CE: 2.9483 | PPL: 19.07
+  [MiniVal-glim35-both] CE: 2.1346 | PPL: 8.45
+[glim35-both] B 3100/43946 | CE: 2.9445 | PPL: 19.00
+[glim35-both] B 3200/43946 | CE: 2.9476 | PPL: 19.06
+[glim35-both] B 3300/43946 | CE: 2.9497 | PPL: 19.10
+[glim35-both] B 3400/43946 | CE: 2.9381 | PPL: 18.88
+[glim35-both] B 3500/43946 | CE: 2.9377 | PPL: 18.87
+[glim35-both] B 3600/43946 | CE: 2.9347 | PPL: 18.82
+[glim35-both] B 3700/43946 | CE: 2.9174 | PPL: 18.49
+[glim35-both] B 3800/43946 | CE: 2.9183 | PPL: 18.51
+[glim35-both] B 3900/43946 | CE: 2.9192 | PPL: 18.53
+[glim35-both] B 4000/43946 | CE: 2.9294 | PPL: 18.72
+  [MiniVal-glim35-both] CE: 2.0873 | PPL: 8.06
+[glim35-both] B 4100/43946 | CE: 2.9071 | PPL: 18.30
+[glim35-both] B 4200/43946 | CE: 2.9274 | PPL: 18.68
+[glim35-both] B 4300/43946 | CE: 2.9102 | PPL: 18.36
+[glim35-both] B 4400/43946 | CE: 2.9191 | PPL: 18.52
+[glim35-both] B 4500/43946 | CE: 2.9087 | PPL: 18.33
+[glim35-both] B 4600/43946 | CE: 2.9236 | PPL: 18.61
+[glim35-both] B 4700/43946 | CE: 2.9114 | PPL: 18.38
+[glim35-both] B 4800/43946 | CE: 2.9098 | PPL: 18.35
+[glim35-both] B 4900/43946 | CE: 2.8961 | PPL: 18.10
+[glim35-both] B 5000/43946 | CE: 2.8888 | PPL: 17.97
+  [MiniVal-glim35-both] CE: 2.0707 | PPL: 7.93
+[glim35-both] B 5100/43946 | CE: 2.9015 | PPL: 18.20
+[glim35-both] B 5200/43946 | CE: 2.8922 | PPL: 18.03
+[glim35-both] B 5300/43946 | CE: 2.8954 | PPL: 18.09
+[glim35-both] B 5400/43946 | CE: 2.8858 | PPL: 17.92
+[glim35-both] B 5500/43946 | CE: 2.8744 | PPL: 17.72
+[glim35-both] B 5600/43946 | CE: 2.8967 | PPL: 18.11
+[glim35-both] B 5700/43946 | CE: 2.8767 | PPL: 17.75
+[glim35-both] B 5800/43946 | CE: 2.8831 | PPL: 17.87
+[glim35-both] B 5900/43946 | CE: 2.8757 | PPL: 17.74
+[glim35-both] B 6000/43946 | CE: 2.8694 | PPL: 17.63
+  [MiniVal-glim35-both] CE: 2.0653 | PPL: 7.89
+[glim35-both] B 6100/43946 | CE: 2.8743 | PPL: 17.71
+[glim35-both] B 6200/43946 | CE: 2.8779 | PPL: 17.78
+[glim35-both] B 6300/43946 | CE: 2.8713 | PPL: 17.66
+[glim35-both] B 6400/43946 | CE: 2.8749 | PPL: 17.72
+[glim35-both] B 6500/43946 | CE: 2.8914 | PPL: 18.02
+[glim35-both] B 6600/43946 | CE: 2.8569 | PPL: 17.41
+[glim35-both] B 6700/43946 | CE: 2.8484 | PPL: 17.26
+[glim35-both] B 6800/43946 | CE: 2.8859 | PPL: 17.92
+[glim35-both] B 6900/43946 | CE: 2.8730 | PPL: 17.69
+[glim35-both] B 7000/43946 | CE: 2.8708 | PPL: 17.65
+  [MiniVal-glim35-both] CE: 2.0426 | PPL: 7.71
+[glim35-both] B 7100/43946 | CE: 2.8657 | PPL: 17.56
+[glim35-both] B 7200/43946 | CE: 2.8533 | PPL: 17.34
+[glim35-both] B 7300/43946 | CE: 2.8609 | PPL: 17.48
+[glim35-both] B 7400/43946 | CE: 2.8648 | PPL: 17.55
+[glim35-both] B 7500/43946 | CE: 2.8689 | PPL: 17.62
+[glim35-both] B 7600/43946 | CE: 2.8590 | PPL: 17.44
+[glim35-both] B 7700/43946 | CE: 2.8453 | PPL: 17.21
+[glim35-both] B 7800/43946 | CE: 2.8450 | PPL: 17.20
+[glim35-both] B 7900/43946 | CE: 2.8435 | PPL: 17.18
+[glim35-both] B 8000/43946 | CE: 2.8636 | PPL: 17.52
+  [MiniVal-glim35-both] CE: 2.0285 | PPL: 7.60
+[glim35-both] B 8100/43946 | CE: 2.8642 | PPL: 17.53
+[glim35-both] B 8200/43946 | CE: 2.8514 | PPL: 17.31
+[glim35-both] B 8300/43946 | CE: 2.8421 | PPL: 17.15
+[glim35-both] B 8400/43946 | CE: 2.8462 | PPL: 17.22
+[glim35-both] B 8500/43946 | CE: 2.8613 | PPL: 17.48
+[glim35-both] B 8600/43946 | CE: 2.8342 | PPL: 17.02
+[glim35-both] B 8700/43946 | CE: 2.8547 | PPL: 17.37
+[glim35-both] B 8800/43946 | CE: 2.8545 | PPL: 17.37
+[glim35-both] B 8900/43946 | CE: 2.8401 | PPL: 17.12
+[glim35-both] B 9000/43946 | CE: 2.8377 | PPL: 17.08
+  [MiniVal-glim35-both] CE: 2.0132 | PPL: 7.49
+[glim35-both] B 9100/43946 | CE: 2.8256 | PPL: 16.87
+[glim35-both] B 9200/43946 | CE: 2.8328 | PPL: 16.99
+[glim35-both] B 9300/43946 | CE: 2.8572 | PPL: 17.41
+[glim35-both] B 9400/43946 | CE: 2.8450 | PPL: 17.20
+[glim35-both] B 9500/43946 | CE: 2.8361 | PPL: 17.05
+[glim35-both] B 9600/43946 | CE: 2.8297 | PPL: 16.94
+[glim35-both] B 9700/43946 | CE: 2.8420 | PPL: 17.15
+[glim35-both] B 9800/43946 | CE: 2.8331 | PPL: 17.00
+[glim35-both] B 9900/43946 | CE: 2.8312 | PPL: 16.97
+[glim35-both] B 10000/43946 | CE: 2.8261 | PPL: 16.88
+  [MiniVal-glim35-both] CE: 1.9978 | PPL: 7.37
+[glim35-both] B 10100/43946 | CE: 2.8242 | PPL: 16.85
+[glim35-both] B 10200/43946 | CE: 2.8221 | PPL: 16.81
+[glim35-both] B 10300/43946 | CE: 2.8158 | PPL: 16.71
+[glim35-both] B 10400/43946 | CE: 2.8326 | PPL: 16.99
+[glim35-both] B 10500/43946 | CE: 2.8192 | PPL: 16.76
+[glim35-both] B 10600/43946 | CE: 2.8140 | PPL: 16.68
+[glim35-both] B 10700/43946 | CE: 2.8368 | PPL: 17.06
+[glim35-both] B 10800/43946 | CE: 2.8341 | PPL: 17.02
+[glim35-both] B 10900/43946 | CE: 2.8149 | PPL: 16.69
+[glim35-both] B 11000/43946 | CE: 2.8225 | PPL: 16.82
+  [MiniVal-glim35-both] CE: 1.9869 | PPL: 7.29
+[glim35-both] B 11100/43946 | CE: 2.8270 | PPL: 16.89
+[glim35-both] B 11200/43946 | CE: 2.8183 | PPL: 16.75
+[glim35-both] B 11300/43946 | CE: 2.8238 | PPL: 16.84
+[glim35-both] B 11400/43946 | CE: 2.8344 | PPL: 17.02
+[glim35-both] B 11500/43946 | CE: 2.8302 | PPL: 16.95
+[glim35-both] B 11600/43946 | CE: 2.8313 | PPL: 16.97
+[glim35-both] B 11700/43946 | CE: 2.8187 | PPL: 16.76
+[glim35-both] B 11800/43946 | CE: 2.8513 | PPL: 17.31
+[glim35-both] B 11900/43946 | CE: 2.8265 | PPL: 16.89
+[glim35-both] B 12000/43946 | CE: 2.8213 | PPL: 16.80
+  [MiniVal-glim35-both] CE: 1.9958 | PPL: 7.36
+[glim35-both] B 12100/43946 | CE: 2.8219 | PPL: 16.81
+[glim35-both] B 12200/43946 | CE: 2.8146 | PPL: 16.69
+[glim35-both] B 12300/43946 | CE: 2.8243 | PPL: 16.85
+[glim35-both] B 12400/43946 | CE: 2.8166 | PPL: 16.72
+[glim35-both] B 12500/43946 | CE: 2.8213 | PPL: 16.80
+[glim35-both] B 12600/43946 | CE: 2.8263 | PPL: 16.88
+[glim35-both] B 12700/43946 | CE: 2.7955 | PPL: 16.37
+[glim35-both] B 12800/43946 | CE: 2.8238 | PPL: 16.84
+[glim35-both] B 12900/43946 | CE: 2.8115 | PPL: 16.64
+[glim35-both] B 13000/43946 | CE: 2.8217 | PPL: 16.81
+  [MiniVal-glim35-both] CE: 1.9964 | PPL: 7.36
+[glim35-both] B 13100/43946 | CE: 2.8190 | PPL: 16.76
+[glim35-both] B 13200/43946 | CE: 2.8086 | PPL: 16.59
+[glim35-both] B 13300/43946 | CE: 2.8149 | PPL: 16.69
+[glim35-both] B 13400/43946 | CE: 2.8112 | PPL: 16.63
+[glim35-both] B 13500/43946 | CE: 2.8211 | PPL: 16.79
+[glim35-both] B 13600/43946 | CE: 2.8170 | PPL: 16.73
+[glim35-both] B 13700/43946 | CE: 2.8149 | PPL: 16.69
+[glim35-both] B 13800/43946 | CE: 2.8033 | PPL: 16.50
+[glim35-both] B 13900/43946 | CE: 2.8052 | PPL: 16.53
+[glim35-both] B 14000/43946 | CE: 2.8012 | PPL: 16.46
+  [MiniVal-glim35-both] CE: 1.9787 | PPL: 7.23
+[glim35-both] B 14100/43946 | CE: 2.8024 | PPL: 16.48
+[glim35-both] B 14200/43946 | CE: 2.8032 | PPL: 16.50
+[glim35-both] B 14300/43946 | CE: 2.8086 | PPL: 16.59
+[glim35-both] B 14400/43946 | CE: 2.8136 | PPL: 16.67
+[glim35-both] B 14500/43946 | CE: 2.8086 | PPL: 16.59
+[glim35-both] B 14600/43946 | CE: 2.8120 | PPL: 16.64
+[glim35-both] B 14700/43946 | CE: 2.7930 | PPL: 16.33
+[glim35-both] B 14800/43946 | CE: 2.7996 | PPL: 16.44
+[glim35-both] B 14900/43946 | CE: 2.7949 | PPL: 16.36
+[glim35-both] B 15000/43946 | CE: 2.8054 | PPL: 16.53
+  [MiniVal-glim35-both] CE: 1.9690 | PPL: 7.16
+[glim35-both] B 15100/43946 | CE: 2.8012 | PPL: 16.46
+[glim35-both] B 15200/43946 | CE: 2.7906 | PPL: 16.29
+[glim35-both] B 15300/43946 | CE: 2.8029 | PPL: 16.49
+[glim35-both] B 15400/43946 | CE: 2.8012 | PPL: 16.46
+[glim35-both] B 15500/43946 | CE: 2.7834 | PPL: 16.17
+[glim35-both] B 15600/43946 | CE: 2.8012 | PPL: 16.46
+[glim35-both] B 15700/43946 | CE: 2.8118 | PPL: 16.64
+[glim35-both] B 15800/43946 | CE: 2.7969 | PPL: 16.39
+[glim35-both] B 15900/43946 | CE: 2.8012 | PPL: 16.46
+[glim35-both] B 16000/43946 | CE: 2.7838 | PPL: 16.18
+  [MiniVal-glim35-both] CE: 1.9621 | PPL: 7.11
+[glim35-both] B 16100/43946 | CE: 2.8010 | PPL: 16.46
+[glim35-both] B 16200/43946 | CE: 2.7831 | PPL: 16.17
+[glim35-both] B 16300/43946 | CE: 2.7885 | PPL: 16.26
+[glim35-both] B 16400/43946 | CE: 2.7970 | PPL: 16.39
+[glim35-both] B 16500/43946 | CE: 2.7729 | PPL: 16.01
+[glim35-both] B 16600/43946 | CE: 2.8054 | PPL: 16.53
+[glim35-both] B 16700/43946 | CE: 2.7904 | PPL: 16.29
+[glim35-both] B 16800/43946 | CE: 2.8007 | PPL: 16.46
+[glim35-both] B 16900/43946 | CE: 2.7995 | PPL: 16.44
+[glim35-both] B 17000/43946 | CE: 2.7815 | PPL: 16.14
+  [MiniVal-glim35-both] CE: 1.9635 | PPL: 7.12
+[glim35-both] B 17100/43946 | CE: 2.7797 | PPL: 16.11
+[glim35-both] B 17200/43946 | CE: 2.7895 | PPL: 16.27
+[glim35-both] B 17300/43946 | CE: 2.7764 | PPL: 16.06
+[glim35-both] B 17400/43946 | CE: 2.7760 | PPL: 16.05
+[glim35-both] B 17500/43946 | CE: 2.7838 | PPL: 16.18
+[glim35-both] B 17600/43946 | CE: 2.7833 | PPL: 16.17
+[glim35-both] B 17700/43946 | CE: 2.7950 | PPL: 16.36
+[glim35-both] B 17800/43946 | CE: 2.7923 | PPL: 16.32
+[glim35-both] B 17900/43946 | CE: 2.7789 | PPL: 16.10
+[glim35-both] B 18000/43946 | CE: 2.7770 | PPL: 16.07
+  [MiniVal-glim35-both] CE: 1.9609 | PPL: 7.11
+[glim35-both] B 18100/43946 | CE: 2.8059 | PPL: 16.54
+[glim35-both] B 18200/43946 | CE: 2.7793 | PPL: 16.11
+[glim35-both] B 18300/43946 | CE: 2.7969 | PPL: 16.39
+[glim35-both] B 18400/43946 | CE: 2.7967 | PPL: 16.39
+[glim35-both] B 18500/43946 | CE: 2.7939 | PPL: 16.35
+[glim35-both] B 18600/43946 | CE: 2.8029 | PPL: 16.49
+[glim35-both] B 18700/43946 | CE: 2.7930 | PPL: 16.33
+[glim35-both] B 18800/43946 | CE: 2.7822 | PPL: 16.16
+[glim35-both] B 18900/43946 | CE: 2.7850 | PPL: 16.20
+[glim35-both] B 19000/43946 | CE: 2.7995 | PPL: 16.44
+  [MiniVal-glim35-both] CE: 1.9623 | PPL: 7.12
+[glim35-both] B 19100/43946 | CE: 2.7726 | PPL: 16.00
+[glim35-both] B 19200/43946 | CE: 2.7734 | PPL: 16.01
+[glim35-both] B 19300/43946 | CE: 2.7689 | PPL: 15.94
+[glim35-both] B 19400/43946 | CE: 2.7803 | PPL: 16.12
+[glim35-both] B 19500/43946 | CE: 2.8026 | PPL: 16.49
+[glim35-both] B 19600/43946 | CE: 2.7897 | PPL: 16.28
+[glim35-both] B 19700/43946 | CE: 2.7865 | PPL: 16.22
+[glim35-both] B 19800/43946 | CE: 2.7896 | PPL: 16.27
+[glim35-both] B 19900/43946 | CE: 2.7664 | PPL: 15.90
+[glim35-both] B 20000/43946 | CE: 2.7757 | PPL: 16.05
+  [MiniVal-glim35-both] CE: 1.9613 | PPL: 7.11
+[glim35-both] B 20100/43946 | CE: 2.7598 | PPL: 15.80
+[glim35-both] B 20200/43946 | CE: 2.7870 | PPL: 16.23
+[glim35-both] B 20300/43946 | CE: 2.7784 | PPL: 16.09
+[glim35-both] B 20400/43946 | CE: 2.7920 | PPL: 16.31
+[glim35-both] B 20500/43946 | CE: 2.7721 | PPL: 15.99
+[glim35-both] B 20600/43946 | CE: 2.7950 | PPL: 16.36
+[glim35-both] B 20700/43946 | CE: 2.7857 | PPL: 16.21
+[glim35-both] B 20800/43946 | CE: 2.7785 | PPL: 16.10
+[glim35-both] B 20900/43946 | CE: 2.7730 | PPL: 16.01
+[glim35-both] B 21000/43946 | CE: 2.7625 | PPL: 15.84
+  [MiniVal-glim35-both] CE: 1.9521 | PPL: 7.04
+[glim35-both] B 21100/43946 | CE: 2.7925 | PPL: 16.32
+[glim35-both] B 21200/43946 | CE: 2.7561 | PPL: 15.74
+[glim35-both] B 21300/43946 | CE: 2.7712 | PPL: 15.98
+[glim35-both] B 21400/43946 | CE: 2.7727 | PPL: 16.00
+[glim35-both] B 21500/43946 | CE: 2.7707 | PPL: 15.97
+[glim35-both] B 21600/43946 | CE: 2.7959 | PPL: 16.38
+[glim35-both] B 21700/43946 | CE: 2.7872 | PPL: 16.24
+[glim35-both] B 21800/43946 | CE: 2.7758 | PPL: 16.05
+[glim35-both] B 21900/43946 | CE: 2.7766 | PPL: 16.06
+[glim35-both] B 22000/43946 | CE: 2.7737 | PPL: 16.02
+  [MiniVal-glim35-both] CE: 1.9495 | PPL: 7.02
+[glim35-both] B 22100/43946 | CE: 2.7770 | PPL: 16.07
+[glim35-both] B 22200/43946 | CE: 2.7712 | PPL: 15.98
+[glim35-both] B 22300/43946 | CE: 2.7779 | PPL: 16.08
+[glim35-both] B 22400/43946 | CE: 2.7921 | PPL: 16.32
+[glim35-both] B 22500/43946 | CE: 2.7566 | PPL: 15.75
+[glim35-both] B 22600/43946 | CE: 2.7831 | PPL: 16.17
+[glim35-both] B 22700/43946 | CE: 2.7686 | PPL: 15.94
+[glim35-both] B 22800/43946 | CE: 2.7637 | PPL: 15.86
+[glim35-both] B 22900/43946 | CE: 2.7737 | PPL: 16.02
+[glim35-both] B 23000/43946 | CE: 2.7763 | PPL: 16.06
+  [MiniVal-glim35-both] CE: 1.9366 | PPL: 6.94
+[glim35-both] B 23100/43946 | CE: 2.7601 | PPL: 15.80
+[glim35-both] B 23200/43946 | CE: 2.7663 | PPL: 15.90
+[glim35-both] B 23300/43946 | CE: 2.7869 | PPL: 16.23
+[glim35-both] B 23400/43946 | CE: 2.7540 | PPL: 15.71
+[glim35-both] B 23500/43946 | CE: 2.7700 | PPL: 15.96
+[glim35-both] B 23600/43946 | CE: 2.7659 | PPL: 15.89
+[glim35-both] B 23700/43946 | CE: 2.7619 | PPL: 15.83
+[glim35-both] B 23800/43946 | CE: 2.7632 | PPL: 15.85
+[glim35-both] B 23900/43946 | CE: 2.7761 | PPL: 16.06
+[glim35-both] B 24000/43946 | CE: 2.7681 | PPL: 15.93
+  [MiniVal-glim35-both] CE: 1.9365 | PPL: 6.93
+[glim35-both] B 24100/43946 | CE: 2.7893 | PPL: 16.27
+[glim35-both] B 24200/43946 | CE: 2.7589 | PPL: 15.78
+[glim35-both] B 24300/43946 | CE: 2.7597 | PPL: 15.79
+[glim35-both] B 24400/43946 | CE: 2.7662 | PPL: 15.90
+[glim35-both] B 24500/43946 | CE: 2.7833 | PPL: 16.17
+[glim35-both] B 24600/43946 | CE: 2.7637 | PPL: 15.86
+[glim35-both] B 24700/43946 | CE: 2.7504 | PPL: 15.65
+[glim35-both] B 24800/43946 | CE: 2.7726 | PPL: 16.00
+[glim35-both] B 24900/43946 | CE: 2.7419 | PPL: 15.52
+[glim35-both] B 25000/43946 | CE: 2.7648 | PPL: 15.88
+  [MiniVal-glim35-both] CE: 1.9423 | PPL: 6.97
+[glim35-both] B 25100/43946 | CE: 2.7469 | PPL: 15.59
+[glim35-both] B 25200/43946 | CE: 2.7686 | PPL: 15.94
+[glim35-both] B 25300/43946 | CE: 2.7673 | PPL: 15.92
+[glim35-both] B 25400/43946 | CE: 2.7638 | PPL: 15.86
+[glim35-both] B 25500/43946 | CE: 2.7654 | PPL: 15.89
+[glim35-both] B 25600/43946 | CE: 2.7621 | PPL: 15.83
+[glim35-both] B 25700/43946 | CE: 2.7687 | PPL: 15.94
+[glim35-both] B 25800/43946 | CE: 2.7725 | PPL: 16.00
+[glim35-both] B 25900/43946 | CE: 2.7554 | PPL: 15.73
+[glim35-both] B 26000/43946 | CE: 2.7525 | PPL: 15.68
+  [MiniVal-glim35-both] CE: 1.9440 | PPL: 6.99
+[glim35-both] B 26100/43946 | CE: 2.7750 | PPL: 16.04
+[glim35-both] B 26200/43946 | CE: 2.7399 | PPL: 15.49
+[glim35-both] B 26300/43946 | CE: 2.7630 | PPL: 15.85
+[glim35-both] B 26400/43946 | CE: 2.7551 | PPL: 15.72
+[glim35-both] B 26500/43946 | CE: 2.7619 | PPL: 15.83
+[glim35-both] B 26600/43946 | CE: 2.7500 | PPL: 15.64
+[glim35-both] B 26700/43946 | CE: 2.7763 | PPL: 16.06
+[glim35-both] B 26800/43946 | CE: 2.7753 | PPL: 16.04
+[glim35-both] B 26900/43946 | CE: 2.7699 | PPL: 15.96
+[glim35-both] B 27000/43946 | CE: 2.7557 | PPL: 15.73
+  [MiniVal-glim35-both] CE: 1.9337 | PPL: 6.92
+[glim35-both] B 27100/43946 | CE: 2.7560 | PPL: 15.74
+[glim35-both] B 27200/43946 | CE: 2.7595 | PPL: 15.79
+[glim35-both] B 27300/43946 | CE: 2.7634 | PPL: 15.85
+[glim35-both] B 27400/43946 | CE: 2.7481 | PPL: 15.61
+[glim35-both] B 27500/43946 | CE: 2.7547 | PPL: 15.72
+[glim35-both] B 27600/43946 | CE: 2.7553 | PPL: 15.73
+[glim35-both] B 27700/43946 | CE: 2.7627 | PPL: 15.84
+[glim35-both] B 27800/43946 | CE: 2.7716 | PPL: 15.98
+[glim35-both] B 27900/43946 | CE: 2.7543 | PPL: 15.71
+[glim35-both] B 28000/43946 | CE: 2.7522 | PPL: 15.68
+  [MiniVal-glim35-both] CE: 1.9302 | PPL: 6.89
+[glim35-both] B 28100/43946 | CE: 2.7712 | PPL: 15.98
+[glim35-both] B 28200/43946 | CE: 2.7529 | PPL: 15.69
+[glim35-both] B 28300/43946 | CE: 2.7547 | PPL: 15.72
+[glim35-both] B 28400/43946 | CE: 2.7464 | PPL: 15.59
+[glim35-both] B 28500/43946 | CE: 2.7591 | PPL: 15.79
+[glim35-both] B 28600/43946 | CE: 2.7490 | PPL: 15.63
+[glim35-both] B 28700/43946 | CE: 2.7344 | PPL: 15.40
+[glim35-both] B 28800/43946 | CE: 2.7509 | PPL: 15.66
+[glim35-both] B 28900/43946 | CE: 2.7770 | PPL: 16.07
+[glim35-both] B 29000/43946 | CE: 2.7524 | PPL: 15.68
+  [MiniVal-glim35-both] CE: 1.9309 | PPL: 6.90
+[glim35-both] B 29100/43946 | CE: 2.7446 | PPL: 15.56
+[glim35-both] B 29200/43946 | CE: 2.7636 | PPL: 15.86
+[glim35-both] B 29300/43946 | CE: 2.7574 | PPL: 15.76
+[glim35-both] B 29400/43946 | CE: 2.7640 | PPL: 15.86
+[glim35-both] B 29500/43946 | CE: 2.7456 | PPL: 15.57
+[glim35-both] B 29600/43946 | CE: 2.7543 | PPL: 15.71
+[glim35-both] B 29700/43946 | CE: 2.7536 | PPL: 15.70
+[glim35-both] B 29800/43946 | CE: 2.7408 | PPL: 15.50
+[glim35-both] B 29900/43946 | CE: 2.7560 | PPL: 15.74
+[glim35-both] B 30000/43946 | CE: 2.7423 | PPL: 15.52
+  [MiniVal-glim35-both] CE: 1.9215 | PPL: 6.83
+[glim35-both] B 30100/43946 | CE: 2.7444 | PPL: 15.56
+[glim35-both] B 30200/43946 | CE: 2.7474 | PPL: 15.60
+[glim35-both] B 30300/43946 | CE: 2.7485 | PPL: 15.62
+[glim35-both] B 30400/43946 | CE: 2.7477 | PPL: 15.61
+[glim35-both] B 30500/43946 | CE: 2.7445 | PPL: 15.56
+[glim35-both] B 30600/43946 | CE: 2.7415 | PPL: 15.51
+[glim35-both] B 30700/43946 | CE: 2.7546 | PPL: 15.71
+[glim35-both] B 30800/43946 | CE: 2.7398 | PPL: 15.48
+[glim35-both] B 30900/43946 | CE: 2.7615 | PPL: 15.82
+[glim35-both] B 31000/43946 | CE: 2.7493 | PPL: 15.63
+  [MiniVal-glim35-both] CE: 1.9358 | PPL: 6.93
+[glim35-both] B 31100/43946 | CE: 2.7588 | PPL: 15.78
+[glim35-both] B 31200/43946 | CE: 2.7574 | PPL: 15.76
+[glim35-both] B 31300/43946 | CE: 2.7473 | PPL: 15.60
+[glim35-both] B 31400/43946 | CE: 2.7357 | PPL: 15.42
+[glim35-both] B 31500/43946 | CE: 2.7531 | PPL: 15.69
+[glim35-both] B 31600/43946 | CE: 2.7371 | PPL: 15.44
+[glim35-both] B 31700/43946 | CE: 2.7664 | PPL: 15.90
+[glim35-both] B 31800/43946 | CE: 2.7410 | PPL: 15.50
+[glim35-both] B 31900/43946 | CE: 2.7597 | PPL: 15.79
+[glim35-both] B 32000/43946 | CE: 2.7527 | PPL: 15.69
+  [MiniVal-glim35-both] CE: 1.9118 | PPL: 6.77
+[glim35-both] B 32100/43946 | CE: 2.7442 | PPL: 15.55
+[glim35-both] B 32200/43946 | CE: 2.7415 | PPL: 15.51
+[glim35-both] B 32300/43946 | CE: 2.7357 | PPL: 15.42
+[glim35-both] B 32400/43946 | CE: 2.7505 | PPL: 15.65
+[glim35-both] B 32500/43946 | CE: 2.7344 | PPL: 15.40
+[glim35-both] B 32600/43946 | CE: 2.7592 | PPL: 15.79
+[glim35-both] B 32700/43946 | CE: 2.7445 | PPL: 15.56
+[glim35-both] B 32800/43946 | CE: 2.7452 | PPL: 15.57
+[glim35-both] B 32900/43946 | CE: 2.7305 | PPL: 15.34
+[glim35-both] B 33000/43946 | CE: 2.7393 | PPL: 15.48
+  [MiniVal-glim35-both] CE: 1.9114 | PPL: 6.76
+[glim35-both] B 33100/43946 | CE: 2.7683 | PPL: 15.93
+[glim35-both] B 33200/43946 | CE: 2.7480 | PPL: 15.61
+[glim35-both] B 33300/43946 | CE: 2.7510 | PPL: 15.66
+[glim35-both] B 33400/43946 | CE: 2.7557 | PPL: 15.73
+[glim35-both] B 33500/43946 | CE: 2.7274 | PPL: 15.29
+[glim35-both] B 33600/43946 | CE: 2.7447 | PPL: 15.56
+[glim35-both] B 33700/43946 | CE: 2.7315 | PPL: 15.36
+[glim35-both] B 33800/43946 | CE: 2.7470 | PPL: 15.60
+[glim35-both] B 33900/43946 | CE: 2.7489 | PPL: 15.63
+[glim35-both] B 34000/43946 | CE: 2.7332 | PPL: 15.38
+  [MiniVal-glim35-both] CE: 1.9222 | PPL: 6.84
+[glim35-both] B 34100/43946 | CE: 2.7534 | PPL: 15.70
+[glim35-both] B 34200/43946 | CE: 2.7242 | PPL: 15.24
+[glim35-both] B 34300/43946 | CE: 2.7432 | PPL: 15.54
+[glim35-both] B 34400/43946 | CE: 2.7550 | PPL: 15.72
+[glim35-both] B 34500/43946 | CE: 2.7481 | PPL: 15.61
+[glim35-both] B 34600/43946 | CE: 2.7484 | PPL: 15.62
+[glim35-both] B 34700/43946 | CE: 2.7511 | PPL: 15.66
+[glim35-both] B 34800/43946 | CE: 2.7318 | PPL: 15.36
+[glim35-both] B 34900/43946 | CE: 2.7456 | PPL: 15.57
+[glim35-both] B 35000/43946 | CE: 2.7390 | PPL: 15.47
+  [MiniVal-glim35-both] CE: 1.9092 | PPL: 6.75
+[glim35-both] B 35100/43946 | CE: 2.7317 | PPL: 15.36
+[glim35-both] B 35200/43946 | CE: 2.7474 | PPL: 15.60
+[glim35-both] B 35300/43946 | CE: 2.7495 | PPL: 15.63
+[glim35-both] B 35400/43946 | CE: 2.7354 | PPL: 15.42
+[glim35-both] B 35500/43946 | CE: 2.7436 | PPL: 15.54
+[glim35-both] B 35600/43946 | CE: 2.7530 | PPL: 15.69
+[glim35-both] B 35700/43946 | CE: 2.7235 | PPL: 15.23
+[glim35-both] B 35800/43946 | CE: 2.7380 | PPL: 15.46
+[glim35-both] B 35900/43946 | CE: 2.7374 | PPL: 15.45
+[glim35-both] B 36000/43946 | CE: 2.7438 | PPL: 15.55
+  [MiniVal-glim35-both] CE: 1.9244 | PPL: 6.85
+[glim35-both] B 36100/43946 | CE: 2.7413 | PPL: 15.51
+[glim35-both] B 36200/43946 | CE: 2.7468 | PPL: 15.59
+[glim35-both] B 36300/43946 | CE: 2.7451 | PPL: 15.57
+[glim35-both] B 36400/43946 | CE: 2.7553 | PPL: 15.73
+[glim35-both] B 36500/43946 | CE: 2.7333 | PPL: 15.38
+[glim35-both] B 36600/43946 | CE: 2.7386 | PPL: 15.47
+[glim35-both] B 36700/43946 | CE: 2.7472 | PPL: 15.60
+[glim35-both] B 36800/43946 | CE: 2.7463 | PPL: 15.59
+[glim35-both] B 36900/43946 | CE: 2.7392 | PPL: 15.47
+[glim35-both] B 37000/43946 | CE: 2.7311 | PPL: 15.35
+  [MiniVal-glim35-both] CE: 1.9068 | PPL: 6.73
+[glim35-both] B 37100/43946 | CE: 2.7343 | PPL: 15.40
+[glim35-both] B 37200/43946 | CE: 2.7354 | PPL: 15.42
+[glim35-both] B 37300/43946 | CE: 2.7403 | PPL: 15.49
+[glim35-both] B 37400/43946 | CE: 2.7299 | PPL: 15.33
+[glim35-both] B 37500/43946 | CE: 2.7324 | PPL: 15.37
+[glim35-both] B 37600/43946 | CE: 2.7554 | PPL: 15.73
+[glim35-both] B 37700/43946 | CE: 2.7368 | PPL: 15.44
+[glim35-both] B 37800/43946 | CE: 2.7335 | PPL: 15.39
+[glim35-both] B 37900/43946 | CE: 2.7416 | PPL: 15.51
+[glim35-both] B 38000/43946 | CE: 2.7371 | PPL: 15.44
+  [MiniVal-glim35-both] CE: 1.9189 | PPL: 6.81
+[glim35-both] B 38100/43946 | CE: 2.7355 | PPL: 15.42
+[glim35-both] B 38200/43946 | CE: 2.7496 | PPL: 15.64
+[glim35-both] B 38300/43946 | CE: 2.7486 | PPL: 15.62
+[glim35-both] B 38400/43946 | CE: 2.7436 | PPL: 15.54
+[glim35-both] B 38500/43946 | CE: 2.7297 | PPL: 15.33
+[glim35-both] B 38600/43946 | CE: 2.7330 | PPL: 15.38
+[glim35-both] B 38700/43946 | CE: 2.7402 | PPL: 15.49
+[glim35-both] B 38800/43946 | CE: 2.7397 | PPL: 15.48
+[glim35-both] B 38900/43946 | CE: 2.7338 | PPL: 15.39
+[glim35-both] B 39000/43946 | CE: 2.7309 | PPL: 15.35
+  [MiniVal-glim35-both] CE: 1.9175 | PPL: 6.80
+[glim35-both] B 39100/43946 | CE: 2.7295 | PPL: 15.33
+[glim35-both] B 39200/43946 | CE: 2.7509 | PPL: 15.66
+[glim35-both] B 39300/43946 | CE: 2.7403 | PPL: 15.49
+[glim35-both] B 39400/43946 | CE: 2.7316 | PPL: 15.36
+[glim35-both] B 39500/43946 | CE: 2.7361 | PPL: 15.43
+[glim35-both] B 39600/43946 | CE: 2.7293 | PPL: 15.32
+[glim35-both] B 39700/43946 | CE: 2.7149 | PPL: 15.10
+[glim35-both] B 39800/43946 | CE: 2.7498 | PPL: 15.64
+[glim35-both] B 39900/43946 | CE: 2.7425 | PPL: 15.53
+[glim35-both] B 40000/43946 | CE: 2.7515 | PPL: 15.67
+  [MiniVal-glim35-both] CE: 1.9054 | PPL: 6.72
+[glim35-both] B 40100/43946 | CE: 2.7340 | PPL: 15.39
+[glim35-both] B 40200/43946 | CE: 2.7375 | PPL: 15.45
+[glim35-both] B 40300/43946 | CE: 2.7291 | PPL: 15.32
+[glim35-both] B 40400/43946 | CE: 2.7301 | PPL: 15.34
+[glim35-both] B 40500/43946 | CE: 2.7250 | PPL: 15.26
+[glim35-both] B 40600/43946 | CE: 2.7230 | PPL: 15.23
+[glim35-both] B 40700/43946 | CE: 2.7463 | PPL: 15.58
+[glim35-both] B 40800/43946 | CE: 2.7432 | PPL: 15.54
+[glim35-both] B 40900/43946 | CE: 2.7313 | PPL: 15.35
+[glim35-both] B 41000/43946 | CE: 2.7261 | PPL: 15.27
+  [MiniVal-glim35-both] CE: 1.9124 | PPL: 6.77
+[glim35-both] B 41100/43946 | CE: 2.7559 | PPL: 15.74
+[glim35-both] B 41200/43946 | CE: 2.7317 | PPL: 15.36
+[glim35-both] B 41300/43946 | CE: 2.7363 | PPL: 15.43
+[glim35-both] B 41400/43946 | CE: 2.7445 | PPL: 15.56
+[glim35-both] B 41500/43946 | CE: 2.7332 | PPL: 15.38
+[glim35-both] B 41600/43946 | CE: 2.7417 | PPL: 15.51
+[glim35-both] B 41700/43946 | CE: 2.7384 | PPL: 15.46
+[glim35-both] B 41800/43946 | CE: 2.7368 | PPL: 15.44
+[glim35-both] B 41900/43946 | CE: 2.7417 | PPL: 15.51
+[glim35-both] B 42000/43946 | CE: 2.7444 | PPL: 15.56
+  [MiniVal-glim35-both] CE: 1.9135 | PPL: 6.78
+[glim35-both] B 42100/43946 | CE: 2.7551 | PPL: 15.72
+[glim35-both] B 42200/43946 | CE: 2.7358 | PPL: 15.42
+[glim35-both] B 42300/43946 | CE: 2.7279 | PPL: 15.30
+[glim35-both] B 42400/43946 | CE: 2.7469 | PPL: 15.59
+[glim35-both] B 42500/43946 | CE: 2.7370 | PPL: 15.44
+[glim35-both] B 42600/43946 | CE: 2.7430 | PPL: 15.53
+[glim35-both] B 42700/43946 | CE: 2.7362 | PPL: 15.43
+[glim35-both] B 42800/43946 | CE: 2.7249 | PPL: 15.26
+[glim35-both] B 42900/43946 | CE: 2.7361 | PPL: 15.43
+[glim35-both] B 43000/43946 | CE: 2.7241 | PPL: 15.24
+  [MiniVal-glim35-both] CE: 1.9122 | PPL: 6.77
+[glim35-both] B 43100/43946 | CE: 2.7311 | PPL: 15.35
+[glim35-both] B 43200/43946 | CE: 2.7500 | PPL: 15.64
+[glim35-both] B 43300/43946 | CE: 2.7424 | PPL: 15.52
+[glim35-both] B 43400/43946 | CE: 2.7276 | PPL: 15.30
+[glim35-both] B 43500/43946 | CE: 2.7426 | PPL: 15.53
+[glim35-both] B 43600/43946 | CE: 2.7250 | PPL: 15.26
+[glim35-both] B 43700/43946 | CE: 2.7496 | PPL: 15.64
+[glim35-both] B 43800/43946 | CE: 2.7612 | PPL: 15.82
+[glim35-both] B 43900/43946 | CE: 2.7346 | PPL: 15.40
+
+[RESULT-glim35-both] Train CE: 2.8180 (raw 2.0064) | Val CE: 1.9127 | Val PPL: 6.77
+[DECAY-STATS] both/learned
+  L0: decay min=0.0137 med=0.2550 max=1.0000 | >0.9: 19.7% | >0.99: 14.5%
+  L1: decay min=0.0246 med=0.3057 max=1.0000 | >0.9: 23.0% | >0.99: 11.3%
+  L2: decay min=0.0174 med=0.4219 max=1.0000 | >0.9: 25.8% | >0.99: 12.9%
+  L3: decay min=0.0075 med=0.5897 max=1.0000 | >0.9: 27.3% | >0.99: 12.9%
+  L4: decay min=0.0065 med=0.6145 max=1.0000 | >0.9: 25.6% | >0.99: 16.4%
+  L5: decay min=0.0197 med=0.5493 max=1.0000 | >0.9: 25.2% | >0.99: 18.2%
+
+[NATIVE-glim35-both] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6364 | far_n=73 far=0.1116 | gap=0.5249
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.1870 (낮을수록 자신감)
+[DIST-PRED] front=2.0029 | mid=1.8687 | back=1.8554 | back-front=-0.1475 (음수 클수록 먼 문맥 활용)
+[SAVE-glim35-both] /content/drive/MyDrive/glim35_both_ep1.pt
+[RNG] glim35/both/generation: seed=2043
+
+============================================================
+[GEN-glim35-both] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=17.387 | a=3338264320.000 | b=1482626944.000
+[STATE] step=  1 | prev_x=13.923 | a=3338263552.000 | b=1482626816.000
+[STATE] step=  5 | prev_x=13.820 | a=3338355712.000 | b=1482699776.000
+[STATE] step= 10 | prev_x=16.374 | a=3338880512.000 | b=1483186560.000
+[STATE] step= 20 | prev_x=16.353 | a=3444382720.000 | b=1588001280.000
+[STATE] step= 50 | prev_x=14.629 | a=5327648256.000 | b=3468197888.000
+[STATE] step=100 | prev_x=16.853 | a=21572468736.000 | b=32492034048.000
+봄비가 내리는 저녁 햇살을 받아 맑고 투명한 하늘을 바라보았습니다.
+"하기야 내가 살아가는 데 필요한 것들이 많다니까."
+그러나 마음만은 그렇지가 않았습니다. 누군가 나를 위해 희생을 해 줄 수 있는 것이 아무것도 없었기 때문입니다.
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=14.214 | a=1076018.250 | b=1262090.500
+[STATE] step=  1 | prev_x=13.458 | a=1096810.250 | b=1266563.500
+[STATE] step=  5 | prev_x=13.971 | a=2478343.500 | b=2823598.750
+[STATE] step= 10 | prev_x=17.441 | a=4263015.000 | b=10867278.000
+[STATE] step= 20 | prev_x=13.949 | a=43798224.000 | b=77766672.000
+[STATE] step= 50 | prev_x=16.032 | a=1053796544.000 | b=408318144.000
+[STATE] step=100 | prev_x=16.692 | a=61569499136.000 | b=118250029056.000
+창문에 맺힌 물방울이 바람에 날려 아래층으로 내려왔다.
+가만히 듣고 있던 이현도 얼른 대답했다.
+"아니야. 내가 이제 다시 사람이 될 거야. 나랑 같이 있어."
+이현은 그런 경희의 마음을 사양하지 않고 입을 열었다.
+이현은 조용히 일어
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+오늘 아침에 일어나니 부스스 얼음조각을 들고 왔다. 그 자리에 있던 노인들이 놀라서 물었다.
+"부인, 아무것도 안 주시겠습니까?"
+조용한 미래는 오늘 밤 잠을 못 이룰 것 같았다. 아내는 이곳을 떠나기 전에 미래를 생각하고 있었다. 그
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+엄마가 전화를 걸어왔다.
+"엄마, 이제 다시는 이걸 못 해요."
+엄마가 이렇게 말하며 엄마의 어깨를 토닥였다.
+"엄마, 아빠가 어디 있는데요? 제가 왜 그러지요?"
+수화기를 들자 엄마는 화들짝 놀라며 대답했다.
+"엄마, 엄마는 바람이 불
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+한글은 세종대왕이 만든 것이 아니라 세종대왕이라고 이름을 지었다.
+임금은 세종을 제자로 택하고 싶었다. 세종대왕은 세종대왕이 없으면 불가능했다. 그러나 세종대왕의 왕은 어떻게 되었을까?
+세종대왕은 사회주의 백성들에게 나라와 사람들의 관계
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+인공지능이란 컴퓨터가 아니라 인간이 가지고 있는 자연적 지능과 직접적인 관계를 가진 것이다. 그러므로 컴퓨터는 인간의 지능을 높이는 데 반드시 필요한 장치이므로 컴퓨터를 사용하는데 필수적인 인공지능의 발달을 통해 지능에 접근하는 것을 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+사랑한다는 말을 하지 못해 안타까워한다. 아마도 그 사랑을 잊은 사람처럼 사랑하지 않을 것이다. 그렇다고 해서 다른 사람을 사랑하는 그 사람을 사랑하는 것은 아니다. 나는 그런 사랑을 하지 않기 때문에 나는 그 사람을 사랑하지 않는다. 그런
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+눈물이 멈추지 않았다.
+아버지의 슬픔은 점점 깊어만 갔고, 마침내는 슬픔이 밀려왔다.
+아버지가 눈물을 글썽이며, 사흘 동안 일하면서 슬픈 일들을 이야기했지만 그 아픈 슬픔이 어머니의 마음속을 울적하게 만들었다. 아버지를 생각하면 울고 
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 내 집과 서울로 이어져 있다. 서울에서는 오래전부터 내 머리가 좋지 않았다. 어머니가 좋아하시는 것은 서울에서 아버지가 보이지 않는 하천 바닥에 위치하여 있는 것과 같다. 나는 어머니에게 좋은 생각이 없으면 나도 
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+옛날 옛적에 한 소년이 살고 있었다. 그는 그 마을의 어떤 마을보다도 더 좋은 곳을 찾아 살았다. 그는 다른 집에서 살고 있고, 또 유기농 대나무 집에서 가장 아름다운 집을 지었다. 그는 지금처럼 자기가 가장 좋아하는 곡식을 가꾸었으며,
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+교육이 중요한 이유는 바로 이러한 교육 기제를 갖추고 있기 때문이다. 특히 인간의 본성이 아이들이 성장할 때 성장하는데는 이러한 방식이 매우 중요하다. 아이들은 자신의 기본 기호를 이용해야 하고, 성장하기 위해서는 어떤 행동을 할지 생
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+환경을 보호하기 위해서는 경제활동을 통해 환경보호 대상의 효율성을 높일 수 있는 능력이 있어야 한다.
+넷째, 환경오염을 최소화하고 공공 생산을 돕고자 하는 노력이다.
+정부정책, 환경교육, 개발정책, 정책의 방향을 모색하는 일이다. 정책 결
+
+[GEN-glim35-both] EP 1 완료!
+
+
+========================================================================================================================
+GLIM 35 — 데이터 확장 (v34 both 본체 고정, 50M→200M / stride 4→8)
+========================================================================================================================
+
+Track                  Params  TrainRaw    ValCE   ValPPL   GahGap  RareEnt    DistF    DistB     ΔB-F
+------------------------------------------------------------------------------------------------------------------------
+v34_both(50M)               0    2.0040   1.9940     7.35   0.4798   4.4470   2.0740   1.9440  -0.1300
+both               20,259,329    2.0064   1.9127     6.77   0.5249   4.1870   2.0029   1.8554  -0.1475
+
+해석 가이드:
+  [TrainRaw] smoothing 제외 train CE (Val CE와 공정 비교용)
+  [GahGap] close-far cosine. 높을수록 substrate 신호 살아있음
+  [RareEnt] 낮을수록 rare token 자신감
+  [DistF/DistB] 윈도우 앞/뒤 구간 per-token CE. ΔB-F 음수 클수록 먼 문맥 활용
+  [RareMode] train_freq<5
+
+판정 가이드 (v34 both 50M vs v35 200M — 데이터만 변수):
+  - ValPPL 하락 → 데이터 확장이 일반화 개선
+  - DistB/ΔB-F 개선(감소) → 먼 문맥 활용↑ = '가끔 튐'이 데이터 부족이었다는 증거
+  - DistB 개선 미미 → 튐은 데이터 아니라 decay 용량 문제로 좁혀짐 (다음: decay 프로필)
+  - 본체/시드/템플릿 동일, 데이터(50M→200M)·stride(4→8)만 차이
+
+[SAVE] All results → /content/drive/MyDrive/glim35_results.json

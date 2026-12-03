@@ -1,0 +1,830 @@
+{
+  "activation": {
+    "invalid_output_or_frame_values": 0,
+    "main_vs_baseline_argmax_change_rate": 0.2521400451660156,
+    "main_vs_baseline_state_change_rate": 0.8736865520477295,
+    "main_vs_control_argmax_change_rate": 0.3174095153808594,
+    "main_vs_control_state_change_rate": 0.8952348977327347,
+    "output_tokens": 262144,
+    "state_values": 134217728,
+    "windows": 1024
+  },
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "v7_core": "10b253bba7189cb8ea60f6d602e7666ae10be2100c1cdaaa130befd77ce8d39e"
+  },
+  "baseline_patch_parity": {
+    "logits_bit_exact": true,
+    "max_logit_abs_error": 0.0,
+    "max_state_abs_error": 0.0,
+    "states_bit_exact": true
+  },
+  "card_sha256": "e41ce87a1a33ba58e318759f4abefb65377ac7ac59f8708f8a7ab91e35e34fc6",
+  "code_sha256": "dd68a28b1c1e22d50f007a37c9bc855d5c71c612a956ed612c4f452e155050b1",
+  "code_version": "GLIM3_406P_GLIM2_ROW_ALPHA_XNOR_DIRECT_V1",
+  "configuration": {
+    "candidate_set": false,
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "device": "cuda",
+    "external_model_or_embedding": false,
+    "gain_q": "Q15",
+    "official_334_402_query_or_label_access": false,
+    "sequence_length": 256,
+    "validation_character_range": [
+      45000000,
+      50000000
+    ],
+    "windows": 1024
+  },
+  "direct_gates": {
+    "baseline_logits_and_states_bit_exact": true,
+    "bit_slice_modules_41": true,
+    "candidate_free_valid_glim58_100pct": true,
+    "main_vs_baseline_change_ge_20pct": true,
+    "main_vs_control_change_ge_20pct": true,
+    "module_mean_scale_error_le_one_q15": true,
+    "packed_xnor_all_modules_exact": true,
+    "positive_q15_gains": true,
+    "q15_gain_range_exact": true,
+    "wall_clock_le_600s": true
+  },
+  "elapsed_seconds": 73.44353369995952,
+  "gain_audit": {
+    "cycled_changed_row_rate": 0.9999320675248803,
+    "cycled_changed_rows": 29439,
+    "gain_q15_max": 164990,
+    "gain_q15_min": 8935,
+    "int32_range_errors": 0,
+    "module_details": [
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 407,
+        "gain_mean_error": 2.384185791015625e-07,
+        "gain_q15_max": 44378,
+        "gain_q15_min": 21227,
+        "name": "input_compiler.lift",
+        "shape": [
+          512,
+          58
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 441,
+        "gain_mean_error": 2.980232238769531e-07,
+        "gain_q15_max": 51016,
+        "gain_q15_min": 19773,
+        "name": "output_register.structural_compiler.lift",
+        "shape": [
+          512,
+          58
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 107,
+        "gain_mean_error": 6.556510925292969e-07,
+        "gain_q15_max": 81473,
+        "gain_q15_min": 16517,
+        "name": "output_register.structural_compiler.compose",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 0,
+        "gain_mean_error": 0.0,
+        "gain_q15_max": 32768,
+        "gain_q15_min": 32768,
+        "name": "output_register.structural_compiler.bias",
+        "shape": [
+          1,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 276,
+        "gain_mean_error": 3.5762786865234375e-07,
+        "gain_q15_max": 164990,
+        "gain_q15_min": 12691,
+        "name": "context_layers.0.write_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 426,
+        "gain_mean_error": 8.344650268554688e-07,
+        "gain_q15_max": 153849,
+        "gain_q15_min": 10889,
+        "name": "context_layers.0.value_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 60,
+        "gain_mean_error": 1.1920928955078125e-07,
+        "gain_q15_max": 70667,
+        "gain_q15_min": 21417,
+        "name": "context_layers.0.read_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 406,
+        "gain_mean_error": 1.1920928955078125e-07,
+        "gain_q15_max": 47773,
+        "gain_q15_min": 23964,
+        "name": "context_layers.0.delta_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 367,
+        "gain_mean_error": 1.4901161193847656e-08,
+        "gain_q15_max": 121351,
+        "gain_q15_min": 17886,
+        "name": "context_layers.0.compose_up",
+        "shape": [
+          2048,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 173,
+        "gain_mean_error": 2.980232238769531e-07,
+        "gain_q15_max": 44992,
+        "gain_q15_min": 24080,
+        "name": "context_layers.0.compose_down",
+        "shape": [
+          512,
+          2048
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 409,
+        "gain_mean_error": 3.5762786865234375e-07,
+        "gain_q15_max": 78802,
+        "gain_q15_min": 16160,
+        "name": "context_layers.1.write_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 142,
+        "gain_mean_error": 2.980232238769531e-07,
+        "gain_q15_max": 116878,
+        "gain_q15_min": 12043,
+        "name": "context_layers.1.value_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 162,
+        "gain_mean_error": 2.384185791015625e-07,
+        "gain_q15_max": 47122,
+        "gain_q15_min": 22291,
+        "name": "context_layers.1.read_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 13,
+        "gain_mean_error": 0.0,
+        "gain_q15_max": 42441,
+        "gain_q15_min": 23892,
+        "name": "context_layers.1.delta_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 1637,
+        "gain_mean_error": 4.3213367462158203e-07,
+        "gain_q15_max": 48057,
+        "gain_q15_min": 20263,
+        "name": "context_layers.1.compose_up",
+        "shape": [
+          2048,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 383,
+        "gain_mean_error": 2.980232238769531e-07,
+        "gain_q15_max": 43456,
+        "gain_q15_min": 25155,
+        "name": "context_layers.1.compose_down",
+        "shape": [
+          512,
+          2048
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 397,
+        "gain_mean_error": 5.364418029785156e-07,
+        "gain_q15_max": 80555,
+        "gain_q15_min": 12567,
+        "name": "context_layers.2.write_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 437,
+        "gain_mean_error": 0.0,
+        "gain_q15_max": 97956,
+        "gain_q15_min": 14143,
+        "name": "context_layers.2.value_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 493,
+        "gain_mean_error": 0.0,
+        "gain_q15_max": 43920,
+        "gain_q15_min": 23406,
+        "name": "context_layers.2.read_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 334,
+        "gain_mean_error": 5.960464477539063e-08,
+        "gain_q15_max": 43188,
+        "gain_q15_min": 23588,
+        "name": "context_layers.2.delta_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 345,
+        "gain_mean_error": 1.341104507446289e-07,
+        "gain_q15_max": 48664,
+        "gain_q15_min": 21181,
+        "name": "context_layers.2.compose_up",
+        "shape": [
+          2048,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 350,
+        "gain_mean_error": 2.980232238769531e-07,
+        "gain_q15_max": 41768,
+        "gain_q15_min": 25715,
+        "name": "context_layers.2.compose_down",
+        "shape": [
+          512,
+          2048
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 20,
+        "gain_mean_error": 1.1920928955078125e-07,
+        "gain_q15_max": 71900,
+        "gain_q15_min": 10446,
+        "name": "context_layers.3.write_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 143,
+        "gain_mean_error": 4.76837158203125e-07,
+        "gain_q15_max": 83085,
+        "gain_q15_min": 10749,
+        "name": "context_layers.3.value_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 303,
+        "gain_mean_error": 0.0,
+        "gain_q15_max": 44177,
+        "gain_q15_min": 22682,
+        "name": "context_layers.3.read_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 217,
+        "gain_mean_error": 2.384185791015625e-07,
+        "gain_q15_max": 44095,
+        "gain_q15_min": 24522,
+        "name": "context_layers.3.delta_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 1447,
+        "gain_mean_error": 2.9802322387695312e-08,
+        "gain_q15_max": 48851,
+        "gain_q15_min": 21667,
+        "name": "context_layers.3.compose_up",
+        "shape": [
+          2048,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 505,
+        "gain_mean_error": 5.960464477539063e-08,
+        "gain_q15_max": 42725,
+        "gain_q15_min": 25388,
+        "name": "context_layers.3.compose_down",
+        "shape": [
+          512,
+          2048
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 152,
+        "gain_mean_error": 5.960464477539063e-08,
+        "gain_q15_max": 83475,
+        "gain_q15_min": 13666,
+        "name": "context_layers.4.write_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 355,
+        "gain_mean_error": 3.5762786865234375e-07,
+        "gain_q15_max": 87868,
+        "gain_q15_min": 8935,
+        "name": "context_layers.4.value_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 327,
+        "gain_mean_error": 5.960464477539063e-08,
+        "gain_q15_max": 43821,
+        "gain_q15_min": 24399,
+        "name": "context_layers.4.read_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 369,
+        "gain_mean_error": 1.7881393432617188e-07,
+        "gain_q15_max": 47167,
+        "gain_q15_min": 21760,
+        "name": "context_layers.4.delta_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 1274,
+        "gain_mean_error": 1.4901161193847656e-08,
+        "gain_q15_max": 49306,
+        "gain_q15_min": 21131,
+        "name": "context_layers.4.compose_up",
+        "shape": [
+          2048,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 385,
+        "gain_mean_error": 5.960464477539063e-08,
+        "gain_q15_max": 42838,
+        "gain_q15_min": 23024,
+        "name": "context_layers.4.compose_down",
+        "shape": [
+          512,
+          2048
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 365,
+        "gain_mean_error": 4.76837158203125e-07,
+        "gain_q15_max": 84093,
+        "gain_q15_min": 14733,
+        "name": "context_layers.5.write_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 359,
+        "gain_mean_error": 0.0,
+        "gain_q15_max": 116607,
+        "gain_q15_min": 12356,
+        "name": "context_layers.5.value_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 313,
+        "gain_mean_error": 2.384185791015625e-07,
+        "gain_q15_max": 46229,
+        "gain_q15_min": 24263,
+        "name": "context_layers.5.read_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 149,
+        "gain_mean_error": 1.1920928955078125e-07,
+        "gain_q15_max": 45049,
+        "gain_q15_min": 23929,
+        "name": "context_layers.5.delta_projection",
+        "shape": [
+          512,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 1223,
+        "gain_mean_error": 7.450580596923828e-08,
+        "gain_q15_max": 66151,
+        "gain_q15_min": 15111,
+        "name": "context_layers.5.compose_up",
+        "shape": [
+          2048,
+          512
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 129,
+        "gain_mean_error": 4.76837158203125e-07,
+        "gain_q15_max": 47570,
+        "gain_q15_min": 22555,
+        "name": "context_layers.5.compose_down",
+        "shape": [
+          512,
+          2048
+        ]
+      },
+      {
+        "cycle_multiset_exact": true,
+        "cycle_shift": 119,
+        "gain_mean_error": 2.384185791015625e-07,
+        "gain_q15_max": 53992,
+        "gain_q15_min": 20678,
+        "name": "context_layers.5.role_projection",
+        "shape": [
+          256,
+          512
+        ]
+      }
+    ],
+    "module_mean_errors_gt_one_q15": 0,
+    "modules": 41,
+    "nonpositive_gains": 0,
+    "rows": 29441
+  },
+  "metrics": {
+    "accuracy": {
+      "baseline": 0.467529296875,
+      "main": 0.44489288330078125,
+      "row_cycle": 0.43953704833984375
+    },
+    "baseline_minus_main_bpc": -0.26908344956982866,
+    "bpc": {
+      "baseline": 3.5814154527840687,
+      "main": 3.8504989023538974,
+      "row_cycle": 3.8654154773061213
+    },
+    "control_minus_main_bpc": 0.014916574952223982,
+    "main_minus_baseline_accuracy_pp": -2.263641357421875,
+    "paired_bootstrap95_bpc_gain": {
+      "baseline_minus_main": [
+        -0.273711116373402,
+        -0.26451811288149496
+      ],
+      "control_minus_main": [
+        0.010072229339816637,
+        0.019734171585650623
+      ]
+    },
+    "tokens": 262144,
+    "windows": 1024
+  },
+  "official_score_change": {
+    "inference": 0,
+    "learning": 0,
+    "output": 0
+  },
+  "packed_contract": {
+    "details": [
+      {
+        "mismatches": 0,
+        "name": "input_compiler.lift",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "output_register.structural_compiler.lift",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "output_register.structural_compiler.compose",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "output_register.structural_compiler.bias",
+        "outputs": 1
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.0.write_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.0.value_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.0.read_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.0.delta_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.0.compose_up",
+        "outputs": 2048
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.0.compose_down",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.1.write_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.1.value_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.1.read_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.1.delta_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.1.compose_up",
+        "outputs": 2048
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.1.compose_down",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.2.write_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.2.value_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.2.read_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.2.delta_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.2.compose_up",
+        "outputs": 2048
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.2.compose_down",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.3.write_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.3.value_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.3.read_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.3.delta_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.3.compose_up",
+        "outputs": 2048
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.3.compose_down",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.4.write_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.4.value_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.4.read_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.4.delta_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.4.compose_up",
+        "outputs": 2048
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.4.compose_down",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.write_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.value_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.read_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.delta_projection",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.compose_up",
+        "outputs": 2048
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.compose_down",
+        "outputs": 512
+      },
+      {
+        "mismatches": 0,
+        "name": "context_layers.5.role_projection",
+        "outputs": 256
+      }
+    ],
+    "input_tail_padding_errors": 0,
+    "modules_captured": 41,
+    "output_values": 29441,
+    "packed_float_mismatches": 0
+  },
+  "performance_gates": {
+    "accuracy_not_down_more_than_0_1pp": false,
+    "baseline_gain_bootstrap_low_gt_zero": false,
+    "control_gain_bootstrap_low_gt_zero": true,
+    "finite_metrics": true,
+    "main_beats_baseline_bpc_by_0_01": false,
+    "main_beats_control_bpc_by_0_01": true,
+    "wall_clock_le_600s": true
+  },
+  "performance_opened": true,
+  "selftest": {
+    "gain_one": 32768,
+    "int6_packed_identity_64_levels": true,
+    "passed": true,
+    "ties_to_even_signed": true
+  },
+  "target_vault_opened": true,
+  "validation_audit": {
+    "character_end": 50000000,
+    "character_start": 45000000,
+    "characters": 5000000,
+    "starts_sha256": "ddde612f56f8d4b2f881f56d5542c54bd65c192a9f5d6beb85a7d2dea6d84bbb",
+    "unknown": 0,
+    "window_seed": 101243,
+    "windows": 1024
+  },
+  "verdict": "GLIM3_406P_PERFORMANCE_FAIL_CLOSE_FAMILY"
+}

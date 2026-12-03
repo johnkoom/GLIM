@@ -1,0 +1,86 @@
+{
+  "experiment_name": "GLIM123_XLSTM_DEPTH24_50M",
+  "code_version": "123_H512_XL24_H8_FF4_LS0_MICRO8X3_V1",
+  "question": "같은 50M T256 약 100M급에서 H512x24가 H768x12를 이기는가.",
+  "config": {
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq_len": 256,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 512,
+    "blocks": 24,
+    "heads": 8,
+    "ff_factor": 4,
+    "label_smooth": 0.0,
+    "dropout": 0.1,
+    "lr": 0.0008,
+    "seed": 1061,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_119_corpus_cache_50m.npz",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "not": "heads16, T512, 2G, QOR, AREM"
+  },
+  "baseline": {
+    "name": "GLIM122_XL768X12",
+    "bpc": 3.056332968529282,
+    "params": 101844185
+  },
+  "track": {
+    "track": "XL512X24",
+    "desc": "bits58 + xLSTM H512x24 mLSTM, microbatch8x3",
+    "params": 90789529,
+    "xlstm": {
+      "pkg": "2.0.5",
+      "blocks": 24,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.153879717673064
+    },
+    "metrics": {
+      "ce": 2.119942471385002,
+      "bpc": 3.058430490437036,
+      "ppl": 8.330658222672527,
+      "ce_front": 2.213628522087546,
+      "ce_mid": 2.0906024540171906,
+      "ce_back": 2.056344658829445
+    },
+    "tail": {
+      "rare_ce": 12.265778375789523,
+      "rare_bpc": 17.69577763539463,
+      "rare_entropy": 4.0569279685616495,
+      "rare_tokens": 80,
+      "head_ce": 2.113746144504531,
+      "head_tokens": 130992
+    },
+    "steps": 8138,
+    "seconds": 6333.311802387238,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "rollback_snapshot": false,
+    "label_smooth": 0.0,
+    "dropout": 0.1,
+    "hidden": 512,
+    "blocks": 24,
+    "heads": 8,
+    "ff_factor": 4
+  },
+  "seconds": 6335.135929107666,
+  "verdict": {
+    "pass": false,
+    "bpc": 3.058430490437036,
+    "gain": -0.0020975219077539187,
+    "gate": 0.0,
+    "rule": "H512x24 BPC < H768x12 BPC 3.0563329685",
+    "next_if_pass": "123 깊이 승자. 2G는 사람 승인 뒤.",
+    "next_if_fail": "122 폭 승자 유지. 2G는 사람 승인 뒤."
+  },
+  "claim_boundary": "50M T256 equal-class runoff. Not 2G, not slope, not 1.5."
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "experiment": "GLIM3_617_CONTEXTUAL_OPERATOR_METRIC_SCOUT_V1",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "chars": 300000,
+    "vocab": 192,
+    "dim": 128,
+    "rounds": 6,
+    "seq_len": 24,
+    "burn_in": 4,
+    "batch_size": 8,
+    "negative_samples": 32,
+    "half_lives": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "tbptt": 4,
+    "round_grad_scale": 0.5,
+    "steps": 10,
+    "lr": 0.002,
+    "device": "cuda",
+    "coverage_train": 0.900866687297821,
+    "coverage_eval": 0.835266649723053,
+    "shuffle": {
+      "hangul_rows": 187,
+      "moved_hangul_rows": 187,
+      "moved_rate": 1.0,
+      "unique_true": 192,
+      "unique_shuffled": 192
+    },
+    "parameters_per_arm": 36609,
+    "binary_contract": {
+      "token_input": "fixed 58-bit address, no embedding table",
+      "context": "bipolar Feistel plus log2-spaced binary overwrite lanes",
+      "candidate_output": "address-assembled intervention plus XNOR score",
+      "train_scaffold": "STE, CE, AdamW"
+    },
+    "verdict_contract": {
+      "KILL": "true GLIM does not beat shuffled or commuting control",
+      "PARK_PENDING_101": "true GLIM beats both controls; absolute 101 gate remains",
+      "PROMOTE": "reserved for a paired GLIM3-101 absolute BPC win"
+    }
+  },
+  "initial": {
+    "true_bpc": 7.856668304892411,
+    "shuffled_bpc": 7.936762001260428,
+    "commuting_bpc": 7.873559752929553,
+    "gain_vs_shuffled": 0.08009369636801722,
+    "gain_vs_commuting": 0.01689144803714182
+  },
+  "history": [
+    {
+      "step": 5,
+      "train_true_bpc": 5.355086401600187,
+      "train_shuffled_bpc": 5.333143479141903,
+      "train_commuting_bpc": 5.3738149683138445,
+      "grad_norm_true": 1.3087002038955688,
+      "grad_norm_shuffled": 1.2840005159378052,
+      "grad_norm_commuting": 0.8444811105728149,
+      "heldout_true_bpc": 7.967770473210993,
+      "heldout_shuffled_bpc": 7.853080058864809,
+      "heldout_commuting_bpc": 7.928174563537547,
+      "gain_vs_shuffled": -0.11469041434618354,
+      "gain_vs_commuting": -0.03959590967344617,
+      "excess_vs_shuffled": -0.19478411071420076,
+      "excess_vs_commuting": -0.05648735771058799,
+      "elapsed_sec": 4.43567156791687
+    },
+    {
+      "step": 10,
+      "train_true_bpc": 5.437201926011746,
+      "train_shuffled_bpc": 5.382026107996639,
+      "train_commuting_bpc": 5.310784014703229,
+      "grad_norm_true": 1.5390976667404175,
+      "grad_norm_shuffled": 1.5002760887145996,
+      "grad_norm_commuting": 0.7687303423881531,
+      "heldout_true_bpc": 7.914699378877144,
+      "heldout_shuffled_bpc": 7.8967430142658595,
+      "heldout_commuting_bpc": 7.94474749970529,
+      "gain_vs_shuffled": -0.017956364611284137,
+      "gain_vs_commuting": 0.030048120828146452,
+      "excess_vs_shuffled": -0.09805006097930136,
+      "excess_vs_commuting": 0.013156672791004631,
+      "elapsed_sec": 9.164988040924072
+    }
+  ],
+  "final": {
+    "true_bpc": 7.914699378877144,
+    "shuffled_bpc": 7.8967430142658595,
+    "commuting_bpc": 7.94474749970529,
+    "gain_vs_shuffled": -0.017956364611284137,
+    "gain_vs_commuting": 0.030048120828146452,
+    "excess_vs_shuffled": -0.09805006097930136,
+    "excess_vs_commuting": 0.013156672791004631,
+    "verdict": "KILL"
+  },
+  "generations": [
+    {
+      "prompt": "오늘 연구실에서 우리는",
+      "true": "방한국반필등화로어변사와문반없급재가자미원매그라투양있특심일있나위임여성되특더.영판연품거문하츠대직익를스적문저당과니예많어는른을행어치나매은예연받험리동행투는높형 계생?높장재증문기관국종중지산장영",
+      "shuffled": "를각츠률라해적현펀결수를록지고이일고록것따권모스구많더운사명과률리당를바고데나데각달비역점만통라등전선바스선시히은회배하 작아유설운것용와동식 고불선.상수려체이특화확되거증행간으연익계,환도일거?반",
+      "commuting": "치과때서소변변면지한용경심유치익며상우도는미설조로이권원과되츠정임집따각률연?가않각연때소변적적일에반와리변않업도에등명리효주다구펀때조정회가각는구선할조게인그스의개물제식원인요허이등상히츠정목관로변"
+    },
+    {
+      "prompt": "인공지능이 긴 문맥을 기억하려면",
+      "true": "영격환표해본로인장모따안들요장도나 생자소신입.문성마활불당요\n정세계직위스허수운발하체가원는회예한산포를결여국주매선공\n않을관품세급률증전중개요데게입더드적배때급직갖변심인없보래바문하우른투을연들스",
+      "shuffled": "실정종들보보생화래단공그반환일부심종은나정.배람요인국?내서계국사아체환다회따진등운입불험없내차장효회모지공?동리공다과예소어기은형문자진영라주률차우배있된요생들우권발더게들관효만면않없관점집을적재사",
+      "commuting": "양률실특내국시권술일고자 술발효계수않과츠요를와원변문분화의는?는목관주로국.위현전금되예방집배채지?자하문본는회능제이역바데스로.효스을심종각동장  저문도도며모모체산어에문일스전분높용?포현비집래"
+    }
+  ]
+}

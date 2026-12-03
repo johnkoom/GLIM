@@ -1,0 +1,124 @@
+{
+  "experiment_name": "GLIM143_MUON_ASPECT",
+  "code_version": "143_BITS58_XL12_MUON_ASPECT_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "change": "official Muon aspect ratio for hidden matrices; input step preserved"
+  },
+  "optimizer": {
+    "name": "GLIM136 hybrid Muon with corrected hidden aspect scaling",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "square_scale": 5.542562584220407,
+    "aspect_rule": "square_base*sqrt(max(1, rows/cols)); 768x58 preserved",
+    "source": "https://github.com/KellerJordan/Muon/blob/master/muon.py",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "aspect_lr_mapping": {
+      "input_768x58": {
+        "shape": [
+          768,
+          58
+        ],
+        "old": 5.542562584220407,
+        "new": 5.542562584220407,
+        "new_old": 1.0
+      },
+      "square_768x768": {
+        "shape": [
+          768,
+          768
+        ],
+        "old": 5.542562584220407,
+        "new": 5.542562584220407,
+        "new_old": 1.0
+      },
+      "ff_up_3072x768": {
+        "shape": [
+          3072,
+          768
+        ],
+        "old": 11.085125168440815,
+        "new": 11.085125168440815,
+        "new_old": 1.0
+      },
+      "ff_down_768x3072": {
+        "shape": [
+          768,
+          3072
+        ],
+        "old": 11.085125168440815,
+        "new": 5.542562584220407,
+        "new_old": 0.5
+      }
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.6152853965759277
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.5717365741729736
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.677767276763916
+      }
+    },
+    "actual_state_routing": "pass"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322,
+    "full_bpc": 2.9011052867212395
+  },
+  "claim_boundary": "50M Muon aspect-rule scout vs sealed 136; not TF slope, not 2G, not 1.5.",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.8271870613098145,
+      "bpc": 11.29224395746193,
+      "ppl": 2507.8649718039856,
+      "ce_front": 7.819952033547795,
+      "ce_mid": 7.813944738051471,
+      "ce_back": 7.847425593886265
+    },
+    "steps": 3
+  }
+}

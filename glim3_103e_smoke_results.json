@@ -1,0 +1,974 @@
+{
+  "code_version": "GLIM3_103E_INTERNAL_EVENT_ALIGNMENT_LOCAL",
+  "objective": "Internalize the audited GLIM event code in the final 101 role-assembly layer, then remove the teacher and improve actual language semantics.",
+  "experiment_card": {
+    "question": "Does aligned event-code training reorganize the existing GLIM body better than a bit-statistics-matched scrambled target?",
+    "invariant": "101 source, first five layers, final layer except role_projection, GLIM output register, data schedule, and evaluation windows",
+    "branch": "Sentence-close 256-bit alignment on the final active role word",
+    "control": "Same batches, CE, alignment weight, parameters, and per-batch target bit density with event targets rolled across the batch",
+    "claim_boundary": "A pass would show useful internal structural transfer, not general reasoning, BP-free learning, or packed XNOR execution."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "teacher_pattern": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103c_shared_binary_relation_pattern.pt",
+    "teacher_pattern_sha256": "51a7be301976bb4ba375e3dc6b506a631cbd8b24ea47444100f9b4516db1787b",
+    "teacher_audit": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103d_event_state_audit_results.json",
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1035101,
+    "training_region": [
+      100000000,
+      108000000
+    ],
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "steps": 10,
+    "batch_size": 4,
+    "sequence_length": 128,
+    "learning_rate": 0.0003,
+    "alignment_weight": 0.0625,
+    "train_events": 256,
+    "validation_events": 64,
+    "trainable_parameters": 131328,
+    "teacher_present_at_inference": false,
+    "additional_inference_state_bits": 0,
+    "additional_inference_logit_read": 0,
+    "packed_xnor_executed": 0
+  },
+  "verification": {
+    "trainable_parameters": 131328,
+    "ce": 5.483861446380615,
+    "alignment_loss": 1.0369353294372559,
+    "role_gradient": 0.02498266112628019,
+    "frozen_parameter_gradients": 0
+  },
+  "natural_extraction": {
+    "available": {
+      "S": 3795,
+      "O": 3410
+    },
+    "rejected": {
+      "no_pair": 74344,
+      "bad_entity": 930,
+      "distance": 5210,
+      "duplicate": 0
+    }
+  },
+  "training": {
+    "scrambled": {
+      "arm": "scrambled",
+      "steps": 10,
+      "trainable_parameters": 131328,
+      "alignment_weight": 0.0625,
+      "peak_gradient": 0.0015405974118039012,
+      "elapsed_seconds": 0.9942628999706358,
+      "optimizer_bytes": 1050632,
+      "frozen_digest_before": "850e4c2d552a0dbbfaeedf5064bc47b73386f086549bd2401606a30aa4afe912",
+      "frozen_digest_after": "850e4c2d552a0dbbfaeedf5064bc47b73386f086549bd2401606a30aa4afe912",
+      "role_digest_before": "8025c3071dd929a7f157e116214977fe268a6e857bf656e4a6dc6b9965dadb8e",
+      "role_digest_after": "33d672a449907fb018919c0982f37f549809e59f02905157e7bae2889c6250e5",
+      "history": [
+        {
+          "step": 1,
+          "loss": 2.278463125228882,
+          "ce": 2.2138333320617676,
+          "alignment_loss": 1.0340776443481445,
+          "target_bit_recovery": 0.5087890625,
+          "gradient": 0.0014555974630638957
+        },
+        {
+          "step": 10,
+          "loss": 2.3639633655548096,
+          "ce": 2.2983858585357666,
+          "alignment_loss": 1.049238920211792,
+          "target_bit_recovery": 0.501953125,
+          "gradient": 0.001397866290062666
+        }
+      ]
+    },
+    "aligned": {
+      "arm": "aligned",
+      "steps": 10,
+      "trainable_parameters": 131328,
+      "alignment_weight": 0.0625,
+      "peak_gradient": 0.0015402579447254539,
+      "elapsed_seconds": 0.764187499997206,
+      "optimizer_bytes": 1050632,
+      "frozen_digest_before": "850e4c2d552a0dbbfaeedf5064bc47b73386f086549bd2401606a30aa4afe912",
+      "frozen_digest_after": "850e4c2d552a0dbbfaeedf5064bc47b73386f086549bd2401606a30aa4afe912",
+      "role_digest_before": "8025c3071dd929a7f157e116214977fe268a6e857bf656e4a6dc6b9965dadb8e",
+      "role_digest_after": "854337f612b04d0c970d55c78b3c4a17209b4c3b93ff6e45c3a739690bab4129",
+      "history": [
+        {
+          "step": 1,
+          "loss": 2.277974843978882,
+          "ce": 2.2138333320617676,
+          "alignment_loss": 1.0262651443481445,
+          "target_bit_recovery": 0.5126953125,
+          "gradient": 0.001455626916140318
+        },
+        {
+          "step": 10,
+          "loss": 2.3636672496795654,
+          "ce": 2.298435926437378,
+          "alignment_loss": 1.043702483177185,
+          "target_bit_recovery": 0.505859375,
+          "gradient": 0.0013971581356599927
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "source": {
+      "name": "source",
+      "bpc": {
+        "ce": 2.424400568008423,
+        "bpc": 3.497670676594138,
+        "tokens": 2048
+      },
+      "event_recovery": {
+        "bit_accuracy": 0.499755859375,
+        "bits": 16384
+      },
+      "natural_binding": {
+        "accuracy": 0.54296875,
+        "mean_margin": 0.3279971352312714,
+        "by_role": {
+          "S": {
+            "accuracy": 0.5859375,
+            "mean_margin": 0.45592489559203386,
+            "cases": 128
+          },
+          "O": {
+            "accuracy": 0.5,
+            "mean_margin": 0.2000693748705089,
+            "cases": 128
+          }
+        },
+        "cases": 256
+      },
+      "role_probe": {
+        "accuracy": 0.5,
+        "mean_margin": -0.007719302177429199,
+        "pair_flip_rate": 0.0,
+        "cases": [
+          {
+            "label": "help-a-S",
+            "role": "S",
+            "pair_key": "help-S",
+            "prompt": "철수가 영희를 도왔다. 도운 사람은 ",
+            "correct": "철수",
+            "wrong": "영희",
+            "margin": 0.392885684967041
+          },
+          {
+            "label": "help-b-S",
+            "role": "S",
+            "pair_key": "help-S",
+            "prompt": "영희가 철수를 도왔다. 도운 사람은 ",
+            "correct": "영희",
+            "wrong": "철수",
+            "margin": -0.6564197540283203
+          },
+          {
+            "label": "help-a-O",
+            "role": "O",
+            "pair_key": "help-O",
+            "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+            "correct": "영희",
+            "wrong": "철수",
+            "margin": -0.27498292922973633
+          },
+          {
+            "label": "help-b-O",
+            "role": "O",
+            "pair_key": "help-O",
+            "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+            "correct": "철수",
+            "wrong": "영희",
+            "margin": 0.12195396423339844
+          },
+          {
+            "label": "call-a-S",
+            "role": "S",
+            "pair_key": "call-S",
+            "prompt": "민수가 지수를 불렀다. 부른 사람은 ",
+            "correct": "민수",
+            "wrong": "지수",
+            "margin": 0.17752361297607422
+          },
+          {
+            "label": "call-b-S",
+            "role": "S",
+            "pair_key": "call-S",
+            "prompt": "지수가 민수를 불렀다. 부른 사람은 ",
+            "correct": "지수",
+            "wrong": "민수",
+            "margin": -0.2378406524658203
+          },
+          {
+            "label": "call-a-O",
+            "role": "O",
+            "pair_key": "call-O",
+            "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+            "correct": "지수",
+            "wrong": "민수",
+            "margin": -0.17879152297973633
+          },
+          {
+            "label": "call-b-O",
+            "role": "O",
+            "pair_key": "call-O",
+            "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+            "correct": "민수",
+            "wrong": "지수",
+            "margin": 0.2434382438659668
+          },
+          {
+            "label": "praise-a-S",
+            "role": "S",
+            "pair_key": "praise-S",
+            "prompt": "준호가 수진을 칭찬했다. 칭찬한 사람은 ",
+            "correct": "준호",
+            "wrong": "수진",
+            "margin": -0.3207073211669922
+          },
+          {
+            "label": "praise-b-S",
+            "role": "S",
+            "pair_key": "praise-S",
+            "prompt": "수진이 준호를 칭찬했다. 칭찬한 사람은 ",
+            "correct": "수진",
+            "wrong": "준호",
+            "margin": 0.36000967025756836
+          },
+          {
+            "label": "praise-a-O",
+            "role": "O",
+            "pair_key": "praise-O",
+            "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+            "correct": "수진",
+            "wrong": "준호",
+            "margin": 0.18471336364746094
+          },
+          {
+            "label": "praise-b-O",
+            "role": "O",
+            "pair_key": "praise-O",
+            "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+            "correct": "준호",
+            "wrong": "수진",
+            "margin": -0.35152626037597656
+          },
+          {
+            "label": "find-a-S",
+            "role": "S",
+            "pair_key": "find-S",
+            "prompt": "현우가 유진을 찾았다. 찾은 사람은 ",
+            "correct": "현우",
+            "wrong": "유진",
+            "margin": 0.7393321990966797
+          },
+          {
+            "label": "find-b-S",
+            "role": "S",
+            "pair_key": "find-S",
+            "prompt": "유진이 현우를 찾았다. 찾은 사람은 ",
+            "correct": "유진",
+            "wrong": "현우",
+            "margin": -0.49283313751220703
+          },
+          {
+            "label": "find-a-O",
+            "role": "O",
+            "pair_key": "find-O",
+            "prompt": "현우가 유진을 찾았다. 찾아낸 대상은 ",
+            "correct": "유진",
+            "wrong": "현우",
+            "margin": -0.6190891265869141
+          },
+          {
+            "label": "find-b-O",
+            "role": "O",
+            "pair_key": "find-O",
+            "prompt": "유진이 현우를 찾았다. 찾아낸 대상은 ",
+            "correct": "현우",
+            "wrong": "유진",
+            "margin": 0.39108896255493164
+          },
+          {
+            "label": "wait-a-S",
+            "role": "S",
+            "pair_key": "wait-S",
+            "prompt": "태수가 미나를 기다렸다. 기다린 사람은 ",
+            "correct": "태수",
+            "wrong": "미나",
+            "margin": -1.7778549194335938
+          },
+          {
+            "label": "wait-b-S",
+            "role": "S",
+            "pair_key": "wait-S",
+            "prompt": "미나가 태수를 기다렸다. 기다린 사람은 ",
+            "correct": "미나",
+            "wrong": "태수",
+            "margin": 2.0730676651000977
+          },
+          {
+            "label": "wait-a-O",
+            "role": "O",
+            "pair_key": "wait-O",
+            "prompt": "태수가 미나를 기다렸다. 기다린 상대는 ",
+            "correct": "미나",
+            "wrong": "태수",
+            "margin": 1.8474860191345215
+          },
+          {
+            "label": "wait-b-O",
+            "role": "O",
+            "pair_key": "wait-O",
+            "prompt": "미나가 태수를 기다렸다. 기다린 상대는 ",
+            "correct": "태수",
+            "wrong": "미나",
+            "margin": -1.7758398056030273
+          }
+        ]
+      },
+      "generation": {
+        "repeat4": 0.28400000000000003,
+        "runs": [
+          {
+            "prompt": "사랑이란",
+            "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람에게 있어서 그 사람의 이야기를 듣는 것은 아니다. 그러나 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에게 있",
+            "elapsed_seconds": 4.999781599966809,
+            "characters_per_second": 25.60111825701541,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.32799999999999996,
+            "seed": 1035201
+          },
+          {
+            "prompt": "인공지능 컴퓨터는",
+            "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에",
+            "elapsed_seconds": 5.0710593000403605,
+            "characters_per_second": 25.241274539814835,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.20799999999999996,
+            "seed": 1035202
+          },
+          {
+            "prompt": "소년이 문을 열자",
+            "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 그 사람 모두 그 사이에 그 사람이 있을 수 있을 거야. 그래서 그 사람이 그 사람 때문에 그 사람이 그렇게 하면 그 사람이 그 사람에게 있어서 그 사람에게 그 사람을 만나",
+            "elapsed_seconds": 5.025879199965857,
+            "characters_per_second": 25.46818077141002,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.30400000000000005,
+            "seed": 1035203
+          },
+          {
+            "prompt": "부엌에서 어머니가",
+            "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 생각에 대해 알아차리는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람은 그 사람에게 있어서 자신의 가치를 가지고 있는 것이다. 그러나 그것은 ",
+            "elapsed_seconds": 5.0630469000316225,
+            "characters_per_second": 25.28121949634726,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.22399999999999998,
+            "seed": 1035204
+          },
+          {
+            "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+            "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다. 그녀는 그녀에게 그를 쓰는 것이 아니었다. 그녀는 그녀",
+            "elapsed_seconds": 5.651706600037869,
+            "characters_per_second": 22.648026349977606,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.22399999999999998,
+            "seed": 1035205
+          },
+          {
+            "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+            "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 없었다. 그녀는 그녀에게 말을 하지 않았다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을",
+            "elapsed_seconds": 5.752979399985634,
+            "characters_per_second": 22.249340924168724,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.41600000000000004,
+            "seed": 1035206
+          }
+        ]
+      }
+    },
+    "scrambled": {
+      "name": "scrambled",
+      "bpc": {
+        "ce": 2.4195778369903564,
+        "bpc": 3.490712946470832,
+        "tokens": 2048
+      },
+      "event_recovery": {
+        "bit_accuracy": 0.50299072265625,
+        "bits": 16384
+      },
+      "natural_binding": {
+        "accuracy": 0.5390625,
+        "mean_margin": 0.3267931258305907,
+        "by_role": {
+          "S": {
+            "accuracy": 0.578125,
+            "mean_margin": 0.4577377922832966,
+            "cases": 128
+          },
+          "O": {
+            "accuracy": 0.5,
+            "mean_margin": 0.19584845937788486,
+            "cases": 128
+          }
+        },
+        "cases": 256
+      },
+      "role_probe": {
+        "accuracy": 0.5,
+        "mean_margin": -0.005332541465759277,
+        "pair_flip_rate": 0.0,
+        "cases": [
+          {
+            "label": "help-a-S",
+            "role": "S",
+            "pair_key": "help-S",
+            "prompt": "철수가 영희를 도왔다. 도운 사람은 ",
+            "correct": "철수",
+            "wrong": "영희",
+            "margin": 0.40337038040161133
+          },
+          {
+            "label": "help-b-S",
+            "role": "S",
+            "pair_key": "help-S",
+            "prompt": "영희가 철수를 도왔다. 도운 사람은 ",
+            "correct": "영희",
+            "wrong": "철수",
+            "margin": -0.6325626373291016
+          },
+          {
+            "label": "help-a-O",
+            "role": "O",
+            "pair_key": "help-O",
+            "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+            "correct": "영희",
+            "wrong": "철수",
+            "margin": -0.2868814468383789
+          },
+          {
+            "label": "help-b-O",
+            "role": "O",
+            "pair_key": "help-O",
+            "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+            "correct": "철수",
+            "wrong": "영희",
+            "margin": 0.0870828628540039
+          },
+          {
+            "label": "call-a-S",
+            "role": "S",
+            "pair_key": "call-S",
+            "prompt": "민수가 지수를 불렀다. 부른 사람은 ",
+            "correct": "민수",
+            "wrong": "지수",
+            "margin": 0.14264535903930664
+          },
+          {
+            "label": "call-b-S",
+            "role": "S",
+            "pair_key": "call-S",
+            "prompt": "지수가 민수를 불렀다. 부른 사람은 ",
+            "correct": "지수",
+            "wrong": "민수",
+            "margin": -0.17656755447387695
+          },
+          {
+            "label": "call-a-O",
+            "role": "O",
+            "pair_key": "call-O",
+            "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+            "correct": "지수",
+            "wrong": "민수",
+            "margin": -0.11416959762573242
+          },
+          {
+            "label": "call-b-O",
+            "role": "O",
+            "pair_key": "call-O",
+            "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+            "correct": "민수",
+            "wrong": "지수",
+            "margin": 0.21317386627197266
+          },
+          {
+            "label": "praise-a-S",
+            "role": "S",
+            "pair_key": "praise-S",
+            "prompt": "준호가 수진을 칭찬했다. 칭찬한 사람은 ",
+            "correct": "준호",
+            "wrong": "수진",
+            "margin": -0.29891300201416016
+          },
+          {
+            "label": "praise-b-S",
+            "role": "S",
+            "pair_key": "praise-S",
+            "prompt": "수진이 준호를 칭찬했다. 칭찬한 사람은 ",
+            "correct": "수진",
+            "wrong": "준호",
+            "margin": 0.35340070724487305
+          },
+          {
+            "label": "praise-a-O",
+            "role": "O",
+            "pair_key": "praise-O",
+            "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+            "correct": "수진",
+            "wrong": "준호",
+            "margin": 0.18885421752929688
+          },
+          {
+            "label": "praise-b-O",
+            "role": "O",
+            "pair_key": "praise-O",
+            "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+            "correct": "준호",
+            "wrong": "수진",
+            "margin": -0.3621706962585449
+          },
+          {
+            "label": "find-a-S",
+            "role": "S",
+            "pair_key": "find-S",
+            "prompt": "현우가 유진을 찾았다. 찾은 사람은 ",
+            "correct": "현우",
+            "wrong": "유진",
+            "margin": 0.747584342956543
+          },
+          {
+            "label": "find-b-S",
+            "role": "S",
+            "pair_key": "find-S",
+            "prompt": "유진이 현우를 찾았다. 찾은 사람은 ",
+            "correct": "유진",
+            "wrong": "현우",
+            "margin": -0.4862217903137207
+          },
+          {
+            "label": "find-a-O",
+            "role": "O",
+            "pair_key": "find-O",
+            "prompt": "현우가 유진을 찾았다. 찾아낸 대상은 ",
+            "correct": "유진",
+            "wrong": "현우",
+            "margin": -0.616692066192627
+          },
+          {
+            "label": "find-b-O",
+            "role": "O",
+            "pair_key": "find-O",
+            "prompt": "유진이 현우를 찾았다. 찾아낸 대상은 ",
+            "correct": "현우",
+            "wrong": "유진",
+            "margin": 0.34445810317993164
+          },
+          {
+            "label": "wait-a-S",
+            "role": "S",
+            "pair_key": "wait-S",
+            "prompt": "태수가 미나를 기다렸다. 기다린 사람은 ",
+            "correct": "태수",
+            "wrong": "미나",
+            "margin": -1.7607479095458984
+          },
+          {
+            "label": "wait-b-S",
+            "role": "S",
+            "pair_key": "wait-S",
+            "prompt": "미나가 태수를 기다렸다. 기다린 사람은 ",
+            "correct": "미나",
+            "wrong": "태수",
+            "margin": 2.075857162475586
+          },
+          {
+            "label": "wait-a-O",
+            "role": "O",
+            "pair_key": "wait-O",
+            "prompt": "태수가 미나를 기다렸다. 기다린 상대는 ",
+            "correct": "미나",
+            "wrong": "태수",
+            "margin": 1.846343994140625
+          },
+          {
+            "label": "wait-b-O",
+            "role": "O",
+            "pair_key": "wait-O",
+            "prompt": "미나가 태수를 기다렸다. 기다린 상대는 ",
+            "correct": "태수",
+            "wrong": "미나",
+            "margin": -1.7744951248168945
+          }
+        ]
+      },
+      "generation": {
+        "repeat4": 0.3333333333333333,
+        "runs": [
+          {
+            "prompt": "사랑이란",
+            "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람들은 그 사람에게 그 사람의 이야기를 듣는 것이 아니라 그 사람에게 있어서 그 사람의 마음을 알게 된다. 그러나 그 사람은 그 사람",
+            "elapsed_seconds": 4.92947329999879,
+            "characters_per_second": 25.96626296769503,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.28,
+            "seed": 1035201
+          },
+          {
+            "prompt": "인공지능 컴퓨터는",
+            "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에",
+            "elapsed_seconds": 5.107957899977919,
+            "characters_per_second": 25.0589379369304,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.20799999999999996,
+            "seed": 1035202
+          },
+          {
+            "prompt": "소년이 문을 열자",
+            "continuation": " 그녀의 눈빛이 그녀의 눈에 보이는 것을 보았다. 그녀는 그녀의 눈에 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈빛으로 그녀의 눈을 감았다. 그녀는 그녀의 눈빛에 그녀의 ",
+            "elapsed_seconds": 5.159882100007962,
+            "characters_per_second": 24.806768356161175,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.5760000000000001,
+            "seed": 1035203
+          },
+          {
+            "prompt": "부엌에서 어머니가",
+            "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 생각에 대해 알아차리는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람은 그 사람에게 있어서 자신의 가치를 가지고 있는 것이다. 그러나 그것은 ",
+            "elapsed_seconds": 4.99846949998755,
+            "characters_per_second": 25.607838559446808,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.22399999999999998,
+            "seed": 1035204
+          },
+          {
+            "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+            "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 대하는 것이 아니라 그 사람들에게 이렇게 말했다.\n\"그렇게 하면 그 사람들은 그 사람에게 있어 그 사람을 알게 되었다. 그러나 그 사람들은 그 사람에게 있어 그 사람들을 위",
+            "elapsed_seconds": 5.483992599998601,
+            "characters_per_second": 23.340658774782565,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.41600000000000004,
+            "seed": 1035205
+          },
+          {
+            "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+            "continuation": " 그 사람에게 그 사람들을 보내는 사람들이 있었다. 그러나 그는 그들의 이름을 알아차리는 것이 아니었다. 그는 그녀의 이름을 알아차렸다. 그녀는 그 말을 듣고 있었다. 그녀는 그녀의 얼굴을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 ",
+            "elapsed_seconds": 5.6002276000217535,
+            "characters_per_second": 22.85621391521709,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.29600000000000004,
+            "seed": 1035206
+          }
+        ]
+      }
+    },
+    "aligned": {
+      "name": "aligned",
+      "bpc": {
+        "ce": 2.4195363521575928,
+        "bpc": 3.490653096508332,
+        "tokens": 2048
+      },
+      "event_recovery": {
+        "bit_accuracy": 0.50299072265625,
+        "bits": 16384
+      },
+      "natural_binding": {
+        "accuracy": 0.5390625,
+        "mean_margin": 0.3256685696542263,
+        "by_role": {
+          "S": {
+            "accuracy": 0.578125,
+            "mean_margin": 0.45702667720615864,
+            "cases": 128
+          },
+          "O": {
+            "accuracy": 0.5,
+            "mean_margin": 0.19431046210229397,
+            "cases": 128
+          }
+        },
+        "cases": 256
+      },
+      "role_probe": {
+        "accuracy": 0.5,
+        "mean_margin": -0.005429410934448242,
+        "pair_flip_rate": 0.0,
+        "cases": [
+          {
+            "label": "help-a-S",
+            "role": "S",
+            "pair_key": "help-S",
+            "prompt": "철수가 영희를 도왔다. 도운 사람은 ",
+            "correct": "철수",
+            "wrong": "영희",
+            "margin": 0.40221643447875977
+          },
+          {
+            "label": "help-b-S",
+            "role": "S",
+            "pair_key": "help-S",
+            "prompt": "영희가 철수를 도왔다. 도운 사람은 ",
+            "correct": "영희",
+            "wrong": "철수",
+            "margin": -0.6190080642700195
+          },
+          {
+            "label": "help-a-O",
+            "role": "O",
+            "pair_key": "help-O",
+            "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+            "correct": "영희",
+            "wrong": "철수",
+            "margin": -0.2866487503051758
+          },
+          {
+            "label": "help-b-O",
+            "role": "O",
+            "pair_key": "help-O",
+            "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+            "correct": "철수",
+            "wrong": "영희",
+            "margin": 0.0909886360168457
+          },
+          {
+            "label": "call-a-S",
+            "role": "S",
+            "pair_key": "call-S",
+            "prompt": "민수가 지수를 불렀다. 부른 사람은 ",
+            "correct": "민수",
+            "wrong": "지수",
+            "margin": 0.14218854904174805
+          },
+          {
+            "label": "call-b-S",
+            "role": "S",
+            "pair_key": "call-S",
+            "prompt": "지수가 민수를 불렀다. 부른 사람은 ",
+            "correct": "지수",
+            "wrong": "민수",
+            "margin": -0.18011903762817383
+          },
+          {
+            "label": "call-a-O",
+            "role": "O",
+            "pair_key": "call-O",
+            "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+            "correct": "지수",
+            "wrong": "민수",
+            "margin": -0.11385107040405273
+          },
+          {
+            "label": "call-b-O",
+            "role": "O",
+            "pair_key": "call-O",
+            "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+            "correct": "민수",
+            "wrong": "지수",
+            "margin": 0.19841861724853516
+          },
+          {
+            "label": "praise-a-S",
+            "role": "S",
+            "pair_key": "praise-S",
+            "prompt": "준호가 수진을 칭찬했다. 칭찬한 사람은 ",
+            "correct": "준호",
+            "wrong": "수진",
+            "margin": -0.29846763610839844
+          },
+          {
+            "label": "praise-b-S",
+            "role": "S",
+            "pair_key": "praise-S",
+            "prompt": "수진이 준호를 칭찬했다. 칭찬한 사람은 ",
+            "correct": "수진",
+            "wrong": "준호",
+            "margin": 0.35340070724487305
+          },
+          {
+            "label": "praise-a-O",
+            "role": "O",
+            "pair_key": "praise-O",
+            "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+            "correct": "수진",
+            "wrong": "준호",
+            "margin": 0.1879444122314453
+          },
+          {
+            "label": "praise-b-O",
+            "role": "O",
+            "pair_key": "praise-O",
+            "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+            "correct": "준호",
+            "wrong": "수진",
+            "margin": -0.3556218147277832
+          },
+          {
+            "label": "find-a-S",
+            "role": "S",
+            "pair_key": "find-S",
+            "prompt": "현우가 유진을 찾았다. 찾은 사람은 ",
+            "correct": "현우",
+            "wrong": "유진",
+            "margin": 0.7484540939331055
+          },
+          {
+            "label": "find-b-S",
+            "role": "S",
+            "pair_key": "find-S",
+            "prompt": "유진이 현우를 찾았다. 찾은 사람은 ",
+            "correct": "유진",
+            "wrong": "현우",
+            "margin": -0.48795318603515625
+          },
+          {
+            "label": "find-a-O",
+            "role": "O",
+            "pair_key": "find-O",
+            "prompt": "현우가 유진을 찾았다. 찾아낸 대상은 ",
+            "correct": "유진",
+            "wrong": "현우",
+            "margin": -0.6166915893554688
+          },
+          {
+            "label": "find-b-O",
+            "role": "O",
+            "pair_key": "find-O",
+            "prompt": "유진이 현우를 찾았다. 찾아낸 대상은 ",
+            "correct": "현우",
+            "wrong": "유진",
+            "margin": 0.34445810317993164
+          },
+          {
+            "label": "wait-a-S",
+            "role": "S",
+            "pair_key": "wait-S",
+            "prompt": "태수가 미나를 기다렸다. 기다린 사람은 ",
+            "correct": "태수",
+            "wrong": "미나",
+            "margin": -1.7735786437988281
+          },
+          {
+            "label": "wait-b-S",
+            "role": "S",
+            "pair_key": "wait-S",
+            "prompt": "미나가 태수를 기다렸다. 기다린 사람은 ",
+            "correct": "미나",
+            "wrong": "태수",
+            "margin": 2.0764222145080566
+          },
+          {
+            "label": "wait-a-O",
+            "role": "O",
+            "pair_key": "wait-O",
+            "prompt": "태수가 미나를 기다렸다. 기다린 상대는 ",
+            "correct": "미나",
+            "wrong": "태수",
+            "margin": 1.8523187637329102
+          },
+          {
+            "label": "wait-b-O",
+            "role": "O",
+            "pair_key": "wait-O",
+            "prompt": "미나가 태수를 기다렸다. 기다린 상대는 ",
+            "correct": "태수",
+            "wrong": "미나",
+            "margin": -1.7734589576721191
+          }
+        ]
+      },
+      "generation": {
+        "repeat4": 0.3333333333333333,
+        "runs": [
+          {
+            "prompt": "사랑이란",
+            "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람들은 그 사람에게 그 사람의 이야기를 듣는 것이 아니라 그 사람에게 있어서 그 사람의 마음을 알게 된다. 그러나 그 사람은 그 사람",
+            "elapsed_seconds": 4.994217999977991,
+            "characters_per_second": 25.629638113627415,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.28,
+            "seed": 1035201
+          },
+          {
+            "prompt": "인공지능 컴퓨터는",
+            "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에",
+            "elapsed_seconds": 5.163337000005413,
+            "characters_per_second": 24.790169613152464,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.20799999999999996,
+            "seed": 1035202
+          },
+          {
+            "prompt": "소년이 문을 열자",
+            "continuation": " 그녀의 눈빛이 그녀의 눈에 보이는 것을 보았다. 그녀는 그녀의 눈에 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈빛으로 그녀의 눈을 감았다. 그녀는 그녀의 눈빛에 그녀의 ",
+            "elapsed_seconds": 5.090327200014144,
+            "characters_per_second": 25.145731299874857,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.5760000000000001,
+            "seed": 1035203
+          },
+          {
+            "prompt": "부엌에서 어머니가",
+            "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 생각에 대해 알아차리는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람은 그 사람에게 있어서 자신의 가치를 가지고 있는 것이다. 그러나 그것은 ",
+            "elapsed_seconds": 5.000608399976045,
+            "characters_per_second": 25.596885371110677,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.22399999999999998,
+            "seed": 1035204
+          },
+          {
+            "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+            "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 대하는 것이 아니라 그 사람들에게 이렇게 말했다.\n\"그렇게 하면 그 사람들은 그 사람에게 있어 그 사람을 알게 되었다. 그러나 그 사람들은 그 사람에게 있어 그 사람들을 위",
+            "elapsed_seconds": 6.361709199962206,
+            "characters_per_second": 20.120378969972478,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.41600000000000004,
+            "seed": 1035205
+          },
+          {
+            "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+            "continuation": " 그 사람에게 그 사람들을 보내는 사람들이 있었다. 그러나 그는 그들의 이름을 알아차리는 것이 아니었다. 그는 그녀의 이름을 알아차렸다. 그녀는 그 말을 듣고 있었다. 그녀는 그녀의 얼굴을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 ",
+            "elapsed_seconds": 5.832631900033448,
+            "characters_per_second": 21.945495994572532,
+            "prompt_unknown_characters": 0,
+            "repeat4": 0.29600000000000004,
+            "seed": 1035206
+          }
+        ]
+      }
+    },
+    "deltas": {
+      "event_recovery_aligned_minus_scrambled": 0.0,
+      "bpc_scrambled_minus_aligned": 5.984996250019137e-05,
+      "bpc_aligned_minus_source": -0.007017580085805886,
+      "natural_accuracy_aligned_minus_scrambled": 0.0,
+      "role_margin_aligned_minus_scrambled": -9.686946868896467e-05,
+      "repeat4_aligned_minus_scrambled": 0.0
+    }
+  },
+  "gates": {
+    "event_recovery_gain": false,
+    "bpc_beats_scrambled": false,
+    "bpc_source_non_degradation": true,
+    "natural_binding_accuracy_gain": false,
+    "role_margin_gain": false,
+    "greedy_repeat_non_degradation": true,
+    "frozen_parameters_unchanged": true,
+    "teacher_removed_at_inference": true,
+    "no_additional_inference_state_or_read": true
+  },
+  "verdict": "INTERNAL_EVENT_ALIGNMENT_FAIL",
+  "colab_authorized": false,
+  "branch_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103e_smoke_role_projection.pt"
+}

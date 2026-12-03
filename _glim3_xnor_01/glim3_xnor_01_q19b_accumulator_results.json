@@ -1,0 +1,156 @@
+{
+  "code_version": "GLIM3_XNOR_01_Q19B_ACCUMULATOR_V1",
+  "verdict": "GLIM3_XNOR_01_Q19B_ACCUMULATOR_FAIL_NO_INTEGRATION",
+  "performance_opened": false,
+  "integration_opened": false,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "stop_reason": "completed",
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "checkpoint_complete": true,
+    "data_m": 100,
+    "corpus_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\korean_corpus.txt",
+    "corpus_prefix_chars": 1000000,
+    "window_starts": [
+      8192,
+      131071,
+      262143,
+      393215,
+      524287,
+      655359,
+      786431,
+      917503
+    ],
+    "windows": 8,
+    "steps": 256,
+    "layers": 6,
+    "dim": 512,
+    "q_bits": 19,
+    "decay_shifts": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "a_cache_error_limit": 0.126,
+    "b_cache_error_limit": 0.032,
+    "adversarial_steps": 4096,
+    "device": "CPU actual checkpoint trace",
+    "external_model_or_embedding": false,
+    "candidate_set": false,
+    "body_or_checkpoint_changed": false
+  },
+  "asset_hashes": {
+    "code": "3f87da32cf6357b3d01a470d78b50158fed1db729f30428247ae3ba7a9e607ea",
+    "card": "882011b20b36fe43b5ca90e4a3a0f6b9dd0bbb90abe298bf2b3d54e1f399c64d",
+    "v2_code": "5bcb1b8f3fd4dcc4f00636567010a5756a57d66c3b4628e756c4f4ac6bcee7ad",
+    "source": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "selected_corpus_text": "5d22ec49e9aebec67e39472f190368b8f790614c281f2f69139e9e8480350fee"
+  },
+  "input_contract": {
+    "selected_characters": 2048,
+    "unknown_tokens": 0,
+    "weighted_q3_min": -224,
+    "weighted_q3_max": 217,
+    "mass_min": 0,
+    "mass_max": 7,
+    "patched_xnor_modules": 41
+  },
+  "capture": {
+    "shadow_state_mismatches": 0,
+    "shadow_cache_mismatches": 0
+  },
+  "actual_equivalence": {
+    "tested_memory_values": 6291456,
+    "memory_mismatches": 19,
+    "maximum_a_abs_error": 0.001544952392578125,
+    "maximum_b_abs_error": 0.0003833770751953125,
+    "maximum_abs_a_q19": 1087958887,
+    "maximum_b_q19": 321960487,
+    "numba_float_memory_mismatches_vs_official": 0
+  },
+  "matched_shuffle": {
+    "seed": 19019,
+    "final_memory_values": 24576,
+    "final_memory_mismatches": 19014,
+    "different_rate": 0.773681640625
+  },
+  "adversarial": {
+    "patterns": [
+      "single_negative_max_impulse_then_zero",
+      "sustained_positive_max_write",
+      "alternating_negative_positive_max_write"
+    ],
+    "tested_memory_values": 49152,
+    "memory_mismatches": 0,
+    "maximum_a_abs_error": 0.0617523193359375,
+    "maximum_b_abs_error": 0.015380859375
+  },
+  "performance": {
+    "rounds": [
+      {
+        "order": [
+          "torch_float32",
+          "q19"
+        ],
+        "torch_float32_seconds": 1.126956499996595,
+        "q19_seconds": 0.10430900007486343,
+        "checksums_equal": true,
+        "speed_ratio_float_over_q19": 10.804019779575771
+      },
+      {
+        "order": [
+          "q19",
+          "torch_float32"
+        ],
+        "q19_seconds": 0.10410909994971007,
+        "torch_float32_seconds": 1.198696699924767,
+        "checksums_equal": true,
+        "speed_ratio_float_over_q19": 11.513851339640798
+      }
+    ],
+    "minimum_speed_ratio_float_over_q19": 10.804019779575771,
+    "both_orders_improved": true,
+    "checksums_equal": true,
+    "numba_float32_seconds": 0.042810100014321506,
+    "numba_float32_checksum": 102593
+  },
+  "integer_execution": {
+    "processed_accumulator_cells": 6291456,
+    "registered_integer_decay_multiply_cells": 12582912,
+    "registered_integer_normalize_divisions": 6291456,
+    "a_intermediate_signed_bits": [
+      29,
+      33,
+      37,
+      41
+    ],
+    "b_intermediate_unsigned_bits": [
+      26,
+      30,
+      34,
+      38
+    ]
+  },
+  "gates": {
+    "strict_checkpoint_frame_and_input": true,
+    "capture_matches_official_step": true,
+    "actual_integer_activation": true,
+    "actual_memory_bit_exact": false,
+    "actual_cache_error_bounded": true,
+    "adversarial_memory_bit_exact": true,
+    "adversarial_cache_error_bounded": true,
+    "matched_shuffle_direct_activation": true,
+    "both_orders_faster_than_current_float": true,
+    "timed_checksums_equal": true,
+    "int64_range_safe": true,
+    "finite_and_range_valid": true
+  },
+  "elapsed_seconds": 39.23296460008714,
+  "claim_boundary": "Q19 accumulator-only observable equivalence and CPU replay speed. No internal float-cache bit identity, end-to-end integration, BPC, generation, GPU, packed backward, or training speed is claimed."
+}

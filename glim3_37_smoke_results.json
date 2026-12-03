@@ -1,0 +1,501 @@
+{
+  "code_version": "GLIM3_37_LOCAL_MULTI_HORIZON_PREDICTIVE_V1",
+  "experiment": "GLIM3_37_LOCAL_MULTI_HORIZON_PREDICTIVE_MEANING",
+  "question": "Does XNOR contrast against true 1/4/16-step GLIM futures create a reproducible usage-meaning axis beyond next-frame prediction alone?",
+  "screen_steps": 2,
+  "extended_total_steps": 3,
+  "confirmation_steps": 2,
+  "all_screen_results": {
+    "direct_xnor": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 3,
+      "validation_bpc": 9.434369497398478,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.513671875,
+        "same_suffix_pair_margin": -0.009037384763360023,
+        "last2_pair_accuracy": 0.494140625,
+        "full_context_pair_gain": 0.01953125,
+        "true_continuation_bpc": 9.483449935913086,
+        "foil_continuation_bpc": 9.464088439941406,
+        "semantic_margin_bpc": -0.01936018466949463,
+        "semantic_win_rate": 0.4583333432674408,
+        "state_signature_unique": 0.6015625
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁':,\"     . \"(,읽읽육,..(\"\"른!..,\"(\",\"( :,쑥\".,:륭\", .\".,  \":(,:뢰증!,좌:(.  \"   . 얽\n야이\n :뢰: \"외\"얘훼\"웹짊닭륭\",우",
+          "오늘 아침에 일어나니' ,.굉\"읽응륭 ...,..\n\"\"웬\" 인.(.왕.읊증양.,련.,:,\"  \":( :, \".\".(얀\" 쾌: . \"\"\".,굵'.,.뢰꽤 \" . .:(,: \"   \"\n.(, \".",
+          "한글은 세종대왕이 만든읊:쿠.줘쐐,,\n.\n\"양...\n\",\"원.읊좋둥육규왜,의. :.:,: \"뒹:량쐐 ,,:얗. \",::.,  :얘\",,,.,\" ,광. . . 얽\n춰\",(.:       \",:덴\"",
+          "인공지능이란 컴퓨터가\"  .이\"긁'   (.왕.(  \".\n\n(.,  얗 .:( 웬륭쉐칭으\" :뤄\",\".:.,\"..(::.\"  \":,  :,\" :.\",춰\",:,륭냥. \".둬\",.,(  (, (,"
+        ],
+        "repeat4": 0.026881720430107503,
+        "unique_char_ratio": 0.2578125
+      },
+      "binary_sign_change": 0.00929722850678733,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.636016368865967,
+          "gradient": 0.36238834261894226,
+          "ce": 7.150075435638428,
+          "frame": 0.8272973299026489,
+          "predictive": 0.915661096572876
+        },
+        {
+          "step": 2,
+          "loss": 7.394674301147461,
+          "gradient": 0.21195216476917267,
+          "ce": 6.916454792022705,
+          "frame": 0.8101568222045898,
+          "predictive": 0.9033951163291931
+        },
+        {
+          "step": 3,
+          "loss": 7.142465591430664,
+          "gradient": 0.21223288774490356,
+          "ce": 6.67194938659668,
+          "frame": 0.7799361348152161,
+          "predictive": 0.8986536264419556
+        }
+      ]
+    },
+    "multi_horizon_predictive": {
+      "config": {
+        "name": "multi_horizon_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 3,
+      "validation_bpc": 9.434369497398478,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.513671875,
+        "same_suffix_pair_margin": -0.009037384763360023,
+        "last2_pair_accuracy": 0.494140625,
+        "full_context_pair_gain": 0.01953125,
+        "true_continuation_bpc": 9.483449935913086,
+        "foil_continuation_bpc": 9.464088439941406,
+        "semantic_margin_bpc": -0.01936018466949463,
+        "semantic_win_rate": 0.4583333432674408,
+        "state_signature_unique": 0.6015625
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁':,\"     . \"(,읽읽육,..(\"\"른!..,\"(\",\"( :,쑥\".,:륭\", .\".,  \":(,:뢰증!,좌:(.  \"   . 얽\n야이\n :뢰: \"외\"얘훼\"웹짊닭륭\",우",
+          "오늘 아침에 일어나니' ,.굉\"읽응륭 ...,..\n\"\"웬\" 인.(.왕.읊증양.,련.,:,\"  \":( :, \".\".(얀\" 쾌: . \"\"\".,굵'.,.뢰꽤 \" . .:(,: \"   \"\n.(, \".",
+          "한글은 세종대왕이 만든읊:쿠.줘쐐,,\n.\n\"양...\n\",\"원.읊좋둥육규왜,의. :.:,: \"뒹:량쐐 ,,:얗. \",::.,  :얘\",,,.,\" ,광. . . 얽\n춰\",(.:       \",:덴\"",
+          "인공지능이란 컴퓨터가\"  .이\"긁'   (.왕.(  \".\n\n(.,  얗 .:( 웬륭쉐칭으\" :뤄\",\".:.,\"..(::.\"  \":,  :,\" :.\",춰\",:,륭냥. \".둬\",.,(  (, (,"
+        ],
+        "repeat4": 0.026881720430107503,
+        "unique_char_ratio": 0.2578125
+      },
+      "binary_sign_change": 0.00929722850678733,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.638009548187256,
+          "gradient": 0.3623891770839691,
+          "ce": 7.150075435638428,
+          "frame": 0.8272973299026489,
+          "predictive": 0.9213551878929138
+        },
+        {
+          "step": 2,
+          "loss": 7.399247169494629,
+          "gradient": 0.21195124089717865,
+          "ce": 6.916454792022705,
+          "frame": 0.8101568222045898,
+          "predictive": 0.9164599180221558
+        },
+        {
+          "step": 3,
+          "loss": 7.146230697631836,
+          "gradient": 0.21223218739032745,
+          "ce": 6.67194938659668,
+          "frame": 0.7799361348152161,
+          "predictive": 0.9094110727310181
+        }
+      ]
+    }
+  },
+  "survivors": [
+    "direct_xnor",
+    "multi_horizon_predictive"
+  ],
+  "extended_results": {
+    "direct_xnor": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 3,
+      "validation_bpc": 9.434369497398478,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.513671875,
+        "same_suffix_pair_margin": -0.009037384763360023,
+        "last2_pair_accuracy": 0.494140625,
+        "full_context_pair_gain": 0.01953125,
+        "true_continuation_bpc": 9.483449935913086,
+        "foil_continuation_bpc": 9.464088439941406,
+        "semantic_margin_bpc": -0.01936018466949463,
+        "semantic_win_rate": 0.4583333432674408,
+        "state_signature_unique": 0.6015625
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁':,\"     . \"(,읽읽육,..(\"\"른!..,\"(\",\"( :,쑥\".,:륭\", .\".,  \":(,:뢰증!,좌:(.  \"   . 얽\n야이\n :뢰: \"외\"얘훼\"웹짊닭륭\",우",
+          "오늘 아침에 일어나니' ,.굉\"읽응륭 ...,..\n\"\"웬\" 인.(.왕.읊증양.,련.,:,\"  \":( :, \".\".(얀\" 쾌: . \"\"\".,굵'.,.뢰꽤 \" . .:(,: \"   \"\n.(, \".",
+          "한글은 세종대왕이 만든읊:쿠.줘쐐,,\n.\n\"양...\n\",\"원.읊좋둥육규왜,의. :.:,: \"뒹:량쐐 ,,:얗. \",::.,  :얘\",,,.,\" ,광. . . 얽\n춰\",(.:       \",:덴\"",
+          "인공지능이란 컴퓨터가\"  .이\"긁'   (.왕.(  \".\n\n(.,  얗 .:( 웬륭쉐칭으\" :뤄\",\".:.,\"..(::.\"  \":,  :,\" :.\",춰\",:,륭냥. \".둬\",.,(  (, (,"
+        ],
+        "repeat4": 0.026881720430107503,
+        "unique_char_ratio": 0.2578125
+      },
+      "binary_sign_change": 0.00929722850678733,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.636016368865967,
+          "gradient": 0.36238834261894226,
+          "ce": 7.150075435638428,
+          "frame": 0.8272973299026489,
+          "predictive": 0.915661096572876
+        },
+        {
+          "step": 2,
+          "loss": 7.394674301147461,
+          "gradient": 0.21195216476917267,
+          "ce": 6.916454792022705,
+          "frame": 0.8101568222045898,
+          "predictive": 0.9033951163291931
+        },
+        {
+          "step": 3,
+          "loss": 7.142465591430664,
+          "gradient": 0.21223288774490356,
+          "ce": 6.67194938659668,
+          "frame": 0.7799361348152161,
+          "predictive": 0.8986536264419556
+        }
+      ]
+    },
+    "multi_horizon_predictive": {
+      "config": {
+        "name": "multi_horizon_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 3,
+      "validation_bpc": 9.434369497398478,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.513671875,
+        "same_suffix_pair_margin": -0.009037384763360023,
+        "last2_pair_accuracy": 0.494140625,
+        "full_context_pair_gain": 0.01953125,
+        "true_continuation_bpc": 9.483449935913086,
+        "foil_continuation_bpc": 9.464088439941406,
+        "semantic_margin_bpc": -0.01936018466949463,
+        "semantic_win_rate": 0.4583333432674408,
+        "state_signature_unique": 0.6015625
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁':,\"     . \"(,읽읽육,..(\"\"른!..,\"(\",\"( :,쑥\".,:륭\", .\".,  \":(,:뢰증!,좌:(.  \"   . 얽\n야이\n :뢰: \"외\"얘훼\"웹짊닭륭\",우",
+          "오늘 아침에 일어나니' ,.굉\"읽응륭 ...,..\n\"\"웬\" 인.(.왕.읊증양.,련.,:,\"  \":( :, \".\".(얀\" 쾌: . \"\"\".,굵'.,.뢰꽤 \" . .:(,: \"   \"\n.(, \".",
+          "한글은 세종대왕이 만든읊:쿠.줘쐐,,\n.\n\"양...\n\",\"원.읊좋둥육규왜,의. :.:,: \"뒹:량쐐 ,,:얗. \",::.,  :얘\",,,.,\" ,광. . . 얽\n춰\",(.:       \",:덴\"",
+          "인공지능이란 컴퓨터가\"  .이\"긁'   (.왕.(  \".\n\n(.,  얗 .:( 웬륭쉐칭으\" :뤄\",\".:.,\"..(::.\"  \":,  :,\" :.\",춰\",:,륭냥. \".둬\",.,(  (, (,"
+        ],
+        "repeat4": 0.026881720430107503,
+        "unique_char_ratio": 0.2578125
+      },
+      "binary_sign_change": 0.00929722850678733,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.638009548187256,
+          "gradient": 0.3623891770839691,
+          "ce": 7.150075435638428,
+          "frame": 0.8272973299026489,
+          "predictive": 0.9213551878929138
+        },
+        {
+          "step": 2,
+          "loss": 7.399247169494629,
+          "gradient": 0.21195124089717865,
+          "ce": 6.916454792022705,
+          "frame": 0.8101568222045898,
+          "predictive": 0.9164599180221558
+        },
+        {
+          "step": 3,
+          "loss": 7.146230697631836,
+          "gradient": 0.21223218739032745,
+          "ce": 6.67194938659668,
+          "frame": 0.7799361348152161,
+          "predictive": 0.9094110727310181
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "multi_horizon_predictive": {
+      "semantic_margin_gain_bpc": 0.0,
+      "same_suffix_pair_gain": 0.0,
+      "bpc_cost": 0.0,
+      "repeat4_cost": 0.0,
+      "gates": {
+        "semantic_margin_gain": false,
+        "same_suffix_pair_gain": false,
+        "bpc_cost": true,
+        "repeat4": true,
+        "binary_basis_moved": true
+      },
+      "passed": false
+    }
+  },
+  "selected": "multi_horizon_predictive",
+  "confirmation": {
+    "control": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "direct_xnor",
+        "rotation": 1,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 2,
+      "validation_bpc": 10.303744090611987,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.509765625,
+        "same_suffix_pair_margin": 0.06337127089500427,
+        "last2_pair_accuracy": 0.5,
+        "full_context_pair_gain": 0.009765625,
+        "true_continuation_bpc": 10.186667442321777,
+        "foil_continuation_bpc": 10.238000869750977,
+        "semantic_margin_bpc": 0.05133352801203728,
+        "semantic_win_rate": 0.5833333730697632,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁은험헬똘촬짚왼헤훑꽤졌덟뽕쌓벳횟흡올떼큘폐옻왜커젊붉빨젠훑쐐닉쐐겁꽤쁨린슭됐찌읊엷럴럽겹집.임봤뽑짧렵끊\n뿜뽑뼛겠쁘싫렬압뉜음언앉왑뻔굵례쳤쁨삐짊별뽑씹읊체짊:쁨읊넓앉륜뻤뿔빼뀔짧없젊뻐짊밟닮",
+          "오늘 아침에 일어나니봤뼛긁쐐빼됐뻤지짊봐빨뢰났꿴쯤쩐읊엷켈멀짙뽀뼘신곪혜늦최뺨뜬굵겪땔엷쭐렐뼘뼛렌솔쇄됐뼛들볍낄쐐삶러챔뚫계겉왜쩌앉뼛읊엷뻐좇환겐.괜뺐뾰쉼폐빵릉챔응쇄켈밟졸홉섣얽곽쩐삶채행꽤찡꿇별델흩섣슭립뽐쁨",
+          "한글은 세종대왕이 만든설쓸뜨훑볐혼넓렐똘롭씀값올쩍앉움뻐뽐쁜찔뼛젠늙띠폈뜻짧삶곪럽쫓집임쐐났쾡섰몹흙싶즘핍됐쫓옮옮떨뼘쁜슴찢직곪옆엄옷넓화큼밋젊옮헐햅왜흩칠볍돈넓휠휠렴뽑찢빌씹업온똘렬쫓싫폐됐쁘굉폈뻔쏟렘꽉집찡찔면",
+          "인공지능이란 컴퓨터가왼있없커읊확넨왜왠넛옮뼈쯤핏짧렬쁨씽삶렵않와뻐율렉계긍왜꽤됐코짧삶셉옻혜칼틈섭을떳굵곁띠꼼뺨픈곪볕똘릴떨과짊넓삶클쁨뾰경렸뽑짧땔셉융횟훑쐐넸요히혔뻔쌓굶회넓젊뽑짧옮험앉클떤옮회뇌쐐밌빗뻗짊셨떳"
+        ],
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8411458333333333
+      },
+      "binary_sign_change": 0.006274745475113122,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.163993835449219,
+          "gradient": 0.860856831073761,
+          "ce": 7.670627593994141,
+          "frame": 0.8387715220451355,
+          "predictive": 0.9303209185600281
+        },
+        {
+          "step": 2,
+          "loss": 7.90578556060791,
+          "gradient": 0.5840992331504822,
+          "ce": 7.418373107910156,
+          "frame": 0.8131917119026184,
+          "predictive": 0.9279267191886902
+        }
+      ]
+    },
+    "candidate": {
+      "config": {
+        "name": "multi_horizon_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 2,
+      "validation_bpc": 10.303744090611987,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.509765625,
+        "same_suffix_pair_margin": 0.06337127089500427,
+        "last2_pair_accuracy": 0.5,
+        "full_context_pair_gain": 0.009765625,
+        "true_continuation_bpc": 10.186667442321777,
+        "foil_continuation_bpc": 10.238000869750977,
+        "semantic_margin_bpc": 0.05133352801203728,
+        "semantic_win_rate": 0.5833333730697632,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁은험헬똘촬짚왼헤훑꽤졌덟뽕쌓벳횟흡올떼큘폐옻왜커젊붉빨젠훑쐐닉쐐겁꽤쁨린슭됐찌읊엷럴럽겹집.임봤뽑짧렵끊\n뿜뽑뼛겠쁘싫렬압뉜음언앉왑뻔굵례쳤쁨삐짊별뽑씹읊체짊:쁨읊넓앉륜뻤뿔빼뀔짧없젊뻐짊밟닮",
+          "오늘 아침에 일어나니봤뼛긁쐐빼됐뻤지짊봐빨뢰났꿴쯤쩐읊엷켈멀짙뽀뼘신곪혜늦최뺨뜬굵겪땔엷쭐렐뼘뼛렌솔쇄됐뼛들볍낄쐐삶러챔뚫계겉왜쩌앉뼛읊엷뻐좇환겐.괜뺐뾰쉼폐빵릉챔응쇄켈밟졸홉섣얽곽쩐삶채행꽤찡꿇별델흩섣슭립뽐쁨",
+          "한글은 세종대왕이 만든설쓸뜨훑볐혼넓렐똘롭씀값올쩍앉움뻐뽐쁜찔뼛젠늙띠폈뜻짧삶곪럽쫓집임쐐났쾡섰몹흙싶즘핍됐쫓옮옮떨뼘쁜슴찢직곪옆엄옷넓화큼밋젊옮헐햅왜흩칠볍돈넓휠휠렴뽑찢빌씹업온똘렬쫓싫폐됐쁘굉폈뻔쏟렘꽉집찡찔면",
+          "인공지능이란 컴퓨터가왼있없커읊확넨왜왠넛옮뼈쯤핏짧렬쁨씽삶렵않와뻐율렉계긍왜꽤됐코짧삶셉옻혜칼틈섭을떳굵곁띠꼼뺨픈곪볕똘릴떨과짊넓삶클쁨뾰경렸뽑짧땔셉융횟훑쐐넸요히혔뻔쌓굶회넓젊뽑짧옮험앉클떤옮회뇌쐐밌빗뻗짊셨떳"
+        ],
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8411458333333333
+      },
+      "binary_sign_change": 0.0063454468325791855,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 8.162025451660156,
+          "gradient": 0.8608580827713013,
+          "ce": 7.670627593994141,
+          "frame": 0.8387715220451355,
+          "predictive": 0.9246950149536133
+        },
+        {
+          "step": 2,
+          "loss": 7.9037628173828125,
+          "gradient": 0.5841025114059448,
+          "ce": 7.418373107910156,
+          "frame": 0.8131917119026184,
+          "predictive": 0.9221469759941101
+        }
+      ]
+    },
+    "comparison": {
+      "semantic_margin_gain_bpc": 0.0,
+      "same_suffix_pair_gain": 0.0,
+      "bpc_cost": 0.0,
+      "repeat4_cost": 0.0,
+      "gates": {
+        "semantic_margin_gain": false,
+        "same_suffix_pair_gain": false,
+        "bpc_cost": true,
+        "repeat4": true,
+        "binary_basis_moved": true
+      },
+      "passed": false
+    },
+    "permuted_code_candidate": {
+      "config": {
+        "name": "multi_horizon_predictive",
+        "family": "predictive_directional",
+        "rotation": 1,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 2,
+      "validation_bpc": 10.363833452962245,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.494140625,
+        "same_suffix_pair_margin": 0.037877097725868225,
+        "last2_pair_accuracy": 0.5,
+        "full_context_pair_gain": -0.005859375,
+        "true_continuation_bpc": 10.437881469726562,
+        "foil_continuation_bpc": 10.38520336151123,
+        "semantic_margin_bpc": -0.05267908424139023,
+        "semantic_win_rate": 0.4375,
+        "state_signature_unique": 0.58203125
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁킨잦멈썩미션듭종탔까팩잽정션옵테았펀정확높맞잊권컵뺨포키헤넨뜬뢰듣\n뒀떤까들여권랐숍들젖특웅의것잦뜬궂랐\n넷옆울들짓들잦멈듭툰미켰잽집펀쑥꼬잊딪확뽑잽좀슬잽펀좀뿜컵관좀션딪좀딪민력값낙맥빛검죠",
+          "오늘 아침에 일어나니잊찔랐퀴좁로잦확특러썹우랐꿨우컥람잃잦트짜종께잽좀관능토정끔헝숍가의랐를트들잦들흰툰트빡포잽잊곪권헌\n없정까립우페탈헌뚝탔관숍잽\n미좀관(곪주트흰특쇼제뼈땀뿜습듭댄께우력랐잽랐짜션들들돈퇴들잊",
+          "한글은 세종대왕이 만든볶셀뼈컵댄트핀집희력깬좁뻤뜩파콤웬좀주곪밀파멘력망낙릭우정켰종크꼬옛정관트특잦립짜관트뭇헌께우습잦썩릭낳까턴튼예텅빡꼭튼잽된꼈에\n꼬랐께우쏘갈습샀시났(촬변갓밉콤억튼깬깨네튼잽썩우둬썩검릭궂좇",
+          "인공지능이란 컴퓨터가꽈잽\n송력쳤음꽈의맛잦좀완툭러턴격낸꽈옵꽈관확염콤잊젖권권몇뢰쫓뾰댄잊종션팩빡확에낸릭우일뾰가력짊렸웬뻤르빅쑥꼬벤빡\n판먹뿜튼뿜서제매짜듭킬혐윤밝렸력짓멘힐먹썩짜파멘큽습래뀔족맏옆잦좀께엎잃긋"
+        ],
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.7291666666666666
+      },
+      "binary_sign_change": 0.006133342760180995,
+      "parameters": 56577,
+      "xnor_eligible_ops_per_token": 128264,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 128,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.889444351196289,
+          "gradient": 0.5731168985366821,
+          "ce": 7.400585651397705,
+          "frame": 0.8169743418693542,
+          "predictive": 0.9298971891403198
+        },
+        {
+          "step": 2,
+          "loss": 7.78255033493042,
+          "gradient": 0.44527846574783325,
+          "ce": 7.298231601715088,
+          "frame": 0.806641697883606,
+          "predictive": 0.9228293299674988
+        }
+      ]
+    },
+    "glim_vs_permuted_code": {
+      "semantic_margin_gain_bpc": 0.1040126122534275,
+      "validation_bpc_gain": 0.06008936235025786,
+      "same_suffix_pair_gain": 0.015625,
+      "gates": {
+        "glim_semantic_structure_gain": true,
+        "glim_bpc_structure_gain": true,
+        "same_parameter_count": true,
+        "same_xnor_eligible_ops": true
+      },
+      "passed": true
+    }
+  },
+  "verdict": "NO_CONFIRMED_LEARNED_MEANING_FORMULA",
+  "packed_execution": {
+    "xnor_eligible_reported_per_candidate": true,
+    "actual_packed_xnor": 0
+  },
+  "claim_boundary": "Float backpropagation trains latent binary weights in this formula search; no no-BP or executed-packed claim is made.",
+  "predictive_objective": {
+    "control_horizons": [
+      1,
+      1,
+      1
+    ],
+    "candidate_horizons": [
+      1,
+      4,
+      16
+    ],
+    "target": "reversible GLIM 58-bit frame plus deterministic field parities",
+    "positive": "true future frame XNOR agreement",
+    "negative": "batch-rolled false future frame XNOR agreement",
+    "inference_extra_ops": 0,
+    "training_head_can_be_dropped": true
+  }
+}

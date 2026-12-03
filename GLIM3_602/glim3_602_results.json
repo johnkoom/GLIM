@@ -1,0 +1,85 @@
+{
+  "experiment": "GLIM3_602_BINARY_TOKEN_ADDRESS_SCOUT_V1",
+  "completed": true,
+  "source": {
+    "data_m": 100,
+    "source_bpc": 3.5835697666016784,
+    "step0_max_abs": 0.0
+  },
+  "config": {
+    "steps": 200,
+    "batch_size": 4,
+    "seq_len": 256,
+    "core_lr": 0.0001,
+    "address_lr": 0.0004,
+    "address_bits_per_token": 512,
+    "address_scale": 0.125,
+    "address_warmup": 50,
+    "binary_forward": true,
+    "float_training_scaffold": "STE/backprop/AdamW"
+  },
+  "curve": [
+    {
+      "step": 50,
+      "train_A_bpc": 3.4890134139150057,
+      "train_B_bpc": 3.5117791013750175,
+      "A_bpc": 3.8483390881284585,
+      "B_bpc": 3.8374322063847153,
+      "gain": 0.010906881743743213,
+      "address_scale": 0.125
+    },
+    {
+      "step": 100,
+      "train_A_bpc": 3.5853405526979634,
+      "train_B_bpc": 3.6556092241874896,
+      "A_bpc": 3.7885328952128456,
+      "B_bpc": 3.823687008962458,
+      "gain": -0.035154113749612304,
+      "address_scale": 0.125
+    },
+    {
+      "step": 150,
+      "train_A_bpc": 4.186699561253782,
+      "train_B_bpc": 4.191795407198847,
+      "A_bpc": 3.7239200451795935,
+      "B_bpc": 3.746971782783653,
+      "gain": -0.02305173760405932,
+      "address_scale": 0.125
+    },
+    {
+      "step": 200,
+      "train_A_bpc": 3.672904831454159,
+      "train_B_bpc": 3.662365390643984,
+      "A_bpc": 3.6980735035076884,
+      "B_bpc": 3.695272422073086,
+      "gain": 0.002801081434602448,
+      "address_scale": 0.125
+    }
+  ],
+  "final": {
+    "A": {
+      "windows": 128,
+      "tokens": 32768,
+      "ce": 2.525117665529251,
+      "bpc": 3.642974733720167,
+      "accuracy": 0.462371826171875
+    },
+    "B": {
+      "windows": 128,
+      "tokens": 32768,
+      "ce": 2.5290474221110344,
+      "bpc": 3.6486441740526065,
+      "accuracy": 0.46356201171875
+    },
+    "gain": -0.005669440332439546
+  },
+  "address": {
+    "rows": 2560,
+    "unique_rows": 2560,
+    "unique_rate": 1.0,
+    "positive_rate": 0.5679489374160767
+  },
+  "verdict": "BINARY_ADDRESS_NO_SIGNAL",
+  "elapsed_seconds": 200.32900040014647,
+  "peak_gpu_gib": 0.773984432220459
+}

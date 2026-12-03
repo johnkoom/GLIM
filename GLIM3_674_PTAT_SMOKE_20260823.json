@@ -1,0 +1,202 @@
+{
+  "experiment": "GLIM3_674_PARALLEL_TRIADIC_AUTOREGRESSIVE_TOKEN_V1",
+  "verdict": "PARALLEL_TRIADIC_TOKEN_1X_PASS",
+  "configuration": {
+    "seed": 674101,
+    "smoke": true,
+    "train_chars_pool": 100000,
+    "steps": 3,
+    "batch_size": 4,
+    "observed_train_tokens": 768,
+    "seq_len": 64,
+    "dim": 64,
+    "layers": 2,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "one_time_step_per_character": true,
+    "factorized_chain": "TYPE -> C -> J|C -> T|C,J",
+    "active_vocabulary_exact_normalization": true,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "ef7c02e43822719c5aa2663d5b472bfa51fae8f78e2af0e28a3ac63b2916ed04",
+    "dependency_652": "79987b35a054698db766162c4198851fa5aa64b31d3580e787598a9a1a898e1b",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "8e6345714e320f5afa6c51ec6f359e9d7250c582bf7b48031c55e92dde0c417e",
+    "test_starts": "810cca66148356a1b940f384c4855336ea33755c22ac091507972de9e93d7015"
+  },
+  "map_audit": {
+    "hangul_rows": 1804,
+    "frequency_bins": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "shuffle_moved_rate": 1.0,
+    "true_tuple_multiset_sha256": "db4b2b659bcb20d0e0c40e452f7d3d06eff00440109389a8855826d6b9764e13",
+    "shuffle_tuple_multiset_sha256": "db4b2b659bcb20d0e0c40e452f7d3d06eff00440109389a8855826d6b9764e13",
+    "token_unique_triples": 1804,
+    "maps_sha256": {
+      "TRUE": "d1466c1e96422b8924c5042a006fc549e6c68727100ba5042e06d5d5256061d3",
+      "TOKEN": "03169bf5fd11674a86eb964e4b7afc631a7641f1b80e48189309fab093223bb4",
+      "SHUFFLE": "f8d4b467ac0765391ad81ee2dd0ac9f159d7ffffedb020bc644681199d9700d7"
+    }
+  },
+  "support_audit": {
+    "TRUE": {
+      "other_tokens": 13,
+      "hangul_tokens": 1804,
+      "active_triples": 1804
+    },
+    "TOKEN": {
+      "other_tokens": 13,
+      "hangul_tokens": 1804,
+      "active_triples": 1804
+    },
+    "SHUFFLE": {
+      "other_tokens": 13,
+      "hangul_tokens": 1804,
+      "active_triples": 1804
+    }
+  },
+  "identity_audit": {
+    "parameter_counts": {
+      "BASE": 349203,
+      "TRUE": 349203,
+      "TOKEN": 349203,
+      "SHUFFLE": 349203
+    },
+    "parameter_identity_max_error": 0.0,
+    "step0": {
+      "expected_uniform_nll": 7.504942068396171,
+      "max_expected_error": 9.5367431640625e-07,
+      "max_arm_error": 9.5367431640625e-07,
+      "finite": true
+    },
+    "finite": true
+  },
+  "training_curve": [
+    {
+      "step": 1,
+      "seconds": 0.2971675395965576,
+      "train_bpc": {
+        "BASE": 10.820212806667225,
+        "TRUE": 10.824396800597416,
+        "TOKEN": 10.825333762079318,
+        "SHUFFLE": 10.825367470678886
+      }
+    },
+    {
+      "step": 2,
+      "seconds": 0.33966755867004395,
+      "train_bpc": {
+        "BASE": 10.810526743770632,
+        "TRUE": 10.796536987018849,
+        "TOKEN": 10.806478272169322,
+        "SHUFFLE": 10.803915730671466
+      }
+    },
+    {
+      "step": 3,
+      "seconds": 0.38143157958984375,
+      "train_bpc": {
+        "BASE": 10.799784019467138,
+        "TRUE": 10.76015371326352,
+        "TOKEN": 10.787291199708463,
+        "SHUFFLE": 10.770419013728219
+      }
+    }
+  ],
+  "evaluation": {
+    "windows": 8,
+    "tokens": 512,
+    "bpc": {
+      "BASE": 10.785284042358398,
+      "TRUE": 10.715657234191895,
+      "TOKEN": 10.775616645812988,
+      "SHUFFLE": 10.745845794677734
+    },
+    "window_bpc": {
+      "BASE": [
+        10.792445182800293,
+        10.78689193725586,
+        10.789567947387695,
+        10.78536605834961,
+        10.788566589355469,
+        10.789653778076172,
+        10.776905059814453,
+        10.77287769317627
+      ],
+      "TRUE": [
+        10.721078872680664,
+        10.719554901123047,
+        10.720551490783691,
+        10.712348937988281,
+        10.729011535644531,
+        10.7061767578125,
+        10.710528373718262,
+        10.70600700378418
+      ],
+      "TOKEN": [
+        10.771851539611816,
+        10.776209831237793,
+        10.790142059326172,
+        10.780526161193848,
+        10.766409873962402,
+        10.781784057617188,
+        10.768854141235352,
+        10.769155502319336
+      ],
+      "SHUFFLE": [
+        10.764448165893555,
+        10.740236282348633,
+        10.753061294555664,
+        10.751737594604492,
+        10.737687110900879,
+        10.74656867980957,
+        10.7401123046875,
+        10.732911109924316
+      ]
+    }
+  },
+  "adjudication": {
+    "comparisons": {
+      "BASE_minus_TRUE": {
+        "mean": 0.06962704658508301,
+        "ci95": [
+          0.06542836129665375,
+          0.07436459958553314
+        ],
+        "positive_rate": 1.0
+      },
+      "TOKEN_minus_TRUE": {
+        "mean": 0.05995941162109375,
+        "ci95": [
+          0.05183154046535492,
+          0.0674211323261261
+        ],
+        "positive_rate": 1.0
+      },
+      "SHUFFLE_minus_TRUE": {
+        "mean": 0.03018808364868164,
+        "ci95": [
+          0.022459590435028078,
+          0.03702597022056579
+        ],
+        "positive_rate": 1.0
+      }
+    },
+    "gates": {
+      "base_minus_true_ge_003_ci_positive": true,
+      "token_minus_true_ge_0015_ci_positive": true,
+      "shuffle_minus_true_ge_0015_ci_positive": true
+    }
+  },
+  "elapsed_seconds": 2.896533727645874,
+  "claim_boundary": "Tiny full-character LM with exact active-vocabulary normalization; factorized arms use one temporal step and autoregressive within-token C/J/T probability."
+}

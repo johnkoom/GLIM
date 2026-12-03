@@ -1,0 +1,118 @@
+{
+  "experiment": "GLIM3_713_GLIM_VARIABLE_EXECUTABLE_STREAM_V1",
+  "verdict": "KILL_GVES_1M_GATE_FAIL",
+  "configuration": {
+    "seed": 713101,
+    "short_order": 20,
+    "long_order": 64,
+    "long_min_count": 2,
+    "hash_table_bits": 24,
+    "train_chars": 1000000,
+    "validation_chars": 200000,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "provenance": {
+    "code_sha256": "0d0d1b6338c84f299e37daf4351ea95c6e8202bf46a444c9c43e4def00e40b86",
+    "encoder_sha256": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "a380be6b857cffbaf34f9eb37ea734ec1b1d223d2e7ed7acfdc5fccf042a49f3",
+    "validation_sha256": "4eb079f1d13a0dfc04ba12305e866e60949ea75bed583a1c830d04367a2baf6f"
+  },
+  "code_audit": {
+    "TRUE": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "SHUFFLE": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "3666839bb690cd5771f79b52a4ecd9f83e6b860767db890578449133afe3ea00",
+      "lengths_sha256": "acc67ceb9b5ddc70fdcab2f2828f3776a06e6311fed4ebea636ae58d4e92289e"
+    },
+    "TOKEN": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "7544175cd9a0a7c7214f3ea390dc86c89da7dd6d9c4577a0589053b78d037b4a",
+      "lengths_sha256": "0c692db53ed5d05187194aa34fbc19fffddf236d69d540b49ca571702e5af66c"
+    }
+  },
+  "scores": {
+    "TRUE": {
+      "bpc": 5.24802309296205,
+      "validation_bits": 4104005,
+      "mean_validation_bits_per_char": 20.520025,
+      "long_read_rate": 0.697463331550522,
+      "short_read_rate": 0.30175255634435144,
+      "global_read_rate": 0.0007841121051265776,
+      "hash_inserted": 5456796,
+      "hash_matched_updates": 15075852,
+      "hash_dropped_updates": 2553,
+      "hash_insertion_drop_rate": 0.00012432310742904344,
+      "hash_load": 0.32525038719177246,
+      "finite": true,
+      "elapsed_seconds": 4.9441139999980805
+    },
+    "SHUFFLE": {
+      "bpc": 5.393623302998908,
+      "validation_bits": 4392793,
+      "mean_validation_bits_per_char": 21.963965,
+      "long_read_rate": 0.7255500088440315,
+      "short_read_rate": 0.27371970406982526,
+      "global_read_rate": 0.000730287086143144,
+      "hash_inserted": 5398018,
+      "hash_matched_updates": 16506363,
+      "hash_dropped_updates": 2257,
+      "hash_insertion_drop_rate": 0.00010302813238617445,
+      "hash_load": 0.32174694538116455,
+      "finite": true,
+      "elapsed_seconds": 3.1834181999875
+    },
+    "TOKEN": {
+      "bpc": 5.412205858439097,
+      "validation_bits": 4950458,
+      "mean_validation_bits_per_char": 24.75229,
+      "long_read_rate": 0.7813248794353977,
+      "short_read_rate": 0.21801336361201326,
+      "global_read_rate": 0.0006617569525890332,
+      "hash_inserted": 4922099,
+      "hash_matched_updates": 19741942,
+      "hash_dropped_updates": 1245,
+      "hash_insertion_drop_rate": 5.04757982534644e-05,
+      "hash_load": 0.2933799624443054,
+      "finite": true,
+      "elapsed_seconds": 3.9245604000025196
+    },
+    "TOKEN_BIGRAM": {
+      "bpc": 4.872296642791897,
+      "finite": true
+    }
+  },
+  "control_minus_true_bpc": {
+    "SHUFFLE": 0.1456002100368572,
+    "TOKEN": 0.16418276547704647
+  },
+  "true_minus_token_bigram_bpc": 0.3757264501701538,
+  "gates": {
+    "all_finite": true,
+    "shuffle_minus_true_ge_0_15": false,
+    "token_minus_true_ge_0_15": true,
+    "true_minus_bigram_le_0_15": false,
+    "true_bpc_le_5_25": true,
+    "hash_drop_lt_0_01": true,
+    "unique_roundtrip": true,
+    "control_multisets": true,
+    "controls_moved": true
+  },
+  "elapsed_seconds": 13.415337000013096,
+  "claim_boundary": "Padding-free GLIM executable-bit 1M CPU gate; not 10M/3-seed, packed speed or Transformer victory."
+}

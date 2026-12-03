@@ -1,0 +1,317 @@
+{
+  "experiment_name": "GLIM55E_ROLLING_LEDGER_SCALE_COMPRESSION",
+  "question": "55D 정확 장부를 O(T) 굴림 장부로 압축해도 공동 승리를 보존하는가",
+  "claim_boundary": "파이썬 로컬 굴림식의 의미·계산량 검증이다. GPU 해시 장부의 실제 2G 처리량은 GLIM60에서 따로 측정한다.",
+  "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+  "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+  "device": "cuda",
+  "verification": {
+    "max_error": 7.62939453125e-06,
+    "relative_error": 4.1780457483475305e-07,
+    "argmax_mismatch": 0.0
+  },
+  "holdout": {
+    "documents_total": 2000,
+    "common_holdout_documents": 42,
+    "characters": 41262,
+    "unknown_rate": 0.008555087004992487,
+    "held_out_for_event_seed": 5901,
+    "held_out_for_ledger_seed": 6101
+  },
+  "windows": 128,
+  "scanner": {
+    "mode": "rolling_end_evidence_24",
+    "span": 24,
+    "exact_seconds": 0.43985749999410473,
+    "rolling_seconds": 0.03336979998857714,
+    "speedup": 13.181304657045379,
+    "score_correlation": 0.9527459740638733,
+    "direct_role_accuracy": 0.875
+  },
+  "validation": {
+    "baseline": {
+      "ce": 1.7555618286132812,
+      "bpc": 2.5327403441143415,
+      "ppl": 5.786697961329249
+    },
+    "event_only": {
+      "ce": 1.7492159605026245,
+      "bpc": 2.5235851916609615,
+      "ppl": 5.750092608482611
+    },
+    "ledger_only": {
+      "ce": 1.7558783292770386,
+      "bpc": 2.533196958052382,
+      "ppl": 5.788529744940046
+    },
+    "full": {
+      "ce": 1.7495450973510742,
+      "bpc": 2.5240600357599936,
+      "ppl": 5.751985487333062
+    }
+  },
+  "roles": {
+    "baseline": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      ],
+      "sealed_accuracy_mean": 0.8125
+    },
+    "event_only": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      ],
+      "sealed_accuracy_mean": 0.8125
+    },
+    "ledger_only": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.9375,
+          "sealed_agent_accuracy": 0.9375,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        }
+      ],
+      "sealed_accuracy_mean": 0.9166666666666666
+    },
+    "full": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.9375,
+          "sealed_agent_accuracy": 0.9375,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        }
+      ],
+      "sealed_accuracy_mean": 0.9166666666666666
+    }
+  },
+  "generation": {
+    "baseline": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "continuation": " 이 연구를 통해 우리가 어떤 사람들이 어떤 사람인지를 알아보고 그 사람의 연구 결과를 분석하는 데 도움을 줄 수 있다고 생각한다. 그러나 이 연구 결과는 우리가 연구 결과를 통해 얻은 결과에 대해 우리가 어떤 결과를 얻었는지를 ",
+          "trigram_repeat_rate": 0.2857142857142857,
+          "unique_character_ratio": 0.375
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 ",
+          "trigram_repeat_rate": 0.7301587301587302,
+          "unique_character_ratio": 0.1640625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "continuation": " 비만에 대한 연구를 집중적으로 했으며, 우리와 비교하는 데 많은 어려움을 겪었다. 만성적인 관절염 관리에 대한 지속적인 연구 결과들을 검토하고자 한다.\n나는 지난 몇 년간 내가 연구한 연구 결과를 바탕으로, 이 연구에 대해 적절",
+          "trigram_repeat_rate": 0.10317460317460314,
+          "unique_character_ratio": 0.46875
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "continuation": " 곧 언어가 주체의 언어가 되어 있다는 것이다. 이러한 언어 이해는 언어가 언어의 사용 방법을 규정한다는 의미에서 언어의 이해 체계를 구성하는 지표라고 보았다.\n그러나 언어 이해의 가능성을 제기하고자 하는 시도는 언어 이해를 위한",
+          "trigram_repeat_rate": 0.18253968253968256,
+          "unique_character_ratio": 0.3828125
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 상대방이 이해를 하고 있는지 여부를 먼저 알 필요가 있다. 다시 말해서 문제를 이해하는 것과 관련한 질문을 하는 것이다.\n문제를 풀려면 그 문제를 어떻게 배워야 할지 모르겠다는 생각이 들 때가",
+          "trigram_repeat_rate": 0.07936507936507942,
+          "unique_character_ratio": 0.4375
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "continuation": " 도착했다. 그 마을은 작은 마을이었는데, 이상하게도 그 마을의 작은 마을에 살고 있는 사람 몇 명이 그 마을에 발을 들여놓고 있었다. 그 마을은 작은 마을 사람들이 가장 먼저 찾는 곳인 마을이었다. 그곳에는 모든 사람들이 모두 ",
+          "trigram_repeat_rate": 0.2936507936507936,
+          "unique_character_ratio": 0.328125
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.39087301587301587,
+      "mean_unique_character_ratio": 0.310546875,
+      "elapsed_seconds": 7.344154799997341
+    },
+    "full": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "continuation": " 이 연구를 통해 우리가 연구하고 있는 연구 방법을 연구하고 있다. 이 연구는 연구 방법론의 기초가 되는 연구 방법론을 연구 방법론으로 활용하고 있다. 연구 방법론은 연구 방법론의 연구 방법론을 연구 방법론으로 활용하고 있다. 연",
+          "trigram_repeat_rate": 0.5555555555555556,
+          "unique_character_ratio": 0.2265625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능",
+          "trigram_repeat_rate": 0.6825396825396826,
+          "unique_character_ratio": 0.203125
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "continuation": " 유격수 우리가 이 사건을 어떻게 이해하고 있냐고 물었고, 그는 그런 생각을 할 수 없다고 했다.\n그는 \"그때 그런 생각을 하면서 우리는 그 사실을 알게 되었다. 아마도 우리들은 그 사건을 '유명 인사'라고 부르는 것을 당연하게 ",
+          "trigram_repeat_rate": 0.11904761904761907,
+          "unique_character_ratio": 0.421875
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "continuation": " 언어의 이해가 전 사회 전체에 미치는 영향을 탐구하는 것과도 같다. 이것은 다른 언어에 의해 표현된 이미지와 문화적 요소가 다르다는 것을 의미한다. 언어는 언어를 사회적으로 연결시키고 그 언어적 기능을 발달시키며 동시에 그러한 ",
+          "trigram_repeat_rate": 0.05555555555555558,
+          "unique_character_ratio": 0.4453125
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 인공지능은 물체나 기술에 의해서 분석되는 것이 아니라 이미 언급한 바와 같이 우리가 사물에 대한 기억이나 사물에 대해서 많이 알고 있다는 것이다.\n물체의 내부에 기능적 분포가 있다. 생물학적 ",
+          "trigram_repeat_rate": 0.0714285714285714,
+          "unique_character_ratio": 0.4453125
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "continuation": " 산사태가 일어나 소나무 숲에 숨어 죽고 말았다. 산나무는 그만 죽고 말았다.\n그 이튿날 새벽, 새 나무꾼은 마을의 가장 어두운 이 집에 숨어 마을 사람들을 죽이고 쫓아냈다. 그 사람은 죽어 없어졌다. 그 산나무 아래에는 사람이 ",
+          "trigram_repeat_rate": 0.1507936507936508,
+          "unique_character_ratio": 0.359375
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.38591269841269843,
+      "mean_unique_character_ratio": 0.3037109375,
+      "elapsed_seconds": 7.104701000003843
+    }
+  },
+  "aggregate": {
+    "full_bpc_gain": 0.008680308354347854,
+    "exact_full_bpc": 2.524156174061826,
+    "rolling_full_bpc": 2.5240600357599936,
+    "event_bpc_contribution": 0.009136922292388494,
+    "baseline_role_accuracy": 0.8125,
+    "exact_full_role_accuracy": 0.9166666666666666,
+    "rolling_full_role_accuracy": 0.9166666666666666,
+    "full_role_gain": 0.10416666666666663,
+    "ledger_role_contribution": 0.10416666666666663,
+    "generation_repeat_delta": -0.004960317460317443,
+    "generation_unique_delta": -0.0068359375,
+    "generation_runtime_ratio": 0.9673953223325868
+  },
+  "zero_start_logits_max_abs": 0.0,
+  "gates": {
+    "checkpoint_sha_exact": true,
+    "integration_identity_exact": true,
+    "common_holdout_unchanged": true,
+    "selected_windows_unknown_zero": true,
+    "zero_start_logits_exact": true,
+    "score_correlation_ge_099": false,
+    "direct_rolling_role_ge_085": true,
+    "full_bpc_gain_ge_0005": true,
+    "full_bpc_not_worse_than_exact_by_0001": true,
+    "event_bpc_contribution_ge_0003": true,
+    "full_role_gain_ge_002": true,
+    "full_role_not_worse_than_exact_by_002": true,
+    "ledger_role_contribution_ge_005": true,
+    "generation_repeat_delta_le_002": true,
+    "generation_unique_delta_ge_neg002": true,
+    "runtime_ratio_le_115": true,
+    "scanner_speedup_ge_2": true
+  },
+  "numeric_verdict": "GLIM55E_NUMERIC_FAIL",
+  "webapp_visual_audit": "COMPLETED_NO_MAJOR_COLLAPSE_BUT_CANNOT_RESCUE_SCORE_IDENTITY_FAIL",
+  "final_verdict": "GLIM55E_FAIL_SCORE_IDENTITY",
+  "elapsed_seconds": 33.42640471458435
+}

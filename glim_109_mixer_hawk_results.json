@@ -1,0 +1,117 @@
+{
+  "experiment_name": "GLIM109_MIXER_HAWK",
+  "question": "같은 58비트 50M T256에서 HAWK RG-LRU가 본체 B를 이기는가.",
+  "smoke": false,
+  "config": {
+    "seq_len": 256,
+    "batch": 24,
+    "hidden": 512,
+    "layers": 6,
+    "lr": 0.0008,
+    "bf16": true,
+    "seed": 1061,
+    "vocab": 1817,
+    "body_b": "RWKV + s=log2τ",
+    "body_hawk": "RecurrentGemma recurrent-only RG-LRU",
+    "cache": "/content/drive/MyDrive/GLIM105/glim_105_corpus_cache_50m.npz"
+  },
+  "tracks": {
+    "B": {
+      "track": "B",
+      "desc": "본체 B RWKV bits58 + s=log2τ",
+      "config": {
+        "sub": "bits58",
+        "decay": "s"
+      },
+      "params": 19877657,
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.153879717673064
+      },
+      "glim_init_max_error": NaN,
+      "halflife_init": {
+        "median": 16.00023651123047,
+        "p10": 1.7392126321792603,
+        "p90": 147.19305419921875,
+        "max": 256.0,
+        "frac_lt2": 0.125,
+        "frac_5_50": 0.4140625,
+        "frac_ge256": 0.001953125
+      },
+      "halflife_final": {
+        "median": 13.616374015808105,
+        "p10": 1.3111785650253296,
+        "p90": 122.62821960449219,
+        "max": 247.12107849121094,
+        "frac_lt2": 0.17740885416666666,
+        "frac_5_50": 0.3951822916666667,
+        "frac_ge256": 0.0
+      },
+      "metrics": {
+        "ce": 2.362917449325323,
+        "bpc": 3.4089692861716423,
+        "ppl": 10.621895132965038,
+        "ce_front": 2.4252264780156754,
+        "ce_mid": 2.344758182413438,
+        "ce_back": 2.3192810457806257
+      },
+      "tail": {
+        "rare_ce": 9.401574492454529,
+        "rare_bpc": 13.563604896812322,
+        "rare_entropy": 4.827327388525009,
+        "rare_tokens": 80,
+        "head_ce": 2.3586187664370724,
+        "head_tokens": 130992
+      },
+      "residual_norm": 0.0,
+      "steps": 8138,
+      "seconds": 930.5723323822021
+    },
+    "HAWK": {
+      "track": "HAWK",
+      "desc": "bits58 + HAWK RG-LRU recurrent-only",
+      "params": 13205785,
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.153879717673064
+      },
+      "metrics": {
+        "ce": 2.36056537553668,
+        "bpc": 3.405575960980962,
+        "ppl": 10.596941010310358,
+        "ce_front": 2.412390812705545,
+        "ce_mid": 2.3440051247091853,
+        "ce_back": 2.32571017742157
+      },
+      "tail": {
+        "rare_ce": 9.390940803289414,
+        "rare_bpc": 13.548263726187457,
+        "rare_entropy": 4.936530005931854,
+        "rare_tokens": 80,
+        "head_ce": 2.3562717272333424,
+        "head_tokens": 130992
+      },
+      "steps": 8138,
+      "seconds": 5051.015559434891
+    }
+  },
+  "glim60_bpc": 2.9125728549,
+  "seconds": 5997.905831575394,
+  "partial": false,
+  "verdict": {
+    "pass": false,
+    "bpc_gain_hawk_vs_b": 0.003393325190680141,
+    "back_gain_hawk_vs_b": -0.0064291316409441635,
+    "b_bpc": 3.4089692861716423,
+    "hawk_bpc": 3.405575960980962,
+    "b_vs_glim60_pct_behind": 17.04322796377519,
+    "hawk_vs_glim60_pct_behind": 16.926721858701413,
+    "params_b": 19877657,
+    "params_hawk": 13205785,
+    "rule": "같은 런 HAWK BPC ≤ B BPC − 0.010",
+    "next_if_pass": "HAWK로 T512 기울기. 50M 승리가 2G 1.5는 아님.",
+    "next_if_fail": "이 HAWK 접음. v44/v45 어텐션 재탕 아님. 다른 상태 큰 믹서."
+  }
+}

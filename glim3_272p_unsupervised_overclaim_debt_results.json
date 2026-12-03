@@ -1,0 +1,97 @@
+{
+  "code_version": "GLIM3_272P_UNSUPERVISED_OVERCLAIM_DEBT_V1",
+  "verdict": "GLIM3_272P_OVERCLAIM_DEBT_DEVELOPMENT_FAIL",
+  "split_audit": {
+    "offset": 2800000,
+    "valid": 400000,
+    "unique": 377668,
+    "duplicates_removed": 16768,
+    "excluded_prior_exact": 5564,
+    "documents_scanned": 42615,
+    "train": 302247,
+    "test": 75421,
+    "exact_train_test_overlap": 0,
+    "exact_prior_overlap": 0
+  },
+  "vocabulary": 29623,
+  "folds": [
+    {
+      "fit_rows": 150920,
+      "calibration_rows_source": 151327,
+      "graph_pairs": 942322,
+      "queries": 2000,
+      "main_claims": 1996,
+      "main_updates": 476002,
+      "control_updates": {
+        "272501": 476002,
+        "272502": 476003,
+        "272503": 476002
+      }
+    },
+    {
+      "fit_rows": 151327,
+      "calibration_rows_source": 150920,
+      "graph_pairs": 941343,
+      "queries": 2000,
+      "main_claims": 1994,
+      "main_updates": 477634,
+      "control_updates": {
+        "272501": 477635,
+        "272502": 477635,
+        "272503": 477636
+      }
+    }
+  ],
+  "test_queries": 1545,
+  "accuracy_percent": {
+    "기준": 49.64401294498382,
+    "과잉주장빚": 48.6084142394822
+  },
+  "control_accuracy_percent": {
+    "272501": 48.80258899676375,
+    "272502": 48.737864077669904,
+    "272503": 48.80258899676375
+  },
+  "strongest_control_seed": "272501",
+  "delta_percent_points": {
+    "main_vs_base": -1.03559870550162,
+    "main_vs_strongest_control": -0.19417475728155154
+  },
+  "bootstrap_vs_base": {
+    "sentences": 1484,
+    "ci95": [
+      -2.197802197802198,
+      0.12919896640826875
+    ]
+  },
+  "bootstrap_vs_control": {
+    "sentences": 1484,
+    "ci95": [
+      -0.7147498375568551,
+      0.3246753246753247
+    ]
+  },
+  "debt_state": {
+    "dtype": "int8",
+    "bytes": 29623,
+    "nonzero": 23735,
+    "positive": 19412,
+    "negative": 4323,
+    "minimum": -16,
+    "maximum": 127
+  },
+  "gates": {
+    "G1_base_exact_reproduction": true,
+    "G2_calibration_each_fold_ge_2000": true,
+    "G3_gain_over_base_ge_1pp": false,
+    "G4_base_bootstrap_low_gt_zero": false,
+    "G5_gain_over_control_ge_05pp": false,
+    "G6_control_bootstrap_low_gt_zero": false,
+    "G7_q7_local_state": true
+  },
+  "claim_boundary": [
+    "외부8 개발판의 정답무표지 과잉주장 Q7 빚",
+    "외부9 독립 재현 전 승격 아님",
+    "자유생성·101·packed-XNOR 주장이 아님"
+  ]
+}

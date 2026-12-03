@@ -1,0 +1,177 @@
+{
+  "schema": "GLIM4_01_PREDICTIVE_ADDRESS_ROUTER_V1",
+  "verdict": "KILL_PREDICTIVE_ADDRESS_ROUTER",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_PREDICTIVE_ADDRESS_ROUTER_100K.json",
+    "train_chars": 100000,
+    "calibration_chars": 25000,
+    "test_chars": 25000,
+    "window_characters": 64,
+    "address_families": 7,
+    "em_iterations": 100,
+    "weight_floor": 1e-08
+  },
+  "algorithm": {
+    "state": "last 64 causal GLIM frames",
+    "address": "seven non-exact field-equality successor distributions",
+    "router": "calibration-only likelihood EM over 7 scalar address reliabilities plus bigram",
+    "embedding_attention_matrix_multiply": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "weights": {
+        "BIGRAM": 0.8680821949208567,
+        "CURRENT_CHO": 0.0009694873927692843,
+        "CURRENT_JUNG": 0.0008321435317200662,
+        "CURRENT_JONG": 0.009212609808629039,
+        "SEAM_JONG_CHO": 0.021221443594635018,
+        "VOWEL_FLOW": 0.019201466935165782,
+        "CURRENT_CHO_JUNG": 0.07220735766889888,
+        "CURRENT_JUNG_JONG": 0.008273296147325337
+      },
+      "calibration_bpc": 5.336702458597027,
+      "exact_bigram_bpc": 6.015398930916636,
+      "mixture_bpc": 5.780186003972445,
+      "gain_over_exact_bigram": 0.23521292694418916,
+      "structural_weight": 0.1319178050791434,
+      "finite": true,
+      "calibration_audit": [
+        6984,
+        128893,
+        24332
+      ],
+      "test_audit": {
+        "exact_pair_candidates_excluded": 6246,
+        "mean_active_families": 5.185814865189215,
+        "query_coverage": 0.9740379230338427
+      }
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "weights": {
+        "BIGRAM": 0.8651470927014587,
+        "CURRENT_CHO": 2.52691330646038e-07,
+        "CURRENT_JUNG": 6.944614308723304e-08,
+        "CURRENT_JONG": 0.0029851924960212013,
+        "SEAM_JONG_CHO": 0.01565238289795913,
+        "VOWEL_FLOW": 0.02444167684917399,
+        "CURRENT_CHO_JUNG": 0.08658114732540666,
+        "CURRENT_JUNG_JONG": 0.005192185592506628
+      },
+      "calibration_bpc": 5.332264642527209,
+      "exact_bigram_bpc": 6.015398930916636,
+      "mixture_bpc": 5.775432204941591,
+      "gain_over_exact_bigram": 0.23996672597504337,
+      "structural_weight": 0.13485290729854132,
+      "finite": true,
+      "calibration_audit": [
+        6984,
+        121849,
+        24332
+      ],
+      "test_audit": {
+        "exact_pair_candidates_excluded": 6246,
+        "mean_active_families": 4.902832226578126,
+        "query_coverage": 0.9739179134330747
+      }
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "weights": {
+        "BIGRAM": 0.8582693729240229,
+        "CURRENT_CHO": 0.0007703692543980266,
+        "CURRENT_JUNG": 8.869149847478979e-08,
+        "CURRENT_JONG": 0.0008311907167730766,
+        "SEAM_JONG_CHO": 0.021893464198764163,
+        "VOWEL_FLOW": 0.015134450525616407,
+        "CURRENT_CHO_JUNG": 0.09364656783376128,
+        "CURRENT_JUNG_JONG": 0.00945449585516543
+      },
+      "calibration_bpc": 5.32409099533858,
+      "exact_bigram_bpc": 6.015398930916636,
+      "mixture_bpc": 5.764750240223242,
+      "gain_over_exact_bigram": 0.25064869069339357,
+      "structural_weight": 0.14173062707597686,
+      "finite": true,
+      "calibration_audit": [
+        6984,
+        111487,
+        24304
+      ],
+      "test_audit": {
+        "exact_pair_candidates_excluded": 6246,
+        "mean_active_families": 4.543883510680854,
+        "query_coverage": 0.9735178814305144
+      }
+    }
+  },
+  "comparisons": {
+    "exact_bigram_minus_true": {
+      "delta_bpc": 0.23521292694418916,
+      "ci95_low": 0.19273103206833944,
+      "ci95_high": 0.2776948218200389,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "shuffle_minus_true": {
+      "delta_bpc": -0.004753799030854216,
+      "ci95_low": -0.010288441195354698,
+      "ci95_high": 0.0007808431336462657,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": -0.01543576374920447,
+      "ci95_low": -0.021836715264352144,
+      "ci95_high": -0.009034812234056794,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "base_minus_true_ge_0_10": true,
+    "base_minus_true_ci_positive": true,
+    "shuffle_minus_true_ge_0_05": false,
+    "shuffle_minus_true_ci_positive": false,
+    "token_minus_true_ge_0_05": false,
+    "token_minus_true_ci_positive": false,
+    "true_structural_weight_positive": true,
+    "all_finite": true,
+    "matched_frame_multisets": true
+  },
+  "provenance": {
+    "code_sha256": "390b40d5734a1a25516a2100a1c97193e81c78362065f8a25ba3bb41e668ac7e",
+    "design_sha256": "24c80740d837650a59e67006e7be8aadc0ad79f9da05fcd564ada5349be7ebc8",
+    "ledger_dependency_sha256": "6810b01be48269d2db3b8b73a18ad2aaac9b53493de2d92e07f541f61b508b8a",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "956823501f4335c33d8e7ccbebc9a8931de5590214d30a7f2830d39fc5ae5781",
+    "calibration_sha256": "6c4e19b1d95d6b539727de12081a801c42394f0ed59958bba356c271d878360e",
+    "test_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "shuffle_frame_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "7067e4f82029ed21a2f23dbf83edb332c29403b0aedbec3fa2390210a2e418a5"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "96c2c80176eb7ba183da763946b600000178aca41c10a844dfd3e999b38e0e42"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 4.602687900012825
+}

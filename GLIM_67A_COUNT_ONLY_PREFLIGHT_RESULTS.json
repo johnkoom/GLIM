@@ -1,0 +1,593 @@
+{
+  "code_version": "GLIM_67A_COUNT_ONLY_PREFLIGHT_V1",
+  "experiment": "GLIM_67A_COUNT_ONLY_PREFLIGHT",
+  "verdict": "GLIM_67A_VALID_FAIL__INSUFFICIENT_DENOMINATOR",
+  "question": "Does the actual GLIM1 natural corpus contain enough sealed, disjoint relation queries to resolve the registered +3pp GLIM67B gate?",
+  "track": "count-only; no model, training, BPC, accuracy, or generation",
+  "registered_delta": 0.03,
+  "invariants": {
+    "data": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl",
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+    "essay_only": true,
+    "prompt_excluded_to_prevent_repeated_surface_leakage": true,
+    "reference_corpus_characters": 962723852,
+    "max_source_fraction": 0.01,
+    "split": "SHA256(document_id) mod 5; bucket 0 test",
+    "relation_contract": "GLIM3 103B compatible 이/가 -> 을/를 with sentence reset"
+  },
+  "provenance": {
+    "data_sha256": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "code_sha256": "247d20bd8233ac784f1fba522e7d8d23b450d8af53d81c517b0141fd4c09bba9",
+    "checkpoint_metadata": {
+      "experiment_name": "glim_50_finite_role_replay_2g_ep1",
+      "vocab_size": 2561,
+      "frame_width": 58
+    }
+  },
+  "self_test": {
+    "pass": true,
+    "pairs": [
+      [
+        "철수",
+        "영희"
+      ],
+      [
+        "민수",
+        "지수"
+      ]
+    ],
+    "sentence_reset": true,
+    "directed_pair_tuple": true,
+    "address_roundtrip": true,
+    "tensor_contract": {
+      "input_container": "list[int]",
+      "input_dtype": "torch.int64",
+      "lookup_shape": [
+        12,
+        58
+      ],
+      "lookup_dtype": "torch.uint8",
+      "binary": true
+    }
+  },
+  "actual_tensor_path": {
+    "input_container": "list[int]",
+    "input_dtype": "torch.int64",
+    "lookup_shape": [
+      12,
+      58
+    ],
+    "lookup_dtype": "torch.uint8",
+    "binary": true
+  },
+  "source_read": {
+    "rows_seen": 2000,
+    "documents": 2000,
+    "characters": 2036670,
+    "prompt_characters_excluded": 717138
+  },
+  "stages": [
+    {
+      "documents": {
+        "total": 493,
+        "train": 410,
+        "test": 83,
+        "overlap": 0
+      },
+      "characters": 500362,
+      "oov_characters": 3950,
+      "oov_rate": 0.007894284537994492,
+      "events": {
+        "total": 8955,
+        "train": 7510,
+        "test": 1445,
+        "unique_train_pairs": 6184,
+        "unique_test_pairs": 1301,
+        "train_test_pair_overlap": 255,
+        "pair_disjoint_event_occurrences": 1085,
+        "pair_disjoint_unique_pairs": 1046,
+        "eligible_one_pair_one_sentence": 519,
+        "participant_disjoint": 7,
+        "clean_role_swap": 485,
+        "same_subject_new_object": 396,
+        "feasible_by_delay": {
+          "16": 519,
+          "64": 519,
+          "128": 519
+        }
+      },
+      "address_contract": {
+        "frame_width": 58,
+        "known_frame_rows": 2560,
+        "known_frame_row_collisions": 0,
+        "observed_addresses": 2337,
+        "roundtrip_failures": 0,
+        "text_collisions": 0,
+        "input_container": "list[Document] -> str -> numpy.int64 -> torch.long probe"
+      },
+      "statistical_contract": {
+        "registered_delta": 0.03,
+        "paired_difference_support": [
+          -1,
+          0,
+          1
+        ],
+        "worst_case_variance": 1.0,
+        "required_queries_95ci": 4269,
+        "required_queries_80pct_power": 8721,
+        "available_queries": 519,
+        "worst_case_95ci_halfwidth": 0.08603287023277582,
+        "worst_case_80pct_power_detectable_delta": 0.1229759421179049
+      },
+      "gates": {
+        "actual_container_and_dtype": true,
+        "frame_width_58": true,
+        "binary_frame_table": true,
+        "known_frame_rows_unique": true,
+        "address_roundtrip": true,
+        "address_text_collision_zero": true,
+        "document_split_disjoint": true,
+        "sentence_surface_disjoint": true,
+        "direct_event_activation": true,
+        "pair_disjoint_denominator": false,
+        "delay_16_denominator": false,
+        "delay_64_denominator": false,
+        "delay_128_denominator": false,
+        "role_swap_denominator": true,
+        "interference_denominator": true,
+        "oov_le_1pct": true,
+        "wall_clock_le_600s": true,
+        "source_fraction_le_1pct": true
+      },
+      "pass_without_budget_gate": false,
+      "sample_events_for_manual_audit_only": [
+        {
+          "document_id": "GWRW2300001770.1",
+          "sentence_index": 0,
+          "subject": "노인",
+          "object": "비율",
+          "sentence_sha256": "1dcaa2b500692cddd51aff8e93ae329145ef237c611af3808ca71526b553c524"
+        },
+        {
+          "document_id": "GWRW2300001770.1",
+          "sentence_index": 3,
+          "subject": "기관들",
+          "object": "나이",
+          "sentence_sha256": "c60865d8a912bcb74926d4f9082c9a0f287927e8f9528a1c2223df041dd63148"
+        },
+        {
+          "document_id": "GWRW2300001770.1",
+          "sentence_index": 6,
+          "subject": "고령자들",
+          "object": "시험",
+          "sentence_sha256": "ec7437885a2385c0067b79fbaaed3f56b3631058c63325010930000bbbcb0e1b"
+        },
+        {
+          "document_id": "GWRW2300001770.1",
+          "sentence_index": 9,
+          "subject": "차이",
+          "object": "것",
+          "sentence_sha256": "e79a005c2bcbbcf19d567e8bf56918839cbfe4384ee6a3e2bedce839fbaedc75"
+        },
+        {
+          "document_id": "GWRW2300001770.1",
+          "sentence_index": 11,
+          "subject": "무조건적",
+          "object": "조건",
+          "sentence_sha256": "0d83c4f578e5f129d6f596a08be19adbdd0d1149c2bbd040c804b1b9ac1bdaf4"
+        },
+        {
+          "document_id": "GWRW2300002150.1",
+          "sentence_index": 6,
+          "subject": "사람들",
+          "object": "상처",
+          "sentence_sha256": "1df217c2b74a3d8bbc934b900a3da5b97a8108a9297f3001923158b3cf5ce54d"
+        },
+        {
+          "document_id": "GWRW2300002150.1",
+          "sentence_index": 7,
+          "subject": "사람들",
+          "object": "입",
+          "sentence_sha256": "50efe0b719dd12863c0ee3a98a3b99700965489099c802e47dea646ae4f40f93"
+        },
+        {
+          "document_id": "GWRW2300002150.1",
+          "sentence_index": 9,
+          "subject": "반대",
+          "object": "상처",
+          "sentence_sha256": "a7d8ec919b68e0b2731d8bf1acfac71378b5ccba477197ad2f940f8e7344daf6"
+        },
+        {
+          "document_id": "GWRW2300002150.1",
+          "sentence_index": 12,
+          "subject": "규제",
+          "object": "효과",
+          "sentence_sha256": "ed4b5fe6621c6a0f204da21bb32aca81fc5a061b52bd36d95e65b422b2f5d84d"
+        },
+        {
+          "document_id": "GWRW2300002170.1",
+          "sentence_index": 0,
+          "subject": "경우",
+          "object": "차량",
+          "sentence_sha256": "b37bbadb87936268dfc193a32112bfd5b7be547a49be4b7741c69db12aadb5bf"
+        },
+        {
+          "document_id": "GWRW2300002170.1",
+          "sentence_index": 1,
+          "subject": "권리",
+          "object": "운전",
+          "sentence_sha256": "eaa1f94eb038acd850d667763130e69acd9a8f148404bc0e1ca523755631190e"
+        },
+        {
+          "document_id": "GWRW2300002350.1",
+          "sentence_index": 4,
+          "subject": "혐오표현",
+          "object": "상처",
+          "sentence_sha256": "b054438944408825dcae2cc77755fd4e4f19762691fb756d34fd744dceaa467e"
+        }
+      ],
+      "elapsed_seconds": 0.47132480000072974,
+      "scores_opened": false,
+      "models_instantiated": 0,
+      "training_steps": 0,
+      "bpc_computed": false,
+      "accuracy_computed": false,
+      "generation_computed": false,
+      "stage": "initial_500k",
+      "within_wall_budget": true,
+      "within_source_fraction": true,
+      "pass": false
+    },
+    {
+      "documents": {
+        "total": 2000,
+        "train": 1622,
+        "test": 378,
+        "overlap": 0
+      },
+      "characters": 2036670,
+      "oov_characters": 19902,
+      "oov_rate": 0.009771833433987832,
+      "events": {
+        "total": 35749,
+        "train": 29089,
+        "test": 6660,
+        "unique_train_pairs": 21319,
+        "unique_test_pairs": 5650,
+        "train_test_pair_overlap": 1449,
+        "pair_disjoint_event_occurrences": 4367,
+        "pair_disjoint_unique_pairs": 4201,
+        "eligible_one_pair_one_sentence": 2176,
+        "participant_disjoint": 17,
+        "clean_role_swap": 2006,
+        "same_subject_new_object": 1880,
+        "feasible_by_delay": {
+          "16": 2176,
+          "64": 2176,
+          "128": 2176
+        }
+      },
+      "address_contract": {
+        "frame_width": 58,
+        "known_frame_rows": 2560,
+        "known_frame_row_collisions": 0,
+        "observed_addresses": 5631,
+        "roundtrip_failures": 0,
+        "text_collisions": 0,
+        "input_container": "list[Document] -> str -> numpy.int64 -> torch.long probe"
+      },
+      "statistical_contract": {
+        "registered_delta": 0.03,
+        "paired_difference_support": [
+          -1,
+          0,
+          1
+        ],
+        "worst_case_variance": 1.0,
+        "required_queries_95ci": 4269,
+        "required_queries_80pct_power": 8721,
+        "available_queries": 2176,
+        "worst_case_95ci_halfwidth": 0.04201638128486167,
+        "worst_case_80pct_power_detectable_delta": 0.06005848763281763
+      },
+      "gates": {
+        "actual_container_and_dtype": true,
+        "frame_width_58": true,
+        "binary_frame_table": true,
+        "known_frame_rows_unique": true,
+        "address_roundtrip": true,
+        "address_text_collision_zero": true,
+        "document_split_disjoint": true,
+        "sentence_surface_disjoint": true,
+        "direct_event_activation": true,
+        "pair_disjoint_denominator": false,
+        "delay_16_denominator": false,
+        "delay_64_denominator": false,
+        "delay_128_denominator": false,
+        "role_swap_denominator": true,
+        "interference_denominator": true,
+        "oov_le_1pct": true,
+        "wall_clock_le_600s": true,
+        "source_fraction_le_1pct": true
+      },
+      "pass_without_budget_gate": false,
+      "sample_events_for_manual_audit_only": [
+        {
+          "document_id": "GWGR2400049280.1",
+          "sentence_index": 6,
+          "subject": "구매자",
+          "object": "실험",
+          "sentence_sha256": "3cfa1a0c29ff0e60d797a2ae832cde4741f4035b0acf8209b5610febe4f2a258"
+        },
+        {
+          "document_id": "GWGR2400049280.1",
+          "sentence_index": 10,
+          "subject": "것",
+          "object": "현상들",
+          "sentence_sha256": "216c585c5141a6c61bc062070c554a82e31563fba8e8a8c2b01e8c451e726f93"
+        },
+        {
+          "document_id": "GWGR2400049280.1",
+          "sentence_index": 12,
+          "subject": "수",
+          "object": "주변",
+          "sentence_sha256": "a8a22929cb30eb20402170b3c01856a3f27029dfdca769e1c7e6f1537e5a8309"
+        },
+        {
+          "document_id": "GWGR2400049280.1",
+          "sentence_index": 13,
+          "subject": "수",
+          "object": "토끼임",
+          "sentence_sha256": "ddb2c3629d55e9f5dcde5bc7a81c10d66fff7da648f23afcc1a5332386bdd218"
+        },
+        {
+          "document_id": "GWGR2400049280.1",
+          "sentence_index": 14,
+          "subject": "같",
+          "object": "관계",
+          "sentence_sha256": "89f27799baf290f78b6a3145259baaf5d024a07d3112e3636f6d7119e621a32b"
+        },
+        {
+          "document_id": "GWGR2400049280.1",
+          "sentence_index": 17,
+          "subject": "의견",
+          "object": "전체",
+          "sentence_sha256": "ac1de7add3813a1d95b93adc349331cf99c7a320b5a0908413bf80405d37324a"
+        },
+        {
+          "document_id": "GWGR2400049550.1",
+          "sentence_index": 6,
+          "subject": "없",
+          "object": "식품등",
+          "sentence_sha256": "1b58c76e79582d52904415e60b3de61e37ac2bdf9d11c360b4cdd3dcb803efe9"
+        },
+        {
+          "document_id": "GWGR2400049550.1",
+          "sentence_index": 9,
+          "subject": "평",
+          "object": "안정성",
+          "sentence_sha256": "81208c388614274054f8d91ee9a3e72c431b70fc48e1c887e45f3d58dd872e10"
+        },
+        {
+          "document_id": "GWGR2400049550.1",
+          "sentence_index": 11,
+          "subject": "구조",
+          "object": "동물",
+          "sentence_sha256": "840a084c2b8e6677aa2291c38dbdf05ed3804d2f3e0d9faddae72f873642a07b"
+        },
+        {
+          "document_id": "GWGR2400049550.1",
+          "sentence_index": 13,
+          "subject": "기록",
+          "object": "기사",
+          "sentence_sha256": "e35971e7d77aaed429fdf4390e0a049a92f48539c193261dfa545bfdf33ffa06"
+        },
+        {
+          "document_id": "GWGR2400049550.1",
+          "sentence_index": 14,
+          "subject": "고통",
+          "object": "폐지",
+          "sentence_sha256": "8032000219c1ee8b445426d89c03277b9fd44710b17d748771d867b9a20017aa"
+        },
+        {
+          "document_id": "GWGR2400049550.1",
+          "sentence_index": 15,
+          "subject": "연구원들",
+          "object": "실험",
+          "sentence_sha256": "270d072fbba379df9c8b1439fed97536e8ce691d0c7d58287b37a8c97accba0b"
+        }
+      ],
+      "elapsed_seconds": 2.316591499999049,
+      "scores_opened": false,
+      "models_instantiated": 0,
+      "training_steps": 0,
+      "bpc_computed": false,
+      "accuracy_computed": false,
+      "generation_computed": false,
+      "stage": "expanded_within_1pct",
+      "within_wall_budget": true,
+      "within_source_fraction": true,
+      "pass": false
+    }
+  ],
+  "selected_stage": {
+    "documents": {
+      "total": 2000,
+      "train": 1622,
+      "test": 378,
+      "overlap": 0
+    },
+    "characters": 2036670,
+    "oov_characters": 19902,
+    "oov_rate": 0.009771833433987832,
+    "events": {
+      "total": 35749,
+      "train": 29089,
+      "test": 6660,
+      "unique_train_pairs": 21319,
+      "unique_test_pairs": 5650,
+      "train_test_pair_overlap": 1449,
+      "pair_disjoint_event_occurrences": 4367,
+      "pair_disjoint_unique_pairs": 4201,
+      "eligible_one_pair_one_sentence": 2176,
+      "participant_disjoint": 17,
+      "clean_role_swap": 2006,
+      "same_subject_new_object": 1880,
+      "feasible_by_delay": {
+        "16": 2176,
+        "64": 2176,
+        "128": 2176
+      }
+    },
+    "address_contract": {
+      "frame_width": 58,
+      "known_frame_rows": 2560,
+      "known_frame_row_collisions": 0,
+      "observed_addresses": 5631,
+      "roundtrip_failures": 0,
+      "text_collisions": 0,
+      "input_container": "list[Document] -> str -> numpy.int64 -> torch.long probe"
+    },
+    "statistical_contract": {
+      "registered_delta": 0.03,
+      "paired_difference_support": [
+        -1,
+        0,
+        1
+      ],
+      "worst_case_variance": 1.0,
+      "required_queries_95ci": 4269,
+      "required_queries_80pct_power": 8721,
+      "available_queries": 2176,
+      "worst_case_95ci_halfwidth": 0.04201638128486167,
+      "worst_case_80pct_power_detectable_delta": 0.06005848763281763
+    },
+    "gates": {
+      "actual_container_and_dtype": true,
+      "frame_width_58": true,
+      "binary_frame_table": true,
+      "known_frame_rows_unique": true,
+      "address_roundtrip": true,
+      "address_text_collision_zero": true,
+      "document_split_disjoint": true,
+      "sentence_surface_disjoint": true,
+      "direct_event_activation": true,
+      "pair_disjoint_denominator": false,
+      "delay_16_denominator": false,
+      "delay_64_denominator": false,
+      "delay_128_denominator": false,
+      "role_swap_denominator": true,
+      "interference_denominator": true,
+      "oov_le_1pct": true,
+      "wall_clock_le_600s": true,
+      "source_fraction_le_1pct": true
+    },
+    "pass_without_budget_gate": false,
+    "sample_events_for_manual_audit_only": [
+      {
+        "document_id": "GWGR2400049280.1",
+        "sentence_index": 6,
+        "subject": "구매자",
+        "object": "실험",
+        "sentence_sha256": "3cfa1a0c29ff0e60d797a2ae832cde4741f4035b0acf8209b5610febe4f2a258"
+      },
+      {
+        "document_id": "GWGR2400049280.1",
+        "sentence_index": 10,
+        "subject": "것",
+        "object": "현상들",
+        "sentence_sha256": "216c585c5141a6c61bc062070c554a82e31563fba8e8a8c2b01e8c451e726f93"
+      },
+      {
+        "document_id": "GWGR2400049280.1",
+        "sentence_index": 12,
+        "subject": "수",
+        "object": "주변",
+        "sentence_sha256": "a8a22929cb30eb20402170b3c01856a3f27029dfdca769e1c7e6f1537e5a8309"
+      },
+      {
+        "document_id": "GWGR2400049280.1",
+        "sentence_index": 13,
+        "subject": "수",
+        "object": "토끼임",
+        "sentence_sha256": "ddb2c3629d55e9f5dcde5bc7a81c10d66fff7da648f23afcc1a5332386bdd218"
+      },
+      {
+        "document_id": "GWGR2400049280.1",
+        "sentence_index": 14,
+        "subject": "같",
+        "object": "관계",
+        "sentence_sha256": "89f27799baf290f78b6a3145259baaf5d024a07d3112e3636f6d7119e621a32b"
+      },
+      {
+        "document_id": "GWGR2400049280.1",
+        "sentence_index": 17,
+        "subject": "의견",
+        "object": "전체",
+        "sentence_sha256": "ac1de7add3813a1d95b93adc349331cf99c7a320b5a0908413bf80405d37324a"
+      },
+      {
+        "document_id": "GWGR2400049550.1",
+        "sentence_index": 6,
+        "subject": "없",
+        "object": "식품등",
+        "sentence_sha256": "1b58c76e79582d52904415e60b3de61e37ac2bdf9d11c360b4cdd3dcb803efe9"
+      },
+      {
+        "document_id": "GWGR2400049550.1",
+        "sentence_index": 9,
+        "subject": "평",
+        "object": "안정성",
+        "sentence_sha256": "81208c388614274054f8d91ee9a3e72c431b70fc48e1c887e45f3d58dd872e10"
+      },
+      {
+        "document_id": "GWGR2400049550.1",
+        "sentence_index": 11,
+        "subject": "구조",
+        "object": "동물",
+        "sentence_sha256": "840a084c2b8e6677aa2291c38dbdf05ed3804d2f3e0d9faddae72f873642a07b"
+      },
+      {
+        "document_id": "GWGR2400049550.1",
+        "sentence_index": 13,
+        "subject": "기록",
+        "object": "기사",
+        "sentence_sha256": "e35971e7d77aaed429fdf4390e0a049a92f48539c193261dfa545bfdf33ffa06"
+      },
+      {
+        "document_id": "GWGR2400049550.1",
+        "sentence_index": 14,
+        "subject": "고통",
+        "object": "폐지",
+        "sentence_sha256": "8032000219c1ee8b445426d89c03277b9fd44710b17d748771d867b9a20017aa"
+      },
+      {
+        "document_id": "GWGR2400049550.1",
+        "sentence_index": 15,
+        "subject": "연구원들",
+        "object": "실험",
+        "sentence_sha256": "270d072fbba379df9c8b1439fed97536e8ce691d0c7d58287b37a8c97accba0b"
+      }
+    ],
+    "elapsed_seconds": 2.316591499999049,
+    "scores_opened": false,
+    "models_instantiated": 0,
+    "training_steps": 0,
+    "bpc_computed": false,
+    "accuracy_computed": false,
+    "generation_computed": false,
+    "stage": "expanded_within_1pct",
+    "within_wall_budget": true,
+    "within_source_fraction": true,
+    "pass": false
+  },
+  "elapsed_seconds": 3.0547817000006035,
+  "stop_reason": "valid-gate-fail",
+  "claim_boundary": "A pass only authorizes construction of GLIM67B. It proves no model quality.",
+  "scores_opened": false,
+  "models_instantiated": 0,
+  "training_steps": 0,
+  "agents_total": 3,
+  "subagents": 2
+}

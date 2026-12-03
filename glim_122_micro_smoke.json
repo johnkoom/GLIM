@@ -1,0 +1,86 @@
+{
+  "experiment_name": "GLIM122_XLSTM_WIDTH_50M",
+  "code_version": "122_H768_XL12_H8_FF4_LS0_MICRO8X3_V2",
+  "question": "같은 50M T256 xLSTM에서 H512를 H768로 넓히면 0.050 BPC 이상 좋아지는가.",
+  "config": {
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq_len": 256,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "label_smooth": 0.0,
+    "dropout": 0.1,
+    "lr": 0.0008,
+    "seed": 1061,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_119_corpus_cache_50m.npz",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "not": "heads16, T512, 2G, QOR, AREM"
+  },
+  "baseline": {
+    "name": "XL12LS0_H512",
+    "bpc": 3.1300866534602294,
+    "params": 45876697
+  },
+  "track": {
+    "track": "XL768X12",
+    "desc": "bits58 + xLSTM mLSTM, microbatch8x3",
+    "params": 101844185,
+    "xlstm": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.153879717673064
+    },
+    "metrics": {
+      "ce": 5.307228550314903,
+      "bpc": 7.656712310403633,
+      "ppl": 201.79020131329295,
+      "ce_front": 5.304154053856345,
+      "ce_mid": 5.315038378098432,
+      "ce_back": 5.302548286526702
+    },
+    "tail": {
+      "rare_ce": 8.31071509718895,
+      "rare_bpc": 11.989827456955538,
+      "rare_entropy": 5.7966235935688015,
+      "rare_tokens": 80,
+      "head_ce": 5.305394276224884,
+      "head_tokens": 130992
+    },
+    "steps": 3,
+    "seconds": 8.312836170196533,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "rollback_snapshot": false,
+    "label_smooth": 0.0,
+    "dropout": 0.1,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4
+  },
+  "seconds": 9.790070533752441,
+  "verdict": {
+    "pass": false,
+    "bpc": 7.656712310403633,
+    "gain": -4.526625656943404,
+    "gate": 0.05,
+    "rule": "H768 BPC <= 3.1300866535 - 0.050",
+    "next_if_pass": "GLIM123 H512x24L 동파라미터 결승. 즉시 2G 금지.",
+    "next_if_fail": "폭 H768 접음. XL12LS0 H512 유지."
+  },
+  "claim_boundary": "50M T256 width scout. Not 2G, not scaling slope, not 1.5."
+}

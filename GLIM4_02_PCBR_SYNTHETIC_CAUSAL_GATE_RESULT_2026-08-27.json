@@ -1,0 +1,208 @@
+{
+  "schema": "GLIM4_02_PCBR_SYNTHETIC_CAUSAL_GATE_V1",
+  "mode": "RUN",
+  "configuration": {
+    "frame_bits": 58,
+    "register_cells": 4,
+    "train_samples": 768,
+    "test_samples": 768,
+    "candidate_features": 26,
+    "candidate_feature_pairs": 325,
+    "markers_per_category_per_split": 8
+  },
+  "marker_pool": {
+    "hidden_features": [
+      6,
+      28
+    ],
+    "path_length": 16,
+    "available_counts": [
+      21,
+      25,
+      19,
+      19
+    ],
+    "train_test_surface_overlap": 0,
+    "train_sha256": "df8b36510bbcb7b3db6d2b1dc6060b0780cd93723612ca639949c648159bc1f2",
+    "test_sha256": "53c34b09720461650bc8daddad911a561d268c4dc22833b0ae8190a6f214efb0"
+  },
+  "split": {
+    "target_overlap": 0,
+    "heldout_targets_in_train_sources": 0,
+    "all_cho_seen_in_train_targets": true,
+    "all_jung_seen_in_train_targets": true,
+    "train_sha256": "3048ecbc457e1d424b783c8c6750bd43a5d60f167f63bf8b44e46528e51b131d",
+    "test_sha256": "9273f1ccf5befd5ceebf883e237a280389751171f9201fa2e9c8e1404e6058af"
+  },
+  "invariants": {
+    "legal_words": 11185,
+    "choice_states": 59,
+    "frame_shape": [
+      11172,
+      58
+    ],
+    "frame_injective": true,
+    "shuffle_bijection": true,
+    "shuffle_choice_lengths_exact": true,
+    "token_bijection": true,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "exact_audit_gates": {
+    "legal_words_11185": true,
+    "choice_states_59": true,
+    "frame_injective": true,
+    "marker_surface_overlap_zero": true,
+    "target_overlap_zero": true,
+    "heldout_targets_absent_from_train_sources": true,
+    "all_components_seen_in_train": true,
+    "shuffle_exact_length": true,
+    "control_bijections": true
+  },
+  "verdict": "PASS_PCBR_SYNTHETIC_BINDING",
+  "algorithm": {
+    "name": "Postfix-Compiled Binding Register",
+    "controller": "two learned canonical phase-bit literals selected only by final target-bit loss",
+    "runtime_state": "four separated 58-bit live cells",
+    "read": "direct two-bit address; no historical similarity scan",
+    "output": "one softmax over 64 legal full-syllable candidates",
+    "corpus_ledger": false,
+    "gold_role_labels": false,
+    "source_position_labels": false
+  },
+  "arms": {
+    "TRUE": {
+      "selected_features": [
+        6,
+        28
+      ],
+      "learning": {
+        "candidate_pairs": 325,
+        "selected_next_bit_errors": 0,
+        "selected_invalid_reads": 0,
+        "runner_up_next_bit_errors": 2823,
+        "runner_up_invalid_reads": 0,
+        "selected_features": [
+          6,
+          28
+        ],
+        "elapsed_seconds": 0.12680899999759276
+      },
+      "target_bpc": 0.40979051537157246,
+      "full_syllable_exact_accuracy": 1.0,
+      "valid_read_rate": 1.0,
+      "joint_mass_error_max": 2.220446049250313e-16,
+      "anonymous_sum_bpc": 12.75814960125331,
+      "anonymous_sum_exact_accuracy": 0.013020833333333334,
+      "pcbr_gain_over_anonymous_bpc": 12.348359085881738,
+      "finite": true
+    },
+    "SHUFFLE": {
+      "selected_features": [
+        17,
+        18
+      ],
+      "learning": {
+        "candidate_pairs": 325,
+        "selected_next_bit_errors": 16004,
+        "selected_invalid_reads": 0,
+        "runner_up_next_bit_errors": 16004,
+        "runner_up_invalid_reads": 0,
+        "selected_features": [
+          17,
+          18
+        ],
+        "elapsed_seconds": 0.12397820000114734
+      },
+      "target_bpc": 42.932865909726864,
+      "full_syllable_exact_accuracy": 0.0078125,
+      "valid_read_rate": 1.0,
+      "joint_mass_error_max": 3.3306690738754696e-16,
+      "anonymous_sum_bpc": 35.004184212122965,
+      "anonymous_sum_exact_accuracy": 0.0,
+      "pcbr_gain_over_anonymous_bpc": -7.928681697603899,
+      "finite": true
+    },
+    "TOKEN": {
+      "selected_features": [
+        5,
+        7
+      ],
+      "learning": {
+        "candidate_pairs": 325,
+        "selected_next_bit_errors": 14838,
+        "selected_invalid_reads": 0,
+        "runner_up_next_bit_errors": 14838,
+        "runner_up_invalid_reads": 0,
+        "selected_features": [
+          5,
+          7
+        ],
+        "elapsed_seconds": 0.12335990000065067
+      },
+      "target_bpc": 43.555742252732784,
+      "full_syllable_exact_accuracy": 0.006510416666666667,
+      "valid_read_rate": 1.0,
+      "joint_mass_error_max": 4.440892098500626e-16,
+      "anonymous_sum_bpc": 32.57904385184579,
+      "anonymous_sum_exact_accuracy": 0.006510416666666667,
+      "pcbr_gain_over_anonymous_bpc": -10.976698400886995,
+      "finite": true
+    }
+  },
+  "margins": {
+    "shuffle_minus_true": {
+      "mean_bpc": 42.523075394355295,
+      "ci95_low": 41.463856139562075,
+      "ci95_high": 43.582294649148515
+    },
+    "token_minus_true": {
+      "mean_bpc": 43.14595173736122,
+      "ci95_low": 41.99714561704611,
+      "ci95_high": 44.29475785767634
+    }
+  },
+  "causal_audit": {
+    "pair_swap_exact_accuracy": 1.0,
+    "postfix_swap_exact_accuracy": 1.0,
+    "zero_postfix_bpc": 15.978634136820604,
+    "zero_postfix_minus_true_bpc": 15.568843621449032,
+    "decoy_inject_prediction_mismatches": 0,
+    "block_reverse_prediction_mismatches": 0,
+    "pair_swap_state_collisions": 0,
+    "pair_swap_samples": 768
+  },
+  "strict_reload_prediction_mismatches": 0,
+  "runtime_memory": {
+    "register_bits": 232,
+    "register_bytes_ceil": 29,
+    "controller_feature_indices_bytes": 2
+  },
+  "gates": {
+    "true_exact_accuracy_ge_0_90": true,
+    "true_beats_shuffle_1_00": true,
+    "true_beats_token_1_00": true,
+    "true_beats_anonymous_1_00": true,
+    "pair_swap_exact_ge_0_95": true,
+    "postfix_swap_exact_ge_0_95": true,
+    "zero_postfix_hurts_2_00": true,
+    "decoy_inject_mismatch_zero": true,
+    "block_order_mismatch_zero": true,
+    "pair_swap_state_collision_zero": true,
+    "joint_mass_error_le_1e_9": true,
+    "strict_reload_mismatch_zero": true,
+    "all_finite": true,
+    "audit_exact": true
+  },
+  "provenance": {
+    "code_path": "D:\\글림파일들\\GLIM4_02_PCBR_SYNTHETIC_CAUSAL_GATE_LOCAL.py",
+    "code_sha256": "039f3e70b99bd10b889a434782ab2e7953c52a4bb56495fb7e23e73781fae281",
+    "contract_path": "D:\\글림파일들\\GLIM4_02_POST_GRBE_BINDING_GATE_CORRECTION_AND_PCBR_ALGEBRA_2026-08-27.md",
+    "contract_sha256": "1708fc9287e82795191fe123e6033e0f2f5f151479c95c96d86efc4ea745a2b9",
+    "true_mapping_sha256": "6aadfd631c12df28e079e4a871b973c7f786ee16ac9fe929bbfb7505cc522663",
+    "shuffle_mapping_sha256": "9494679790eb02f8a7ecc884a8742dd60ebdf35633f3a1780675c7f4e0461253",
+    "token_mapping_sha256": "bb1238a1fb6e8356b2b5622fba28a4af152150242e691ce298e528bbb634f12d",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 1.073483899999701,
+  "claim_boundary": "One synthetic postfix-address binding gate only; no natural-language, RWKV/Transformer, novelty, scaling, or efficiency victory claim."
+}

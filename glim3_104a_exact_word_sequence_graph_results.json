@@ -1,0 +1,1698 @@
+{
+  "code_version": "GLIM3_104A_EXACT_WORD_SEQUENCE_GRAPH_LOCAL",
+  "objective": "Test whether sequential exact GLIM word addresses contain held-out order signal without sequence or vocabulary quadratic storage.",
+  "experiment_card": {
+    "question": "Does W_t -> W_t+1 from reversible word-frame addresses beat a matched order-destroyed control?",
+    "invariant": "Same corpus regions, exact tokenizer, vocabulary, top-K, count width, and update count",
+    "branch": "Observed ordered successor",
+    "control": "Same current addresses with unigram-matched shuffled successors plus unigram top-1",
+    "metrics": "held-out top-1, top-K recall, coverage, edge bound, address collisions",
+    "gate": "top1 gains >=0.5%p shuffled and >=0.2%p unigram; topK gain >=2%p; O(VK) only",
+    "claim_boundary": "A pass proves ordered lexical signal, not meaning, stemming, long-context reasoning, or generation gain."
+  },
+  "source": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "external_model": null,
+    "pretrained_embedding": null
+  },
+  "configuration": {
+    "seed": 1045101,
+    "train_chars": 24999893,
+    "val_chars": 4999949,
+    "max_word_chars": 16,
+    "min_word_count": 8,
+    "max_vocab": 20000,
+    "top_k_per_node": 16,
+    "counter_bits": 16,
+    "posting_k": 64,
+    "packed_xnor_executed": 0,
+    "backward_calls": 0
+  },
+  "verification": {
+    "한글_frame_bits": 116,
+    "한글_address_bytes": 17,
+    "reversible": true,
+    "synthetic_collision_count": 0,
+    "fixed_top_k_enforced": true,
+    "registered_targets_are_not_evicted": true,
+    "vocabulary_pair_matrix_allocated": false
+  },
+  "vocabulary": {
+    "train_words": 6088985,
+    "train_boundaries": 615242,
+    "observed_types": 673881,
+    "selected_types": 20000,
+    "exact_address_bytes": 488446,
+    "exact_address_collisions": 0,
+    "most_frequent_word": "수",
+    "most_frequent_count": 54875
+  },
+  "train": {
+    "words": 6088985,
+    "in_vocab_words": 4236457,
+    "vocab_token_coverage": 0.6957575030978069,
+    "oov_sequence_breaks": 1852528,
+    "ordered_transitions": 2701129,
+    "shuffled_transitions": 2701129
+  },
+  "validation": {
+    "words": 1214926,
+    "in_vocab_words": 831873,
+    "vocab_token_coverage": 0.6847108383555871,
+    "eligible_pairs": 524641,
+    "ordered_coverage": 0.9999066028007724,
+    "shuffled_coverage": 0.9999066028007724,
+    "ordered_top1_accuracy": 0.1012559064198185,
+    "shuffled_top1_accuracy": 0.003953179412207586,
+    "unigram_top1_accuracy": 0.018370657268494076,
+    "ordered_topk_recall": 0.2604657279930467,
+    "shuffled_topk_recall": 0.021468013365329816
+  },
+  "gains": {
+    "ordered_top1_minus_shuffled": 0.09730272700761092,
+    "ordered_top1_minus_unigram": 0.08288524915132443,
+    "ordered_topk_minus_shuffled": 0.23899771462771685
+  },
+  "complexity": {
+    "sequence_processing": "O(tokens * K), fixed K",
+    "deployed_edge_storage": "O(VK)",
+    "vocabulary_pair_storage": 0,
+    "global_pairwise_word_comparisons": 0,
+    "ordered_out_edges": 292484,
+    "ordered_in_edges": 312929,
+    "shuffled_out_edges": 298986,
+    "shuffled_in_edges": 319589,
+    "all_graph_edges": 1223988,
+    "raw_edge_payload_bytes_id32_count16": 7343928,
+    "max_possible_edges_per_graph": 320000
+  },
+  "targets": {
+    "한글": {
+      "train_support": 12,
+      "frame_bits": 116,
+      "address_bytes": 17,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "속에서",
+          "count": 1
+        },
+        {
+          "word": "서울",
+          "count": 1
+        },
+        {
+          "word": "문화가",
+          "count": 1
+        },
+        {
+          "word": "세대",
+          "count": 1
+        },
+        {
+          "word": "연구의",
+          "count": 1
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "우리",
+          "count": 1
+        },
+        {
+          "word": "즉",
+          "count": 1
+        },
+        {
+          "word": "이제",
+          "count": 1
+        },
+        {
+          "word": "마침내",
+          "count": 1
+        },
+        {
+          "word": "하거나",
+          "count": 1
+        },
+        {
+          "word": "소위",
+          "count": 1
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 468,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "언론인은",
+            "context_cosine": 0.16241162238450133
+          },
+          {
+            "word": "일상생활",
+            "context_cosine": 0.15430685239644687
+          },
+          {
+            "word": "일파가",
+            "context_cosine": 0.1509213829105699
+          },
+          {
+            "word": "베이비붐",
+            "context_cosine": 0.14290631874246493
+          },
+          {
+            "word": "삶",
+            "context_cosine": 0.13207773158722824
+          },
+          {
+            "word": "여건",
+            "context_cosine": 0.12820018535898464
+          },
+          {
+            "word": "소용돌이",
+            "context_cosine": 0.1267012011710955
+          },
+          {
+            "word": "갈등",
+            "context_cosine": 0.12496560878100821
+          },
+          {
+            "word": "일파를",
+            "context_cosine": 0.1194934522554171
+          },
+          {
+            "word": "품",
+            "context_cosine": 0.11727592229195356
+          },
+          {
+            "word": "대립",
+            "context_cosine": 0.11633815614097348
+          },
+          {
+            "word": "주위에는",
+            "context_cosine": 0.1142339981108682
+          },
+          {
+            "word": "구성원의",
+            "context_cosine": 0.10994363208913224
+          },
+          {
+            "word": "대장이",
+            "context_cosine": 0.10972389243041167
+          },
+          {
+            "word": "민족",
+            "context_cosine": 0.10764428897751124
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 582,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "어둠을",
+            "context_cosine": 0.1320662365557928
+          },
+          {
+            "word": "이기",
+            "context_cosine": 0.13183730012159872
+          },
+          {
+            "word": "문화와",
+            "context_cosine": 0.13129899001188433
+          },
+          {
+            "word": "일러",
+            "context_cosine": 0.12989087933379867
+          },
+          {
+            "word": "줄을",
+            "context_cosine": 0.12987366879237164
+          },
+          {
+            "word": "기다렸다",
+            "context_cosine": 0.11915768090041384
+          },
+          {
+            "word": "일어서서",
+            "context_cosine": 0.11866475083777311
+          },
+          {
+            "word": "동일성과",
+            "context_cosine": 0.11375065641945556
+          },
+          {
+            "word": "아니잖아",
+            "context_cosine": 0.10974889900299442
+          },
+          {
+            "word": "태도의",
+            "context_cosine": 0.10856992157695397
+          },
+          {
+            "word": "기구",
+            "context_cosine": 0.10396902031797522
+          },
+          {
+            "word": "인형을",
+            "context_cosine": 0.10120798483074302
+          },
+          {
+            "word": "출발을",
+            "context_cosine": 0.0999074760390805
+          },
+          {
+            "word": "치우고",
+            "context_cosine": 0.0999074760390805
+          },
+          {
+            "word": "운동하는",
+            "context_cosine": 0.09745010900659229
+          }
+        ]
+      }
+    },
+    "한국어": {
+      "train_support": 17,
+      "frame_bits": 174,
+      "address_bytes": 24,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "중에서",
+          "count": 1
+        },
+        {
+          "word": "과",
+          "count": 1
+        },
+        {
+          "word": "문화의",
+          "count": 1
+        },
+        {
+          "word": "능력은",
+          "count": 1
+        },
+        {
+          "word": "전체가",
+          "count": 1
+        },
+        {
+          "word": "수업을",
+          "count": 1
+        },
+        {
+          "word": "가이드가",
+          "count": 1
+        },
+        {
+          "word": "용어를",
+          "count": 1
+        },
+        {
+          "word": "실력",
+          "count": 1
+        },
+        {
+          "word": "문장의",
+          "count": 1
+        },
+        {
+          "word": "전체로",
+          "count": 1
+        },
+        {
+          "word": "계약서",
+          "count": 1
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "자신의",
+          "count": 1
+        },
+        {
+          "word": "관계를",
+          "count": 1
+        },
+        {
+          "word": "내용",
+          "count": 1
+        },
+        {
+          "word": "사용한",
+          "count": 1
+        },
+        {
+          "word": "일반적",
+          "count": 1
+        },
+        {
+          "word": "아니었고",
+          "count": 1
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 398,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "형성한다",
+            "context_cosine": 0.11279011259489587
+          },
+          {
+            "word": "맺을",
+            "context_cosine": 0.1028735429076407
+          },
+          {
+            "word": "맺지",
+            "context_cosine": 0.10237342887351643
+          },
+          {
+            "word": "소득",
+            "context_cosine": 0.1022296050843105
+          },
+          {
+            "word": "좌",
+            "context_cosine": 0.09975702774103558
+          },
+          {
+            "word": "강점을",
+            "context_cosine": 0.0978565880145016
+          },
+          {
+            "word": "동일성",
+            "context_cosine": 0.09739705670342172
+          },
+          {
+            "word": "선택과",
+            "context_cosine": 0.09516547770570019
+          },
+          {
+            "word": "금액",
+            "context_cosine": 0.09404161262121068
+          },
+          {
+            "word": "만남",
+            "context_cosine": 0.09214092258178279
+          },
+          {
+            "word": "가게의",
+            "context_cosine": 0.0896194862368367
+          },
+          {
+            "word": "몸값을",
+            "context_cosine": 0.08871222527981439
+          },
+          {
+            "word": "영역",
+            "context_cosine": 0.0869406844036056
+          },
+          {
+            "word": "맺는",
+            "context_cosine": 0.0868125538247365
+          },
+          {
+            "word": "생각대로",
+            "context_cosine": 0.08614136133354891
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 868,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "힘의",
+            "context_cosine": 0.15260225292255383
+          },
+          {
+            "word": "짊어지고",
+            "context_cosine": 0.13928735776825804
+          },
+          {
+            "word": "전화는",
+            "context_cosine": 0.12714650433067468
+          },
+          {
+            "word": "시험",
+            "context_cosine": 0.124379633808883
+          },
+          {
+            "word": "가치관이",
+            "context_cosine": 0.12392101996634432
+          },
+          {
+            "word": "열어줄",
+            "context_cosine": 0.12390123534642648
+          },
+          {
+            "word": "보았더니",
+            "context_cosine": 0.12158634122859333
+          },
+          {
+            "word": "뽑아",
+            "context_cosine": 0.1200562691731465
+          },
+          {
+            "word": "인물은",
+            "context_cosine": 0.11862715922860803
+          },
+          {
+            "word": "회사도",
+            "context_cosine": 0.11842439112755625
+          },
+          {
+            "word": "치료는",
+            "context_cosine": 0.11796778675885083
+          },
+          {
+            "word": "붙어",
+            "context_cosine": 0.11748138497269321
+          },
+          {
+            "word": "일기를",
+            "context_cosine": 0.11691789839758633
+          },
+          {
+            "word": "의견에",
+            "context_cosine": 0.11524164761915764
+          },
+          {
+            "word": "여성의",
+            "context_cosine": 0.11453357429401717
+          }
+        ]
+      }
+    },
+    "언어": {
+      "train_support": 281,
+      "frame_bits": 116,
+      "address_bytes": 17,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "속에서",
+          "count": 15
+        },
+        {
+          "word": "자체가",
+          "count": 14
+        },
+        {
+          "word": "의식을",
+          "count": 14
+        },
+        {
+          "word": "그리고",
+          "count": 13
+        },
+        {
+          "word": "즉",
+          "count": 13
+        },
+        {
+          "word": "는",
+          "count": 13
+        },
+        {
+          "word": "이다",
+          "count": 13
+        },
+        {
+          "word": "생활에",
+          "count": 13
+        },
+        {
+          "word": "사용",
+          "count": 13
+        },
+        {
+          "word": "습관",
+          "count": 13
+        },
+        {
+          "word": "그들이",
+          "count": 12
+        },
+        {
+          "word": "문화를",
+          "count": 12
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "모든",
+          "count": 14
+        },
+        {
+          "word": "아니라",
+          "count": 14
+        },
+        {
+          "word": "없는",
+          "count": 13
+        },
+        {
+          "word": "통해",
+          "count": 13
+        },
+        {
+          "word": "먼저",
+          "count": 13
+        },
+        {
+          "word": "또는",
+          "count": 13
+        },
+        {
+          "word": "동안",
+          "count": 13
+        },
+        {
+          "word": "사회의",
+          "count": 13
+        },
+        {
+          "word": "낡은",
+          "count": 13
+        },
+        {
+          "word": "슬픈",
+          "count": 13
+        },
+        {
+          "word": "근본적인",
+          "count": 13
+        },
+        {
+          "word": "태도",
+          "count": 13
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 1139,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "삶",
+            "context_cosine": 0.1716972014899866
+          },
+          {
+            "word": "일상생활",
+            "context_cosine": 0.1613121060055787
+          },
+          {
+            "word": "욕망",
+            "context_cosine": 0.14569097242550777
+          },
+          {
+            "word": "정체성",
+            "context_cosine": 0.1391520221695657
+          },
+          {
+            "word": "효과",
+            "context_cosine": 0.13694009595956388
+          },
+          {
+            "word": "삶이다",
+            "context_cosine": 0.1355941245074646
+          },
+          {
+            "word": "구조",
+            "context_cosine": 0.13525530467645247
+          },
+          {
+            "word": "체제",
+            "context_cosine": 0.13154388956680288
+          },
+          {
+            "word": "재무제표",
+            "context_cosine": 0.13089813564587457
+          },
+          {
+            "word": "기구",
+            "context_cosine": 0.13083129606701716
+          },
+          {
+            "word": "참여",
+            "context_cosine": 0.13062109323820054
+          },
+          {
+            "word": "동일성",
+            "context_cosine": 0.12738657221726646
+          },
+          {
+            "word": "도시",
+            "context_cosine": 0.12706414707179273
+          },
+          {
+            "word": "사랑",
+            "context_cosine": 0.12583864032286873
+          },
+          {
+            "word": "논의",
+            "context_cosine": 0.12219622455560411
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 1241,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "방문했다",
+            "context_cosine": 0.15301806548181213
+          },
+          {
+            "word": "질서에",
+            "context_cosine": 0.1495819429517889
+          },
+          {
+            "word": "곤란하다",
+            "context_cosine": 0.1389162062112681
+          },
+          {
+            "word": "기간이",
+            "context_cosine": 0.13059053385959338
+          },
+          {
+            "word": "옷은",
+            "context_cosine": 0.12769235781950128
+          },
+          {
+            "word": "행위",
+            "context_cosine": 0.12746053066425395
+          },
+          {
+            "word": "몰라서",
+            "context_cosine": 0.12675983211049585
+          },
+          {
+            "word": "듣고",
+            "context_cosine": 0.12630881080147102
+          },
+          {
+            "word": "오라고",
+            "context_cosine": 0.12389786933684768
+          },
+          {
+            "word": "애타게",
+            "context_cosine": 0.12156816048334354
+          },
+          {
+            "word": "일상생활",
+            "context_cosine": 0.11995140079106695
+          },
+          {
+            "word": "결과에",
+            "context_cosine": 0.11981513945472763
+          },
+          {
+            "word": "명성은",
+            "context_cosine": 0.11882062625200426
+          },
+          {
+            "word": "잿빛",
+            "context_cosine": 0.11698699263614692
+          },
+          {
+            "word": "요소들을",
+            "context_cosine": 0.11679160236588074
+          }
+        ]
+      }
+    },
+    "문자": {
+      "train_support": 115,
+      "frame_bits": 116,
+      "address_bytes": 17,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "그대로",
+          "count": 51
+        },
+        {
+          "word": "메시지를",
+          "count": 8
+        },
+        {
+          "word": "내용이",
+          "count": 3
+        },
+        {
+          "word": "언어로",
+          "count": 3
+        },
+        {
+          "word": "아닌",
+          "count": 2
+        },
+        {
+          "word": "그래도",
+          "count": 2
+        },
+        {
+          "word": "이후",
+          "count": 2
+        },
+        {
+          "word": "언어를",
+          "count": 2
+        },
+        {
+          "word": "메시지가",
+          "count": 2
+        },
+        {
+          "word": "날리는",
+          "count": 2
+        },
+        {
+          "word": "통일이",
+          "count": 2
+        },
+        {
+          "word": "통일은",
+          "count": 2
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "우리는",
+          "count": 4
+        },
+        {
+          "word": "후",
+          "count": 4
+        },
+        {
+          "word": "왜",
+          "count": 4
+        },
+        {
+          "word": "라고",
+          "count": 4
+        },
+        {
+          "word": "당신이",
+          "count": 4
+        },
+        {
+          "word": "가운데",
+          "count": 4
+        },
+        {
+          "word": "방법은",
+          "count": 4
+        },
+        {
+          "word": "시간에",
+          "count": 4
+        },
+        {
+          "word": "나머지",
+          "count": 4
+        },
+        {
+          "word": "위의",
+          "count": 4
+        },
+        {
+          "word": "곧바로",
+          "count": 4
+        },
+        {
+          "word": "전화로",
+          "count": 4
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 1099,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "글자",
+            "context_cosine": 0.21989613452850293
+          },
+          {
+            "word": "혜도는",
+            "context_cosine": 0.1167696504739737
+          },
+          {
+            "word": "와리스",
+            "context_cosine": 0.11455144637558912
+          },
+          {
+            "word": "여자들을",
+            "context_cosine": 0.11411649117637722
+          },
+          {
+            "word": "이름",
+            "context_cosine": 0.11171361735205625
+          },
+          {
+            "word": "돌아오면",
+            "context_cosine": 0.10930936854330878
+          },
+          {
+            "word": "롯베사는",
+            "context_cosine": 0.10896439835154549
+          },
+          {
+            "word": "그날",
+            "context_cosine": 0.10829161568914183
+          },
+          {
+            "word": "얼굴에",
+            "context_cosine": 0.10635065456190056
+          },
+          {
+            "word": "수근은",
+            "context_cosine": 0.1062929424335299
+          },
+          {
+            "word": "음성",
+            "context_cosine": 0.10613992021624323
+          },
+          {
+            "word": "표현",
+            "context_cosine": 0.10521510888302447
+          },
+          {
+            "word": "삶이",
+            "context_cosine": 0.10257221567418774
+          },
+          {
+            "word": "나오마사는",
+            "context_cosine": 0.0984722563691514
+          },
+          {
+            "word": "시야가",
+            "context_cosine": 0.09491057800144573
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 1057,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "영산호는",
+            "context_cosine": 0.14669161935471614
+          },
+          {
+            "word": "심리학",
+            "context_cosine": 0.13731677802827846
+          },
+          {
+            "word": "영국을",
+            "context_cosine": 0.1371510820715344
+          },
+          {
+            "word": "조직이",
+            "context_cosine": 0.13418548740259117
+          },
+          {
+            "word": "동생과",
+            "context_cosine": 0.13209830092828012
+          },
+          {
+            "word": "개개인의",
+            "context_cosine": 0.12633220880695206
+          },
+          {
+            "word": "촬영을",
+            "context_cosine": 0.12235681635184803
+          },
+          {
+            "word": "가문",
+            "context_cosine": 0.12188954553829304
+          },
+          {
+            "word": "망치는",
+            "context_cosine": 0.12171723302661318
+          },
+          {
+            "word": "고조는",
+            "context_cosine": 0.12098326031483539
+          },
+          {
+            "word": "시선",
+            "context_cosine": 0.11609165412882558
+          },
+          {
+            "word": "정미의",
+            "context_cosine": 0.11358767150969187
+          },
+          {
+            "word": "풀리지",
+            "context_cosine": 0.11234704268693518
+          },
+          {
+            "word": "가톨릭",
+            "context_cosine": 0.11231803728773307
+          },
+          {
+            "word": "골목",
+            "context_cosine": 0.11180144219892538
+          }
+        ]
+      }
+    },
+    "학교": {
+      "train_support": 583,
+      "frame_bits": 116,
+      "address_bytes": 17,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "공부가",
+          "count": 23
+        },
+        {
+          "word": "및",
+          "count": 22
+        },
+        {
+          "word": "앞의",
+          "count": 22
+        },
+        {
+          "word": "중심의",
+          "count": 22
+        },
+        {
+          "word": "생활은",
+          "count": 22
+        },
+        {
+          "word": "끝나는",
+          "count": 22
+        },
+        {
+          "word": "성적을",
+          "count": 22
+        },
+        {
+          "word": "울타리",
+          "count": 22
+        },
+        {
+          "word": "울타리를",
+          "count": 22
+        },
+        {
+          "word": "안",
+          "count": 21
+        },
+        {
+          "word": "혹은",
+          "count": 21
+        },
+        {
+          "word": "그만",
+          "count": 21
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "때문에",
+          "count": 23
+        },
+        {
+          "word": "했던",
+          "count": 22
+        },
+        {
+          "word": "단지",
+          "count": 22
+        },
+        {
+          "word": "어쨌든",
+          "count": 22
+        },
+        {
+          "word": "뛰어난",
+          "count": 22
+        },
+        {
+          "word": "시",
+          "count": 22
+        },
+        {
+          "word": "키우는",
+          "count": 22
+        },
+        {
+          "word": "자연히",
+          "count": 22
+        },
+        {
+          "word": "이용",
+          "count": 22
+        },
+        {
+          "word": "없는",
+          "count": 21
+        },
+        {
+          "word": "않아",
+          "count": 21
+        },
+        {
+          "word": "한국",
+          "count": 21
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 1049,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "관료",
+            "context_cosine": 0.11566353562357928
+          },
+          {
+            "word": "형편이",
+            "context_cosine": 0.09987877612792578
+          },
+          {
+            "word": "원가를",
+            "context_cosine": 0.0988408004049113
+          },
+          {
+            "word": "집중이",
+            "context_cosine": 0.09875772619998946
+          },
+          {
+            "word": "이력서",
+            "context_cosine": 0.0969586728296376
+          },
+          {
+            "word": "부문",
+            "context_cosine": 0.09676077786311962
+          },
+          {
+            "word": "기능",
+            "context_cosine": 0.09528634316600297
+          },
+          {
+            "word": "말이었다",
+            "context_cosine": 0.09316711477799532
+          },
+          {
+            "word": "기억이",
+            "context_cosine": 0.09315387085487861
+          },
+          {
+            "word": "당시의",
+            "context_cosine": 0.09305453524256503
+          },
+          {
+            "word": "두려움이",
+            "context_cosine": 0.0928235916875502
+          },
+          {
+            "word": "장관",
+            "context_cosine": 0.09133276584438367
+          },
+          {
+            "word": "체험",
+            "context_cosine": 0.09080835358112825
+          },
+          {
+            "word": "짓",
+            "context_cosine": 0.0886310281406243
+          },
+          {
+            "word": "세상에서",
+            "context_cosine": 0.08735272742902106
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 1307,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "왔다는",
+            "context_cosine": 0.1639065402371637
+          },
+          {
+            "word": "정소괴가",
+            "context_cosine": 0.16086821270787796
+          },
+          {
+            "word": "중앙에",
+            "context_cosine": 0.1571163071122887
+          },
+          {
+            "word": "레이건",
+            "context_cosine": 0.15243372141068035
+          },
+          {
+            "word": "자명한",
+            "context_cosine": 0.14306575592376655
+          },
+          {
+            "word": "근원적",
+            "context_cosine": 0.14164777257727942
+          },
+          {
+            "word": "직후에",
+            "context_cosine": 0.14068691401498273
+          },
+          {
+            "word": "가파른",
+            "context_cosine": 0.1406297921257572
+          },
+          {
+            "word": "체험한",
+            "context_cosine": 0.1379378616998599
+          },
+          {
+            "word": "도구로",
+            "context_cosine": 0.13749586407916112
+          },
+          {
+            "word": "과외",
+            "context_cosine": 0.1372095490647716
+          },
+          {
+            "word": "원인으로",
+            "context_cosine": 0.1349070094579628
+          },
+          {
+            "word": "시대에서",
+            "context_cosine": 0.13454675416004266
+          },
+          {
+            "word": "연을",
+            "context_cosine": 0.13184234009995555
+          },
+          {
+            "word": "조금이나마",
+            "context_cosine": 0.13134367137996775
+          }
+        ]
+      }
+    },
+    "병원": {
+      "train_support": 215,
+      "frame_bits": 116,
+      "address_bytes": 17,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "내의",
+          "count": 8
+        },
+        {
+          "word": "신세를",
+          "count": 8
+        },
+        {
+          "word": "같은",
+          "count": 7
+        },
+        {
+          "word": "또는",
+          "count": 7
+        },
+        {
+          "word": "하나",
+          "count": 7
+        },
+        {
+          "word": "앞을",
+          "count": 7
+        },
+        {
+          "word": "밖에서",
+          "count": 7
+        },
+        {
+          "word": "벽에",
+          "count": 7
+        },
+        {
+          "word": "정신과",
+          "count": 7
+        },
+        {
+          "word": "내부의",
+          "count": 7
+        },
+        {
+          "word": "복도를",
+          "count": 7
+        },
+        {
+          "word": "현관",
+          "count": 7
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "대학",
+          "count": 11
+        },
+        {
+          "word": "그는",
+          "count": 8
+        },
+        {
+          "word": "위해",
+          "count": 8
+        },
+        {
+          "word": "않은",
+          "count": 8
+        },
+        {
+          "word": "있어서",
+          "count": 8
+        },
+        {
+          "word": "없다는",
+          "count": 8
+        },
+        {
+          "word": "그때",
+          "count": 8
+        },
+        {
+          "word": "나면",
+          "count": 8
+        },
+        {
+          "word": "하얀",
+          "count": 8
+        },
+        {
+          "word": "문득",
+          "count": 8
+        },
+        {
+          "word": "우연히",
+          "count": 8
+        },
+        {
+          "word": "마르가리타는",
+          "count": 8
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 1048,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "엉터리",
+            "context_cosine": 0.15051622782663332
+          },
+          {
+            "word": "근육",
+            "context_cosine": 0.12191824658451267
+          },
+          {
+            "word": "치매",
+            "context_cosine": 0.11957953474646832
+          },
+          {
+            "word": "똑",
+            "context_cosine": 0.11308161346864791
+          },
+          {
+            "word": "거짓말",
+            "context_cosine": 0.1076716282410182
+          },
+          {
+            "word": "넥타이를",
+            "context_cosine": 0.10673847133794856
+          },
+          {
+            "word": "부서",
+            "context_cosine": 0.10621047156505331
+          },
+          {
+            "word": "조합",
+            "context_cosine": 0.10466750197187955
+          },
+          {
+            "word": "그곳이",
+            "context_cosine": 0.10261254122892735
+          },
+          {
+            "word": "화상",
+            "context_cosine": 0.10239562534056158
+          },
+          {
+            "word": "옛",
+            "context_cosine": 0.09669846038786861
+          },
+          {
+            "word": "늘",
+            "context_cosine": 0.09559378835774995
+          },
+          {
+            "word": "그녀에게",
+            "context_cosine": 0.09527578629215712
+          },
+          {
+            "word": "휴대폰을",
+            "context_cosine": 0.09479279676798755
+          },
+          {
+            "word": "여가",
+            "context_cosine": 0.09390455918560002
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 1165,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "범죄를",
+            "context_cosine": 0.18511871019275167
+          },
+          {
+            "word": "투로",
+            "context_cosine": 0.1833333165960695
+          },
+          {
+            "word": "거부할",
+            "context_cosine": 0.1768106577749675
+          },
+          {
+            "word": "순이는",
+            "context_cosine": 0.16512661908028464
+          },
+          {
+            "word": "아줌마",
+            "context_cosine": 0.16386764254250977
+          },
+          {
+            "word": "것과는",
+            "context_cosine": 0.16184900374332653
+          },
+          {
+            "word": "가득히",
+            "context_cosine": 0.16136927689955272
+          },
+          {
+            "word": "하루는",
+            "context_cosine": 0.15961385607437784
+          },
+          {
+            "word": "매수",
+            "context_cosine": 0.1502172001470117
+          },
+          {
+            "word": "큰소리로",
+            "context_cosine": 0.14780307794800843
+          },
+          {
+            "word": "호텔의",
+            "context_cosine": 0.14764143426197895
+          },
+          {
+            "word": "발전된",
+            "context_cosine": 0.1470089714310307
+          },
+          {
+            "word": "토모코가",
+            "context_cosine": 0.1437274020496264
+          },
+          {
+            "word": "신체에",
+            "context_cosine": 0.1390761577976368
+          },
+          {
+            "word": "과거는",
+            "context_cosine": 0.13863790478346055
+          }
+        ]
+      }
+    },
+    "경제": {
+      "train_support": 488,
+      "frame_bits": 116,
+      "address_bytes": 17,
+      "in_vocabulary": true,
+      "ordered_next": [
+        {
+          "word": "사회",
+          "count": 24
+        },
+        {
+          "word": "및",
+          "count": 23
+        },
+        {
+          "word": "상황",
+          "count": 21
+        },
+        {
+          "word": "발전을",
+          "count": 21
+        },
+        {
+          "word": "우수한",
+          "count": 21
+        },
+        {
+          "word": "분야의",
+          "count": 21
+        },
+        {
+          "word": "기사를",
+          "count": 21
+        },
+        {
+          "word": "정치를",
+          "count": 21
+        },
+        {
+          "word": "전문가가",
+          "count": 21
+        },
+        {
+          "word": "형편이",
+          "count": 21
+        },
+        {
+          "word": "관료들은",
+          "count": 21
+        },
+        {
+          "word": "문제에서",
+          "count": 21
+        }
+      ],
+      "ordered_previous": [
+        {
+          "word": "정치",
+          "count": 32
+        },
+        {
+          "word": "규모의",
+          "count": 23
+        },
+        {
+          "word": "그러나",
+          "count": 22
+        },
+        {
+          "word": "경우",
+          "count": 22
+        },
+        {
+          "word": "첫째",
+          "count": 22
+        },
+        {
+          "word": "각종",
+          "count": 22
+        },
+        {
+          "word": "넘어",
+          "count": 22
+        },
+        {
+          "word": "북한의",
+          "count": 22
+        },
+        {
+          "word": "자네는",
+          "count": 22
+        },
+        {
+          "word": "이용한",
+          "count": 22
+        },
+        {
+          "word": "세계적인",
+          "count": 22
+        },
+        {
+          "word": "종교와",
+          "count": 22
+        }
+      ],
+      "ordered_context_neighbors": {
+        "candidate_comparisons": 902,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "회계",
+            "context_cosine": 0.1317706827440991
+          },
+          {
+            "word": "참여",
+            "context_cosine": 0.13156110942902274
+          },
+          {
+            "word": "개발",
+            "context_cosine": 0.130351285277596
+          },
+          {
+            "word": "금융기관이",
+            "context_cosine": 0.12706611412662064
+          },
+          {
+            "word": "주택",
+            "context_cosine": 0.1262856587072211
+          },
+          {
+            "word": "거래",
+            "context_cosine": 0.1257873057726027
+          },
+          {
+            "word": "행정",
+            "context_cosine": 0.11633406028626486
+          },
+          {
+            "word": "지속가능한",
+            "context_cosine": 0.11565571380600731
+          },
+          {
+            "word": "수능",
+            "context_cosine": 0.11556660542738513
+          },
+          {
+            "word": "현행",
+            "context_cosine": 0.10934273532511357
+          },
+          {
+            "word": "활동과",
+            "context_cosine": 0.1072521096446774
+          },
+          {
+            "word": "산업화",
+            "context_cosine": 0.1047815291203962
+          },
+          {
+            "word": "예컨대",
+            "context_cosine": 0.10348495786957235
+          },
+          {
+            "word": "관료",
+            "context_cosine": 0.10216145945753363
+          },
+          {
+            "word": "경제가",
+            "context_cosine": 0.10099134455385482
+          }
+        ]
+      },
+      "shuffled_context_neighbors": {
+        "candidate_comparisons": 1279,
+        "global_vocabulary_scan": false,
+        "neighbors": [
+          {
+            "word": "손바닥으로",
+            "context_cosine": 0.13201959879913133
+          },
+          {
+            "word": "부모에게",
+            "context_cosine": 0.12243866032207888
+          },
+          {
+            "word": "머물",
+            "context_cosine": 0.12045236564181389
+          },
+          {
+            "word": "말해주는",
+            "context_cosine": 0.1152006882431034
+          },
+          {
+            "word": "의무와",
+            "context_cosine": 0.1132819871560577
+          },
+          {
+            "word": "비평",
+            "context_cosine": 0.10466995827993826
+          },
+          {
+            "word": "높아지는",
+            "context_cosine": 0.10290721481038044
+          },
+          {
+            "word": "고속도로",
+            "context_cosine": 0.1022350080535454
+          },
+          {
+            "word": "주일",
+            "context_cosine": 0.10219729541321015
+          },
+          {
+            "word": "놓으면",
+            "context_cosine": 0.10187880036361756
+          },
+          {
+            "word": "중요하며",
+            "context_cosine": 0.101324873589
+          },
+          {
+            "word": "기대가",
+            "context_cosine": 0.10100368003553664
+          },
+          {
+            "word": "아니잖아요",
+            "context_cosine": 0.10034470151059983
+          },
+          {
+            "word": "맺는",
+            "context_cosine": 0.09919382432937951
+          },
+          {
+            "word": "말하기는",
+            "context_cosine": 0.09893026705943057
+          }
+        ]
+      }
+    }
+  },
+  "gates": {
+    "enough_train_transitions": true,
+    "enough_validation_transitions": true,
+    "validation_vocabulary_coverage": true,
+    "ordered_top1_beats_shuffled": true,
+    "ordered_top1_beats_unigram": true,
+    "ordered_topk_beats_shuffled": true,
+    "target_has_minimum_support": true,
+    "exact_address_injective": true,
+    "all_graphs_within_O_VK": true,
+    "no_vocabulary_pair_matrix": true,
+    "passed": true
+  },
+  "verdict": "EXACT_WORD_ORDERED_TRANSITION_PASS",
+  "prototype_merge_authorized": true,
+  "colab_required": false
+}

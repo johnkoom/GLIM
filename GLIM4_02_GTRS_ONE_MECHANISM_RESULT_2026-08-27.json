@@ -1,0 +1,211 @@
+{
+  "schema": "GLIM4_02_GTRS_ONE_MECHANISM_V1",
+  "verdict": "GTRS_MECHANISM_GATE_PASS__LEARNING_AND_NATURAL_UNPROVEN",
+  "question": "Can ordered canonical GLIM58 actions transport already-written address-content relations while preserving binding, unseen program composition, and exact legal output?",
+  "configuration": {
+    "seed": 40202701,
+    "key_width": 512,
+    "bindings_per_episode": 4,
+    "seen_episodes": 512,
+    "unseen_episodes": 1024,
+    "operations_per_episode": [
+      3,
+      6
+    ],
+    "output_temperature": 8.0,
+    "legal_hangul": 11172,
+    "component_cardinalities": [
+      19,
+      21,
+      28
+    ],
+    "device": "cpu",
+    "optimizer_steps": 0,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "mechanism": {
+    "state": "fixed relation matrix D_key x (19+21+28)",
+    "write": "raw-GLIM parity address outer legal component value",
+    "transport": "ordered per-bit dihedral component permutations",
+    "compose": "fixed-size ordered affine/group product",
+    "read": "query contraction on address axis",
+    "output": "exact product joint over 19x21x28 legal Hangul",
+    "credit_scope": "not run; fixed-action representational mechanism ceiling only"
+  },
+  "split": {
+    "seen_operation_characters": 1540,
+    "unseen_operation_characters": 9632,
+    "token_control": "exact composite action for seen operations; identity for unseen"
+  },
+  "metrics": {
+    "seen_only": {
+      "TRUE": {
+        "character_accuracy": 1.0,
+        "component_accuracy": 1.0,
+        "character_bpc": 0.033624130482278844,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "SHUFFLE": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.041666666666666664,
+        "character_bpc": 33.18567133106627,
+        "legal_joint_mass_max_abs_error": 2.220446049250313e-15
+      },
+      "TOKEN": {
+        "character_accuracy": 1.0,
+        "component_accuracy": 1.0,
+        "character_bpc": 0.033624130482278844,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "NO_TRANSPORT": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.04492187499999998,
+        "character_bpc": 33.0375626238656,
+        "legal_joint_mass_max_abs_error": 2.220446049250313e-15
+      },
+      "ORDER_SWAP": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.5052083333333329,
+        "character_bpc": 17.108568025066056,
+        "legal_joint_mass_max_abs_error": 2.220446049250313e-15
+      },
+      "RESET": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.04622395833333331,
+        "character_bpc": 13.44759985828002,
+        "legal_joint_mass_max_abs_error": 1.1102230246251565e-16
+      },
+      "ADDRESS_PERMUTE": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.046874999999999986,
+        "character_bpc": 33.00199520497142,
+        "legal_joint_mass_max_abs_error": 2.220446049250313e-15
+      },
+      "CONTENT_PERMUTE": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.05338541666666661,
+        "character_bpc": 32.77942727928405,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      }
+    },
+    "unseen_only": {
+      "TRUE": {
+        "character_accuracy": 1.0,
+        "component_accuracy": 1.0,
+        "character_bpc": 0.03315652729280218,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "SHUFFLE": {
+        "character_accuracy": 0.0009765625,
+        "component_accuracy": 0.043945312500000035,
+        "character_bpc": 33.077204126579744,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "TOKEN": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.05143229166666675,
+        "character_bpc": 32.86719267195814,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "NO_TRANSPORT": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.05143229166666675,
+        "character_bpc": 32.86719267195814,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "ORDER_SWAP": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.49186197916666613,
+        "character_bpc": 17.5897178856304,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "RESET": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.040690104166666685,
+        "character_bpc": 13.447599858280123,
+        "legal_joint_mass_max_abs_error": 1.1102230246251565e-16
+      },
+      "ADDRESS_PERMUTE": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.04980468750000006,
+        "character_bpc": 32.92431094417849,
+        "legal_joint_mass_max_abs_error": 2.4424906541753444e-15
+      },
+      "CONTENT_PERMUTE": {
+        "character_accuracy": 0.0,
+        "component_accuracy": 0.04296875000000004,
+        "character_bpc": 33.138298475988236,
+        "legal_joint_mass_max_abs_error": 2.220446049250313e-15
+      }
+    }
+  },
+  "comparisons": {
+    "true_minus_order_swap_accuracy": 1.0,
+    "true_minus_address_permute_accuracy": 1.0,
+    "true_minus_content_permute_accuracy": 1.0,
+    "reset_minus_true_bpc": 13.414443330987321
+  },
+  "exact_audit": {
+    "glim58_unique_codes": 11172,
+    "glim58_roundtrip_failures": 0,
+    "shuffle_moved_rate": 1.0,
+    "shuffle_codeword_multiset_equal": true,
+    "keys_unique": 11172,
+    "key_masks_sha256": "d86cde2a87efd7c0946e5eafef5eb288d6c4ad1a6451431cde104d1f1ec00b22",
+    "codes_sha256": "aa0c84d2870003dcf5e1e88145379b09487406cd9f8b85ec61cb294aacb2fed2",
+    "shuffle_donors_sha256": "e179a3f39260ce499fcfd63194186fdc30ac4920228271a1fdd8bf4d45ad990f",
+    "maximum_legal_joint_mass_abs_error": 2.4424906541753444e-15,
+    "algebra": {
+      "sequential_composite_exact": true,
+      "matrix_factored_read_max_abs_error": 0.0,
+      "event_generator_count": 116,
+      "noncommuting_event_pair_count": 5379,
+      "noncommuting_example": [
+        0,
+        1
+      ],
+      "runtime_state_bytes_float32": 139264,
+      "state_shape": [
+        512,
+        68
+      ]
+    }
+  },
+  "gates": {
+    "glim58_unique_11172": true,
+    "glim58_roundtrip_failures_zero": true,
+    "shuffle_bijection_moved_rate_one": true,
+    "shuffle_codeword_multiset_exact": true,
+    "sequential_composite_exact": true,
+    "matrix_factored_read_error_le_1e_12": true,
+    "noncommuting_event_pair_exists": true,
+    "all_paths_have_noncommuting_swap": true,
+    "true_unseen_accuracy_ge_0_98": true,
+    "true_unseen_bpc_le_0_25": true,
+    "token_seen_accuracy_ge_0_98": true,
+    "token_unseen_accuracy_le_0_50": true,
+    "shuffle_unseen_accuracy_le_0_50": true,
+    "no_transport_unseen_accuracy_le_0_50": true,
+    "order_swap_drop_ge_0_40": true,
+    "address_permute_drop_ge_0_40": true,
+    "content_permute_drop_ge_0_40": true,
+    "reset_bpc_delta_ge_5": true,
+    "legal_joint_mass_error_le_1e_12": true,
+    "all_metrics_finite": true
+  },
+  "storage": {
+    "runtime_state_bytes_all_arms": 139264,
+    "true_character_operator_table_entries": 0,
+    "true_event_rule_count": 116,
+    "token_seen_operator_entries": 1540,
+    "state_independent_of_path_length": true
+  },
+  "provenance": {
+    "code_sha256": "c68af745997ab8521b99f40c717090a6566ffc9d63058be02db4921f00ff7de7",
+    "contract_sha256": "6bfb1a960c6961e5817224055e444d9be216134ac723c51b9da0e7cd74b5ed33",
+    "pre_gate_sha256": "0b0e7ccc1e5c6f9897c4a1a124cb103e748fc28e60d48b8711e3e7a63fecc4b9",
+    "encoder_sha256": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184"
+  },
+  "elapsed_seconds": 4.089787199991406,
+  "claim_boundary": "Synthetic fixed-action mechanism and open-world compiler test only; no learned semantic selection, natural-language BPC, novelty, Transformer superiority, GPU speed, or energy claim."
+}

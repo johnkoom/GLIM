@@ -1,0 +1,113 @@
+{
+  "code_version": "GLIM3_361R_SOURCE_ONLY_ENDPOINT_INFORMATION_AUDIT_V1",
+  "mode": "endpoint_information_audit",
+  "code_sha256": "46669a6fdeda90de625789ec5380f90ccb379abf2bd90dae0869237e6750262e",
+  "card_sha256": "df4aa1656bca835d82d1cfde5b6f1f4f358c4ff4738435879fdc88d33e26bec1",
+  "corpus": "D:\\GLIM_CORPUS_J25\\glim_j25_corpus_2x.txt",
+  "corpus_prefix_bytes": 20000000,
+  "base_assets": {
+    "vocabulary_sha256": "a08a2c0b269042f0f87bd7a24bd499b895ef92ae8e55b297319e7e1b7aacb112",
+    "cctc_20m_sha256": "6d7b0ec277e27513acc9e7733543ffb8d73132952326e6d8a5a0dbb6a34c391d",
+    "base_code_sha256": "0375eacb225572ec59aed8a946d0e407567475495f1f33f345f6e52269e28534"
+  },
+  "input_audit": {
+    "vocabulary_size": 30000,
+    "test_documents": 736,
+    "raw_test_sources": 5064,
+    "eligible_sources": 3621,
+    "eligible_occurrences": 5073,
+    "strict_forward_or_reverse_pair_leaks": 0,
+    "universe_min": 21134,
+    "universe_max": 29992,
+    "source_derangement": {
+      "seed": 334401,
+      "bins": 46,
+      "singletons": 7,
+      "fixed_points": 7
+    },
+    "scan": {
+      "raw_lines": 75629,
+      "bytes_read": 19999462,
+      "duplicates_removed": 387,
+      "unique_documents": 75242,
+      "training_documents": 74493,
+      "test_documents": {
+        "기존": 390,
+        "추가": 346
+      },
+      "small_boundary_crossing_documents_excluded_from_10MB": 1,
+      "large_boundary_truncated_documents_excluded": 1,
+      "complete_line_boundary": true
+    },
+    "cctc_single_score_state_sources": 0
+  },
+  "source_distribution": {
+    "repeated_source_occurrence_coverage": 0.4435245416913069,
+    "kish_effective_sources": 2244.294846080056,
+    "max_source_occurrence_share": 0.0027597082594125765
+  },
+  "elapsed_seconds": 39.53206379999756,
+  "peak_rss_proxy_bytes": 260243456,
+  "stop_reason": "completed",
+  "information_audit": {
+    "all_occurrences_sample_oracle": {
+      "occurrences": 5073,
+      "sources": 3621,
+      "multi_target_sources": 786,
+      "multi_target_occurrence_rate": 0.43879361324659966,
+      "conditional_entropy_bits_H_target_given_source": 0.7349370924526465,
+      "sample_oracle_topk": {
+        "1": 0.7183126355213877,
+        "10": 0.9956633155923517,
+        "100": 1.0,
+        "1000": 1.0
+      }
+    },
+    "repeated_sources_sample_oracle": {
+      "occurrences": 2250,
+      "sources": 798,
+      "multi_target_sources": 786,
+      "multi_target_occurrence_rate": 0.9893333333333333,
+      "conditional_entropy_bits_H_target_given_source": 1.6570381644499004,
+      "sample_oracle_topk": {
+        "1": 0.3648888888888889,
+        "10": 0.9902222222222222,
+        "100": 1.0,
+        "1000": 1.0
+      }
+    },
+    "cross_document_half_prediction": {
+      "occurrences": 5073,
+      "opposite_half_source_support_rate": 0.29410605164596887,
+      "topk_with_frequency_backoff": {
+        "1": 0.00019712201852946975,
+        "10": 0.01714961561206387,
+        "100": 0.09422432485708654
+      },
+      "topk_supported_sources_only": {
+        "1": 0.0,
+        "10": 0.005361930294906166,
+        "100": 0.05361930294906166
+      }
+    },
+    "frozen_cctc_expected_topk": {
+      "1": 0.018923713778829097,
+      "10": 0.07589197713384585,
+      "100": 0.2326039818647743,
+      "1000": 0.5144939116386994
+    },
+    "training_frequency_expected_topk": {
+      "1": 0.00019712201852946975,
+      "10": 0.01714961561206387,
+      "100": 0.09422432485708654,
+      "1000": 0.31766447955093724
+    }
+  },
+  "interpretation_gates": {
+    "repeated_source_occurrence_coverage_ge_050": false,
+    "repeated_source_sample_oracle_top10_lt_080": false,
+    "cross_document_top10_gap_ge_020": true
+  },
+  "verdict": "GLIM3_361R_SOURCE_ONLY_CEILING_UNIDENTIFIABLE",
+  "claim_boundary": "출발 한 낱말만 보는 334P식 결정적 순위기의 자연 다음낱말 top-k 종점만 감사한다; CCTC 관계신호와 풍부한 문맥 LM의 가능성은 판정하지 않는다."
+}

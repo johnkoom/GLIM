@@ -1,0 +1,457 @@
+{
+  "schema": "GLIM4_01_STRUCTURAL_EPISODE_POINTER_V1",
+  "verdict": "KILL_STRUCTURAL_EPISODE_POINTER",
+  "configuration": {
+    "train_chars": 10000000,
+    "table_bits": 25,
+    "calibration_slice": [
+      1400000,
+      1500000
+    ],
+    "test_slice": [
+      1500000,
+      1700000
+    ],
+    "warmup_chars": 100000,
+    "episode_memory_bits": 262144,
+    "cache_records": 4096,
+    "max_scan_per_key": 8,
+    "track_cap_per_lane": 32,
+    "top_k": 4,
+    "minimum_source_gap_bits": 64,
+    "minimum_match_bits": 8,
+    "minimum_canonical_key_matches": 2,
+    "minimum_canonical_contexts": 2,
+    "alphas": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "algorithm": {
+    "state": "word-path-addressed persistent pointers over the causal GLIM executable bitstream",
+    "canonical_anchor_exact_context_excluded": true,
+    "learned_projection_embedding_hidden_vector_attention": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_exact_alpha": 0.25,
+      "selected_full_alpha": 0.25,
+      "base_bpc": 4.343205088370991,
+      "exact_only_bpc": 4.2589622480249405,
+      "full_bpc": 4.211289323078032,
+      "gain_over_base_bpc": 0.131915765292959,
+      "canonical_pointer_gain_over_exact_bpc": 0.04767292494690878,
+      "calibration_exact_bpc_by_alpha": {
+        "0.0": 4.2018645206457625,
+        "0.125": 4.1535811492151815,
+        "0.25": 4.130062724525456,
+        "0.5": 4.133957878815218,
+        "1.0": 4.240950180826222
+      },
+      "calibration_full_bpc_by_alpha": {
+        "0.0": 4.2018645206457625,
+        "0.125": 4.122350585533727,
+        "0.25": 4.093812386376837,
+        "0.5": 4.14440803009127,
+        "1.0": 4.465432631409663
+      },
+      "test_exact_bpc_by_alpha": {
+        "0.0": 4.343205088370991,
+        "0.125": 4.287568298376497,
+        "0.25": 4.2589622480249405,
+        "0.5": 4.257011034611362,
+        "1.0": 4.359790608357988
+      },
+      "test_full_bpc_by_alpha": {
+        "0.0": 4.343205088370991,
+        "0.125": 4.250085281208208,
+        "0.25": 4.211289323078032,
+        "0.5": 4.2480708658061825,
+        "1.0": 4.553432450301214
+      },
+      "calibration_audit": {
+        "region_slice": [
+          1300000,
+          1500000
+        ],
+        "score_slice": [
+          1400000,
+          1500000
+        ],
+        "warmup_characters": 100000,
+        "score_characters": 100000,
+        "score_bits": 2062114,
+        "words_in_region": 49101,
+        "anchor_record_reads": 1988576,
+        "exact_anchor_count": 74034,
+        "canonical_anchor_count": 256296,
+        "exact_active_bits": 175003,
+        "canonical_pointer_active_bits": 189344,
+        "exact_active_fraction": 0.08486582216114143,
+        "canonical_active_fraction": 0.09182033583012385,
+        "mean_exact_topk": 1.5751844254098502,
+        "mean_canonical_topk": 1.5143917948284604,
+        "mean_exact_track_age": 84.26843539825094,
+        "mean_canonical_track_age": 31.570853842741254,
+        "maximum_exact_track_age": 2574,
+        "maximum_canonical_track_age": 173,
+        "maximum_exact_tracks": 13,
+        "maximum_canonical_tracks": 13,
+        "minimum_source_gap_bits": 64,
+        "causal_pointer_violations": 0,
+        "cache": {
+          "records": 4096,
+          "record_cap": 4096,
+          "exact_keys": 2240,
+          "canonical_keys": 7030,
+          "exact_index_references": 4096,
+          "canonical_index_references": 32412
+        }
+      },
+      "test_audit": {
+        "region_slice": [
+          1400000,
+          1700000
+        ],
+        "score_slice": [
+          1500000,
+          1700000
+        ],
+        "warmup_characters": 100000,
+        "score_characters": 200000,
+        "score_bits": 4099982,
+        "words_in_region": 73226,
+        "anchor_record_reads": 3086089,
+        "exact_anchor_count": 131535,
+        "canonical_anchor_count": 387368,
+        "exact_active_bits": 348126,
+        "canonical_pointer_active_bits": 373938,
+        "exact_active_fraction": 0.08490915325969724,
+        "canonical_active_fraction": 0.09120479065517849,
+        "mean_exact_topk": 1.6399636913071705,
+        "mean_canonical_topk": 1.5044472613106985,
+        "mean_exact_track_age": 49.26025059892119,
+        "mean_canonical_track_age": 31.763207403366334,
+        "maximum_exact_track_age": 816,
+        "maximum_canonical_track_age": 176,
+        "maximum_exact_tracks": 14,
+        "maximum_canonical_tracks": 14,
+        "minimum_source_gap_bits": 64,
+        "causal_pointer_violations": 0,
+        "cache": {
+          "records": 4096,
+          "record_cap": 4096,
+          "exact_keys": 2395,
+          "canonical_keys": 7327,
+          "exact_index_references": 4096,
+          "canonical_index_references": 31206
+        }
+      },
+      "runtime_packed_bit_ring_bytes": 32768,
+      "finite": true,
+      "elapsed_seconds": 69.64478390000295
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_exact_alpha": 0.25,
+      "selected_full_alpha": 0.25,
+      "base_bpc": 4.42010969600874,
+      "exact_only_bpc": 4.3376118497777245,
+      "full_bpc": 4.290447740759778,
+      "gain_over_base_bpc": 0.1296619552489613,
+      "canonical_pointer_gain_over_exact_bpc": 0.04716410901794621,
+      "calibration_exact_bpc_by_alpha": {
+        "0.0": 4.283168330609473,
+        "0.125": 4.235557412145914,
+        "0.25": 4.211843058531076,
+        "0.5": 4.213317437514966,
+        "1.0": 4.309375085937008
+      },
+      "calibration_full_bpc_by_alpha": {
+        "0.0": 4.283168330609473,
+        "0.125": 4.203735001606502,
+        "0.25": 4.174457122557214,
+        "0.5": 4.221079764783827,
+        "1.0": 4.524507509437645
+      },
+      "test_exact_bpc_by_alpha": {
+        "0.0": 4.42010969600874,
+        "0.125": 4.365917763195035,
+        "0.25": 4.3376118497777245,
+        "0.5": 4.3337621470911705,
+        "1.0": 4.426502623964734
+      },
+      "test_full_bpc_by_alpha": {
+        "0.0": 4.42010969600874,
+        "0.125": 4.328711041643982,
+        "0.25": 4.290447740759778,
+        "0.5": 4.325088414931482,
+        "1.0": 4.616430352099375
+      },
+      "calibration_audit": {
+        "region_slice": [
+          1300000,
+          1500000
+        ],
+        "score_slice": [
+          1400000,
+          1500000
+        ],
+        "warmup_characters": 100000,
+        "score_characters": 100000,
+        "score_bits": 2167954,
+        "words_in_region": 49101,
+        "anchor_record_reads": 1875795,
+        "exact_anchor_count": 72670,
+        "canonical_anchor_count": 275268,
+        "exact_active_bits": 171247,
+        "canonical_pointer_active_bits": 197229,
+        "exact_active_fraction": 0.07899014462483983,
+        "canonical_active_fraction": 0.09097471625320463,
+        "mean_exact_topk": 1.5433730225930966,
+        "mean_canonical_topk": 1.5630257213695755,
+        "mean_exact_track_age": 92.66728614223993,
+        "mean_canonical_track_age": 33.92262463092817,
+        "maximum_exact_track_age": 2704,
+        "maximum_canonical_track_age": 208,
+        "maximum_exact_tracks": 13,
+        "maximum_canonical_tracks": 13,
+        "minimum_source_gap_bits": 64,
+        "causal_pointer_violations": 0,
+        "cache": {
+          "records": 4096,
+          "record_cap": 4096,
+          "exact_keys": 2240,
+          "canonical_keys": 7666,
+          "exact_index_references": 4096,
+          "canonical_index_references": 32412
+        }
+      },
+      "test_audit": {
+        "region_slice": [
+          1400000,
+          1700000
+        ],
+        "score_slice": [
+          1500000,
+          1700000
+        ],
+        "warmup_characters": 100000,
+        "score_characters": 200000,
+        "score_bits": 4342833,
+        "words_in_region": 73226,
+        "anchor_record_reads": 2926306,
+        "exact_anchor_count": 128967,
+        "canonical_anchor_count": 412345,
+        "exact_active_bits": 350468,
+        "canonical_pointer_active_bits": 399126,
+        "exact_active_fraction": 0.08070031705110466,
+        "canonical_active_fraction": 0.09190452407449239,
+        "mean_exact_topk": 1.6142472351256034,
+        "mean_canonical_topk": 1.5346156351628308,
+        "mean_exact_track_age": 52.690701195734256,
+        "mean_canonical_track_age": 34.09421753197403,
+        "maximum_exact_track_age": 928,
+        "maximum_canonical_track_age": 193,
+        "maximum_exact_tracks": 14,
+        "maximum_canonical_tracks": 15,
+        "minimum_source_gap_bits": 64,
+        "causal_pointer_violations": 0,
+        "cache": {
+          "records": 4096,
+          "record_cap": 4096,
+          "exact_keys": 2395,
+          "canonical_keys": 8024,
+          "exact_index_references": 4096,
+          "canonical_index_references": 31206
+        }
+      },
+      "runtime_packed_bit_ring_bytes": 32768,
+      "finite": true,
+      "elapsed_seconds": 65.61962240000139
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_exact_alpha": 0.25,
+      "selected_full_alpha": 0.25,
+      "base_bpc": 4.399516324248684,
+      "exact_only_bpc": 4.316034660054604,
+      "full_bpc": 4.269429769790151,
+      "gain_over_base_bpc": 0.1300865544585328,
+      "canonical_pointer_gain_over_exact_bpc": 0.04660489026445269,
+      "calibration_exact_bpc_by_alpha": {
+        "0.0": 4.248537806274829,
+        "0.125": 4.2014732669606305,
+        "0.25": 4.177943695845147,
+        "0.5": 4.179083881267053,
+        "1.0": 4.272180673542236
+      },
+      "calibration_full_bpc_by_alpha": {
+        "0.0": 4.248537806274829,
+        "0.125": 4.170008161571861,
+        "0.25": 4.1428576532675025,
+        "0.5": 4.196795993294812,
+        "1.0": 4.519547051083545
+      },
+      "test_exact_bpc_by_alpha": {
+        "0.0": 4.399516324248684,
+        "0.125": 4.344780350479277,
+        "0.25": 4.316034660054604,
+        "0.5": 4.31147384859432,
+        "1.0": 4.401977243760899
+      },
+      "test_full_bpc_by_alpha": {
+        "0.0": 4.399516324248684,
+        "0.125": 4.307081286044556,
+        "0.25": 4.269429769790151,
+        "0.5": 4.309037131333749,
+        "1.0": 4.6162168274422255
+      },
+      "calibration_audit": {
+        "region_slice": [
+          1300000,
+          1500000
+        ],
+        "score_slice": [
+          1400000,
+          1500000
+        ],
+        "warmup_characters": 100000,
+        "score_characters": 100000,
+        "score_bits": 2480853,
+        "words_in_region": 49101,
+        "anchor_record_reads": 1703822,
+        "exact_anchor_count": 68960,
+        "canonical_anchor_count": 308102,
+        "exact_active_bits": 188798,
+        "canonical_pointer_active_bits": 234218,
+        "exact_active_fraction": 0.07610205038347698,
+        "canonical_active_fraction": 0.09441026937105906,
+        "mean_exact_topk": 1.5239991949067258,
+        "mean_canonical_topk": 1.58673116498305,
+        "mean_exact_track_age": 109.43513261086858,
+        "mean_canonical_track_age": 38.46784619457087,
+        "maximum_exact_track_age": 3150,
+        "maximum_canonical_track_age": 208,
+        "maximum_exact_tracks": 13,
+        "maximum_canonical_tracks": 14,
+        "minimum_source_gap_bits": 64,
+        "causal_pointer_violations": 0,
+        "cache": {
+          "records": 4096,
+          "record_cap": 4096,
+          "exact_keys": 2240,
+          "canonical_keys": 8637,
+          "exact_index_references": 4096,
+          "canonical_index_references": 32412
+        }
+      },
+      "test_audit": {
+        "region_slice": [
+          1400000,
+          1700000
+        ],
+        "score_slice": [
+          1500000,
+          1700000
+        ],
+        "warmup_characters": 100000,
+        "score_characters": 200000,
+        "score_bits": 4933511,
+        "words_in_region": 73226,
+        "anchor_record_reads": 2689134,
+        "exact_anchor_count": 123065,
+        "canonical_anchor_count": 460733,
+        "exact_active_bits": 381738,
+        "canonical_pointer_active_bits": 461648,
+        "exact_active_fraction": 0.0773765377233374,
+        "canonical_active_fraction": 0.0935739273713994,
+        "mean_exact_topk": 1.600734011285227,
+        "mean_canonical_topk": 1.5365603230166707,
+        "mean_exact_track_age": 58.122366431076784,
+        "mean_canonical_track_age": 38.364780814242316,
+        "maximum_exact_track_age": 1033,
+        "maximum_canonical_track_age": 221,
+        "maximum_exact_tracks": 13,
+        "maximum_canonical_tracks": 15,
+        "minimum_source_gap_bits": 64,
+        "causal_pointer_violations": 0,
+        "cache": {
+          "records": 4096,
+          "record_cap": 4096,
+          "exact_keys": 2395,
+          "canonical_keys": 8945,
+          "exact_index_references": 4096,
+          "canonical_index_references": 31206
+        }
+      },
+      "runtime_packed_bit_ring_bytes": 32768,
+      "finite": true,
+      "elapsed_seconds": 69.95146509999176
+    }
+  },
+  "gain_margins": {
+    "SHUFFLE": 0.002253810043997717,
+    "TOKEN": 0.0018292108344262203
+  },
+  "final_bpc_margins": {
+    "SHUFFLE": 0.07915841768174658,
+    "TOKEN": 0.0581404467121196
+  },
+  "gates": {
+    "true_gain_ge_0_10": true,
+    "canonical_pointer_adds_ge_0_02": true,
+    "true_gain_minus_shuffle_ge_0_01": false,
+    "true_gain_minus_token_ge_0_02": false,
+    "true_final_bpc_beats_controls": true,
+    "canonical_pointer_active": true,
+    "canonical_pointer_mature": true,
+    "sources_outside_order64": true,
+    "no_causal_pointer_violation": true,
+    "track_caps_respected": true,
+    "cache_caps_respected": true,
+    "controls_moved": true,
+    "control_pair_multisets_equal": true,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "c7fa7f66ec43854e6d24be61248cf1c75b3b0effe86fb3bdeb0c807f4a9bf2a8",
+    "design_sha256": "82a261fe2c7333124b4d778255f034024f8c78d0b0d911be72ee144104c69598",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "base_train_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "calibration_sha256": "9af61cce322405b4e3448d4b0038ff2b80f76a9aed6b92a09bfb1f7763fe21e4",
+    "test_sha256": "fb0bb8240eb22eca28866ce3717b492ec52b2a2756528fdf46e05e31479ad9a2",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "ce0df299e706f143dde70d27871da4660726d949d5475849cede9149f0025486",
+      "lengths_sha256": "5cb4ec0fd7042c9c36b80ca23823f3c54fdf0fa3558c801d4c74e4fa27b24bd1"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "9133375d2715536272a454bd1c3716f069176d6a7962b53df7f3acc1a4cdedae",
+      "lengths_sha256": "482e0591712d2787e20169217ba0c7dbc1e3324b62352b2a13cdcf58401f23af"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 207.09029199997894
+}

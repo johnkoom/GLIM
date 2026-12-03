@@ -1,0 +1,85 @@
+{
+  "verdict": "GLIM3_486S_DIRECT_PASS_LEARNED_QK_ALLOWED",
+  "code_version": "GLIM3_486S_Q3_XNOR_OBSERVED_SUCCESSOR_CACHE_GATE_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 7.477910700021312,
+  "input": {
+    "train_source": [
+      100263168,
+      100263425
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 1,
+    "validation_windows": 64,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_prior_100m_overlap": 0,
+    "train_starts_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+    "validation_starts_sha256": "3eafc08f5c8a033cf73720ace9163a5c1712aba1c790346a365ab5584146ef1d"
+  },
+  "xnor": {
+    "tested_scores": 65536,
+    "q3_dot_xnor_mismatches": 0,
+    "plane_pairs_per_score": 36
+  },
+  "quality": {
+    "tokens": 16384,
+    "arms": {
+      "base": {
+        "bpc": 3.367776770144701,
+        "accuracy": 0.47662353515625
+      },
+      "main": {
+        "bpc": 3.3031622916460037,
+        "accuracy": 0.4835205078125
+      },
+      "control": {
+        "bpc": 3.529439076781273,
+        "accuracy": 0.46466064453125
+      }
+    },
+    "main_gain_over_base_bpc": 0.06461447849869728,
+    "main_gain_over_control_bpc": 0.22627678513526917,
+    "target_has_past_successor_fraction": 0.6145220588235294,
+    "main_control_cache_top1_difference_fraction": 0.93670654296875,
+    "main_target_attention_mass": 0.3052958320168888,
+    "control_target_attention_mass": 0.05760260282778273,
+    "target_attention_mass_gap": 0.24769322918910605,
+    "window_main_vs_base": {
+      "wins": 48,
+      "losses": 16,
+      "ties": 0,
+      "net_win_fraction": 0.5,
+      "bootstrap_95": [
+        -0.09144614385440945,
+        -0.03996100593358278
+      ]
+    },
+    "window_main_minus_control_mean_bpc": -0.22627678513526917,
+    "attention_row_sum_max_error": 2.384185791015625e-07,
+    "causal_mask_nonzero": 0
+  },
+  "direct_gates": {
+    "q3_xnor_exact": true,
+    "causal_exact": true,
+    "natural_support_ge_20pct": true,
+    "ownership_changes_cache_top_ge_20pct": true,
+    "target_mass_gap_ge_002": true,
+    "bpc_gain_over_base_ge_001": true,
+    "bpc_gain_over_control_ge_001": true,
+    "accuracy_noninferior": true,
+    "window_net_ge_10pct": true,
+    "bootstrap_upper_lt_zero": true
+  },
+  "asset_hashes": {
+    "code": "53edcc107d3f4c79a87dd573178eafc3a8bd3b86451a952332d202df6f6076c8",
+    "card": "dc64884d439d0066f543fb3669f9e54e0baa0229a54fe8200643e12cb32a2fa4",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a"
+  },
+  "claim_boundary": "grade-0 causal natural-information audit; identity Q/K only; no learned attention and no official quality claim"
+}

@@ -1,0 +1,494 @@
+{
+  "schema": "GLIM4_01_CONFIDENCE_GATED_DUAL_RAIL_REPLICATION_V1",
+  "verdict": "PASS_CONFIDENCE_GATED_DUAL_RAIL_REPLICATION_TO_10M",
+  "configuration": {
+    "memory_train_chars": 500000,
+    "rail_train_chars": 500000,
+    "calibration_chars": 12500,
+    "test_chars": 50000,
+    "rail_train_examples": 200000,
+    "base_table_bits": 23,
+    "trie_node_cap": 2500001,
+    "confidence_threshold": 0.5,
+    "weights": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_full_exact_weight": 1.0,
+      "selected_full_fallback_weight": 1.0,
+      "selected_exact_only_weight": 1.0,
+      "selected_fallback_only_weight": 1.0,
+      "base_bpc": 5.697297628463458,
+      "full_bpc": 5.221387737162022,
+      "exact_only_bpc": 5.335355653448628,
+      "canonical_fallback_only_bpc": 5.583329712176849,
+      "gain_over_base_bpc": 0.4759098913014359,
+      "gain_over_exact_only_bpc": 0.1139679162866063,
+      "gain_over_canonical_fallback_only_bpc": 0.36194197501482694,
+      "canonical_fallback_unique_mean_bits_per_fallback_choice": 0.024043559846627992,
+      "exact_rail_shuffle": {
+        "delta_bpc": 2.215411036895573,
+        "ci95_low": 2.178059293787788,
+        "ci95_high": 2.2527627800033576,
+        "blocks": 2508
+      },
+      "canonical_fallback_shuffle": {
+        "delta_bpc": 0.09404354222732654,
+        "ci95_low": 0.08851719159977073,
+        "ci95_high": 0.09956989285488235,
+        "blocks": 2508
+      },
+      "calibration_bpc_grid": {
+        "0.0": {
+          "0.0": 5.3159769047738585,
+          "0.125": 5.291618934615902,
+          "0.25": 5.2722538677774455,
+          "0.5": 5.243665025909976,
+          "0.75": 5.227039195307317,
+          "1.0": 5.223909717690578
+        },
+        "0.125": {
+          "0.0": 5.231743374954312,
+          "0.125": 5.207385404796353,
+          "0.25": 5.188020337957898,
+          "0.5": 5.159431496090427,
+          "0.75": 5.142805665487769,
+          "1.0": 5.1396761878710295
+        },
+        "0.25": {
+          "0.0": 5.166089877342229,
+          "0.125": 5.141731907184273,
+          "0.25": 5.122366840345816,
+          "0.5": 5.093777998478345,
+          "0.75": 5.0771521678756875,
+          "1.0": 5.074022690258947
+        },
+        "0.5": {
+          "0.0": 5.069277005422872,
+          "0.125": 5.044919035264915,
+          "0.25": 5.025553968426457,
+          "0.5": 4.9969651265589885,
+          "0.75": 4.9803392959563295,
+          "1.0": 4.97720981833959
+        },
+        "0.75": {
+          "0.0": 5.009627085552911,
+          "0.125": 4.985269115394954,
+          "0.25": 4.965904048556497,
+          "0.5": 4.937315206689027,
+          "0.75": 4.9206893760863695,
+          "1.0": 4.917559898469629
+        },
+        "1.0": {
+          "0.0": 4.997165461808046,
+          "0.125": 4.972807491650088,
+          "0.25": 4.95344242481163,
+          "0.5": 4.924853582944161,
+          "0.75": 4.908227752341503,
+          "1.0": 4.9050982747247645
+        }
+      },
+      "train_audit": {
+        "examples": 200000,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.71899,
+        "exact_path_confidence_coverage": 0.78692,
+        "exact_path_state_coverage": 0.83035,
+        "mean_exact_support_when_active": 15075.264880801098,
+        "maximum_word_path_depth_bits": 340,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "router_train_audit": {
+        "exact_route_examples": 138421,
+        "canonical_fallback_examples": 61579,
+        "exact_route_fraction": 0.692105,
+        "exact_phase_candidates": 27,
+        "canonical_phase_candidates": 26,
+        "exact_models": 27,
+        "canonical_models": 26
+      },
+      "calibration_audit": {
+        "examples": 159910,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7259395910199488,
+        "exact_path_confidence_coverage": 0.7565755737602401,
+        "exact_path_state_coverage": 0.7987555499968733,
+        "mean_exact_support_when_active": 15348.20286153541,
+        "maximum_word_path_depth_bits": 197,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "calibration_route_coverage": {
+        "exact_route_coverage": 0.9919057848703391,
+        "canonical_fallback_coverage": 0.9891081634853877,
+        "total_route_coverage": 0.9909323994747046
+      },
+      "test_audit": {
+        "examples": 642087,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7176177060118022,
+        "exact_path_confidence_coverage": 0.7317450750443476,
+        "exact_path_state_coverage": 0.7789754347931044,
+        "mean_exact_support_when_active": 15800.709750470369,
+        "maximum_word_path_depth_bits": 247,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "test_exact_route_fraction": 0.6308864686561166,
+      "test_route_coverage": {
+        "exact_route_coverage": 0.9922090233136831,
+        "canonical_fallback_coverage": 0.9874305388539386,
+        "total_route_coverage": 0.9904452200402749
+      },
+      "trie": {
+        "nodes": 1599905,
+        "node_cap": 2500001,
+        "overflow": 0,
+        "actual_bytes": 25598480,
+        "allocated_bytes": 40000016
+      },
+      "finite": true,
+      "elapsed_seconds": 48.39763849999872
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_full_exact_weight": 1.0,
+      "selected_full_fallback_weight": 1.0,
+      "selected_exact_only_weight": 1.0,
+      "selected_fallback_only_weight": 1.0,
+      "base_bpc": 5.983149760457008,
+      "full_bpc": 5.4465903097514135,
+      "exact_only_bpc": 5.562664600457603,
+      "canonical_fallback_only_bpc": 5.867075469750818,
+      "gain_over_base_bpc": 0.5365594507055942,
+      "gain_over_exact_only_bpc": 0.11607429070618913,
+      "gain_over_canonical_fallback_only_bpc": 0.42048515999940417,
+      "canonical_fallback_unique_mean_bits_per_fallback_choice": 0.022767343242463878,
+      "exact_rail_shuffle": {
+        "delta_bpc": 3.22105728225517,
+        "ci95_low": 3.170766311347905,
+        "ci95_high": 3.2713482531624347,
+        "blocks": 2588
+      },
+      "canonical_fallback_shuffle": {
+        "delta_bpc": 0.08159615121345397,
+        "ci95_low": 0.07623261483550882,
+        "ci95_high": 0.08695968759139912,
+        "blocks": 2588
+      },
+      "calibration_bpc_grid": {
+        "0.0": {
+          "0.0": 5.566170783357211,
+          "0.125": 5.536543423301298,
+          "0.25": 5.514708449950781,
+          "0.5": 5.483074513732325,
+          "0.75": 5.464110339745538,
+          "1.0": 5.45919789286087
+        },
+        "0.125": {
+          "0.0": 5.465972861559691,
+          "0.125": 5.43634550150378,
+          "0.25": 5.414510528153264,
+          "0.5": 5.3828765919348065,
+          "0.75": 5.36391241794802,
+          "1.0": 5.358999971063351
+        },
+        "0.25": {
+          "0.0": 5.389053037160228,
+          "0.125": 5.359425677104317,
+          "0.25": 5.337590703753801,
+          "0.5": 5.305956767535345,
+          "0.75": 5.286992593548557,
+          "1.0": 5.28208014666389
+        },
+        "0.5": {
+          "0.0": 5.275130261389941,
+          "0.125": 5.245502901334029,
+          "0.25": 5.223667927983513,
+          "0.5": 5.192033991765056,
+          "0.75": 5.173069817778269,
+          "1.0": 5.168157370893601
+        },
+        "0.75": {
+          "0.0": 5.201743873447147,
+          "0.125": 5.172116513391236,
+          "0.25": 5.150281540040719,
+          "0.5": 5.1186476038222635,
+          "0.75": 5.099683429835476,
+          "1.0": 5.094770982950808
+        },
+        "1.0": {
+          "0.0": 5.1737498820845085,
+          "0.125": 5.144122522028597,
+          "0.25": 5.122287548678081,
+          "0.5": 5.090653612459624,
+          "0.75": 5.071689438472836,
+          "1.0": 5.066776991588168
+        }
+      },
+      "train_audit": {
+        "examples": 200000,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7025,
+        "exact_path_confidence_coverage": 0.77913,
+        "exact_path_state_coverage": 0.8235,
+        "mean_exact_support_when_active": 14260.737919217589,
+        "maximum_word_path_depth_bits": 312,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "router_train_audit": {
+        "exact_route_examples": 136197,
+        "canonical_fallback_examples": 63803,
+        "exact_route_fraction": 0.680985,
+        "exact_phase_candidates": 28,
+        "canonical_phase_candidates": 26,
+        "exact_models": 28,
+        "canonical_models": 26
+      },
+      "calibration_audit": {
+        "examples": 164279,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7025304512445292,
+        "exact_path_confidence_coverage": 0.7451165395455293,
+        "exact_path_state_coverage": 0.7885244005624578,
+        "mean_exact_support_when_active": 14341.577401619188,
+        "maximum_word_path_depth_bits": 214,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "calibration_route_coverage": {
+        "exact_route_coverage": 0.9949063455657492,
+        "canonical_fallback_coverage": 0.9801304515501601,
+        "total_route_coverage": 0.9895421812891484
+      },
+      "test_audit": {
+        "examples": 662638,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.6962957150057799,
+        "exact_path_confidence_coverage": 0.7179259263730725,
+        "exact_path_state_coverage": 0.76635206553201,
+        "mean_exact_support_when_active": 14880.244321824584,
+        "maximum_word_path_depth_bits": 251,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "test_exact_route_fraction": 0.6153042837869244,
+      "test_route_coverage": {
+        "exact_route_coverage": 0.9941161177659397,
+        "canonical_fallback_coverage": 0.9778984284896083,
+        "total_route_coverage": 0.9878772421744603
+      },
+      "trie": {
+        "nodes": 1759866,
+        "node_cap": 2500001,
+        "overflow": 0,
+        "actual_bytes": 28157856,
+        "allocated_bytes": 40000016
+      },
+      "finite": true,
+      "elapsed_seconds": 44.654976999998325
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_full_exact_weight": 1.0,
+      "selected_full_fallback_weight": 0.75,
+      "selected_exact_only_weight": 1.0,
+      "selected_fallback_only_weight": 0.75,
+      "base_bpc": 5.989876828309836,
+      "full_bpc": 5.493070174351279,
+      "exact_only_bpc": 5.610300042700308,
+      "canonical_fallback_only_bpc": 5.872646959960806,
+      "gain_over_base_bpc": 0.49680665395855694,
+      "gain_over_exact_only_bpc": 0.11722986834902915,
+      "gain_over_canonical_fallback_only_bpc": 0.3795767856095278,
+      "canonical_fallback_unique_mean_bits_per_fallback_choice": 0.021492715669739648,
+      "exact_rail_shuffle": {
+        "delta_bpc": 4.66303604241569,
+        "ci95_low": 4.59721117539135,
+        "ci95_high": 4.728860909440029,
+        "blocks": 2717
+      },
+      "canonical_fallback_shuffle": {
+        "delta_bpc": 0.05836511322782066,
+        "ci95_low": 0.054530548226221866,
+        "ci95_high": 0.06219967822941946,
+        "blocks": 2717
+      },
+      "calibration_bpc_grid": {
+        "0.0": {
+          "0.0": 5.574342209330121,
+          "0.125": 5.545336418080669,
+          "0.25": 5.524275344039591,
+          "0.5": 5.49518176248146,
+          "0.75": 5.480205653732052,
+          "1.0": 5.482107782515172
+        },
+        "0.125": {
+          "0.0": 5.482356499347306,
+          "0.125": 5.453350708097854,
+          "0.25": 5.432289634056775,
+          "0.5": 5.403196052498645,
+          "0.75": 5.388219943749237,
+          "1.0": 5.390122072532358
+        },
+        "0.25": {
+          "0.0": 5.416165799514111,
+          "0.125": 5.387160008264658,
+          "0.25": 5.3660989342235785,
+          "0.5": 5.337005352665449,
+          "0.75": 5.322029243916042,
+          "1.0": 5.323931372699161
+        },
+        "0.5": {
+          "0.0": 5.322714294954021,
+          "0.125": 5.293708503704568,
+          "0.25": 5.27264742966349,
+          "0.5": 5.24355384810536,
+          "0.75": 5.228577739355952,
+          "1.0": 5.2304798681390725
+        },
+        "0.75": {
+          "0.0": 5.266891490923392,
+          "0.125": 5.23788569967394,
+          "0.25": 5.216824625632861,
+          "0.5": 5.187731044074731,
+          "0.75": 5.172754935325323,
+          "1.0": 5.174657064108443
+        },
+        "1.0": {
+          "0.0": 5.2494086758924645,
+          "0.125": 5.220402884643013,
+          "0.25": 5.199341810601934,
+          "0.5": 5.170248229043804,
+          "0.75": 5.155272120294397,
+          "1.0": 5.157174249077516
+        }
+      },
+      "train_audit": {
+        "examples": 200000,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.659525,
+        "exact_path_confidence_coverage": 0.774815,
+        "exact_path_state_coverage": 0.820505,
+        "mean_exact_support_when_active": 12968.15712137736,
+        "maximum_word_path_depth_bits": 454,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "router_train_audit": {
+        "exact_route_examples": 134933,
+        "canonical_fallback_examples": 65067,
+        "exact_route_fraction": 0.674665,
+        "exact_phase_candidates": 30,
+        "canonical_phase_candidates": 27,
+        "exact_models": 30,
+        "canonical_models": 27
+      },
+      "calibration_audit": {
+        "examples": 173513,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.6641577288157083,
+        "exact_path_confidence_coverage": 0.7397601332465003,
+        "exact_path_state_coverage": 0.7842697665304617,
+        "mean_exact_support_when_active": 13277.636064756385,
+        "maximum_word_path_depth_bits": 241,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "calibration_route_coverage": {
+        "exact_route_coverage": 0.9990462740494837,
+        "canonical_fallback_coverage": 0.9808584236896397,
+        "total_route_coverage": 0.9922887622253088
+      },
+      "test_audit": {
+        "examples": 695807,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.6551371285428287,
+        "exact_path_confidence_coverage": 0.7128183533652291,
+        "exact_path_state_coverage": 0.7626511374562199,
+        "mean_exact_support_when_active": 13790.47945095003,
+        "maximum_word_path_depth_bits": 273,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "test_exact_route_fraction": 0.6080522328749208,
+      "test_route_coverage": {
+        "exact_route_coverage": 0.9990900216740293,
+        "canonical_fallback_coverage": 0.9790334408917571,
+        "total_route_coverage": 0.9912288896202539
+      },
+      "trie": {
+        "nodes": 2068106,
+        "node_cap": 2500001,
+        "overflow": 0,
+        "actual_bytes": 33089696,
+        "allocated_bytes": 40000016
+      },
+      "finite": true,
+      "elapsed_seconds": 48.744138700014446
+    }
+  },
+  "margins": {
+    "SHUFFLE": 0.22520257258939136,
+    "TOKEN": 0.27168243718925655
+  },
+  "gates": {
+    "true_gain_ge_0_40": true,
+    "exact_adds_ge_0_15": true,
+    "canonical_fallback_adds_ge_0_05": true,
+    "exact_shuffle_ci_positive": true,
+    "canonical_fallback_shuffle_ci_positive": true,
+    "shuffle_margin_ge_0_10": true,
+    "token_margin_ge_0_10": true,
+    "trie_overflow_zero": true,
+    "all_finite": true
+  },
+  "claim_boundary": "fresh 1M 50K replication; no 10M/executable/4-02 claim",
+  "provenance": {
+    "code_sha256": "fd81ad09debe9b2741f99d467088b3969ec353a01ad157fedfe959b7ab692272",
+    "design_sha256": "0846e41cec51c5e4b075608f07446586b4264880985a1eb309c7807f785c515f",
+    "parent_sha256": "c72f2ccf661af0358ed2271229544931a0991cc983a38083973c9b054060f00b",
+    "router_source_sha256": "2ef668d978b49584951119e525116c961fb250a5be4b0d601f6ad0df82e1e0f0",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "calibration_sha256": "1c58ce42527c2f7153da46efaa64be68f9f577fc09cd717f0743f9b38876d963",
+    "test_sha256": "18cf2e58d7a32ef64350c5a00e4a787d2fd9c8d4afd49bbadbc4c3661ecf616b",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0c3b08874fe7c12057ba4241603e45883d6e55ff440b433a211d83c9208c56fb",
+      "lengths_sha256": "11a398f842e02429ed1759e300302b20c18659b6e9dfd211e69c3acaeef5a2e9"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "58698f745b31bfa4ca5fa78e3ce6be049158196b2736ab60b83cc17bb1db539c",
+      "lengths_sha256": "7304d78bb598bc5aa40768b493b7b099a462f4598ed267071c93001cbeab7ad7"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 143.6212548999756
+}

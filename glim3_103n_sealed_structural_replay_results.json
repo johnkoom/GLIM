@@ -1,0 +1,512 @@
+{
+  "code_version": "GLIM3_103N_SEALED_STRUCTURAL_REPLAY_LOCAL",
+  "objective": "Test the locked GLIM event-write -> role-select -> exact-frame-replay path once on completely new predicate, query, and entity sets.",
+  "experiment_card": {
+    "question": "Does the locked structural replay mechanism transfer without touching the new families?",
+    "invariant": "103M manifest, frozen 101, frozen 103J selector, exact scanner/inverse",
+    "branch": "One sealed family/query/entity-disjoint execution",
+    "control": "Matched shuffled-label selector and forced-role baselines",
+    "metrics": "exact frame recall, strongest-control gap, pair flip, BPC identity, repeat4 delta",
+    "gate": "exact >=65%, control gap >=20%p, pair flip >=60%, BPC delta 0, repeat <=+.02",
+    "claim_boundary": "A pass is a local synthetic structured-QA breakthrough candidate requiring Colab and natural-query confirmation; it is not broad semantic generation proof."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "selector": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103j_query_family_selector.pt",
+    "selector_sha256": "fc0705ac5debb9480c50bb2157821b9ce633811ae5b31dc5addd2fd67a8805ad",
+    "locked_manifest": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103m_structural_gate_manifest.pt",
+    "locked_manifest_sha256": "c1fb9e842110ff2264926311b8905b572040991ab3e6a7e4482149ab1c9bda89",
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1044101,
+    "sealed_test_executions": 1,
+    "sealed_families": [
+      {
+        "name": "congratulate",
+        "predicate": "축하했다",
+        "subject_queries": [
+          "축하한 사람은 ",
+          "축하해 준 사람은 "
+        ],
+        "object_queries": [
+          "축하받은 사람은 ",
+          "축하를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "comfort",
+        "predicate": "위로했다",
+        "subject_queries": [
+          "위로한 사람은 ",
+          "달래 준 사람은 "
+        ],
+        "object_queries": [
+          "위로받은 사람은 ",
+          "위로를 받은 사람은 "
+        ]
+      },
+      {
+        "name": "advise",
+        "predicate": "조언했다",
+        "subject_queries": [
+          "조언한 사람은 ",
+          "충고한 사람은 "
+        ],
+        "object_queries": [
+          "조언받은 사람은 ",
+          "충고받은 사람은 "
+        ]
+      },
+      {
+        "name": "encourage",
+        "predicate": "격려했다",
+        "subject_queries": [
+          "격려한 사람은 ",
+          "용기를 준 사람은 "
+        ],
+        "object_queries": [
+          "격려받은 사람은 ",
+          "용기를 얻은 사람은 "
+        ]
+      },
+      {
+        "name": "threaten",
+        "predicate": "협박했다",
+        "subject_queries": [
+          "협박한 사람은 ",
+          "겁을 준 사람은 "
+        ],
+        "object_queries": [
+          "협박받은 사람은 ",
+          "위협받은 사람은 "
+        ]
+      }
+    ],
+    "sealed_entities": [
+      "민준",
+      "서준",
+      "예준",
+      "시윤",
+      "주원",
+      "하준",
+      "지호",
+      "준서",
+      "지우",
+      "민서",
+      "서현",
+      "지민",
+      "하윤",
+      "지안",
+      "수아",
+      "하린",
+      "예린",
+      "다인",
+      "연우",
+      "재현"
+    ],
+    "confidence_magnitude_used": false,
+    "persistent_hidden_or_logit_addition": false,
+    "backbone_trainable_parameters": 0,
+    "packed_xnor_executed": 0
+  },
+  "verification": {
+    "family_disjoint": true,
+    "query_string_disjoint": true,
+    "entity_disjoint": true,
+    "families": [
+      "congratulate",
+      "comfort",
+      "advise",
+      "encourage",
+      "threaten"
+    ],
+    "examples": 640,
+    "role_balance": 0.5,
+    "declared_test_executions": 1
+  },
+  "unknown_query_characters": 0,
+  "write_audit": {
+    "examples": 640,
+    "complete_store_coverage": 1.0,
+    "both_role_inverse_exact": 1.0,
+    "failure_examples": []
+  },
+  "aligned": {
+    "coverage": 1.0,
+    "active_exact_precision": 1.0,
+    "exact_recall": 1.0,
+    "incorrect_replay_rate": 0.0,
+    "pair_flip_accuracy": 1.0
+  },
+  "shuffled_control": {
+    "coverage": 1.0,
+    "active_exact_precision": 0.75,
+    "exact_recall": 0.75,
+    "incorrect_replay_rate": 0.25,
+    "pair_flip_accuracy": 0.75
+  },
+  "strongest_role_control_accuracy": 0.75,
+  "aligned_minus_strongest_control": 0.25,
+  "inactive_language_identity": {
+    "max_logit_abs_error": 0.0,
+    "argmax_mismatches": 0,
+    "exact_generation_identity": 1.0,
+    "derived_natural_bpc_delta": 0.0,
+    "derivation": "Exact inactive-logit identity makes every unchanged-token CE term identical.",
+    "rows": [
+      {
+        "prompt": "시작이다",
+        "continuation": ".\n이 책에서 이 책을 읽는 것은 그 사람의 생각에 대한 ",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      },
+      {
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      },
+      {
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 ",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      },
+      {
+        "prompt": "부산에서 여행을 하며",
+        "continuation": " 그 사람들에게 이렇게 말했다.\n\"그래, 그 사람들은 이 ",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      }
+    ]
+  },
+  "active_generation_safety": {
+    "examples": 20,
+    "baseline_repeat4": 0.10111111111111108,
+    "controlled_repeat4": 0.07555555555555556,
+    "repeat4_delta": -0.025555555555555526,
+    "rows": [
+      {
+        "family": "advise",
+        "query": "조언한 사람은 ",
+        "expected": "예준",
+        "replayed": "예준",
+        "baseline": "그 사람의 이름을 알아차리지 않았다. 그들은 그 사람들에게 그 사람들을 위해 그 사람들",
+        "controlled": "예준에 대한 이야기를 듣고 있었다. 그는 그녀의 말에 대답을 들었다. 그녀는 그녀의 말",
+        "baseline_repeat4": 0.15555555555555556,
+        "controlled_repeat4": 0.1333333333333333
+      },
+      {
+        "family": "advise",
+        "query": "충고한 사람은 ",
+        "expected": "예준",
+        "replayed": "예준",
+        "baseline": "그들의 이야기를 듣고 있었다. 그는 그들에게 그들의 이야기를 들었다. 그는 그녀의 이름",
+        "controlled": "예준에 대한 이야기를 듣고 있었다. 그는 그들의 이름을 알아차렸다. 그는 그녀의 말에 ",
+        "baseline_repeat4": 0.24444444444444446,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "advise",
+        "query": "조언받은 사람은 ",
+        "expected": "준서",
+        "replayed": "준서",
+        "baseline": "그 사람의 이름을 알아차렸다. 그는 그녀의 말에 대한 이야기를 듣고 있었다. 그녀는 그",
+        "controlled": "준서를 하는 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람은 그 사람에게 있어서 그 사",
+        "baseline_repeat4": 0.022222222222222254,
+        "controlled_repeat4": 0.06666666666666665
+      },
+      {
+        "family": "advise",
+        "query": "충고받은 사람은 ",
+        "expected": "준서",
+        "replayed": "준서",
+        "baseline": "그 사람들에게 그 사람들을 위해 자신의 생각을 갖고 있었다. 그러나 그는 그들의 이름을",
+        "controlled": "준서를 하는 사람들이 있었다. 그는 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람들",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "comfort",
+        "query": "위로한 사람은 ",
+        "expected": "서준",
+        "replayed": "서준",
+        "baseline": "그 사람들에게 그 사람들을 대하는 것이 아니라 그 사람들에게 이렇게 말했다.\n\"그렇지만",
+        "controlled": "서준에 대한 이야기를 듣고 있었다. 그러나 그는 그 사람들을 위해 그들을 보내는 것이 ",
+        "baseline_repeat4": 0.1777777777777778,
+        "controlled_repeat4": 0.0
+      },
+      {
+        "family": "comfort",
+        "query": "달래 준 사람은 ",
+        "expected": "서준",
+        "replayed": "서준",
+        "baseline": "그 사람들에게 이렇게 말했다.\n\"그래, 그 사람들은 내가 이렇게 하면 그 사람이 있을 ",
+        "controlled": "서준에 대한 이야기를 들었다. 그러나 그는 그 사람들에게 그를 알아차렸다. 그는 그를 ",
+        "baseline_repeat4": 0.1333333333333333,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "comfort",
+        "query": "위로받은 사람은 ",
+        "expected": "지호",
+        "replayed": "지호",
+        "baseline": "그 사람들에게 이렇게 말했다.\n\"그래, 그 사람들은 이 사람들을 위해 무엇을 하는 것이",
+        "controlled": "지호가 없었다. 그 사이에 그는 그 사람들을 위해 그를 보내는 것이 아니었다. 그는 그",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.11111111111111116
+      },
+      {
+        "family": "comfort",
+        "query": "위로를 받은 사람은 ",
+        "expected": "지호",
+        "replayed": "지호",
+        "baseline": "그 사람의 눈에 보이지 않았다. 그러나 그는 그 사람들을 위해 그를 보내는 사람들에게 ",
+        "controlled": "지호가 없었다. 그러나 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 들었다.\n\"",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.19999999999999996
+      },
+      {
+        "family": "congratulate",
+        "query": "축하한 사람은 ",
+        "expected": "민준",
+        "replayed": "민준",
+        "baseline": "그 사람의 이름을 알아차리지 않았다. 그는 그 사람들에게 그를 보내는 사람들이 있었다.",
+        "controlled": "민준 사이에 대한 이야기를 나누었다. 그는 그들의 이름을 알려주었다. 그는 그들의 이름",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.2222222222222222
+      },
+      {
+        "family": "congratulate",
+        "query": "축하해 준 사람은 ",
+        "expected": "민준",
+        "replayed": "민준",
+        "baseline": "그 사람들이 그를 위해 그를 보내는 사람들이 있었다. 그러나 그는 그들의 이름을 알아차",
+        "controlled": "민준 사이에 대한 이야기를 하고 있었다. 그러나 그는 그들의 이름을 그대로 하여 그를 ",
+        "baseline_repeat4": 0.0888888888888889,
+        "controlled_repeat4": 0.0
+      },
+      {
+        "family": "congratulate",
+        "query": "축하받은 사람은 ",
+        "expected": "하준",
+        "replayed": "하준",
+        "baseline": "그 사람들에게 그 사람들을 보면 그 사람들이 자신의 생각을 이루지 못했다. 그러나 그는",
+        "controlled": "하준의 이름을 그대로 하여 그 사람을 대하는 것이었다. 그러나 그는 그 사람들을 위해 ",
+        "baseline_repeat4": 0.11111111111111116,
+        "controlled_repeat4": 0.0444444444444444
+      },
+      {
+        "family": "congratulate",
+        "query": "축하를 받은 사람은 ",
+        "expected": "하준",
+        "replayed": "하준",
+        "baseline": "그 사람의 마음에 들지 않았다. 그들은 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사",
+        "controlled": "하준에게 말을 이었다.\n\"그래, 그 사람 모두 그렇게 하지 않았어요. 그래서 그 사람 ",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.06666666666666665
+      },
+      {
+        "family": "encourage",
+        "query": "격려한 사람은 ",
+        "expected": "시윤",
+        "replayed": "시윤",
+        "baseline": "그 사람들에게 이렇게 말하는 것이 아니라 그 사람들이 자신의 생각을 이루었다. 그러나 ",
+        "controlled": "시윤하고 있는 것이 아니라 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람들은 그 사",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "encourage",
+        "query": "용기를 준 사람은 ",
+        "expected": "시윤",
+        "replayed": "시윤",
+        "baseline": "그 사람들에게 그 사람들을 보면 그 사람들이 자신의 생각을 알게 되었다. 그러나 그 사",
+        "controlled": "시윤하게 말하며 그 사람들에게 말을 이었다.\n\"그래, 그 사람 모두 그렇게 하지 않는 ",
+        "baseline_repeat4": 0.1333333333333333,
+        "controlled_repeat4": 0.0444444444444444
+      },
+      {
+        "family": "encourage",
+        "query": "격려받은 사람은 ",
+        "expected": "지우",
+        "replayed": "지우",
+        "baseline": "이미 그 사람에게 말하는 것이 있었다. 그러나 그는 그들의 이름을 알아차리지 않았다. ",
+        "controlled": "지우를 받아들이지 않았다. 그들은 그들의 이름을 알아차렸다. 그는 그를 보면 그 사람들",
+        "baseline_repeat4": 0.0,
+        "controlled_repeat4": 0.022222222222222254
+      },
+      {
+        "family": "encourage",
+        "query": "용기를 얻은 사람은 ",
+        "expected": "지우",
+        "replayed": "지우",
+        "baseline": "없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면 그 사람들에게 그 사람을 ",
+        "controlled": "지우가 없었다. 그러나 그 사람들은 그 사람들이 자신의 생각을 이루지 못했다. 그들은 ",
+        "baseline_repeat4": 0.3555555555555555,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "threaten",
+        "query": "협박한 사람은 ",
+        "expected": "주원",
+        "replayed": "주원",
+        "baseline": "그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람은 이 사람들이 어떻게 하면 좋겠는가?",
+        "controlled": "주원장에 대한 이야기를 듣고 있었다.\n\"그래, 그 사람들은 이 사람들이 어떻게 하면 좋",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.022222222222222254
+      },
+      {
+        "family": "threaten",
+        "query": "겁을 준 사람은 ",
+        "expected": "주원",
+        "replayed": "주원",
+        "baseline": "이미 그 사람들에게 이렇게 말했다.\n\"그래, 그 사람은 그 사람 때문에 그 사람이 어떻",
+        "controlled": "주원장에 대한 이야기를 들었다.\n\"그래, 그 사람 이 사람들은 이 사람들이 어떻게 하면",
+        "baseline_repeat4": 0.1333333333333333,
+        "controlled_repeat4": 0.06666666666666665
+      },
+      {
+        "family": "threaten",
+        "query": "협박받은 사람은 ",
+        "expected": "민서",
+        "replayed": "민서",
+        "baseline": "그 사람들에게 이렇게 말했다.\n\"그래, 그 사람들은 이 사람들이 어떻게 생각하는지 알 ",
+        "controlled": "민서의 대통령에게 이렇게 말했다.\n\"그래, 그 사람들은 이 사람들이 어떻게 생각하는지 ",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.022222222222222254
+      },
+      {
+        "family": "threaten",
+        "query": "위협받은 사람은 ",
+        "expected": "민서",
+        "replayed": "민서",
+        "baseline": "이미 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람들은 그렇게 하지 않았을 거야. ",
+        "controlled": "민서의 대답에 대해 이야기를 하고 있었다.\n\"그렇게 하면 그 사람이 이 사람이 있는 것",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.0444444444444444
+      }
+    ]
+  },
+  "shuffled_control_training": {
+    "history": [
+      {
+        "step": 1,
+        "loss": 0.7248507142066956,
+        "batch_accuracy": 0.4375,
+        "gradient": 0.09165753424167633
+      },
+      {
+        "step": 100,
+        "loss": 0.6931103467941284,
+        "batch_accuracy": 0.578125,
+        "gradient": 0.07049701362848282
+      },
+      {
+        "step": 250,
+        "loss": 0.6857028007507324,
+        "batch_accuracy": 0.546875,
+        "gradient": 0.08763694763183594
+      },
+      {
+        "step": 500,
+        "loss": 0.6652842164039612,
+        "batch_accuracy": 0.578125,
+        "gradient": 0.09049111604690552
+      },
+      {
+        "step": 750,
+        "loss": 0.6505789756774902,
+        "batch_accuracy": 0.59375,
+        "gradient": 0.07718983292579651
+      },
+      {
+        "step": 1000,
+        "loss": 0.6546065807342529,
+        "batch_accuracy": 0.609375,
+        "gradient": 0.052848201245069504
+      }
+    ],
+    "steps": 1000
+  },
+  "sample_exact_outputs": [
+    {
+      "family": "congratulate",
+      "query": "축하한 사람은 ",
+      "expected": "민준",
+      "replayed": "민준",
+      "shuffled": "하준"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하받은 사람은 ",
+      "expected": "하윤",
+      "replayed": "하윤",
+      "shuffled": "하윤"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하한 사람은 ",
+      "expected": "재현",
+      "replayed": "재현",
+      "shuffled": "지호"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하받은 사람은 ",
+      "expected": "민서",
+      "replayed": "민서",
+      "shuffled": "민서"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하한 사람은 ",
+      "expected": "하린",
+      "replayed": "하린",
+      "shuffled": "민준"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하받은 사람은 ",
+      "expected": "준서",
+      "replayed": "준서",
+      "shuffled": "준서"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하한 사람은 ",
+      "expected": "수아",
+      "replayed": "수아",
+      "shuffled": "서준"
+    },
+    {
+      "family": "congratulate",
+      "query": "축하받은 사람은 ",
+      "expected": "주원",
+      "replayed": "주원",
+      "shuffled": "주원"
+    }
+  ],
+  "gates": {
+    "algorithm_was_locked": true,
+    "fully_disjoint_sealed_split": true,
+    "lossless_write_and_inverse": true,
+    "sealed_exact_recall": true,
+    "strongest_control_separation": true,
+    "counterfactual_pair_flip": true,
+    "inactive_bpc_non_regression": true,
+    "active_repeat_non_regression": true,
+    "actual_frame_replay": true,
+    "no_unknown_characters": true,
+    "passed": true
+  },
+  "verdict": "SEALED_STRUCTURAL_REPLAY_JACKPOT_CANDIDATE",
+  "stop_for_colab": true,
+  "colab_required": true
+}

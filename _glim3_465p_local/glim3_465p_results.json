@@ -1,0 +1,252 @@
+{
+  "verdict": "GLIM3_465P_QUALITY_FAIL_CLOSE_Q3_CREDIT_ROUTING",
+  "code_version": "GLIM3_465P_Q3_RELATION_CREDIT_ROUTING_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true,
+    "qkv_q3_six_bit": true,
+    "qk_one_bit": false,
+    "q3_dot_exact_xnor_plane_pairs": 36,
+    "causal_multi_source_attention": true,
+    "attention_normalization_float_softmax": true,
+    "actual_fully_binary_attention": false,
+    "relation_used_at_inference": false,
+    "standard_inference_state_and_operations": true,
+    "q3_relation_training_credit_only": true,
+    "human_credit_labels": false
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9997712969779968,
+      "relation_sign_flip_fraction": 0.0812174454331398,
+      "nonfinite_parameters": 0,
+      "credit_weight_mean": 0.999999993480742,
+      "credit_weight_std": 1.5511862459600154,
+      "credit_weight_min": 0.0003010011569131166,
+      "credit_weight_max": 8.178001403808594,
+      "credit_detached_from_body": true,
+      "relation_input_detached_from_body": true,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_total_loss": 10.48727172613144,
+          "mean_weighted_base_loss": 3.67090542986989,
+          "mean_relation_loss": 6.816366285085678
+        },
+        {
+          "epoch": 2,
+          "mean_total_loss": 7.6306507140398026,
+          "mean_weighted_base_loss": 1.7240638881921768,
+          "mean_relation_loss": 5.906586766242981
+        },
+        {
+          "epoch": 3,
+          "mean_total_loss": 7.534794509410858,
+          "mean_weighted_base_loss": 1.873496513813734,
+          "mean_relation_loss": 5.661297962069511
+        },
+        {
+          "epoch": 4,
+          "mean_total_loss": 7.306111082434654,
+          "mean_weighted_base_loss": 1.7328918725252151,
+          "mean_relation_loss": 5.5732192248106
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9997712969779968,
+      "relation_sign_flip_fraction": 0.0514322929084301,
+      "nonfinite_parameters": 0,
+      "credit_weight_mean": 0.999999993480742,
+      "credit_weight_std": 1.4996743596899902,
+      "credit_weight_min": 0.00021064304746687412,
+      "credit_weight_max": 8.548553466796875,
+      "credit_detached_from_body": true,
+      "relation_input_detached_from_body": true,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_total_loss": 10.586554989218712,
+          "mean_weighted_base_loss": 3.745544359087944,
+          "mean_relation_loss": 6.84101065993309
+        },
+        {
+          "epoch": 2,
+          "mean_total_loss": 7.602109462022781,
+          "mean_weighted_base_loss": 1.7236649692058563,
+          "mean_relation_loss": 5.878444537520409
+        },
+        {
+          "epoch": 3,
+          "mean_total_loss": 7.527645409107208,
+          "mean_weighted_base_loss": 1.850509762763977,
+          "mean_relation_loss": 5.677135601639748
+        },
+        {
+          "epoch": 4,
+          "mean_total_loss": 7.4470444470644,
+          "mean_weighted_base_loss": 1.8370082788169384,
+          "mean_relation_loss": 5.610036134719849
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9997712969779968,
+      "relation_sign_flip_fraction": 0.0914713516831398,
+      "nonfinite_parameters": 0,
+      "credit_weight_mean": 1.0,
+      "credit_weight_std": 0.0,
+      "credit_weight_min": 1.0,
+      "credit_weight_max": 1.0,
+      "credit_detached_from_body": true,
+      "relation_input_detached_from_body": true,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_total_loss": 12.92522469162941,
+          "mean_weighted_base_loss": 6.152532145380974,
+          "mean_relation_loss": 6.772692382335663
+        },
+        {
+          "epoch": 2,
+          "mean_total_loss": 10.56795358657837,
+          "mean_weighted_base_loss": 5.000377312302589,
+          "mean_relation_loss": 5.567576348781586
+        },
+        {
+          "epoch": 3,
+          "mean_total_loss": 9.927375733852386,
+          "mean_weighted_base_loss": 4.691675916314125,
+          "mean_relation_loss": 5.2356998026371
+        },
+        {
+          "epoch": 4,
+          "mean_total_loss": 9.637275487184525,
+          "mean_weighted_base_loss": 4.538083001971245,
+          "mean_relation_loss": 5.0991924703121185
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "q3_dot_xnor_mismatches": 0,
+    "qkv_q3_mismatches": 0,
+    "causal_mask_nonzero_values": 0,
+    "attention_row_sum_max_error": 2.384185791015625e-07,
+    "multi_source_query_fraction": 0.9841270446777344,
+    "nonfinite_values": 0,
+    "tested_scores": 16384,
+    "xnor_plane_pairs_per_score": 36
+  },
+  "activation": {
+    "selected_one_fraction": 1.0,
+    "nonzero_gate_channel_fraction": 1.0,
+    "mid_q3_state_change_fraction": 0.9624929428100586,
+    "main_control_final_q3_difference_fraction": 0.8025941848754883,
+    "main_anchor_final_q3_difference_fraction": 0.9225149154663086,
+    "main_control_argmax_difference_fraction": 0.122802734375,
+    "main_anchor_argmax_difference_fraction": 0.457763671875
+  },
+  "direct_gate_pass": true,
+  "direct_gate_failures": [],
+  "quality": {
+    "arms": {
+      "main": {
+        "bpc": 8.282337788492441,
+        "accuracy": 0.25408935546875
+      },
+      "control": {
+        "bpc": 8.079084169119596,
+        "accuracy": 0.26397705078125
+      },
+      "anchor": {
+        "bpc": 6.66339224204421,
+        "accuracy": 0.25335693359375
+      }
+    },
+    "comparisons": {
+      "anchor": {
+        "mean_bpc_difference": 1.6189455464482307,
+        "bpc_improvement": -1.6189455464482307,
+        "window_net_win_percentage_points": -100.0,
+        "bootstrap_95_interval": [
+          1.5855508419219404,
+          1.6524441790767015
+        ]
+      },
+      "control": {
+        "mean_bpc_difference": 0.2032536193728447,
+        "bpc_improvement": -0.2032536193728447,
+        "window_net_win_percentage_points": -89.0625,
+        "bootstrap_95_interval": [
+          0.18591551720164717,
+          0.22059804257005453
+        ]
+      }
+    },
+    "quality_gate_pass": false
+  },
+  "elapsed_seconds": 27.300221900106408,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "e5c1939e461baa87bc10a7c2b8c046b08f9602174c0c09296cddac20cbc49dd2",
+    "card": "6aa2adf6191aea9449706f566900567538e359a0dc1026ca47a14e9b66cebb26"
+  },
+  "claim_boundary": "same-origin Q3 relation credit-routing scout; inference is the standard small GLIM, not official 101, packed-speed, no-BP, or semantic-understanding promotion"
+}

@@ -1,0 +1,163 @@
+{
+  "verdict": "GLIM3_483P_NO_SCORE_STOP",
+  "code_version": "GLIM3_483P_Q3_XNOR_TIME_DEPTH_ATTENTION_GATE_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "configuration": {
+    "sequence_length": 64,
+    "layers": 6,
+    "heads": 2,
+    "head_dim": 16,
+    "train_windows": 256,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 8,
+    "qkv_q3": true,
+    "qk_xnor_plane_pairs": 36,
+    "body_frozen": true,
+    "pm4_frozen": true
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100279808
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 256,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_prior_100m_overlap": 0,
+    "train_starts_sha256": "c2b63fdbbe545f5c74311c95038517a1252b160df4488760ecc888f9b970a18b",
+    "validation_starts_sha256": "0589257fc53ed199372f09bcd827d1b8bb001207e9a206e51fb3a8ba78c6c32c"
+  },
+  "capture": {
+    "train": {
+      "manual_official_final_q3_mismatches": 0,
+      "layer_count_mismatches": 0
+    },
+    "validation": {
+      "manual_official_final_q3_mismatches": 0,
+      "layer_count_mismatches": 0
+    }
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 1.0,
+      "qkv_sign_flip_fraction": 0.1490275114774704,
+      "finite_gradient_steps": 128,
+      "nonzero_gradient_steps": 128,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 2.4433876872062683
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 2.411724902689457
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 2.3876412361860275
+        },
+        {
+          "epoch": 4,
+          "mean_loss": 2.3689007610082626
+        }
+      ]
+    },
+    "value_ownership_control": {
+      "steps": 128,
+      "seen_next_tokens": 65536,
+      "parameter_changed_fraction": 1.0,
+      "qkv_sign_flip_fraction": 0.1278279572725296,
+      "finite_gradient_steps": 128,
+      "nonzero_gradient_steps": 128,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 2.45029816031456
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 2.426076166331768
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 2.408789239823818
+        },
+        {
+          "epoch": 4,
+          "mean_loss": 2.4001951664686203
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "q3_dot_xnor_mismatches": 0,
+    "qkv_q3_mismatches": 0,
+    "future_attention_nonzero": 0,
+    "row_sum_max_error": 2.384185791015625e-07,
+    "tested_scores": 98304,
+    "xnor_plane_pairs_per_score": 36
+  },
+  "activation": {
+    "main_state_change_fraction": 0.6900463104248047,
+    "main_control_argmax_difference_fraction": 0.05419921875,
+    "nonfinal_attention_mass_fraction": 0.9580524433404207,
+    "top_nonfinal_layer_fraction": 0.976104736328125,
+    "unique_top_layers": 6,
+    "top_layer_counts": [
+      914,
+      2844,
+      11026,
+      5894,
+      11307,
+      783
+    ]
+  },
+  "input_gates": {
+    "checkpoint_and_pm4_exact": true,
+    "checkpoint_complete_100m": true,
+    "oov_zero": true,
+    "train_validation_overlap_zero": true,
+    "six_layers_exact": true,
+    "manual_official_final_q3_exact": true,
+    "body_frozen": true,
+    "pm4_frozen": true,
+    "no_external_human_candidate": true
+  },
+  "direct_gates": {
+    "q3_xnor_exact": true,
+    "qkv_q3_exact": true,
+    "causal_exact": true,
+    "rows_normalized": true,
+    "nonfinal_mass_ge_20pct": true,
+    "top_nonfinal_ge_20pct": true,
+    "three_or_more_top_layers": true,
+    "state_change_ge_20pct": true,
+    "ownership_argmax_difference_ge_20pct": false,
+    "main_qkv_signs_changed": true,
+    "control_qkv_signs_changed": true,
+    "all_gradients_finite_nonzero": true,
+    "parameters_finite": true
+  },
+  "quality": null,
+  "quality_gates": null,
+  "elapsed_seconds": 16.395346799865365,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "code": "1a6927443c0cf7bb1b205f03c8517a58a033840ce2b1317a14a6a9e4863427ef",
+    "card": "dbeffb4e4753bf4aad68ad79dfed3883c08d39f52e09de3d98236bca4cc664fc",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4_artifact": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a"
+  },
+  "claim_boundary": "frozen official 100M GLIM3/PM4 primary screen; independent split required before quality promotion"
+}

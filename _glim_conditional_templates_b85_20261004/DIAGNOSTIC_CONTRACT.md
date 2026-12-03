@@ -1,0 +1,3 @@
+# Post-result decomposition, not a new experiment
+
+Read frozen MODEL and saved HIDDEN/EVAL probability/eligibility arrays, and predict only FIT rows with that frozen MODEL. Measure FIT versus hidden/evaluation likelihood, source/context class occupancy and final round membership changes, and split joint-control losses into the same joint-eligible rows versus fallback rows. Count native dictionary and template byte components. No fitting, additional rounds, seed/threshold changes, new EVAL predictions, or new data. These are posthoc diagnostics, not prespecified success gates or proof of failure causality. All original artifacts stay immutable. <=12 seconds, 512MiB, threads1, same cumulative120sec watch budget.

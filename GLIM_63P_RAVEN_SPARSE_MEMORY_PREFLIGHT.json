@@ -1,0 +1,231 @@
+{
+  "experiment": "GLIM_63P_RAVEN_SPARSE_MEMORY_PROBE",
+  "status": "complete",
+  "mode": "preflight",
+  "question": "Does sparse slot routing improve unseen GLIM reuse over a parameter/state-matched dense router?",
+  "contract": {
+    "data_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl",
+    "data_sha256": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "checkpoint_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+    "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "checkpoint_experiment": "glim_50_finite_role_replay_2g_ep1",
+    "source_characters": 500000,
+    "source_fraction_of_reference": 0.000519359730166943,
+    "frame_width": 58,
+    "vocab_size": 2561,
+    "sequence_length": 128,
+    "batch_size": 8,
+    "steps_per_arm": 1,
+    "seed": 67301,
+    "num_slots": 4,
+    "sparse_topk": 2,
+    "shuffle_changed_used_row_rate": 0.9918533563613892,
+    "shuffle_permutation_sha256": "4e412c07da6338afc04da8e6ef5d07ba93f5dfb17cf1797e7273b153dbef10cd"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "NVIDIA GeForce RTX 3060 Ti"
+  },
+  "archived_hawk_reference": {
+    "source": "GLIM_61P_BACKBONE_TOURNAMENT_RESULTS.json",
+    "final_validation_bpc": 4.5184,
+    "unseen_context_bpc": 8.0151,
+    "trigram_repetition_rate": 0.5652,
+    "state_floats_estimate": 768
+  },
+  "arms": [
+    {
+      "backbone": "raven_sparse",
+      "condition": "true",
+      "implementation": "Raven/FLA GSA 순환식, 4 slots 중 top-2 희소 배차",
+      "parameters_total": 368945,
+      "parameters_backbone": 114672,
+      "recurrent_state_floats": 768,
+      "direct_activation": {
+        "loss_bpc": 11.408297162333549,
+        "activation_delta_mean_abs": 0.4958820343017578,
+        "backbone_grad_norm": 1.0536467805111118,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "routing": {
+        "selected_slot_fraction": 0.5,
+        "slot_usage_fraction": 1.0,
+        "normalized_slot_usage_entropy": 0.9656875729560852,
+        "mean_selected_weight": 0.5
+      },
+      "initial_validation_bpc": 11.388484760954153,
+      "final_validation_bpc": 10.786237290023976,
+      "validation_bpc_improvement": 0.6022474709301768,
+      "validation_tokens": 256,
+      "unseen_context_bpc": 11.22084295219912,
+      "unseen_context_tokens": 2,
+      "training": {
+        "steps": 1,
+        "loss_bpc_first": 11.408297162333549,
+        "loss_bpc_last": 11.408297162333549,
+        "loss_bpc_mean_last_10": 11.408297162333549,
+        "characters": 1022,
+        "elapsed_seconds": 0.9202917999355122,
+        "characters_per_second": 1110.5173381655848,
+        "gpu_peak_bytes": 77059584
+      },
+      "generation": null,
+      "direct_gate_pass": false,
+      "elapsed_seconds": 8.341722100041807
+    },
+    {
+      "backbone": "raven_sparse",
+      "condition": "shuffle",
+      "implementation": "Raven/FLA GSA 순환식, 4 slots 중 top-2 희소 배차",
+      "parameters_total": 368945,
+      "parameters_backbone": 114672,
+      "recurrent_state_floats": 768,
+      "direct_activation": {
+        "loss_bpc": 11.354342077174264,
+        "activation_delta_mean_abs": 0.49824172258377075,
+        "backbone_grad_norm": 1.0480142339046532,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "routing": {
+        "selected_slot_fraction": 0.5,
+        "slot_usage_fraction": 1.0,
+        "normalized_slot_usage_entropy": 0.9617637991905212,
+        "mean_selected_weight": 0.5
+      },
+      "initial_validation_bpc": 11.360956529926447,
+      "final_validation_bpc": 10.75984689621438,
+      "validation_bpc_improvement": 0.6011096337120669,
+      "validation_tokens": 256,
+      "unseen_context_bpc": 11.053626284557023,
+      "unseen_context_tokens": 2,
+      "training": {
+        "steps": 1,
+        "loss_bpc_first": 11.354342077174264,
+        "loss_bpc_last": 11.354342077174264,
+        "loss_bpc_mean_last_10": 11.354342077174264,
+        "characters": 1022,
+        "elapsed_seconds": 0.5411045999499038,
+        "characters_per_second": 1888.72909247975,
+        "gpu_peak_bytes": 77059584
+      },
+      "generation": null,
+      "direct_gate_pass": false,
+      "elapsed_seconds": 1.590839899959974
+    },
+    {
+      "backbone": "raven_dense",
+      "condition": "true",
+      "implementation": "동일 Raven/FLA GSA 순환식, 4 slots 전부 조밀 배차",
+      "parameters_total": 368945,
+      "parameters_backbone": 114672,
+      "recurrent_state_floats": 768,
+      "direct_activation": {
+        "loss_bpc": 11.41758628927195,
+        "activation_delta_mean_abs": 0.4889880120754242,
+        "backbone_grad_norm": 1.0558013077414212,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "routing": {
+        "selected_slot_fraction": 1.0,
+        "slot_usage_fraction": 1.0,
+        "normalized_slot_usage_entropy": 0.9975970387458801,
+        "mean_selected_weight": 0.25
+      },
+      "initial_validation_bpc": 11.390705400942092,
+      "final_validation_bpc": 10.762617880685081,
+      "validation_bpc_improvement": 0.6280875202570115,
+      "validation_tokens": 256,
+      "unseen_context_bpc": 11.229121509081054,
+      "unseen_context_tokens": 2,
+      "training": {
+        "steps": 1,
+        "loss_bpc_first": 11.41758628927195,
+        "loss_bpc_last": 11.41758628927195,
+        "loss_bpc_mean_last_10": 11.41758628927195,
+        "characters": 1022,
+        "elapsed_seconds": 0.4534640000201762,
+        "characters_per_second": 2253.762150809166,
+        "gpu_peak_bytes": 77157888
+      },
+      "generation": null,
+      "direct_gate_pass": false,
+      "elapsed_seconds": 1.3827779000857845
+    },
+    {
+      "backbone": "raven_dense",
+      "condition": "shuffle",
+      "implementation": "동일 Raven/FLA GSA 순환식, 4 slots 전부 조밀 배차",
+      "parameters_total": 368945,
+      "parameters_backbone": 114672,
+      "recurrent_state_floats": 768,
+      "direct_activation": {
+        "loss_bpc": 11.364748403412671,
+        "activation_delta_mean_abs": 0.48808449506759644,
+        "backbone_grad_norm": 1.0602295580456982,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "routing": {
+        "selected_slot_fraction": 1.0,
+        "slot_usage_fraction": 1.0,
+        "normalized_slot_usage_entropy": 0.996945321559906,
+        "mean_selected_weight": 0.25
+      },
+      "initial_validation_bpc": 11.368367606317427,
+      "final_validation_bpc": 10.737985149567303,
+      "validation_bpc_improvement": 0.6303824567501248,
+      "validation_tokens": 256,
+      "unseen_context_bpc": 11.053217653778573,
+      "unseen_context_tokens": 2,
+      "training": {
+        "steps": 1,
+        "loss_bpc_first": 11.364748403412671,
+        "loss_bpc_last": 11.364748403412671,
+        "loss_bpc_mean_last_10": 11.364748403412671,
+        "characters": 1022,
+        "elapsed_seconds": 0.7944509999360889,
+        "characters_per_second": 1286.4229512987165,
+        "gpu_peak_bytes": 77157888
+      },
+      "generation": null,
+      "direct_gate_pass": false,
+      "elapsed_seconds": 2.064066000049934
+    }
+  ],
+  "errors": [],
+  "elapsed_seconds": 17.141802500002086,
+  "verdict": {
+    "decision": "reject_or_hold",
+    "checks": {
+      "all_direct_gates": false,
+      "matched_shuffle_unseen_advantage_0.02": false,
+      "sparse_beats_dense_unseen_by_0.02": false,
+      "sparse_full_bpc_within_hawk_0.02": false,
+      "sparse_unseen_beats_hawk_by_0.02": false,
+      "repeat_within_hawk_0.05": false,
+      "state_not_above_hawk": true
+    },
+    "sparse_minus_dense_unseen_bpc": -0.008278556881933241,
+    "sparse_shuffle_minus_true_unseen_bpc": -0.16721666764209786,
+    "sparse_minus_archived_hawk_full_bpc": 6.2678372900239765,
+    "sparse_minus_archived_hawk_unseen_bpc": 3.2057429521991203
+  },
+  "cost_ledger": {
+    "wall_clock_seconds": 17.141802500002086,
+    "tool_agents": 1,
+    "classification": "필수 탐색 + 유효한 음성결과 또는 승격 후보"
+  }
+}

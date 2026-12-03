@@ -1,0 +1,172 @@
+{
+  "code_version": "GLIM3_435P_BIBERT_XNOR_MULTI_ATTENTION_GATE_V1",
+  "verdict": "GLIM3_435P_NO_SCORE_STOP",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "configuration": {
+    "sequence_length": 256,
+    "train_windows": 256,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 8,
+    "heads": 4,
+    "head_dim": 32,
+    "learning_rate": 0.001,
+    "past_only": true,
+    "body_frozen": true,
+    "pm4_readout_frozen": true,
+    "qkv_binary": true,
+    "attention_mask_binary_01": true,
+    "value_majority_binary": true,
+    "softmax": false,
+    "output_weight_q3": true,
+    "actual_packed_attention": false,
+    "external_teacher_or_distillation": false,
+    "human_labels": false,
+    "candidate_set": false
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100328960
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 256,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_prior_100m_overlap": 0,
+    "train_starts_sha256": "7533b2c0ba6bb21fde1f34b1052a4644ce16fa930c25787409a7afe4b0abfdfe",
+    "validation_starts_sha256": "2ed5c17e41e7c405182371f42428b4a6692ad8662ddbabd48c62a4fee5361de1"
+  },
+  "training": {
+    "ordered": {
+      "steps": 128,
+      "seen_next_tokens": 262144,
+      "parameter_changed_fraction": 1.0,
+      "sign_flip_fraction": {
+        "query": 0.1695556640625,
+        "key": 0.169830322265625,
+        "value": 0.1711578369140625
+      },
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 2.391130357980728,
+          "mean_relation_density": 0.5657875221222639
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 2.391130320727825,
+          "mean_relation_density": 0.5657875221222639
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 2.3846870437264442,
+          "mean_relation_density": 0.6524751223623753
+        },
+        {
+          "epoch": 4,
+          "mean_loss": 2.376891665160656,
+          "mean_relation_density": 0.7278199773281813
+        }
+      ]
+    },
+    "value_ownership_control": {
+      "steps": 128,
+      "seen_next_tokens": 262144,
+      "parameter_changed_fraction": 1.0,
+      "sign_flip_fraction": {
+        "query": 0.167572021484375,
+        "key": 0.171905517578125,
+        "value": 0.149658203125
+      },
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 2.391130357980728,
+          "mean_relation_density": 0.5657875221222639
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 2.3911300227046013,
+          "mean_relation_density": 0.5657875221222639
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 2.385042689740658,
+          "mean_relation_density": 0.6287946458905935
+        },
+        {
+          "epoch": 4,
+          "mean_loss": 2.3775500506162643,
+          "mean_relation_density": 0.7129986640065908
+        }
+      ]
+    }
+  },
+  "xnor_audit": {
+    "qk_dot_xnor_mismatches": 0,
+    "tested_scores": 524288,
+    "actual_packed_xnor_popcount": false,
+    "logical_xnor_eligible": true
+  },
+  "activation": {
+    "ordered_delta_nonzero_fraction": 0.7699676036834717,
+    "ordered_control_argmax_difference_fraction": 0.0027618408203125,
+    "ordered_base_argmax_difference_fraction": 0.0384521484375,
+    "tokens": 65536,
+    "ordered_relation_density": 0.7128166928887367,
+    "ordered_selected_count_mean": 90.88412857055664
+  },
+  "input_gates": {
+    "checkpoint_and_artifact_exact": true,
+    "checkpoint_complete_100m": true,
+    "vocabulary_2561_unknown_zero": true,
+    "oov_zero": true,
+    "train_validation_overlap_zero": true,
+    "external_teacher_distillation_human_labels_candidates_zero": true,
+    "budget_le_600_seconds": true
+  },
+  "activation_gates": {
+    "qk_xnor_exact": true,
+    "relation_density_ge_1pct": true,
+    "relation_density_le_80pct": true,
+    "ordered_delta_nonzero_ge_20pct": true,
+    "ordered_control_argmax_difference_ge_20pct": false,
+    "ordered_base_argmax_difference_ge_20pct": false,
+    "ordered_parameter_change_ge_1pct": true,
+    "control_parameter_change_ge_1pct": true,
+    "nonfinite_zero": true
+  },
+  "quality": null,
+  "quality_gates": null,
+  "asset_hashes": {
+    "code": "618be618ffe3cba811df51f33d354d6e2bcb752e7453a0cd5a1d5e974ffa5c16",
+    "card": "3cff6dcd225e9b0b944894c3e180a24e789bdf764b8bed9061d01cb3a3dc4621",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4_artifact": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a"
+  },
+  "official_score_before": {
+    "learning": 58,
+    "inference": 66,
+    "output": 38
+  },
+  "official_score_after": {
+    "learning": 58,
+    "inference": 66,
+    "output": 38
+  },
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "claim_boundary": "BiBERT-style logical binary attention core; no packed-speed or official-score claim",
+  "elapsed_seconds": 13.169222599943168
+}

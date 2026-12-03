@@ -1,0 +1,143 @@
+{
+  "experiment_name": "GLIM137_HYBRID_MUON_100M_SLOPE",
+  "code_version": "137_BITS58_XL12_HYBRID_MUON_100M_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 100000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "steps": 16276,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "base_lr": 0.0008,
+    "warmup_ratio": 0.02,
+    "dropout": 0.0,
+    "seed": 1061,
+    "checkpoint_inheritance": false
+  },
+  "optimizer": {
+    "name": "BLaLM-style hybrid Muon",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "0.2*sqrt(max(shape))",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "sealed_contract": {
+    "checks": {
+      "cache": true,
+      "train_chars": true,
+      "val_chars": true,
+      "steps": true,
+      "params": true,
+      "context": true,
+      "hidden": true,
+      "blocks": true,
+      "heads": true,
+      "ff_factor": true,
+      "effective_batch": true,
+      "micro_batch": true,
+      "grad_accum": true,
+      "lr": true,
+      "dropout": true,
+      "label_smooth": true,
+      "logit_clamp": true,
+      "input": true,
+      "seed": true,
+      "baseline_bpc": true
+    },
+    "all_pass": true,
+    "data_contract": {
+      "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+      "train_region": [
+        0,
+        100000000
+      ],
+      "train_prefix_sha256": "483df410f443faecc319c8fbfe847cb2edf4b1f5f2bc2b8b8e935ac986d9e0f8",
+      "validation_region": [
+        0,
+        2000000
+      ],
+      "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+      "stride": 256,
+      "start_order_seed": 1061
+    },
+    "baseline_metrics": {
+      "ce": 1.9465092290192842,
+      "bpc": 2.808219211750721,
+      "ppl": 7.004194816137488,
+      "ce_front": 2.0343882560729982,
+      "ce_mid": 1.9199096511392033,
+      "ce_back": 1.8859423260356105
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.6467196941375732
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.6306205987930298
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.6678889989852905
+      }
+    },
+    "shape_lr_ratios": {
+      "768x58": 5.542562584220407,
+      "768x768": 5.542562584220407,
+      "3072x768": 11.085125168440815
+    },
+    "actual_state_routing": "pass"
+  },
+  "smoke": true,
+  "seconds": 1.958603858947754,
+  "track": {
+    "track": "MUON100M_SMOKE",
+    "metrics": {
+      "ce": 7.841299057006836,
+      "bpc": 11.312603263671068,
+      "ppl": 2543.5068490036265,
+      "ce_front": 7.833690688189338,
+      "ce_mid": 7.828011546415441,
+      "ce_back": 7.861951251362646
+    },
+    "steps": 3,
+    "params": 102174855
+  },
+  "claim_boundary": "Three-step CUDA smoke only; not a slope result."
+}

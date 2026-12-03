@@ -1,0 +1,118 @@
+{
+  "schema": "GLIM4_01_WORD_BIT_PATH_SHARING_V1",
+  "verdict": "PASS_WORD_BIT_PATH_MODEL",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_WORD_BIT_PATH_SHARING_SMOKE.json",
+    "train_chars": 10000,
+    "test_chars": 2000
+  },
+  "word_audit": {
+    "train_word_types": 1439,
+    "test_words": 466,
+    "oov_words": 367,
+    "oov_word_rate": 0.7875536480686696,
+    "oov_characters": 1249
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "trie_nodes": 73053,
+      "trie_array_bytes": 1168848,
+      "full_bpc": 14.705882007975955,
+      "global_bit_floor_bpc": 20.707698376523968,
+      "gain_over_global_bpc": 6.001816368548012,
+      "oov_bpc": 20.268387799135727,
+      "oov_global_bit_floor_bpc": 26.40466020196212,
+      "oov_gain_over_global_bpc": 6.136272402826394,
+      "trie_bit_read_rate": 0.44493360277136257,
+      "oov_trie_bit_read_rate": 0.3808630961381438,
+      "mean_bits_per_character": 20.784,
+      "oov_mean_bits_per_character": 26.474779823859087,
+      "finite": true
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "trie_nodes": 80080,
+      "trie_array_bytes": 1281280,
+      "full_bpc": 15.85155044486966,
+      "global_bit_floor_bpc": 22.170310770399322,
+      "gain_over_global_bpc": 6.318760325529662,
+      "oov_bpc": 21.946363462592316,
+      "oov_global_bit_floor_bpc": 28.32292253455273,
+      "oov_gain_over_global_bpc": 6.376559071960415,
+      "trie_bit_read_rate": 0.4300227513346699,
+      "oov_trie_bit_read_rate": 0.36285560923242083,
+      "mean_bits_per_character": 22.1965,
+      "oov_mean_bits_per_character": 28.34027221777422,
+      "finite": true
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "trie_nodes": 91171,
+      "trie_array_bytes": 1458736,
+      "full_bpc": 17.49093929140024,
+      "global_bit_floor_bpc": 24.663403186245827,
+      "gain_over_global_bpc": 7.172463894845583,
+      "oov_bpc": 24.390404261460052,
+      "oov_global_bit_floor_bpc": 31.744875673651865,
+      "oov_gain_over_global_bpc": 7.354471412191816,
+      "trie_bit_read_rate": 0.42491346679351455,
+      "oov_trie_bit_read_rate": 0.35802158544869056,
+      "mean_bits_per_character": 24.7015,
+      "oov_mean_bits_per_character": 31.824659727782226,
+      "finite": true
+    }
+  },
+  "comparisons": {
+    "shuffle_minus_true_oov_bpc": 1.6779756634565892,
+    "token_minus_true_oov_bpc": 4.122016462324325,
+    "shuffle_minus_true_oov_read_rate": 0.018007486905722958,
+    "token_minus_true_oov_read_rate": 0.022841510689453226
+  },
+  "gates": {
+    "true_full_gain_ge_0_25": true,
+    "true_oov_gain_ge_0_25": true,
+    "shuffle_minus_true_oov_ge_0_10": true,
+    "token_minus_true_oov_ge_0_10": true,
+    "true_oov_read_rate_gt_controls": true,
+    "all_finite": true,
+    "matched_codeword_multisets": true
+  },
+  "provenance": {
+    "code_sha256": "cd95142b0eb9ada5012e5e0160228036d1e8ae7d0432faf4a4627cdd6b63d373",
+    "design_sha256": "9cc7aeb80e5b15ef8f86e7cf48ddf54bba18dc46d8adcd8732782777f15fe25d",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b7fe49d0c77767d5ed37376c82998c7c340a5a942f167fb149fc28d0e34a76e5",
+    "test_sha256": "b9e91f35912c8e7dd0d939fd5512105c45701008b2f0b90351664030d5ce7ca3",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_code_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "4a72d28d0f7556b599cffa059e78af66e0aa53b80b3a6307295c626bce0b81fc",
+      "lengths_sha256": "3dac99b69fe5de573951c2c929aa5fb470a7644461db6b08eb7cca72d21320c8"
+    },
+    "token_code_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "02a8360af5cfaa9ed5c4889159dada560ba1bd48530170f256693e4bfc3b52a7",
+      "lengths_sha256": "73ea3054401bc97f470a72beb962ae3ba0ab65f46a665992562e9957537734fe"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "claim_boundary": "Raw bit-path information audit; not exact legal-character normalization or a complete model.",
+  "elapsed_seconds": 3.2041810999799054
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "GLIM3_684_BMMA_RUNTIME_PROBE",
+  "scope": "engineering feasibility only; no model, corpus, training, or score",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "uuid": "05c876f0-2ac7-8e9f-f7b0-55d4d0b9aa13",
+    "compute_capability": [
+      8,
+      6
+    ]
+  },
+  "torch": "2.5.1+cu121",
+  "torch_cuda_build": "12.1",
+  "ptx": {
+    "version": "7.1",
+    "target": "sm_80 JIT on sm_86",
+    "instruction": "mma.sync.aligned.m16n8k256.row.col.s32.b1.b1.s32.{xor,and}.popc",
+    "jit_compile_ms": 15.393900001072325
+  },
+  "expected": [
+    0,
+    256
+  ],
+  "observed": [
+    0,
+    256
+  ],
+  "pass": true,
+  "verdict": "BMMA_RUNTIME_AVAILABLE"
+}

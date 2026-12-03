@@ -1,0 +1,119 @@
+{
+  "code_version": "GLIM3_XNOR_01_OUTPUT_XNOR_OX1_V1",
+  "verdict": "GLIM3_XNOR_01_OUTPUT_XNOR_FAIL_NO_INTEGRATION",
+  "performance_opened": false,
+  "integration_opened": false,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "stop_reason": "completed",
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "checkpoint_complete": true,
+    "data_m": 100,
+    "corpus_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\korean_corpus.txt",
+    "trace_start": 960000,
+    "trace_steps": 256,
+    "vocabulary": 2561,
+    "dim": 512,
+    "word_bits": 6,
+    "words_per_plane": 8,
+    "num_threads": 8,
+    "device": "CPU LLVM ctpop packed XNOR full-vocabulary output",
+    "external_model_or_embedding": false,
+    "candidate_set": false,
+    "body_or_checkpoint_changed": false
+  },
+  "asset_hashes": {
+    "code": "c5ff114944dd6eec195a85d426d1a1f8979810f2014618fb483d83c4e6931b0a",
+    "card": "2f39cb726a46e8ccf075d376787203da440a48ddda5b1925cab261d53bae32d4",
+    "f32f_code": "7b5636b90f9471e75d0c27460974cc47e2bd4b07d761885f41fc697f11b88886",
+    "source": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "trace_text": "d4f2b03685fc36e3cd219dd29e25d91a18aeaa5e8ca99ede2188d25af60f75ea"
+  },
+  "inherited_f32f": {
+    "result": "glim3_xnor_01_f32_fused_results.json",
+    "valid": true,
+    "trajectory_argmax": 59
+  },
+  "verification": {
+    "actual_states": 256,
+    "edge_states": 4,
+    "tested_dot_values": 665860,
+    "dot_mismatches": 0,
+    "logit_mismatches": 0,
+    "logit_max_abs_error": 0.0,
+    "argmax_mismatches": 0
+  },
+  "matched_shuffle": {
+    "seed": 19021,
+    "states": 32,
+    "argmax_changes": 32
+  },
+  "performance": {
+    "steps": 256,
+    "rounds": [
+      {
+        "order": [
+          "cached_float",
+          "packed_xnor"
+        ],
+        "cached_float_seconds": 0.02068600000347942,
+        "packed_xnor_seconds": 0.024661600007675588,
+        "checksums_equal": true,
+        "logits_equal": true,
+        "logit_mismatches": 0,
+        "logit_max_abs_error": 0.0,
+        "speed_ratio_float_over_xnor": 0.8387939143056892
+      },
+      {
+        "order": [
+          "packed_xnor",
+          "cached_float"
+        ],
+        "packed_xnor_seconds": 0.024953699903562665,
+        "cached_float_seconds": 0.021901299944147468,
+        "checksums_equal": true,
+        "logits_equal": true,
+        "logit_mismatches": 0,
+        "logit_max_abs_error": 0.0,
+        "speed_ratio_float_over_xnor": 0.8776774598070964
+      }
+    ],
+    "minimum_speed_ratio_float_over_xnor": 0.8387939143056892,
+    "both_orders_improved": false,
+    "all_timed_logits_exact": true,
+    "all_timed_argmax_exact": true
+  },
+  "packed_execution": {
+    "timed_calls": 512,
+    "xnor_popcount_words_per_call": 737568,
+    "timed_xnor_popcount_words": 377634816,
+    "timed_logical_xnor_bits": 24168628224,
+    "llvm_ctpop_i64": true
+  },
+  "storage": {
+    "packed_bytes": 1009034,
+    "cached_float32_bytes": 5255172,
+    "float_over_packed_ratio": 5.208121827411167
+  },
+  "gates": {
+    "strict_checkpoint_frame_and_input": true,
+    "actual_xnor_popcount_activation": true,
+    "integer_dots_exact": true,
+    "all_logits_bit_exact": true,
+    "all_argmax_exact": true,
+    "inherited_f32f_all_gates": true,
+    "matched_shuffle_direct_activation": true,
+    "packed_storage_smaller": true,
+    "both_orders_faster_than_cached_float": false,
+    "timed_logits_exact": true,
+    "timed_argmax_exact": true,
+    "no_external_candidate_or_contract_change": true
+  },
+  "elapsed_seconds": 9.155144600081258,
+  "claim_boundary": "Candidate-free full-vocabulary CPU output XNOR equivalence and speed only. No BPC, generated-text, semantic, GPU, packed-backward, or training-speed claim is made."
+}

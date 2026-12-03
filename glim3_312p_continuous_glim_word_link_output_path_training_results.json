@@ -1,0 +1,550 @@
+{
+  "code_version": "GLIM3_312P_CONTINUOUS_GLIM_WORD_LINK_OUTPUT_PATH_TRAINING_V1",
+  "verdict": "GLIM3_312P_CONTINUOUS_GLIM_WORD_LINK_OUTPUT_PATH_PREFLIGHT_FAIL",
+  "configuration": {
+    "train_rows": 400,
+    "test_rows": 400,
+    "train_events": 512,
+    "queries": 84,
+    "context_characters": 96,
+    "batch_size": 2,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "trained_parameters": "context_layers.5.role_projection only",
+    "backprop_used": true,
+    "packed_xnor_executed": 0
+  },
+  "audit": {
+    "split": {
+      "source": "D:\\COPURS_말뭉치\\NIKL_Online_Posting_Materials_Corpus_2025_v1.0.zip",
+      "archive_sha256": "B17752DF91A14ECCCAFC19B15714A9DCD64CFD728E5E1656F62431FF4BF73478",
+      "offset": 3200000,
+      "requested_unique": 4000,
+      "unique": 4000,
+      "candidate_rows_before_prior_filter": 5000,
+      "duplicates_removed": 123,
+      "excluded_prior_exact": 103,
+      "train": 3213,
+      "test": 787,
+      "exact_train_test_overlap": 0,
+      "exact_prior_overlap": 0,
+      "exact_j25_306p_overlap": 0,
+      "reader": "verified exact cache",
+      "cache_sha256": "3C085D5D20350110E71A33ADC5B10C297270D5542069FD20A9271D3152972214",
+      "cache_build_elapsed_seconds": 50.67251030000011,
+      "read_elapsed_seconds": 0.7147319999994579
+    },
+    "query": {
+      "queries": 100,
+      "graph_pair_leaks": 0,
+      "label_false_negatives": 0
+    },
+    "events": {
+      "raw_events": 9231,
+      "chosen_events": 512
+    },
+    "path_equivalence": {
+      "known_characters": 256,
+      "frame_table_equal": true,
+      "state_bit_exact": true,
+      "logit_bit_exact": true
+    },
+    "address_roundtrip_errors": 0,
+    "address_collisions": 0,
+    "label_derangement_fixed_words": 0,
+    "baseline_anchor": {
+      "official_validation": {
+        "context_mode": "full",
+        "windows": 50000,
+        "tokens": 12800000,
+        "glim_ce": 2.4839412800598146,
+        "glim_bpc": 3.5835697666016784,
+        "glim_ppl": 11.988421153095148,
+        "glim_accuracy": 0.4678996875,
+        "probe_ce": 2.429702714385986,
+        "probe_bpc": 3.505320056879116,
+        "probe_ppl": 11.355505749659878,
+        "probe_accuracy": 0.475648671875,
+        "glim_probe_agreement": 0.85193703125,
+        "frame_bit_accuracy": 0.8984930320581896,
+        "state_positive_rate": 0.4745890118408203,
+        "state_flip_rate": 0.969550868872549,
+        "state_sign_flip_rate": 0.4494409050245098,
+        "state_identity_change_rate": 0.9684728607177734,
+        "slot_bit_accuracy": {
+          "cho_length": 0.859575609375,
+          "cho_payload": 0.90497802734375,
+          "jung_length": 0.84517037109375,
+          "jung_payload": 0.8794903828125,
+          "jong_length": 0.9086641875,
+          "jong_payload": 0.9231201736111111
+        },
+        "layer_write_rates": [
+          0.29256091696739195,
+          0.11502004674196244,
+          0.12974834745883942,
+          0.19197845598220825,
+          0.2637582435131073,
+          0.12215786218643189
+        ],
+        "layer_memory_positive_rates": [
+          0.8300380082702636,
+          0.3762991160583496,
+          0.5698148626708984,
+          0.6192496360778809,
+          0.5196816896057129,
+          0.5261802046203613
+        ],
+        "layer_read_rates": [
+          0.32672249292373656,
+          0.5903649035644531,
+          0.44817680961608886,
+          0.5056387412643433,
+          0.4294356313228607,
+          0.3978479648399353
+        ],
+        "layer_bit_flip_rates": [
+          0.24753931732177734,
+          0.13619949035644532,
+          0.1377016731262207,
+          0.13191713745117187,
+          0.13835120315551758,
+          0.21919902877807618
+        ],
+        "layer_evidence_consensus": [
+          2.2935713790893555,
+          1.091829441871643,
+          2.214873960876465,
+          1.7342529681777954,
+          2.293833117828369,
+          2.350757658157349
+        ],
+        "layer_evidence_density": [
+          0.29256091696739195,
+          0.11502004674196244,
+          0.12974834745883942,
+          0.19197845598220825,
+          0.2637582435131073,
+          0.12215786218643189
+        ],
+        "output_valid_rate": 1.0
+      },
+      "official_semantic": {
+        "true_bpc": 3.970811605453491,
+        "foil_bpc": 4.265186309814453,
+        "margin_bpc": 0.2943747043609619,
+        "true_preferred_rate": 0.578125
+      }
+    },
+    "baseline_semantic": {
+      "executed": 84,
+      "oov_queries": 16,
+      "activation_rate": 1.0
+    }
+  },
+  "accuracy_percent": {
+    "동결시작": 33.333333333333336,
+    "CCTC": 25.0,
+    "주력": 30.952380952380953,
+    "표지뒤섞기": 32.142857142857146,
+    "글자전용": 27.38095238095238
+  },
+  "strongest_control": "동결시작",
+  "choice_difference_rates": {
+    "동결시작": 0.05952380952380952,
+    "표지뒤섞기": 0.047619047619047616,
+    "글자전용": 0.11904761904761904
+  },
+  "bootstrap_vs_strongest_control": {
+    "sentences": 73,
+    "ci95": [
+      -6.097560975609756,
+      0.0
+    ]
+  },
+  "bpc": {
+    "동결시작": {
+      "ce": 3.0414825793916145,
+      "bpc": 4.387931834238455,
+      "tokens": 6328
+    },
+    "주력": {
+      "ce": 2.9906103782798485,
+      "bpc": 4.314538761975404,
+      "tokens": 6328
+    },
+    "표지뒤섞기": {
+      "ce": 2.999938275208214,
+      "bpc": 4.327996072615881,
+      "tokens": 6328
+    },
+    "글자전용": {
+      "ce": 2.9398699168459657,
+      "bpc": 4.241335749892324,
+      "tokens": 6328
+    }
+  },
+  "learning": {
+    "주력": {
+      "events": 512,
+      "steps": 256,
+      "backward_calls": 256,
+      "optimizer_steps": 256,
+      "semantic_enabled": true,
+      "first_semantic_gradient_l1": 0.877366277272813,
+      "semantic_loss_first_10pct": 0.7816292442381382,
+      "semantic_loss_last_10pct": 0.8022848840802907,
+      "char_loss_mean": 3.129680633544922,
+      "role_sign_change_rate": 0.08795166015625,
+      "role_digest_before": "674BD8A2136CB7AF42423D9C05B6CB54DEC7BADF00677696EFAFE623528E36CA",
+      "role_digest_after": "3817266E385E01872A0DB1B3688EB74DC50AC99ACE55A6528694E8B591FE8F06",
+      "frozen_digest_before": "F6B8848FE4FE4ADABB607E4471120D36075BB5576C3FC8674D38E6E858D7642A",
+      "frozen_digest_after": "F6B8848FE4FE4ADABB607E4471120D36075BB5576C3FC8674D38E6E858D7642A",
+      "anchor": {
+        "official_validation": {
+          "context_mode": "full",
+          "windows": 50000,
+          "tokens": 12800000,
+          "glim_ce": 2.4839412800598146,
+          "glim_bpc": 3.5835697666016784,
+          "glim_ppl": 11.988421153095148,
+          "glim_accuracy": 0.4678996875,
+          "probe_ce": 2.429702714385986,
+          "probe_bpc": 3.505320056879116,
+          "probe_ppl": 11.355505749659878,
+          "probe_accuracy": 0.475648671875,
+          "glim_probe_agreement": 0.85193703125,
+          "frame_bit_accuracy": 0.8984930320581896,
+          "state_positive_rate": 0.4745890118408203,
+          "state_flip_rate": 0.969550868872549,
+          "state_sign_flip_rate": 0.4494409050245098,
+          "state_identity_change_rate": 0.9684728607177734,
+          "slot_bit_accuracy": {
+            "cho_length": 0.859575609375,
+            "cho_payload": 0.90497802734375,
+            "jung_length": 0.84517037109375,
+            "jung_payload": 0.8794903828125,
+            "jong_length": 0.9086641875,
+            "jong_payload": 0.9231201736111111
+          },
+          "layer_write_rates": [
+            0.29256091696739195,
+            0.11502004674196244,
+            0.12974834745883942,
+            0.19197845598220825,
+            0.2637582435131073,
+            0.12215786218643189
+          ],
+          "layer_memory_positive_rates": [
+            0.8300380082702636,
+            0.3762991160583496,
+            0.5698148626708984,
+            0.6192496360778809,
+            0.5196816896057129,
+            0.5261802046203613
+          ],
+          "layer_read_rates": [
+            0.32672249292373656,
+            0.5903649035644531,
+            0.44817680961608886,
+            0.5056387412643433,
+            0.4294356313228607,
+            0.3978479648399353
+          ],
+          "layer_bit_flip_rates": [
+            0.24753931732177734,
+            0.13619949035644532,
+            0.1377016731262207,
+            0.13191713745117187,
+            0.13835120315551758,
+            0.21919902877807618
+          ],
+          "layer_evidence_consensus": [
+            2.2935713790893555,
+            1.091829441871643,
+            2.214873960876465,
+            1.7342529681777954,
+            2.293833117828369,
+            2.350757658157349
+          ],
+          "layer_evidence_density": [
+            0.29256091696739195,
+            0.11502004674196244,
+            0.12974834745883942,
+            0.19197845598220825,
+            0.2637582435131073,
+            0.12215786218643189
+          ],
+          "output_valid_rate": 1.0
+        },
+        "official_semantic": {
+          "true_bpc": 3.970811605453491,
+          "foil_bpc": 4.265186309814453,
+          "margin_bpc": 0.2943747043609619,
+          "true_preferred_rate": 0.578125
+        }
+      }
+    },
+    "표지뒤섞기": {
+      "events": 512,
+      "steps": 256,
+      "backward_calls": 256,
+      "optimizer_steps": 256,
+      "semantic_enabled": true,
+      "first_semantic_gradient_l1": 3.5590012068860233,
+      "semantic_loss_first_10pct": 1.187854790687561,
+      "semantic_loss_last_10pct": 0.9488738605380058,
+      "char_loss_mean": 3.13811257481575,
+      "role_sign_change_rate": 0.0782623291015625,
+      "role_digest_before": "674BD8A2136CB7AF42423D9C05B6CB54DEC7BADF00677696EFAFE623528E36CA",
+      "role_digest_after": "AE7DB2B65F26A0C8B48CD7D6E9482EF871083F56F4ADA195013A2D40CC150976",
+      "frozen_digest_before": "F6B8848FE4FE4ADABB607E4471120D36075BB5576C3FC8674D38E6E858D7642A",
+      "frozen_digest_after": "F6B8848FE4FE4ADABB607E4471120D36075BB5576C3FC8674D38E6E858D7642A",
+      "anchor": {
+        "official_validation": {
+          "context_mode": "full",
+          "windows": 50000,
+          "tokens": 12800000,
+          "glim_ce": 2.4839412800598146,
+          "glim_bpc": 3.5835697666016784,
+          "glim_ppl": 11.988421153095148,
+          "glim_accuracy": 0.4678996875,
+          "probe_ce": 2.429702714385986,
+          "probe_bpc": 3.505320056879116,
+          "probe_ppl": 11.355505749659878,
+          "probe_accuracy": 0.475648671875,
+          "glim_probe_agreement": 0.85193703125,
+          "frame_bit_accuracy": 0.8984930320581896,
+          "state_positive_rate": 0.4745890118408203,
+          "state_flip_rate": 0.969550868872549,
+          "state_sign_flip_rate": 0.4494409050245098,
+          "state_identity_change_rate": 0.9684728607177734,
+          "slot_bit_accuracy": {
+            "cho_length": 0.859575609375,
+            "cho_payload": 0.90497802734375,
+            "jung_length": 0.84517037109375,
+            "jung_payload": 0.8794903828125,
+            "jong_length": 0.9086641875,
+            "jong_payload": 0.9231201736111111
+          },
+          "layer_write_rates": [
+            0.29256091696739195,
+            0.11502004674196244,
+            0.12974834745883942,
+            0.19197845598220825,
+            0.2637582435131073,
+            0.12215786218643189
+          ],
+          "layer_memory_positive_rates": [
+            0.8300380082702636,
+            0.3762991160583496,
+            0.5698148626708984,
+            0.6192496360778809,
+            0.5196816896057129,
+            0.5261802046203613
+          ],
+          "layer_read_rates": [
+            0.32672249292373656,
+            0.5903649035644531,
+            0.44817680961608886,
+            0.5056387412643433,
+            0.4294356313228607,
+            0.3978479648399353
+          ],
+          "layer_bit_flip_rates": [
+            0.24753931732177734,
+            0.13619949035644532,
+            0.1377016731262207,
+            0.13191713745117187,
+            0.13835120315551758,
+            0.21919902877807618
+          ],
+          "layer_evidence_consensus": [
+            2.2935713790893555,
+            1.091829441871643,
+            2.214873960876465,
+            1.7342529681777954,
+            2.293833117828369,
+            2.350757658157349
+          ],
+          "layer_evidence_density": [
+            0.29256091696739195,
+            0.11502004674196244,
+            0.12974834745883942,
+            0.19197845598220825,
+            0.2637582435131073,
+            0.12215786218643189
+          ],
+          "output_valid_rate": 1.0
+        },
+        "official_semantic": {
+          "true_bpc": 3.970811605453491,
+          "foil_bpc": 4.265186309814453,
+          "margin_bpc": 0.2943747043609619,
+          "true_preferred_rate": 0.578125
+        }
+      }
+    },
+    "글자전용": {
+      "events": 512,
+      "steps": 256,
+      "backward_calls": 256,
+      "optimizer_steps": 256,
+      "semantic_enabled": false,
+      "first_semantic_gradient_l1": 0.0,
+      "semantic_loss_first_10pct": null,
+      "semantic_loss_last_10pct": null,
+      "char_loss_mean": 3.092291997745633,
+      "role_sign_change_rate": 0.15894317626953125,
+      "role_digest_before": "674BD8A2136CB7AF42423D9C05B6CB54DEC7BADF00677696EFAFE623528E36CA",
+      "role_digest_after": "6772752D43E78081F849ACA104AB05B32D75F1B0BA2FE3470C15E0A3117D5C7F",
+      "frozen_digest_before": "F6B8848FE4FE4ADABB607E4471120D36075BB5576C3FC8674D38E6E858D7642A",
+      "frozen_digest_after": "F6B8848FE4FE4ADABB607E4471120D36075BB5576C3FC8674D38E6E858D7642A",
+      "anchor": {
+        "official_validation": {
+          "context_mode": "full",
+          "windows": 50000,
+          "tokens": 12800000,
+          "glim_ce": 2.4839412800598146,
+          "glim_bpc": 3.5835697666016784,
+          "glim_ppl": 11.988421153095148,
+          "glim_accuracy": 0.4678996875,
+          "probe_ce": 2.429702714385986,
+          "probe_bpc": 3.505320056879116,
+          "probe_ppl": 11.355505749659878,
+          "probe_accuracy": 0.475648671875,
+          "glim_probe_agreement": 0.85193703125,
+          "frame_bit_accuracy": 0.8984930320581896,
+          "state_positive_rate": 0.4745890118408203,
+          "state_flip_rate": 0.969550868872549,
+          "state_sign_flip_rate": 0.4494409050245098,
+          "state_identity_change_rate": 0.9684728607177734,
+          "slot_bit_accuracy": {
+            "cho_length": 0.859575609375,
+            "cho_payload": 0.90497802734375,
+            "jung_length": 0.84517037109375,
+            "jung_payload": 0.8794903828125,
+            "jong_length": 0.9086641875,
+            "jong_payload": 0.9231201736111111
+          },
+          "layer_write_rates": [
+            0.29256091696739195,
+            0.11502004674196244,
+            0.12974834745883942,
+            0.19197845598220825,
+            0.2637582435131073,
+            0.12215786218643189
+          ],
+          "layer_memory_positive_rates": [
+            0.8300380082702636,
+            0.3762991160583496,
+            0.5698148626708984,
+            0.6192496360778809,
+            0.5196816896057129,
+            0.5261802046203613
+          ],
+          "layer_read_rates": [
+            0.32672249292373656,
+            0.5903649035644531,
+            0.44817680961608886,
+            0.5056387412643433,
+            0.4294356313228607,
+            0.3978479648399353
+          ],
+          "layer_bit_flip_rates": [
+            0.24753931732177734,
+            0.13619949035644532,
+            0.1377016731262207,
+            0.13191713745117187,
+            0.13835120315551758,
+            0.21919902877807618
+          ],
+          "layer_evidence_consensus": [
+            2.2935713790893555,
+            1.091829441871643,
+            2.214873960876465,
+            1.7342529681777954,
+            2.293833117828369,
+            2.350757658157349
+          ],
+          "layer_evidence_density": [
+            0.29256091696739195,
+            0.11502004674196244,
+            0.12974834745883942,
+            0.19197845598220825,
+            0.2637582435131073,
+            0.12215786218643189
+          ],
+          "output_valid_rate": 1.0
+        },
+        "official_semantic": {
+          "true_bpc": 3.970811605453491,
+          "foil_bpc": 4.265186309814453,
+          "margin_bpc": 0.2943747043609619,
+          "true_preferred_rate": 0.578125
+        }
+      }
+    }
+  },
+  "generation": {
+    "동결시작": {
+      "continuation": " 유지되는 현상이며 자유에 대한 이야기를 주체적으로 해결하고 있다. 그리고 다음과 같은 논쟁 상황에서 추정할 수 있는 자신의 능력이 있는 것이다",
+      "elapsed_seconds": 3.9518363999995927,
+      "characters_per_second": 20.24375300556679,
+      "prompt_unknown_characters": 0,
+      "repeat4": 0.012987012987012991,
+      "seed": 3121
+    },
+    "주력": {
+      "continuation": " 주목하는 자신의 성찰과 가장 다양한 이미지에 대한 진정한 대답이 된다. 그는 지구가 이성을 중심으로 한 예술가이다.\n\"이 이론 반복은 우리에게",
+      "elapsed_seconds": 4.101347599999826,
+      "characters_per_second": 19.505783903808442,
+      "prompt_unknown_characters": 0,
+      "repeat4": 0.0,
+      "seed": 3121
+    },
+    "표지뒤섞기": {
+      "continuation": " 그들의 성향을 가지고 세운 세상의 속성이 아니라 비로소 우리가 모두 나름대로 여가의 인생의 성과를 유지할 수 있는 사례를 유지하려는 모든 지식",
+      "elapsed_seconds": 3.977529300000242,
+      "characters_per_second": 20.112988231160266,
+      "prompt_unknown_characters": 0,
+      "repeat4": 0.012987012987012991,
+      "seed": 3121
+    },
+    "글자전용": {
+      "continuation": " 전체가 없는 것을 증명해 나타난다. 그러나 현실은 대체로 하나님의 입장에서 보낼 수 없다고 말씀하셨다.\n말에 반해 이를 연구하면서 그렇게 되면",
+      "elapsed_seconds": 3.8555253000004086,
+      "characters_per_second": 20.749442365218435,
+      "prompt_unknown_characters": 0,
+      "repeat4": 0.0,
+      "seed": 3121
+    }
+  },
+  "mechanism_gates": {
+    "S1_integrity": true,
+    "S2_direct_unseen_queries_ge_50": true,
+    "S3_main_semantic_loss_decreased": false,
+    "S4_semantic_gradient_positive": true,
+    "S5_role_sign_change_ge_0_1pct": true,
+    "S6_only_role_changed": true,
+    "S7_main_differs_controls_ge_20pct": false
+  },
+  "performance_gates": {
+    "P1_gain_over_strongest_control_ge_5pp": false,
+    "P2_bootstrap_ci_low_gt_zero": false,
+    "P3_main_above_chance": true,
+    "P4_bpc_not_worse_than_char_only_0005": false,
+    "P5_bpc_not_worse_than_frozen_002": true
+  },
+  "elapsed_seconds": 121.36462550000033,
+  "provenance": {
+    "card_sha256": "CBDCC340F953B5875179AABBE8161CA4AB740A6EC68092B35D3ABFB3F3A2BF47",
+    "code_sha256": "61AB140CD31830ADEA46A8386DD8935D6FEB2DAA0B25535DF95E06D12B73965C",
+    "checkpoint_sha256": "E0726C216361AB0C6510F8E4FC34C6CDC3630C4C1399CB024F84085C2CDF3B30",
+    "cache_sha256": "3C085D5D20350110E71A33ADC5B10C297270D5542069FD20A9271D3152972214"
+  },
+  "claim_boundary": [
+    "역전파·AdamW를 쓴 의미학습 표적 발판이며 최종 무역전파 학습으로 주장하지 않는다.",
+    "외부 400/400 축소판이며 전체코퍼스·전역논리·packed-XNOR를 증명하지 않는다."
+  ]
+}

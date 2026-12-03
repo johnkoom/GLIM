@@ -1,0 +1,822 @@
+{
+  "schema": "GLIM4_02_PCBR_NATURAL_WORDSTART_GATE_V1",
+  "mode": "RUN",
+  "configuration": {
+    "train_characters": 1000000,
+    "calibration_characters": 100000,
+    "test_characters": 200000,
+    "max_words_per_chunk": 32,
+    "surface_slots": 5,
+    "local_slots": 4,
+    "value_slots": 4,
+    "frame_bits": 58,
+    "register_cells": 4,
+    "input_bits": 1164,
+    "address_input_bits": 26,
+    "choice_states": 59,
+    "parameters": 68843,
+    "epochs": 12,
+    "batch_size": 128,
+    "learning_rate": 0.003,
+    "weight_decay": 0.0001,
+    "clip_norm": 1.0
+  },
+  "data": {
+    "train": {
+      "chunks": 20802,
+      "sentences_before_chunking": 20574,
+      "targets": 220779,
+      "application_mass": 0.220779,
+      "source_sha256": "8b9dab699bf5ac960c01c69419d523bc7937393911c6982710c60342e376b6df"
+    },
+    "calibration": {
+      "chunks": 1768,
+      "sentences_before_chunking": 1702,
+      "targets": 22562,
+      "application_mass": 0.22562,
+      "source_sha256": "9df674f7b51545c6d6507fe9aeb8a12cd5f6a0461119404b004f719623db8881"
+    },
+    "test": {
+      "chunks": 4478,
+      "sentences_before_chunking": 4413,
+      "targets": 43995,
+      "application_mass": 0.219975,
+      "source_sha256": "49d23361e8ca645c34583298b5ac916fc6705df874d2d1455dfd623184dd106c"
+    }
+  },
+  "mapping_audits": {
+    "TRUE": {
+      "bijection": true,
+      "hangul_fixed_points": 11172,
+      "choice_length_mismatches": 0,
+      "mapping_sha256": "6aadfd631c12df28e079e4a871b973c7f786ee16ac9fe929bbfb7505cc522663"
+    },
+    "SHUFFLE": {
+      "bijection": true,
+      "hangul_fixed_points": 0,
+      "choice_length_mismatches": 0,
+      "mapping_sha256": "65b2bd0c8f13151cba62377acd9d95b4f80b884d145062de043c01b0ff34ffdd"
+    },
+    "TOKEN": {
+      "bijection": true,
+      "hangul_fixed_points": 0,
+      "choice_length_mismatches": 9913,
+      "mapping_sha256": "23fbfac91c2d9a94bdb07b88e9e3b340268f1019ae334cf0401b45174b2a7278"
+    }
+  },
+  "initial_state_sha256": "87e109a0797bd3173a7e2e86ac7d4dccf61202de94cf471ecff44183e7f746d3",
+  "invariants": {
+    "legal_words": 11185,
+    "choice_states": 59,
+    "frame_shape": [
+      11172,
+      58
+    ],
+    "frame_injective": true,
+    "semantic_target_counts_equal": true,
+    "input_excludes_next_word_first_character": true,
+    "gold_morphology_srl_particle_list": false,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "provenance": {
+    "code_path": "D:\\글림파일들\\GLIM4_02_PCBR_NATURAL_WORDSTART_GATE_LOCAL.py",
+    "code_sha256": "cdb93f8dc365219c94e9fe83acbe62ad9b3d3c4ef5868e5804f68cbfdede0b7c",
+    "contract_path": "D:\\글림파일들\\GLIM4_02_PCBR_NATURAL_WORDSTART_GATE_CONTRACT_2026-08-27.md",
+    "contract_sha256": "90c8fdd5f7e028a0c153f817cfe2c38bd3b8d60bc3cd9fd468c3f4b8e3aa8127",
+    "cache_path": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_slice_sha256": "90d586565be4c534e9c14b16e081643814f5a25b61fadf14f6c78cee81b08e64",
+    "calibration_slice_sha256": "549181607d73f56118b024465b91c3a56cd08a2e8cef26ccbd007bb01138953b",
+    "test_slice_sha256": "b9e33685fcfd5ba4143e52ee4de9065a703f05706092beecdd20bf4598b9860f"
+  },
+  "exact_gates": {
+    "legal_words_11185": true,
+    "choice_states_59": true,
+    "frame_injective": true,
+    "slice_lengths_exact": true,
+    "all_splits_have_targets": true,
+    "shuffle_choice_length_mismatch_zero": true,
+    "control_bijections": true,
+    "parameter_count_positive": true,
+    "no_external_assets": true
+  },
+  "verdict": "KILL_PCBR_NATURAL_WORDSTART",
+  "arms": {
+    "TRUE_PCBR": {
+      "arm": "TRUE_PCBR",
+      "mapping": "TRUE",
+      "state_mode": "PCBR",
+      "device": "cuda:0",
+      "best_epoch": 12,
+      "best_calibration_target_bpc": 9.468296948196508,
+      "test": {
+        "target_bpc": 9.470541325210249,
+        "targets": 43995,
+        "choice_bits": 720355.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          35966.0,
+          0.0,
+          8604.0,
+          1.0
+        ],
+        "address_fractions": [
+          0.8069372461914698,
+          0.0,
+          0.19304031769536245,
+          2.2436113167754817e-05
+        ],
+        "commit_count": 44571.0,
+        "older_than_one_cell_read_fraction": 0.2426954057487471,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.597046275244152,
+          "calibration_target_bpc": 9.582041710730639
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.5811833092332194,
+          "calibration_target_bpc": 9.531623759410099
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.5785396239328862,
+          "calibration_target_bpc": 9.496005281053908
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.5770459938410556,
+          "calibration_target_bpc": 9.492030538160426
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.5760224694240985,
+          "calibration_target_bpc": 9.482926602250238
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.5754848954317043,
+          "calibration_target_bpc": 9.486466884739
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.5747787056491779,
+          "calibration_target_bpc": 9.478870212647568
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.5745044307250067,
+          "calibration_target_bpc": 9.471348880330238
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.575176536890829,
+          "calibration_target_bpc": 9.510374383754609
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.5753501221556181,
+          "calibration_target_bpc": 9.50641319140483
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.5750751315034839,
+          "calibration_target_bpc": 9.479676064106132
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.5744575600184405,
+          "calibration_target_bpc": 9.468296948196508
+        }
+      ],
+      "state_sha256": "e70076207c760aaa6efd32c72063fcf6932cd8bf2a2f2596664b522ff5eacf62",
+      "finite": true,
+      "elapsed_seconds": 266.2009048
+    },
+    "TRUE_LOCAL": {
+      "arm": "TRUE_LOCAL",
+      "mapping": "TRUE",
+      "state_mode": "LOCAL",
+      "device": "cuda:1",
+      "best_epoch": 9,
+      "best_calibration_target_bpc": 9.446168629324823,
+      "test": {
+        "target_bpc": 9.470063195630804,
+        "targets": 43995,
+        "choice_bits": 720355.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          27218.0,
+          1.0,
+          13561.0,
+          3791.0
+        ],
+        "address_fractions": [
+          0.6106661281999506,
+          2.2436113167754817e-05,
+          0.30425613066792306,
+          0.08505530501895851
+        ],
+        "commit_count": 44571.0,
+        "older_than_one_cell_read_fraction": 0.356088818295968,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.6033278985915506,
+          "calibration_target_bpc": 9.592859041080638
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.5819324885623135,
+          "calibration_target_bpc": 9.52397157380091
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.5787787138064452,
+          "calibration_target_bpc": 9.49564497397015
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.5771063227599975,
+          "calibration_target_bpc": 9.477572794921528
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.5761528337576246,
+          "calibration_target_bpc": 9.469392575222175
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.5755008773990292,
+          "calibration_target_bpc": 9.458753681179255
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.5749323017446656,
+          "calibration_target_bpc": 9.458480422288694
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.5746232091088774,
+          "calibration_target_bpc": 9.459413099342944
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.574365258224323,
+          "calibration_target_bpc": 9.446168629324823
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.5741266268442508,
+          "calibration_target_bpc": 9.452630927328984
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.5739396400228094,
+          "calibration_target_bpc": 9.451712113042948
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.5738027990557699,
+          "calibration_target_bpc": 9.45636766147901
+        }
+      ],
+      "state_sha256": "195897ee816affd9c022e3452f58572dfed4ab146d9cd97dacd1ae10606b8c2e",
+      "finite": true,
+      "elapsed_seconds": 336.4832518000003
+    },
+    "TRUE_FIFO": {
+      "arm": "TRUE_FIFO",
+      "mapping": "TRUE",
+      "state_mode": "FIFO",
+      "device": "cuda:0",
+      "best_epoch": 10,
+      "best_calibration_target_bpc": 9.498459709144147,
+      "test": {
+        "target_bpc": 9.528645989928231,
+        "targets": 43995,
+        "choice_bits": 720355.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "address_fractions": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "commit_count": 0.0,
+        "older_than_one_cell_read_fraction": 0.476063465072269,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.5950094069481073,
+          "calibration_target_bpc": 9.560315661916766
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.5790662656058055,
+          "calibration_target_bpc": 9.527064095120851
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.5763875878648836,
+          "calibration_target_bpc": 9.511504948702866
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.5749490166407477,
+          "calibration_target_bpc": 9.509411951704621
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.5740120705265147,
+          "calibration_target_bpc": 9.505805883511748
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.5734068499891614,
+          "calibration_target_bpc": 9.517137978410265
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.5727119775517973,
+          "calibration_target_bpc": 9.513409455764835
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.5724946702975814,
+          "calibration_target_bpc": 9.499962071038105
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.5721697391315999,
+          "calibration_target_bpc": 9.510704373838513
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.571953604738319,
+          "calibration_target_bpc": 9.498459709144147
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.5716204981417404,
+          "calibration_target_bpc": 9.501103189174778
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.5714690524370696,
+          "calibration_target_bpc": 9.50006201410354
+        }
+      ],
+      "state_sha256": "369c23f1f637ae57eccad03e69cf39d7184ea3291da3a12c6818ebc93c41d366",
+      "finite": true,
+      "elapsed_seconds": 173.9326860000001
+    },
+    "SHUFFLE_PCBR": {
+      "arm": "SHUFFLE_PCBR",
+      "mapping": "SHUFFLE",
+      "state_mode": "PCBR",
+      "device": "cuda:1",
+      "best_epoch": 11,
+      "best_calibration_target_bpc": 13.016944025228728,
+      "test": {
+        "target_bpc": 12.988722927785616,
+        "targets": 43995,
+        "choice_bits": 720355.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          147.0,
+          6124.0,
+          15709.0,
+          22591.0
+        ],
+        "address_fractions": [
+          0.0032981086356599584,
+          0.1373987570393305,
+          0.35244890175226046,
+          0.5068542325727491
+        ],
+        "commit_count": 44571.0,
+        "older_than_one_cell_read_fraction": 0.3693412052846945,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.7969989131006693,
+          "calibration_target_bpc": 13.086741783065385
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.7909513809011051,
+          "calibration_target_bpc": 13.052507458403927
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.7897458415668538,
+          "calibration_target_bpc": 13.059611877333959
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.7891205217556801,
+          "calibration_target_bpc": 13.105307058281582
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.7868849524114294,
+          "calibration_target_bpc": 13.02251317380152
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.7873761237143476,
+          "calibration_target_bpc": 13.08722988364081
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.7875596062383895,
+          "calibration_target_bpc": 13.05721630356373
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.7871933787836853,
+          "calibration_target_bpc": 13.05849567471313
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.7881041188562503,
+          "calibration_target_bpc": 13.02258754567964
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.7864536390949738,
+          "calibration_target_bpc": 13.085782598150297
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.7871969822043057,
+          "calibration_target_bpc": 13.016944025228728
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.7878645386142864,
+          "calibration_target_bpc": 13.021468220813718
+        }
+      ],
+      "state_sha256": "7b3075793e31b3872f1a1d53c6ed49b2e82bda888509c71bd460cd2fb989e664",
+      "finite": true,
+      "elapsed_seconds": 379.55181820000143
+    },
+    "SHUFFLE_LOCAL": {
+      "arm": "SHUFFLE_LOCAL",
+      "mapping": "SHUFFLE",
+      "state_mode": "LOCAL",
+      "device": "cuda:0",
+      "best_epoch": 8,
+      "best_calibration_target_bpc": 12.93707527850916,
+      "test": {
+        "target_bpc": 12.914898782425551,
+        "targets": 43995,
+        "choice_bits": 720355.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          27002.0,
+          3198.0,
+          9281.0,
+          5090.0
+        ],
+        "address_fractions": [
+          0.6058199277557156,
+          0.0717506899104799,
+          0.20822956630993247,
+          0.11419981602387203
+        ],
+        "commit_count": 44571.0,
+        "older_than_one_cell_read_fraction": 0.42553992731928675,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.7931210436044631,
+          "calibration_target_bpc": 12.985031308351239
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.7858225744128886,
+          "calibration_target_bpc": 12.975175129930742
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.7843252167048725,
+          "calibration_target_bpc": 12.951141710770523
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.7835079702373874,
+          "calibration_target_bpc": 12.949772980966554
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.7829523223889877,
+          "calibration_target_bpc": 12.943574325338066
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.7826408204758527,
+          "calibration_target_bpc": 12.963143152572126
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.7824141929178376,
+          "calibration_target_bpc": 12.944988265250986
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.7821122709724689,
+          "calibration_target_bpc": 12.93707527850916
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.7820771395650116,
+          "calibration_target_bpc": 12.94254997916788
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.7819475860983046,
+          "calibration_target_bpc": 12.942864420471219
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.7817573041100241,
+          "calibration_target_bpc": 12.94289957695097
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.7817404484978401,
+          "calibration_target_bpc": 12.94456947851663
+        }
+      ],
+      "state_sha256": "b66e9a16a963318d14196d1c0abb42a2273c687815f4ddc5244445ba2229d8f0",
+      "finite": true,
+      "elapsed_seconds": 223.31206089999978
+    },
+    "TOKEN_PCBR": {
+      "arm": "TOKEN_PCBR",
+      "mapping": "TOKEN",
+      "state_mode": "PCBR",
+      "device": "cuda:1",
+      "best_epoch": 7,
+      "best_calibration_target_bpc": 12.942135157684794,
+      "test": {
+        "target_bpc": 12.965791714027375,
+        "targets": 43995,
+        "choice_bits": 738627.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          4495.0,
+          40076.0,
+          0.0,
+          0.0
+        ],
+        "address_fractions": [
+          0.10085032868905791,
+          0.8991496713109421,
+          0.0,
+          0.0
+        ],
+        "commit_count": 44571.0,
+        "older_than_one_cell_read_fraction": 0.22870323559150657,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.7774886365266543,
+          "calibration_target_bpc": 13.032416685457632
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.7699084428489062,
+          "calibration_target_bpc": 13.148889728199125
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.7696125736078674,
+          "calibration_target_bpc": 13.02649587841999
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.7691444316431774,
+          "calibration_target_bpc": 12.983546961811468
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.7668687939189138,
+          "calibration_target_bpc": 12.971185618817968
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.7664984149455316,
+          "calibration_target_bpc": 12.96216532785383
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.7652115724542448,
+          "calibration_target_bpc": 12.942135157684794
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.76505484947914,
+          "calibration_target_bpc": 12.973738272738839
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.7649762827968438,
+          "calibration_target_bpc": 12.971727234674292
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.7646994754660454,
+          "calibration_target_bpc": 12.958477269504808
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.7646950683221108,
+          "calibration_target_bpc": 12.959473796471213
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.7647586262582385,
+          "calibration_target_bpc": 12.970560201903345
+        }
+      ],
+      "state_sha256": "c5089dd07b9022627124fb5b5556ec3297f3e0a68ffba8c2c07cc70ba45c0ea3",
+      "finite": true,
+      "elapsed_seconds": 336.5608637000005
+    },
+    "TOKEN_LOCAL": {
+      "arm": "TOKEN_LOCAL",
+      "mapping": "TOKEN",
+      "state_mode": "LOCAL",
+      "device": "cuda:0",
+      "best_epoch": 9,
+      "best_calibration_target_bpc": 12.88860710680444,
+      "test": {
+        "target_bpc": 12.931384685841474,
+        "targets": 43995,
+        "choice_bits": 738627.0,
+        "application_mass": 0.219975,
+        "address_counts": [
+          17358.0,
+          520.0,
+          16104.0,
+          10589.0
+        ],
+        "address_fractions": [
+          0.38944605236588814,
+          0.011666778847232506,
+          0.36131116645352357,
+          0.23757600233335577
+        ],
+        "commit_count": 44571.0,
+        "older_than_one_cell_read_fraction": 0.3875346596584915,
+        "finite": true
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_choice_bit_bpc": 0.7735694178665393,
+          "calibration_target_bpc": 12.966698796506744
+        },
+        {
+          "epoch": 2,
+          "train_choice_bit_bpc": 0.7667754424253035,
+          "calibration_target_bpc": 12.939658249429886
+        },
+        {
+          "epoch": 3,
+          "train_choice_bit_bpc": 0.7651517886627681,
+          "calibration_target_bpc": 12.944379489902708
+        },
+        {
+          "epoch": 4,
+          "train_choice_bit_bpc": 0.764297908595252,
+          "calibration_target_bpc": 12.922979996703136
+        },
+        {
+          "epoch": 5,
+          "train_choice_bit_bpc": 0.7636749666936512,
+          "calibration_target_bpc": 12.92451539195018
+        },
+        {
+          "epoch": 6,
+          "train_choice_bit_bpc": 0.7633279367620204,
+          "calibration_target_bpc": 12.910016934635268
+        },
+        {
+          "epoch": 7,
+          "train_choice_bit_bpc": 0.7629368598099747,
+          "calibration_target_bpc": 12.900257046253447
+        },
+        {
+          "epoch": 8,
+          "train_choice_bit_bpc": 0.7626665859631081,
+          "calibration_target_bpc": 12.897012908711778
+        },
+        {
+          "epoch": 9,
+          "train_choice_bit_bpc": 0.762512745747001,
+          "calibration_target_bpc": 12.88860710680444
+        },
+        {
+          "epoch": 10,
+          "train_choice_bit_bpc": 0.7624575521467996,
+          "calibration_target_bpc": 12.9112772600896
+        },
+        {
+          "epoch": 11,
+          "train_choice_bit_bpc": 0.7623037641758484,
+          "calibration_target_bpc": 12.90244180603498
+        },
+        {
+          "epoch": 12,
+          "train_choice_bit_bpc": 0.7620978495467985,
+          "calibration_target_bpc": 12.903832703779113
+        }
+      ],
+      "state_sha256": "9729ff666daf9e77f30b6cac1a8ae252acf07c307af0c8da6cd5c57b899a0f91",
+      "finite": true,
+      "elapsed_seconds": 226.49885260000156
+    }
+  },
+  "overall_bpc_gains": {
+    "TRUE": -0.00010517655423844738,
+    "SHUFFLE": -0.016239466375580394,
+    "TOKEN": -0.007568686025193675,
+    "TRUE_over_FIFO": 0.012781573621338123
+  },
+  "ownership": {
+    "TRUE_minus_SHUFFLE_gain": 0.016134289821341945,
+    "TRUE_minus_TOKEN_gain": 0.007463509470955228
+  },
+  "causal_audit": {
+    "ZERO_MEMORY": {
+      "target_bpc": 9.5018841193783,
+      "delta_target_bpc": 0.03134279416805086,
+      "delta_overall_bpc": 0.006894631147116988
+    },
+    "RESET_EACH_WORD": {
+      "target_bpc": 9.471704937708067,
+      "delta_target_bpc": 0.001163612497817823,
+      "delta_overall_bpc": 0.00025596565920747564
+    },
+    "POSTFIX_PERMUTE": {
+      "target_bpc": 9.4854229222328,
+      "delta_target_bpc": 0.014881597022551318,
+      "delta_overall_bpc": 0.0032735793050357263
+    },
+    "CONTENT_PERMUTE": {
+      "target_bpc": 9.489784179406382,
+      "delta_target_bpc": 0.019242854196132697,
+      "delta_overall_bpc": 0.00423294685179429
+    }
+  },
+  "strict_reload_target_bpc_error": 0.0,
+  "sampled_legal_mass_error_max": 0.0,
+  "checkpoint": {
+    "path": "D:\\글림파일들\\GLIM4_02_PCBR_NATURAL_WORDSTART_MODELS_2026-08-27.pt",
+    "sha256": "d737d09f24290f40f83c803f07929d7226dab04c4b815a4b55162739e4198c54",
+    "bytes": 1938797
+  },
+  "gates": {
+    "true_over_local_ge_0_10": false,
+    "true_over_fifo_ge_0_05": false,
+    "ownership_over_shuffle_ge_0_05": false,
+    "ownership_over_token_ge_0_05": false,
+    "zero_memory_causal_ge_0_02": false,
+    "reset_each_word_causal_ge_0_02": false,
+    "postfix_permute_causal_ge_0_02": false,
+    "content_permute_causal_ge_0_02": false,
+    "all_addresses_ge_0_05": false,
+    "maximum_address_le_0_70": false,
+    "application_mass_ge_0_15": true,
+    "strict_reload_le_1e_9": true,
+    "legal_mass_error_le_1e_6": true,
+    "all_finite": true,
+    "exact_audit": true
+  },
+  "elapsed_seconds": 1023.4284939999998,
+  "claim_boundary": "One sealed 1M-character natural word-start PCBR gate. No full-LM, scaling, RWKV/Transformer, novelty, or hardware-efficiency claim."
+}

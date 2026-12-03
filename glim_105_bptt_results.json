@@ -1,0 +1,34 @@
+{
+  "experiment_name": "GLIM105_BPTT",
+  "question": "본체 B에서 SEQ 128 vs 256. 몇 토큰을 들고 가느냐.",
+  "source": "colab print 2026-08-14",
+  "config": {
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "batch": 24,
+    "hidden": 512,
+    "layers": 6,
+    "lr": 0.0008,
+    "bf16": true,
+    "body": "B"
+  },
+  "tracks": {
+    "T128": {
+      "seq_len": 128,
+      "metrics": {"bpc": 3.5682, "ce_back": 2.4493}
+    },
+    "T256": {
+      "seq_len": 256,
+      "metrics": {"bpc": 3.4090, "ce_back": 2.3193}
+    }
+  },
+  "verdict": {
+    "bpc_gain_256_vs_128": 0.1592,
+    "back_gain_256_vs_128": 0.1300,
+    "pass": true,
+    "rule": "T256 vs T128 back CE ≥ 0.010"
+  },
+  "glim60_bpc": 2.9125728549,
+  "vs_glim60_T256_pct_behind": 17.04,
+  "note": "50M val, not 2G. Do not read as beating 2.91."
+}

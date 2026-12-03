@@ -1,0 +1,222 @@
+{
+  "schema": "GLIM4_01_EPISODIC_COMPONENT_CONSENSUS_V1",
+  "verdict": "KILL_EPISODIC_COMPONENT_CONSENSUS",
+  "configuration": {
+    "train_chars_for_component_prior": 10000000,
+    "region_slice": [
+      1400000,
+      1700000
+    ],
+    "score_slice": [
+      1500000,
+      1700000
+    ],
+    "warmup_characters": 100000,
+    "cache_records": 4096,
+    "candidate_cap_and_max_reads": 8,
+    "minimum_source_gap_characters": 64,
+    "prior_pseudo_observations": 1.0,
+    "scored_subset": "at least two distinct candidates and target full codeword absent"
+  },
+  "algorithm": {
+    "address": "exact previous-word GLIM bit-path plus causally matched current-word prefix",
+    "value": "independent cho/jung/jong candidate marginals composed into a legal Hangul frame",
+    "exact_copy_scored": false,
+    "embedding_hidden_vector_attention": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "prior_component_bpc": 9.610767678378581,
+      "consensus_component_bpc": 12.505542735408161,
+      "gain_over_prior_bpc": -2.8947750570295803,
+      "score_events": 11776,
+      "role_coverage": {
+        "cho": 0.38068953804347827,
+        "jung": 0.40446671195652173,
+        "jong": 0.600203804347826
+      },
+      "composed_unseen_coverage": 0.10258152173913043,
+      "mean_candidates": 5.176800271739131,
+      "maximum_candidates": 8,
+      "query_words": 33356,
+      "query_reads": 144344,
+      "query_candidates": 140336,
+      "positions_considered": 30744,
+      "insufficient_candidates": 11411,
+      "single_distinct_excluded": 2434,
+      "exact_target_excluded": 5123,
+      "minimum_source_gap_characters": 64,
+      "maximum_source_gap_characters": 17286,
+      "causal_violations": 0,
+      "query_event_sha256": "8a78166423d741c09a215f3a9fcd79847e66be751c4cee9929a12e139dda45c6",
+      "score_event_sha256": "bac23700179b595511a0fe7c2ec32c77d40e158f3e8d8e28565db8e3fa7d52c7",
+      "cache": {
+        "records": 4096,
+        "maximum_records": 4096,
+        "record_cap": 4096,
+        "keys": 2395,
+        "index_references": 4096
+      },
+      "component_classes": {
+        "hangul_codewords": 1804,
+        "special_codewords": 13,
+        "cho_classes": 19,
+        "jung_classes": 21,
+        "jong_classes": 28
+      },
+      "prior_normalization_error_max": 1.1102230246251565e-16,
+      "finite": true,
+      "elapsed_seconds": 1.1125560000073165
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "prior_component_bpc": 9.98803455261402,
+      "consensus_component_bpc": 13.365162261193568,
+      "gain_over_prior_bpc": -3.3771277085795486,
+      "score_events": 11776,
+      "role_coverage": {
+        "cho": 0.30417798913043476,
+        "jung": 0.3459578804347826,
+        "jong": 0.5659816576086957
+      },
+      "composed_unseen_coverage": 0.06581182065217392,
+      "mean_candidates": 5.176800271739131,
+      "maximum_candidates": 8,
+      "query_words": 33356,
+      "query_reads": 144344,
+      "query_candidates": 140336,
+      "positions_considered": 30744,
+      "insufficient_candidates": 11411,
+      "single_distinct_excluded": 2434,
+      "exact_target_excluded": 5123,
+      "minimum_source_gap_characters": 64,
+      "maximum_source_gap_characters": 17286,
+      "causal_violations": 0,
+      "query_event_sha256": "8a78166423d741c09a215f3a9fcd79847e66be751c4cee9929a12e139dda45c6",
+      "score_event_sha256": "bac23700179b595511a0fe7c2ec32c77d40e158f3e8d8e28565db8e3fa7d52c7",
+      "cache": {
+        "records": 4096,
+        "maximum_records": 4096,
+        "record_cap": 4096,
+        "keys": 2395,
+        "index_references": 4096
+      },
+      "component_classes": {
+        "hangul_codewords": 1804,
+        "special_codewords": 13,
+        "cho_classes": 19,
+        "jung_classes": 21,
+        "jong_classes": 28
+      },
+      "prior_normalization_error_max": 0.0,
+      "finite": true,
+      "elapsed_seconds": 1.1040904999827035
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "prior_component_bpc": 11.666873823941204,
+      "consensus_component_bpc": 15.857682060980721,
+      "gain_over_prior_bpc": -4.190808237039517,
+      "score_events": 11776,
+      "role_coverage": {
+        "cho": 0.22486413043478262,
+        "jung": 0.2628226902173913,
+        "jong": 0.36039402173913043
+      },
+      "composed_unseen_coverage": 0.028192934782608696,
+      "mean_candidates": 5.176800271739131,
+      "maximum_candidates": 8,
+      "query_words": 33356,
+      "query_reads": 144344,
+      "query_candidates": 140336,
+      "positions_considered": 30744,
+      "insufficient_candidates": 11411,
+      "single_distinct_excluded": 2434,
+      "exact_target_excluded": 5123,
+      "minimum_source_gap_characters": 64,
+      "maximum_source_gap_characters": 17286,
+      "causal_violations": 0,
+      "query_event_sha256": "8a78166423d741c09a215f3a9fcd79847e66be751c4cee9929a12e139dda45c6",
+      "score_event_sha256": "bac23700179b595511a0fe7c2ec32c77d40e158f3e8d8e28565db8e3fa7d52c7",
+      "cache": {
+        "records": 4096,
+        "maximum_records": 4096,
+        "record_cap": 4096,
+        "keys": 2395,
+        "index_references": 4096
+      },
+      "component_classes": {
+        "hangul_codewords": 1804,
+        "special_codewords": 13,
+        "cho_classes": 19,
+        "jung_classes": 21,
+        "jong_classes": 28
+      },
+      "prior_normalization_error_max": 2.220446049250313e-16,
+      "finite": true,
+      "elapsed_seconds": 1.050572000007378
+    }
+  },
+  "gain_margins": {
+    "SHUFFLE": 0.4823526515499683,
+    "TOKEN": 1.2960331800099372
+  },
+  "composed_coverage_margins": {
+    "SHUFFLE": 0.03676970108695651,
+    "TOKEN": 0.07438858695652173
+  },
+  "gates": {
+    "score_events_ge_10000": true,
+    "true_gain_ge_0_10": false,
+    "true_gain_minus_shuffle_ge_0_10": true,
+    "true_gain_minus_token_ge_0_10": true,
+    "true_composed_coverage_minus_shuffle_ge_0_05": false,
+    "true_composed_coverage_minus_token_ge_0_05": true,
+    "identical_query_events": true,
+    "identical_score_events": true,
+    "sources_at_least_64_characters_back": true,
+    "cache_and_candidate_caps_respected": true,
+    "causality_clean": true,
+    "prior_normalized": true,
+    "controls_moved": true,
+    "control_pair_multisets_equal": true,
+    "all_finite": true
+  },
+  "claim_boundary": "mechanism falsification audit only; no base integration, full BPC, scaling, model, or 4-02 claim",
+  "provenance": {
+    "code_sha256": "987a8bee2386e66a95ad1d564cb96138231c6f28fa96b1258a8cbf1ed855ee94",
+    "design_sha256": "8c4174ee2c3964c6ded4be3353dff13b3cce5f2fe027e5616341c2a5f73776b2",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "region_sha256": "fec5da2442ae25fd016257026fc899b6e11793687917dcc1a068be5c9d92e753",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "b4a9b640e51b9d2d86e3384c41fc7247e479223ae64f6afabdd69f463bc9e3b7",
+      "lengths_sha256": "b40a2d06c0b47b243da8f94cf4005212cd525be89f64f3074cc4b0a2ba33aa0f"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "3c4089ee24abb098391c2a3c777304a52d111ea7eeec577d24fcf9188a6a46cf",
+      "lengths_sha256": "6c8dc91bf8efa9dda1ea7289b86ff396ae94f54e63f24355a73115c95c54c890"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 4.353298100002576
+}

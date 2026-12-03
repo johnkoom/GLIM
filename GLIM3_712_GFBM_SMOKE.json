@@ -1,0 +1,119 @@
+{
+  "experiment": "GLIM3_712_GLIM_FRAME_BITSTREAM_MODEL_V1",
+  "verdict": "KILL_GFBM_1M_GATE_FAIL",
+  "configuration": {
+    "seed": 712101,
+    "frame_bits": 64,
+    "short_order": 20,
+    "long_order": 64,
+    "long_min_count": 2,
+    "hash_table_bits": 20,
+    "hash_probes": 8,
+    "train_chars": 20000,
+    "validation_chars": 5000,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "provenance": {
+    "code_sha256": "381f0fae34790efeb802280a08b48a5ea0bb7b103c4920606a3c7c5016562ed2",
+    "encoder_sha256": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b983a94d739212f1abfdb6a990e001b38a6c3a4899e39557a1fb11e8bd15456e",
+    "validation_sha256": "0f6e59be871a58f4474d389a3cef141c9b43caa8b093884478faa1014d18102e"
+  },
+  "frame_audit": {
+    "TRUE": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "SHUFFLE": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "59bf7c50d25a0c63f28362695e0d2b6692ed358fea747c1d2118b1b5b905b85b"
+    },
+    "TOKEN": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "997ba7913e16a3252254b0167fd141c153c51d4b3a36b5efd25c5fbe2387b9eb"
+    }
+  },
+  "scores": {
+    "TRUE": {
+      "bpc": 11.313281651134039,
+      "validation_bits": 320000,
+      "long_read_rate": 0.874615625,
+      "short_read_rate": 0.120803125,
+      "global_read_rate": 0.00458125,
+      "hash_inserted": 66510,
+      "hash_matched_updates": 1213426,
+      "hash_dropped_updates": 0,
+      "hash_insertion_drop_rate": 0.0,
+      "hash_load": 0.06342887878417969,
+      "train_zero_bits": 1091143,
+      "train_one_bits": 188857,
+      "finite": true,
+      "elapsed_seconds": 2.0769281999964733
+    },
+    "SHUFFLE": {
+      "bpc": 12.092951426689414,
+      "validation_bits": 320000,
+      "long_read_rate": 0.848975,
+      "short_read_rate": 0.144278125,
+      "global_read_rate": 0.006746875,
+      "hash_inserted": 77022,
+      "hash_matched_updates": 1202914,
+      "hash_dropped_updates": 0,
+      "hash_insertion_drop_rate": 0.0,
+      "hash_load": 0.07345390319824219,
+      "train_zero_bits": 1068847,
+      "train_one_bits": 211153,
+      "finite": true,
+      "elapsed_seconds": 0.06918009999208152
+    },
+    "TOKEN": {
+      "bpc": 12.035256168067622,
+      "validation_bits": 320000,
+      "long_read_rate": 0.8234375,
+      "short_read_rate": 0.17300625,
+      "global_read_rate": 0.00355625,
+      "hash_inserted": 100306,
+      "hash_matched_updates": 1179630,
+      "hash_dropped_updates": 0,
+      "hash_insertion_drop_rate": 0.0,
+      "hash_load": 0.09565925598144531,
+      "train_zero_bits": 1014648,
+      "train_one_bits": 265352,
+      "finite": true,
+      "elapsed_seconds": 0.07202600000891834
+    },
+    "TOKEN_BIGRAM": {
+      "bpc": 6.806758215364116,
+      "finite": true
+    }
+  },
+  "control_minus_true_bpc": {
+    "SHUFFLE": 0.7796697755553748,
+    "TOKEN": 0.7219745169335834
+  },
+  "true_minus_token_bigram_bpc": 4.506523435769923,
+  "gates": {
+    "all_finite": true,
+    "shuffle_minus_true_ge_0_15": true,
+    "token_minus_true_ge_0_15": true,
+    "true_minus_bigram_le_0_15": false,
+    "true_bpc_le_5_25": false,
+    "hash_drop_lt_0_01": true,
+    "unique_roundtrip": true,
+    "control_multisets": true,
+    "controls_moved": true
+  },
+  "elapsed_seconds": 3.293277999997372,
+  "claim_boundary": "Raw GLIM frame bitstream 1M CPU gate; not CTW novelty, 10M/3-seed, packed speed or Transformer victory."
+}

@@ -1,0 +1,164 @@
+{
+  "verdict": "GLIM3_477P_NO_SCORE_OR_QUALITY_FAIL_CLOSE_BINARY_Q3_CONSENSUS",
+  "code_version": "GLIM3_477P_BINARY_Q3_CONSENSUS_ATTENTION_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9999932646751404,
+      "relation_sign_flip_fraction": 0.0425618477165699,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.166036784648895
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.008243411779404
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.6964040994644165
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.523575648665428
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9999932646751404,
+      "relation_sign_flip_fraction": 0.02880859375,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.152165129780769
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 4.992402866482735
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.688331112265587
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.518815502524376
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9439472556114197,
+      "relation_sign_flip_fraction": 0.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.15253221988678
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.00037744641304
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.69167597591877
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.538083046674728
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "qk_dot_xnor_mismatches": 0,
+    "tested_scores": 32768,
+    "q3_value_mismatches": 0,
+    "fine_causal_nonzero": 0,
+    "fine_row_sum_max_error": 2.384185791015625e-07
+  },
+  "activation": {
+    "selected_one_fraction": 0.1418650890700519,
+    "nonzero_gate_channel_fraction": 0.984375,
+    "mid_q3_state_change_fraction": 0.02803325653076172,
+    "main_control_final_q3_difference_fraction": 0.8278646469116211,
+    "main_anchor_final_q3_difference_fraction": 0.8290882110595703,
+    "main_control_argmax_difference_fraction": 0.35589599609375,
+    "main_anchor_argmax_difference_fraction": 0.2572021484375
+  },
+  "direct_gate_pass": false,
+  "direct_gate_failures": [
+    "agreement_nonconstant",
+    "middle_changes"
+  ],
+  "quality": null,
+  "elapsed_seconds": 26.332971999887377,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "6c4089452667ace1f3d19e175310bb6e2a553c15d131a1d5182f938cb5d4d8a3",
+    "card": "aaf93d4bdc0e1461182cb27efa69c58f2ab44434d9d169687c5a8686ae13184c"
+  },
+  "claim_boundary": "same-origin dim64 two-layer GLIM58/Q3 primary screen; no official 58/66/38 or quality-improvement claim before independent split"
+}

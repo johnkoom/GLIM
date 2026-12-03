@@ -1,0 +1,97 @@
+{
+  "experiment_name": "GLIM133_HOLA_MLSTM",
+  "code_version": "133_BITS58_XL12_HOLA_SURPRISE_W64_C32_V1",
+  "question": "Can surprise-selected bounded exact KV repair mLSTM compression by >=0.050 BPC?",
+  "smoke": false,
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "chunk": 32,
+    "cache_w": 64,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "batch": 24,
+    "lr": 0.0008,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "seed": 1061,
+    "score": "raw_igate + log||k|| + log||v-pred_prior(k)||",
+    "causality": "previous-block frozen top64 plus current-block causal-left",
+    "paper": "https://arxiv.org/abs/2607.02303"
+  },
+  "baseline": {
+    "name": "129_XL50M_104cache",
+    "bpc": 2.965800043491965,
+    "params": 102174855,
+    "tf50_bpc": 3.15812
+  },
+  "track": {
+    "track": "HOLA50M",
+    "params": 102179559,
+    "extra_params_vs_xl": 4704,
+    "body": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false,
+      "kind": "hola_mlstm",
+      "cache_w": 64,
+      "chunk": 32,
+      "score": "raw_igate + log||k|| + log||v-pred_prior(k)||",
+      "cache_read": "RMSNorm-gamma sharp exact KV",
+      "glim_bits58": true,
+      "full_transformer": false,
+      "parent": "sealed 12-layer MixerXLSTM"
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.52245348232889
+    },
+    "metrics": {
+      "ce": 2.0490260273218155,
+      "bpc": 2.956119688269597,
+      "ppl": 7.7603390660704745,
+      "ce_front": 2.1340199190027573,
+      "ce_mid": 2.025981875026927,
+      "ce_back": 1.987796617108722
+    },
+    "tail": {
+      "rare_ce": 14.605185917445592,
+      "rare_bpc": 21.07082929436008,
+      "rare_entropy": 4.264121129399254,
+      "rare_tokens": 42,
+      "head_ce": 2.045001331100225,
+      "head_tokens": 131030
+    },
+    "cache_diagnostics": {
+      "gate_mean": 0.01398488599807024,
+      "gate_min": 0.00833885371685028,
+      "gate_max": 0.033692777156829834,
+      "gate_active_gt_0p05": 0.0
+    },
+    "steps": 8138,
+    "seconds": 6874.519562721252,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "logit_clamp": false
+  },
+  "seconds": 6875.843376159668,
+  "verdict": {
+    "excellent": false,
+    "bpc": 2.956119688269597,
+    "gain_vs_xl50": 0.009680355222367876,
+    "gate": 0.05,
+    "rule": "BPC <= 2.9158000435",
+    "next_if_pass": "Stop hunt and report. 100/200 and 2G remain human-gated.",
+    "next_if_fail": "Autopsy surprise score/cache gate; no recency-window remake."
+  },
+  "claim_boundary": "50M T256 HOLA-mLSTM scout; not slope, not 2G, not 1.5."
+}

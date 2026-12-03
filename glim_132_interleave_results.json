@@ -1,0 +1,106 @@
+{
+  "experiment_name": "GLIM132_INTERLEAVE",
+  "code_version": "132_BITS58_MLSTM6_ATTN6_T256_V1",
+  "question": "104캐시 50M에서 교차층이 129 XL 2.9658을 0.050 이상 이기는가.",
+  "smoke": false,
+  "config": {
+    "seq_len": 256,
+    "mlstm": 6,
+    "attn": 6,
+    "window": 256,
+    "batch": 24,
+    "hidden": 768,
+    "blocks_total": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "logit_clamp": false,
+    "not": [
+      "v45 full transformer",
+      "109 HAWK retry",
+      "126 logtau",
+      "127 phi-K",
+      "118 residual",
+      "119 cache",
+      "2G",
+      "1.5",
+      "BREM sidecar",
+      "window-relation remake"
+    ]
+  },
+  "baseline": {
+    "name": "129_XL50M_104cache",
+    "bpc": 2.965800043491965,
+    "params": 102174855,
+    "tf50_bpc": 3.15812,
+    "note": "129 V2 same exam. not 128 3.0289, not TF44 -0.196"
+  },
+  "track": {
+    "track": "INT50M",
+    "params": 94502439,
+    "body": {
+      "kind": "interleave",
+      "mlstm": 6,
+      "attn": 6,
+      "blocks_total": 12,
+      "window": 256,
+      "ff_factor": 4,
+      "glim_bits58": true,
+      "full_transformer": false,
+      "sidecar": false,
+      "zero_init_proj": false,
+      "parent": "6 mLSTM x 6 causal attn"
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.52245348232889
+    },
+    "metrics": {
+      "ce": 2.0723944641649723,
+      "bpc": 2.9898332162165464,
+      "ppl": 7.943821559285296,
+      "ce_front": 2.1568543658537025,
+      "ce_mid": 2.0504053228041705,
+      "ce_back": 2.0106500636699587
+    },
+    "tail": {
+      "rare_ce": 14.629835514795213,
+      "rare_bpc": 21.10639114621629,
+      "rare_entropy": 4.255669928732372,
+      "rare_tokens": 42,
+      "head_ce": 2.068369343345751,
+      "head_tokens": 131030
+    },
+    "steps": 8138,
+    "seconds": 3146.3414607048035,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "logit_clamp": false,
+    "window": 256,
+    "attn_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "seconds": 3147.6280839443207,
+  "verdict": {
+    "pass": false,
+    "bpc": 2.9898332162165464,
+    "gain_vs_xl50": -0.024033172724581497,
+    "gate": 0.05,
+    "rule": "BPC <= 2.9658 - 0.050",
+    "next_if_pass": "멈추고 보고. 100/200 사람. 2G 사람. 1.5 아님.",
+    "next_if_fail": "교차층 접음. 창관계/BREM/v45 재탕 금지."
+  },
+  "claim_boundary": "50M T256 interleave scout. Not slope yet, not 2G, not 1.5."
+}

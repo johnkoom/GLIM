@@ -1,0 +1,139 @@
+{
+  "code_version": "GLIM3_119_FINALIZE_WRITE_AUDIT_V1",
+  "verdict": "119_RECURRENCE_CERTIFIED_WRITE_FAIL__STOP_BEFORE_READ",
+  "write_layer_pass": false,
+  "provenance": {
+    "preflight": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_119_recurrence_certified_preflight.json",
+    "preflight_sha256": "4975c3ba9847e07e9ced51e84e00320e6adb7b628d6d0ba019fbe098b9e2e746",
+    "manual": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_119_blind_manual_codes.tsv",
+    "manual_sha256": "ea65165d4567188b07708c0de7248105391e83214db72f93299bce2614cdafed",
+    "manual_expected_sha256": "ea65165d4567188b07708c0de7248105391e83214db72f93299bce2614cdafed",
+    "finalizer": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_119_FINALIZE_WRITE_AUDIT.py",
+    "finalizer_sha256": "79f9141ec15ad5677b02f7d0d9a79017cececcce06189815cf7e56b170b98111",
+    "unblinded": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_119_write_audit_unblinded.tsv"
+  },
+  "arms": {
+    "certified": {
+      "rows": 128,
+      "auditable_rows": 128,
+      "auditable_ratio": 1.0,
+      "exact_rows": 72,
+      "exact_precision": 0.5625,
+      "exact_precision_wilson_95": [
+        0.47598101173634194,
+        0.6453768687294696
+      ],
+      "role_correct": {
+        "subject": 88,
+        "object": 117,
+        "predicate": 109
+      },
+      "role_precision": {
+        "subject": 0.6875,
+        "object": 0.9140625,
+        "predicate": 0.8515625
+      },
+      "address_inverse_rows": 128,
+      "address_inverse_precision": 1.0
+    },
+    "uncertified_matched": {
+      "rows": 128,
+      "auditable_rows": 128,
+      "auditable_ratio": 1.0,
+      "exact_rows": 71,
+      "exact_precision": 0.5546875,
+      "exact_precision_wilson_95": [
+        0.4682433949005831,
+        0.637944750507002
+      ],
+      "role_correct": {
+        "subject": 89,
+        "object": 107,
+        "predicate": 106
+      },
+      "role_precision": {
+        "subject": 0.6953125,
+        "object": 0.8359375,
+        "predicate": 0.828125
+      },
+      "address_inverse_rows": 128,
+      "address_inverse_precision": 1.0
+    }
+  },
+  "contrasts": {
+    "certified_minus_uncertified_exact_precision": 0.0078125,
+    "fisher_exact_one_sided_greater_p": 0.5,
+    "deranged_exact_rows": 0,
+    "deranged_exact_precision": 0.0,
+    "deranged_rows_mechanically_impossible": 128,
+    "certified_minus_deranged_exact_precision": 0.5625
+  },
+  "registered_gates": {
+    "arms_128_each_and_unique_256": true,
+    "auditable_ratio_each_at_least_0_95": true,
+    "certified_precision_at_least_0_90": false,
+    "certified_wilson_low_above_0_85": false,
+    "certified_role_precisions_each_at_least_0_90": false,
+    "certified_minus_uncertified_at_least_0_15": false,
+    "fisher_one_sided_p_below_0_05": false,
+    "certified_minus_deranged_at_least_0_50": true,
+    "heldout_certified_at_least_512": true,
+    "training_and_support_exact": true,
+    "read_capacity_roles_and_components": true,
+    "address_and_forward_backward_exact": true,
+    "raw4_101_105b_closed": true
+  },
+  "post_unblind_diagnosis": {
+    "certified_topic_subject": {
+      "rows": 68,
+      "auditable_rows": 68,
+      "auditable_ratio": 1.0,
+      "exact_rows": 53,
+      "exact_precision": 0.7794117647058824,
+      "exact_precision_wilson_95": [
+        0.6674326122885067,
+        0.861509876126748
+      ],
+      "role_correct": {
+        "subject": 58,
+        "object": 64,
+        "predicate": 64
+      },
+      "role_precision": {
+        "subject": 0.8529411764705882,
+        "object": 0.9411764705882353,
+        "predicate": 0.9411764705882353
+      },
+      "address_inverse_rows": 68,
+      "address_inverse_precision": 1.0
+    },
+    "certified_nominative_subject": {
+      "rows": 60,
+      "auditable_rows": 60,
+      "auditable_ratio": 1.0,
+      "exact_rows": 19,
+      "exact_precision": 0.31666666666666665,
+      "exact_precision_wilson_95": [
+        0.21305867552366523,
+        0.44233767026176773
+      ],
+      "role_correct": {
+        "subject": 30,
+        "object": 53,
+        "predicate": 45
+      },
+      "role_precision": {
+        "subject": 0.5,
+        "object": 0.8833333333333333,
+        "predicate": 0.75
+      },
+      "address_inverse_rows": 60,
+      "address_inverse_precision": 1.0
+    },
+    "registered_support_counts_failed_to_separate_arms": true,
+    "primary_measured_break": "subject_and_clause_governance"
+  },
+  "failure_attribution": "Absolute recurrence support did not certify natural event identity. The measured break is subject extraction and clause governance; frozen 114D read and frozen 101 cash-in stayed closed and are not implicated.",
+  "same_principle_fail_count": 1,
+  "next_action": "Allow at most one independently audited recurrence-family revision. A second failure terminates recurrence certification."
+}

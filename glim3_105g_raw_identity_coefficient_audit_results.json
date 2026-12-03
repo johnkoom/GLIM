@@ -1,0 +1,679 @@
+{
+  "code_version": "GLIM3_105G_RAW_IDENTITY_COEFFICIENT_AUDIT_LOCAL",
+  "experiment_card": {
+    "question": "Does frozen attenuation of GLIM3 101 raw identity expose semantic direction?",
+    "claim_boundary": "Diagnostic only; cannot reject a matched raw-free normalized retrain."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "code": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105G_RAW_IDENTITY_COEFFICIENT_AUDIT_LOCAL.py",
+    "code_sha256": "036c79d19a52ee4ed0322eca208e84e4cc634e063e8388b08d49e56204328d92",
+    "card": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_105G_실험카드.md",
+    "card_sha256": "79c8161b6b39b3fe0455573828928fdd3993495318bafd6f000227d3d5ec2c07"
+  },
+  "configuration": {
+    "alphas": [
+      0.5,
+      0.25,
+      0.0
+    ],
+    "validation_windows": 256,
+    "semantic_pairs": 128,
+    "dependency_windows": 64,
+    "generation_prompts": 4,
+    "generation_tokens": 60,
+    "train_relation_pairs_per_family": 4,
+    "dev_relation_pairs_per_family": 6,
+    "training": 0,
+    "backward": 0,
+    "optimizer": 0,
+    "new_parameters": 0
+  },
+  "anchor": {
+    "official_validation": {
+      "context_mode": "full",
+      "windows": 50000,
+      "tokens": 12800000,
+      "glim_ce": 2.4839412800598146,
+      "glim_bpc": 3.5835697666016784,
+      "glim_ppl": 11.988421153095148,
+      "glim_accuracy": 0.4678996875,
+      "probe_ce": 2.429702714385986,
+      "probe_bpc": 3.505320056879116,
+      "probe_ppl": 11.355505749659878,
+      "probe_accuracy": 0.475648671875,
+      "glim_probe_agreement": 0.85193703125,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "state_positive_rate": 0.4745890118408203,
+      "state_flip_rate": 0.969550868872549,
+      "state_sign_flip_rate": 0.4494409050245098,
+      "state_identity_change_rate": 0.9684728607177734,
+      "slot_bit_accuracy": {
+        "cho_length": 0.859575609375,
+        "cho_payload": 0.90497802734375,
+        "jung_length": 0.84517037109375,
+        "jung_payload": 0.8794903828125,
+        "jong_length": 0.9086641875,
+        "jong_payload": 0.9231201736111111
+      },
+      "layer_write_rates": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "layer_memory_positive_rates": [
+        0.8300380082702636,
+        0.3762991160583496,
+        0.5698148626708984,
+        0.6192496360778809,
+        0.5196816896057129,
+        0.5261802046203613
+      ],
+      "layer_read_rates": [
+        0.32672249292373656,
+        0.5903649035644531,
+        0.44817680961608886,
+        0.5056387412643433,
+        0.4294356313228607,
+        0.3978479648399353
+      ],
+      "layer_bit_flip_rates": [
+        0.24753931732177734,
+        0.13619949035644532,
+        0.1377016731262207,
+        0.13191713745117187,
+        0.13835120315551758,
+        0.21919902877807618
+      ],
+      "layer_evidence_consensus": [
+        2.2935713790893555,
+        1.091829441871643,
+        2.214873960876465,
+        1.7342529681777954,
+        2.293833117828369,
+        2.350757658157349
+      ],
+      "layer_evidence_density": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "output_valid_rate": 1.0
+    },
+    "official_semantic": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747043609619,
+      "true_preferred_rate": 0.578125
+    }
+  },
+  "split": {
+    "validation_hash": "55358fb14c7b12f3a19b0e9da5820fb10972cc49550cc0226898ea23a912f99d",
+    "prefix_hash": "13bfec29731766ab08986c60763cea1e21f63d1f64b889c13c49205b966f3fb9",
+    "order_hash": "85e5572c87348070386cce5868f38a2139efecc046d99698dd05e3b450d579f7",
+    "split": "dev",
+    "pool_hash": "8ba88caa33fb502622f80d9d05b4bcf21ffeb74fe04653d145670d0fcc2bd6e9"
+  },
+  "alpha_half_reproduction": {
+    "windows": 4,
+    "logit_max_error": 0.0,
+    "argmax_mismatch": 0,
+    "exact": true
+  },
+  "rows": [
+    {
+      "alpha": 0.5,
+      "validation": {
+        "base_bpc": 3.5922790207643724,
+        "candidate_bpc": 3.5922790207643724,
+        "bpc_delta": 0.0,
+        "bpc_delta_bootstrap": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 256,
+          "bootstrap_samples": 1000
+        },
+        "base_accuracy": 0.4684600830078125,
+        "candidate_accuracy": 0.4684600830078125,
+        "accuracy_delta": 0.0,
+        "top1_flip_rate": 0.0,
+        "helpful_top1_flips": 0,
+        "harmful_top1_flips": 0,
+        "neutral_top1_flips": 0,
+        "net_helpful_flips": 0
+      },
+      "semantic": {
+        "pairs": 128,
+        "base_margin_bpc": -0.02437697723507881,
+        "candidate_margin_bpc": -0.02437697723507881,
+        "margin_delta": 0.0,
+        "base_true_preferred_rate": 0.453125,
+        "candidate_true_preferred_rate": 0.453125,
+        "delta_bootstrap": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 128,
+          "bootstrap_samples": 1000
+        }
+      },
+      "dependency": {
+        "base_prefix": 0.18674185799455315,
+        "candidate_prefix": 0.18674185799455315,
+        "prefix_delta": 0.0,
+        "base_order": 0.08543478957321227,
+        "candidate_order": 0.08543478957321227,
+        "order_delta": 0.0
+      },
+      "generation": {
+        "evaluated": true,
+        "prompts": 4,
+        "base_repeat4": 0.1491228070175439,
+        "candidate_repeat4": 0.1491228070175439,
+        "repeat4_delta": 0.0,
+        "repeat4_delta_bootstrap": {
+          "mean": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "n": 4,
+          "bootstrap_samples": 1000
+        },
+        "base_cycle": 0.179120605567974,
+        "candidate_cycle": 0.179120605567974,
+        "cycle_delta": 0.0,
+        "base_unique": 0.4708333333333334,
+        "candidate_unique": 0.4708333333333334,
+        "unique_delta": 0.0,
+        "continuation_hash": "4c8f128a28e0cbce87f54b7e5024065a7321026c980bc4b700fcd55e49db93e1"
+      },
+      "relation_geometry": {
+        "cosine": {
+          "lexical": {
+            "threshold_from_train": 0.5653356909751892,
+            "train_ba": 0.609375,
+            "dev_ba": 0.5703125,
+            "train_auc": 0.6148478190104166,
+            "dev_auc": 0.6306694878472222,
+            "dev_positive_score_mean": 0.5812483429908752,
+            "dev_negative_score_mean": 0.5707876086235046,
+            "dev_ba_delta": 0.0,
+            "dev_auc_delta": 0.0
+          },
+          "paraphrase": {
+            "threshold_from_train": 0.5338923037052155,
+            "train_ba": 0.5416666666666667,
+            "dev_ba": 0.48697916666666663,
+            "train_auc": 0.5278727213541666,
+            "dev_auc": 0.513644748263889,
+            "dev_positive_score_mean": 0.5617004036903381,
+            "dev_negative_score_mean": 0.5582901835441589,
+            "dev_ba_delta": 0.0,
+            "dev_auc_delta": 0.0
+          }
+        },
+        "sign_xnor": {
+          "lexical": {
+            "threshold_from_train": 328.5,
+            "train_ba": 0.578125,
+            "dev_ba": 0.5546875,
+            "train_auc": 0.5952046712239584,
+            "dev_auc": 0.5787489149305555,
+            "dev_positive_score_mean": 333.2291666666667,
+            "dev_negative_score_mean": 330.3020833333333,
+            "dev_ba_delta": 0.0,
+            "dev_auc_delta": 0.0
+          },
+          "paraphrase": {
+            "threshold_from_train": 329.5,
+            "train_ba": 0.5260416666666666,
+            "dev_ba": 0.4921875,
+            "train_auc": 0.5179850260416666,
+            "dev_auc": 0.5108913845486112,
+            "dev_positive_score_mean": 324.0520833333333,
+            "dev_negative_score_mean": 323.75,
+            "dev_ba_delta": 0.0,
+            "dev_auc_delta": 0.0
+          }
+        },
+        "negative_l1": {
+          "lexical": {
+            "threshold_from_train": -503.8125,
+            "train_ba": 0.6002604166666666,
+            "dev_ba": 0.5598958333333334,
+            "train_auc": 0.5972663031684028,
+            "dev_auc": 0.605862087673611,
+            "dev_positive_score_mean": -488.4537658691406,
+            "dev_negative_score_mean": -495.373046875,
+            "dev_ba_delta": 0.0,
+            "dev_auc_delta": 0.0
+          },
+          "paraphrase": {
+            "threshold_from_train": -519.375,
+            "train_ba": 0.5364583333333334,
+            "dev_ba": 0.5026041666666666,
+            "train_auc": 0.5237358940972222,
+            "dev_auc": 0.4972059461805555,
+            "dev_positive_score_mean": -493.443359375,
+            "dev_negative_score_mean": -493.0436096191406,
+            "dev_ba_delta": 0.0,
+            "dev_auc_delta": 0.0
+          }
+        }
+      },
+      "compiler": {
+        "alpha": 0.5,
+        "active_rows": 2560,
+        "changed_vs_checkpoint_rate": 0.0,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "q3_saturation_rate": 0.000658416748046875,
+        "positive_rate": 0.33921356201171876,
+        "zero_rate": 0.08932952880859375,
+        "mean_lift_l2": 21.612506866455078,
+        "mean_raw_residual_l2": 11.313708305358887,
+        "raw_to_lift_l2_ratio": 0.523479685872025,
+        "word_table_sha256": "890f6a51b164400527503884f69541b5c59b05fab97b5cb5a83014552aaa33ea",
+        "checkpoint_word_table_sha256": "890f6a51b164400527503884f69541b5c59b05fab97b5cb5a83014552aaa33ea",
+        "exact_output_frame_addresses": true
+      },
+      "public_generation": {
+        "repeat4": 0.1491228070175439,
+        "cycle": 0.179120605567974,
+        "unique": 0.4708333333333334,
+        "continuations": [
+          " 한 마리가 되었다. 그러나 그 사람들은 그 사람들이 모두 그 사이에 대한 불안감이 있었다. 그는 그 사람들",
+          " 그 사람들이 어디 있는지 알 수 없는 일이 아니라 하지만 그 사람들은 그 사람에게 그 사람을 만나게 된다.",
+          " 것이 아니라 그 사람들에게 이렇게 말하는 것이 아니라 그 사람의 이름을 알게 된다. 그러나 그 사람은 그 ",
+          " 아니라 이를 통해 자신의 생각을 갖고 있는 것이다. 그러나 그 사람들은 자신의 생각에 대한 관심을 갖고 있"
+        ]
+      },
+      "directional_gate": {
+        "semantic_delta_ge_0005": false,
+        "relation_paraphrase_ba_or_auc_delta_ge_003": false,
+        "bpc_delta_le_005": true,
+        "repeat4_delta_le_002": true,
+        "prefix_delta_ge_minus001": true,
+        "order_delta_ge_minus001": true,
+        "collision_free": true,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true,
+        "passed": false
+      }
+    },
+    {
+      "alpha": 0.25,
+      "validation": {
+        "base_bpc": 3.5922790207643724,
+        "candidate_bpc": 3.6926112055292974,
+        "bpc_delta": 0.100332184764925,
+        "bpc_delta_bootstrap": {
+          "mean": 0.10033209901303053,
+          "ci95_low": 0.09586981562897563,
+          "ci95_high": 0.10450902085285634,
+          "n": 256,
+          "bootstrap_samples": 1000
+        },
+        "base_accuracy": 0.4684600830078125,
+        "candidate_accuracy": 0.456512451171875,
+        "accuracy_delta": -0.0119476318359375,
+        "top1_flip_rate": 0.1629180908203125,
+        "helpful_top1_flips": 1355,
+        "harmful_top1_flips": 2138,
+        "neutral_top1_flips": 7184,
+        "net_helpful_flips": -783
+      },
+      "semantic": {
+        "pairs": 128,
+        "base_margin_bpc": -0.02437697723507881,
+        "candidate_margin_bpc": -0.04968150705099106,
+        "margin_delta": -0.025304503738880157,
+        "base_true_preferred_rate": 0.453125,
+        "candidate_true_preferred_rate": 0.4609375,
+        "delta_bootstrap": {
+          "mean": -0.025304503738880157,
+          "ci95_low": -0.05741958892904222,
+          "ci95_high": 0.005838171951472746,
+          "n": 128,
+          "bootstrap_samples": 1000
+        }
+      },
+      "dependency": {
+        "base_prefix": 0.18674185799455315,
+        "candidate_prefix": 0.14409703988661113,
+        "prefix_delta": -0.04264481810794202,
+        "base_order": 0.08543478957321227,
+        "candidate_order": 0.08269682577147636,
+        "order_delta": -0.00273796380173591
+      },
+      "generation": {
+        "evaluated": true,
+        "prompts": 4,
+        "base_repeat4": 0.1491228070175439,
+        "candidate_repeat4": 0.12719298245614036,
+        "repeat4_delta": -0.02192982456140355,
+        "repeat4_delta_bootstrap": {
+          "mean": -0.02192982456140355,
+          "ci95_low": -0.07017543859649128,
+          "ci95_high": 0.02631578947368418,
+          "n": 4,
+          "bootstrap_samples": 1000
+        },
+        "base_cycle": 0.179120605567974,
+        "candidate_cycle": 0.1660839160839161,
+        "cycle_delta": -0.013036689484057899,
+        "base_unique": 0.4708333333333334,
+        "candidate_unique": 0.44166666666666665,
+        "unique_delta": -0.029166666666666674,
+        "continuation_hash": "f5c64870226401bf2cb1a8b10f3f311e8c29b70b67c4426fb1abf7bd15a60971"
+      },
+      "relation_geometry": {
+        "cosine": {
+          "lexical": {
+            "threshold_from_train": 0.6405617892742157,
+            "train_ba": 0.6158854166666667,
+            "dev_ba": 0.578125,
+            "train_auc": 0.6149631076388888,
+            "dev_auc": 0.568088107638889,
+            "dev_positive_score_mean": 0.664714515209198,
+            "dev_negative_score_mean": 0.6554540991783142,
+            "dev_ba_delta": 0.0078125,
+            "dev_auc_delta": -0.06258138020833326
+          },
+          "paraphrase": {
+            "threshold_from_train": 0.6273478269577026,
+            "train_ba": 0.5390625,
+            "dev_ba": 0.46875,
+            "train_auc": 0.5219794379340278,
+            "dev_auc": 0.4732801649305556,
+            "dev_positive_score_mean": 0.6412854790687561,
+            "dev_negative_score_mean": 0.6427868008613586,
+            "dev_ba_delta": -0.01822916666666663,
+            "dev_auc_delta": -0.04036458333333337
+          }
+        },
+        "sign_xnor": {
+          "lexical": {
+            "threshold_from_train": 355.5,
+            "train_ba": 0.5859375,
+            "dev_ba": 0.5494791666666666,
+            "train_auc": 0.600433349609375,
+            "dev_auc": 0.5746663411458334,
+            "dev_positive_score_mean": 361.2916666666667,
+            "dev_negative_score_mean": 359.3958333333333,
+            "dev_ba_delta": -0.00520833333333337,
+            "dev_auc_delta": -0.004082573784722099
+          },
+          "paraphrase": {
+            "threshold_from_train": 353.5,
+            "train_ba": 0.5299479166666666,
+            "dev_ba": 0.4322916666666667,
+            "train_auc": 0.5134175618489583,
+            "dev_auc": 0.4308810763888889,
+            "dev_positive_score_mean": 353.8333333333333,
+            "dev_negative_score_mean": 355.8333333333333,
+            "dev_ba_delta": -0.059895833333333315,
+            "dev_auc_delta": -0.08001030815972227
+          }
+        },
+        "negative_l1": {
+          "lexical": {
+            "threshold_from_train": -440.1875,
+            "train_ba": 0.58984375,
+            "dev_ba": 0.5572916666666666,
+            "train_auc": 0.6008572048611112,
+            "dev_auc": 0.5640733506944443,
+            "dev_positive_score_mean": -422.5846252441406,
+            "dev_negative_score_mean": -428.3372497558594,
+            "dev_ba_delta": -0.0026041666666667407,
+            "dev_auc_delta": -0.04178873697916674
+          },
+          "paraphrase": {
+            "threshold_from_train": -442.4375,
+            "train_ba": 0.53125,
+            "dev_ba": 0.453125,
+            "train_auc": 0.516109890407986,
+            "dev_auc": 0.484375,
+            "dev_positive_score_mean": -434.4296875,
+            "dev_negative_score_mean": -432.234375,
+            "dev_ba_delta": -0.04947916666666663,
+            "dev_auc_delta": -0.012830946180555525
+          }
+        }
+      },
+      "compiler": {
+        "alpha": 0.25,
+        "active_rows": 2560,
+        "changed_vs_checkpoint_rate": 1.0,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "q3_saturation_rate": 0.0002685546875,
+        "positive_rate": 0.3747550964355469,
+        "zero_rate": 0.10314788818359374,
+        "mean_lift_l2": 21.612506866455078,
+        "mean_raw_residual_l2": 5.656854152679443,
+        "raw_to_lift_l2_ratio": 0.2617398429360125,
+        "word_table_sha256": "b948cb87bc3fb2cc5d81c1af026a115b4d72522e7cb5acd630118c4b84567c1e",
+        "checkpoint_word_table_sha256": "890f6a51b164400527503884f69541b5c59b05fab97b5cb5a83014552aaa33ea",
+        "exact_output_frame_addresses": true
+      },
+      "public_generation": {
+        "repeat4": 0.12719298245614036,
+        "cycle": 0.1660839160839161,
+        "unique": 0.44166666666666665,
+        "continuations": [
+          " 한 마리가 한 번 더 보이지 않는 것이 아니라 그 사람의 이야기를 들었다. 그러나 그 사람은 그 사람의 사",
+          " 그 사람 같은 사람들이 있을 거야. 그 사람 모두 그 사람을 만나 보내는 거야. 그래도 그 사람은 어떻게 ",
+          " 사람들이 있었다. 그러나 그 사람은 그 사람의 사랑에 대한 이야기를 들었다. 그러나 그는 그 사람들에게 그",
+          " 되는 것이다. 그러나 이 책에서 이 책을 읽는 것은 그 사람의 이유는 무엇이 아니라 하나의 사회에서 이를 "
+        ]
+      },
+      "directional_gate": {
+        "semantic_delta_ge_0005": false,
+        "relation_paraphrase_ba_or_auc_delta_ge_003": false,
+        "bpc_delta_le_005": false,
+        "repeat4_delta_le_002": true,
+        "prefix_delta_ge_minus001": false,
+        "order_delta_ge_minus001": true,
+        "collision_free": true,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true,
+        "passed": false
+      }
+    },
+    {
+      "alpha": 0.0,
+      "validation": {
+        "base_bpc": 3.5922790207643724,
+        "candidate_bpc": 4.294722810165292,
+        "bpc_delta": 0.7024437894009199,
+        "bpc_delta_bootstrap": {
+          "mean": 0.7024438958615065,
+          "ci95_low": 0.6880180705571547,
+          "ci95_high": 0.7172498027561233,
+          "n": 256,
+          "bootstrap_samples": 1000
+        },
+        "base_accuracy": 0.4684600830078125,
+        "candidate_accuracy": 0.3907623291015625,
+        "accuracy_delta": -0.07769775390625,
+        "top1_flip_rate": 0.385589599609375,
+        "helpful_top1_flips": 2134,
+        "harmful_top1_flips": 7226,
+        "neutral_top1_flips": 15910,
+        "net_helpful_flips": -5092
+      },
+      "semantic": {
+        "pairs": 128,
+        "base_margin_bpc": -0.02437697723507881,
+        "candidate_margin_bpc": -0.06052428483963013,
+        "margin_delta": -0.036147311329841614,
+        "base_true_preferred_rate": 0.453125,
+        "candidate_true_preferred_rate": 0.484375,
+        "delta_bootstrap": {
+          "mean": -0.03614731319248676,
+          "ci95_low": -0.1360625131521374,
+          "ci95_high": 0.060501043032854786,
+          "n": 128,
+          "bootstrap_samples": 1000
+        }
+      },
+      "dependency": {
+        "base_prefix": 0.18674185799455315,
+        "candidate_prefix": 0.08515892940122832,
+        "prefix_delta": -0.10158292859332482,
+        "base_order": 0.08543478957321227,
+        "candidate_order": 0.057114062490331845,
+        "order_delta": -0.02832072708288042
+      },
+      "generation": {
+        "evaluated": true,
+        "prompts": 4,
+        "base_repeat4": 0.1491228070175439,
+        "candidate_repeat4": 0.3026315789473685,
+        "repeat4_delta": 0.15350877192982454,
+        "repeat4_delta_bootstrap": {
+          "mean": 0.15350877192982454,
+          "ci95_low": -0.00877192982456143,
+          "ci95_high": 0.3157894736842105,
+          "n": 4,
+          "bootstrap_samples": 1000
+        },
+        "base_cycle": 0.179120605567974,
+        "candidate_cycle": 0.34597057095458633,
+        "cycle_delta": 0.16684996538661234,
+        "base_unique": 0.4708333333333334,
+        "candidate_unique": 0.30833333333333335,
+        "unique_delta": -0.1625,
+        "continuation_hash": "7ae7c5d24b5cd11a51ef040fd0bb8e9e6c90d060948aa32b1af4571842306465"
+      },
+      "relation_geometry": {
+        "cosine": {
+          "lexical": {
+            "threshold_from_train": 0.7381688356399536,
+            "train_ba": 0.5911458333333333,
+            "dev_ba": 0.5859375,
+            "train_auc": 0.5930040147569445,
+            "dev_auc": 0.5697970920138888,
+            "dev_positive_score_mean": 0.7559996247291565,
+            "dev_negative_score_mean": 0.750385582447052,
+            "dev_ba_delta": 0.015625,
+            "dev_auc_delta": -0.06087239583333337
+          },
+          "paraphrase": {
+            "threshold_from_train": 0.7661575078964233,
+            "train_ba": 0.5234375,
+            "dev_ba": 0.49479166666666663,
+            "train_auc": 0.5098402235243055,
+            "dev_auc": 0.46784125434027785,
+            "dev_positive_score_mean": 0.7485275268554688,
+            "dev_negative_score_mean": 0.7517132759094238,
+            "dev_ba_delta": 0.0078125,
+            "dev_auc_delta": -0.045803493923611105
+          }
+        },
+        "sign_xnor": {
+          "lexical": {
+            "threshold_from_train": 388.5,
+            "train_ba": 0.5559895833333333,
+            "dev_ba": 0.5755208333333334,
+            "train_auc": 0.5645514594184027,
+            "dev_auc": 0.5462646484375,
+            "dev_positive_score_mean": 395.7552083333333,
+            "dev_negative_score_mean": 393.4322916666667,
+            "dev_ba_delta": 0.02083333333333337,
+            "dev_auc_delta": -0.03248426649305547
+          },
+          "paraphrase": {
+            "threshold_from_train": 391.5,
+            "train_ba": 0.5208333333333333,
+            "dev_ba": 0.47916666666666663,
+            "train_auc": 0.5086703830295138,
+            "dev_auc": 0.4576551649305555,
+            "dev_positive_score_mean": 393.6510416666667,
+            "dev_negative_score_mean": 395.515625,
+            "dev_ba_delta": -0.01302083333333337,
+            "dev_auc_delta": -0.053236219618055636
+          }
+        },
+        "negative_l1": {
+          "lexical": {
+            "threshold_from_train": -388.1875,
+            "train_ba": 0.5716145833333334,
+            "dev_ba": 0.5963541666666667,
+            "train_auc": 0.5701938205295138,
+            "dev_auc": 0.53955078125,
+            "dev_positive_score_mean": -372.0416564941406,
+            "dev_negative_score_mean": -375.99609375,
+            "dev_ba_delta": 0.03645833333333337,
+            "dev_auc_delta": -0.06631130642361105
+          },
+          "paraphrase": {
+            "threshold_from_train": -360.6875,
+            "train_ba": 0.5208333333333334,
+            "dev_ba": 0.5104166666666666,
+            "train_auc": 0.507107204861111,
+            "dev_auc": 0.4711778428819444,
+            "dev_positive_score_mean": -375.9713439941406,
+            "dev_negative_score_mean": -373.203125,
+            "dev_ba_delta": 0.0078125,
+            "dev_auc_delta": -0.026028103298611105
+          }
+        }
+      },
+      "compiler": {
+        "alpha": 0.0,
+        "active_rows": 2560,
+        "changed_vs_checkpoint_rate": 1.0,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "q3_saturation_rate": 0.000295257568359375,
+        "positive_rate": 0.41913299560546874,
+        "zero_rate": 0.10919342041015626,
+        "mean_lift_l2": 21.612506866455078,
+        "mean_raw_residual_l2": 0.0,
+        "raw_to_lift_l2_ratio": 0.0,
+        "word_table_sha256": "33bbf060ebf5d3ad5e70101105f7790362ca63d371ee1b127defb97b5b220681",
+        "checkpoint_word_table_sha256": "890f6a51b164400527503884f69541b5c59b05fab97b5cb5a83014552aaa33ea",
+        "exact_output_frame_addresses": true
+      },
+      "public_generation": {
+        "repeat4": 0.3026315789473685,
+        "cycle": 0.34597057095458633,
+        "unique": 0.30833333333333335,
+        "continuations": [
+          " 한 사람이 있을 것이 없었다. 그 사람은 이 사람의 사람이 이 사람의 사람들이 그를 보내는 사람이 아니라 ",
+          " 이 이 한 사람 한 사람 아이가 그 한 사람 한 사람 이 사람 사이가 되는 것이 아니라 이 이 사람 이 사",
+          " 사람 한 사람 한 사람이 있을 것이다. 그 사람은 이 사람의 사회에 이 사회에 이를 지배하는 것이 아니라 ",
+          " 이 사회에 이를 지배하는 것이 아니라 이 이 사회에서 이 이 사회에서 이 이 사회에서 이 이 사회에서 이 "
+        ]
+      },
+      "directional_gate": {
+        "semantic_delta_ge_0005": false,
+        "relation_paraphrase_ba_or_auc_delta_ge_003": false,
+        "bpc_delta_le_005": false,
+        "repeat4_delta_le_002": false,
+        "prefix_delta_ge_minus001": false,
+        "order_delta_ge_minus001": false,
+        "collision_free": true,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true,
+        "passed": false
+      }
+    }
+  ],
+  "selected_alpha": null,
+  "verdict": "INFERENCE_ONLY_RAW_ATTENUATION_NO_SIGNAL",
+  "mainline_promotion_authorized": false,
+  "next": "return to deferred 105F BASG64 representation learning",
+  "elapsed_seconds": 51.69027700001607
+}

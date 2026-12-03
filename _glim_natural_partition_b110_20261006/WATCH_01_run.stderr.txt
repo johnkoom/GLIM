@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\run.py", line 19, in <module>
+    initial[kind]=c.train_tree(inner_fit,inner_lp,inner_base,inner_yi,inner_rootprob,kind)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\core.py", line 225, in train_tree
+    tree=build((1<<N)-1,0)
+         ^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\core.py", line 222, in build
+    else:out['children'].append({**leaf(g),'condition':cp,'children':[build(x,depth+2) for x in cgroups]})
+                                                                      ^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\core.py", line 215, in build
+    old=leaf(mask);before=loss(mask);after,proposal=two(mask,depth)
+                                                    ^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\core.py", line 206, in two
+    sub=[one(g) if depth+1<MAX_DEPTH else (loss(g),None,None) for g in groups]
+         ^^^^^^
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\core.py", line 195, in one
+    groups=split(mask,pi)
+           ^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_natural_partition_b110_20261006\core.py", line 188, in split
+    evaluations+=1;assert evaluations<=MAX_SPLIT_EVALS,'Fixed search cap; no retry'
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Fixed search cap; no retry

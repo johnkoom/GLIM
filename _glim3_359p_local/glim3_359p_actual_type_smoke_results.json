@@ -1,0 +1,167 @@
+{
+  "code_version": "GLIM3_359P_BINARY_RETRIEVED_CONTEXT_DIRECT_V2",
+  "code_sha256": "1b2bda8fe3b6377b64e207767990bd76589259b6ef0d7a6d14a4ba077489b64b",
+  "card_sha256": "80484b7e789c8f07b707cd9a2f7c10f11650d316c301048d20212df6ce0b2612",
+  "corpus": "D:\\GLIM_CORPUS_J25\\glim_j25_corpus_2x.txt",
+  "corpus_sha256": "627178c29cd4faeeeb4709969c6716df390377e9912b509856dac5864cc50440",
+  "smoke_sha256": null,
+  "bytes": 2000000,
+  "test_fold": 4,
+  "reserved_folds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "vocabulary_audit": {
+    "raw_lines": 75629,
+    "bytes_read": 19999462,
+    "duplicates_removed": 387,
+    "training_documents": 71465,
+    "reserved_fold0_documents": 749,
+    "reserved_fold1_documents": 761,
+    "test_fold2_documents": 757,
+    "unique_training_words": 305337
+  },
+  "address_audit": {
+    "vocabulary_size": 30000,
+    "address_collisions": 0,
+    "syllable_roundtrip_errors": 0,
+    "ordered_address_sha256": "b756d765c28bcbf3b84235a470b3039ff38aa8592bb8dd7911cfc167f615b90b",
+    "bits_per_syllable": 58
+  },
+  "identity_audit": {
+    "bits": 256,
+    "collisions": 0,
+    "mean_one_rate": 0.5003591145833334,
+    "identity_source": "SHA256(exact reversible GLIM58 word address); identity carrier only"
+  },
+  "data_audit": {
+    "raw_lines": 6387,
+    "bytes_read": 1999980,
+    "duplicates_removed": 9,
+    "unique_documents": 6378,
+    "training_documents": 6060,
+    "test_fold2_documents": 56,
+    "reserved_fold0_documents": 62,
+    "reserved_fold1_documents": 73
+  },
+  "query_audit": {
+    "eligible_documents": 47,
+    "selected_by_segment": {
+      "기존": 8
+    }
+  },
+  "segments": {
+    "기존": 8
+  },
+  "input_gates": {
+    "query_contract": true,
+    "glim_address_roundtrip_zero": true,
+    "glim_address_collision_zero": true,
+    "identity_collision_zero": true,
+    "strict_pair_leakage_zero": true,
+    "minimum_universe_ge_20000": true,
+    "identity_retrieval_injection_exact_32_32": true
+  },
+  "self_test": {
+    "first_observation_exact": true,
+    "context_active": true,
+    "identity_retrieval_injection": [
+      32,
+      32
+    ],
+    "ownership": {
+      "bins": 4,
+      "eligible_words": 8,
+      "singleton_words": 0,
+      "eligible_fixed_points": 0,
+      "bijection": true
+    }
+  },
+  "injection_audit": {
+    "identity_bits": 32,
+    "retrieval_bits": 32
+  },
+  "learning_contract": {
+    "global_backprop_updates": 0,
+    "optimizer_updates": 0,
+    "external_pretrained_models": 0,
+    "external_embeddings": 0,
+    "state": "256-bit context + per-word 4-bit bit-sliced saturating retrieval state",
+    "semantic_source": "corpus context ownership only; GLIM bits carry exact identity"
+  },
+  "verdict": "GLIM3_359P_ACTUAL_TYPE_SMOKE_NO_SCORE",
+  "scientific_scores_opened": false,
+  "training_audit": {
+    "ownership": {
+      "bins": 12,
+      "eligible_words": 18249,
+      "singleton_words": 1,
+      "eligible_fixed_points": 0,
+      "bijection": true
+    },
+    "valid_word_steps": 138425,
+    "local_updates": {
+      "main": 41516,
+      "no_feedback": 41516,
+      "ownership": 41516
+    },
+    "retrieval_fires": {
+      "main": 99816,
+      "no_feedback": 0,
+      "ownership": 97173
+    },
+    "observed_words": {
+      "main": 10714,
+      "no_feedback": 10714,
+      "ownership": 10714
+    },
+    "prototype_health": {
+      "main": {
+        "sampled_supported_words": 2401,
+        "distinct_prototypes": 2401,
+        "mean_one_rate": 0.2929215691378592
+      },
+      "no_feedback": {
+        "sampled_supported_words": 2401,
+        "distinct_prototypes": 2401,
+        "mean_one_rate": 0.44244748281965846
+      },
+      "ownership": {
+        "sampled_supported_words": 2395,
+        "distinct_prototypes": 2395,
+        "mean_one_rate": 0.3248189587682672
+      },
+      "main_vs_ownership": {
+        "sampled_words": 1655,
+        "exact_equal_rate": 0.0,
+        "mean_hamming": 95.32084592145016
+      }
+    }
+  },
+  "activation_audit": {
+    "query_count": 8,
+    "target_prototype_support": 0.875,
+    "top100_prototype_support": 0.96875,
+    "main_context_difference_vs_no_feedback": 1.0,
+    "main_top100_order_difference_vs_no_feedback": 1.0,
+    "main_top100_order_difference_vs_ownership": 1.0,
+    "main_query_retrieval_activation": 1.0,
+    "main_mean_unique_top100_scores": 29.5,
+    "ownership_mean_unique_top100_scores": 34.125,
+    "main_ownership_exact_score_vector_rate": 0.0,
+    "ownership_eligible_fixed_points": 0
+  },
+  "activation_gates": {
+    "target_prototype_support_ge_095": false,
+    "top100_prototype_support_ge_095": true,
+    "main_context_difference_vs_no_feedback_ge_080": true,
+    "main_top100_order_difference_vs_no_feedback_ge_080": true,
+    "main_top100_order_difference_vs_ownership_ge_080": true,
+    "ownership_eligible_fixed_points_zero": true
+  },
+  "elapsed_seconds": 13.269597600010457,
+  "peak_rss_proxy_bytes": 119115776,
+  "stop_reason": "completed"
+}

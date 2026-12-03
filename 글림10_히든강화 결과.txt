@@ -1,0 +1,95 @@
+🧹 GPU 메모리 정리 완료. 현재 사용: 1.47 GB
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+🔧 Device: cuda | GPU: NVIDIA L4
+🧱 3-Phase tables built! V=2114, cho=17, jung=9, jong=11
+🧬 가획+ 구조 피처 built! V=2114, dim=8
+🧱 Structure Aux label tables built!
+📐 Hamming matrix built! V=2114, max_bits=30
+📚 어절 사전 구축 중...
+📚 어절 사전: 1,219,036개
+📖 Corpus: 50,000,000 chars (50.0M) | Vocab: 2,114
+📊 Train: 512 x 87,889 | Val: 512 x 9,764
+📊 Train chunks/EP: 1,373 | Val chunks: 152
+
+🚀 GLIM v10.0 — FiLM 구조주입 + RWKV (No Commit, No Mamba) + Aux
+   Total Params: 42,059,791
+   PhasePool:    1,230,720
+   ★ FiLM:       11,521 (가획 구조 변조)
+   Mamba:        0 (0층, ablated)
+   CommitGate:   0 (w→s 커밋)
+   RWKV:         39,388,160 (8층)
+   ★ Aux heads:  48,716 (초/중/종/방향/겹받침)
+   SEQ_LEN: 64 | State Passing: True
+   BATCH: 512 | LR: 0.0008 | HIDDEN: 640
+   HAMMING_ALPHA: 0.1 | AUX_ALPHA: 0.1→0.02 (decay)
+   Batches/EP: 1,373
+   비교 기준: BPE baseline Val BPC 2.7596 (EP1)
+   비교 기준: GLIM v3.0  Val BPC 3.2375 (EP1)
+   비교 기준: GLIM v7.0  Val BPC 3.3746 (EP1)
+
+EP 1 | Batch 0/1373 | CE: 7.7021 | Ham: 0.2883 | Aux: 2.4211 (α0.100) | FiLM: 0.100 | Commit: 0.000 | PPL: 2212.88 | 169 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | rwkv: 271ms
+EP 1 | Batch 100/1373 | CE: 3.2126 | Ham: 0.1474 | Aux: 0.0834 (α0.094) | FiLM: 0.163 | Commit: 0.000 | PPL: 24.84 | 168 smp/s | phase: 99ms | mamba: 0ms | commit: 0ms | rwkv: 279ms
+EP 1 | Batch 200/1373 | CE: 2.8386 | Ham: 0.1381 | Aux: 0.0447 (α0.088) | FiLM: 0.229 | Commit: 0.000 | PPL: 17.09 | 168 smp/s | phase: 98ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+EP 1 | Batch 300/1373 | CE: 2.6252 | Ham: 0.1306 | Aux: 0.0325 (α0.083) | FiLM: 0.268 | Commit: 0.000 | PPL: 13.81 | 169 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | rwkv: 271ms
+EP 1 | Batch 400/1373 | CE: 2.5001 | Ham: 0.1279 | Aux: 0.0286 (α0.077) | FiLM: 0.287 | Commit: 0.000 | PPL: 12.18 | 169 smp/s | phase: 99ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+EP 1 | Batch 500/1373 | CE: 2.4698 | Ham: 0.1256 | Aux: 0.0267 (α0.071) | FiLM: 0.303 | Commit: 0.000 | PPL: 11.82 | 169 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+EP 1 | Batch 600/1373 | CE: 2.4383 | Ham: 0.1244 | Aux: 0.0258 (α0.065) | FiLM: 0.316 | Commit: 0.000 | PPL: 11.45 | 169 smp/s | phase: 95ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+EP 1 | Batch 700/1373 | CE: 2.3615 | Ham: 0.1219 | Aux: 0.0247 (α0.059) | FiLM: 0.327 | Commit: 0.000 | PPL: 10.61 | 169 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | rwkv: 271ms
+EP 1 | Batch 800/1373 | CE: 2.3477 | Ham: 0.1217 | Aux: 0.0240 (α0.053) | FiLM: 0.338 | Commit: 0.000 | PPL: 10.46 | 169 smp/s | phase: 101ms | mamba: 0ms | commit: 0ms | rwkv: 273ms
+EP 1 | Batch 900/1373 | CE: 2.3161 | Ham: 0.1205 | Aux: 0.0237 (α0.048) | FiLM: 0.348 | Commit: 0.000 | PPL: 10.14 | 169 smp/s | phase: 99ms | mamba: 0ms | commit: 0ms | rwkv: 271ms
+EP 1 | Batch 1000/1373 | CE: 2.3018 | Ham: 0.1198 | Aux: 0.0241 (α0.042) | FiLM: 0.359 | Commit: 0.000 | PPL: 9.99 | 169 smp/s | phase: 98ms | mamba: 0ms | commit: 0ms | rwkv: 271ms
+[MiniVal] BPC: 3.3769 | PPL: 10.39
+EP 1 | Batch 1100/1373 | CE: 2.2780 | Ham: 0.1194 | Aux: 0.0239 (α0.036) | FiLM: 0.369 | Commit: 0.000 | PPL: 9.76 | 169 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+EP 1 | Batch 1200/1373 | CE: 2.2721 | Ham: 0.1188 | Aux: 0.0237 (α0.030) | FiLM: 0.378 | Commit: 0.000 | PPL: 9.70 | 169 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+EP 1 | Batch 1300/1373 | CE: 2.2056 | Ham: 0.1170 | Aux: 0.0247 (α0.024) | FiLM: 0.386 | Commit: 0.000 | PPL: 9.08 | 169 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | rwkv: 272ms
+✅ EP 1 | Train CE: 2.5917 | Ham: 0.1276 | Aux: 0.0771 | Val CE: 2.2717 | Val PPL: 9.70 | Val BPC: 3.2774
+
+============================================================
+📝 EP 1 — 시 생성 테스트 (GLIM v10.0 FiLM+NoCommit+NoMamba)
+============================================================
+
+[1] 프롬프트: 봄비가 내리는 저녁,
+----------------------------------------
+봄비가 내리는 저녁, 밤늦게 오늘 저녁엔 하늘이 우리집으로 왔다. 어느 날이라 하여도 내가 그리운 어린 집 앞에서 누나를 따라 들고 나간 줄 사람아 우리에게 누구이 말을 하지 않았다.
+나는 그래서 어떻게 해서 사흘이 지날 아야기가 나오
+  📊 코퍼스재현: 90.9% | 조사정합: 87.5% | 유효구길이: 15.0
+  🧠 주제일관: 50.0% | 프롬프트관련: 33.3%
+  🔬 신규성: 17.9% | 최장일치: 14자 | 평균일치: 5.6자
+
+[2] 프롬프트: 창문에 맺힌 물방울이
+----------------------------------------
+창문에 맺힌 물방울이 불에 떠 있으면, 그 부분에서 수분이 많은 모습인가와 함께 그의 진노에서 발견되는 것이라고 했다. 이것은 오히려 더 많은 이유로 기장 분명한 인목으로 설 수 있는 것이 어찌인가 등을 고치는 것이다. 이러한 연결 모
+  📊 코퍼스재현: 87.9% | 조사정합: 80.0% | 유효구길이: 5.8
+  🧠 주제일관: 50.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 17.9% | 최장일치: 15자 | 평균일치: 6.4자
+
+[3] 프롬프트: 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 그의 조용하지 않았다. 그의 동생을 사랑하지는 못하겠으니 그의 아들이 가고 그 길을 잃은 것만 같았다. 이상하게도 그들 한쪽의 고생들은 모두 지신의 모든 것을 잃은 것이 분명 아니겠느냐. 그 때문에서 내가 이 길을
+  📊 코퍼스재현: 90.6% | 조사정합: 100.0% | 유효구길이: 7.2
+  🧠 주제일관: 66.7% | 프롬프트관련: 0.0%
+  🔬 신규성: 12.8% | 최장일치: 11자 | 평균일치: 6.2자
+
+[4] 프롬프트: 너 없는 방 안에서
+----------------------------------------
+너 없는 방 안에서 잠을 잤다. 하지만 '너희 아이들이, 만나러 가려고 사람'라고 부린다.
+그는 내가 그릇이라면 쫑그리고 사간을 만든다. 그는 모든 아이들과 아야기 사이에 내 집 사이를 가리는 이이들의 모습이다. 그런데서 결국은 어떤
+  📊 코퍼스재현: 79.3% | 조사정합: 100.0% | 유효구길이: 3.8
+  🧠 주제일관: 25.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 33.3% | 최장일치: 11자 | 평균일치: 4.6자
+
+📊 EP 1 평균 — 재현: 87.2% | 조사: 91.9% | 유효구: 8.0
+🧠 EP 1 평균 — 주제일관: 47.9% | 프롬프트관련: 8.3%
+🔬 EP 1 평균 — 신규성: 20.5% | 최장일치: 13자 | 평균일치: 5.7자
+✅ EP 1 시 생성 완료!
+
+============================================================
+🏆 GLIM v10.0 FiLM+NoCommit+NoMamba 완료!
+   Best Val CE: 2.2717 | Best Val BPC: 3.2774
+   ────────────────────────────────
+   BPE baseline:  Val BPC 2.7596
+   GLIM v3.0:     Val BPC 3.2375
+   GLIM v4.3:     Val BPC 2.7960
+   GLIM v7.0:     Val BPC 3.3746
+   GLIM v10.0:    Val BPC 3.2774
+============================================================

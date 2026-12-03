@@ -1,0 +1,38 @@
+import core as c
+from pathlib import Path
+import datetime,json
+
+c.verify();assert not (c.H/'CLOSURE.json').exists()
+freeze=c.load(c.H/'TRAIN_FREEZE.json')
+for name,d in freeze['files'].items():assert c.sha(c.H/name)==d
+watch=[c.load(p) for p in sorted(c.H.glob('WATCH_*.json')) if '_START' not in p.name]
+assert len(watch)==4 and watch[0]['stopped_for']=='TIME_LIMIT' and all(w['exit_code']==0 and not w['stopped_for'] for w in watch[1:])
+seconds=sum(w['seconds'] for w in watch);peak=max(max(w['peak_working_set_bytes'],w['max_sampled_private_bytes'],w['peak_pagefile_bytes']) for w in watch);assert seconds<120 and peak<512*1024**2
+assert not (c.H/'EVAL_CACHE.npz').exists() and not (c.H/'PREDICTIONS.npz').exists()
+audit=c.load(c.H/'TRAIN_SURVIVOR_AUDIT.json');assert audit['status']=='PASS_SAVED_TRAIN_SCOPE_ONLY'
+assert c.load(c.H/'FROZEN_DESCRIPTION_original.json')==c.load(c.H/'FROZEN_DESCRIPTION.json')
+models=c.load(c.H/'MODEL.json');summary=c.load(c.H/'TRAIN_SUMMARY.json');description=c.load(c.H/'FROZEN_DESCRIPTION.json')
+c.save('DESCRIPTION_INTERPRETATION.json',{'content_both_sources_distinct_events_means':'17 events outside the explicitly identified FIELD7 one-glyph template-erasure degeneracy; syntactic template fields preserved only','two_source_empirical_or_causal_contribution_confirmed':False,'same_template_multiple_actual_output_positive_groups':0,'SPLICE_selected':0,'EVAL_content_parsed':True,'EVAL_cache_predictions_scores_saved':False,'raw_ranking_independent_audit_complete':False})
+c.save('RESULT.json',{'status':'INCONCLUSIVE_EXECUTION_BUDGET','scientific_quality_verdict':'NOT_COMPLETED','execution':'Main terminated at 90 second child cap; saved TRAIN audit completed without EVAL resume','TRAIN':summary,'TRAIN_description':description,'TRAIN_audit_status':audit['status'],'fit_gap_bounds_nat':{n:m['gap_bound_nat'] for n,m in models.items()},'EVAL_content_parsed':True,'EVAL_cache_saved':False,'EVAL_predictions_saved':False,'EVAL_scores':None,'all_attempts_seconds':seconds,'peak_memory_bytes':peak,'stage2_checklist_percent':83,'goal_percent':0,'goal_active':True,'quality_transfer_total_cost_or_Transformer_claim':False})
+report=c.ROOT/'GLIM_가변값결속_B91_학습과시간중단_2026-10-04.md';review=c.ROOT/'GLIM_B91_가변값결속_레드팀_2026-10-04.md'
+artifacts=sorted(p for p in c.H.iterdir() if p.is_file())+[report,review]
+closure={'status':'CLOSED_INCONCLUSIVE_EXECUTION_BUDGET','goal_active':True,'stage2_checklist_percent':83,'later_stages_zero_waiting':True,'goal_percent':0,'same_single_redteam_final_review_complete':True,'all_attempts_seconds':seconds,'budget_seconds':120,'peak_memory_bytes':peak,'attempts':4,'failed_main_attempts':1,'saved_TRAIN_audit_pass':True,'complete_raw_ranking_or_EVAL_audit':False,'EVAL_content_parsed':True,'EVAL_predictions_or_scores':False,'natural_EVAL_resume':False,'description_thread_omission_preserved_and_readonly_corrected':True,'original_parent_B90_model_and_closures_unchanged':True,'artifacts':[{'path':str(p),'sha256':c.sha(p)} for p in artifacts]};c.save('CLOSURE.json',closure)
+prefix='''**2026-10-04 B91 현재 기록:** [가변값 결속의 학습·시간 중단](GLIM_가변값결속_B91_학습과시간중단_2026-10-04.md)은 상수 to 대신 두 번째 source값을 FIELD7mask/SPLICE로 조립하는2072문법을 등록했다. 실제변경좌표 다양성/유효donor교환 반례 수정 후 TRAIN TRUE raw397/지원42/선택24 FIELD(부분7), TOKEN raw158/지원26/선택24 full FIELD; SPLICE선택0. 같은strongR/동결 B90 COPY 대조, 3fixedθ gap≤1.71e−12nat/프리즈 완료, TRAINcache64.007542초/558647query-entry/814882incidence. main90.037280초 TIME_LIMIT로 EVAL읽은뒤cache계산중종료: EVAL예측·점수 없음, INCONCLUSIVE_EXECUTION_BUDGET. 남은 예산 savedTRAIN814882특징·selected지원·gradient/정규화/전체TRAIN예측 감사 PASS_SCOPE_ONLY, raw순위/EVAL감사미완료. TRAIN33비복사생성사건 중16template소거donor추출/나머지17형식상template보존(인과기여미확인), same-template여러actualoutput양성0. TRAIN이득23.010bit는전이아님. WATCH4/실패1/총96.814682초120/peak493117440B512MiB; 사후description thread누락 원본과 명시thread1읽기수리 동일JSON보존,main시간초과원인아님. 같은레드팀최종검토완료, 원본·부모·모델·봉인불변. [B92 실행컴파일 후보](GLIM_가상어절_실행컴파일_B92_후보설계_2026-10-04.md)는 특정decoder병목단정 없이 비용분리계측·동일예측 컴파일을 먼저 묻는 미실행설계. ①100%,②83%(5/6)체크리스트,③~⑥0대기,목표0·goal활성.
+
+'''
+for name in ('GLIM_관계발견에서_Transformer비교까지_순차로드맵_2026-09-28.md','GLIM_단계2_레드팀_운영갱신_2026-10-04.md'):
+    path=c.ROOT/name;old=path.read_text(encoding='utf8');assert not old.startswith('**2026-10-04 B91 현재 기록:**');path.write_text(prefix+old,encoding='utf8')
+draft=c.ROOT/'GLIM_출력값_변수결속_B91_후보설계_2026-10-04.md';draft.write_text('**최신 상태: B91 TRAIN 발견/학습/동결 후 main TIME_LIMIT. EVAL은 읽었지만 저장된 점수 없음. [실제 기록](GLIM_가변값결속_B91_학습과시간중단_2026-10-04.md)을 우선한다. 아래는 실행 전 후보 원안이다.**\n\n'+draft.read_text(encoding='utf8'),encoding='utf8')
+notes=Path(r'C:\Users\kenlu\.codex\memories\extensions\ad_hoc\notes');notes.mkdir(parents=True,exist_ok=True);stamp=datetime.datetime.now().strftime('%Y-%m-%dT%H-%M-%S')
+(notes/(stamp+'-glim-b91-frozen-training-time-limit.md')).write_text('''# GLIM B91 frozen variable-program learning and execution limit
+
+User authorizes important automatic notes. D:\\글림파일들, original goal active; stage1 100/stage2 83%(5/6) checklist/stages3-6 zero waiting/ultimate0. B91 _glim_variable_binding_b91_20261004 closed INCONCLUSIVE_EXECUTION_BUDGET. Fixed B71/B77 strong R, B90 COPY_TILT unchanged. TRAIN26 natural source-pair FIELD7mask and variable-length SPLICE grammar2072; actual changed-field-value diversity added after same-constant counterexamples; swap only grammar-valid donors. TRUE raw397/support42/selected24FIELD(17full+7partial), TOKEN raw158/support26/selected24fullFIELD; SPLICEselected0. TRAIN10,382 records/558647word-queryentries/814882featureincidences/all eligible past orderedpairs105731; 3models32coeff lambda1 gap<=1.71e-12nat. Model/program/cache frozen before EVAL opened. TRAINcache64.007542sec, main90.037280sec TIME_LIMIT killed during EVALcache. EVAL records/rows were already read but NO EVALcache/predictions/scores. Do not claim EVALzerohit/unread or natural-quality failure.
+
+Remaining read-only savedTRAINaudit PASS_SCOPE_ONLY checks all814882incidences/selectedsupports/independentstringoutputs/gradient/norm/fullTRAINpreds. Raw candidate ranking independent audit and EVAL audit incomplete. TRAIN33generatednoncopyevents:16FIELD7+one-glyph template erase content (donor extraction),17outside that specific degeneration/formal template-preserved ONLY, no empirical/causal two-source contribution certified. same-template multiple actualoutput support0. TRAINgain TRUE23.010/COPY5.785/TOKEN18.437/SWAP17.099bit in-sample only. A diagnostic field named content_both_sources_distinct_events is an overbroad label; DESCRIPTION_INTERPRETATION.json limits it to 17formallypreserved events. Report and same single redteam final review closed.
+
+WATCH4 total96.814682sec120/failure1/peak493117440B512MiB. Main singlethread peak362610688B. Later readonly description omitted explicit librarythread1; original preserved and corrected wrapper repeated identical JSON without fit/inference change. Not cause of prior main timeout. All original inputs/B90 closures/params unchanged, no GPU/newcorpus/protected/teacher/seal reopening.
+
+B92 GLIM_가상어절_실행컴파일_B92_후보설계_2026-10-04.md is unimplemented/unexecuted. Need profile program conversion/eligibility/parenttrie/cache separately before declaring decoder culprit; then exact compilation preserving frozen outputs, with bit inverse index build/memory and Unicode/Jamo cost controls. Do not extend B91 budget/retrain/target-filter or claim compiler solves missing relation transfer. B91 scientific quality stays incomplete.
+''',encoding='utf8')
+for e in closure['artifacts']:assert c.sha(e['path'])==e['sha256']
+print('B91 CLOSED',len(artifacts),'artifacts',seconds,'seconds',peak,'bytes; ROADMAP/MEMORY UPDATED')

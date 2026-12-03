@@ -1,0 +1,209 @@
+{
+  "verdict": "GLIM3_322A_ACTUAL_TYPE_SMOKE_READY",
+  "smoke": true,
+  "configuration": {
+    "max_bytes": 20000000,
+    "base_bytes": 10000000,
+    "vocabulary": 30000,
+    "query_per_segment": 48,
+    "backprop_used": false,
+    "float_learning_used": false,
+    "packed_xnor_executed": 0,
+    "gpu_used_for_learning": false
+  },
+  "first_pass_audit": {
+    "raw_lines": 75630,
+    "valid_lines": 75630,
+    "unique_lines": 75243,
+    "duplicates_removed": 387,
+    "train_rows": 74494,
+    "test_rows": 749,
+    "train_by_segment": {
+      "기존": 40016,
+      "추가": 34478
+    },
+    "test_by_segment": {
+      "기존": 398,
+      "추가": 351
+    },
+    "bytes_read": 20000000,
+    "full_sha256": "719024616418224b48ccb0cf6eca4b2a57cce6df7b486043a74ff228e1618089",
+    "base_prefix_sha256": "6d7634067a9182c8e36014584d4108dfce6ea9bcdb125061f3ebd8d5b73e2e20",
+    "append_sha256": "15926ab3762a90e585b21c68262b6d9d2e75031cd1b5419a2d2ef72ae105cbe4"
+  },
+  "second_pass_audit": {
+    "raw_lines": 75630,
+    "duplicates_removed": 387,
+    "base_total_pairs": 537353,
+    "full_total_pairs": 1082749,
+    "full_seen_pairs": 694782
+  },
+  "address_audit": {
+    "roundtrip_mismatches": 0,
+    "collisions": 0
+  },
+  "graphs": {
+    "1G": {
+      "positive_edges": 373482,
+      "eligible_bridges": 28205,
+      "total_pairs": 537353
+    },
+    "2G": {
+      "positive_edges": 689506,
+      "eligible_bridges": 29976,
+      "total_pairs": 1082749
+    }
+  },
+  "eligible_queries": {
+    "기존": 2544,
+    "추가": 2894
+  },
+  "queries": 96,
+  "evaluation": {
+    "1G": {
+      "accuracy_percent": {
+        "주력": 44.791666666666664,
+        "상위32": 30.208333333333332,
+        "뒤섞기1": 18.75,
+        "뒤섞기2": 19.791666666666668,
+        "뒤섞기3": 18.75
+      },
+      "activation_percent": {
+        "주력": 94.79166666666667,
+        "상위32": 72.91666666666667,
+        "뒤섞기1": 95.83333333333333,
+        "뒤섞기2": 94.79166666666667,
+        "뒤섞기3": 94.79166666666667
+      },
+      "accuracy_by_segment": {
+        "기존": {
+          "주력": 58.333333333333336,
+          "상위32": 37.5,
+          "뒤섞기1": 16.666666666666668,
+          "뒤섞기2": 25.0,
+          "뒤섞기3": 27.083333333333332
+        },
+        "추가": {
+          "주력": 31.25,
+          "상위32": 22.916666666666668,
+          "뒤섞기1": 20.833333333333332,
+          "뒤섞기2": 14.583333333333334,
+          "뒤섞기3": 10.416666666666666
+        }
+      }
+    },
+    "2G": {
+      "accuracy_percent": {
+        "주력": 45.833333333333336,
+        "상위32": 43.75,
+        "뒤섞기1": 17.708333333333332,
+        "뒤섞기2": 16.666666666666668,
+        "뒤섞기3": 19.791666666666668
+      },
+      "activation_percent": {
+        "주력": 100.0,
+        "상위32": 90.625,
+        "뒤섞기1": 100.0,
+        "뒤섞기2": 100.0,
+        "뒤섞기3": 100.0
+      },
+      "accuracy_by_segment": {
+        "기존": {
+          "주력": 52.083333333333336,
+          "상위32": 43.75,
+          "뒤섞기1": 20.833333333333332,
+          "뒤섞기2": 16.666666666666668,
+          "뒤섞기3": 16.666666666666668
+        },
+        "추가": {
+          "주력": 39.583333333333336,
+          "상위32": 43.75,
+          "뒤섞기1": 14.583333333333334,
+          "뒤섞기2": 16.666666666666668,
+          "뒤섞기3": 22.916666666666668
+        }
+      }
+    }
+  },
+  "strongest_control": "뒤섞기3",
+  "delta_percent_points": {
+    "2G_vs_1G_accuracy": 1.0416666666666714,
+    "2G_vs_1G_activation": 5.208333333333329,
+    "2G_vs_top32": 2.0833333333333357,
+    "2G_vs_deranged": 26.041666666666668,
+    "by_segment_2G_vs_1G": {
+      "기존": -6.25,
+      "추가": 8.333333333333336
+    }
+  },
+  "bootstrap_2G_vs_1G": {
+    "sentences": 85,
+    "ci95": [
+      -8.51063829787234,
+      9.900990099009901
+    ]
+  },
+  "bootstrap_2G_vs_control": {
+    "sentences": 85,
+    "ci95": [
+      12.371134020618557,
+      40.0
+    ]
+  },
+  "reference_audit": {
+    "queries": 32,
+    "score_row_mismatches": 0
+  },
+  "reload_mismatches": 0,
+  "control_fixed_points": {
+    "1G": [
+      1,
+      1,
+      1
+    ],
+    "2G": [
+      1,
+      1,
+      1
+    ]
+  },
+  "saved_state": {
+    "csr_path": "_glim3_322a_local\\glim3_322a_cctc_2g_csr.npz",
+    "csr_bytes": 2826837,
+    "csr_sha256": "23e8fe1d4113140026ca33475f12a6917e0df5f99948cc341df89bf36b3111d2",
+    "vocab_path": "_glim3_322a_local\\glim3_322a_vocabulary_addresses.json.gz",
+    "vocab_bytes": 370890,
+    "vocab_sha256": "8d06b7da042d76f92a375bb41950d93550b3c3ebb58a1bef838b68e2633080df",
+    "metadata_path": "_glim3_322a_local\\glim3_322a_model_metadata.json"
+  },
+  "gates": {
+    "G1_corpus_identity": true,
+    "G2_glim_address_exact": true,
+    "G3_reference_sparse_bit_exact": true,
+    "G4_queries_and_no_leak": true,
+    "G5_activation_gain": true,
+    "G6_accuracy_gain_ge_5pp": false,
+    "G7_exact_controls": false,
+    "G8_confidence": false,
+    "G9_no_segment_retreat": false,
+    "G10_reload_bit_exact": true
+  },
+  "elapsed_seconds": 49.07627390000016,
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "win32",
+    "cuda_visible": null
+  },
+  "provenance": {
+    "code_sha256": "0259c646f80476706d7b71864f9a1e0f9cdedf6be070fcc4ab6ab2d741a5d7ae",
+    "original_runner_sha256": "f3327d12136180534d9383422ffdc4d97dace1d2529d42b6f8a2dea6507b8825",
+    "canonical_encoder_sha256": "dd788f85586260daa309e48ef9a0df70f5dbd9689b1115f74972f73300e091c3",
+    "card_name": "GLIM3_322A_무손실겹다리_1G대2G_전체규모카드.md",
+    "corpus_path": "D:\\GLIM_CORPUS_J25\\glim_j25_corpus_2x.txt"
+  },
+  "claim_boundary": [
+    "자유생성·101 출력결합·packed XNOR 실행 성과가 아니다.",
+    "A100이 보여도 이번 학습과 희소 합산은 CPU 정수 연산이다.",
+    "GLIM58은 가역 낱말주소이고 의미값은 코퍼스 낱말연결에서만 학습됐다."
+  ]
+}

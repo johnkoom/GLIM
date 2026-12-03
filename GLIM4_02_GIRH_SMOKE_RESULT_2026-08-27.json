@@ -1,0 +1,265 @@
+{
+  "schema": "GLIM4_02_GIRH_ONE_GATE_V1",
+  "label": "SMOKE",
+  "verdict": "KILL_GIRH_COMPUTE_GATE",
+  "claim_boundary": "This gate tests a GLIM-native multirate execution architecture, not a new semantic brain and not Transformer superiority.",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "base_train_chars": 100000,
+    "train_chars": 2000,
+    "test_chars": 2000,
+    "local_hidden": 32,
+    "global_hidden": 128,
+    "head_hidden": 32,
+    "epochs": 1,
+    "batch": 64,
+    "sequence": 128,
+    "learning_rate": 0.001,
+    "seed": 40202827,
+    "information_budget_bits": 8.0,
+    "maximum_patch_characters": 64,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "external_model_weight_embedding_teacher": false
+  },
+  "metrics": {
+    "raw_bpc": 11.348049793117783,
+    "girh_bpc": 11.375882827241634,
+    "girh_minus_raw_bpc": 0.02783303412385152,
+    "raw_local_only_bpc": 11.483361901053037,
+    "girh_local_only_bpc": 11.482107861277843,
+    "raw_global_gain_vs_local_only_bpc": 0.1353121079352544,
+    "girh_global_gain_vs_local_only_bpc": 0.10622503403620875,
+    "raw_test_global_updates": 41536,
+    "girh_test_global_updates": 997,
+    "girh_global_update_ratio": 0.024003274268104776,
+    "raw_warm_bits_per_second": 5397996.831653307,
+    "girh_warm_bits_per_second": 4362958.524949531,
+    "warm_inference_throughput_ratio": 0.8082551103708664,
+    "maximum_legal_leaf_mass_error": 0.0,
+    "strict_reload_bpc_error": 0.0,
+    "parameter_count": 75693
+  },
+  "gates": {
+    "girh_bpc_within_raw_plus_0_05": true,
+    "girh_global_update_ratio_le_0_20": true,
+    "warm_inference_throughput_ratio_ge_3": false,
+    "legal_leaf_mass_error_le_1e_10": true,
+    "parameter_count_equal": true,
+    "initial_state_sha256_equal": true,
+    "same_data_and_split": true,
+    "strict_reload_bpc_error_le_1e_9": true,
+    "all_finite": true,
+    "trie_prefix_free": true,
+    "all_stream_bits_preserved_and_legal": true
+  },
+  "training": {
+    "raw": [
+      {
+        "loss_sum_nats": 16048.237695336342,
+        "branching_choices": 23629,
+        "characters": 1998,
+        "bits": 41088,
+        "global_updates": 41088,
+        "optimizer_steps": 6,
+        "elapsed_seconds": 1.1871043999999529,
+        "bpc": 11.587944413447982,
+        "epoch": 1
+      }
+    ],
+    "girh": [
+      {
+        "loss_sum_nats": 16060.192021489143,
+        "branching_choices": 23629,
+        "characters": 1998,
+        "bits": 41088,
+        "global_updates": 976,
+        "optimizer_steps": 6,
+        "elapsed_seconds": 0.22903149999910966,
+        "bpc": 11.596576268832274,
+        "epoch": 1
+      }
+    ]
+  },
+  "evaluation": {
+    "raw": {
+      "loss_sum_nats": 15716.005700469017,
+      "branching_choices": 23589,
+      "characters": 1998,
+      "bits": 41536,
+      "global_updates": 41536,
+      "optimizer_steps": 0,
+      "elapsed_seconds": 0.020123599999351427,
+      "bpc": 11.348049793117783
+    },
+    "girh": {
+      "loss_sum_nats": 15754.551893949509,
+      "branching_choices": 23589,
+      "characters": 1998,
+      "bits": 41536,
+      "global_updates": 997,
+      "optimizer_steps": 0,
+      "elapsed_seconds": 0.028490600001532584,
+      "bpc": 11.375882827241634
+    },
+    "raw_local_only": {
+      "loss_sum_nats": 15903.400530278683,
+      "branching_choices": 23589,
+      "characters": 1998,
+      "bits": 41536,
+      "global_updates": 0,
+      "optimizer_steps": 0,
+      "elapsed_seconds": 0.012953199999174103,
+      "bpc": 11.483361901053037
+    },
+    "girh_local_only": {
+      "loss_sum_nats": 15901.663800477982,
+      "branching_choices": 23589,
+      "characters": 1998,
+      "bits": 41536,
+      "global_updates": 0,
+      "optimizer_steps": 0,
+      "elapsed_seconds": 0.0148847999953432,
+      "bpc": 11.482107861277843
+    },
+    "raw_reload": {
+      "loss_sum_nats": 15716.005700469017,
+      "branching_choices": 23589,
+      "characters": 1998,
+      "bits": 41536,
+      "global_updates": 41536,
+      "optimizer_steps": 0,
+      "elapsed_seconds": 0.027573100000154227,
+      "bpc": 11.348049793117783
+    },
+    "girh_reload": {
+      "loss_sum_nats": 15754.551893949509,
+      "branching_choices": 23589,
+      "characters": 1998,
+      "bits": 41536,
+      "global_updates": 997,
+      "optimizer_steps": 0,
+      "elapsed_seconds": 0.033065800002077594,
+      "bpc": 11.375882827241634
+    }
+  },
+  "benchmark": {
+    "raw": {
+      "batch": 64,
+      "steps": 256,
+      "repeats": 2,
+      "bits": 32768,
+      "global_updates": 32768,
+      "elapsed_seconds": 0.006070400006137788,
+      "bits_per_second": 5397996.831653307
+    },
+    "girh": {
+      "batch": 64,
+      "steps": 256,
+      "repeats": 2,
+      "bits": 32768,
+      "global_updates": 810,
+      "elapsed_seconds": 0.007510499999625608,
+      "bits_per_second": 4362958.524949531
+    }
+  },
+  "legal_mass": {
+    "raw": {
+      "leaf_probability_mass": 1.0,
+      "absolute_error": 0.0,
+      "leaves_reached": 1817,
+      "expected_leaves": 1817
+    },
+    "girh": {
+      "leaf_probability_mass": 1.0,
+      "absolute_error": 0.0,
+      "leaves_reached": 1817,
+      "expected_leaves": 1817
+    }
+  },
+  "data": {
+    "audit": {
+      "code": {
+        "vocab": 1817,
+        "hangul": 1804,
+        "specials": 13,
+        "unique_code_length_pairs": 1817,
+        "roundtrip_failures": 0,
+        "minimum_bits": 5,
+        "maximum_bits": 49,
+        "mean_vocab_bits": 31.56191524490919,
+        "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+        "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+      },
+      "phase": {
+        "rows": 1817,
+        "maximum_code_bits": 49,
+        "parse_failures": 0,
+        "maximum_phase": 62
+      },
+      "train": {
+        "bits": 41123,
+        "expected_bits": 41123,
+        "characters": 2000,
+        "expected_characters": 2000,
+        "branching_bits": 23647,
+        "forced_bits": 17476,
+        "boundaries": 978,
+        "boundary_ratio_per_bit": 0.023782311601780026,
+        "mean_branch_surprise_bits": 0.5204963088035583,
+        "legal_transition_mismatches": 0,
+        "boundary_off_character": 0,
+        "bit_count_mismatch": 0,
+        "character_count_mismatch": 0,
+        "bits_sha256": "657dbd4958b05abbfceb63133faf0c437eb47599d2ade284f570b67dd18c9970",
+        "boundary_sha256": "20448e5fa81a7ae8860a2c23e55b6f094ccfb2a215654c09e9747ea0865cc818"
+      },
+      "test": {
+        "bits": 41568,
+        "expected_bits": 41568,
+        "characters": 2000,
+        "expected_characters": 2000,
+        "branching_bits": 23609,
+        "forced_bits": 17959,
+        "boundaries": 999,
+        "boundary_ratio_per_bit": 0.024032909930715936,
+        "mean_branch_surprise_bits": 0.5248432159423828,
+        "legal_transition_mismatches": 0,
+        "boundary_off_character": 0,
+        "bit_count_mismatch": 0,
+        "character_count_mismatch": 0,
+        "bits_sha256": "d48570bf2fcde4a9b5e1a1358945a11a7259017a1040bc27739fbf11ba06387f",
+        "boundary_sha256": "e5ebadf8354c8d09e2750f5380758df4251154fe41342227929c2b735b86fc4a"
+      },
+      "base_ids_sha256": "92c243946ac026022f96db2c0be5f517fce2ba240f8b62e4e917082f48f1d766",
+      "train_ids_sha256": "50a88c7ebca6ce3d2fe7bad210557a4d855c15b56cea2ec8929ef2529d712804",
+      "test_ids_sha256": "e3428e91f59519ca656a691b3c51302c60fd55065202e04d63531a23560b6bc5"
+    },
+    "trie": {
+      "nodes": 13603,
+      "leaves": 1817,
+      "maximum_depth": 49,
+      "prefix_free": true
+    },
+    "train_matrix": {
+      "used": 41088,
+      "dropped": 34,
+      "characters": 1998,
+      "stream_length": 642
+    },
+    "test_matrix": {
+      "used": 41536,
+      "dropped": 31,
+      "characters": 1998,
+      "stream_length": 649
+    }
+  },
+  "provenance": {
+    "code_sha256": "613a21913986383d3e6c548e96b4ae3d90b0d7a1a40aca3a6d0b1b71facae795",
+    "contract_sha256": "81826e5693764b26b0177d6ed45021fde77f8287dfb653d467a40f554cbf544e",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "checkpoint_sha256": "d16310ab93630e8abbd6adb1727ae4dc3a86d1a77fcd68f353c46f9716de10a8",
+    "initial_state_sha256": "80e1c241765d08d0d99be338f2d4be8c766d56ba25ef8e2a5482dfdea370aa2e"
+  },
+  "elapsed_seconds": 18.647677399989334
+}

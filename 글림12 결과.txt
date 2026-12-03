@@ -1,0 +1,116 @@
+🧹 GPU 메모리 정리 완료. 현재 사용: 0.00 GB
+Mounted at /content/drive
+🔧 Device: cuda | GPU: NVIDIA L4
+🧱 3-Phase tables built! V=2114, cho=17, jung=9, jong=11
+🧬 가획+ 구조 피처 built! V=2114, dim=8
+🧱 Structure Aux label tables built!
+📐 Hamming matrix built! V=2114, max_bits=30
+📚 어절 사전 구축 중...
+📚 어절 사전: 1,219,036개
+📖 Corpus: 50,000,000 chars (50.0M) | Vocab: 2,114
+📊 Train: 256 x 175,780 | Val: 256 x 19,530
+📊 Train chunks/EP: 2,746 | Val chunks: 305
+
+🚀 GLIM v12.0 — Slow Semantic Memory + FiLM + RWKV + Aux
+   Total Params: 16,387,728
+   PhasePool:    787,968
+   ★ FiLM:       9,217 (가획 구조 변조)
+   ★ Semantic:   1,837,057 (slow semantic memory)
+   Mamba:        0 (0층, ablated)
+   CommitGate:   0 (w→s 커밋)
+   RWKV:         12,609,536 (4층)
+   ★ Aux heads:  38,988 (초/중/종/방향/겹받침)
+   SEQ_LEN: 64 | State Passing: True
+   BATCH: 256 | LR: 0.0008 | HIDDEN: 512
+   HAMMING_ALPHA: 0.1 | AUX_ALPHA: 0.1→0.02 (decay)
+   Batches/EP: 2,746
+   비교 기준: BPE baseline Val BPC 2.7596 (EP1)
+   비교 기준: GLIM v3.0  Val BPC 3.2375 (EP1)
+   비교 기준: GLIM v7.0  Val BPC 3.3746 (EP1)
+
+EP 1 | Batch 0/2746 | CE: 7.6979 | Ham: 0.2867 | Aux: 2.2228 (α0.100) | FiLM: 0.100 | Commit: 0.000 | PPL: 2203.64 | 129 smp/s | phase: 663ms | mamba: 0ms | commit: 0ms | semantic: 58ms | rwkv: 263ms
+EP 1 | Batch 100/2746 | CE: 3.2820 | Ham: 0.1508 | Aux: 0.0892 (α0.097) | FiLM: 0.159 | Commit: 0.000 | PPL: 26.63 | 257 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 302ms
+EP 1 | Batch 200/2746 | CE: 2.9389 | Ham: 0.1383 | Aux: 0.0504 (α0.094) | FiLM: 0.234 | Commit: 0.000 | PPL: 18.90 | 331 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 76ms
+EP 1 | Batch 300/2746 | CE: 2.7633 | Ham: 0.1375 | Aux: 0.0376 (α0.091) | FiLM: 0.295 | Commit: 0.000 | PPL: 15.85 | 333 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 400/2746 | CE: 2.6989 | Ham: 0.1334 | Aux: 0.0333 (α0.088) | FiLM: 0.323 | Commit: 0.000 | PPL: 14.86 | 332 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 76ms
+EP 1 | Batch 500/2746 | CE: 2.6367 | Ham: 0.1313 | Aux: 0.0304 (α0.085) | FiLM: 0.343 | Commit: 0.000 | PPL: 13.97 | 333 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 600/2746 | CE: 2.5919 | Ham: 0.1294 | Aux: 0.0274 (α0.083) | FiLM: 0.359 | Commit: 0.000 | PPL: 13.36 | 332 smp/s | phase: 98ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 700/2746 | CE: 2.5365 | Ham: 0.1278 | Aux: 0.0265 (α0.080) | FiLM: 0.373 | Commit: 0.000 | PPL: 12.64 | 331 smp/s | phase: 99ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 76ms
+EP 1 | Batch 800/2746 | CE: 2.4722 | Ham: 0.1276 | Aux: 0.0252 (α0.077) | FiLM: 0.385 | Commit: 0.000 | PPL: 11.85 | 332 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 74ms
+EP 1 | Batch 900/2746 | CE: 2.4930 | Ham: 0.1251 | Aux: 0.0252 (α0.074) | FiLM: 0.398 | Commit: 0.000 | PPL: 12.10 | 332 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 1000/2746 | CE: 2.4838 | Ham: 0.1267 | Aux: 0.0248 (α0.071) | FiLM: 0.410 | Commit: 0.000 | PPL: 11.99 | 330 smp/s | phase: 99ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 77ms
+[MiniVal] BPC: 3.6369 | PPL: 12.44
+EP 1 | Batch 1100/2746 | CE: 2.4348 | Ham: 0.1239 | Aux: 0.0248 (α0.068) | FiLM: 0.421 | Commit: 0.000 | PPL: 11.41 | 332 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 1200/2746 | CE: 2.4350 | Ham: 0.1251 | Aux: 0.0249 (α0.065) | FiLM: 0.432 | Commit: 0.000 | PPL: 11.42 | 331 smp/s | phase: 98ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 1300/2746 | CE: 2.3762 | Ham: 0.1226 | Aux: 0.0235 (α0.062) | FiLM: 0.441 | Commit: 0.000 | PPL: 10.76 | 333 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 74ms
+EP 1 | Batch 1400/2746 | CE: 2.4205 | Ham: 0.1230 | Aux: 0.0235 (α0.059) | FiLM: 0.451 | Commit: 0.000 | PPL: 11.25 | 332 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 1500/2746 | CE: 2.3507 | Ham: 0.1210 | Aux: 0.0217 (α0.056) | FiLM: 0.460 | Commit: 0.000 | PPL: 10.49 | 331 smp/s | phase: 98ms | mamba: 0ms | commit: 0ms | semantic: 3ms | rwkv: 75ms
+EP 1 | Batch 1600/2746 | CE: 2.3427 | Ham: 0.1207 | Aux: 0.0209 (α0.053) | FiLM: 0.469 | Commit: 0.000 | PPL: 10.41 | 326 smp/s | phase: 106ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 79ms
+EP 1 | Batch 1700/2746 | CE: 2.3504 | Ham: 0.1209 | Aux: 0.0225 (α0.050) | FiLM: 0.476 | Commit: 0.000 | PPL: 10.49 | 332 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 76ms
+EP 1 | Batch 1800/2746 | CE: 2.3436 | Ham: 0.1219 | Aux: 0.0211 (α0.048) | FiLM: 0.482 | Commit: 0.000 | PPL: 10.42 | 333 smp/s | phase: 95ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 74ms
+EP 1 | Batch 1900/2746 | CE: 2.3567 | Ham: 0.1221 | Aux: 0.0223 (α0.045) | FiLM: 0.490 | Commit: 0.000 | PPL: 10.56 | 330 smp/s | phase: 99ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 76ms
+EP 1 | Batch 2000/2746 | CE: 2.2995 | Ham: 0.1205 | Aux: 0.0212 (α0.042) | FiLM: 0.496 | Commit: 0.000 | PPL: 9.97 | 333 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 74ms
+[MiniVal] BPC: 3.4455 | PPL: 10.89
+EP 1 | Batch 2100/2746 | CE: 2.3279 | Ham: 0.1210 | Aux: 0.0224 (α0.039) | FiLM: 0.503 | Commit: 0.000 | PPL: 10.26 | 332 smp/s | phase: 97ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 76ms
+EP 1 | Batch 2200/2746 | CE: 2.2661 | Ham: 0.1179 | Aux: 0.0209 (α0.036) | FiLM: 0.509 | Commit: 0.000 | PPL: 9.64 | 333 smp/s | phase: 94ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 2300/2746 | CE: 2.3024 | Ham: 0.1201 | Aux: 0.0219 (α0.033) | FiLM: 0.513 | Commit: 0.000 | PPL: 10.00 | 332 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 2400/2746 | CE: 2.3129 | Ham: 0.1201 | Aux: 0.0230 (α0.030) | FiLM: 0.519 | Commit: 0.000 | PPL: 10.10 | 332 smp/s | phase: 96ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+EP 1 | Batch 2500/2746 | CE: 2.2522 | Ham: 0.1192 | Aux: 0.0224 (α0.027) | FiLM: 0.523 | Commit: 0.000 | PPL: 9.51 | 334 smp/s | phase: 94ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 74ms
+EP 1 | Batch 2600/2746 | CE: 2.2470 | Ham: 0.1165 | Aux: 0.0222 (α0.024) | FiLM: 0.527 | Commit: 0.000 | PPL: 9.46 | 333 smp/s | phase: 95ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 74ms
+EP 1 | Batch 2700/2746 | CE: 2.2669 | Ham: 0.1178 | Aux: 0.0233 (α0.021) | FiLM: 0.530 | Commit: 0.000 | PPL: 9.65 | 333 smp/s | phase: 95ms | mamba: 0ms | commit: 0ms | semantic: 2ms | rwkv: 75ms
+✅ EP 1 | Train CE: 2.5106 | Ham: 0.1264 | Aux: 0.0463 | Val CE: 2.3154 | Val PPL: 10.13 | Val BPC: 3.3404
+
+============================================================
+📝 EP 1 — 시 생성 테스트 (GLIM v12.0 SlowSemantic+RWKV)
+============================================================
+
+[1] 프롬프트: 봄비가 내리는 저녁,
+----------------------------------------
+봄비가 내리는 저녁, 아 책이 책임을 진다는 감동을 느낀 것이다. 그리고 그 순간인데 그런 기분을 바꿔놓고 있다. 이런 때도 이 세상에서 지금은 당장 정말 내가 가진 미래는 아니 걸린다. 다만 내가 당신을 가웃고 있었다. 하지만 내가 
+  📊 코퍼스재현: 97.0% | 조사정합: 100.0% | 유효구길이: 16.0
+  🧠 주제일관: 50.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 12.8% | 최장일치: 13자 | 평균일치: 6.5자
+
+[2] 프롬프트: 창문에 맺힌 물방울이
+----------------------------------------
+창문에 맺힌 물방울이 나타난다. 이 물결을 하고 있던 한국으로 가서 그렇게 바닷가를 내려다니는 기장이었다.
+"오늘 날 이침 오나 어두운 거야."
+"제가 알아서 해서 그 얘기를 듣는데네. 그건 가억이 안 나는 거야."
+그는 이런 말을 하
+  📊 코퍼스재현: 84.4% | 조사정합: 100.0% | 유효구길이: 5.4
+  🧠 주제일관: 0.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 25.6% | 최장일치: 11자 | 평균일치: 5.3자
+
+[3] 프롬프트: 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 한왕의 성인에 도착하여 마래에서 전파를 다시 열며 번영할 수 있도록 정확하 제대로부터 강한 신세라 공군의 그 한쪽 수정을 거쳐 남아 있었다.
+한번 들어서는 군사는 그 뒤에 자리산을 살감을 표시하고 앉은 채로 물어뜯
+  📊 코퍼스재현: 81.2% | 조사정합: 100.0% | 유효구길이: 6.5
+  🧠 주제일관: 0.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 28.2% | 최장일치: 9자 | 평균일치: 4.4자
+
+[4] 프롬프트: 너 없는 방 안에서
+----------------------------------------
+너 없는 방 안에서 수필 맛을 나온다.
+미침 채비가 하늘과 달팽이를 사작한다.
+물론 그가 소리가 높아, 고통스러웠지만 이무도 없을 수 없다. 여자를 가다리는 것이 없다.
+마래서 하나 같은 사내 아내 같은 시람의 이야기를 들어주어 이주
+  📊 코퍼스재현: 83.9% | 조사정합: 100.0% | 유효구길이: 4.3
+  🧠 주제일관: 25.0% | 프롬프트관련: 0.0%
+  🔬 신규성: 30.8% | 최장일치: 11자 | 평균일치: 4.6자
+
+📊 EP 1 평균 — 재현: 86.6% | 조사: 100.0% | 유효구: 8.1
+🧠 EP 1 평균 — 주제일관: 18.8% | 프롬프트관련: 0.0%
+🔬 EP 1 평균 — 신규성: 24.4% | 최장일치: 11자 | 평균일치: 5.2자
+✅ EP 1 시 생성 완료!
+
+============================================================
+🏆 GLIM v12.0 SlowSemantic+RWKV 완료!
+   Best Val CE: 2.3154 | Best Val BPC: 3.3404
+   ────────────────────────────────
+   BPE baseline:  Val BPC 2.7596
+   GLIM v3.0:     Val BPC 3.2375
+   GLIM v4.3:     Val BPC 2.7960
+   GLIM v7.0:     Val BPC 3.3746
+   GLIM v12.0:    Val BPC 3.3404
+============================================================

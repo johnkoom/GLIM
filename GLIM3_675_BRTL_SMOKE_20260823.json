@@ -1,0 +1,187 @@
+{
+  "experiment": "GLIM3_675_BUDGET_REALLOCATED_TRIADIC_LM_V1",
+  "verdict": "BUDGET_REALLOCATED_TRIADIC_1X_PASS",
+  "configuration": {
+    "seed": 675101,
+    "smoke": true,
+    "train_chars_pool": 100000,
+    "steps": 3,
+    "batch_size": 4,
+    "observed_train_tokens": 768,
+    "seq_len": 64,
+    "dim": 64,
+    "base_layers": 2,
+    "factor_layers": 6,
+    "factor_adapter_width": 150,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "7a299dc3618cc647b0ea4c95e41a649b4283f1059a476c1c0dce4d8b545ea67c",
+    "dependency_674": "ef7c02e43822719c5aa2663d5b472bfa51fae8f78e2af0e28a3ac63b2916ed04",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "9f4890753629983c8360e3a987c9fb25ab9967a98aaff7f0d5bb02ae48dd344e",
+    "test_starts": "df54c9797f51309c980ae51417f4c2ba51d5fda4b00813b953660ed6b043c13d"
+  },
+  "map_audit": {
+    "hangul_rows": 1804,
+    "frequency_bins": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "shuffle_moved_rate": 1.0,
+    "true_tuple_multiset_sha256": "db4b2b659bcb20d0e0c40e452f7d3d06eff00440109389a8855826d6b9764e13",
+    "shuffle_tuple_multiset_sha256": "db4b2b659bcb20d0e0c40e452f7d3d06eff00440109389a8855826d6b9764e13",
+    "token_unique_triples": 1804,
+    "maps_sha256": {
+      "TRUE": "d1466c1e96422b8924c5042a006fc549e6c68727100ba5042e06d5d5256061d3",
+      "TOKEN": "8d2fc01136ade733fe41ceab9a8120260a01af39b3c85c07ad852bb52b1a64a4",
+      "SHUFFLE": "8951938d371680583466a3bac9c82b0c1193f91e30f64f610dbccd607934d353"
+    }
+  },
+  "budget_audit": {
+    "parameter_counts": {
+      "BASE": 336896,
+      "TRUE": 336896,
+      "TOKEN": 336896,
+      "SHUFFLE": 336896
+    },
+    "factor_parameter_identity_max_error": 0.0,
+    "factor_padding_parameters": 87,
+    "factor_useful_parameters": 336809,
+    "base_useful_parameters": 336896,
+    "step0": {
+      "expected_uniform_nll": 7.504942068396171,
+      "max_expected_error": 9.5367431640625e-07,
+      "max_arm_error": 9.5367431640625e-07,
+      "finite": true
+    },
+    "finite": true
+  },
+  "training_curve": [
+    {
+      "step": 1,
+      "seconds": 0.2760024070739746,
+      "train_bpc": {
+        "BASE": 10.820212806667225,
+        "TRUE": 10.824820565849143,
+        "TOKEN": 10.825406682723283,
+        "SHUFFLE": 10.824433260919399
+      }
+    },
+    {
+      "step": 2,
+      "seconds": 0.341325044631958,
+      "train_bpc": {
+        "BASE": 10.812640066584434,
+        "TRUE": 10.792015219162364,
+        "TOKEN": 10.807411793998206,
+        "SHUFFLE": 10.796250807887812
+      }
+    },
+    {
+      "step": 3,
+      "seconds": 0.4049091339111328,
+      "train_bpc": {
+        "BASE": 10.802777893453358,
+        "TRUE": 10.737740246272475,
+        "TOKEN": 10.774132463125648,
+        "SHUFFLE": 10.752511492189779
+      }
+    }
+  ],
+  "evaluation": {
+    "windows": 8,
+    "tokens": 512,
+    "bpc": {
+      "BASE": 10.785174369812012,
+      "TRUE": 10.650899887084961,
+      "TOKEN": 10.722785949707031,
+      "SHUFFLE": 10.68147087097168
+    },
+    "window_bpc": {
+      "BASE": [
+        10.78133773803711,
+        10.788910865783691,
+        10.782463073730469,
+        10.78571605682373,
+        10.787519454956055,
+        10.781183242797852,
+        10.78465461730957,
+        10.7896089553833
+      ],
+      "TRUE": [
+        10.645156860351562,
+        10.673521041870117,
+        10.641507148742676,
+        10.631818771362305,
+        10.653717994689941,
+        10.660026550292969,
+        10.637129783630371,
+        10.664318084716797
+      ],
+      "TOKEN": [
+        10.72059440612793,
+        10.719779968261719,
+        10.721870422363281,
+        10.727331161499023,
+        10.716596603393555,
+        10.73896312713623,
+        10.712386131286621,
+        10.724761962890625
+      ],
+      "SHUFFLE": [
+        10.654871940612793,
+        10.700645446777344,
+        10.693262100219727,
+        10.681851387023926,
+        10.676302909851074,
+        10.676465034484863,
+        10.67926025390625,
+        10.68910026550293
+      ]
+    }
+  },
+  "adjudication": {
+    "comparisons": {
+      "BASE_minus_TRUE": {
+        "mean": 0.13427472114562988,
+        "ci95": [
+          0.12608516216278076,
+          0.1424769252538681
+        ],
+        "positive_rate": 1.0
+      },
+      "TOKEN_minus_TRUE": {
+        "mean": 0.07188594341278076,
+        "ci95": [
+          0.0615586906671524,
+          0.08113266825675965
+        ],
+        "positive_rate": 1.0
+      },
+      "SHUFFLE_minus_TRUE": {
+        "mean": 0.030570387840270996,
+        "ci95": [
+          0.020141476392745973,
+          0.040995666384696955
+        ],
+        "positive_rate": 1.0
+      }
+    },
+    "gates": {
+      "base_minus_true_ge_003_ci_positive": true,
+      "token_minus_true_ge_0015_ci_positive": true,
+      "shuffle_minus_true_ge_0015_ci_positive": true
+    }
+  },
+  "elapsed_seconds": 3.049499034881592,
+  "claim_boundary": "Equal-total-parameter tiny full LM: dense 2-layer token baseline versus 6-layer parallel triadic arms using the embedding/head savings."
+}

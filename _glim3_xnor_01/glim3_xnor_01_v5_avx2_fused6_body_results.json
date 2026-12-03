@@ -1,0 +1,110 @@
+{
+  "code_version": "GLIM3_XNOR_01_V5_AVX2_FUSED6_BODY_PROBE_V1",
+  "verdict": "GLIM3_XNOR_01_V5_AVX2_FUSED6_BODY_REJECTED_AFTER_INDEPENDENT_REPRODUCTION",
+  "performance_opened": false,
+  "mainline_promotion_opened": false,
+  "official_score_change": {"learning": 0, "inference": 0, "output": 0},
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "data_m": 100,
+    "prompt_start": 970000,
+    "prompt_length": 16,
+    "generate_steps": 32,
+    "num_threads": 8,
+    "single_change": "V2 scalar/AoS -> V5 AVX2 SoA4 fused-six-plane",
+    "batch": 1,
+    "output": "PM1 cached FP32 candidate-free full vocabulary"
+  },
+  "asset_hashes": {
+    "card": "98998e22ced10a5ae47330924c53a049d9388ef65be146c8bd071bd36b6e68a3",
+    "v2": "5bcb1b8f3fd4dcc4f00636567010a5756a57d66c3b4628e756c4f4ac6bcee7ad",
+    "v5": "1a0480eab4c52746d5b30d8830f9e522eae1fa143b89eb09f8a3eafda43c14b5",
+    "pm1": "fdc68294f6f5ce73513c11c9d1f1f1b6fef80a842c4c93edd04da913c6e353c5",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "prompt_sha256": "d634e82412bbb983a5beb013a5ad3e42115a681b9044c23835b290b878605e7a"
+  },
+  "assembly_receipt": {
+    "compiled_signatures": 1,
+    "llvm_vector_ctpop": true,
+    "asm_vpshufb": 12,
+    "asm_vpsadbw": 6,
+    "asm_vpopcnt": 0,
+    "asm_scalar_popcnt": 0,
+    "avx2_vector_popcount_lowered": true
+  },
+  "module_equivalence": {
+    "module_count": 41,
+    "unique_shapes": 6,
+    "tested_values": 42251,
+    "mismatches": 0,
+    "max_abs_error": 0.0,
+    "includes_width_58_padding": true
+  },
+  "performance": {
+    "prompt_tokens": 16,
+    "generated_tokens": 32,
+    "rounds": [
+      {
+        "order": ["v2", "v5"],
+        "v2_seconds": 0.823665100033395,
+        "v5_seconds": 0.7096500999759883,
+        "speed_ratio_v2_over_v5": 1.1606636849079068,
+        "all_end_to_end_values_exact": true
+      },
+      {
+        "order": ["v5", "v2"],
+        "v2_seconds": 0.7998314999276772,
+        "v5_seconds": 0.7047164000105113,
+        "speed_ratio_v2_over_v5": 1.1349693293866117,
+        "all_end_to_end_values_exact": true
+      }
+    ],
+    "minimum_speed_ratio_v2_over_v5": 1.1349693293866117,
+    "both_orders_improved": true,
+    "all_end_to_end_values_exact": true,
+    "total_v5_stats": {
+      "calls": 3654,
+      "xnor_words": 313202784,
+      "popcount_words": 313202784,
+      "logical_xnor_bits": 19948800000,
+      "input_pack_calls": 3654
+    }
+  },
+  "v5_kernel_stats": {
+    "calls": 4347,
+    "output_blocks4": 2794958,
+    "fused_words": 17498736,
+    "physical_popcount_lanes": 419969664
+  },
+  "gates": {
+    "llvm_ctpop_v4i64_present": true,
+    "avx2_vector_popcount_lowered": true,
+    "no_scalar_popcnt_in_kernel": true,
+    "actual_v5_xnor_popcount": true,
+    "all_module_shapes_exact": true,
+    "end_to_end_exact": true,
+    "both_orders_faster": true,
+    "minimum_speedup_ge_1_05": true,
+    "fixed_topology": true,
+    "input_contract": true,
+    "budget_le_600s": true
+  },
+  "independent_reproduction": {
+    "status": "FAIL",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "prompt_sha256": "d634e82412bbb983a5beb013a5ad3e42115a681b9044c23835b290b878605e7a",
+    "alternating_pairs": 10,
+    "v2_median_seconds": 0.572593,
+    "v5_median_seconds": 0.570519,
+    "median_time_ratio_v2_over_v5": 1.00364,
+    "pair_ratio_median": 0.99766,
+    "pair_ratio_minimum": 0.97962,
+    "pair_ratio_maximum": 1.08701,
+    "all_end_to_end_values_exact": true,
+    "cache_identity_stable": true,
+    "timed_weight_repack_calls": 0,
+    "reason": "The initial two-pair 1.134969x minimum did not reproduce after cache-controlled repeated timing."
+  },
+  "elapsed_seconds": 7.702726199990138,
+  "claim_boundary": "Exact CPU PM1 batch-1 recurrent-body primitive speed only; semantic scores, GPU, packed backward, training acceleration, cold packing, and output-XNOR speed are not claimed."
+}

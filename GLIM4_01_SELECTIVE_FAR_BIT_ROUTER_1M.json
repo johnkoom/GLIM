@@ -1,0 +1,124 @@
+{
+  "schema": "GLIM4_01_SELECTIVE_FAR_BIT_ROUTER_V1",
+  "verdict": "KILL_SELECTIVE_FAR_BIT_ROUTER",
+  "configuration": {
+    "base_train_chars": 500000,
+    "residual_train_chars": 500000,
+    "calibration_chars": 12500,
+    "test_chars": 12500,
+    "base_table_bits": 23,
+    "train_examples": 200000,
+    "full_feature_count": 128,
+    "far_feature_count": 64,
+    "union_feature_count": 173
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "base_choice_bpc": 5.116617553537828,
+      "selective_far_choice_bpc": 5.084838126750788,
+      "no_far_router_choice_bpc": 5.084351486207873,
+      "gain_over_base_bpc": 0.03177942678703971,
+      "far_advantage_over_no_far_bpc": -0.0004866405429151399,
+      "far_bit_shuffle": {
+        "delta_bpc": 0.0054022078036220205,
+        "ci95_low": 0.0021222394805362897,
+        "ci95_high": 0.008682176126707752,
+        "blocks": 631
+      },
+      "full_models": 51,
+      "far_models": 51,
+      "router_features": 8,
+      "no_far_router_features": 4,
+      "finite": true,
+      "elapsed_seconds": 29.72137099999236
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "base_choice_bpc": 5.240749393025031,
+      "selective_far_choice_bpc": 5.207775477789386,
+      "no_far_router_choice_bpc": 5.208036222730563,
+      "gain_over_base_bpc": 0.032973915235645634,
+      "far_advantage_over_no_far_bpc": 0.00026074494117711566,
+      "far_bit_shuffle": {
+        "delta_bpc": 0.00676176442593841,
+        "ci95_low": 0.0031064780138928627,
+        "ci95_high": 0.010417050837983957,
+        "blocks": 651
+      },
+      "full_models": 49,
+      "far_models": 49,
+      "router_features": 8,
+      "no_far_router_features": 4,
+      "finite": true,
+      "elapsed_seconds": 27.621772000013152
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "base_choice_bpc": 5.137298578538271,
+      "selective_far_choice_bpc": 5.2114244499846825,
+      "no_far_router_choice_bpc": 5.210116749357828,
+      "gain_over_base_bpc": -0.07412587144641147,
+      "far_advantage_over_no_far_bpc": -0.0013077006268540359,
+      "far_bit_shuffle": {
+        "delta_bpc": 0.003087901024375163,
+        "ci95_low": -3.914746748537442e-05,
+        "ci95_high": 0.006214949516235701,
+        "blocks": 684
+      },
+      "full_models": 41,
+      "far_models": 41,
+      "router_features": 8,
+      "no_far_router_features": 4,
+      "finite": true,
+      "elapsed_seconds": 24.48806110001169
+    }
+  },
+  "margins": {
+    "SHUFFLE": 0.1229373510385976,
+    "TOKEN": 0.1265863232338944
+  },
+  "gates": {
+    "true_gain_ge_0_10": false,
+    "far_advantage_ge_0_01": false,
+    "far_shuffle_ci_positive": true,
+    "shuffle_margin_ge_0_10": true,
+    "token_margin_ge_0_10": true,
+    "all_finite": true
+  },
+  "claim_boundary": "sklearn selective-router diagnostic; no integer model, scaling, or 4-02 promotion",
+  "provenance": {
+    "code_sha256": "ce9fc327696cc363b6fcc3d173d5344750b3fedf107218d253264f89104b36ac",
+    "design_sha256": "fad6c85ca720726421b4ce1c2e990c99a418a9c8760571f7e3515e8cc30cee11",
+    "sealed_sha256": "aa327a14d3356239f155c1510b7e10d6c8254a2271fbc3db23407bd374172257",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0c3b08874fe7c12057ba4241603e45883d6e55ff440b433a211d83c9208c56fb",
+      "lengths_sha256": "11a398f842e02429ed1759e300302b20c18659b6e9dfd211e69c3acaeef5a2e9"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "58698f745b31bfa4ca5fa78e3ce6be049158196b2736ab60b83cc17bb1db539c",
+      "lengths_sha256": "7304d78bb598bc5aa40768b493b7b099a462f4598ed267071c93001cbeab7ad7"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 83.21040389998234
+}

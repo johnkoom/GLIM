@@ -1,0 +1,2793 @@
+{
+  "code_version": "GLIM3_151_LOCAL_BIT_ADDRESS_ROUTER_V1",
+  "question": "정답 선행자가 최근 8개 정확주소 안에 있을 때 전역 역전파 없는 포화 정수 갱신이 맞는 주소칸을 배울 수 있는가?",
+  "provenance": {
+    "corpus_zip": "D:\\COPURS_말뭉치\\NIKL_Korean_Multi-layered_Structural_Analysis_Corpus_2025_v1.0.zip",
+    "corpus_zip_sha256": "5e5c554bf408c4de4e804e568d1c9492046fc84ab92c9007eba2358f9157ba78",
+    "member": "SXML2502512312.json",
+    "card_sha256": "60d237dcca5bfb1a9d4bc6249e114278b0ed2f46aae001dd5ebd84362f5e3f4e",
+    "source_sha256": "9782807b86e625c3c8844f026652c62f82785639f33af6744cff9a9e5c767ada"
+  },
+  "dataset": {
+    "documents": 75,
+    "split_documents": {
+      "test": 19,
+      "dev": 15,
+      "train": 41
+    },
+    "queries": 3306,
+    "split_queries": {
+      "test": 799,
+      "dev": 601,
+      "train": 1906
+    },
+    "candidate_present": 2480,
+    "split_candidate_present": {
+      "test": 599,
+      "dev": 459,
+      "train": 1422
+    },
+    "candidate_coverage": 0.7501512401693889,
+    "query_audit": {
+      "중복질의제거": 43,
+      "평가가능질의": 3306,
+      "원시_주어생략": 14181,
+      "보류_이전문장선행자없음": 4642,
+      "보류_정답주소불가": 771,
+      "보류_사건열쇠주소불가": 5419
+    },
+    "integrity": {
+      "unique_words": 4009,
+      "address_collisions": 0,
+      "inverse_mismatches": 0,
+      "future_leaks": 0,
+      "document_boundary_residual": 0
+    }
+  },
+  "feature_contract": {
+    "reversible_frame_bits_per_syllable": 58,
+    "max_syllables_per_word_used_for_routing": 4,
+    "base_dimension": 26,
+    "pair_dimension": 928,
+    "feature_dimension": 954,
+    "address_content_mutated": false,
+    "float_embedding": false,
+    "similarity_search": false,
+    "v_squared_table": false
+  },
+  "local_learning_contract": {
+    "rule": "오답때만 정답특징 더하기-예측특징 빼기",
+    "weight_type": "signed_int16_bounded",
+    "weight_limit": 7,
+    "global_backprop": false,
+    "autograd_calls": 0,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "packed_xnor_executed": 0,
+    "actual_integer_accumulation": true
+  },
+  "latest_subject_baseline": {
+    "queries": 796,
+    "candidate_present": 599,
+    "candidate_coverage": 0.7525125628140703,
+    "correct": 310,
+    "overall_accuracy": 0.38944723618090454,
+    "conditional_accuracy": 0.5175292153589316
+  },
+  "arms": {
+    "rank": {
+      "runs": [
+        {
+          "training": {
+            "seed": 15101,
+            "best_epoch": 5,
+            "best_dev_conditional": 0.55119825708061,
+            "updates": 9057,
+            "nonzero_weights": 17,
+            "saturated_weights": 0,
+            "parameter_count": 26,
+            "parameter_bytes": 52,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 782,
+                "dev_conditional": 0.3681917211328976
+              },
+              {
+                "epoch": 2,
+                "updates": 751,
+                "dev_conditional": 0.42701525054466233
+              },
+              {
+                "epoch": 3,
+                "updates": 758,
+                "dev_conditional": 0.44880174291938996
+              },
+              {
+                "epoch": 4,
+                "updates": 732,
+                "dev_conditional": 0.4880174291938998
+              },
+              {
+                "epoch": 5,
+                "updates": 752,
+                "dev_conditional": 0.55119825708061
+              },
+              {
+                "epoch": 6,
+                "updates": 762,
+                "dev_conditional": 0.43790849673202614
+              },
+              {
+                "epoch": 7,
+                "updates": 755,
+                "dev_conditional": 0.23529411764705882
+              },
+              {
+                "epoch": 8,
+                "updates": 772,
+                "dev_conditional": 0.4400871459694989
+              },
+              {
+                "epoch": 9,
+                "updates": 754,
+                "dev_conditional": 0.3442265795206972
+              },
+              {
+                "epoch": 10,
+                "updates": 730,
+                "dev_conditional": 0.42483660130718953
+              },
+              {
+                "epoch": 11,
+                "updates": 761,
+                "dev_conditional": 0.5098039215686274
+              },
+              {
+                "epoch": 12,
+                "updates": 748,
+                "dev_conditional": 0.3812636165577342
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 307,
+            "overall_accuracy": 0.38567839195979897,
+            "conditional_accuracy": 0.5125208681135225
+          }
+        },
+        {
+          "training": {
+            "seed": 15102,
+            "best_epoch": 2,
+            "best_dev_conditional": 0.5381263616557734,
+            "updates": 9019,
+            "nonzero_weights": 17,
+            "saturated_weights": 0,
+            "parameter_count": 26,
+            "parameter_bytes": 52,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 745,
+                "dev_conditional": 0.40522875816993464
+              },
+              {
+                "epoch": 2,
+                "updates": 773,
+                "dev_conditional": 0.5381263616557734
+              },
+              {
+                "epoch": 3,
+                "updates": 728,
+                "dev_conditional": 0.4684095860566449
+              },
+              {
+                "epoch": 4,
+                "updates": 758,
+                "dev_conditional": 0.5185185185185185
+              },
+              {
+                "epoch": 5,
+                "updates": 747,
+                "dev_conditional": 0.5119825708061002
+              },
+              {
+                "epoch": 6,
+                "updates": 740,
+                "dev_conditional": 0.514161220043573
+              },
+              {
+                "epoch": 7,
+                "updates": 762,
+                "dev_conditional": 0.45751633986928103
+              },
+              {
+                "epoch": 8,
+                "updates": 764,
+                "dev_conditional": 0.5381263616557734
+              },
+              {
+                "epoch": 9,
+                "updates": 733,
+                "dev_conditional": 0.4422657952069717
+              },
+              {
+                "epoch": 10,
+                "updates": 750,
+                "dev_conditional": 0.39869281045751637
+              },
+              {
+                "epoch": 11,
+                "updates": 766,
+                "dev_conditional": 0.3660130718954248
+              },
+              {
+                "epoch": 12,
+                "updates": 753,
+                "dev_conditional": 0.5381263616557734
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 352,
+            "overall_accuracy": 0.44221105527638194,
+            "conditional_accuracy": 0.5876460767946577
+          }
+        },
+        {
+          "training": {
+            "seed": 15103,
+            "best_epoch": 3,
+            "best_dev_conditional": 0.5620915032679739,
+            "updates": 8979,
+            "nonzero_weights": 16,
+            "saturated_weights": 0,
+            "parameter_count": 26,
+            "parameter_bytes": 52,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 740,
+                "dev_conditional": 0.5206971677559913
+              },
+              {
+                "epoch": 2,
+                "updates": 739,
+                "dev_conditional": 0.5076252723311547
+              },
+              {
+                "epoch": 3,
+                "updates": 756,
+                "dev_conditional": 0.5620915032679739
+              },
+              {
+                "epoch": 4,
+                "updates": 745,
+                "dev_conditional": 0.5032679738562091
+              },
+              {
+                "epoch": 5,
+                "updates": 765,
+                "dev_conditional": 0.4139433551198257
+              },
+              {
+                "epoch": 6,
+                "updates": 727,
+                "dev_conditional": 0.5381263616557734
+              },
+              {
+                "epoch": 7,
+                "updates": 757,
+                "dev_conditional": 0.3877995642701525
+              },
+              {
+                "epoch": 8,
+                "updates": 752,
+                "dev_conditional": 0.49019607843137253
+              },
+              {
+                "epoch": 9,
+                "updates": 758,
+                "dev_conditional": 0.4335511982570806
+              },
+              {
+                "epoch": 10,
+                "updates": 769,
+                "dev_conditional": 0.3355119825708061
+              },
+              {
+                "epoch": 11,
+                "updates": 734,
+                "dev_conditional": 0.35947712418300654
+              },
+              {
+                "epoch": 12,
+                "updates": 737,
+                "dev_conditional": 0.42919389978213507
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 323,
+            "overall_accuracy": 0.4057788944723618,
+            "conditional_accuracy": 0.5392320534223706
+          }
+        },
+        {
+          "training": {
+            "seed": 15104,
+            "best_epoch": 7,
+            "best_dev_conditional": 0.5490196078431373,
+            "updates": 8960,
+            "nonzero_weights": 15,
+            "saturated_weights": 0,
+            "parameter_count": 26,
+            "parameter_bytes": 52,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 745,
+                "dev_conditional": 0.477124183006536
+              },
+              {
+                "epoch": 2,
+                "updates": 771,
+                "dev_conditional": 0.4684095860566449
+              },
+              {
+                "epoch": 3,
+                "updates": 736,
+                "dev_conditional": 0.4422657952069717
+              },
+              {
+                "epoch": 4,
+                "updates": 739,
+                "dev_conditional": 0.3899782135076253
+              },
+              {
+                "epoch": 5,
+                "updates": 774,
+                "dev_conditional": 0.4880174291938998
+              },
+              {
+                "epoch": 6,
+                "updates": 715,
+                "dev_conditional": 0.4400871459694989
+              },
+              {
+                "epoch": 7,
+                "updates": 725,
+                "dev_conditional": 0.5490196078431373
+              },
+              {
+                "epoch": 8,
+                "updates": 754,
+                "dev_conditional": 0.48148148148148145
+              },
+              {
+                "epoch": 9,
+                "updates": 747,
+                "dev_conditional": 0.45098039215686275
+              },
+              {
+                "epoch": 10,
+                "updates": 751,
+                "dev_conditional": 0.5446623093681917
+              },
+              {
+                "epoch": 11,
+                "updates": 739,
+                "dev_conditional": 0.37037037037037035
+              },
+              {
+                "epoch": 12,
+                "updates": 764,
+                "dev_conditional": 0.4117647058823529
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 340,
+            "overall_accuracy": 0.4271356783919598,
+            "conditional_accuracy": 0.5676126878130217
+          }
+        },
+        {
+          "training": {
+            "seed": 15105,
+            "best_epoch": 1,
+            "best_dev_conditional": 0.5925925925925926,
+            "updates": 8976,
+            "nonzero_weights": 18,
+            "saturated_weights": 0,
+            "parameter_count": 26,
+            "parameter_bytes": 52,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 742,
+                "dev_conditional": 0.5925925925925926
+              },
+              {
+                "epoch": 2,
+                "updates": 751,
+                "dev_conditional": 0.41612200435729846
+              },
+              {
+                "epoch": 3,
+                "updates": 759,
+                "dev_conditional": 0.3333333333333333
+              },
+              {
+                "epoch": 4,
+                "updates": 731,
+                "dev_conditional": 0.48366013071895425
+              },
+              {
+                "epoch": 5,
+                "updates": 727,
+                "dev_conditional": 0.5054466230936819
+              },
+              {
+                "epoch": 6,
+                "updates": 749,
+                "dev_conditional": 0.3333333333333333
+              },
+              {
+                "epoch": 7,
+                "updates": 775,
+                "dev_conditional": 0.5468409586056645
+              },
+              {
+                "epoch": 8,
+                "updates": 769,
+                "dev_conditional": 0.49673202614379086
+              },
+              {
+                "epoch": 9,
+                "updates": 750,
+                "dev_conditional": 0.4226579520697168
+              },
+              {
+                "epoch": 10,
+                "updates": 740,
+                "dev_conditional": 0.3638344226579521
+              },
+              {
+                "epoch": 11,
+                "updates": 743,
+                "dev_conditional": 0.4553376906318083
+              },
+              {
+                "epoch": 12,
+                "updates": 740,
+                "dev_conditional": 0.3311546840958606
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 341,
+            "overall_accuracy": 0.42839195979899497,
+            "conditional_accuracy": 0.5692821368948247
+          }
+        }
+      ],
+      "mean_overall_accuracy": 0.41783919597989955,
+      "mean_conditional_accuracy": 0.5552587646076794,
+      "best_seed_index_by_dev": 4,
+      "chosen_test": {
+        "queries": 796,
+        "candidate_present": 599,
+        "candidate_coverage": 0.7525125628140703,
+        "correct": 341,
+        "overall_accuracy": 0.42839195979899497,
+        "conditional_accuracy": 0.5692821368948247
+      }
+    },
+    "deranged": {
+      "runs": [
+        {
+          "training": {
+            "seed": 15101,
+            "best_epoch": 10,
+            "best_dev_conditional": 0.3747276688453159,
+            "updates": 10267,
+            "nonzero_weights": 832,
+            "saturated_weights": 84,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 885,
+                "dev_conditional": 0.3420479302832244
+              },
+              {
+                "epoch": 2,
+                "updates": 826,
+                "dev_conditional": 0.35294117647058826
+              },
+              {
+                "epoch": 3,
+                "updates": 879,
+                "dev_conditional": 0.3202614379084967
+              },
+              {
+                "epoch": 4,
+                "updates": 834,
+                "dev_conditional": 0.33986928104575165
+              },
+              {
+                "epoch": 5,
+                "updates": 851,
+                "dev_conditional": 0.3485838779956427
+              },
+              {
+                "epoch": 6,
+                "updates": 839,
+                "dev_conditional": 0.3442265795206972
+              },
+              {
+                "epoch": 7,
+                "updates": 868,
+                "dev_conditional": 0.32461873638344224
+              },
+              {
+                "epoch": 8,
+                "updates": 837,
+                "dev_conditional": 0.30718954248366015
+              },
+              {
+                "epoch": 9,
+                "updates": 837,
+                "dev_conditional": 0.35947712418300654
+              },
+              {
+                "epoch": 10,
+                "updates": 877,
+                "dev_conditional": 0.3747276688453159
+              },
+              {
+                "epoch": 11,
+                "updates": 854,
+                "dev_conditional": 0.3202614379084967
+              },
+              {
+                "epoch": 12,
+                "updates": 880,
+                "dev_conditional": 0.289760348583878
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 242,
+            "overall_accuracy": 0.30402010050251255,
+            "conditional_accuracy": 0.4040066777963272
+          }
+        },
+        {
+          "training": {
+            "seed": 15102,
+            "best_epoch": 7,
+            "best_dev_conditional": 0.45098039215686275,
+            "updates": 10284,
+            "nonzero_weights": 864,
+            "saturated_weights": 87,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 890,
+                "dev_conditional": 0.3442265795206972
+              },
+              {
+                "epoch": 2,
+                "updates": 826,
+                "dev_conditional": 0.35294117647058826
+              },
+              {
+                "epoch": 3,
+                "updates": 881,
+                "dev_conditional": 0.33986928104575165
+              },
+              {
+                "epoch": 4,
+                "updates": 879,
+                "dev_conditional": 0.4008714596949891
+              },
+              {
+                "epoch": 5,
+                "updates": 878,
+                "dev_conditional": 0.32461873638344224
+              },
+              {
+                "epoch": 6,
+                "updates": 869,
+                "dev_conditional": 0.28540305010893247
+              },
+              {
+                "epoch": 7,
+                "updates": 863,
+                "dev_conditional": 0.45098039215686275
+              },
+              {
+                "epoch": 8,
+                "updates": 833,
+                "dev_conditional": 0.3616557734204793
+              },
+              {
+                "epoch": 9,
+                "updates": 820,
+                "dev_conditional": 0.3812636165577342
+              },
+              {
+                "epoch": 10,
+                "updates": 866,
+                "dev_conditional": 0.38562091503267976
+              },
+              {
+                "epoch": 11,
+                "updates": 828,
+                "dev_conditional": 0.3572984749455338
+              },
+              {
+                "epoch": 12,
+                "updates": 851,
+                "dev_conditional": 0.3028322440087146
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 226,
+            "overall_accuracy": 0.28391959798994976,
+            "conditional_accuracy": 0.3772954924874791
+          }
+        },
+        {
+          "training": {
+            "seed": 15103,
+            "best_epoch": 12,
+            "best_dev_conditional": 0.39433551198257083,
+            "updates": 10194,
+            "nonzero_weights": 856,
+            "saturated_weights": 100,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 858,
+                "dev_conditional": 0.3747276688453159
+              },
+              {
+                "epoch": 2,
+                "updates": 860,
+                "dev_conditional": 0.3681917211328976
+              },
+              {
+                "epoch": 3,
+                "updates": 827,
+                "dev_conditional": 0.3899782135076253
+              },
+              {
+                "epoch": 4,
+                "updates": 871,
+                "dev_conditional": 0.3289760348583878
+              },
+              {
+                "epoch": 5,
+                "updates": 871,
+                "dev_conditional": 0.3877995642701525
+              },
+              {
+                "epoch": 6,
+                "updates": 831,
+                "dev_conditional": 0.35076252723311546
+              },
+              {
+                "epoch": 7,
+                "updates": 849,
+                "dev_conditional": 0.3202614379084967
+              },
+              {
+                "epoch": 8,
+                "updates": 822,
+                "dev_conditional": 0.37037037037037035
+              },
+              {
+                "epoch": 9,
+                "updates": 838,
+                "dev_conditional": 0.3464052287581699
+              },
+              {
+                "epoch": 10,
+                "updates": 850,
+                "dev_conditional": 0.37254901960784315
+              },
+              {
+                "epoch": 11,
+                "updates": 847,
+                "dev_conditional": 0.3442265795206972
+              },
+              {
+                "epoch": 12,
+                "updates": 870,
+                "dev_conditional": 0.39433551198257083
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 236,
+            "overall_accuracy": 0.2964824120603015,
+            "conditional_accuracy": 0.39398998330550916
+          }
+        },
+        {
+          "training": {
+            "seed": 15104,
+            "best_epoch": 9,
+            "best_dev_conditional": 0.39651416122004357,
+            "updates": 10252,
+            "nonzero_weights": 852,
+            "saturated_weights": 98,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 888,
+                "dev_conditional": 0.29193899782135074
+              },
+              {
+                "epoch": 2,
+                "updates": 856,
+                "dev_conditional": 0.3572984749455338
+              },
+              {
+                "epoch": 3,
+                "updates": 825,
+                "dev_conditional": 0.2875816993464052
+              },
+              {
+                "epoch": 4,
+                "updates": 830,
+                "dev_conditional": 0.3442265795206972
+              },
+              {
+                "epoch": 5,
+                "updates": 877,
+                "dev_conditional": 0.3333333333333333
+              },
+              {
+                "epoch": 6,
+                "updates": 836,
+                "dev_conditional": 0.3790849673202614
+              },
+              {
+                "epoch": 7,
+                "updates": 854,
+                "dev_conditional": 0.3681917211328976
+              },
+              {
+                "epoch": 8,
+                "updates": 857,
+                "dev_conditional": 0.3355119825708061
+              },
+              {
+                "epoch": 9,
+                "updates": 882,
+                "dev_conditional": 0.39651416122004357
+              },
+              {
+                "epoch": 10,
+                "updates": 838,
+                "dev_conditional": 0.3812636165577342
+              },
+              {
+                "epoch": 11,
+                "updates": 871,
+                "dev_conditional": 0.38344226579520696
+              },
+              {
+                "epoch": 12,
+                "updates": 838,
+                "dev_conditional": 0.38344226579520696
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 247,
+            "overall_accuracy": 0.3103015075376884,
+            "conditional_accuracy": 0.41235392320534225
+          }
+        },
+        {
+          "training": {
+            "seed": 15105,
+            "best_epoch": 7,
+            "best_dev_conditional": 0.42919389978213507,
+            "updates": 10333,
+            "nonzero_weights": 868,
+            "saturated_weights": 107,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 891,
+                "dev_conditional": 0.32679738562091504
+              },
+              {
+                "epoch": 2,
+                "updates": 863,
+                "dev_conditional": 0.3638344226579521
+              },
+              {
+                "epoch": 3,
+                "updates": 865,
+                "dev_conditional": 0.32461873638344224
+              },
+              {
+                "epoch": 4,
+                "updates": 844,
+                "dev_conditional": 0.27450980392156865
+              },
+              {
+                "epoch": 5,
+                "updates": 839,
+                "dev_conditional": 0.37037037037037035
+              },
+              {
+                "epoch": 6,
+                "updates": 844,
+                "dev_conditional": 0.2875816993464052
+              },
+              {
+                "epoch": 7,
+                "updates": 874,
+                "dev_conditional": 0.42919389978213507
+              },
+              {
+                "epoch": 8,
+                "updates": 884,
+                "dev_conditional": 0.3006535947712418
+              },
+              {
+                "epoch": 9,
+                "updates": 866,
+                "dev_conditional": 0.37037037037037035
+              },
+              {
+                "epoch": 10,
+                "updates": 844,
+                "dev_conditional": 0.3638344226579521
+              },
+              {
+                "epoch": 11,
+                "updates": 887,
+                "dev_conditional": 0.3289760348583878
+              },
+              {
+                "epoch": 12,
+                "updates": 832,
+                "dev_conditional": 0.33769063180827885
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 238,
+            "overall_accuracy": 0.2989949748743719,
+            "conditional_accuracy": 0.3973288814691152
+          }
+        }
+      ],
+      "mean_overall_accuracy": 0.29874371859296484,
+      "mean_conditional_accuracy": 0.3969949916527546,
+      "best_seed_index_by_dev": 1,
+      "chosen_test": {
+        "queries": 796,
+        "candidate_present": 599,
+        "candidate_coverage": 0.7525125628140703,
+        "correct": 226,
+        "overall_accuracy": 0.28391959798994976,
+        "conditional_accuracy": 0.3772954924874791
+      }
+    },
+    "aligned": {
+      "runs": [
+        {
+          "training": {
+            "seed": 15101,
+            "best_epoch": 6,
+            "best_dev_conditional": 0.3812636165577342,
+            "updates": 10705,
+            "nonzero_weights": 869,
+            "saturated_weights": 67,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 899,
+                "dev_conditional": 0.3660130718954248
+              },
+              {
+                "epoch": 2,
+                "updates": 885,
+                "dev_conditional": 0.35947712418300654
+              },
+              {
+                "epoch": 3,
+                "updates": 894,
+                "dev_conditional": 0.35947712418300654
+              },
+              {
+                "epoch": 4,
+                "updates": 886,
+                "dev_conditional": 0.355119825708061
+              },
+              {
+                "epoch": 5,
+                "updates": 916,
+                "dev_conditional": 0.35947712418300654
+              },
+              {
+                "epoch": 6,
+                "updates": 890,
+                "dev_conditional": 0.3812636165577342
+              },
+              {
+                "epoch": 7,
+                "updates": 895,
+                "dev_conditional": 0.35076252723311546
+              },
+              {
+                "epoch": 8,
+                "updates": 905,
+                "dev_conditional": 0.289760348583878
+              },
+              {
+                "epoch": 9,
+                "updates": 889,
+                "dev_conditional": 0.3769063180827887
+              },
+              {
+                "epoch": 10,
+                "updates": 886,
+                "dev_conditional": 0.28322440087145967
+              },
+              {
+                "epoch": 11,
+                "updates": 876,
+                "dev_conditional": 0.35947712418300654
+              },
+              {
+                "epoch": 12,
+                "updates": 884,
+                "dev_conditional": 0.32679738562091504
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 211,
+            "overall_accuracy": 0.2650753768844221,
+            "conditional_accuracy": 0.35225375626043404
+          }
+        },
+        {
+          "training": {
+            "seed": 15102,
+            "best_epoch": 7,
+            "best_dev_conditional": 0.4226579520697168,
+            "updates": 10718,
+            "nonzero_weights": 826,
+            "saturated_weights": 81,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 912,
+                "dev_conditional": 0.4117647058823529
+              },
+              {
+                "epoch": 2,
+                "updates": 897,
+                "dev_conditional": 0.25925925925925924
+              },
+              {
+                "epoch": 3,
+                "updates": 902,
+                "dev_conditional": 0.38344226579520696
+              },
+              {
+                "epoch": 4,
+                "updates": 888,
+                "dev_conditional": 0.30501089324618735
+              },
+              {
+                "epoch": 5,
+                "updates": 888,
+                "dev_conditional": 0.3420479302832244
+              },
+              {
+                "epoch": 6,
+                "updates": 903,
+                "dev_conditional": 0.29193899782135074
+              },
+              {
+                "epoch": 7,
+                "updates": 893,
+                "dev_conditional": 0.4226579520697168
+              },
+              {
+                "epoch": 8,
+                "updates": 889,
+                "dev_conditional": 0.355119825708061
+              },
+              {
+                "epoch": 9,
+                "updates": 898,
+                "dev_conditional": 0.40305010893246185
+              },
+              {
+                "epoch": 10,
+                "updates": 882,
+                "dev_conditional": 0.3899782135076253
+              },
+              {
+                "epoch": 11,
+                "updates": 871,
+                "dev_conditional": 0.4226579520697168
+              },
+              {
+                "epoch": 12,
+                "updates": 895,
+                "dev_conditional": 0.3638344226579521
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 178,
+            "overall_accuracy": 0.2236180904522613,
+            "conditional_accuracy": 0.29716193656093487
+          }
+        },
+        {
+          "training": {
+            "seed": 15103,
+            "best_epoch": 1,
+            "best_dev_conditional": 0.41830065359477125,
+            "updates": 10711,
+            "nonzero_weights": 786,
+            "saturated_weights": 41,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 911,
+                "dev_conditional": 0.41830065359477125
+              },
+              {
+                "epoch": 2,
+                "updates": 890,
+                "dev_conditional": 0.3485838779956427
+              },
+              {
+                "epoch": 3,
+                "updates": 891,
+                "dev_conditional": 0.4117647058823529
+              },
+              {
+                "epoch": 4,
+                "updates": 879,
+                "dev_conditional": 0.3572984749455338
+              },
+              {
+                "epoch": 5,
+                "updates": 882,
+                "dev_conditional": 0.39433551198257083
+              },
+              {
+                "epoch": 6,
+                "updates": 885,
+                "dev_conditional": 0.33769063180827885
+              },
+              {
+                "epoch": 7,
+                "updates": 904,
+                "dev_conditional": 0.38344226579520696
+              },
+              {
+                "epoch": 8,
+                "updates": 882,
+                "dev_conditional": 0.3616557734204793
+              },
+              {
+                "epoch": 9,
+                "updates": 908,
+                "dev_conditional": 0.2962962962962963
+              },
+              {
+                "epoch": 10,
+                "updates": 879,
+                "dev_conditional": 0.39869281045751637
+              },
+              {
+                "epoch": 11,
+                "updates": 905,
+                "dev_conditional": 0.37254901960784315
+              },
+              {
+                "epoch": 12,
+                "updates": 895,
+                "dev_conditional": 0.35294117647058826
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 225,
+            "overall_accuracy": 0.28266331658291455,
+            "conditional_accuracy": 0.3756260434056761
+          }
+        },
+        {
+          "training": {
+            "seed": 15104,
+            "best_epoch": 12,
+            "best_dev_conditional": 0.4095860566448802,
+            "updates": 10675,
+            "nonzero_weights": 802,
+            "saturated_weights": 83,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 907,
+                "dev_conditional": 0.29193899782135074
+              },
+              {
+                "epoch": 2,
+                "updates": 906,
+                "dev_conditional": 0.40305010893246185
+              },
+              {
+                "epoch": 3,
+                "updates": 910,
+                "dev_conditional": 0.3006535947712418
+              },
+              {
+                "epoch": 4,
+                "updates": 880,
+                "dev_conditional": 0.3638344226579521
+              },
+              {
+                "epoch": 5,
+                "updates": 876,
+                "dev_conditional": 0.3333333333333333
+              },
+              {
+                "epoch": 6,
+                "updates": 892,
+                "dev_conditional": 0.3747276688453159
+              },
+              {
+                "epoch": 7,
+                "updates": 870,
+                "dev_conditional": 0.3420479302832244
+              },
+              {
+                "epoch": 8,
+                "updates": 871,
+                "dev_conditional": 0.3159041394335512
+              },
+              {
+                "epoch": 9,
+                "updates": 913,
+                "dev_conditional": 0.4008714596949891
+              },
+              {
+                "epoch": 10,
+                "updates": 875,
+                "dev_conditional": 0.3616557734204793
+              },
+              {
+                "epoch": 11,
+                "updates": 884,
+                "dev_conditional": 0.3224400871459695
+              },
+              {
+                "epoch": 12,
+                "updates": 891,
+                "dev_conditional": 0.4095860566448802
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 221,
+            "overall_accuracy": 0.2776381909547739,
+            "conditional_accuracy": 0.36894824707846413
+          }
+        },
+        {
+          "training": {
+            "seed": 15105,
+            "best_epoch": 7,
+            "best_dev_conditional": 0.4335511982570806,
+            "updates": 10720,
+            "nonzero_weights": 886,
+            "saturated_weights": 91,
+            "parameter_count": 954,
+            "parameter_bytes": 1908,
+            "history": [
+              {
+                "epoch": 1,
+                "updates": 913,
+                "dev_conditional": 0.3289760348583878
+              },
+              {
+                "epoch": 2,
+                "updates": 908,
+                "dev_conditional": 0.3899782135076253
+              },
+              {
+                "epoch": 3,
+                "updates": 918,
+                "dev_conditional": 0.40305010893246185
+              },
+              {
+                "epoch": 4,
+                "updates": 884,
+                "dev_conditional": 0.37037037037037035
+              },
+              {
+                "epoch": 5,
+                "updates": 858,
+                "dev_conditional": 0.3159041394335512
+              },
+              {
+                "epoch": 6,
+                "updates": 879,
+                "dev_conditional": 0.30501089324618735
+              },
+              {
+                "epoch": 7,
+                "updates": 916,
+                "dev_conditional": 0.4335511982570806
+              },
+              {
+                "epoch": 8,
+                "updates": 898,
+                "dev_conditional": 0.2788671023965142
+              },
+              {
+                "epoch": 9,
+                "updates": 883,
+                "dev_conditional": 0.32679738562091504
+              },
+              {
+                "epoch": 10,
+                "updates": 881,
+                "dev_conditional": 0.3616557734204793
+              },
+              {
+                "epoch": 11,
+                "updates": 906,
+                "dev_conditional": 0.25054466230936817
+              },
+              {
+                "epoch": 12,
+                "updates": 876,
+                "dev_conditional": 0.37254901960784315
+              }
+            ]
+          },
+          "test": {
+            "queries": 796,
+            "candidate_present": 599,
+            "candidate_coverage": 0.7525125628140703,
+            "correct": 208,
+            "overall_accuracy": 0.2613065326633166,
+            "conditional_accuracy": 0.34724540901502504
+          }
+        }
+      ],
+      "mean_overall_accuracy": 0.2620603015075377,
+      "mean_conditional_accuracy": 0.34824707846410685,
+      "best_seed_index_by_dev": 4,
+      "chosen_test": {
+        "queries": 796,
+        "candidate_present": 599,
+        "candidate_coverage": 0.7525125628140703,
+        "correct": 208,
+        "overall_accuracy": 0.2613065326633166,
+        "conditional_accuracy": 0.34724540901502504
+      }
+    }
+  },
+  "shuffled_label_controls": {
+    "count": 16,
+    "runs": [
+      {
+        "seed": 151100,
+        "training": {
+          "seed": 151100,
+          "best_epoch": 3,
+          "best_dev_conditional": 0.39433551198257083,
+          "updates": 12798,
+          "nonzero_weights": 797,
+          "saturated_weights": 55,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1106,
+              "dev_conditional": 0.2570806100217865
+            },
+            {
+              "epoch": 2,
+              "updates": 1051,
+              "dev_conditional": 0.3420479302832244
+            },
+            {
+              "epoch": 3,
+              "updates": 1052,
+              "dev_conditional": 0.39433551198257083
+            },
+            {
+              "epoch": 4,
+              "updates": 1057,
+              "dev_conditional": 0.27233115468409586
+            },
+            {
+              "epoch": 5,
+              "updates": 1065,
+              "dev_conditional": 0.20915032679738563
+            },
+            {
+              "epoch": 6,
+              "updates": 1068,
+              "dev_conditional": 0.3093681917211329
+            },
+            {
+              "epoch": 7,
+              "updates": 1073,
+              "dev_conditional": 0.23965141612200436
+            },
+            {
+              "epoch": 8,
+              "updates": 1058,
+              "dev_conditional": 0.33769063180827885
+            },
+            {
+              "epoch": 9,
+              "updates": 1088,
+              "dev_conditional": 0.26143790849673204
+            },
+            {
+              "epoch": 10,
+              "updates": 1073,
+              "dev_conditional": 0.25054466230936817
+            },
+            {
+              "epoch": 11,
+              "updates": 1058,
+              "dev_conditional": 0.2984749455337691
+            },
+            {
+              "epoch": 12,
+              "updates": 1049,
+              "dev_conditional": 0.23529411764705882
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 191,
+          "overall_accuracy": 0.2399497487437186,
+          "conditional_accuracy": 0.31886477462437396
+        }
+      },
+      {
+        "seed": 151101,
+        "training": {
+          "seed": 151101,
+          "best_epoch": 4,
+          "best_dev_conditional": 0.42701525054466233,
+          "updates": 12810,
+          "nonzero_weights": 764,
+          "saturated_weights": 67,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1084,
+              "dev_conditional": 0.3224400871459695
+            },
+            {
+              "epoch": 2,
+              "updates": 1044,
+              "dev_conditional": 0.3681917211328976
+            },
+            {
+              "epoch": 3,
+              "updates": 1064,
+              "dev_conditional": 0.3311546840958606
+            },
+            {
+              "epoch": 4,
+              "updates": 1062,
+              "dev_conditional": 0.42701525054466233
+            },
+            {
+              "epoch": 5,
+              "updates": 1069,
+              "dev_conditional": 0.2374727668845316
+            },
+            {
+              "epoch": 6,
+              "updates": 1061,
+              "dev_conditional": 0.23965141612200436
+            },
+            {
+              "epoch": 7,
+              "updates": 1070,
+              "dev_conditional": 0.2875816993464052
+            },
+            {
+              "epoch": 8,
+              "updates": 1055,
+              "dev_conditional": 0.3616557734204793
+            },
+            {
+              "epoch": 9,
+              "updates": 1085,
+              "dev_conditional": 0.2962962962962963
+            },
+            {
+              "epoch": 10,
+              "updates": 1091,
+              "dev_conditional": 0.26143790849673204
+            },
+            {
+              "epoch": 11,
+              "updates": 1078,
+              "dev_conditional": 0.2788671023965142
+            },
+            {
+              "epoch": 12,
+              "updates": 1047,
+              "dev_conditional": 0.3638344226579521
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 208,
+          "overall_accuracy": 0.2613065326633166,
+          "conditional_accuracy": 0.34724540901502504
+        }
+      },
+      {
+        "seed": 151102,
+        "training": {
+          "seed": 151102,
+          "best_epoch": 10,
+          "best_dev_conditional": 0.4117647058823529,
+          "updates": 12810,
+          "nonzero_weights": 851,
+          "saturated_weights": 76,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1049,
+              "dev_conditional": 0.2788671023965142
+            },
+            {
+              "epoch": 2,
+              "updates": 1067,
+              "dev_conditional": 0.3093681917211329
+            },
+            {
+              "epoch": 3,
+              "updates": 1075,
+              "dev_conditional": 0.289760348583878
+            },
+            {
+              "epoch": 4,
+              "updates": 1063,
+              "dev_conditional": 0.29411764705882354
+            },
+            {
+              "epoch": 5,
+              "updates": 1066,
+              "dev_conditional": 0.35947712418300654
+            },
+            {
+              "epoch": 6,
+              "updates": 1078,
+              "dev_conditional": 0.32679738562091504
+            },
+            {
+              "epoch": 7,
+              "updates": 1049,
+              "dev_conditional": 0.37254901960784315
+            },
+            {
+              "epoch": 8,
+              "updates": 1049,
+              "dev_conditional": 0.2962962962962963
+            },
+            {
+              "epoch": 9,
+              "updates": 1069,
+              "dev_conditional": 0.23311546840958605
+            },
+            {
+              "epoch": 10,
+              "updates": 1072,
+              "dev_conditional": 0.4117647058823529
+            },
+            {
+              "epoch": 11,
+              "updates": 1097,
+              "dev_conditional": 0.3681917211328976
+            },
+            {
+              "epoch": 12,
+              "updates": 1076,
+              "dev_conditional": 0.29193899782135074
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 185,
+          "overall_accuracy": 0.23241206030150754,
+          "conditional_accuracy": 0.3088480801335559
+        }
+      },
+      {
+        "seed": 151103,
+        "training": {
+          "seed": 151103,
+          "best_epoch": 9,
+          "best_dev_conditional": 0.39215686274509803,
+          "updates": 12779,
+          "nonzero_weights": 747,
+          "saturated_weights": 77,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1119,
+              "dev_conditional": 0.33986928104575165
+            },
+            {
+              "epoch": 2,
+              "updates": 1059,
+              "dev_conditional": 0.30501089324618735
+            },
+            {
+              "epoch": 3,
+              "updates": 1053,
+              "dev_conditional": 0.32679738562091504
+            },
+            {
+              "epoch": 4,
+              "updates": 1051,
+              "dev_conditional": 0.2679738562091503
+            },
+            {
+              "epoch": 5,
+              "updates": 1064,
+              "dev_conditional": 0.29193899782135074
+            },
+            {
+              "epoch": 6,
+              "updates": 1058,
+              "dev_conditional": 0.26143790849673204
+            },
+            {
+              "epoch": 7,
+              "updates": 1064,
+              "dev_conditional": 0.2440087145969499
+            },
+            {
+              "epoch": 8,
+              "updates": 1063,
+              "dev_conditional": 0.3355119825708061
+            },
+            {
+              "epoch": 9,
+              "updates": 1064,
+              "dev_conditional": 0.39215686274509803
+            },
+            {
+              "epoch": 10,
+              "updates": 1048,
+              "dev_conditional": 0.2549019607843137
+            },
+            {
+              "epoch": 11,
+              "updates": 1059,
+              "dev_conditional": 0.24618736383442266
+            },
+            {
+              "epoch": 12,
+              "updates": 1077,
+              "dev_conditional": 0.2766884531590414
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 210,
+          "overall_accuracy": 0.2638190954773869,
+          "conditional_accuracy": 0.35058430717863104
+        }
+      },
+      {
+        "seed": 151104,
+        "training": {
+          "seed": 151104,
+          "best_epoch": 7,
+          "best_dev_conditional": 0.3747276688453159,
+          "updates": 12743,
+          "nonzero_weights": 830,
+          "saturated_weights": 78,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1047,
+              "dev_conditional": 0.33769063180827885
+            },
+            {
+              "epoch": 2,
+              "updates": 1065,
+              "dev_conditional": 0.2984749455337691
+            },
+            {
+              "epoch": 3,
+              "updates": 1052,
+              "dev_conditional": 0.355119825708061
+            },
+            {
+              "epoch": 4,
+              "updates": 1091,
+              "dev_conditional": 0.31808278867102396
+            },
+            {
+              "epoch": 5,
+              "updates": 1076,
+              "dev_conditional": 0.30501089324618735
+            },
+            {
+              "epoch": 6,
+              "updates": 1049,
+              "dev_conditional": 0.2984749455337691
+            },
+            {
+              "epoch": 7,
+              "updates": 1050,
+              "dev_conditional": 0.3747276688453159
+            },
+            {
+              "epoch": 8,
+              "updates": 1038,
+              "dev_conditional": 0.3333333333333333
+            },
+            {
+              "epoch": 9,
+              "updates": 1083,
+              "dev_conditional": 0.3115468409586057
+            },
+            {
+              "epoch": 10,
+              "updates": 1066,
+              "dev_conditional": 0.21350762527233116
+            },
+            {
+              "epoch": 11,
+              "updates": 1061,
+              "dev_conditional": 0.3464052287581699
+            },
+            {
+              "epoch": 12,
+              "updates": 1065,
+              "dev_conditional": 0.3311546840958606
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 186,
+          "overall_accuracy": 0.23366834170854273,
+          "conditional_accuracy": 0.3105175292153589
+        }
+      },
+      {
+        "seed": 151105,
+        "training": {
+          "seed": 151105,
+          "best_epoch": 8,
+          "best_dev_conditional": 0.35294117647058826,
+          "updates": 12910,
+          "nonzero_weights": 858,
+          "saturated_weights": 65,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1084,
+              "dev_conditional": 0.2701525054466231
+            },
+            {
+              "epoch": 2,
+              "updates": 1085,
+              "dev_conditional": 0.2875816993464052
+            },
+            {
+              "epoch": 3,
+              "updates": 1059,
+              "dev_conditional": 0.3115468409586057
+            },
+            {
+              "epoch": 4,
+              "updates": 1057,
+              "dev_conditional": 0.2701525054466231
+            },
+            {
+              "epoch": 5,
+              "updates": 1054,
+              "dev_conditional": 0.21568627450980393
+            },
+            {
+              "epoch": 6,
+              "updates": 1088,
+              "dev_conditional": 0.3224400871459695
+            },
+            {
+              "epoch": 7,
+              "updates": 1080,
+              "dev_conditional": 0.29411764705882354
+            },
+            {
+              "epoch": 8,
+              "updates": 1061,
+              "dev_conditional": 0.35294117647058826
+            },
+            {
+              "epoch": 9,
+              "updates": 1099,
+              "dev_conditional": 0.3485838779956427
+            },
+            {
+              "epoch": 10,
+              "updates": 1077,
+              "dev_conditional": 0.35076252723311546
+            },
+            {
+              "epoch": 11,
+              "updates": 1071,
+              "dev_conditional": 0.2875816993464052
+            },
+            {
+              "epoch": 12,
+              "updates": 1095,
+              "dev_conditional": 0.3159041394335512
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 174,
+          "overall_accuracy": 0.2185929648241206,
+          "conditional_accuracy": 0.2904841402337229
+        }
+      },
+      {
+        "seed": 151106,
+        "training": {
+          "seed": 151106,
+          "best_epoch": 8,
+          "best_dev_conditional": 0.38344226579520696,
+          "updates": 12723,
+          "nonzero_weights": 864,
+          "saturated_weights": 77,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1055,
+              "dev_conditional": 0.3028322440087146
+            },
+            {
+              "epoch": 2,
+              "updates": 1067,
+              "dev_conditional": 0.27450980392156865
+            },
+            {
+              "epoch": 3,
+              "updates": 1046,
+              "dev_conditional": 0.3790849673202614
+            },
+            {
+              "epoch": 4,
+              "updates": 1063,
+              "dev_conditional": 0.3355119825708061
+            },
+            {
+              "epoch": 5,
+              "updates": 1042,
+              "dev_conditional": 0.3028322440087146
+            },
+            {
+              "epoch": 6,
+              "updates": 1076,
+              "dev_conditional": 0.30718954248366015
+            },
+            {
+              "epoch": 7,
+              "updates": 1071,
+              "dev_conditional": 0.3464052287581699
+            },
+            {
+              "epoch": 8,
+              "updates": 1077,
+              "dev_conditional": 0.38344226579520696
+            },
+            {
+              "epoch": 9,
+              "updates": 1058,
+              "dev_conditional": 0.26143790849673204
+            },
+            {
+              "epoch": 10,
+              "updates": 1041,
+              "dev_conditional": 0.289760348583878
+            },
+            {
+              "epoch": 11,
+              "updates": 1047,
+              "dev_conditional": 0.22440087145969498
+            },
+            {
+              "epoch": 12,
+              "updates": 1080,
+              "dev_conditional": 0.23311546840958605
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 184,
+          "overall_accuracy": 0.23115577889447236,
+          "conditional_accuracy": 0.3071786310517529
+        }
+      },
+      {
+        "seed": 151107,
+        "training": {
+          "seed": 151107,
+          "best_epoch": 8,
+          "best_dev_conditional": 0.3812636165577342,
+          "updates": 12663,
+          "nonzero_weights": 798,
+          "saturated_weights": 70,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1054,
+              "dev_conditional": 0.2570806100217865
+            },
+            {
+              "epoch": 2,
+              "updates": 1043,
+              "dev_conditional": 0.3115468409586057
+            },
+            {
+              "epoch": 3,
+              "updates": 1065,
+              "dev_conditional": 0.28540305010893247
+            },
+            {
+              "epoch": 4,
+              "updates": 1069,
+              "dev_conditional": 0.26143790849673204
+            },
+            {
+              "epoch": 5,
+              "updates": 1059,
+              "dev_conditional": 0.23965141612200436
+            },
+            {
+              "epoch": 6,
+              "updates": 1050,
+              "dev_conditional": 0.23965141612200436
+            },
+            {
+              "epoch": 7,
+              "updates": 1069,
+              "dev_conditional": 0.3420479302832244
+            },
+            {
+              "epoch": 8,
+              "updates": 1057,
+              "dev_conditional": 0.3812636165577342
+            },
+            {
+              "epoch": 9,
+              "updates": 1057,
+              "dev_conditional": 0.3485838779956427
+            },
+            {
+              "epoch": 10,
+              "updates": 1050,
+              "dev_conditional": 0.28322440087145967
+            },
+            {
+              "epoch": 11,
+              "updates": 1037,
+              "dev_conditional": 0.3333333333333333
+            },
+            {
+              "epoch": 12,
+              "updates": 1053,
+              "dev_conditional": 0.24618736383442266
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 180,
+          "overall_accuracy": 0.22613065326633167,
+          "conditional_accuracy": 0.3005008347245409
+        }
+      },
+      {
+        "seed": 151108,
+        "training": {
+          "seed": 151108,
+          "best_epoch": 4,
+          "best_dev_conditional": 0.3660130718954248,
+          "updates": 12799,
+          "nonzero_weights": 791,
+          "saturated_weights": 75,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1073,
+              "dev_conditional": 0.2962962962962963
+            },
+            {
+              "epoch": 2,
+              "updates": 1083,
+              "dev_conditional": 0.29411764705882354
+            },
+            {
+              "epoch": 3,
+              "updates": 1057,
+              "dev_conditional": 0.25925925925925924
+            },
+            {
+              "epoch": 4,
+              "updates": 1062,
+              "dev_conditional": 0.3660130718954248
+            },
+            {
+              "epoch": 5,
+              "updates": 1031,
+              "dev_conditional": 0.22657952069716775
+            },
+            {
+              "epoch": 6,
+              "updates": 1077,
+              "dev_conditional": 0.22875816993464052
+            },
+            {
+              "epoch": 7,
+              "updates": 1052,
+              "dev_conditional": 0.23311546840958605
+            },
+            {
+              "epoch": 8,
+              "updates": 1065,
+              "dev_conditional": 0.20915032679738563
+            },
+            {
+              "epoch": 9,
+              "updates": 1081,
+              "dev_conditional": 0.3442265795206972
+            },
+            {
+              "epoch": 10,
+              "updates": 1083,
+              "dev_conditional": 0.2222222222222222
+            },
+            {
+              "epoch": 11,
+              "updates": 1057,
+              "dev_conditional": 0.3006535947712418
+            },
+            {
+              "epoch": 12,
+              "updates": 1078,
+              "dev_conditional": 0.23093681917211328
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 215,
+          "overall_accuracy": 0.2701005025125628,
+          "conditional_accuracy": 0.3589315525876461
+        }
+      },
+      {
+        "seed": 151109,
+        "training": {
+          "seed": 151109,
+          "best_epoch": 9,
+          "best_dev_conditional": 0.3899782135076253,
+          "updates": 12781,
+          "nonzero_weights": 819,
+          "saturated_weights": 55,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1071,
+              "dev_conditional": 0.2636165577342048
+            },
+            {
+              "epoch": 2,
+              "updates": 1048,
+              "dev_conditional": 0.3355119825708061
+            },
+            {
+              "epoch": 3,
+              "updates": 1062,
+              "dev_conditional": 0.2113289760348584
+            },
+            {
+              "epoch": 4,
+              "updates": 1048,
+              "dev_conditional": 0.29411764705882354
+            },
+            {
+              "epoch": 5,
+              "updates": 1077,
+              "dev_conditional": 0.3311546840958606
+            },
+            {
+              "epoch": 6,
+              "updates": 1078,
+              "dev_conditional": 0.3616557734204793
+            },
+            {
+              "epoch": 7,
+              "updates": 1089,
+              "dev_conditional": 0.27233115468409586
+            },
+            {
+              "epoch": 8,
+              "updates": 1051,
+              "dev_conditional": 0.2984749455337691
+            },
+            {
+              "epoch": 9,
+              "updates": 1062,
+              "dev_conditional": 0.3899782135076253
+            },
+            {
+              "epoch": 10,
+              "updates": 1073,
+              "dev_conditional": 0.289760348583878
+            },
+            {
+              "epoch": 11,
+              "updates": 1060,
+              "dev_conditional": 0.35947712418300654
+            },
+            {
+              "epoch": 12,
+              "updates": 1062,
+              "dev_conditional": 0.3572984749455338
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 197,
+          "overall_accuracy": 0.24748743718592964,
+          "conditional_accuracy": 0.328881469115192
+        }
+      },
+      {
+        "seed": 151110,
+        "training": {
+          "seed": 151110,
+          "best_epoch": 10,
+          "best_dev_conditional": 0.38562091503267976,
+          "updates": 12825,
+          "nonzero_weights": 866,
+          "saturated_weights": 54,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1079,
+              "dev_conditional": 0.2222222222222222
+            },
+            {
+              "epoch": 2,
+              "updates": 1078,
+              "dev_conditional": 0.2679738562091503
+            },
+            {
+              "epoch": 3,
+              "updates": 1055,
+              "dev_conditional": 0.3464052287581699
+            },
+            {
+              "epoch": 4,
+              "updates": 1070,
+              "dev_conditional": 0.3289760348583878
+            },
+            {
+              "epoch": 5,
+              "updates": 1079,
+              "dev_conditional": 0.27233115468409586
+            },
+            {
+              "epoch": 6,
+              "updates": 1044,
+              "dev_conditional": 0.28540305010893247
+            },
+            {
+              "epoch": 7,
+              "updates": 1060,
+              "dev_conditional": 0.30501089324618735
+            },
+            {
+              "epoch": 8,
+              "updates": 1104,
+              "dev_conditional": 0.355119825708061
+            },
+            {
+              "epoch": 9,
+              "updates": 1040,
+              "dev_conditional": 0.27450980392156865
+            },
+            {
+              "epoch": 10,
+              "updates": 1084,
+              "dev_conditional": 0.38562091503267976
+            },
+            {
+              "epoch": 11,
+              "updates": 1059,
+              "dev_conditional": 0.29193899782135074
+            },
+            {
+              "epoch": 12,
+              "updates": 1073,
+              "dev_conditional": 0.2570806100217865
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 222,
+          "overall_accuracy": 0.27889447236180903,
+          "conditional_accuracy": 0.37061769616026713
+        }
+      },
+      {
+        "seed": 151111,
+        "training": {
+          "seed": 151111,
+          "best_epoch": 6,
+          "best_dev_conditional": 0.3899782135076253,
+          "updates": 12788,
+          "nonzero_weights": 773,
+          "saturated_weights": 65,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1083,
+              "dev_conditional": 0.3464052287581699
+            },
+            {
+              "epoch": 2,
+              "updates": 1084,
+              "dev_conditional": 0.24183006535947713
+            },
+            {
+              "epoch": 3,
+              "updates": 1063,
+              "dev_conditional": 0.2636165577342048
+            },
+            {
+              "epoch": 4,
+              "updates": 1075,
+              "dev_conditional": 0.2374727668845316
+            },
+            {
+              "epoch": 5,
+              "updates": 1071,
+              "dev_conditional": 0.3159041394335512
+            },
+            {
+              "epoch": 6,
+              "updates": 1040,
+              "dev_conditional": 0.3899782135076253
+            },
+            {
+              "epoch": 7,
+              "updates": 1060,
+              "dev_conditional": 0.33769063180827885
+            },
+            {
+              "epoch": 8,
+              "updates": 1073,
+              "dev_conditional": 0.3006535947712418
+            },
+            {
+              "epoch": 9,
+              "updates": 1075,
+              "dev_conditional": 0.3028322440087146
+            },
+            {
+              "epoch": 10,
+              "updates": 1054,
+              "dev_conditional": 0.29193899782135074
+            },
+            {
+              "epoch": 11,
+              "updates": 1074,
+              "dev_conditional": 0.23093681917211328
+            },
+            {
+              "epoch": 12,
+              "updates": 1036,
+              "dev_conditional": 0.3289760348583878
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 213,
+          "overall_accuracy": 0.2675879396984925,
+          "conditional_accuracy": 0.3555926544240401
+        }
+      },
+      {
+        "seed": 151112,
+        "training": {
+          "seed": 151112,
+          "best_epoch": 8,
+          "best_dev_conditional": 0.39433551198257083,
+          "updates": 12753,
+          "nonzero_weights": 823,
+          "saturated_weights": 73,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1063,
+              "dev_conditional": 0.24836601307189543
+            },
+            {
+              "epoch": 2,
+              "updates": 1057,
+              "dev_conditional": 0.33769063180827885
+            },
+            {
+              "epoch": 3,
+              "updates": 1068,
+              "dev_conditional": 0.3660130718954248
+            },
+            {
+              "epoch": 4,
+              "updates": 1054,
+              "dev_conditional": 0.3485838779956427
+            },
+            {
+              "epoch": 5,
+              "updates": 1072,
+              "dev_conditional": 0.2636165577342048
+            },
+            {
+              "epoch": 6,
+              "updates": 1095,
+              "dev_conditional": 0.3355119825708061
+            },
+            {
+              "epoch": 7,
+              "updates": 1051,
+              "dev_conditional": 0.2549019607843137
+            },
+            {
+              "epoch": 8,
+              "updates": 1054,
+              "dev_conditional": 0.39433551198257083
+            },
+            {
+              "epoch": 9,
+              "updates": 1064,
+              "dev_conditional": 0.24836601307189543
+            },
+            {
+              "epoch": 10,
+              "updates": 1078,
+              "dev_conditional": 0.3006535947712418
+            },
+            {
+              "epoch": 11,
+              "updates": 1044,
+              "dev_conditional": 0.2962962962962963
+            },
+            {
+              "epoch": 12,
+              "updates": 1053,
+              "dev_conditional": 0.24836601307189543
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 235,
+          "overall_accuracy": 0.2952261306532663,
+          "conditional_accuracy": 0.39232053422370616
+        }
+      },
+      {
+        "seed": 151113,
+        "training": {
+          "seed": 151113,
+          "best_epoch": 1,
+          "best_dev_conditional": 0.35294117647058826,
+          "updates": 12917,
+          "nonzero_weights": 769,
+          "saturated_weights": 42,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1084,
+              "dev_conditional": 0.35294117647058826
+            },
+            {
+              "epoch": 2,
+              "updates": 1103,
+              "dev_conditional": 0.2657952069716776
+            },
+            {
+              "epoch": 3,
+              "updates": 1055,
+              "dev_conditional": 0.3006535947712418
+            },
+            {
+              "epoch": 4,
+              "updates": 1078,
+              "dev_conditional": 0.2222222222222222
+            },
+            {
+              "epoch": 5,
+              "updates": 1092,
+              "dev_conditional": 0.30718954248366015
+            },
+            {
+              "epoch": 6,
+              "updates": 1057,
+              "dev_conditional": 0.2701525054466231
+            },
+            {
+              "epoch": 7,
+              "updates": 1060,
+              "dev_conditional": 0.2113289760348584
+            },
+            {
+              "epoch": 8,
+              "updates": 1093,
+              "dev_conditional": 0.3028322440087146
+            },
+            {
+              "epoch": 9,
+              "updates": 1057,
+              "dev_conditional": 0.33986928104575165
+            },
+            {
+              "epoch": 10,
+              "updates": 1066,
+              "dev_conditional": 0.2788671023965142
+            },
+            {
+              "epoch": 11,
+              "updates": 1063,
+              "dev_conditional": 0.26143790849673204
+            },
+            {
+              "epoch": 12,
+              "updates": 1109,
+              "dev_conditional": 0.32679738562091504
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 193,
+          "overall_accuracy": 0.24246231155778894,
+          "conditional_accuracy": 0.32220367278797996
+        }
+      },
+      {
+        "seed": 151114,
+        "training": {
+          "seed": 151114,
+          "best_epoch": 2,
+          "best_dev_conditional": 0.3899782135076253,
+          "updates": 12933,
+          "nonzero_weights": 859,
+          "saturated_weights": 44,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1066,
+              "dev_conditional": 0.3289760348583878
+            },
+            {
+              "epoch": 2,
+              "updates": 1081,
+              "dev_conditional": 0.3899782135076253
+            },
+            {
+              "epoch": 3,
+              "updates": 1056,
+              "dev_conditional": 0.3028322440087146
+            },
+            {
+              "epoch": 4,
+              "updates": 1084,
+              "dev_conditional": 0.3115468409586057
+            },
+            {
+              "epoch": 5,
+              "updates": 1093,
+              "dev_conditional": 0.37037037037037035
+            },
+            {
+              "epoch": 6,
+              "updates": 1098,
+              "dev_conditional": 0.24836601307189543
+            },
+            {
+              "epoch": 7,
+              "updates": 1063,
+              "dev_conditional": 0.2657952069716776
+            },
+            {
+              "epoch": 8,
+              "updates": 1089,
+              "dev_conditional": 0.3224400871459695
+            },
+            {
+              "epoch": 9,
+              "updates": 1074,
+              "dev_conditional": 0.23965141612200436
+            },
+            {
+              "epoch": 10,
+              "updates": 1093,
+              "dev_conditional": 0.23965141612200436
+            },
+            {
+              "epoch": 11,
+              "updates": 1077,
+              "dev_conditional": 0.3028322440087146
+            },
+            {
+              "epoch": 12,
+              "updates": 1059,
+              "dev_conditional": 0.22875816993464052
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 196,
+          "overall_accuracy": 0.24623115577889448,
+          "conditional_accuracy": 0.327212020033389
+        }
+      },
+      {
+        "seed": 151115,
+        "training": {
+          "seed": 151115,
+          "best_epoch": 4,
+          "best_dev_conditional": 0.3681917211328976,
+          "updates": 12772,
+          "nonzero_weights": 805,
+          "saturated_weights": 49,
+          "parameter_count": 954,
+          "parameter_bytes": 1908,
+          "history": [
+            {
+              "epoch": 1,
+              "updates": 1043,
+              "dev_conditional": 0.3464052287581699
+            },
+            {
+              "epoch": 2,
+              "updates": 1063,
+              "dev_conditional": 0.2788671023965142
+            },
+            {
+              "epoch": 3,
+              "updates": 1088,
+              "dev_conditional": 0.3137254901960784
+            },
+            {
+              "epoch": 4,
+              "updates": 1048,
+              "dev_conditional": 0.3681917211328976
+            },
+            {
+              "epoch": 5,
+              "updates": 1045,
+              "dev_conditional": 0.3464052287581699
+            },
+            {
+              "epoch": 6,
+              "updates": 1059,
+              "dev_conditional": 0.355119825708061
+            },
+            {
+              "epoch": 7,
+              "updates": 1077,
+              "dev_conditional": 0.3159041394335512
+            },
+            {
+              "epoch": 8,
+              "updates": 1055,
+              "dev_conditional": 0.3289760348583878
+            },
+            {
+              "epoch": 9,
+              "updates": 1083,
+              "dev_conditional": 0.20915032679738563
+            },
+            {
+              "epoch": 10,
+              "updates": 1083,
+              "dev_conditional": 0.3159041394335512
+            },
+            {
+              "epoch": 11,
+              "updates": 1066,
+              "dev_conditional": 0.2766884531590414
+            },
+            {
+              "epoch": 12,
+              "updates": 1062,
+              "dev_conditional": 0.23529411764705882
+            }
+          ]
+        },
+        "test": {
+          "queries": 796,
+          "candidate_present": 599,
+          "candidate_coverage": 0.7525125628140703,
+          "correct": 218,
+          "overall_accuracy": 0.27386934673366836,
+          "conditional_accuracy": 0.3639398998330551
+        }
+      }
+    ],
+    "conditional_accuracies": [
+      0.31886477462437396,
+      0.34724540901502504,
+      0.3088480801335559,
+      0.35058430717863104,
+      0.3105175292153589,
+      0.2904841402337229,
+      0.3071786310517529,
+      0.3005008347245409,
+      0.3589315525876461,
+      0.328881469115192,
+      0.37061769616026713,
+      0.3555926544240401,
+      0.39232053422370616,
+      0.32220367278797996,
+      0.327212020033389,
+      0.3639398998330551
+    ],
+    "p95_conditional_accuracy": 0.39232053422370616
+  },
+  "unseen_subsets": {
+    "aligned": {
+      "미본술어": {
+        "queries": 393,
+        "candidate_present": 281,
+        "overall_accuracy": 0.23155216284987276,
+        "conditional_accuracy": 0.3238434163701068
+      },
+      "미본목적어": {
+        "queries": 317,
+        "candidate_present": 232,
+        "overall_accuracy": 0.24605678233438485,
+        "conditional_accuracy": 0.33620689655172414
+      },
+      "미본정답": {
+        "queries": 120,
+        "candidate_present": 48,
+        "overall_accuracy": 0.08333333333333333,
+        "conditional_accuracy": 0.20833333333333334
+      }
+    },
+    "latest_subject": {
+      "미본술어": {
+        "queries": 393,
+        "candidate_present": 281,
+        "overall_accuracy": 0.40458015267175573,
+        "conditional_accuracy": 0.5658362989323843
+      },
+      "미본목적어": {
+        "queries": 317,
+        "candidate_present": 232,
+        "overall_accuracy": 0.41324921135646686,
+        "conditional_accuracy": 0.5646551724137931
+      },
+      "미본정답": {
+        "queries": 120,
+        "candidate_present": 48,
+        "overall_accuracy": 0.3333333333333333,
+        "conditional_accuracy": 0.8333333333333334
+      }
+    }
+  },
+  "bp_linear_ceiling": {
+    "available": true,
+    "role": "학습가능성_진단상한_주력승격금지",
+    "best_epoch": 1,
+    "best_dev_conditional": 0.5555555555555556,
+    "backward_calls": 690,
+    "optimizer_steps": 690,
+    "test": {
+      "queries": 796,
+      "candidate_present": 599,
+      "candidate_coverage": 0.7525125628140703,
+      "correct": 310,
+      "overall_accuracy": 0.38944723618090454,
+      "conditional_accuracy": 0.5175292153589316
+    }
+  },
+  "chosen_aligned_weights": {
+    "seed_index": 4,
+    "parameter_count": 954,
+    "nonzero": 886,
+    "saturated": 91,
+    "bytes": 1908,
+    "sha256": "5e1516587cd4c75b0affa75cb8a98690f7a047bc9595b0278ce808181a6f0d45"
+  },
+  "gaps": {
+    "aligned_conditional_over_latest": -0.16928213689482474,
+    "aligned_overall_over_latest": -0.12738693467336687,
+    "aligned_conditional_over_rank": -0.20701168614357257,
+    "aligned_conditional_over_deranged_bits": -0.04874791318864774,
+    "aligned_conditional_over_shuffled_label_p95": -0.04407345575959931,
+    "unseen_predicate_conditional_over_latest": -0.24199288256227752
+  },
+  "gates": {
+    "G1_시험질의500_후보내300": true,
+    "G2_조건부_최근주어대비_5퍼센트포인트": false,
+    "G3_전체_최근주어대비_3퍼센트포인트": false,
+    "G4_순번전용대비_2퍼센트포인트": false,
+    "G5_정답뒤섞기p95대비_10퍼센트포인트": false,
+    "G6_글림자리뒤섞기대비_2퍼센트포인트": false,
+    "G7_미본술어_최근주어이상": false,
+    "G8_주소와경계무결성": true,
+    "G9_주력_backward_optimizer_0": true
+  },
+  "verdict": "GLIM3_151_FEATURE_INFORMATION_FAIL__SWITCH_INPUT_PRINCIPLE",
+  "claim_boundary": "금표준 사건경계·역할·주어생략 발동 아래 최근 8개 정확주소의 선택만 판정한다. 자연 훑개, 미본 뜻 합성, 자유생성, BPC, 실제 packed-XNOR 학습은 아니다."
+}

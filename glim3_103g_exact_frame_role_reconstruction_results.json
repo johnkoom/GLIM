@@ -1,0 +1,68 @@
+{
+  "code_version": "GLIM3_103G_EXACT_FRAME_ROLE_RECONSTRUCTION_LOCAL",
+  "objective": "Verify that natural exact S/O addresses can be inverted to the original GLIM frame sequence before learning a query selector.",
+  "experiment_card": {
+    "question": "Is the exact-address write/read/reconstruction path lossless?",
+    "invariant": "101 frame table, vocabulary, 45M-50M holdout, scanners",
+    "branch": "Deterministic inverse of the 103A exact GLIM-frame address",
+    "control": "S/O swap and one-event address roll",
+    "metrics": "eligible coverage, exact sequence accuracy, natural event density",
+    "gate": "at least 4096 events, >=95% eligible decode, 100% exact sequence, swap/roll controls <=5%",
+    "claim_boundary": "A pass proves lossless storage and output reconstruction only, not query understanding or semantic learning."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1037101,
+    "max_audit_events": 16384,
+    "trainable_parameters": 0,
+    "backward_calls": 0,
+    "packed_xnor_executed": 0
+  },
+  "self_test": {
+    "phrases": {
+      "철수": "철수",
+      "영희": "영희",
+      "인공지능": "인공지능",
+      "서울": "서울"
+    },
+    "exact": true,
+    "external_model": null,
+    "trainable_parameters": 0,
+    "backward_calls": 0
+  },
+  "natural_scan": {
+    "mentions": 201183,
+    "directed_relation_events_total": 69204,
+    "sentence_ends": 157718,
+    "events_per_sentence_end": 0.43878314459985546,
+    "audited_events": 16384
+  },
+  "reconstruction": {
+    "decode_failures": 0,
+    "eligible_decode_coverage": 1.0,
+    "subject_exact_accuracy": 1.0,
+    "object_exact_accuracy": 1.0,
+    "both_roles_exact_accuracy": 1.0,
+    "swapped_role_exact_accuracy": 0.014404296875,
+    "rolled_event_exact_accuracy": 0.003662109375
+  },
+  "gates": {
+    "enough_natural_events": true,
+    "eligible_decode_coverage": true,
+    "exact_frame_sequence": true,
+    "swap_control_rejected": true,
+    "roll_control_rejected": true
+  },
+  "verdict": "EXACT_FRAME_ROLE_RECONSTRUCTION_PASS",
+  "query_selector_authorized": true,
+  "colab_authorized": false
+}

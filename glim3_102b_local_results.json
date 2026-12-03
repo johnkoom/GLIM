@@ -1,0 +1,887 @@
+{
+  "code_version": "GLIM3_102B_ROLE_EQUIVARIANT_CREDIT_LOCAL",
+  "question": "Does an internal role-equivariant target supply the directional credit missing from GLIM3 102?",
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "frozen": true
+  },
+  "data": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "train_chars": 8000000,
+    "validation_chars": 5000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "seq_len": 128,
+    "batch_size": 16,
+    "eligible_windows": 200000,
+    "equivariance_validation_windows": 384
+  },
+  "branch": {
+    "trainable_parameters_per_arm": 524800,
+    "read_scale": 0.125,
+    "auxiliary_weight": 0.125,
+    "auxiliary_target": "XNOR-fold entity code interleaved into S-even/O-odd slots",
+    "subject_particles": [
+      "이",
+      "가"
+    ],
+    "object_particles": [
+      "을",
+      "를"
+    ],
+    "learning_gate": false,
+    "auxiliary_loss": true,
+    "swapped_sentence_marked_negative": false,
+    "packed_xnor_executed": 0
+  },
+  "plumbing": {
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "on_state_delta": 0.5,
+    "on_logit_delta": 0.513671875,
+    "subject_commits": 1,
+    "object_commits": 1,
+    "active_steps": 6,
+    "gradient_norm": 0.05670679360628128,
+    "equivariance_loss": 4.86260986328125,
+    "relation_swap_delta": 1.79736328125,
+    "target_swap_delta": 0.9296875
+  },
+  "initial_parameter_error": 0.0,
+  "initial_control_evaluation": {
+    "baseline_ce": 2.511720339457194,
+    "candidate_ce": 2.516956408818563,
+    "baseline_bpc": 3.6236464778348374,
+    "candidate_bpc": 3.6312005291362355,
+    "bpc_delta": 0.007554051301397859,
+    "active_fraction": 0.4625651041666667,
+    "state_changed_fraction": 0.4625651041666667,
+    "argmax_changed_fraction": 0.029134114583333332,
+    "tokens": 12288
+  },
+  "initial_candidate_evaluation": {
+    "baseline_ce": 2.511720339457194,
+    "candidate_ce": 2.516956408818563,
+    "baseline_bpc": 3.6236464778348374,
+    "candidate_bpc": 3.6312005291362355,
+    "bpc_delta": 0.007554051301397859,
+    "active_fraction": 0.4625651041666667,
+    "state_changed_fraction": 0.4625651041666667,
+    "argmax_changed_fraction": 0.029134114583333332,
+    "tokens": 12288
+  },
+  "initial_role_cases": {
+    "baseline_margin": -0.007370805740356446,
+    "candidate_margin": 0.0025733828544616697,
+    "margin_gain": 0.009944188594818115,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.6,
+    "accuracy_gain": 0.09999999999999998,
+    "candidate_pair_flip_rate": 0.2,
+    "cases": [
+      {
+        "label": "help-1",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.11286509037017822
+      },
+      {
+        "label": "help-2",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": 0.03162336349487305
+      },
+      {
+        "label": "call-1",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.13838613033294678
+      },
+      {
+        "label": "call-2",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.10467004776000977
+      },
+      {
+        "label": "praise-1",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.20006585121154785
+      },
+      {
+        "label": "praise-2",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.4477837085723877
+      },
+      {
+        "label": "find-1",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.7588317394256592,
+        "candidate_margin": -0.7963323593139648
+      },
+      {
+        "label": "find-2",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.8220744132995605,
+        "candidate_margin": 0.8044545650482178
+      },
+      {
+        "label": "wait-1",
+        "prompt": "태수가 미나를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.5448240041732788,
+        "candidate_margin": 1.5720665454864502
+      },
+      {
+        "label": "wait-2",
+        "prompt": "미나가 태수를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.556546688079834,
+        "candidate_margin": -1.4175094366073608
+      }
+    ]
+  },
+  "training": {
+    "steps": 1000,
+    "skipped": 0,
+    "history": [
+      {
+        "step": 1,
+        "control_ce": 2.5395278930664062,
+        "candidate_ce": 2.5395278930664062,
+        "equivariance_loss": 5.059238433837891,
+        "candidate_total": 3.1719326972961426,
+        "control_gradient": 0.004919616039842367,
+        "candidate_gradient": 0.012429083697497845,
+        "relation_swap_delta": 1.8986127376556396,
+        "target_swap_delta": 0.9441486597061157,
+        "active_fraction": 0.59326171875,
+        "elapsed_seconds": 0.5837446999794338
+      },
+      {
+        "step": 50,
+        "control_ce": 2.2241759300231934,
+        "candidate_ce": 2.2567179203033447,
+        "equivariance_loss": 2.979469060897827,
+        "candidate_total": 2.6291515827178955,
+        "control_gradient": 0.0030176525469869375,
+        "candidate_gradient": 0.007348911836743355,
+        "relation_swap_delta": 1.5708165168762207,
+        "target_swap_delta": 0.9371684193611145,
+        "active_fraction": 0.5751953125,
+        "elapsed_seconds": 25.981718700000783
+      },
+      {
+        "step": 100,
+        "control_ce": 2.414869546890259,
+        "candidate_ce": 2.435129165649414,
+        "equivariance_loss": 2.7787039279937744,
+        "candidate_total": 2.7824671268463135,
+        "control_gradient": 0.0030115048866719007,
+        "candidate_gradient": 0.007456164341419935,
+        "relation_swap_delta": 1.5743581056594849,
+        "target_swap_delta": 0.937568724155426,
+        "active_fraction": 0.49951171875,
+        "elapsed_seconds": 52.49252129998058
+      },
+      {
+        "step": 150,
+        "control_ce": 2.4081227779388428,
+        "candidate_ce": 2.443352222442627,
+        "equivariance_loss": 2.7027573585510254,
+        "candidate_total": 2.7811968326568604,
+        "control_gradient": 0.002737439703196287,
+        "candidate_gradient": 0.00733592314645648,
+        "relation_swap_delta": 1.5224049091339111,
+        "target_swap_delta": 0.9662463665008545,
+        "active_fraction": 0.5439453125,
+        "elapsed_seconds": 78.73155029999907
+      },
+      {
+        "step": 200,
+        "control_ce": 2.3667075634002686,
+        "candidate_ce": 2.407015800476074,
+        "equivariance_loss": 2.6243062019348145,
+        "candidate_total": 2.7350540161132812,
+        "control_gradient": 0.0022653245832771063,
+        "candidate_gradient": 0.007345022168010473,
+        "relation_swap_delta": 1.5218489170074463,
+        "target_swap_delta": 0.9472468495368958,
+        "active_fraction": 0.65869140625,
+        "elapsed_seconds": 105.03787679999368
+      },
+      {
+        "step": 250,
+        "control_ce": 2.4149603843688965,
+        "candidate_ce": 2.4493017196655273,
+        "equivariance_loss": 2.3598568439483643,
+        "candidate_total": 2.74428391456604,
+        "control_gradient": 0.0023427766282111406,
+        "candidate_gradient": 0.008760767057538033,
+        "relation_swap_delta": 1.3863918781280518,
+        "target_swap_delta": 0.9654929041862488,
+        "active_fraction": 0.6640625,
+        "elapsed_seconds": 132.131063799985
+      },
+      {
+        "step": 300,
+        "control_ce": 2.56756329536438,
+        "candidate_ce": 2.5988306999206543,
+        "equivariance_loss": 2.4919753074645996,
+        "candidate_total": 2.910327672958374,
+        "control_gradient": 0.0021302730310708284,
+        "candidate_gradient": 0.007247998844832182,
+        "relation_swap_delta": 1.4536125659942627,
+        "target_swap_delta": 0.9784297347068787,
+        "active_fraction": 0.666015625,
+        "elapsed_seconds": 158.86248069998692
+      },
+      {
+        "step": 350,
+        "control_ce": 2.5184433460235596,
+        "candidate_ce": 2.5571494102478027,
+        "equivariance_loss": 2.711669445037842,
+        "candidate_total": 2.8961081504821777,
+        "control_gradient": 0.0025375355035066605,
+        "candidate_gradient": 0.0085251834243536,
+        "relation_swap_delta": 1.5014857053756714,
+        "target_swap_delta": 0.9520069360733032,
+        "active_fraction": 0.54248046875,
+        "elapsed_seconds": 184.8948155999824
+      },
+      {
+        "step": 400,
+        "control_ce": 2.534365177154541,
+        "candidate_ce": 2.5709052085876465,
+        "equivariance_loss": 2.489814281463623,
+        "candidate_total": 2.882132053375244,
+        "control_gradient": 0.0021089043002575636,
+        "candidate_gradient": 0.008975121192634106,
+        "relation_swap_delta": 1.4341117143630981,
+        "target_swap_delta": 0.9423670172691345,
+        "active_fraction": 0.57373046875,
+        "elapsed_seconds": 211.0912013000052
+      },
+      {
+        "step": 450,
+        "control_ce": 2.506796360015869,
+        "candidate_ce": 2.549320936203003,
+        "equivariance_loss": 2.6915884017944336,
+        "candidate_total": 2.8857693672180176,
+        "control_gradient": 0.0022107495460659266,
+        "candidate_gradient": 0.008418806828558445,
+        "relation_swap_delta": 1.4789748191833496,
+        "target_swap_delta": 0.9272969365119934,
+        "active_fraction": 0.619140625,
+        "elapsed_seconds": 237.30197719999705
+      },
+      {
+        "step": 500,
+        "control_ce": 2.4102683067321777,
+        "candidate_ce": 2.439687728881836,
+        "equivariance_loss": 2.610576629638672,
+        "candidate_total": 2.76600980758667,
+        "control_gradient": 0.002201326657086611,
+        "candidate_gradient": 0.008771226741373539,
+        "relation_swap_delta": 1.5086392164230347,
+        "target_swap_delta": 0.9853294491767883,
+        "active_fraction": 0.53955078125,
+        "elapsed_seconds": 263.190995699988
+      },
+      {
+        "step": 550,
+        "control_ce": 2.4469969272613525,
+        "candidate_ce": 2.4814929962158203,
+        "equivariance_loss": 2.8253235816955566,
+        "candidate_total": 2.83465838432312,
+        "control_gradient": 0.0021844063885509968,
+        "candidate_gradient": 0.010337749496102333,
+        "relation_swap_delta": 1.4392215013504028,
+        "target_swap_delta": 0.9279335737228394,
+        "active_fraction": 0.59375,
+        "elapsed_seconds": 289.32668689999264
+      },
+      {
+        "step": 600,
+        "control_ce": 2.395301103591919,
+        "candidate_ce": 2.4299731254577637,
+        "equivariance_loss": 2.788043975830078,
+        "candidate_total": 2.7784786224365234,
+        "control_gradient": 0.002420519944280386,
+        "candidate_gradient": 0.009367144666612148,
+        "relation_swap_delta": 1.48336923122406,
+        "target_swap_delta": 0.9401041865348816,
+        "active_fraction": 0.53759765625,
+        "elapsed_seconds": 315.6936734000046
+      },
+      {
+        "step": 650,
+        "control_ce": 2.546720266342163,
+        "candidate_ce": 2.5818934440612793,
+        "equivariance_loss": 2.74048113822937,
+        "candidate_total": 2.9244534969329834,
+        "control_gradient": 0.002139926888048649,
+        "candidate_gradient": 0.008901707828044891,
+        "relation_swap_delta": 1.4812124967575073,
+        "target_swap_delta": 0.9322241544723511,
+        "active_fraction": 0.58349609375,
+        "elapsed_seconds": 341.78725100000156
+      },
+      {
+        "step": 700,
+        "control_ce": 2.613208293914795,
+        "candidate_ce": 2.6504104137420654,
+        "equivariance_loss": 2.860363483428955,
+        "candidate_total": 3.00795578956604,
+        "control_gradient": 0.002261928515508771,
+        "candidate_gradient": 0.010193660855293274,
+        "relation_swap_delta": 1.5761675834655762,
+        "target_swap_delta": 0.9616124629974365,
+        "active_fraction": 0.53125,
+        "elapsed_seconds": 367.88248820000445
+      },
+      {
+        "step": 750,
+        "control_ce": 2.43569278717041,
+        "candidate_ce": 2.477280378341675,
+        "equivariance_loss": 2.8466203212738037,
+        "candidate_total": 2.8331079483032227,
+        "control_gradient": 0.002165676560252905,
+        "candidate_gradient": 0.010207373648881912,
+        "relation_swap_delta": 1.513824701309204,
+        "target_swap_delta": 0.9455758929252625,
+        "active_fraction": 0.59375,
+        "elapsed_seconds": 393.6847352999903
+      },
+      {
+        "step": 800,
+        "control_ce": 2.5686469078063965,
+        "candidate_ce": 2.6048781871795654,
+        "equivariance_loss": 2.8751420974731445,
+        "candidate_total": 2.964271068572998,
+        "control_gradient": 0.0020343963988125324,
+        "candidate_gradient": 0.009512781165540218,
+        "relation_swap_delta": 1.5449721813201904,
+        "target_swap_delta": 0.9647179841995239,
+        "active_fraction": 0.62158203125,
+        "elapsed_seconds": 419.904037899978
+      },
+      {
+        "step": 850,
+        "control_ce": 2.378950595855713,
+        "candidate_ce": 2.417658805847168,
+        "equivariance_loss": 3.0098471641540527,
+        "candidate_total": 2.7938897609710693,
+        "control_gradient": 0.0020897199865430593,
+        "candidate_gradient": 0.009247435256838799,
+        "relation_swap_delta": 1.5733685493469238,
+        "target_swap_delta": 0.9570037126541138,
+        "active_fraction": 0.5546875,
+        "elapsed_seconds": 445.8900034999824
+      },
+      {
+        "step": 900,
+        "control_ce": 2.433629274368286,
+        "candidate_ce": 2.475198984146118,
+        "equivariance_loss": 2.9563310146331787,
+        "candidate_total": 2.844740390777588,
+        "control_gradient": 0.002313212724402547,
+        "candidate_gradient": 0.010024486109614372,
+        "relation_swap_delta": 1.506717562675476,
+        "target_swap_delta": 0.9654507637023926,
+        "active_fraction": 0.45556640625,
+        "elapsed_seconds": 472.3004071000032
+      },
+      {
+        "step": 950,
+        "control_ce": 2.5140445232391357,
+        "candidate_ce": 2.5696353912353516,
+        "equivariance_loss": 3.001004457473755,
+        "candidate_total": 2.944761037826538,
+        "control_gradient": 0.0021098151337355375,
+        "candidate_gradient": 0.01034124568104744,
+        "relation_swap_delta": 1.573397159576416,
+        "target_swap_delta": 0.9760157465934753,
+        "active_fraction": 0.5791015625,
+        "elapsed_seconds": 498.81221909998567
+      },
+      {
+        "step": 1000,
+        "control_ce": 2.1717922687530518,
+        "candidate_ce": 2.2129065990448,
+        "equivariance_loss": 2.9430999755859375,
+        "candidate_total": 2.580794095993042,
+        "control_gradient": 0.0019536225590854883,
+        "candidate_gradient": 0.011156774125993252,
+        "relation_swap_delta": 1.5723153352737427,
+        "target_swap_delta": 0.9526485800743103,
+        "active_fraction": 0.50439453125,
+        "elapsed_seconds": 524.9419316999847
+      }
+    ],
+    "control_peak_gradient": 0.004919616039842367,
+    "candidate_peak_gradient": 0.012429083697497845,
+    "elapsed_seconds": 524.9426039999817,
+    "control_optimizer_bytes": 4198408,
+    "candidate_optimizer_bytes": 4198408
+  },
+  "final_control_evaluation": {
+    "baseline_ce": 2.5004110435644784,
+    "candidate_ce": 2.4800232648849487,
+    "baseline_bpc": 3.607330612734471,
+    "candidate_bpc": 3.5779172655387717,
+    "bpc_delta": -0.029413347195699206,
+    "active_fraction": 0.4695841471354167,
+    "state_changed_fraction": 0.4695841471354167,
+    "argmax_changed_fraction": 0.0440673828125,
+    "tokens": 49152
+  },
+  "final_candidate_evaluation": {
+    "baseline_ce": 2.5004110435644784,
+    "candidate_ce": 2.497929736971855,
+    "baseline_bpc": 3.607330612734471,
+    "candidate_bpc": 3.6037508440183683,
+    "bpc_delta": -0.0035797687161026465,
+    "active_fraction": 0.4695841471354167,
+    "state_changed_fraction": 0.4695841471354167,
+    "argmax_changed_fraction": 0.033040364583333336,
+    "tokens": 49152
+  },
+  "bpc_delta_vs_control": 0.025833578479596664,
+  "control_equivariance": {
+    "mse": 12.26315017513014,
+    "relation_swap_delta": 0.8582371529572993,
+    "target_swap_delta": 0.9556452058366034,
+    "active_states": 28287
+  },
+  "candidate_equivariance": {
+    "mse": 2.924151263720967,
+    "relation_swap_delta": 1.5795800304827528,
+    "target_swap_delta": 0.9556452058366034,
+    "active_states": 28287
+  },
+  "equivariance_relative_gain": 0.7615497468463535,
+  "control_role_cases": {
+    "baseline_margin": -0.007370805740356446,
+    "candidate_margin": -0.0034976124763488768,
+    "margin_gain": 0.003873193264007569,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.6,
+    "accuracy_gain": 0.09999999999999998,
+    "candidate_pair_flip_rate": 0.2,
+    "cases": [
+      {
+        "label": "help-1",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.18995463848114014
+      },
+      {
+        "label": "help-2",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": 0.010124444961547852
+      },
+      {
+        "label": "call-1",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.13472795486450195
+      },
+      {
+        "label": "call-2",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.11686825752258301
+      },
+      {
+        "label": "praise-1",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.1719658374786377
+      },
+      {
+        "label": "praise-2",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.4467182159423828
+      },
+      {
+        "label": "find-1",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.7588317394256592,
+        "candidate_margin": -0.8210959434509277
+      },
+      {
+        "label": "find-2",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.8220744132995605,
+        "candidate_margin": 0.9433416128158569
+      },
+      {
+        "label": "wait-1",
+        "prompt": "태수가 미나를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.5448240041732788,
+        "candidate_margin": 1.5871564149856567
+      },
+      {
+        "label": "wait-2",
+        "prompt": "미나가 태수를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.556546688079834,
+        "candidate_margin": -1.6518452167510986
+      }
+    ]
+  },
+  "candidate_role_cases": {
+    "baseline_margin": -0.007370805740356446,
+    "candidate_margin": 0.029170000553131105,
+    "margin_gain": 0.03654080629348755,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.5,
+    "accuracy_gain": 0.0,
+    "candidate_pair_flip_rate": 0.0,
+    "cases": [
+      {
+        "label": "help-1",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": -0.03070688247680664
+      },
+      {
+        "label": "help-2",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": 0.173103928565979
+      },
+      {
+        "label": "call-1",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.14312362670898438
+      },
+      {
+        "label": "call-2",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.13727188110351562
+      },
+      {
+        "label": "praise-1",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.17851758003234863
+      },
+      {
+        "label": "praise-2",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.20130348205566406
+      },
+      {
+        "label": "find-1",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.7588317394256592,
+        "candidate_margin": -0.7765439748764038
+      },
+      {
+        "label": "find-2",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.8220744132995605,
+        "candidate_margin": 0.9865961074829102
+      },
+      {
+        "label": "wait-1",
+        "prompt": "태수가 미나를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.5448240041732788,
+        "candidate_margin": 1.8210393190383911
+      },
+      {
+        "label": "wait-2",
+        "prompt": "미나가 태수를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.556546688079834,
+        "candidate_margin": -1.8531508445739746
+      }
+    ]
+  },
+  "role_accuracy_gain": -0.09999999999999998,
+  "role_margin_gain": 0.03266761302947998,
+  "control_generation": {
+    "runs": [
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람에",
+        "repeat4": 0.22580645161290325
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에",
+        "repeat4": 0.10752688172043012
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다",
+        "repeat4": 0.13978494623655913
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 있었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 그녀의 말을 ",
+        "repeat4": 0.24731182795698925
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 부자에게 있어 무언가를 알랑거리는 사람이 있는 것처럼 보이는 것이다. 우리는 누구나 하면서, 그것은 인간에게 말하는 것이 아니라 새로운 세계를 가져야 한다. 우러나온나라의",
+        "repeat4": 0.021505376344086002
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 가격상태에 도전하고 있다.\n인공조합은 이미 가중해지기 어려운 이 계급들은 한 지역에서 제시된 지역주체로 전환하는 데 이를 바탕으로 하자마자 정당화하여 기업에 대한 부가가치",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그것을 두려워하지 않았지만 그저 보통 내 여자는 그것을 그를 이미 알아버지 말씀을 듣고는 안타까워 하지는 않았다. 그러나 그가 이 사람들이 대답하는 것은 결코 인간은 절대",
+        "repeat4": 0.021505376344086002
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 자신이 어떤 의지에서 벗어나는지 잘 이겨지지 않을 수 없는 일이었다.\n이런 의미는 어느 순간 '아버지) 도대체 이렇게 이를 통해 주고 있었다.\n어쩌면 여전히 지나갈 수가 ",
+        "repeat4": 0.010752688172043001
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람의",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 아니라 이 점에서 이를 통해 이를 통해 이를 통해 자신의 생각을 통해 자신의 생각을 통해 자신의 생각을 이루는 것이 아니라 그 자체",
+        "repeat4": 0.3870967741935484
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그러나 그는 그녀의 이름을 알아차렸다. 그녀는 그 사이에 그녀의 이름을 알아차렸다. 그녀는 ",
+        "repeat4": 0.4408602150537635
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들이 자신의 가치를 부여하지 않았다. 그들은 그들의 이름을 이해하지 못했다. 그들은 그들의 이름을 알 수 있었다. 그는 그 사람들의 이",
+        "repeat4": 0.24731182795698925
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 부자에게 있어 무언가를 알랑거리는 사람이 있는 것, 지금 우리 자신을 다시 만나 자기 자신의 감정에 반당한다. 그리고 그는 세상에 나를 사랑하는 것이 자기 자신으로 오는 ",
+        "repeat4": 0.032258064516129004
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 가격상태에 도전하고 있다.\n인공조합은 이미 가중해지기 어려운 이 계급들은 한 지역에서 제시된 지역주체로 전환하는 데 이를 연구하고 있기 때문에 부모가 가장 잘 기억해야 한",
+        "repeat4": 0.010752688172043001
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그만 하나 할 수 없었다. 그게 정말 신경을 쓰라고 하시는 건 아니지만 어느 어느 사이 안에서 무엇을 해야 할지 아는지 우리의 아들을 미루고 있었다. 그래서 어머니께서는 ",
+        "repeat4": 0.032258064516129004
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 자신이 가지고 있다 하더라도 세상에게 그녀를 유방하는 아이들이 무엇을 할까 하는지, 그들의 어머니가 무엇에 대하여 이루어졌는지 모르는 사이에서 벗어나지 않았던 것이다.\n\"",
+        "repeat4": 0.0
+      }
+    ],
+    "summary": {
+      "control_greedy_repeat4": 0.18010752688172044,
+      "control_sample_repeat4": 0.013440860215053752,
+      "binding_greedy_repeat4": 0.3225806451612903,
+      "binding_sample_repeat4": 0.018817204301075252
+    }
+  },
+  "candidate_generation": {
+    "runs": [
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람에",
+        "repeat4": 0.22580645161290325
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 그 이유는 다음과 같다.\n이것은 다음과 같다.\n이 시간에 대한 이야기를 하는 것은 이미 이 세상에서 가장 중요한 것이",
+        "repeat4": 0.12903225806451613
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 마음을 알아차리는 것이 아니라 그 사람의 마음을 알게 되었다. 그러나 그 사람은 그 사람의 이름을 알아차리지 않는다. 그들은 그들의 이야기를 듣고 있는 것이다.",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람에게 그 사람들을 보내는 사람들이 있었다. 그러나 그 사람은 그 사람들에게 그 사람들을 위해 그 사람들을 위해 그 사람을 위해 나를 만나 그 사람들에게 이렇게 말하",
+        "repeat4": 0.3870967741935484
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 부자에게 있어 무언가를 알랑거리는 사람이 있는 것처럼 보인다. 아니, 어머니의 행동이란 어려운 사실이 분명했다. 그리하여 그들 이루어진 것은 당연하지 않을 수밖에 없다. ",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 가격상태에 도전하고 있다.\n인공조합은 이미 가중해지기 어려운 이 계급들은 한 지역에서 제시된 지역주체로 전환하는 데 이를 요청하는 방어력을 갖는다.\n둘째, 보유에서는 주로",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그를 의식하는 그에게 내 인생에 대한 관심은 모두 알 수 있었다. 그래서 우리 주제는 마침내 사회에 대한 인간으로 여전히 내 인생의 진리를 갖고 있었다.\n어느 날",
+        "repeat4": 0.08602150537634412
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 자신이 어떤 대가 나에게 불구하고 무한한 사건으로 인간과의 관계에 가득하다고 판단한 것이 아니라 이것들에 대한 인간이 사람이 되었다는 사람들이 어찌 한 번도 보는지 모른다",
+        "repeat4": 0.0
+      }
+    ],
+    "summary": {
+      "binding_greedy_repeat4": 0.239247311827957,
+      "binding_sample_repeat4": 0.02150537634408603
+    }
+  },
+  "gates": {
+    "paired_initialization_exact": true,
+    "read_off_exact": true,
+    "read_on_connected": true,
+    "equivariance_gain": true,
+    "bpc_non_regression": false,
+    "repeat4_non_regression": true,
+    "role_accuracy": false,
+    "role_margin": true,
+    "pair_flip": false,
+    "finite_gradient": true
+  },
+  "verdict": "ROLE_EQUIVARIANT_CREDIT_FAIL",
+  "claim_boundary": "A pass establishes only that structural direction credit makes the 102 S/O read useful; predicates, propositions, causality, packed execution, and no-BP remain open."
+}

@@ -1,0 +1,95 @@
+{
+  "experiment_name": "GLIM146_GATL_TTT_MLP",
+  "code_version": "146_BITS58_XL12_MUON_GATL_TTT_MLP_PAIRED1K_V1",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.825808525085449,
+      "bpc": 11.29025515008735,
+      "ppl": 2504.4101709257307,
+      "ce_front": 7.8177820542279415,
+      "ce_mid": 7.813421989889706,
+      "ce_back": 7.845984170603198
+    },
+    "steps": 3
+  },
+  "diagnostics": {
+    "surprise_rms": 5.311712741851807,
+    "retained_update_rms": 0.0003235675976611674,
+    "fast_output_std": 1.388597011566162,
+    "slots": "not_applicable_fast_function_weights"
+  },
+  "optimizer_split": {
+    "total_params": 102489751,
+    "muon_params": 100331008,
+    "adamw_params": 2158743,
+    "gatl_muon": [
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_q_down",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_k_down",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_v_down",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_up",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_w1",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_w2"
+    ],
+    "gatl_adamw": [
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_b1",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_b2",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_norm_weight",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_norm_bias",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_token_delta"
+    ]
+  },
+  "self_tests": {
+    "params": {
+      "base": 102174855,
+      "candidate": 102489751,
+      "overhead_ratio": 0.0030819324382695967
+    },
+    "common_init_max_abs": 0.0,
+    "address": {
+      "unique_phi": 2247,
+      "unique_route": 2247,
+      "bits_covered": 58,
+      "effect_mean_abs": 0.24252371490001678
+    },
+    "causal_prefix_max_abs": 0.0,
+    "batch_reset_max_abs": 0.0,
+    "live_gatl_gradients": [
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_q_down",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_k_down",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_v_down",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_up",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_w1",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_b1",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_w2",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_b2",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_norm_weight",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_norm_bias",
+      "stack.blocks.8.xlstm.mlstm_cell.gatl_token_delta"
+    ],
+    "optimizer_split": {
+      "total_params": 102489751,
+      "muon_params": 100331008,
+      "adamw_params": 2158743,
+      "gatl_muon": [
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_q_down",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_k_down",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_v_down",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_up",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_w1",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_w2"
+      ],
+      "gatl_adamw": [
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_b1",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_b2",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_norm_weight",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_norm_bias",
+        "stack.blocks.8.xlstm.mlstm_cell.gatl_token_delta"
+      ]
+    },
+    "no_lookup_embedding": true,
+    "inner_target_contract": "current v-k reconstruction only; next-token y absent from model.forward"
+  },
+  "peak_gpu_bytes": 4551510016,
+  "claim_boundary": "3-step CUDA smoke only; not efficacy, 50M, slope, 2G, or 1.5."
+}

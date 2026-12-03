@@ -1,0 +1,451 @@
+{
+  "experiment_name": "GLIM55D_DUAL_ASSET_INDEPENDENT_INTEGRATION",
+  "question": "58A BPC 자산과 55B 역할 자산을 공통 미학습 문서판에서 함께 켜면 공동 승자가 되는가",
+  "claim_boundary": "두 로컬 지역자산의 독립 통합판이다. GLIM50 본체가 이 말뭉치를 보지 않았다는 뜻이나 2G 재학습 성공은 아니다.",
+  "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+  "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+  "event_sidecar": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_58a_event_change_rwkv_write_gate_sidecar.pt",
+  "ledger_sidecar": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_55b_natural_ledger_hidden_feedback_sidecar.pt",
+  "device": "cuda",
+  "verification": {
+    "max_error": 7.62939453125e-06,
+    "relative_error": 4.1780457483475305e-07,
+    "argmax_mismatch": 0.0
+  },
+  "holdout": {
+    "documents_total": 2000,
+    "common_holdout_documents": 42,
+    "characters": 41262,
+    "unknown_rate": 0.008555087004992487,
+    "held_out_for_event_seed": 5901,
+    "held_out_for_ledger_seed": 6101
+  },
+  "windows": 128,
+  "zero_start_logits_max_abs": 0.0,
+  "validation": {
+    "baseline": {
+      "ce": 1.7555618286132812,
+      "bpc": 2.5327403441143415,
+      "ppl": 5.786697961329249
+    },
+    "event_only": {
+      "ce": 1.7492159605026245,
+      "bpc": 2.5235851916609615,
+      "ppl": 5.750092608482611
+    },
+    "ledger_only": {
+      "ce": 1.7559477090835571,
+      "bpc": 2.5332970519551843,
+      "ppl": 5.7889313659458095
+    },
+    "full": {
+      "ce": 1.749611735343933,
+      "bpc": 2.524156174061826,
+      "ppl": 5.752368800872373
+    }
+  },
+  "roles": {
+    "baseline": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      ],
+      "sealed_accuracy_mean": 0.8125
+    },
+    "event_only": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        {
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      ],
+      "sealed_accuracy_mean": 0.8125
+    },
+    "ledger_only": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.9375,
+          "sealed_agent_accuracy": 0.9375,
+          "sealed_patient_accuracy": 0.9375
+        }
+      ],
+      "sealed_accuracy_mean": 0.9166666666666666
+    },
+    "full": {
+      "seeds": [
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.90625,
+          "sealed_agent_accuracy": 0.875,
+          "sealed_patient_accuracy": 0.9375
+        },
+        {
+          "sealed_accuracy": 0.9375,
+          "sealed_agent_accuracy": 0.9375,
+          "sealed_patient_accuracy": 0.9375
+        }
+      ],
+      "sealed_accuracy_mean": 0.9166666666666666
+    }
+  },
+  "generation": {
+    "baseline": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "continuation": " 이 연구를 통해 우리가 어떤 사람들이 어떤 사람인지를 알아보고 그 사람의 연구 결과를 분석하는 데 도움을 줄 수 있다고 생각한다. 그러나 이 연구 결과는 우리가 연구 결과를 통해 얻은 결과에 대해 우리가 어떤 결과를 얻었는지를 ",
+          "trigram_repeat_rate": 0.2857142857142857,
+          "unique_character_ratio": 0.375
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 ",
+          "trigram_repeat_rate": 0.7301587301587302,
+          "unique_character_ratio": 0.1640625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "continuation": " 비만에 대한 연구를 집중적으로 했으며, 우리와 비교하는 데 많은 어려움을 겪었다. 만성적인 관절염 관리에 대한 지속적인 연구 결과들을 검토하고자 한다.\n나는 지난 몇 년간 내가 연구한 연구 결과를 바탕으로, 이 연구에 대해 적절",
+          "trigram_repeat_rate": 0.10317460317460314,
+          "unique_character_ratio": 0.46875
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "continuation": " 곧 언어가 주체의 언어가 되어 있다는 것이다. 이러한 언어 이해는 언어가 언어의 사용 방법을 규정한다는 의미에서 언어의 이해 체계를 구성하는 지표라고 보았다.\n그러나 언어 이해의 가능성을 제기하고자 하는 시도는 언어 이해를 위한",
+          "trigram_repeat_rate": 0.18253968253968256,
+          "unique_character_ratio": 0.3828125
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 상대방이 이해를 하고 있는지 여부를 먼저 알 필요가 있다. 다시 말해서 문제를 이해하는 것과 관련한 질문을 하는 것이다.\n문제를 풀려면 그 문제를 어떻게 배워야 할지 모르겠다는 생각이 들 때가",
+          "trigram_repeat_rate": 0.07936507936507942,
+          "unique_character_ratio": 0.4375
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "continuation": " 도착했다. 그 마을은 작은 마을이었는데, 이상하게도 그 마을의 작은 마을에 살고 있는 사람 몇 명이 그 마을에 발을 들여놓고 있었다. 그 마을은 작은 마을 사람들이 가장 먼저 찾는 곳인 마을이었다. 그곳에는 모든 사람들이 모두 ",
+          "trigram_repeat_rate": 0.2936507936507936,
+          "unique_character_ratio": 0.328125
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.39087301587301587,
+      "mean_unique_character_ratio": 0.310546875,
+      "elapsed_seconds": 6.740480899985414
+    },
+    "event_only": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "continuation": " 이 연구를 통해 우리가 어떤 사람들이 어떤 사람인지를 알아보고 그 사람의 연구 결과를 분석하는 데 도움을 줄 수 있다는 것을 알게 되었다. 그리고 그 연구 결과를 통해 우리는 그 연구 결과를 통해 우리가 어떤 사람들이 어떤 사람",
+          "trigram_repeat_rate": 0.373015873015873,
+          "unique_character_ratio": 0.328125
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지",
+          "trigram_repeat_rate": 0.7301587301587302,
+          "unique_character_ratio": 0.1640625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "continuation": " 기관과 연구팀의 협조로 대학교 수료증을 수여받았다. 연구자들은 우리 연구팀의 연구실에서 우리가 배운 실험 결과들을 바탕으로 한 연구들을 연구하였다. 그리고 연구 내용은 연구팀 이름과 연구 내용을 기록하였고 그 결과를 자세히 검토",
+          "trigram_repeat_rate": 0.15873015873015872,
+          "unique_character_ratio": 0.421875
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "continuation": " 곧 언어가 우리 몸을 관통하고 있다는 말입니다. 모든 언어의 관계는 우리의 몸이 의식하는 대상을 의미하기 때문입니다. 언어의 표현이 언어의 관계를 말하기 위한 것이라면 언어는 언어이고 우리는 언어 공동체입니다. 그리고 그러한 관",
+          "trigram_repeat_rate": 0.17460317460317465,
+          "unique_character_ratio": 0.3515625
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 인공지능은 개별 사용자들에게 기업의 이미지를 제공하는 데 집중적으로 사용된다. 따라서 이 이미지는 기업의 사용 여부와 관계없이 구성원들의 사고나 감정 상태에 따라 다양하게 변화한다. 한 사람이",
+          "trigram_repeat_rate": 0.09523809523809523,
+          "unique_character_ratio": 0.484375
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "continuation": " 산사태가 일어나 소나무 숲을 파헤치는 일이 종종 벌어졌다. 마을 사람들은 이런 일이 일어나자 그만 두 사람의 사건을 잊어버렸다. 그들은 소나무에게 다가가 말했다.\n\"우리 집에는 소나무와 풀이 없어. 그들은 우리가 있는 곳으로 그",
+          "trigram_repeat_rate": 0.11904761904761907,
+          "unique_character_ratio": 0.40625
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.38789682539682535,
+      "mean_unique_character_ratio": 0.310546875,
+      "elapsed_seconds": 6.995395100006135
+    },
+    "ledger_only": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "continuation": " 이 연구를 통해 우리가 연구하고 있는 연구 방법을 연구하고 있다. 이 연구는 연구 방법론의 기초가 되는 연구 방법론을 연구 방법론으로 이용하고 있다. 연구 방법론은 연구 방법론의 연구 방법론을 연구 방법론으로 활용하고 있다. 연",
+          "trigram_repeat_rate": 0.5317460317460317,
+          "unique_character_ratio": 0.2265625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 의미를 규정하는 것이 아니라 언어의 사용을 통해 사용되는 것이다. 언어는 언어의 사용을 통해 사용되는 언어의 의미를 규정하는 것이다. 언어는 언어의 사용을 통해 사용되는 언어의 의미를 규정",
+          "trigram_repeat_rate": 0.6111111111111112,
+          "unique_character_ratio": 0.2265625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능",
+          "trigram_repeat_rate": 0.6825396825396826,
+          "unique_character_ratio": 0.203125
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "continuation": " 비아이를 선택했다.\n내가 이렇게 이야기하고 있는 지금까지 나는 아마 당신의 아버지가 나와 같은 일을 반복하고 있지는 않다는 생각을 하고 있었다. 그러나 지금은 그래서는 안 된다. 나는 그 어떤 비아냥거림도 하지 않으면서 오히려 ",
+          "trigram_repeat_rate": 0.0714285714285714,
+          "unique_character_ratio": 0.453125
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "continuation": " 곧 언어가 현실을 바탕으로 한 것이고, 사물을 통해 현실의 세계를 이해하는 것이라고 할 수 있다.\n그러므로 언어적 사물의 본성을 무시하고 언어의 언어를 사물에 의해 표현하는 것은 비논리적이고 비정상적인 행동으로 해석될 수도 있다",
+          "trigram_repeat_rate": 0.08730158730158732,
+          "unique_character_ratio": 0.4375
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 예를 들면 한국에서 가장 자주 사용되는 언어는 문어가 아니라 아이가 공부하는 부모님에게 한다.\n나는 이 책에서 글자를 배운 다음에는 어떤 문자나 문자로 된 글자를 사용하는 것이 좋다고 생각한다",
+          "trigram_repeat_rate": 0.06349206349206349,
+          "unique_character_ratio": 0.421875
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "continuation": " 산적이 살고 있었습니다. 그들은 주변 사람들 가운데서도 지금 이 사람들을 도저히 못 견디게 하고 있는 것입니다.\n그때 어느 누군가가 기름 냄새가 나는 병원에 가서 의사를 찾았습니다. 의사가 자신의 병을 낫게 해주기 위해 병원을 ",
+          "trigram_repeat_rate": 0.0714285714285714,
+          "unique_character_ratio": 0.46875
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.3630952380952381,
+      "mean_unique_character_ratio": 0.322265625,
+      "elapsed_seconds": 7.121459300018614
+    },
+    "full": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "continuation": " 이 연구를 통해 우리가 연구하고 있는 연구 방법을 연구하고 있다. 이 연구는 연구 방법론의 기초가 되는 연구 방법론을 연구 방법론으로 이용하고 있다. 연구 방법론은 연구 방법론의 연구 방법론을 연구 방법론으로 활용하고 있다. 연",
+          "trigram_repeat_rate": 0.5317460317460317,
+          "unique_character_ratio": 0.2265625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능(에이아이) 기술을 활용한 기술 개발을 통해 인공지능",
+          "trigram_repeat_rate": 0.6825396825396826,
+          "unique_character_ratio": 0.203125
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "continuation": " 기대한 대로 일을 진행했다.\n다섯째, 시간이 지나자 그제야 우리는 마이클이 그의 손을 잡았다.\n하지만 그는 일단 그의 시간만은 조금씩 줄였다.\n마이클의 그러한 행동은 그의 생각을 바꾸어 놓았다. 그는 그의 연구 결과가 옳다고 생",
+          "trigram_repeat_rate": 0.10317460317460314,
+          "unique_character_ratio": 0.453125
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "continuation": " 언어의 본질에 중요한 의미를 갖는다. 언어가 있어야 하는 사회는 언어가 있어야 할 것이다. 언어는 언어가 사회질서로 전환되는데 반드시 언어가 의미의 전제가 된다. 언어는 언어가 소중한 시간을 가져다준다. 언어는 언어로 사람이 생",
+          "trigram_repeat_rate": 0.2857142857142857,
+          "unique_character_ratio": 0.3359375
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 인공지능은 개별 사용자에게 자율성을 제공하지만, 이것은 인터넷과 인공지능을 상호 구분하여 문제 해결을 도모하는 데 중요한 기반을 둔다. 이러한 인터넷은 인터넷을 중심으로 각 개인이 책임을 지고",
+          "trigram_repeat_rate": 0.07936507936507942,
+          "unique_character_ratio": 0.4609375
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "continuation": " 위치한 집이었는데 그 집의 안에 들어가면 어린 아기 엄마가 자기 집에 무슨 일이 일어났는지도 알고 있었다. 그래서 마을 사람들이 그 집에 들어와 어린 나이에 어린 소년을 데리고 어린 시절 학교 놀이를 하던 사실이 생각났다. 어린",
+          "trigram_repeat_rate": 0.11111111111111116,
+          "unique_character_ratio": 0.4296875
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.4057539682539683,
+      "mean_unique_character_ratio": 0.3046875,
+      "elapsed_seconds": 6.8279953000019304
+    }
+  },
+  "aggregate": {
+    "full_bpc_gain": 0.00858417005251555,
+    "event_only_bpc_gain": 0.009155152453379944,
+    "ledger_only_bpc_gain": -0.0005567078408428294,
+    "event_bpc_contribution_over_ledger_only": 0.009140877893358379,
+    "baseline_role_accuracy": 0.8125,
+    "event_only_role_accuracy": 0.8125,
+    "ledger_only_role_accuracy": 0.9166666666666666,
+    "full_role_accuracy": 0.9166666666666666,
+    "full_role_gain": 0.10416666666666663,
+    "ledger_role_contribution_over_event_only": 0.10416666666666663,
+    "generation_repeat_delta": 0.014880952380952439,
+    "generation_unique_delta": -0.005859375,
+    "generation_runtime_ratio": 1.0129834059787493
+  },
+  "gates": {
+    "checkpoint_sha_exact": true,
+    "asset_identities_exact": true,
+    "common_holdout_documents_ge_020": true,
+    "selected_windows_unknown_zero": true,
+    "zero_start_logits_exact": true,
+    "combined_parameters_exact_1024": true,
+    "full_bpc_gain_ge_0005": true,
+    "full_not_worse_than_event_by_0001": true,
+    "event_bpc_contribution_ge_0003": true,
+    "full_role_gain_ge_002": true,
+    "full_not_worse_than_ledger_role_by_002": true,
+    "ledger_role_contribution_ge_005": true,
+    "generation_repeat_delta_le_002": true,
+    "generation_unique_delta_ge_neg002": true,
+    "runtime_ratio_le_115": true
+  },
+  "numeric_verdict": "GLIM55D_NUMERIC_PASS",
+  "webapp_visual_audit": "PASS_WITH_LIMITATION: 탐욕 반복은 원본 수준으로 남았지만 중대한 추가 붕괴는 없었고 표본추출 네 문장은 대체로 사건 전개가 좋아졌다.",
+  "final_verdict": "GLIM55D_LOCAL_JOINT_PASS",
+  "elapsed_seconds": 45.601192474365234
+}

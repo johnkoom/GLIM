@@ -1,0 +1,45 @@
+{
+  "verdict": "GLIM3_XNOR_01_V7_INDEPENDENT_EXACTNESS_CONDITIONAL_PASS",
+  "v7_sha256": "10b253bba7189cb8ea60f6d602e7666ae10be2100c1cdaaa130befd77ce8d39e",
+  "hash_stable": true,
+  "q3_pack": {
+    "tested_inputs": 365951,
+    "tested_widths": 146,
+    "maximum_width": 2049,
+    "random_float32_raw_bits": 300000,
+    "mismatches": 0,
+    "tail_padding_errors": 0
+  },
+  "wrapper": {
+    "tested_widths": 145,
+    "rank_range": [1, 5],
+    "noncontiguous_cases": 168,
+    "mismatches": 0,
+    "shape_failures": 0
+  },
+  "actual_checkpoint": {
+    "modules": 41,
+    "captured_forward_output_values": 2738689,
+    "additional_boundary_output_values": 117764,
+    "mismatches": 0,
+    "actual_input_range": [-4.0, 3.875],
+    "actual_inputs_all_finite": true
+  },
+  "end_to_end": {
+    "prompt_tokens": 16,
+    "generated_tokens": 32,
+    "ids_logits_states_cache_positions_exact": true,
+    "v7_calls": 1827,
+    "fused_pack_calls": 1827,
+    "packed_input_values": 4125466,
+    "readout_build_calls": 1,
+    "readout_hits": 32,
+    "readout_stale": 0,
+    "vocabulary": 2561
+  },
+  "training_surrogate": {
+    "output_loss_input_weight_bias_grad_adamw_exact": true,
+    "packed_backward_or_training_speed_claimed": false
+  },
+  "claim_boundary": "Finite float32 and +/-inf are exact to the original rule. NaN->0 matches the registered V2 packing policy but not the original fixed_word NaN propagation, so NaN is excluded from the original-math equivalence claim."
+}

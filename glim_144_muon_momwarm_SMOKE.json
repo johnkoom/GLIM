@@ -1,0 +1,95 @@
+{
+  "experiment_name": "GLIM144_MUON_MOMWARM",
+  "code_version": "144_BITS58_XL12_MUON_MOMWARM_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "change": "Muon momentum warmup 0.85 -> 0.95 over 300 steps"
+  },
+  "optimizer": {
+    "name": "GLIM136 hybrid Muon with official momentum warmup",
+    "momentum_start": 0.85,
+    "momentum_end": 0.95,
+    "momentum_warm_steps": 300,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "sealed 136: 0.2*sqrt(max(shape))",
+    "source": "https://github.com/KellerJordan/modded-nanogpt/blob/973030408364f8738b4ad9e8f912d8cbbf56e4d4/train_gpt2.py#L2211-L2215",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "momentum_checkpoints": {
+      "0": 0.85,
+      "150": 0.8999999999999999,
+      "300": 0.95,
+      "1000": 0.95
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.621631145477295
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.6227843761444092
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.5904937982559204
+      }
+    },
+    "actual_state_routing": "pass",
+    "actual_first_step_momentum": 0.85
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322,
+    "full_bpc": 2.9011052867212395
+  },
+  "claim_boundary": "50M Muon momentum-warmup scout vs sealed 136; not TF slope, not 2G, not 1.5.",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.823251247406006,
+      "bpc": 11.286565778261043,
+      "ppl": 2498.013880726332,
+      "ce_front": 7.816153492647059,
+      "ce_mid": 7.810057875689338,
+      "ce_back": 7.843306430550509
+    },
+    "steps": 3,
+    "last_momentum": 0.8506666666666666
+  }
+}

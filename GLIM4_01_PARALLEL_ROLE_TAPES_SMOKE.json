@@ -1,0 +1,222 @@
+{
+  "schema": "GLIM4_01_PARALLEL_ROLE_TAPES_V1",
+  "verdict": "KILL_PARALLEL_ROLE_TAPES",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_PARALLEL_ROLE_TAPES_SMOKE.json",
+    "train_chars": 20000,
+    "calibration_chars": 5000,
+    "validation_chars": 10000,
+    "raw_table_bits": 20,
+    "role_table_bits": 18,
+    "seed": 40101601,
+    "role_order": 64,
+    "role_beta": 8.0,
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "algorithm": {
+    "state": "packed raw64 plus persistent cho64/jung64/jong64 bit tapes",
+    "learning": "raw suffix posterior plus grammar-tagged same-role tape log-odds residual",
+    "token_id_embedding_hidden_vector": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 1.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 6.02843938519166,
+        "0.25": 6.027547295281876,
+        "0.5": 6.026863747515436,
+        "1.0": 6.026061766066546
+      },
+      "raw_parent_bpc": 7.900214701032384,
+      "parallel_role_bpc": 7.899236682675156,
+      "gain_over_raw_parent": 0.0009780183572285495,
+      "test_role_active_rate": 0.003389315818603034,
+      "raw_hash": {
+        "inserted": 243133,
+        "matched": 170404,
+        "dropped": 10,
+        "drop_rate": 2.4181048345169957e-05,
+        "load": 0.23186969757080078
+      },
+      "role_hash": {
+        "inserted": 256269,
+        "matched": 11141,
+        "dropped": 105029,
+        "eligible": 372439,
+        "drop_rate": 0.2820032273741472,
+        "load": 0.9775886535644531
+      },
+      "tag_audit": {
+        "parse_failures": 0,
+        "role_counts": [
+          1869,
+          20903,
+          16240,
+          18336
+        ],
+        "maximum_position": [
+          4,
+          20,
+          13,
+          22
+        ],
+        "tags_sha256": "4e39639c69ad0f3fb247bc239036ea9d53dfbd6cf4699329b844008287a9057c"
+      },
+      "finite": true,
+      "elapsed_seconds": 5.543395299988333
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_alpha": 1.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 6.300501552730407,
+        "0.25": 6.299808266382333,
+        "0.5": 6.299234852668033,
+        "1.0": 6.298408119128676
+      },
+      "raw_parent_bpc": 8.636658344267214,
+      "parallel_role_bpc": 8.636723143492048,
+      "gain_over_raw_parent": -6.479922483393352e-05,
+      "test_role_active_rate": 0.0003099333643266698,
+      "raw_hash": {
+        "inserted": 252996,
+        "matched": 184277,
+        "dropped": 18,
+        "drop_rate": 4.1162521067206964e-05,
+        "load": 0.24127578735351562
+      },
+      "role_hash": {
+        "inserted": 258649,
+        "matched": 10661,
+        "dropped": 126873,
+        "eligible": 396183,
+        "drop_rate": 0.32023837469048394,
+        "load": 0.9866676330566406
+      },
+      "tag_audit": {
+        "parse_failures": 0,
+        "role_counts": [
+          1869,
+          20903,
+          16240,
+          18336
+        ],
+        "maximum_position": [
+          4,
+          20,
+          13,
+          22
+        ],
+        "tags_sha256": "44d6f483da95b489cb242f47338e82d5a8fbe1dfb18e64251dc1714623df8837"
+      },
+      "finite": true,
+      "elapsed_seconds": 0.20705880000605248
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 1.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 6.472096153303707,
+        "0.25": 6.470834361190479,
+        "0.5": 6.46975858426611,
+        "1.0": 6.468105406415559
+      },
+      "raw_parent_bpc": 8.778214063011601,
+      "parallel_role_bpc": 8.777821738856492,
+      "gain_over_raw_parent": 0.0003923241551095913,
+      "test_role_active_rate": 0.0007694442342137793,
+      "raw_hash": {
+        "inserted": 259109,
+        "matched": 223224,
+        "dropped": 19,
+        "drop_rate": 3.9390320761601485e-05,
+        "load": 0.24710559844970703
+      },
+      "role_hash": {
+        "inserted": 260719,
+        "matched": 13313,
+        "dropped": 167212,
+        "eligible": 441244,
+        "drop_rate": 0.3789558611561857,
+        "load": 0.9945640563964844
+      },
+      "tag_audit": {
+        "parse_failures": 0,
+        "role_counts": [
+          1869,
+          20903,
+          16240,
+          18336
+        ],
+        "maximum_position": [
+          4,
+          20,
+          13,
+          22
+        ],
+        "tags_sha256": "60f5dc6b78f9d6a2ea18f12bb1c2c972b9a7884210e8886944f088f41fae4f95"
+      },
+      "finite": true,
+      "elapsed_seconds": 0.21699449999141507
+    }
+  },
+  "comparisons": {
+    "raw_parent_minus_true": 0.0009780183572285495,
+    "token_minus_true": 0.8785850561813362,
+    "shuffle_minus_true": 0.7374864608168927
+  },
+  "gates": {
+    "true_gain_ge_0_10": false,
+    "token_minus_true_ge_0_10": true,
+    "shuffle_minus_true_ge_0_10": true,
+    "true_alpha_positive": true,
+    "all_finite": true,
+    "all_hash_drop_lt_0_01": false,
+    "roundtrip": true,
+    "control_multisets": true
+  },
+  "provenance": {
+    "code_sha256": "e85f4bd13fd1775b71f707f2a10d28189c34d23fe95c0c6bcb40c78a3410efec",
+    "source_713_sha256": "0d0d1b6338c84f299e37daf4351ea95c6e8202bf46a444c9c43e4def00e40b86",
+    "encoder_sha256": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b983a94d739212f1abfdb6a990e001b38a6c3a4899e39557a1fb11e8bd15456e",
+    "calibration_sha256": "ba047d4c34ba2da58ca1368d1d4def9a8cfd5e6f984dd4087535acc4fe9d650d",
+    "test_sha256": "294eedff9275057e1696d19ad5b126141148eb2cf7b94ca50c57b0505e56339c",
+    "true_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "65b4ed1931ff04a06fc6cd1343be93b15e8ce3cb357db31f9fd32a287357ac3e",
+      "lengths_sha256": "acc99b898c5be76f1985311aee64d94534424096c551ac6511d0e5a1198b97c2"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "0a7cc690742b05494da544ae9cadad816b5ac99477f0b86ad5e582ebf8f88ca9",
+      "lengths_sha256": "907808a2e716b92575af1f692d5d0081debe01ca004afcdaf636ee4e59dd6ed8"
+    }
+  },
+  "elapsed_seconds": 7.041992200000095
+}

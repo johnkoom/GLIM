@@ -1,0 +1,167 @@
+{
+  "code_version": "GLIM3_605_GAHWOEK_TARGET_LOCAL_SCOUT_V1",
+  "verdict": "DIRECT_K_GENERALIZATION_FAIL",
+  "scope": "direct next-character prediction for natural initial-k targets withheld from training",
+  "not_claimed": "full GLIM60 scale or all 11,172 synthetic syllables",
+  "device": "cuda",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "glim3_605_smoke.json",
+    "steps": 2,
+    "batch_size": 4,
+    "eval_batch_size": 32,
+    "eval_samples": 64,
+    "seq_len": 32,
+    "dim": 32,
+    "layers": 1,
+    "heads": 4,
+    "lr": 0.0006,
+    "log_every": 1,
+    "seed": 605001
+  },
+  "parameters": {
+    "lookup": 130144,
+    "glim": 78337,
+    "shuffled": 78337
+  },
+  "split": {
+    "k_vocab": 90,
+    "k_eval_tokens": 54,
+    "k_train_occurrences_removed": 189682,
+    "k_train_rate_removed": 0.00379364,
+    "k_eval_chars": [
+      "카",
+      "칵",
+      "칸",
+      "칼",
+      "캄",
+      "캐",
+      "캔",
+      "캘",
+      "캠",
+      "캡",
+      "커",
+      "컥",
+      "컨",
+      "컫",
+      "컬",
+      "컴",
+      "컵",
+      "컷",
+      "컸",
+      "케",
+      "켈",
+      "켓",
+      "켜",
+      "켠",
+      "켰",
+      "코",
+      "콕",
+      "콘",
+      "콜",
+      "콤",
+      "콧",
+      "콩",
+      "쾅",
+      "쾌",
+      "쿠",
+      "쿡",
+      "쿨",
+      "쿵",
+      "쿼",
+      "퀴",
+      "퀸",
+      "큐",
+      "큘",
+      "크",
+      "큰",
+      "클",
+      "큼",
+      "키",
+      "킥",
+      "킨",
+      "킬",
+      "킴",
+      "킷",
+      "킹"
+    ],
+    "chance_top1_within_k": 0.018518518518518517
+  },
+  "training": [
+    {
+      "step": 1,
+      "seconds": 0.7258799076080322,
+      "loss": {
+        "lookup": 7.4557085037231445,
+        "glim": 7.71333646774292,
+        "shuffled": 7.716043472290039
+      }
+    },
+    {
+      "step": 2,
+      "seconds": 0.7460596561431885,
+      "loss": {
+        "lookup": 7.45703125,
+        "glim": 7.748046875,
+        "shuffled": 7.671630859375
+      }
+    }
+  ],
+  "metrics": {
+    "lookup": {
+      "n": 64,
+      "full_bpc": 10.803031921386719,
+      "full_median_rank": 870.0,
+      "conditional_k_bpc": 5.773373603820801,
+      "conditional_k_top1": 0.0
+    },
+    "glim": {
+      "n": 64,
+      "full_bpc": 11.187699317932129,
+      "full_median_rank": 840.0,
+      "conditional_k_bpc": 5.654656887054443,
+      "conditional_k_top1": 0.0625
+    },
+    "shuffled": {
+      "n": 64,
+      "full_bpc": 11.544392585754395,
+      "full_median_rank": 1199.0,
+      "conditional_k_bpc": 6.404481410980225,
+      "conditional_k_top1": 0.0
+    }
+  },
+  "comparisons": {
+    "glim_vs_lookup": {
+      "full_bpc": {
+        "gain": -0.38466721773147583,
+        "ci95": [
+          -0.6227010244131088,
+          -0.14663341104984284
+        ]
+      },
+      "conditional_k_bpc": {
+        "gain": 0.11871659010648727,
+        "ci95": [
+          -0.08253312408924102,
+          0.31996630430221557
+        ]
+      }
+    },
+    "glim_vs_shuffled": {
+      "full_bpc": {
+        "gain": 0.3566935658454895,
+        "ci95": [
+          0.05094442427158358,
+          0.6624427074193955
+        ]
+      },
+      "conditional_k_bpc": {
+        "gain": 0.7498247623443604,
+        "ci95": [
+          0.45751950323581697,
+          1.0421300214529037
+        ]
+      }
+    }
+  }
+}

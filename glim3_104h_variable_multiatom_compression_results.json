@@ -1,0 +1,572 @@
+{
+  "code_version": "GLIM3_104H_VARIABLE_MULTIATOM_COMPRESSION_LOCAL",
+  "objective": "Losslessly simplify exact GLIM transition storage with reusable variable-size atoms while preserving exact addresses, 104F transfer, and nonquadratic complexity.",
+  "experiment_card": {
+    "question": "Do composed 3- and 4-target atoms clear the unchanged 104G scaling-compression gates that pair-only atoms missed?",
+    "invariant": "104G corpus/splits/vocabulary/top-K/payload accounting/scale checkpoints/transfer verification and all gates",
+    "branch": "Shared pair, triple, and quad target atoms; multiple atoms plus residuals per exact word row",
+    "control": "104G pair-only result and raw target-ID/count payload",
+    "metrics": "lossless hash, 104F metric identity, scale compression ratio, variable-atom use, bounded composition",
+    "gate": "unchanged 104G gates: final ratio <=0.90; 5M-to-25M improvement >=0.03; >=2/3 nonincreasing; lossless transfer identity; atom reuse >=3",
+    "claim_boundary": "A pass proves lossless exact-graph payload compression that becomes relatively more efficient over these four scales. It does not make total storage shrink with unlimited vocabulary or prove semantic understanding/BPC/generation improvement."
+  },
+  "source": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "source_104g_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_104g_lossless_multiatom_compression_results.json",
+    "source_104g_results_sha256": "9df7ff15d9848dbd8db5f32cfe90a3db00501d7cb0864e2622967d2c8c2754a6",
+    "source_104g_verdict": "LOSSLESS_MULTIATOM_SCALING_COMPRESSION_FAIL",
+    "source_104f_verdict": "COVERAGE_MATCHED_CONTEXT_TRANSFER_PASS",
+    "external_model": null,
+    "pretrained_embedding": null
+  },
+  "configuration": {
+    "seed": 1052101,
+    "scale_checkpoints_requested": [
+      5000000,
+      10000000,
+      15000000,
+      25000000
+    ],
+    "validation_chars": 4999949,
+    "vocabulary": 20000,
+    "top_k": 16,
+    "max_pair_atoms": 4096,
+    "max_triple_atoms": 2048,
+    "max_quad_atoms": 2048,
+    "minimum_atom_support": 3,
+    "atom_reference_bytes": 2,
+    "backward_calls": 0
+  },
+  "verification": {
+    "lossless_decode": true,
+    "variable_size_atoms": true,
+    "multiple_atoms_per_word_supported": true,
+    "exact_word_nodes_never_merged": true,
+    "maximum_total_atoms": 8192,
+    "vocabulary_pair_matrix_allocated": false
+  },
+  "vocabulary": {
+    "train_words": 6088985,
+    "selected_words": 20000,
+    "exact_address_bytes": 488446,
+    "exact_address_collisions": 0,
+    "exact_address_sha256": "25a6c7940eb7465d5fd2d068469c27632fb4d1d686a07afd74dcffd54e41dcca"
+  },
+  "scale_curve": [
+    {
+      "train_chars": 4999947,
+      "transitions": 542649,
+      "exact_edges": 168590,
+      "enumerated_pairs": 936825,
+      "composed_triple_occurrences": 580628,
+      "composed_quad_occurrences": 209941,
+      "shared_atoms": 2434,
+      "atom_size_histogram": {
+        "2": 1827,
+        "3": 358,
+        "4": 249
+      },
+      "atom_references": 13338,
+      "residual_targets": 137772,
+      "targets_covered_by_atoms": 30818,
+      "target_atom_coverage": 0.18279850524942168,
+      "average_atom_uses": 5.479868529170091,
+      "average_atom_uses_by_size": {
+        "2": 5.74055829228243,
+        "3": 4.351955307262569,
+        "4": 5.188755020080321
+      },
+      "maximum_atom_uses": 71,
+      "raw_payload_bytes": 1031540,
+      "compressed_payload_bytes": 980276,
+      "bytes_saved": 51264,
+      "compression_ratio": 0.9503034298233709,
+      "raw_bytes_per_edge": 6.11863099827985,
+      "compressed_bytes_per_edge": 5.8145560234889375,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    },
+    {
+      "train_chars": 9999906,
+      "transitions": 1074989,
+      "exact_edges": 233390,
+      "enumerated_pairs": 1515230,
+      "composed_triple_occurrences": 980579,
+      "composed_quad_occurrences": 407665,
+      "shared_atoms": 2643,
+      "atom_size_histogram": {
+        "2": 1921,
+        "3": 398,
+        "4": 324
+      },
+      "atom_references": 17913,
+      "residual_targets": 191224,
+      "targets_covered_by_atoms": 42166,
+      "target_atom_coverage": 0.18066755216590258,
+      "average_atom_uses": 6.777525539160045,
+      "average_atom_uses_by_size": {
+        "2": 7.175950026028111,
+        "3": 4.814070351758794,
+        "4": 6.827160493827161
+      },
+      "maximum_atom_uses": 133,
+      "raw_payload_bytes": 1420340,
+      "compressed_payload_bytes": 1335475,
+      "bytes_saved": 84865,
+      "compression_ratio": 0.9402502217778842,
+      "raw_bytes_per_edge": 6.085693474441921,
+      "compressed_bytes_per_edge": 5.722074639016239,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    },
+    {
+      "train_chars": 14999751,
+      "transitions": 1627657,
+      "exact_edges": 266978,
+      "enumerated_pairs": 1866211,
+      "composed_triple_occurrences": 1277606,
+      "composed_quad_occurrences": 563930,
+      "shared_atoms": 2712,
+      "atom_size_histogram": {
+        "2": 2002,
+        "3": 372,
+        "4": 338
+      },
+      "atom_references": 21118,
+      "residual_targets": 217451,
+      "targets_covered_by_atoms": 49527,
+      "target_atom_coverage": 0.18550966746323666,
+      "average_atom_uses": 7.786873156342183,
+      "average_atom_uses_by_size": {
+        "2": 8.244755244755245,
+        "3": 5.196236559139785,
+        "4": 7.92603550295858
+      },
+      "maximum_atom_uses": 208,
+      "raw_payload_bytes": 1621868,
+      "compressed_payload_bytes": 1514598,
+      "bytes_saved": 107270,
+      "compression_ratio": 0.933860215504591,
+      "raw_bytes_per_edge": 6.074912539610005,
+      "compressed_bytes_per_edge": 5.673119133411742,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    },
+    {
+      "train_chars": 24999893,
+      "transitions": 2701129,
+      "exact_edges": 292484,
+      "enumerated_pairs": 2148642,
+      "composed_triple_occurrences": 1521267,
+      "composed_quad_occurrences": 764140,
+      "shared_atoms": 2698,
+      "atom_size_histogram": {
+        "2": 2013,
+        "3": 376,
+        "4": 309
+      },
+      "atom_references": 22886,
+      "residual_targets": 238630,
+      "targets_covered_by_atoms": 53854,
+      "target_atom_coverage": 0.18412631118283393,
+      "average_atom_uses": 8.482579688658266,
+      "average_atom_uses_by_size": {
+        "2": 8.801291604570293,
+        "3": 6.0,
+        "4": 9.427184466019417
+      },
+      "maximum_atom_uses": 166,
+      "raw_payload_bytes": 1774904,
+      "compressed_payload_bytes": 1653520,
+      "bytes_saved": 121384,
+      "compression_ratio": 0.9316109490992189,
+      "raw_bytes_per_edge": 6.068379808810055,
+      "compressed_bytes_per_edge": 5.653369073180071,
+      "count_bytes": 2,
+      "lossless": true,
+      "mismatch_rows": 0
+    }
+  ],
+  "scale_gains": {
+    "first_to_final_compression_ratio_improvement": 0.018692480724151972,
+    "nonincreasing_intervals": 3,
+    "total_intervals": 3,
+    "final_bytes_saved": 121384,
+    "pair_only_final_ratio": 0.9165329505145067,
+    "variable_minus_pair_final_ratio": 0.01507799858471226
+  },
+  "final_lossless_audit": {
+    "original_graph_sha256": "f09af0714f3dc80f1772a7a3257baa829849975d818bc2addb3fb3cb169e9c3d",
+    "decoded_graph_sha256": "f09af0714f3dc80f1772a7a3257baa829849975d818bc2addb3fb3cb169e9c3d",
+    "hash_identical": true,
+    "mismatch_rows": 0
+  },
+  "transfer_preservation": {
+    "source_104f_branch": {
+      "all": {
+        "pairs": 524641,
+        "exact_top16_recall": 0.2604657279930467,
+        "borrowed_fixed32_recall": 0.13942295779399627,
+        "exact_plus_borrowed_fixed32_recall": 0.28343381474189017,
+        "hybrid_minus_exact": 0.022968086748843486
+      },
+      "tail": {
+        "pairs": 78766,
+        "exact_top16_recall": 0.2716146560698779,
+        "borrowed_fixed32_recall": 0.146065561282787,
+        "exact_plus_borrowed_fixed32_recall": 0.2971967600233603,
+        "hybrid_minus_exact": 0.025582103953482427
+      }
+    },
+    "decoded_graph_branch": {
+      "all": {
+        "pairs": 524641,
+        "exact_top16_recall": 0.2604657279930467,
+        "borrowed_fixed32_recall": 0.13942295779399627,
+        "exact_plus_borrowed_fixed32_recall": 0.28343381474189017,
+        "hybrid_minus_exact": 0.022968086748843486
+      },
+      "tail": {
+        "pairs": 78766,
+        "exact_top16_recall": 0.2716146560698779,
+        "borrowed_fixed32_recall": 0.146065561282787,
+        "exact_plus_borrowed_fixed32_recall": 0.2971967600233603,
+        "hybrid_minus_exact": 0.025582103953482427
+      }
+    },
+    "metric_differences": {
+      "all.exact_top16_recall": 0.0,
+      "all.borrowed_fixed32_recall": 0.0,
+      "all.exact_plus_borrowed_fixed32_recall": 0.0,
+      "all.hybrid_minus_exact": 0.0,
+      "tail.exact_top16_recall": 0.0,
+      "tail.borrowed_fixed32_recall": 0.0,
+      "tail.exact_plus_borrowed_fixed32_recall": 0.0,
+      "tail.hybrid_minus_exact": 0.0
+    },
+    "maximum_absolute_difference": 0.0,
+    "candidate_budget_checksum": 325248
+  },
+  "final_atom_examples": [
+    {
+      "atom_id": 2389,
+      "size": 4,
+      "targets": [
+        "있는",
+        "있다",
+        "있었다",
+        "있다는"
+      ],
+      "support": 148,
+      "uses": 148
+    },
+    {
+      "atom_id": 2390,
+      "size": 4,
+      "targets": [
+        "수",
+        "것이다",
+        "때",
+        "수도"
+      ],
+      "support": 140,
+      "uses": 140
+    },
+    {
+      "atom_id": 2391,
+      "size": 4,
+      "targets": [
+        "한다",
+        "할",
+        "하는",
+        "했다"
+      ],
+      "support": 140,
+      "uses": 140
+    },
+    {
+      "atom_id": 2395,
+      "size": 4,
+      "targets": [
+        "않고",
+        "않았다",
+        "않는",
+        "않을"
+      ],
+      "support": 129,
+      "uses": 129
+    },
+    {
+      "atom_id": 2396,
+      "size": 4,
+      "targets": [
+        "것이다",
+        "것이",
+        "것은",
+        "것을"
+      ],
+      "support": 129,
+      "uses": 129
+    },
+    {
+      "atom_id": 2428,
+      "size": 4,
+      "targets": [
+        "된다",
+        "될",
+        "되는",
+        "되었다"
+      ],
+      "support": 85,
+      "uses": 85
+    },
+    {
+      "atom_id": 2431,
+      "size": 4,
+      "targets": [
+        "위해",
+        "위한",
+        "위해서는",
+        "위해서"
+      ],
+      "support": 80,
+      "uses": 80
+    },
+    {
+      "atom_id": 2393,
+      "size": 4,
+      "targets": [
+        "있는",
+        "있다",
+        "있었다",
+        "있을"
+      ],
+      "support": 131,
+      "uses": 71
+    },
+    {
+      "atom_id": 2465,
+      "size": 4,
+      "targets": [
+        "대한",
+        "대해",
+        "관한",
+        "대해서"
+      ],
+      "support": 63,
+      "uses": 63
+    },
+    {
+      "atom_id": 2412,
+      "size": 4,
+      "targets": [
+        "것이다",
+        "것이",
+        "것은",
+        "데"
+      ],
+      "support": 99,
+      "uses": 57
+    },
+    {
+      "atom_id": 2399,
+      "size": 4,
+      "targets": [
+        "수",
+        "때",
+        "수도",
+        "수가"
+      ],
+      "support": 121,
+      "uses": 53
+    },
+    {
+      "atom_id": 2392,
+      "size": 4,
+      "targets": [
+        "한다",
+        "할",
+        "하는",
+        "하고"
+      ],
+      "support": 133,
+      "uses": 47
+    },
+    {
+      "atom_id": 2475,
+      "size": 4,
+      "targets": [
+        "대한",
+        "따라",
+        "대해",
+        "의해"
+      ],
+      "support": 61,
+      "uses": 46
+    },
+    {
+      "atom_id": 2559,
+      "size": 4,
+      "targets": [
+        "못한",
+        "못하고",
+        "못하는",
+        "못했다"
+      ],
+      "support": 45,
+      "uses": 45
+    },
+    {
+      "atom_id": 2397,
+      "size": 4,
+      "targets": [
+        "있는",
+        "있다",
+        "있었다",
+        "있습니다"
+      ],
+      "support": 124,
+      "uses": 36
+    },
+    {
+      "atom_id": 2398,
+      "size": 4,
+      "targets": [
+        "한다",
+        "하는",
+        "하고",
+        "했다"
+      ],
+      "support": 122,
+      "uses": 36
+    },
+    {
+      "atom_id": 2408,
+      "size": 4,
+      "targets": [
+        "수",
+        "수도",
+        "수가",
+        "수는"
+      ],
+      "support": 105,
+      "uses": 36
+    },
+    {
+      "atom_id": 2413,
+      "size": 4,
+      "targets": [
+        "것이다",
+        "것이",
+        "것은",
+        "것"
+      ],
+      "support": 96,
+      "uses": 34
+    },
+    {
+      "atom_id": 2402,
+      "size": 4,
+      "targets": [
+        "할",
+        "하는",
+        "하고",
+        "했다"
+      ],
+      "support": 119,
+      "uses": 33
+    },
+    {
+      "atom_id": 2569,
+      "size": 4,
+      "targets": [
+        "하고",
+        "합니다",
+        "한다는",
+        "한다고"
+      ],
+      "support": 42,
+      "uses": 29
+    },
+    {
+      "atom_id": 2651,
+      "size": 4,
+      "targets": [
+        "없는",
+        "없다",
+        "없었다",
+        "없을"
+      ],
+      "support": 28,
+      "uses": 28
+    },
+    {
+      "atom_id": 2416,
+      "size": 4,
+      "targets": [
+        "수",
+        "때",
+        "수가",
+        "수는"
+      ],
+      "support": 95,
+      "uses": 26
+    },
+    {
+      "atom_id": 2692,
+      "size": 4,
+      "targets": [
+        "줄",
+        "주는",
+        "주고",
+        "주었다"
+      ],
+      "support": 23,
+      "uses": 23
+    },
+    {
+      "atom_id": 2400,
+      "size": 4,
+      "targets": [
+        "않고",
+        "않았다",
+        "않는",
+        "않는다"
+      ],
+      "support": 120,
+      "uses": 19
+    }
+  ],
+  "complexity": {
+    "pair_discovery": "O(V * K^2)",
+    "triple_quad_composition": "bounded within each fixed-K row from recurring pairs",
+    "decode": "O(V * K)",
+    "vocabulary_pair_storage": 0,
+    "global_word_pair_scan": false,
+    "atom_dictionary_bound": 8192,
+    "exact_addresses_stored_separately": true
+  },
+  "gates": {
+    "all_scale_decodes_lossless": true,
+    "final_graph_hash_identical": true,
+    "transfer_metrics_bit_identical": true,
+    "final_payload_compression": false,
+    "learning_improves_compression_ratio": false,
+    "ratio_mostly_nonincreasing": true,
+    "shared_atoms_reused": true,
+    "variable_atoms_actually_used": true,
+    "exact_addresses_preserved": true,
+    "multiple_atoms_without_word_merge": true,
+    "bounded_row_composition": true,
+    "no_vocabulary_pair_matrix": true,
+    "passed": false
+  },
+  "verdict": "VARIABLE_MULTIATOM_SCALING_COMPRESSION_FAIL",
+  "meaning_proven": false,
+  "bpc_or_generation_improvement_proven": false,
+  "colab_candidate": false
+}

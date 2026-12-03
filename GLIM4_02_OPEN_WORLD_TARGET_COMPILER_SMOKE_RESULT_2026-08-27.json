@@ -1,0 +1,139 @@
+{
+  "schema": "GLIM4_02_OPEN_WORLD_TARGET_COMPILER_ONE_GATE_V1",
+  "verdict": "SMOKE_FAIL",
+  "claim_boundary": "Unseen legal Hangul target composition with a shared frozen context state; not a new semantic memory, full-LM gain, or Transformer superiority.",
+  "configuration": {
+    "smoke": true,
+    "device": "cuda:0",
+    "device_name": "NVIDIA GeForce RTX 3060",
+    "seed": 40202901,
+    "train_chars": 20000,
+    "context_steps": 2,
+    "program_steps": 2,
+    "batch": 8,
+    "sequence": 64,
+    "hidden": 64,
+    "holdout_characters": 8,
+    "maximum_final_events": 128,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "tree": {
+    "legal_hangul_leaves": 11172,
+    "raw_nodes": 177745,
+    "choice_nodes": 11171,
+    "code_length": 58,
+    "minimum_choices": 7,
+    "maximum_choices": 21,
+    "mean_choices": 15.983709273182958
+  },
+  "shuffle_audit": {
+    "groups": 211,
+    "singleton_groups": 34,
+    "moved": 11138,
+    "moved_rate": 0.9969566774078052,
+    "frequency_bucket_exact": true,
+    "choice_path_length_exact": true,
+    "bijection": true,
+    "permutation_sha256": "72ee78ea0a830845d369136ecd32ea7adc88e38a735a42967b056152ec02fb60"
+  },
+  "holdout_audit": {
+    "eligible": 1037,
+    "selected": 8,
+    "characters": [
+      "곧",
+      "덤",
+      "떠",
+      "살",
+      "에",
+      "챈",
+      "톤",
+      "훨"
+    ],
+    "train_frequency_min": 205,
+    "train_frequency_max": 716753,
+    "validation_frequency_min": 21,
+    "validation_frequency_total": 31286,
+    "ids_sha256": "d8ff7ed68112ad60943ad70be4ff6d9012af0ed5b87863c1987db3ddf448b77b",
+    "syllables_sha256": "de32683e19afe378a6b11b551a903b5c945fce1b80f2a0d58b2a43d5133e20d7"
+  },
+  "training": {
+    "context": {
+      "steps": 2,
+      "included_targets": 1011,
+      "excluded_holdout_targets": 13,
+      "holdout_positive_target_exposure": 0,
+      "final_loss_nats": 7.588504791259766,
+      "elapsed_seconds": 1.120417300000554
+    },
+    "program": {
+      "steps": 2,
+      "included_hangul_targets": 739,
+      "excluded_holdout_targets": 17,
+      "holdout_positive_target_exposure": 0,
+      "holdout_raw_input_identity_exposure": 0,
+      "final_loss_nats_per_character": {
+        "TRUE": 10.114394187927246,
+        "SHUFFLE": 10.115276336669922
+      },
+      "elapsed_seconds": 0.07141750000300817
+    },
+    "context_schedule_sha256": "2e145fa1758a08086975b77f182e49914e75b182fa2f6481685f4ffed922baa8",
+    "program_schedule_sha256": "fb7aa89dd3ec7cef1d06292e8d27f84310792b859cce5acd72f6e427e58ab921"
+  },
+  "metrics": {
+    "events": 128,
+    "true_bpc": 12.346888542175293,
+    "shuffle_bpc": 12.327371597290039,
+    "shuffle_minus_true_bpc": -0.019516944885253906,
+    "character_bootstrap": {
+      "characters": 2,
+      "macro_mean": 0.0433035297319293,
+      "ci95_low": -0.029796311631798744,
+      "ci95_high": 0.11640337109565735,
+      "positive_character_rate": 0.5
+    },
+    "frequency_halves": {
+      "threshold": 5325.0,
+      "low_events": 0,
+      "low_gain": NaN,
+      "high_events": 128,
+      "high_gain": -0.01951664686203003
+    },
+    "legal_mass_max_error": {
+      "TRUE": 0.0,
+      "SHUFFLE": 4.76837158203125e-07
+    },
+    "parameter_counts": {
+      "TRUE": 726115,
+      "SHUFFLE": 726115
+    },
+    "initial_head_state_max_error": 0.0,
+    "step0_loss_max_error": 0.0,
+    "strict_reload_bpc_max_error": 0.0
+  },
+  "gates": {
+    "unseen_target_gain_ge_0_10": false,
+    "character_bootstrap_ci_low_gt_zero": false,
+    "low_frequency_half_positive": false,
+    "high_frequency_half_positive": false,
+    "legal_mass_error_le_1e_10": false,
+    "parameter_count_equal": true,
+    "initial_head_state_equal": true,
+    "step0_loss_equal": true,
+    "shuffle_frequency_bucket_exact": true,
+    "shuffle_choice_path_length_exact": true,
+    "shuffle_bijection": true,
+    "holdout_positive_target_exposure_zero": true,
+    "holdout_raw_input_identity_exposure_zero": true,
+    "strict_reload_bpc_error_le_1e_9": true,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "2195286411be6550692a66070d9d0c757843415731aecbe9ddf0dd6333f724a8",
+    "contract_sha256": "26e3f0a5678fbb1ebb5c6567e7e543236fad22edd0b94fcb2dc4f128033a8657",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "model_sha256": "ecab7aaf9e58ba2659bee35ec70243e9a23b7a1477bd61df6e15b20f56a7a363",
+    "holdout_positions_sha256": "9deb92509c56fd5bcecc0566a7dfbcc9f5e14a3ef7cc4c4eccb0f696b8d3e5ec"
+  },
+  "elapsed_seconds": 6.30314350000117
+}

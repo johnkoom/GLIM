@@ -1,0 +1,156 @@
+{
+  "schema": "GLIM4_01_BINARY_DILATED_BITFLOW_CIRCUIT_V1",
+  "mode": "full",
+  "verdict": "MEASURED_TRUE_INTERNAL_CONTROL",
+  "device": {
+    "cuda_index": 1,
+    "name": "NVIDIA GeForce RTX 3060",
+    "total_memory": 12884246528
+  },
+  "configuration": {
+    "train_chars": 1000000,
+    "train_bits": 20535265,
+    "calibration_slice": [
+      512500,
+      525000
+    ],
+    "test_slice": [
+      525000,
+      575000
+    ],
+    "channels": 64,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "receptive_field_bits": 2048,
+    "common_scoring_context_bits": 2048,
+    "score_bits_per_window": 1024,
+    "batch_size": 16,
+    "train_steps": 1200,
+    "scored_training_bits": 19660800,
+    "residual_weights": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "forward_activation": "exact bipolar hard sign",
+    "forward_weight": "exact bipolar hard sign",
+    "training_backward": "float32 straight-through estimator"
+  },
+  "parameters": {
+    "total_train_parameters": 48065,
+    "binary_forward_parameters": 46592,
+    "threshold_parameters": 1473,
+    "packed_binary_parameter_bytes": 5824
+  },
+  "selected_residual_weight": 0.0,
+  "base_bpc": 5.005489911676337,
+  "final_bpc": 5.005489911676337,
+  "gain_over_base_bpc": 0.0,
+  "calibration": {
+    "bpc_by_residual_weight": {
+      "0.0": 6.292276561668786,
+      "0.25": 6.301130925896975,
+      "0.5": 6.326554431691537,
+      "0.75": 6.368436855152403,
+      "1.0": 6.426679644483454
+    },
+    "scored_bits": 252928,
+    "effective_characters": 12387.35561928942,
+    "finite": true
+  },
+  "test": {
+    "bpc_by_residual_weight": {
+      "0.0": 5.005489911676337,
+      "0.25": 5.009139131446593,
+      "0.5": 5.028380924266046,
+      "0.75": 5.063124385761521,
+      "1.0": 5.113308672950082
+    },
+    "scored_bits": 1021952,
+    "effective_characters": 49883.875426986,
+    "finite": true
+  },
+  "history": [
+    {
+      "step": 1.0,
+      "loss_bits_per_bit": 0.24580981538133737,
+      "gradient_norm": 0.08874523639678955,
+      "learning_rate": 2e-05
+    },
+    {
+      "step": 200.0,
+      "loss_bits_per_bit": 0.24180356552081367,
+      "gradient_norm": 0.06389473378658295,
+      "learning_rate": 0.0019602936856769433
+    },
+    {
+      "step": 400.0,
+      "loss_bits_per_bit": 0.2237175689864417,
+      "gradient_norm": 0.0364830307662487,
+      "learning_rate": 0.001657016475999314
+    },
+    {
+      "step": 600.0,
+      "loss_bits_per_bit": 0.22625813970064984,
+      "gradient_norm": 0.0633360743522644,
+      "learning_rate": 0.0011451411774484888
+    },
+    {
+      "step": 800.0,
+      "loss_bits_per_bit": 0.2202465721310658,
+      "gradient_norm": 0.09094016253948212,
+      "learning_rate": 0.0005871845805763228
+    },
+    {
+      "step": 1000.0,
+      "loss_bits_per_bit": 0.23113354688297144,
+      "gradient_norm": 0.07173018902540207,
+      "learning_rate": 0.00016029396255680305
+    },
+    {
+      "step": 1200.0,
+      "loss_bits_per_bit": 0.21910449984017993,
+      "gradient_norm": 0.025503072887659073,
+      "learning_rate": 4.078346153901791e-09
+    }
+  ],
+  "finite": true,
+  "provenance": {
+    "code_sha256": "ce41a1191cb1fcd1f8fdea9395b758999d699f0d05d44f97d22852cfda1c5084",
+    "design_sha256": "9b066fcaf483695c92b1a003565fd0b7bdcb28cddbe16df37385a1e9453e86b9",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "a380be6b857cffbaf34f9eb37ea734ec1b1d223d2e7ed7acfdc5fccf042a49f3",
+    "calibration_sha256": "7b36d65e696cdff4a9a4acf2d5c123164f239c1197570e2699ccc9eb2ee33300",
+    "test_sha256": "0deb29d6472cad548227555a5ec0c6ae78725a67d9fd837a0c403ccb7621f985",
+    "checkpoint_path": "D:\\글림파일들\\GLIM4_01_BINARY_DILATED_BITFLOW_CIRCUIT_FULL_1M.pt",
+    "checkpoint_sha256": "db89b1030640d801eb5381d67ffd015d26fa2594db35e36f1025ec955003b9e1",
+    "code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "claim_boundary": "1M TRUE internal full/local circuit test; no GLIM control/scale/packed-speed/model victory claim",
+  "elapsed_seconds": 68.21971680002753
+}

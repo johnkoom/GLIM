@@ -1,0 +1,98 @@
+{
+  "experiment_name": "GLIM108_CLAIM_OOV",
+  "question": "11,172 안·어휘 밖 한글 입력에서 Linear(58,d) vs 룩업.",
+  "smoke": false,
+  "config": {
+    "seq_len": 256,
+    "batch": 24,
+    "hidden": 512,
+    "layers": 6,
+    "lr": 0.0008,
+    "bf16": true,
+    "seed": 1061,
+    "vocab": 1817,
+    "body": "B",
+    "holdout": 64,
+    "val_mismatch": 0
+  },
+  "tracks": {
+    "lookup": {
+      "track": "lookup",
+      "params": 20777753,
+      "closed": {
+        "ce": 2.3362856283783913,
+        "bpc": 3.370547690161661,
+        "ppl": 10.342748316321572,
+        "ce_front": 2.406515825496,
+        "ce_mid": 2.3141606246723847,
+        "ce_back": 2.2887397339177684
+      },
+      "steps": 8138,
+      "seconds": 880.1694986820221,
+      "oov": {
+        "ce": 2.974327144444546,
+        "bpc": 4.291047021271578,
+        "n": 535,
+        "true_oov_ce": 0.0,
+        "true_oov_n": 0,
+        "holdout_ce": 2.974327144444546,
+        "holdout_n": 535
+      }
+    },
+    "glim": {
+      "track": "glim",
+      "params": 19877657,
+      "closed": {
+        "ce": 2.3642602004110813,
+        "bpc": 3.4109064665042137,
+        "ppl": 10.636167274009713,
+        "ce_front": 2.4275255371542537,
+        "ce_mid": 2.3471883072572597,
+        "ce_back": 2.318603889886723
+      },
+      "steps": 8138,
+      "seconds": 903.4869186878204,
+      "oov": {
+        "ce": 4.1442418000408425,
+        "bpc": 5.978877093163675,
+        "n": 535,
+        "true_oov_ce": 0.0,
+        "true_oov_n": 0,
+        "holdout_ce": 4.1442418000408425,
+        "holdout_n": 535
+      }
+    },
+    "shuffle": {
+      "track": "shuffle",
+      "params": 19877657,
+      "closed": {
+        "ce": 2.3608914613723755,
+        "bpc": 3.406046403399024,
+        "ppl": 10.60039708613358,
+        "ce_front": 2.425185209162095,
+        "ce_mid": 2.3402595548068774,
+        "ce_back": 2.317737249440925
+      },
+      "steps": 8138,
+      "seconds": 906.1215953826904,
+      "oov": {
+        "ce": 5.118779120044174,
+        "bpc": 7.3848372518937015,
+        "n": 535,
+        "true_oov_ce": 0.0,
+        "true_oov_n": 0,
+        "holdout_ce": 5.118779120044174,
+        "holdout_n": 535
+      }
+    }
+  },
+  "verdict": {
+    "pass": false,
+    "glim_minus_lookup_ce": -1.1699146555962967,
+    "glim_minus_shuffle_ce": 0.9745373200033312,
+    "rule": "미등록 입력 다음글자 CE, glim이 lookup·shuffle보다 ≥ 0.010",
+    "next_if_pass": "비트 입력이 룩업이 못 하는 자리를 갖는다. 코드 주장 유지.",
+    "next_if_fail": "고유 주장 접음. 닫힌 어휘 BPC로 글림 입력을 주장하지 마."
+  },
+  "seconds": 2697.6571929454803
+}

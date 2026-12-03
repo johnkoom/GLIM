@@ -1,0 +1,71 @@
+{
+  "schema": "GLIM4_01_RELATIONAL_XOR_CAUSAL_ABLATION_V1",
+  "verdict": "PASS_ADJACENT_XOR_RELATION_CAUSAL",
+  "source": "D:\\글림파일들\\GLIM4_01_RELATIONAL_XOR_BIT_FLOW_SMALL.json",
+  "provenance": {
+    "code_sha256": "8eeb085ccae21d5a00c8beaf7cf8fcd0767f35e0e3055829d7da929eb03eea68",
+    "source_sha256": "cad1fc961a18ccbf33c3ab8eebd0d0de0c9275b7e0072b494ab55bf649cfe388",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "test_ids_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac"
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "examples": 60000,
+      "relation_columns": 686,
+      "stored_choice_bit_bpc": 0.5278118069132592,
+      "replayed_choice_bit_bpc": 0.5278118069132592,
+      "clean_replay_absolute_error": 0.0,
+      "relation_split_audit": {
+        "base": 140,
+        "residual": 397,
+        "by_channel": {
+          "adjacent_both_valid": 120,
+          "adjacent_xor": 417
+        },
+        "total": 537
+      },
+      "shuffle_contract": "all adjacent_xor/both_valid columns permuted within grammar node",
+      "relation_shuffle": {
+        "delta_bpc": 0.04007148031859218,
+        "ci95_low": 0.03697371362598298,
+        "ci95_high": 0.04316924701120138,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.5678832872318513
+      }
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "examples": 60000,
+      "relation_columns": 686,
+      "stored_choice_bit_bpc": 0.528870731613406,
+      "replayed_choice_bit_bpc": 0.528870731613406,
+      "clean_replay_absolute_error": 0.0,
+      "relation_split_audit": {
+        "base": 166,
+        "residual": 365,
+        "by_channel": {
+          "adjacent_both_valid": 137,
+          "adjacent_xor": 394
+        },
+        "total": 531
+      },
+      "shuffle_contract": "all adjacent_xor/both_valid columns permuted within grammar node",
+      "relation_shuffle": {
+        "delta_bpc": 0.07384663860549144,
+        "ci95_low": 0.06822510507290289,
+        "ci95_high": 0.07946817213808,
+        "blocks": 235,
+        "block_examples": 256,
+        "ablated_bpc": 0.6027173702188975
+      }
+    }
+  },
+  "true_minus_shuffle_relation_delta_bpc": -0.03377515828689926,
+  "gates": {
+    "clean_replay_exact": true,
+    "true_relation_shuffle_hurts": true,
+    "true_relation_shuffle_ci_positive": true
+  }
+}

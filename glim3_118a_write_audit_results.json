@@ -1,0 +1,126 @@
+{
+  "code_version": "GLIM3_118A_FINALIZE_WRITE_AUDIT_V1",
+  "verdict": "118A_PREDICATE_FIRST_WRITE_FAIL__STOP_BEFORE_READ",
+  "write_layer_pass": false,
+  "provenance": {
+    "preflight": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_118a_predicate_first_ledger_preflight.json",
+    "preflight_sha256": "81f980fd32ac0cc112eb86c755f00f8777444e47c002de53bf7898f6f79dd5f8",
+    "gold": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_118a_blind_gold_codes.tsv",
+    "gold_sha256": "33d747aa432847ee53d52e057a9b5971b7641d825303f7ea242ccf3cb00ba241",
+    "gold_expected_sha256": "33d747aa432847ee53d52e057a9b5971b7641d825303f7ea242ccf3cb00ba241",
+    "finalizer": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_118A_FINALIZE_WRITE_AUDIT.py",
+    "finalizer_sha256": "376fe1f95a2a69fde71959523326025a3e062f765b3544109b3fc6516475d521",
+    "unblinded": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_118a_write_audit_unblinded.tsv"
+  },
+  "audit": {
+    "rows": 384,
+    "auditable": 378,
+    "auditable_ratio": 0.984375,
+    "gold_complete_events": 127
+  },
+  "arms": {
+    "predicate_first": {
+      "auditable_rows": 378,
+      "gold_positive_rows": 127,
+      "predicted_rows": 90,
+      "exact_rows": 13,
+      "precision": 0.14444444444444443,
+      "precision_wilson_95": [
+        0.08639988786660784,
+        0.23159877920135785
+      ],
+      "recall": 0.10236220472440945,
+      "recall_wilson_95": [
+        0.0608015602295701,
+        0.1672718584686197
+      ],
+      "f1": 0.11981566820276499,
+      "role_correct": {
+        "subject": 22,
+        "object": 48,
+        "predicate": 31
+      },
+      "role_precision": {
+        "subject": 0.24444444444444444,
+        "object": 0.5333333333333333,
+        "predicate": 0.34444444444444444
+      }
+    },
+    "frozen_117e": {
+      "auditable_rows": 378,
+      "gold_positive_rows": 127,
+      "predicted_rows": 1,
+      "exact_rows": 0,
+      "precision": 0.0,
+      "precision_wilson_95": [
+        0.0,
+        0.7934506856227626
+      ],
+      "recall": 0.0,
+      "recall_wilson_95": [
+        0.0,
+        0.029359645293763368
+      ],
+      "f1": 0.0,
+      "role_correct": {
+        "subject": 0,
+        "object": 0,
+        "predicate": 0
+      },
+      "role_precision": {
+        "subject": 0.0,
+        "object": 0.0,
+        "predicate": 0.0
+      }
+    },
+    "deranged": {
+      "auditable_rows": 378,
+      "gold_positive_rows": 127,
+      "predicted_rows": 90,
+      "exact_rows": 0,
+      "precision": 0.0,
+      "precision_wilson_95": [
+        0.0,
+        0.04093562556432678
+      ],
+      "recall": 0.0,
+      "recall_wilson_95": [
+        0.0,
+        0.029359645293763368
+      ],
+      "f1": 0.0,
+      "role_correct": {
+        "subject": 0,
+        "object": 0,
+        "predicate": 31
+      },
+      "role_precision": {
+        "subject": 0.0,
+        "object": 0.0,
+        "predicate": 0.34444444444444444
+      }
+    }
+  },
+  "contrasts": {
+    "predicate_first_f1_minus_frozen_117e": 0.11981566820276499,
+    "predicate_first_f1_minus_deranged": 0.11981566820276499
+  },
+  "registered_gates": {
+    "sample_384_unique_and_117g_overlap_zero": true,
+    "auditable_ratio_at_least_0_95": true,
+    "gold_complete_events_at_least_50": true,
+    "new_predictions_at_least_50": true,
+    "precision_point_at_least_0_90": false,
+    "precision_wilson_low_above_0_85": false,
+    "role_precisions_each_at_least_0_90": false,
+    "recall_point_at_least_0_55": false,
+    "recall_wilson_low_above_0_45": false,
+    "f1_gain_over_frozen_117e_at_least_0_20": false,
+    "f1_gain_over_deranged_at_least_0_30": false,
+    "exact_address_collision_and_inverse_zero": true,
+    "raw4_101_105b_closed": true
+  },
+  "failure_attribution": "Predicate-first event addressing and role dominance failed the blind write gate. Frozen 114D read and frozen 101 cash-in were not opened and are not implicated.",
+  "same_principle_fail_count": 1,
+  "next_action": "Diagnose the sealed false positives and false negatives; one materially distinct predicate-first revision is allowed. A second failure ends this principle."
+}

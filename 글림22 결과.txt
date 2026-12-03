@@ -1,0 +1,685 @@
+Drive already mounted at /content/drive; to attempt to forcibly remount, call drive.mount("/content/drive", force_remount=True).
+[DEVICE] cuda | GPU: NVIDIA L4
+[CORPUS] 50,000,000 chars (50.0M)
+  Train: 45,000,000 | Val: 5,000,000
+[GLIM-BPE] Loading saved vocab from /content/drive/MyDrive/glim22_bpe_vocab.json
+[GLIM-BPE] Tokenizing train/val...
+  Tokenization: 34.2s
+  Train: 28,970,757 tokens (1.55 chars/tok)
+  Val:   3,201,416 tokens (1.56 chars/tok)
+  Decode verify (first ~200 tokens): MISMATCH
+    Original : 이처럼 스포츠산업의 시장 규모는 커지고 있고 이에 따라 스포츠산업에서 전문 스포츠경영학 지식을 갖춘 인재에 대한 수요가 꾸준히 늘어나고 있다. ...
+    Decoded  : 이처럼 스포츠산업의 시장 규모는 커지고 있고 이에 따라 스포츠산업에서 전문 스포츠경영학 지식을 갖춘 인재에 대한 수요가 꾸준히 늘어나고 있다 하...
+[DATA] Train starts: 28,970,629 | Val starts: 3,201,288
+
+============================================================
+[GLIM-22] GLIM Transformer
+  Corpus: 50,000,000 chars (50.0M)
+  GLIM-BPE Vocab: 8000
+  Params: 23,076,864
+  Avg chars/token: 1.55
+  Train: 28,970,629 | Val: 3,201,288 | Batches/EP: 56584
+  HIDDEN: 512 | HEADS: 8 | FFN: 2048 | LAYERS: 6
+  SEQ_LEN: 128 | BATCH: 512 | LR: 0.0008 | DROPOUT: 0.1
+============================================================
+
+/tmp/ipykernel_1297/3247623530.py:558: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=num_layers)
+EP 1 | Batch 0/56584 | CE: 9.0452 | PPL: 8477.49 | BPC: 8.4011 | time: 15712ms | 32 smp/s
+EP 1 | Batch 100/56584 | CE: 4.9391 | PPL: 139.65 | BPC: 4.5875 | time: 419ms | 1222 smp/s
+EP 1 | Batch 200/56584 | CE: 4.6314 | PPL: 102.66 | BPC: 4.3017 | time: 425ms | 1205 smp/s
+EP 1 | Batch 300/56584 | CE: 4.4380 | PPL: 84.61 | BPC: 4.1220 | time: 434ms | 1179 smp/s
+EP 1 | Batch 400/56584 | CE: 3.9537 | PPL: 52.13 | BPC: 3.6722 | time: 430ms | 1190 smp/s
+EP 1 | Batch 500/56584 | CE: 3.7572 | PPL: 42.83 | BPC: 3.4897 | time: 434ms | 1180 smp/s
+EP 1 | Batch 600/56584 | CE: 3.6203 | PPL: 37.35 | BPC: 3.3626 | time: 433ms | 1182 smp/s
+EP 1 | Batch 700/56584 | CE: 3.5670 | PPL: 35.41 | BPC: 3.3130 | time: 429ms | 1192 smp/s
+EP 1 | Batch 800/56584 | CE: 3.4925 | PPL: 32.87 | BPC: 3.2438 | time: 433ms | 1181 smp/s
+EP 1 | Batch 900/56584 | CE: 3.4259 | PPL: 30.75 | BPC: 3.1820 | time: 426ms | 1202 smp/s
+EP 1 | Batch 1000/56584 | CE: 3.3836 | PPL: 29.48 | BPC: 3.1427 | time: 429ms | 1193 smp/s
+[MiniVal] EP 1 | Batch 1000 | CE: 3.3787 | PPL: 29.33 | BPC: 3.1210
+EP 1 | Batch 1100/56584 | CE: 3.3257 | PPL: 27.82 | BPC: 3.0890 | time: 431ms | 1188 smp/s
+EP 1 | Batch 1200/56584 | CE: 3.3147 | PPL: 27.51 | BPC: 3.0787 | time: 427ms | 1198 smp/s
+EP 1 | Batch 1300/56584 | CE: 3.2931 | PPL: 26.93 | BPC: 3.0586 | time: 435ms | 1177 smp/s
+EP 1 | Batch 1400/56584 | CE: 3.2862 | PPL: 26.74 | BPC: 3.0522 | time: 427ms | 1199 smp/s
+EP 1 | Batch 1500/56584 | CE: 3.2239 | PPL: 25.13 | BPC: 2.9944 | time: 428ms | 1195 smp/s
+EP 1 | Batch 1600/56584 | CE: 3.2144 | PPL: 24.89 | BPC: 2.9855 | time: 434ms | 1178 smp/s
+EP 1 | Batch 1700/56584 | CE: 3.1873 | PPL: 24.22 | BPC: 2.9604 | time: 432ms | 1185 smp/s
+EP 1 | Batch 1800/56584 | CE: 3.1748 | PPL: 23.92 | BPC: 2.9487 | time: 432ms | 1185 smp/s
+EP 1 | Batch 1900/56584 | CE: 3.1708 | PPL: 23.83 | BPC: 2.9450 | time: 434ms | 1178 smp/s
+EP 1 | Batch 2000/56584 | CE: 3.1510 | PPL: 23.36 | BPC: 2.9266 | time: 431ms | 1187 smp/s
+[MiniVal] EP 1 | Batch 2000 | CE: 3.1889 | PPL: 24.26 | BPC: 2.9457
+EP 1 | Batch 2100/56584 | CE: 3.1282 | PPL: 22.83 | BPC: 2.9055 | time: 434ms | 1178 smp/s
+EP 1 | Batch 2200/56584 | CE: 3.1122 | PPL: 22.47 | BPC: 2.8906 | time: 428ms | 1197 smp/s
+EP 1 | Batch 2300/56584 | CE: 3.1211 | PPL: 22.67 | BPC: 2.8989 | time: 427ms | 1199 smp/s
+EP 1 | Batch 2400/56584 | CE: 3.0802 | PPL: 21.76 | BPC: 2.8609 | time: 439ms | 1167 smp/s
+EP 1 | Batch 2500/56584 | CE: 3.0577 | PPL: 21.28 | BPC: 2.8400 | time: 435ms | 1175 smp/s
+EP 1 | Batch 2600/56584 | CE: 3.0623 | PPL: 21.38 | BPC: 2.8442 | time: 432ms | 1184 smp/s
+EP 1 | Batch 2700/56584 | CE: 3.0738 | PPL: 21.62 | BPC: 2.8550 | time: 430ms | 1190 smp/s
+EP 1 | Batch 2800/56584 | CE: 3.0708 | PPL: 21.56 | BPC: 2.8522 | time: 425ms | 1204 smp/s
+EP 1 | Batch 2900/56584 | CE: 3.0793 | PPL: 21.74 | BPC: 2.8601 | time: 433ms | 1182 smp/s
+EP 1 | Batch 3000/56584 | CE: 3.0175 | PPL: 20.44 | BPC: 2.8026 | time: 433ms | 1182 smp/s
+[MiniVal] EP 1 | Batch 3000 | CE: 3.1253 | PPL: 22.77 | BPC: 2.8870
+EP 1 | Batch 3100/56584 | CE: 3.0725 | PPL: 21.60 | BPC: 2.8538 | time: 430ms | 1189 smp/s
+EP 1 | Batch 3200/56584 | CE: 3.0369 | PPL: 20.84 | BPC: 2.8207 | time: 429ms | 1192 smp/s
+EP 1 | Batch 3300/56584 | CE: 3.0305 | PPL: 20.71 | BPC: 2.8147 | time: 430ms | 1189 smp/s
+EP 1 | Batch 3400/56584 | CE: 3.0083 | PPL: 20.25 | BPC: 2.7941 | time: 425ms | 1203 smp/s
+EP 1 | Batch 3500/56584 | CE: 3.0105 | PPL: 20.30 | BPC: 2.7962 | time: 438ms | 1170 smp/s
+EP 1 | Batch 3600/56584 | CE: 3.0097 | PPL: 20.28 | BPC: 2.7954 | time: 433ms | 1181 smp/s
+EP 1 | Batch 3700/56584 | CE: 3.0021 | PPL: 20.13 | BPC: 2.7884 | time: 426ms | 1201 smp/s
+EP 1 | Batch 3800/56584 | CE: 2.9831 | PPL: 19.75 | BPC: 2.7707 | time: 427ms | 1197 smp/s
+EP 1 | Batch 3900/56584 | CE: 2.9779 | PPL: 19.65 | BPC: 2.7659 | time: 426ms | 1202 smp/s
+EP 1 | Batch 4000/56584 | CE: 2.9979 | PPL: 20.04 | BPC: 2.7845 | time: 423ms | 1209 smp/s
+[MiniVal] EP 1 | Batch 4000 | CE: 3.0967 | PPL: 22.13 | BPC: 2.8605
+EP 1 | Batch 4100/56584 | CE: 2.9812 | PPL: 19.71 | BPC: 2.7689 | time: 428ms | 1195 smp/s
+EP 1 | Batch 4200/56584 | CE: 2.9755 | PPL: 19.60 | BPC: 2.7636 | time: 426ms | 1201 smp/s
+EP 1 | Batch 4300/56584 | CE: 2.9778 | PPL: 19.65 | BPC: 2.7658 | time: 430ms | 1190 smp/s
+EP 1 | Batch 4400/56584 | CE: 2.9681 | PPL: 19.45 | BPC: 2.7568 | time: 431ms | 1187 smp/s
+EP 1 | Batch 4500/56584 | CE: 2.9611 | PPL: 19.32 | BPC: 2.7502 | time: 430ms | 1189 smp/s
+EP 1 | Batch 4600/56584 | CE: 2.9493 | PPL: 19.09 | BPC: 2.7393 | time: 436ms | 1175 smp/s
+EP 1 | Batch 4700/56584 | CE: 2.9505 | PPL: 19.11 | BPC: 2.7404 | time: 428ms | 1196 smp/s
+EP 1 | Batch 4800/56584 | CE: 2.9626 | PPL: 19.35 | BPC: 2.7516 | time: 437ms | 1170 smp/s
+EP 1 | Batch 4900/56584 | CE: 2.9710 | PPL: 19.51 | BPC: 2.7595 | time: 431ms | 1189 smp/s
+EP 1 | Batch 5000/56584 | CE: 2.9393 | PPL: 18.90 | BPC: 2.7300 | time: 432ms | 1185 smp/s
+[MiniVal] EP 1 | Batch 5000 | CE: 3.0698 | PPL: 21.54 | BPC: 2.8357
+EP 1 | Batch 5100/56584 | CE: 2.9401 | PPL: 18.92 | BPC: 2.7308 | time: 434ms | 1179 smp/s
+EP 1 | Batch 5200/56584 | CE: 2.9459 | PPL: 19.03 | BPC: 2.7362 | time: 427ms | 1199 smp/s
+EP 1 | Batch 5300/56584 | CE: 2.9574 | PPL: 19.25 | BPC: 2.7469 | time: 426ms | 1201 smp/s
+EP 1 | Batch 5400/56584 | CE: 2.9162 | PPL: 18.47 | BPC: 2.7085 | time: 429ms | 1193 smp/s
+EP 1 | Batch 5500/56584 | CE: 2.9359 | PPL: 18.84 | BPC: 2.7269 | time: 428ms | 1197 smp/s
+EP 1 | Batch 5600/56584 | CE: 2.9317 | PPL: 18.76 | BPC: 2.7230 | time: 438ms | 1168 smp/s
+EP 1 | Batch 5700/56584 | CE: 2.9156 | PPL: 18.46 | BPC: 2.7080 | time: 429ms | 1192 smp/s
+EP 1 | Batch 5800/56584 | CE: 2.9147 | PPL: 18.44 | BPC: 2.7072 | time: 432ms | 1186 smp/s
+EP 1 | Batch 5900/56584 | CE: 2.9130 | PPL: 18.41 | BPC: 2.7056 | time: 428ms | 1194 smp/s
+EP 1 | Batch 6000/56584 | CE: 2.9186 | PPL: 18.52 | BPC: 2.7108 | time: 429ms | 1194 smp/s
+[MiniVal] EP 1 | Batch 6000 | CE: 3.0426 | PPL: 20.96 | BPC: 2.8106
+EP 1 | Batch 6100/56584 | CE: 2.9248 | PPL: 18.63 | BPC: 2.7166 | time: 430ms | 1190 smp/s
+EP 1 | Batch 6200/56584 | CE: 2.9026 | PPL: 18.22 | BPC: 2.6960 | time: 426ms | 1200 smp/s
+EP 1 | Batch 6300/56584 | CE: 2.8989 | PPL: 18.15 | BPC: 2.6925 | time: 427ms | 1200 smp/s
+EP 1 | Batch 6400/56584 | CE: 2.8919 | PPL: 18.03 | BPC: 2.6860 | time: 436ms | 1173 smp/s
+EP 1 | Batch 6500/56584 | CE: 2.8939 | PPL: 18.06 | BPC: 2.6879 | time: 430ms | 1189 smp/s
+EP 1 | Batch 6600/56584 | CE: 2.8621 | PPL: 17.50 | BPC: 2.6583 | time: 436ms | 1173 smp/s
+EP 1 | Batch 6700/56584 | CE: 2.8952 | PPL: 18.09 | BPC: 2.6891 | time: 432ms | 1185 smp/s
+EP 1 | Batch 6800/56584 | CE: 2.8730 | PPL: 17.69 | BPC: 2.6684 | time: 433ms | 1183 smp/s
+EP 1 | Batch 6900/56584 | CE: 2.8814 | PPL: 17.84 | BPC: 2.6762 | time: 422ms | 1214 smp/s
+EP 1 | Batch 7000/56584 | CE: 2.9007 | PPL: 18.19 | BPC: 2.6942 | time: 433ms | 1183 smp/s
+[MiniVal] EP 1 | Batch 7000 | CE: 3.0431 | PPL: 20.97 | BPC: 2.8111
+EP 1 | Batch 7100/56584 | CE: 2.8976 | PPL: 18.13 | BPC: 2.6913 | time: 429ms | 1192 smp/s
+EP 1 | Batch 7200/56584 | CE: 2.8687 | PPL: 17.61 | BPC: 2.6644 | time: 430ms | 1189 smp/s
+EP 1 | Batch 7300/56584 | CE: 2.8733 | PPL: 17.70 | BPC: 2.6687 | time: 426ms | 1200 smp/s
+EP 1 | Batch 7400/56584 | CE: 2.8977 | PPL: 18.13 | BPC: 2.6914 | time: 430ms | 1191 smp/s
+EP 1 | Batch 7500/56584 | CE: 2.8934 | PPL: 18.05 | BPC: 2.6874 | time: 428ms | 1195 smp/s
+EP 1 | Batch 7600/56584 | CE: 2.8710 | PPL: 17.65 | BPC: 2.6666 | time: 429ms | 1192 smp/s
+EP 1 | Batch 7700/56584 | CE: 2.8783 | PPL: 17.78 | BPC: 2.6733 | time: 426ms | 1202 smp/s
+EP 1 | Batch 7800/56584 | CE: 2.8598 | PPL: 17.46 | BPC: 2.6562 | time: 432ms | 1184 smp/s
+EP 1 | Batch 7900/56584 | CE: 2.8605 | PPL: 17.47 | BPC: 2.6568 | time: 432ms | 1186 smp/s
+EP 1 | Batch 8000/56584 | CE: 2.8621 | PPL: 17.50 | BPC: 2.6583 | time: 431ms | 1186 smp/s
+[MiniVal] EP 1 | Batch 8000 | CE: 3.0371 | PPL: 20.85 | BPC: 2.8055
+EP 1 | Batch 8100/56584 | CE: 2.8626 | PPL: 17.51 | BPC: 2.6588 | time: 429ms | 1193 smp/s
+EP 1 | Batch 8200/56584 | CE: 2.8229 | PPL: 16.82 | BPC: 2.6219 | time: 433ms | 1182 smp/s
+EP 1 | Batch 8300/56584 | CE: 2.8573 | PPL: 17.41 | BPC: 2.6539 | time: 432ms | 1185 smp/s
+EP 1 | Batch 8400/56584 | CE: 2.8531 | PPL: 17.34 | BPC: 2.6499 | time: 428ms | 1196 smp/s
+EP 1 | Batch 8500/56584 | CE: 2.8589 | PPL: 17.44 | BPC: 2.6553 | time: 431ms | 1187 smp/s
+EP 1 | Batch 8600/56584 | CE: 2.8650 | PPL: 17.55 | BPC: 2.6610 | time: 430ms | 1191 smp/s
+EP 1 | Batch 8700/56584 | CE: 2.8371 | PPL: 17.07 | BPC: 2.6351 | time: 426ms | 1202 smp/s
+EP 1 | Batch 8800/56584 | CE: 2.8426 | PPL: 17.16 | BPC: 2.6402 | time: 432ms | 1186 smp/s
+EP 1 | Batch 8900/56584 | CE: 2.8398 | PPL: 17.11 | BPC: 2.6376 | time: 431ms | 1187 smp/s
+EP 1 | Batch 9000/56584 | CE: 2.8453 | PPL: 17.21 | BPC: 2.6427 | time: 425ms | 1204 smp/s
+[MiniVal] EP 1 | Batch 9000 | CE: 3.0213 | PPL: 20.52 | BPC: 2.7909
+EP 1 | Batch 9100/56584 | CE: 2.8265 | PPL: 16.89 | BPC: 2.6252 | time: 433ms | 1181 smp/s
+EP 1 | Batch 9200/56584 | CE: 2.8289 | PPL: 16.93 | BPC: 2.6275 | time: 434ms | 1178 smp/s
+EP 1 | Batch 9300/56584 | CE: 2.8412 | PPL: 17.14 | BPC: 2.6389 | time: 427ms | 1198 smp/s
+EP 1 | Batch 9400/56584 | CE: 2.8061 | PPL: 16.55 | BPC: 2.6063 | time: 425ms | 1205 smp/s
+EP 1 | Batch 9500/56584 | CE: 2.8441 | PPL: 17.19 | BPC: 2.6416 | time: 428ms | 1197 smp/s
+EP 1 | Batch 9600/56584 | CE: 2.8712 | PPL: 17.66 | BPC: 2.6668 | time: 432ms | 1184 smp/s
+EP 1 | Batch 9700/56584 | CE: 2.8209 | PPL: 16.79 | BPC: 2.6201 | time: 433ms | 1183 smp/s
+EP 1 | Batch 9800/56584 | CE: 2.8713 | PPL: 17.66 | BPC: 2.6669 | time: 428ms | 1196 smp/s
+EP 1 | Batch 9900/56584 | CE: 2.8446 | PPL: 17.20 | BPC: 2.6421 | time: 435ms | 1178 smp/s
+EP 1 | Batch 10000/56584 | CE: 2.8253 | PPL: 16.87 | BPC: 2.6241 | time: 425ms | 1205 smp/s
+[MiniVal] EP 1 | Batch 10000 | CE: 3.0286 | PPL: 20.67 | BPC: 2.7976
+EP 1 | Batch 10100/56584 | CE: 2.8112 | PPL: 16.63 | BPC: 2.6111 | time: 429ms | 1192 smp/s
+EP 1 | Batch 10200/56584 | CE: 2.8166 | PPL: 16.72 | BPC: 2.6160 | time: 429ms | 1193 smp/s
+EP 1 | Batch 10300/56584 | CE: 2.8124 | PPL: 16.65 | BPC: 2.6121 | time: 427ms | 1199 smp/s
+EP 1 | Batch 10400/56584 | CE: 2.8289 | PPL: 16.93 | BPC: 2.6275 | time: 424ms | 1208 smp/s
+EP 1 | Batch 10500/56584 | CE: 2.8170 | PPL: 16.73 | BPC: 2.6164 | time: 433ms | 1181 smp/s
+EP 1 | Batch 10600/56584 | CE: 2.8311 | PPL: 16.96 | BPC: 2.6295 | time: 431ms | 1186 smp/s
+EP 1 | Batch 10700/56584 | CE: 2.8206 | PPL: 16.79 | BPC: 2.6198 | time: 423ms | 1210 smp/s
+EP 1 | Batch 10800/56584 | CE: 2.8371 | PPL: 17.07 | BPC: 2.6351 | time: 426ms | 1202 smp/s
+EP 1 | Batch 10900/56584 | CE: 2.8105 | PPL: 16.62 | BPC: 2.6103 | time: 433ms | 1183 smp/s
+EP 1 | Batch 11000/56584 | CE: 2.8026 | PPL: 16.49 | BPC: 2.6031 | time: 428ms | 1195 smp/s
+[MiniVal] EP 1 | Batch 11000 | CE: 3.0207 | PPL: 20.51 | BPC: 2.7903
+EP 1 | Batch 11100/56584 | CE: 2.8125 | PPL: 16.65 | BPC: 2.6122 | time: 428ms | 1194 smp/s
+EP 1 | Batch 11200/56584 | CE: 2.7791 | PPL: 16.11 | BPC: 2.5813 | time: 432ms | 1185 smp/s
+EP 1 | Batch 11300/56584 | CE: 2.7916 | PPL: 16.31 | BPC: 2.5928 | time: 433ms | 1183 smp/s
+EP 1 | Batch 11400/56584 | CE: 2.8022 | PPL: 16.48 | BPC: 2.6027 | time: 431ms | 1186 smp/s
+EP 1 | Batch 11500/56584 | CE: 2.8183 | PPL: 16.75 | BPC: 2.6177 | time: 433ms | 1181 smp/s
+EP 1 | Batch 11600/56584 | CE: 2.7870 | PPL: 16.23 | BPC: 2.5886 | time: 432ms | 1186 smp/s
+EP 1 | Batch 11700/56584 | CE: 2.8028 | PPL: 16.49 | BPC: 2.6032 | time: 438ms | 1170 smp/s
+EP 1 | Batch 11800/56584 | CE: 2.7922 | PPL: 16.32 | BPC: 2.5934 | time: 425ms | 1206 smp/s
+EP 1 | Batch 11900/56584 | CE: 2.8164 | PPL: 16.72 | BPC: 2.6159 | time: 427ms | 1198 smp/s
+EP 1 | Batch 12000/56584 | CE: 2.8148 | PPL: 16.69 | BPC: 2.6143 | time: 432ms | 1185 smp/s
+[MiniVal] EP 1 | Batch 12000 | CE: 3.0176 | PPL: 20.44 | BPC: 2.7874
+EP 1 | Batch 12100/56584 | CE: 2.7929 | PPL: 16.33 | BPC: 2.5940 | time: 426ms | 1201 smp/s
+EP 1 | Batch 12200/56584 | CE: 2.7779 | PPL: 16.08 | BPC: 2.5801 | time: 427ms | 1197 smp/s
+EP 1 | Batch 12300/56584 | CE: 2.7951 | PPL: 16.36 | BPC: 2.5961 | time: 433ms | 1182 smp/s
+EP 1 | Batch 12400/56584 | CE: 2.7878 | PPL: 16.25 | BPC: 2.5893 | time: 435ms | 1176 smp/s
+EP 1 | Batch 12500/56584 | CE: 2.7862 | PPL: 16.22 | BPC: 2.5878 | time: 424ms | 1208 smp/s
+EP 1 | Batch 12600/56584 | CE: 2.7661 | PPL: 15.90 | BPC: 2.5692 | time: 428ms | 1196 smp/s
+EP 1 | Batch 12700/56584 | CE: 2.7981 | PPL: 16.41 | BPC: 2.5988 | time: 431ms | 1186 smp/s
+EP 1 | Batch 12800/56584 | CE: 2.7613 | PPL: 15.82 | BPC: 2.5647 | time: 432ms | 1186 smp/s
+EP 1 | Batch 12900/56584 | CE: 2.7800 | PPL: 16.12 | BPC: 2.5821 | time: 435ms | 1177 smp/s
+EP 1 | Batch 13000/56584 | CE: 2.7975 | PPL: 16.40 | BPC: 2.5983 | time: 427ms | 1198 smp/s
+[MiniVal] EP 1 | Batch 13000 | CE: 3.0151 | PPL: 20.39 | BPC: 2.7851
+EP 1 | Batch 13100/56584 | CE: 2.7823 | PPL: 16.16 | BPC: 2.5842 | time: 426ms | 1202 smp/s
+EP 1 | Batch 13200/56584 | CE: 2.8115 | PPL: 16.63 | BPC: 2.6113 | time: 429ms | 1194 smp/s
+EP 1 | Batch 13300/56584 | CE: 2.8111 | PPL: 16.63 | BPC: 2.6110 | time: 433ms | 1182 smp/s
+EP 1 | Batch 13400/56584 | CE: 2.7694 | PPL: 15.95 | BPC: 2.5723 | time: 422ms | 1212 smp/s
+EP 1 | Batch 13500/56584 | CE: 2.7633 | PPL: 15.85 | BPC: 2.5665 | time: 427ms | 1198 smp/s
+EP 1 | Batch 13600/56584 | CE: 2.7724 | PPL: 16.00 | BPC: 2.5750 | time: 431ms | 1187 smp/s
+EP 1 | Batch 13700/56584 | CE: 2.8089 | PPL: 16.59 | BPC: 2.6089 | time: 434ms | 1179 smp/s
+EP 1 | Batch 13800/56584 | CE: 2.7723 | PPL: 15.99 | BPC: 2.5749 | time: 430ms | 1191 smp/s
+EP 1 | Batch 13900/56584 | CE: 2.7577 | PPL: 15.76 | BPC: 2.5613 | time: 431ms | 1187 smp/s
+EP 1 | Batch 14000/56584 | CE: 2.7659 | PPL: 15.89 | BPC: 2.5689 | time: 431ms | 1187 smp/s
+[MiniVal] EP 1 | Batch 14000 | CE: 3.0079 | PPL: 20.24 | BPC: 2.7785
+EP 1 | Batch 14100/56584 | CE: 2.7446 | PPL: 15.56 | BPC: 2.5492 | time: 430ms | 1191 smp/s
+EP 1 | Batch 14200/56584 | CE: 2.7559 | PPL: 15.73 | BPC: 2.5596 | time: 429ms | 1194 smp/s
+EP 1 | Batch 14300/56584 | CE: 2.7658 | PPL: 15.89 | BPC: 2.5689 | time: 429ms | 1192 smp/s
+EP 1 | Batch 14400/56584 | CE: 2.7749 | PPL: 16.04 | BPC: 2.5773 | time: 426ms | 1200 smp/s
+EP 1 | Batch 14500/56584 | CE: 2.7377 | PPL: 15.45 | BPC: 2.5428 | time: 430ms | 1189 smp/s
+EP 1 | Batch 14600/56584 | CE: 2.7696 | PPL: 15.95 | BPC: 2.5724 | time: 424ms | 1208 smp/s
+EP 1 | Batch 14700/56584 | CE: 2.7633 | PPL: 15.85 | BPC: 2.5665 | time: 427ms | 1200 smp/s
+EP 1 | Batch 14800/56584 | CE: 2.7553 | PPL: 15.73 | BPC: 2.5592 | time: 427ms | 1199 smp/s
+EP 1 | Batch 14900/56584 | CE: 2.7630 | PPL: 15.85 | BPC: 2.5663 | time: 433ms | 1182 smp/s
+EP 1 | Batch 15000/56584 | CE: 2.7731 | PPL: 16.01 | BPC: 2.5756 | time: 425ms | 1204 smp/s
+[MiniVal] EP 1 | Batch 15000 | CE: 3.0003 | PPL: 20.09 | BPC: 2.7715
+EP 1 | Batch 15100/56584 | CE: 2.7873 | PPL: 16.24 | BPC: 2.5889 | time: 425ms | 1204 smp/s
+EP 1 | Batch 15200/56584 | CE: 2.7555 | PPL: 15.73 | BPC: 2.5593 | time: 435ms | 1176 smp/s
+EP 1 | Batch 15300/56584 | CE: 2.7502 | PPL: 15.65 | BPC: 2.5544 | time: 424ms | 1206 smp/s
+EP 1 | Batch 15400/56584 | CE: 2.7632 | PPL: 15.85 | BPC: 2.5664 | time: 428ms | 1195 smp/s
+EP 1 | Batch 15500/56584 | CE: 2.7680 | PPL: 15.93 | BPC: 2.5709 | time: 431ms | 1187 smp/s
+EP 1 | Batch 15600/56584 | CE: 2.7741 | PPL: 16.02 | BPC: 2.5766 | time: 431ms | 1186 smp/s
+EP 1 | Batch 15700/56584 | CE: 2.7465 | PPL: 15.59 | BPC: 2.5509 | time: 428ms | 1195 smp/s
+EP 1 | Batch 15800/56584 | CE: 2.7770 | PPL: 16.07 | BPC: 2.5792 | time: 436ms | 1173 smp/s
+EP 1 | Batch 15900/56584 | CE: 2.7605 | PPL: 15.81 | BPC: 2.5640 | time: 429ms | 1192 smp/s
+EP 1 | Batch 16000/56584 | CE: 2.7442 | PPL: 15.55 | BPC: 2.5488 | time: 426ms | 1200 smp/s
+[MiniVal] EP 1 | Batch 16000 | CE: 3.0066 | PPL: 20.22 | BPC: 2.7773
+EP 1 | Batch 16100/56584 | CE: 2.7409 | PPL: 15.50 | BPC: 2.5458 | time: 432ms | 1185 smp/s
+EP 1 | Batch 16200/56584 | CE: 2.7573 | PPL: 15.76 | BPC: 2.5610 | time: 428ms | 1196 smp/s
+EP 1 | Batch 16300/56584 | CE: 2.7515 | PPL: 15.67 | BPC: 2.5556 | time: 426ms | 1202 smp/s
+EP 1 | Batch 16400/56584 | CE: 2.7424 | PPL: 15.52 | BPC: 2.5471 | time: 427ms | 1199 smp/s
+EP 1 | Batch 16500/56584 | CE: 2.7286 | PPL: 15.31 | BPC: 2.5343 | time: 429ms | 1192 smp/s
+EP 1 | Batch 16600/56584 | CE: 2.7632 | PPL: 15.85 | BPC: 2.5665 | time: 433ms | 1183 smp/s
+EP 1 | Batch 16700/56584 | CE: 2.7441 | PPL: 15.55 | BPC: 2.5487 | time: 428ms | 1196 smp/s
+EP 1 | Batch 16800/56584 | CE: 2.7491 | PPL: 15.63 | BPC: 2.5534 | time: 429ms | 1193 smp/s
+EP 1 | Batch 16900/56584 | CE: 2.7538 | PPL: 15.70 | BPC: 2.5577 | time: 434ms | 1179 smp/s
+EP 1 | Batch 17000/56584 | CE: 2.7386 | PPL: 15.47 | BPC: 2.5437 | time: 426ms | 1203 smp/s
+[MiniVal] EP 1 | Batch 17000 | CE: 2.9980 | PPL: 20.04 | BPC: 2.7693
+EP 1 | Batch 17100/56584 | CE: 2.7379 | PPL: 15.45 | BPC: 2.5430 | time: 425ms | 1203 smp/s
+EP 1 | Batch 17200/56584 | CE: 2.7517 | PPL: 15.67 | BPC: 2.5558 | time: 431ms | 1188 smp/s
+EP 1 | Batch 17300/56584 | CE: 2.7206 | PPL: 15.19 | BPC: 2.5269 | time: 427ms | 1199 smp/s
+EP 1 | Batch 17400/56584 | CE: 2.7674 | PPL: 15.92 | BPC: 2.5703 | time: 428ms | 1196 smp/s
+EP 1 | Batch 17500/56584 | CE: 2.7632 | PPL: 15.85 | BPC: 2.5665 | time: 427ms | 1199 smp/s
+EP 1 | Batch 17600/56584 | CE: 2.7463 | PPL: 15.59 | BPC: 2.5508 | time: 432ms | 1185 smp/s
+EP 1 | Batch 17700/56584 | CE: 2.7417 | PPL: 15.51 | BPC: 2.5465 | time: 426ms | 1202 smp/s
+EP 1 | Batch 17800/56584 | CE: 2.7374 | PPL: 15.45 | BPC: 2.5425 | time: 428ms | 1195 smp/s
+EP 1 | Batch 17900/56584 | CE: 2.7494 | PPL: 15.63 | BPC: 2.5536 | time: 431ms | 1187 smp/s
+EP 1 | Batch 18000/56584 | CE: 2.7408 | PPL: 15.50 | BPC: 2.5456 | time: 427ms | 1198 smp/s
+[MiniVal] EP 1 | Batch 18000 | CE: 3.0032 | PPL: 20.15 | BPC: 2.7741
+EP 1 | Batch 18100/56584 | CE: 2.7490 | PPL: 15.63 | BPC: 2.5533 | time: 430ms | 1191 smp/s
+EP 1 | Batch 18200/56584 | CE: 2.7384 | PPL: 15.46 | BPC: 2.5434 | time: 427ms | 1200 smp/s
+EP 1 | Batch 18300/56584 | CE: 2.7351 | PPL: 15.41 | BPC: 2.5404 | time: 433ms | 1181 smp/s
+EP 1 | Batch 18400/56584 | CE: 2.7292 | PPL: 15.32 | BPC: 2.5349 | time: 429ms | 1192 smp/s
+EP 1 | Batch 18500/56584 | CE: 2.7391 | PPL: 15.47 | BPC: 2.5440 | time: 430ms | 1189 smp/s
+EP 1 | Batch 18600/56584 | CE: 2.7486 | PPL: 15.62 | BPC: 2.5529 | time: 430ms | 1190 smp/s
+EP 1 | Batch 18700/56584 | CE: 2.7325 | PPL: 15.37 | BPC: 2.5380 | time: 429ms | 1193 smp/s
+EP 1 | Batch 18800/56584 | CE: 2.7374 | PPL: 15.45 | BPC: 2.5425 | time: 423ms | 1210 smp/s
+EP 1 | Batch 18900/56584 | CE: 2.7561 | PPL: 15.74 | BPC: 2.5599 | time: 428ms | 1197 smp/s
+EP 1 | Batch 19000/56584 | CE: 2.7402 | PPL: 15.49 | BPC: 2.5451 | time: 431ms | 1187 smp/s
+[MiniVal] EP 1 | Batch 19000 | CE: 3.0077 | PPL: 20.24 | BPC: 2.7783
+EP 1 | Batch 19100/56584 | CE: 2.7237 | PPL: 15.24 | BPC: 2.5298 | time: 425ms | 1204 smp/s
+EP 1 | Batch 19200/56584 | CE: 2.7332 | PPL: 15.38 | BPC: 2.5386 | time: 431ms | 1188 smp/s
+EP 1 | Batch 19300/56584 | CE: 2.7407 | PPL: 15.50 | BPC: 2.5456 | time: 430ms | 1190 smp/s
+EP 1 | Batch 19400/56584 | CE: 2.7351 | PPL: 15.41 | BPC: 2.5404 | time: 432ms | 1185 smp/s
+EP 1 | Batch 19500/56584 | CE: 2.7435 | PPL: 15.54 | BPC: 2.5481 | time: 433ms | 1183 smp/s
+EP 1 | Batch 19600/56584 | CE: 2.7294 | PPL: 15.32 | BPC: 2.5351 | time: 427ms | 1200 smp/s
+EP 1 | Batch 19700/56584 | CE: 2.7342 | PPL: 15.40 | BPC: 2.5395 | time: 432ms | 1184 smp/s
+EP 1 | Batch 19800/56584 | CE: 2.7207 | PPL: 15.19 | BPC: 2.5270 | time: 431ms | 1188 smp/s
+EP 1 | Batch 19900/56584 | CE: 2.7173 | PPL: 15.14 | BPC: 2.5239 | time: 432ms | 1185 smp/s
+EP 1 | Batch 20000/56584 | CE: 2.7197 | PPL: 15.18 | BPC: 2.5260 | time: 438ms | 1168 smp/s
+[MiniVal] EP 1 | Batch 20000 | CE: 2.9974 | PPL: 20.03 | BPC: 2.7688
+EP 1 | Batch 20100/56584 | CE: 2.7098 | PPL: 15.03 | BPC: 2.5169 | time: 431ms | 1187 smp/s
+EP 1 | Batch 20200/56584 | CE: 2.7074 | PPL: 14.99 | BPC: 2.5147 | time: 424ms | 1207 smp/s
+EP 1 | Batch 20300/56584 | CE: 2.7342 | PPL: 15.40 | BPC: 2.5395 | time: 428ms | 1195 smp/s
+EP 1 | Batch 20400/56584 | CE: 2.7425 | PPL: 15.53 | BPC: 2.5472 | time: 430ms | 1190 smp/s
+EP 1 | Batch 20500/56584 | CE: 2.7353 | PPL: 15.41 | BPC: 2.5405 | time: 426ms | 1202 smp/s
+EP 1 | Batch 20600/56584 | CE: 2.7172 | PPL: 15.14 | BPC: 2.5237 | time: 434ms | 1178 smp/s
+EP 1 | Batch 20700/56584 | CE: 2.7122 | PPL: 15.06 | BPC: 2.5191 | time: 433ms | 1182 smp/s
+EP 1 | Batch 20800/56584 | CE: 2.7273 | PPL: 15.29 | BPC: 2.5332 | time: 432ms | 1185 smp/s
+EP 1 | Batch 20900/56584 | CE: 2.7056 | PPL: 14.96 | BPC: 2.5129 | time: 432ms | 1185 smp/s
+EP 1 | Batch 21000/56584 | CE: 2.7133 | PPL: 15.08 | BPC: 2.5202 | time: 421ms | 1217 smp/s
+[MiniVal] EP 1 | Batch 21000 | CE: 3.0013 | PPL: 20.11 | BPC: 2.7724
+EP 1 | Batch 21100/56584 | CE: 2.6979 | PPL: 14.85 | BPC: 2.5058 | time: 429ms | 1194 smp/s
+EP 1 | Batch 21200/56584 | CE: 2.7319 | PPL: 15.36 | BPC: 2.5374 | time: 429ms | 1194 smp/s
+EP 1 | Batch 21300/56584 | CE: 2.7122 | PPL: 15.06 | BPC: 2.5191 | time: 439ms | 1166 smp/s
+EP 1 | Batch 21400/56584 | CE: 2.6851 | PPL: 14.66 | BPC: 2.4940 | time: 426ms | 1202 smp/s
+EP 1 | Batch 21500/56584 | CE: 2.7165 | PPL: 15.13 | BPC: 2.5231 | time: 425ms | 1205 smp/s
+EP 1 | Batch 21600/56584 | CE: 2.7305 | PPL: 15.34 | BPC: 2.5361 | time: 432ms | 1185 smp/s
+EP 1 | Batch 21700/56584 | CE: 2.7071 | PPL: 14.99 | BPC: 2.5143 | time: 423ms | 1209 smp/s
+EP 1 | Batch 21800/56584 | CE: 2.7137 | PPL: 15.09 | BPC: 2.5205 | time: 431ms | 1188 smp/s
+EP 1 | Batch 21900/56584 | CE: 2.7054 | PPL: 14.96 | BPC: 2.5128 | time: 430ms | 1189 smp/s
+EP 1 | Batch 22000/56584 | CE: 2.7236 | PPL: 15.23 | BPC: 2.5296 | time: 434ms | 1179 smp/s
+[MiniVal] EP 1 | Batch 22000 | CE: 3.0004 | PPL: 20.09 | BPC: 2.7716
+EP 1 | Batch 22100/56584 | CE: 2.7314 | PPL: 15.35 | BPC: 2.5369 | time: 431ms | 1188 smp/s
+EP 1 | Batch 22200/56584 | CE: 2.7268 | PPL: 15.28 | BPC: 2.5326 | time: 428ms | 1196 smp/s
+EP 1 | Batch 22300/56584 | CE: 2.7046 | PPL: 14.95 | BPC: 2.5120 | time: 426ms | 1201 smp/s
+EP 1 | Batch 22400/56584 | CE: 2.7142 | PPL: 15.09 | BPC: 2.5210 | time: 425ms | 1203 smp/s
+EP 1 | Batch 22500/56584 | CE: 2.7195 | PPL: 15.17 | BPC: 2.5259 | time: 433ms | 1181 smp/s
+EP 1 | Batch 22600/56584 | CE: 2.6911 | PPL: 14.75 | BPC: 2.4995 | time: 431ms | 1188 smp/s
+EP 1 | Batch 22700/56584 | CE: 2.7144 | PPL: 15.10 | BPC: 2.5211 | time: 427ms | 1199 smp/s
+EP 1 | Batch 22800/56584 | CE: 2.7038 | PPL: 14.94 | BPC: 2.5113 | time: 422ms | 1213 smp/s
+EP 1 | Batch 22900/56584 | CE: 2.6913 | PPL: 14.75 | BPC: 2.4996 | time: 433ms | 1182 smp/s
+EP 1 | Batch 23000/56584 | CE: 2.7245 | PPL: 15.25 | BPC: 2.5305 | time: 428ms | 1195 smp/s
+[MiniVal] EP 1 | Batch 23000 | CE: 2.9996 | PPL: 20.08 | BPC: 2.7709
+EP 1 | Batch 23100/56584 | CE: 2.7094 | PPL: 15.02 | BPC: 2.5165 | time: 427ms | 1199 smp/s
+EP 1 | Batch 23200/56584 | CE: 2.7172 | PPL: 15.14 | BPC: 2.5237 | time: 427ms | 1200 smp/s
+EP 1 | Batch 23300/56584 | CE: 2.7152 | PPL: 15.11 | BPC: 2.5219 | time: 425ms | 1203 smp/s
+EP 1 | Batch 23400/56584 | CE: 2.7113 | PPL: 15.05 | BPC: 2.5182 | time: 429ms | 1193 smp/s
+EP 1 | Batch 23500/56584 | CE: 2.6959 | PPL: 14.82 | BPC: 2.5039 | time: 425ms | 1205 smp/s
+EP 1 | Batch 23600/56584 | CE: 2.7009 | PPL: 14.89 | BPC: 2.5086 | time: 426ms | 1201 smp/s
+EP 1 | Batch 23700/56584 | CE: 2.7111 | PPL: 15.05 | BPC: 2.5181 | time: 431ms | 1187 smp/s
+EP 1 | Batch 23800/56584 | CE: 2.6854 | PPL: 14.66 | BPC: 2.4942 | time: 430ms | 1190 smp/s
+EP 1 | Batch 23900/56584 | CE: 2.6984 | PPL: 14.86 | BPC: 2.5062 | time: 427ms | 1198 smp/s
+EP 1 | Batch 24000/56584 | CE: 2.7087 | PPL: 15.01 | BPC: 2.5159 | time: 426ms | 1201 smp/s
+[MiniVal] EP 1 | Batch 24000 | CE: 3.0072 | PPL: 20.23 | BPC: 2.7778
+EP 1 | Batch 24100/56584 | CE: 2.7008 | PPL: 14.89 | BPC: 2.5085 | time: 431ms | 1187 smp/s
+EP 1 | Batch 24200/56584 | CE: 2.7053 | PPL: 14.96 | BPC: 2.5127 | time: 425ms | 1204 smp/s
+EP 1 | Batch 24300/56584 | CE: 2.6993 | PPL: 14.87 | BPC: 2.5071 | time: 429ms | 1193 smp/s
+EP 1 | Batch 24400/56584 | CE: 2.7358 | PPL: 15.42 | BPC: 2.5410 | time: 422ms | 1212 smp/s
+EP 1 | Batch 24500/56584 | CE: 2.7059 | PPL: 14.97 | BPC: 2.5132 | time: 435ms | 1177 smp/s
+EP 1 | Batch 24600/56584 | CE: 2.6926 | PPL: 14.77 | BPC: 2.5008 | time: 427ms | 1198 smp/s
+EP 1 | Batch 24700/56584 | CE: 2.7067 | PPL: 14.98 | BPC: 2.5140 | time: 430ms | 1191 smp/s
+EP 1 | Batch 24800/56584 | CE: 2.6950 | PPL: 14.81 | BPC: 2.5032 | time: 431ms | 1186 smp/s
+EP 1 | Batch 24900/56584 | CE: 2.6886 | PPL: 14.71 | BPC: 2.4971 | time: 427ms | 1200 smp/s
+EP 1 | Batch 25000/56584 | CE: 2.6924 | PPL: 14.77 | BPC: 2.5007 | time: 433ms | 1182 smp/s
+[MiniVal] EP 1 | Batch 25000 | CE: 3.0077 | PPL: 20.24 | BPC: 2.7783
+EP 1 | Batch 25100/56584 | CE: 2.6858 | PPL: 14.67 | BPC: 2.4946 | time: 434ms | 1180 smp/s
+EP 1 | Batch 25200/56584 | CE: 2.6833 | PPL: 14.63 | BPC: 2.4922 | time: 428ms | 1196 smp/s
+EP 1 | Batch 25300/56584 | CE: 2.6693 | PPL: 14.43 | BPC: 2.4792 | time: 433ms | 1182 smp/s
+EP 1 | Batch 25400/56584 | CE: 2.6887 | PPL: 14.71 | BPC: 2.4973 | time: 425ms | 1205 smp/s
+EP 1 | Batch 25500/56584 | CE: 2.6805 | PPL: 14.59 | BPC: 2.4896 | time: 426ms | 1201 smp/s
+EP 1 | Batch 25600/56584 | CE: 2.6814 | PPL: 14.61 | BPC: 2.4905 | time: 427ms | 1199 smp/s
+EP 1 | Batch 25700/56584 | CE: 2.6748 | PPL: 14.51 | BPC: 2.4843 | time: 438ms | 1168 smp/s
+EP 1 | Batch 25800/56584 | CE: 2.7086 | PPL: 15.01 | BPC: 2.5158 | time: 434ms | 1180 smp/s
+EP 1 | Batch 25900/56584 | CE: 2.7022 | PPL: 14.91 | BPC: 2.5098 | time: 424ms | 1206 smp/s
+EP 1 | Batch 26000/56584 | CE: 2.6819 | PPL: 14.61 | BPC: 2.4910 | time: 433ms | 1182 smp/s
+[MiniVal] EP 1 | Batch 26000 | CE: 2.9996 | PPL: 20.08 | BPC: 2.7709
+EP 1 | Batch 26100/56584 | CE: 2.6833 | PPL: 14.63 | BPC: 2.4922 | time: 432ms | 1184 smp/s
+EP 1 | Batch 26200/56584 | CE: 2.6850 | PPL: 14.66 | BPC: 2.4938 | time: 432ms | 1186 smp/s
+EP 1 | Batch 26300/56584 | CE: 2.7213 | PPL: 15.20 | BPC: 2.5276 | time: 427ms | 1198 smp/s
+EP 1 | Batch 26400/56584 | CE: 2.7074 | PPL: 14.99 | BPC: 2.5146 | time: 430ms | 1190 smp/s
+EP 1 | Batch 26500/56584 | CE: 2.7183 | PPL: 15.15 | BPC: 2.5247 | time: 427ms | 1198 smp/s
+EP 1 | Batch 26600/56584 | CE: 2.7162 | PPL: 15.12 | BPC: 2.5229 | time: 425ms | 1203 smp/s
+EP 1 | Batch 26700/56584 | CE: 2.6872 | PPL: 14.69 | BPC: 2.4959 | time: 425ms | 1204 smp/s
+EP 1 | Batch 26800/56584 | CE: 2.6758 | PPL: 14.52 | BPC: 2.4852 | time: 433ms | 1183 smp/s
+EP 1 | Batch 26900/56584 | CE: 2.6826 | PPL: 14.62 | BPC: 2.4916 | time: 431ms | 1186 smp/s
+EP 1 | Batch 27000/56584 | CE: 2.6890 | PPL: 14.72 | BPC: 2.4976 | time: 426ms | 1202 smp/s
+[MiniVal] EP 1 | Batch 27000 | CE: 3.0058 | PPL: 20.20 | BPC: 2.7766
+EP 1 | Batch 27100/56584 | CE: 2.6966 | PPL: 14.83 | BPC: 2.5046 | time: 432ms | 1185 smp/s
+EP 1 | Batch 27200/56584 | CE: 2.6735 | PPL: 14.49 | BPC: 2.4832 | time: 426ms | 1200 smp/s
+EP 1 | Batch 27300/56584 | CE: 2.6933 | PPL: 14.78 | BPC: 2.5015 | time: 435ms | 1177 smp/s
+EP 1 | Batch 27400/56584 | CE: 2.6886 | PPL: 14.71 | BPC: 2.4972 | time: 434ms | 1179 smp/s
+EP 1 | Batch 27500/56584 | CE: 2.6832 | PPL: 14.63 | BPC: 2.4921 | time: 431ms | 1189 smp/s
+EP 1 | Batch 27600/56584 | CE: 2.6932 | PPL: 14.78 | BPC: 2.5014 | time: 421ms | 1214 smp/s
+EP 1 | Batch 27700/56584 | CE: 2.6681 | PPL: 14.41 | BPC: 2.4781 | time: 430ms | 1190 smp/s
+EP 1 | Batch 27800/56584 | CE: 2.6771 | PPL: 14.54 | BPC: 2.4865 | time: 429ms | 1194 smp/s
+EP 1 | Batch 27900/56584 | CE: 2.6836 | PPL: 14.64 | BPC: 2.4925 | time: 432ms | 1185 smp/s
+EP 1 | Batch 28000/56584 | CE: 2.6781 | PPL: 14.56 | BPC: 2.4875 | time: 428ms | 1197 smp/s
+[MiniVal] EP 1 | Batch 28000 | CE: 3.0000 | PPL: 20.08 | BPC: 2.7712
+EP 1 | Batch 28100/56584 | CE: 2.6994 | PPL: 14.87 | BPC: 2.5072 | time: 424ms | 1206 smp/s
+EP 1 | Batch 28200/56584 | CE: 2.6884 | PPL: 14.71 | BPC: 2.4970 | time: 431ms | 1186 smp/s
+EP 1 | Batch 28300/56584 | CE: 2.6949 | PPL: 14.80 | BPC: 2.5031 | time: 427ms | 1198 smp/s
+EP 1 | Batch 28400/56584 | CE: 2.6722 | PPL: 14.47 | BPC: 2.4820 | time: 425ms | 1203 smp/s
+EP 1 | Batch 28500/56584 | CE: 2.7243 | PPL: 15.25 | BPC: 2.5304 | time: 431ms | 1187 smp/s
+EP 1 | Batch 28600/56584 | CE: 2.7178 | PPL: 15.15 | BPC: 2.5243 | time: 434ms | 1181 smp/s
+EP 1 | Batch 28700/56584 | CE: 2.7030 | PPL: 14.92 | BPC: 2.5105 | time: 431ms | 1187 smp/s
+EP 1 | Batch 28800/56584 | CE: 2.6819 | PPL: 14.61 | BPC: 2.4910 | time: 435ms | 1176 smp/s
+EP 1 | Batch 28900/56584 | CE: 2.6782 | PPL: 14.56 | BPC: 2.4875 | time: 429ms | 1192 smp/s
+EP 1 | Batch 29000/56584 | CE: 2.6860 | PPL: 14.67 | BPC: 2.4947 | time: 426ms | 1200 smp/s
+[MiniVal] EP 1 | Batch 29000 | CE: 3.0002 | PPL: 20.09 | BPC: 2.7714
+EP 1 | Batch 29100/56584 | CE: 2.6871 | PPL: 14.69 | BPC: 2.4957 | time: 432ms | 1186 smp/s
+EP 1 | Batch 29200/56584 | CE: 2.6918 | PPL: 14.76 | BPC: 2.5002 | time: 427ms | 1200 smp/s
+EP 1 | Batch 29300/56584 | CE: 2.6867 | PPL: 14.68 | BPC: 2.4954 | time: 431ms | 1188 smp/s
+EP 1 | Batch 29400/56584 | CE: 2.6586 | PPL: 14.28 | BPC: 2.4693 | time: 431ms | 1189 smp/s
+EP 1 | Batch 29500/56584 | CE: 2.7055 | PPL: 14.96 | BPC: 2.5129 | time: 434ms | 1180 smp/s
+EP 1 | Batch 29600/56584 | CE: 2.6731 | PPL: 14.49 | BPC: 2.4828 | time: 426ms | 1201 smp/s
+EP 1 | Batch 29700/56584 | CE: 2.6561 | PPL: 14.24 | BPC: 2.4670 | time: 429ms | 1192 smp/s
+EP 1 | Batch 29800/56584 | CE: 2.6904 | PPL: 14.74 | BPC: 2.4989 | time: 425ms | 1204 smp/s
+EP 1 | Batch 29900/56584 | CE: 2.6862 | PPL: 14.68 | BPC: 2.4949 | time: 426ms | 1202 smp/s
+EP 1 | Batch 30000/56584 | CE: 2.6913 | PPL: 14.75 | BPC: 2.4997 | time: 427ms | 1198 smp/s
+[MiniVal] EP 1 | Batch 30000 | CE: 2.9938 | PPL: 19.96 | BPC: 2.7655
+EP 1 | Batch 30100/56584 | CE: 2.6809 | PPL: 14.60 | BPC: 2.4900 | time: 427ms | 1199 smp/s
+EP 1 | Batch 30200/56584 | CE: 2.6778 | PPL: 14.55 | BPC: 2.4871 | time: 427ms | 1199 smp/s
+EP 1 | Batch 30300/56584 | CE: 2.6845 | PPL: 14.65 | BPC: 2.4933 | time: 430ms | 1189 smp/s
+EP 1 | Batch 30400/56584 | CE: 2.6704 | PPL: 14.45 | BPC: 2.4803 | time: 433ms | 1181 smp/s
+EP 1 | Batch 30500/56584 | CE: 2.6655 | PPL: 14.38 | BPC: 2.4757 | time: 426ms | 1201 smp/s
+EP 1 | Batch 30600/56584 | CE: 2.6814 | PPL: 14.61 | BPC: 2.4905 | time: 427ms | 1198 smp/s
+EP 1 | Batch 30700/56584 | CE: 2.6652 | PPL: 14.37 | BPC: 2.4755 | time: 434ms | 1178 smp/s
+EP 1 | Batch 30800/56584 | CE: 2.6754 | PPL: 14.52 | BPC: 2.4849 | time: 436ms | 1175 smp/s
+EP 1 | Batch 30900/56584 | CE: 2.6980 | PPL: 14.85 | BPC: 2.5059 | time: 428ms | 1197 smp/s
+EP 1 | Batch 31000/56584 | CE: 2.6811 | PPL: 14.60 | BPC: 2.4902 | time: 432ms | 1184 smp/s
+[MiniVal] EP 1 | Batch 31000 | CE: 3.0018 | PPL: 20.12 | BPC: 2.7729
+EP 1 | Batch 31100/56584 | CE: 2.6824 | PPL: 14.62 | BPC: 2.4914 | time: 429ms | 1194 smp/s
+EP 1 | Batch 31200/56584 | CE: 2.6743 | PPL: 14.50 | BPC: 2.4838 | time: 427ms | 1199 smp/s
+EP 1 | Batch 31300/56584 | CE: 2.6624 | PPL: 14.33 | BPC: 2.4728 | time: 428ms | 1196 smp/s
+EP 1 | Batch 31400/56584 | CE: 2.6832 | PPL: 14.63 | BPC: 2.4921 | time: 429ms | 1194 smp/s
+EP 1 | Batch 31500/56584 | CE: 2.6725 | PPL: 14.48 | BPC: 2.4823 | time: 433ms | 1183 smp/s
+EP 1 | Batch 31600/56584 | CE: 2.6895 | PPL: 14.72 | BPC: 2.4980 | time: 429ms | 1193 smp/s
+EP 1 | Batch 31700/56584 | CE: 2.6604 | PPL: 14.30 | BPC: 2.4709 | time: 432ms | 1184 smp/s
+EP 1 | Batch 31800/56584 | CE: 2.6343 | PPL: 13.93 | BPC: 2.4468 | time: 428ms | 1197 smp/s
+EP 1 | Batch 31900/56584 | CE: 2.6487 | PPL: 14.14 | BPC: 2.4601 | time: 427ms | 1198 smp/s
+EP 1 | Batch 32000/56584 | CE: 2.6469 | PPL: 14.11 | BPC: 2.4585 | time: 430ms | 1191 smp/s
+[MiniVal] EP 1 | Batch 32000 | CE: 3.0034 | PPL: 20.15 | BPC: 2.7743
+EP 1 | Batch 32100/56584 | CE: 2.6721 | PPL: 14.47 | BPC: 2.4819 | time: 435ms | 1175 smp/s
+EP 1 | Batch 32200/56584 | CE: 2.7025 | PPL: 14.92 | BPC: 2.5101 | time: 427ms | 1200 smp/s
+EP 1 | Batch 32300/56584 | CE: 2.6734 | PPL: 14.49 | BPC: 2.4831 | time: 426ms | 1202 smp/s
+EP 1 | Batch 32400/56584 | CE: 2.6793 | PPL: 14.58 | BPC: 2.4886 | time: 433ms | 1182 smp/s
+EP 1 | Batch 32500/56584 | CE: 2.6789 | PPL: 14.57 | BPC: 2.4882 | time: 426ms | 1202 smp/s
+EP 1 | Batch 32600/56584 | CE: 2.6687 | PPL: 14.42 | BPC: 2.4787 | time: 430ms | 1191 smp/s
+EP 1 | Batch 32700/56584 | CE: 2.6581 | PPL: 14.27 | BPC: 2.4688 | time: 435ms | 1177 smp/s
+EP 1 | Batch 32800/56584 | CE: 2.6600 | PPL: 14.30 | BPC: 2.4706 | time: 426ms | 1202 smp/s
+EP 1 | Batch 32900/56584 | CE: 2.6703 | PPL: 14.44 | BPC: 2.4802 | time: 428ms | 1197 smp/s
+EP 1 | Batch 33000/56584 | CE: 2.6605 | PPL: 14.30 | BPC: 2.4711 | time: 433ms | 1181 smp/s
+[MiniVal] EP 1 | Batch 33000 | CE: 3.0030 | PPL: 20.15 | BPC: 2.7739
+EP 1 | Batch 33100/56584 | CE: 2.6692 | PPL: 14.43 | BPC: 2.4791 | time: 426ms | 1201 smp/s
+EP 1 | Batch 33200/56584 | CE: 2.6610 | PPL: 14.31 | BPC: 2.4715 | time: 425ms | 1204 smp/s
+EP 1 | Batch 33300/56584 | CE: 2.6746 | PPL: 14.51 | BPC: 2.4842 | time: 427ms | 1197 smp/s
+EP 1 | Batch 33400/56584 | CE: 2.6386 | PPL: 13.99 | BPC: 2.4507 | time: 426ms | 1200 smp/s
+EP 1 | Batch 33500/56584 | CE: 2.6594 | PPL: 14.29 | BPC: 2.4700 | time: 433ms | 1182 smp/s
+EP 1 | Batch 33600/56584 | CE: 2.6668 | PPL: 14.39 | BPC: 2.4770 | time: 425ms | 1204 smp/s
+EP 1 | Batch 33700/56584 | CE: 2.6570 | PPL: 14.25 | BPC: 2.4678 | time: 432ms | 1184 smp/s
+EP 1 | Batch 33800/56584 | CE: 2.6719 | PPL: 14.47 | BPC: 2.4817 | time: 427ms | 1199 smp/s
+EP 1 | Batch 33900/56584 | CE: 2.6802 | PPL: 14.59 | BPC: 2.4893 | time: 427ms | 1198 smp/s
+EP 1 | Batch 34000/56584 | CE: 2.6289 | PPL: 13.86 | BPC: 2.4417 | time: 425ms | 1204 smp/s
+[MiniVal] EP 1 | Batch 34000 | CE: 3.0068 | PPL: 20.22 | BPC: 2.7775
+EP 1 | Batch 34100/56584 | CE: 2.6883 | PPL: 14.71 | BPC: 2.4969 | time: 431ms | 1187 smp/s
+EP 1 | Batch 34200/56584 | CE: 2.6792 | PPL: 14.57 | BPC: 2.4885 | time: 427ms | 1199 smp/s
+EP 1 | Batch 34300/56584 | CE: 2.6627 | PPL: 14.33 | BPC: 2.4731 | time: 429ms | 1194 smp/s
+EP 1 | Batch 34400/56584 | CE: 2.6416 | PPL: 14.04 | BPC: 2.4536 | time: 426ms | 1200 smp/s
+EP 1 | Batch 34500/56584 | CE: 2.6240 | PPL: 13.79 | BPC: 2.4372 | time: 433ms | 1182 smp/s
+EP 1 | Batch 34600/56584 | CE: 2.6508 | PPL: 14.17 | BPC: 2.4621 | time: 429ms | 1194 smp/s
+EP 1 | Batch 34700/56584 | CE: 2.6597 | PPL: 14.29 | BPC: 2.4704 | time: 426ms | 1201 smp/s
+EP 1 | Batch 34800/56584 | CE: 2.6486 | PPL: 14.13 | BPC: 2.4600 | time: 432ms | 1184 smp/s
+EP 1 | Batch 34900/56584 | CE: 2.6553 | PPL: 14.23 | BPC: 2.4663 | time: 432ms | 1186 smp/s
+EP 1 | Batch 35000/56584 | CE: 2.6668 | PPL: 14.39 | BPC: 2.4769 | time: 427ms | 1198 smp/s
+[MiniVal] EP 1 | Batch 35000 | CE: 3.0014 | PPL: 20.11 | BPC: 2.7725
+EP 1 | Batch 35100/56584 | CE: 2.6554 | PPL: 14.23 | BPC: 2.4663 | time: 427ms | 1198 smp/s
+EP 1 | Batch 35200/56584 | CE: 2.6587 | PPL: 14.28 | BPC: 2.4694 | time: 429ms | 1193 smp/s
+EP 1 | Batch 35300/56584 | CE: 2.6654 | PPL: 14.37 | BPC: 2.4756 | time: 433ms | 1183 smp/s
+EP 1 | Batch 35400/56584 | CE: 2.6529 | PPL: 14.19 | BPC: 2.4640 | time: 430ms | 1190 smp/s
+EP 1 | Batch 35500/56584 | CE: 2.6232 | PPL: 13.78 | BPC: 2.4364 | time: 426ms | 1202 smp/s
+EP 1 | Batch 35600/56584 | CE: 2.6528 | PPL: 14.19 | BPC: 2.4639 | time: 428ms | 1196 smp/s
+EP 1 | Batch 35700/56584 | CE: 2.6680 | PPL: 14.41 | BPC: 2.4780 | time: 429ms | 1194 smp/s
+EP 1 | Batch 35800/56584 | CE: 2.6408 | PPL: 14.02 | BPC: 2.4528 | time: 427ms | 1198 smp/s
+EP 1 | Batch 35900/56584 | CE: 2.6377 | PPL: 13.98 | BPC: 2.4499 | time: 428ms | 1195 smp/s
+EP 1 | Batch 36000/56584 | CE: 2.6805 | PPL: 14.59 | BPC: 2.4896 | time: 427ms | 1198 smp/s
+[MiniVal] EP 1 | Batch 36000 | CE: 3.0038 | PPL: 20.16 | BPC: 2.7747
+EP 1 | Batch 36100/56584 | CE: 2.6577 | PPL: 14.26 | BPC: 2.4684 | time: 428ms | 1194 smp/s
+EP 1 | Batch 36200/56584 | CE: 2.6544 | PPL: 14.22 | BPC: 2.4654 | time: 427ms | 1199 smp/s
+EP 1 | Batch 36300/56584 | CE: 2.6876 | PPL: 14.70 | BPC: 2.4963 | time: 428ms | 1195 smp/s
+EP 1 | Batch 36400/56584 | CE: 2.6461 | PPL: 14.10 | BPC: 2.4577 | time: 430ms | 1192 smp/s
+EP 1 | Batch 36500/56584 | CE: 2.6530 | PPL: 14.20 | BPC: 2.4641 | time: 428ms | 1195 smp/s
+EP 1 | Batch 36600/56584 | CE: 2.6481 | PPL: 14.13 | BPC: 2.4595 | time: 429ms | 1193 smp/s
+EP 1 | Batch 36700/56584 | CE: 2.6625 | PPL: 14.33 | BPC: 2.4729 | time: 426ms | 1202 smp/s
+EP 1 | Batch 36800/56584 | CE: 2.6527 | PPL: 14.19 | BPC: 2.4638 | time: 427ms | 1199 smp/s
+EP 1 | Batch 36900/56584 | CE: 2.6437 | PPL: 14.07 | BPC: 2.4555 | time: 425ms | 1205 smp/s
+EP 1 | Batch 37000/56584 | CE: 2.6603 | PPL: 14.30 | BPC: 2.4709 | time: 437ms | 1170 smp/s
+[MiniVal] EP 1 | Batch 37000 | CE: 3.0090 | PPL: 20.27 | BPC: 2.7795
+EP 1 | Batch 37100/56584 | CE: 2.6408 | PPL: 14.02 | BPC: 2.4527 | time: 432ms | 1186 smp/s
+EP 1 | Batch 37200/56584 | CE: 2.6634 | PPL: 14.34 | BPC: 2.4737 | time: 422ms | 1214 smp/s
+EP 1 | Batch 37300/56584 | CE: 2.6533 | PPL: 14.20 | BPC: 2.4644 | time: 434ms | 1180 smp/s
+EP 1 | Batch 37400/56584 | CE: 2.6274 | PPL: 13.84 | BPC: 2.4403 | time: 428ms | 1197 smp/s
+EP 1 | Batch 37500/56584 | CE: 2.6390 | PPL: 14.00 | BPC: 2.4511 | time: 431ms | 1187 smp/s
+EP 1 | Batch 37600/56584 | CE: 2.6498 | PPL: 14.15 | BPC: 2.4612 | time: 429ms | 1193 smp/s
+EP 1 | Batch 37700/56584 | CE: 2.6547 | PPL: 14.22 | BPC: 2.4656 | time: 426ms | 1202 smp/s
+EP 1 | Batch 37800/56584 | CE: 2.6272 | PPL: 13.83 | BPC: 2.4401 | time: 434ms | 1179 smp/s
+EP 1 | Batch 37900/56584 | CE: 2.6916 | PPL: 14.76 | BPC: 2.4999 | time: 430ms | 1191 smp/s
+EP 1 | Batch 38000/56584 | CE: 2.6508 | PPL: 14.17 | BPC: 2.4621 | time: 433ms | 1182 smp/s
+[MiniVal] EP 1 | Batch 38000 | CE: 2.9925 | PPL: 19.93 | BPC: 2.7642
+EP 1 | Batch 38100/56584 | CE: 2.6321 | PPL: 13.90 | BPC: 2.4447 | time: 425ms | 1204 smp/s
+EP 1 | Batch 38200/56584 | CE: 2.6527 | PPL: 14.19 | BPC: 2.4639 | time: 423ms | 1211 smp/s
+EP 1 | Batch 38300/56584 | CE: 2.6558 | PPL: 14.24 | BPC: 2.4667 | time: 425ms | 1204 smp/s
+EP 1 | Batch 38400/56584 | CE: 2.6526 | PPL: 14.19 | BPC: 2.4637 | time: 423ms | 1209 smp/s
+EP 1 | Batch 38500/56584 | CE: 2.6747 | PPL: 14.51 | BPC: 2.4843 | time: 433ms | 1183 smp/s
+EP 1 | Batch 38600/56584 | CE: 2.6212 | PPL: 13.75 | BPC: 2.4346 | time: 430ms | 1190 smp/s
+EP 1 | Batch 38700/56584 | CE: 2.6351 | PPL: 13.95 | BPC: 2.4475 | time: 430ms | 1190 smp/s
+EP 1 | Batch 38800/56584 | CE: 2.6401 | PPL: 14.01 | BPC: 2.4521 | time: 427ms | 1200 smp/s
+EP 1 | Batch 38900/56584 | CE: 2.6679 | PPL: 14.41 | BPC: 2.4779 | time: 429ms | 1194 smp/s
+EP 1 | Batch 39000/56584 | CE: 2.6476 | PPL: 14.12 | BPC: 2.4591 | time: 423ms | 1210 smp/s
+[MiniVal] EP 1 | Batch 39000 | CE: 3.0035 | PPL: 20.16 | BPC: 2.7745
+EP 1 | Batch 39100/56584 | CE: 2.6387 | PPL: 14.00 | BPC: 2.4508 | time: 433ms | 1183 smp/s
+EP 1 | Batch 39200/56584 | CE: 2.6607 | PPL: 14.31 | BPC: 2.4712 | time: 431ms | 1189 smp/s
+EP 1 | Batch 39300/56584 | CE: 2.6224 | PPL: 13.77 | BPC: 2.4357 | time: 426ms | 1203 smp/s
+EP 1 | Batch 39400/56584 | CE: 2.6544 | PPL: 14.22 | BPC: 2.4654 | time: 427ms | 1198 smp/s
+EP 1 | Batch 39500/56584 | CE: 2.6361 | PPL: 13.96 | BPC: 2.4484 | time: 430ms | 1191 smp/s
+EP 1 | Batch 39600/56584 | CE: 2.6418 | PPL: 14.04 | BPC: 2.4537 | time: 431ms | 1186 smp/s
+EP 1 | Batch 39700/56584 | CE: 2.6340 | PPL: 13.93 | BPC: 2.4464 | time: 433ms | 1183 smp/s
+EP 1 | Batch 39800/56584 | CE: 2.6582 | PPL: 14.27 | BPC: 2.4689 | time: 432ms | 1185 smp/s
+EP 1 | Batch 39900/56584 | CE: 2.6639 | PPL: 14.35 | BPC: 2.4742 | time: 434ms | 1180 smp/s
+EP 1 | Batch 40000/56584 | CE: 2.6568 | PPL: 14.25 | BPC: 2.4676 | time: 430ms | 1191 smp/s
+[MiniVal] EP 1 | Batch 40000 | CE: 3.0092 | PPL: 20.27 | BPC: 2.7797
+EP 1 | Batch 40100/56584 | CE: 2.6398 | PPL: 14.01 | BPC: 2.4518 | time: 433ms | 1181 smp/s
+EP 1 | Batch 40200/56584 | CE: 2.6335 | PPL: 13.92 | BPC: 2.4460 | time: 427ms | 1199 smp/s
+EP 1 | Batch 40300/56584 | CE: 2.6589 | PPL: 14.28 | BPC: 2.4695 | time: 427ms | 1198 smp/s
+EP 1 | Batch 40400/56584 | CE: 2.6713 | PPL: 14.46 | BPC: 2.4811 | time: 425ms | 1204 smp/s
+EP 1 | Batch 40500/56584 | CE: 2.6388 | PPL: 14.00 | BPC: 2.4509 | time: 430ms | 1190 smp/s
+EP 1 | Batch 40600/56584 | CE: 2.6573 | PPL: 14.26 | BPC: 2.4681 | time: 427ms | 1200 smp/s
+EP 1 | Batch 40700/56584 | CE: 2.6190 | PPL: 13.72 | BPC: 2.4325 | time: 432ms | 1184 smp/s
+EP 1 | Batch 40800/56584 | CE: 2.6265 | PPL: 13.82 | BPC: 2.4395 | time: 424ms | 1206 smp/s
+EP 1 | Batch 40900/56584 | CE: 2.6246 | PPL: 13.80 | BPC: 2.4378 | time: 433ms | 1182 smp/s
+EP 1 | Batch 41000/56584 | CE: 2.6118 | PPL: 13.62 | BPC: 2.4259 | time: 429ms | 1192 smp/s
+[MiniVal] EP 1 | Batch 41000 | CE: 3.0117 | PPL: 20.32 | BPC: 2.7820
+EP 1 | Batch 41100/56584 | CE: 2.6236 | PPL: 13.79 | BPC: 2.4368 | time: 427ms | 1198 smp/s
+EP 1 | Batch 41200/56584 | CE: 2.6474 | PPL: 14.12 | BPC: 2.4589 | time: 428ms | 1196 smp/s
+EP 1 | Batch 41300/56584 | CE: 2.6374 | PPL: 13.98 | BPC: 2.4496 | time: 427ms | 1199 smp/s
+EP 1 | Batch 41400/56584 | CE: 2.6808 | PPL: 14.60 | BPC: 2.4900 | time: 431ms | 1187 smp/s
+EP 1 | Batch 41500/56584 | CE: 2.6343 | PPL: 13.93 | BPC: 2.4468 | time: 427ms | 1200 smp/s
+EP 1 | Batch 41600/56584 | CE: 2.6442 | PPL: 14.07 | BPC: 2.4560 | time: 429ms | 1194 smp/s
+EP 1 | Batch 41700/56584 | CE: 2.6502 | PPL: 14.16 | BPC: 2.4615 | time: 427ms | 1198 smp/s
+EP 1 | Batch 41800/56584 | CE: 2.6288 | PPL: 13.86 | BPC: 2.4417 | time: 428ms | 1195 smp/s
+EP 1 | Batch 41900/56584 | CE: 2.6445 | PPL: 14.08 | BPC: 2.4562 | time: 432ms | 1184 smp/s
+EP 1 | Batch 42000/56584 | CE: 2.6426 | PPL: 14.05 | BPC: 2.4545 | time: 431ms | 1187 smp/s
+[MiniVal] EP 1 | Batch 42000 | CE: 3.0167 | PPL: 20.42 | BPC: 2.7866
+EP 1 | Batch 42100/56584 | CE: 2.6489 | PPL: 14.14 | BPC: 2.4603 | time: 429ms | 1193 smp/s
+EP 1 | Batch 42200/56584 | CE: 2.6044 | PPL: 13.52 | BPC: 2.4190 | time: 426ms | 1201 smp/s
+EP 1 | Batch 42300/56584 | CE: 2.6403 | PPL: 14.02 | BPC: 2.4523 | time: 433ms | 1181 smp/s
+EP 1 | Batch 42400/56584 | CE: 2.6243 | PPL: 13.80 | BPC: 2.4375 | time: 430ms | 1191 smp/s
+EP 1 | Batch 42500/56584 | CE: 2.6200 | PPL: 13.74 | BPC: 2.4335 | time: 427ms | 1197 smp/s
+EP 1 | Batch 42600/56584 | CE: 2.6437 | PPL: 14.07 | BPC: 2.4555 | time: 431ms | 1187 smp/s
+EP 1 | Batch 42700/56584 | CE: 2.6257 | PPL: 13.81 | BPC: 2.4387 | time: 430ms | 1189 smp/s
+EP 1 | Batch 42800/56584 | CE: 2.6430 | PPL: 14.06 | BPC: 2.4548 | time: 427ms | 1198 smp/s
+EP 1 | Batch 42900/56584 | CE: 2.6308 | PPL: 13.89 | BPC: 2.4435 | time: 425ms | 1204 smp/s
+EP 1 | Batch 43000/56584 | CE: 2.6233 | PPL: 13.78 | BPC: 2.4365 | time: 426ms | 1201 smp/s
+[MiniVal] EP 1 | Batch 43000 | CE: 3.0033 | PPL: 20.15 | BPC: 2.7743
+EP 1 | Batch 43100/56584 | CE: 2.6278 | PPL: 13.84 | BPC: 2.4407 | time: 432ms | 1184 smp/s
+EP 1 | Batch 43200/56584 | CE: 2.6485 | PPL: 14.13 | BPC: 2.4599 | time: 426ms | 1200 smp/s
+EP 1 | Batch 43300/56584 | CE: 2.6456 | PPL: 14.09 | BPC: 2.4572 | time: 428ms | 1197 smp/s
+EP 1 | Batch 43400/56584 | CE: 2.6535 | PPL: 14.20 | BPC: 2.4645 | time: 427ms | 1198 smp/s
+EP 1 | Batch 43500/56584 | CE: 2.6125 | PPL: 13.63 | BPC: 2.4265 | time: 432ms | 1186 smp/s
+EP 1 | Batch 43600/56584 | CE: 2.6387 | PPL: 14.00 | BPC: 2.4509 | time: 433ms | 1183 smp/s
+EP 1 | Batch 43700/56584 | CE: 2.6478 | PPL: 14.12 | BPC: 2.4593 | time: 426ms | 1202 smp/s
+EP 1 | Batch 43800/56584 | CE: 2.6198 | PPL: 13.73 | BPC: 2.4333 | time: 435ms | 1176 smp/s
+EP 1 | Batch 43900/56584 | CE: 2.6227 | PPL: 13.77 | BPC: 2.4359 | time: 426ms | 1202 smp/s
+EP 1 | Batch 44000/56584 | CE: 2.6262 | PPL: 13.82 | BPC: 2.4392 | time: 424ms | 1206 smp/s
+[MiniVal] EP 1 | Batch 44000 | CE: 3.0131 | PPL: 20.35 | BPC: 2.7833
+EP 1 | Batch 44100/56584 | CE: 2.6645 | PPL: 14.36 | BPC: 2.4748 | time: 427ms | 1199 smp/s
+EP 1 | Batch 44200/56584 | CE: 2.6254 | PPL: 13.81 | BPC: 2.4385 | time: 434ms | 1180 smp/s
+EP 1 | Batch 44300/56584 | CE: 2.6245 | PPL: 13.80 | BPC: 2.4376 | time: 430ms | 1191 smp/s
+EP 1 | Batch 44400/56584 | CE: 2.6259 | PPL: 13.82 | BPC: 2.4389 | time: 426ms | 1200 smp/s
+EP 1 | Batch 44500/56584 | CE: 2.6420 | PPL: 14.04 | BPC: 2.4539 | time: 432ms | 1185 smp/s
+EP 1 | Batch 44600/56584 | CE: 2.6097 | PPL: 13.59 | BPC: 2.4239 | time: 426ms | 1202 smp/s
+EP 1 | Batch 44700/56584 | CE: 2.6358 | PPL: 13.95 | BPC: 2.4481 | time: 427ms | 1198 smp/s
+EP 1 | Batch 44800/56584 | CE: 2.6287 | PPL: 13.86 | BPC: 2.4416 | time: 421ms | 1216 smp/s
+EP 1 | Batch 44900/56584 | CE: 2.6596 | PPL: 14.29 | BPC: 2.4702 | time: 430ms | 1190 smp/s
+EP 1 | Batch 45000/56584 | CE: 2.6301 | PPL: 13.88 | BPC: 2.4429 | time: 431ms | 1188 smp/s
+[MiniVal] EP 1 | Batch 45000 | CE: 3.0041 | PPL: 20.17 | BPC: 2.7750
+EP 1 | Batch 45100/56584 | CE: 2.6210 | PPL: 13.75 | BPC: 2.4343 | time: 427ms | 1200 smp/s
+EP 1 | Batch 45200/56584 | CE: 2.6421 | PPL: 14.04 | BPC: 2.4540 | time: 428ms | 1196 smp/s
+EP 1 | Batch 45300/56584 | CE: 2.6311 | PPL: 13.89 | BPC: 2.4438 | time: 435ms | 1177 smp/s
+EP 1 | Batch 45400/56584 | CE: 2.6372 | PPL: 13.97 | BPC: 2.4494 | time: 431ms | 1187 smp/s
+EP 1 | Batch 45500/56584 | CE: 2.6219 | PPL: 13.76 | BPC: 2.4353 | time: 431ms | 1188 smp/s
+EP 1 | Batch 45600/56584 | CE: 2.6231 | PPL: 13.78 | BPC: 2.4363 | time: 433ms | 1183 smp/s
+EP 1 | Batch 45700/56584 | CE: 2.6503 | PPL: 14.16 | BPC: 2.4616 | time: 430ms | 1191 smp/s
+EP 1 | Batch 45800/56584 | CE: 2.6139 | PPL: 13.65 | BPC: 2.4278 | time: 431ms | 1189 smp/s
+EP 1 | Batch 45900/56584 | CE: 2.6221 | PPL: 13.76 | BPC: 2.4354 | time: 427ms | 1198 smp/s
+EP 1 | Batch 46000/56584 | CE: 2.6445 | PPL: 14.08 | BPC: 2.4562 | time: 432ms | 1185 smp/s
+[MiniVal] EP 1 | Batch 46000 | CE: 3.0022 | PPL: 20.13 | BPC: 2.7732
+EP 1 | Batch 46100/56584 | CE: 2.6302 | PPL: 13.88 | BPC: 2.4429 | time: 430ms | 1189 smp/s
+EP 1 | Batch 46200/56584 | CE: 2.6203 | PPL: 13.74 | BPC: 2.4337 | time: 427ms | 1198 smp/s
+EP 1 | Batch 46300/56584 | CE: 2.6209 | PPL: 13.75 | BPC: 2.4342 | time: 428ms | 1197 smp/s
+EP 1 | Batch 46400/56584 | CE: 2.6082 | PPL: 13.57 | BPC: 2.4225 | time: 422ms | 1213 smp/s
+EP 1 | Batch 46500/56584 | CE: 2.6217 | PPL: 13.76 | BPC: 2.4350 | time: 427ms | 1200 smp/s
+EP 1 | Batch 46600/56584 | CE: 2.6290 | PPL: 13.86 | BPC: 2.4418 | time: 428ms | 1197 smp/s
+EP 1 | Batch 46700/56584 | CE: 2.6204 | PPL: 13.74 | BPC: 2.4338 | time: 431ms | 1189 smp/s
+EP 1 | Batch 46800/56584 | CE: 2.6233 | PPL: 13.78 | BPC: 2.4365 | time: 433ms | 1182 smp/s
+EP 1 | Batch 46900/56584 | CE: 2.6358 | PPL: 13.95 | BPC: 2.4481 | time: 432ms | 1184 smp/s
+EP 1 | Batch 47000/56584 | CE: 2.6545 | PPL: 14.22 | BPC: 2.4655 | time: 426ms | 1202 smp/s
+[MiniVal] EP 1 | Batch 47000 | CE: 3.0029 | PPL: 20.14 | BPC: 2.7738
+EP 1 | Batch 47100/56584 | CE: 2.6107 | PPL: 13.61 | BPC: 2.4249 | time: 434ms | 1180 smp/s
+EP 1 | Batch 47200/56584 | CE: 2.6251 | PPL: 13.81 | BPC: 2.4382 | time: 429ms | 1194 smp/s
+EP 1 | Batch 47300/56584 | CE: 2.6083 | PPL: 13.58 | BPC: 2.4226 | time: 432ms | 1185 smp/s
+EP 1 | Batch 47400/56584 | CE: 2.6317 | PPL: 13.90 | BPC: 2.4443 | time: 432ms | 1184 smp/s
+EP 1 | Batch 47500/56584 | CE: 2.6506 | PPL: 14.16 | BPC: 2.4619 | time: 427ms | 1198 smp/s
+EP 1 | Batch 47600/56584 | CE: 2.6363 | PPL: 13.96 | BPC: 2.4485 | time: 426ms | 1202 smp/s
+EP 1 | Batch 47700/56584 | CE: 2.6190 | PPL: 13.72 | BPC: 2.4325 | time: 432ms | 1183 smp/s
+EP 1 | Batch 47800/56584 | CE: 2.6180 | PPL: 13.71 | BPC: 2.4316 | time: 434ms | 1179 smp/s
+EP 1 | Batch 47900/56584 | CE: 2.6280 | PPL: 13.85 | BPC: 2.4409 | time: 421ms | 1215 smp/s
+EP 1 | Batch 48000/56584 | CE: 2.6084 | PPL: 13.58 | BPC: 2.4227 | time: 425ms | 1205 smp/s
+[MiniVal] EP 1 | Batch 48000 | CE: 3.0016 | PPL: 20.12 | BPC: 2.7727
+EP 1 | Batch 48100/56584 | CE: 2.6527 | PPL: 14.19 | BPC: 2.4638 | time: 431ms | 1188 smp/s
+EP 1 | Batch 48200/56584 | CE: 2.6155 | PPL: 13.67 | BPC: 2.4293 | time: 430ms | 1190 smp/s
+EP 1 | Batch 48300/56584 | CE: 2.6242 | PPL: 13.79 | BPC: 2.4373 | time: 429ms | 1192 smp/s
+EP 1 | Batch 48400/56584 | CE: 2.6238 | PPL: 13.79 | BPC: 2.4370 | time: 427ms | 1200 smp/s
+EP 1 | Batch 48500/56584 | CE: 2.6363 | PPL: 13.96 | BPC: 2.4486 | time: 423ms | 1210 smp/s
+EP 1 | Batch 48600/56584 | CE: 2.6094 | PPL: 13.59 | BPC: 2.4236 | time: 426ms | 1200 smp/s
+EP 1 | Batch 48700/56584 | CE: 2.6281 | PPL: 13.85 | BPC: 2.4410 | time: 428ms | 1197 smp/s
+EP 1 | Batch 48800/56584 | CE: 2.6352 | PPL: 13.95 | BPC: 2.4476 | time: 433ms | 1182 smp/s
+EP 1 | Batch 48900/56584 | CE: 2.6311 | PPL: 13.89 | BPC: 2.4438 | time: 432ms | 1184 smp/s
+EP 1 | Batch 49000/56584 | CE: 2.6389 | PPL: 14.00 | BPC: 2.4510 | time: 431ms | 1188 smp/s
+[MiniVal] EP 1 | Batch 49000 | CE: 3.0096 | PPL: 20.28 | BPC: 2.7801
+EP 1 | Batch 49100/56584 | CE: 2.6189 | PPL: 13.72 | BPC: 2.4325 | time: 428ms | 1197 smp/s
+EP 1 | Batch 49200/56584 | CE: 2.6255 | PPL: 13.81 | BPC: 2.4386 | time: 426ms | 1201 smp/s
+EP 1 | Batch 49300/56584 | CE: 2.6427 | PPL: 14.05 | BPC: 2.4545 | time: 430ms | 1189 smp/s
+EP 1 | Batch 49400/56584 | CE: 2.6168 | PPL: 13.69 | BPC: 2.4305 | time: 426ms | 1201 smp/s
+EP 1 | Batch 49500/56584 | CE: 2.6120 | PPL: 13.63 | BPC: 2.4261 | time: 422ms | 1212 smp/s
+EP 1 | Batch 49600/56584 | CE: 2.6140 | PPL: 13.65 | BPC: 2.4279 | time: 425ms | 1203 smp/s
+EP 1 | Batch 49700/56584 | CE: 2.6396 | PPL: 14.01 | BPC: 2.4517 | time: 427ms | 1200 smp/s
+EP 1 | Batch 49800/56584 | CE: 2.6237 | PPL: 13.79 | BPC: 2.4369 | time: 422ms | 1212 smp/s
+EP 1 | Batch 49900/56584 | CE: 2.6148 | PPL: 13.66 | BPC: 2.4286 | time: 432ms | 1185 smp/s
+EP 1 | Batch 50000/56584 | CE: 2.6131 | PPL: 13.64 | BPC: 2.4271 | time: 428ms | 1195 smp/s
+[MiniVal] EP 1 | Batch 50000 | CE: 3.0052 | PPL: 20.19 | BPC: 2.7760
+EP 1 | Batch 50100/56584 | CE: 2.6362 | PPL: 13.96 | BPC: 2.4485 | time: 433ms | 1181 smp/s
+EP 1 | Batch 50200/56584 | CE: 2.6339 | PPL: 13.93 | BPC: 2.4464 | time: 432ms | 1184 smp/s
+EP 1 | Batch 50300/56584 | CE: 2.5977 | PPL: 13.43 | BPC: 2.4128 | time: 437ms | 1171 smp/s
+EP 1 | Batch 50400/56584 | CE: 2.6087 | PPL: 13.58 | BPC: 2.4229 | time: 432ms | 1185 smp/s
+EP 1 | Batch 50500/56584 | CE: 2.6497 | PPL: 14.15 | BPC: 2.4610 | time: 426ms | 1201 smp/s
+EP 1 | Batch 50600/56584 | CE: 2.6346 | PPL: 13.94 | BPC: 2.4470 | time: 428ms | 1195 smp/s
+EP 1 | Batch 50700/56584 | CE: 2.6366 | PPL: 13.97 | BPC: 2.4489 | time: 427ms | 1197 smp/s
+EP 1 | Batch 50800/56584 | CE: 2.6278 | PPL: 13.84 | BPC: 2.4407 | time: 426ms | 1202 smp/s
+EP 1 | Batch 50900/56584 | CE: 2.6219 | PPL: 13.76 | BPC: 2.4352 | time: 425ms | 1205 smp/s
+EP 1 | Batch 51000/56584 | CE: 2.6184 | PPL: 13.71 | BPC: 2.4320 | time: 434ms | 1180 smp/s
+[MiniVal] EP 1 | Batch 51000 | CE: 3.0024 | PPL: 20.13 | BPC: 2.7734
+EP 1 | Batch 51100/56584 | CE: 2.6221 | PPL: 13.76 | BPC: 2.4354 | time: 428ms | 1197 smp/s
+EP 1 | Batch 51200/56584 | CE: 2.5852 | PPL: 13.27 | BPC: 2.4011 | time: 438ms | 1168 smp/s
+EP 1 | Batch 51300/56584 | CE: 2.6230 | PPL: 13.78 | BPC: 2.4363 | time: 429ms | 1194 smp/s
+EP 1 | Batch 51400/56584 | CE: 2.6112 | PPL: 13.62 | BPC: 2.4253 | time: 432ms | 1185 smp/s
+EP 1 | Batch 51500/56584 | CE: 2.6146 | PPL: 13.66 | BPC: 2.4285 | time: 427ms | 1197 smp/s
+EP 1 | Batch 51600/56584 | CE: 2.5999 | PPL: 13.46 | BPC: 2.4148 | time: 427ms | 1200 smp/s
+EP 1 | Batch 51700/56584 | CE: 2.6177 | PPL: 13.70 | BPC: 2.4313 | time: 429ms | 1193 smp/s
+EP 1 | Batch 51800/56584 | CE: 2.6069 | PPL: 13.56 | BPC: 2.4213 | time: 426ms | 1200 smp/s
+EP 1 | Batch 51900/56584 | CE: 2.6281 | PPL: 13.85 | BPC: 2.4410 | time: 430ms | 1189 smp/s
+EP 1 | Batch 52000/56584 | CE: 2.6059 | PPL: 13.54 | BPC: 2.4204 | time: 427ms | 1199 smp/s
+[MiniVal] EP 1 | Batch 52000 | CE: 3.0119 | PPL: 20.33 | BPC: 2.7822
+EP 1 | Batch 52100/56584 | CE: 2.6178 | PPL: 13.70 | BPC: 2.4314 | time: 428ms | 1195 smp/s
+EP 1 | Batch 52200/56584 | CE: 2.6300 | PPL: 13.87 | BPC: 2.4427 | time: 434ms | 1180 smp/s
+EP 1 | Batch 52300/56584 | CE: 2.6170 | PPL: 13.70 | BPC: 2.4307 | time: 426ms | 1201 smp/s
+EP 1 | Batch 52400/56584 | CE: 2.6122 | PPL: 13.63 | BPC: 2.4263 | time: 429ms | 1192 smp/s
+EP 1 | Batch 52500/56584 | CE: 2.6221 | PPL: 13.76 | BPC: 2.4354 | time: 425ms | 1204 smp/s
+EP 1 | Batch 52600/56584 | CE: 2.6220 | PPL: 13.76 | BPC: 2.4353 | time: 432ms | 1186 smp/s
+EP 1 | Batch 52700/56584 | CE: 2.6095 | PPL: 13.59 | BPC: 2.4237 | time: 434ms | 1180 smp/s
+EP 1 | Batch 52800/56584 | CE: 2.6202 | PPL: 13.74 | BPC: 2.4336 | time: 426ms | 1202 smp/s
+EP 1 | Batch 52900/56584 | CE: 2.6162 | PPL: 13.68 | BPC: 2.4299 | time: 429ms | 1193 smp/s
+EP 1 | Batch 53000/56584 | CE: 2.6009 | PPL: 13.48 | BPC: 2.4158 | time: 426ms | 1200 smp/s
+[MiniVal] EP 1 | Batch 53000 | CE: 3.0156 | PPL: 20.40 | BPC: 2.7856
+EP 1 | Batch 53100/56584 | CE: 2.6240 | PPL: 13.79 | BPC: 2.4372 | time: 428ms | 1195 smp/s
+EP 1 | Batch 53200/56584 | CE: 2.5974 | PPL: 13.43 | BPC: 2.4124 | time: 429ms | 1193 smp/s
+EP 1 | Batch 53300/56584 | CE: 2.6205 | PPL: 13.74 | BPC: 2.4339 | time: 435ms | 1176 smp/s
+EP 1 | Batch 53400/56584 | CE: 2.6469 | PPL: 14.11 | BPC: 2.4585 | time: 429ms | 1192 smp/s
+EP 1 | Batch 53500/56584 | CE: 2.6099 | PPL: 13.60 | BPC: 2.4241 | time: 426ms | 1200 smp/s
+EP 1 | Batch 53600/56584 | CE: 2.6241 | PPL: 13.79 | BPC: 2.4373 | time: 429ms | 1193 smp/s
+EP 1 | Batch 53700/56584 | CE: 2.6026 | PPL: 13.50 | BPC: 2.4173 | time: 431ms | 1186 smp/s
+EP 1 | Batch 53800/56584 | CE: 2.6336 | PPL: 13.92 | BPC: 2.4461 | time: 427ms | 1199 smp/s
+EP 1 | Batch 53900/56584 | CE: 2.6312 | PPL: 13.89 | BPC: 2.4438 | time: 424ms | 1207 smp/s
+EP 1 | Batch 54000/56584 | CE: 2.6219 | PPL: 13.76 | BPC: 2.4352 | time: 426ms | 1203 smp/s
+[MiniVal] EP 1 | Batch 54000 | CE: 3.0111 | PPL: 20.31 | BPC: 2.7814
+EP 1 | Batch 54100/56584 | CE: 2.6123 | PPL: 13.63 | BPC: 2.4263 | time: 428ms | 1195 smp/s
+EP 1 | Batch 54200/56584 | CE: 2.5944 | PPL: 13.39 | BPC: 2.4097 | time: 432ms | 1185 smp/s
+EP 1 | Batch 54300/56584 | CE: 2.6296 | PPL: 13.87 | BPC: 2.4424 | time: 427ms | 1200 smp/s
+EP 1 | Batch 54400/56584 | CE: 2.5860 | PPL: 13.28 | BPC: 2.4019 | time: 428ms | 1196 smp/s
+EP 1 | Batch 54500/56584 | CE: 2.6230 | PPL: 13.78 | BPC: 2.4362 | time: 427ms | 1198 smp/s
+EP 1 | Batch 54600/56584 | CE: 2.6087 | PPL: 13.58 | BPC: 2.4230 | time: 434ms | 1178 smp/s
+EP 1 | Batch 54700/56584 | CE: 2.6287 | PPL: 13.86 | BPC: 2.4416 | time: 426ms | 1201 smp/s
+EP 1 | Batch 54800/56584 | CE: 2.6170 | PPL: 13.69 | BPC: 2.4307 | time: 429ms | 1192 smp/s
+EP 1 | Batch 54900/56584 | CE: 2.6219 | PPL: 13.76 | BPC: 2.4352 | time: 426ms | 1201 smp/s
+EP 1 | Batch 55000/56584 | CE: 2.6133 | PPL: 13.64 | BPC: 2.4273 | time: 433ms | 1182 smp/s
+[MiniVal] EP 1 | Batch 55000 | CE: 3.0046 | PPL: 20.18 | BPC: 2.7754
+EP 1 | Batch 55100/56584 | CE: 2.6061 | PPL: 13.55 | BPC: 2.4205 | time: 429ms | 1194 smp/s
+EP 1 | Batch 55200/56584 | CE: 2.5901 | PPL: 13.33 | BPC: 2.4057 | time: 429ms | 1194 smp/s
+EP 1 | Batch 55300/56584 | CE: 2.6175 | PPL: 13.70 | BPC: 2.4311 | time: 429ms | 1192 smp/s
+EP 1 | Batch 55400/56584 | CE: 2.6251 | PPL: 13.81 | BPC: 2.4382 | time: 434ms | 1180 smp/s
+EP 1 | Batch 55500/56584 | CE: 2.6125 | PPL: 13.63 | BPC: 2.4265 | time: 426ms | 1201 smp/s
+EP 1 | Batch 55600/56584 | CE: 2.6180 | PPL: 13.71 | BPC: 2.4316 | time: 427ms | 1200 smp/s
+EP 1 | Batch 55700/56584 | CE: 2.6097 | PPL: 13.60 | BPC: 2.4239 | time: 432ms | 1184 smp/s
+EP 1 | Batch 55800/56584 | CE: 2.6085 | PPL: 13.58 | BPC: 2.4228 | time: 427ms | 1200 smp/s
+EP 1 | Batch 55900/56584 | CE: 2.6315 | PPL: 13.89 | BPC: 2.4441 | time: 426ms | 1202 smp/s
+EP 1 | Batch 56000/56584 | CE: 2.6352 | PPL: 13.95 | BPC: 2.4476 | time: 428ms | 1197 smp/s
+[MiniVal] EP 1 | Batch 56000 | CE: 3.0125 | PPL: 20.34 | BPC: 2.7828
+EP 1 | Batch 56100/56584 | CE: 2.6126 | PPL: 13.63 | BPC: 2.4266 | time: 432ms | 1184 smp/s
+EP 1 | Batch 56200/56584 | CE: 2.6105 | PPL: 13.61 | BPC: 2.4246 | time: 432ms | 1185 smp/s
+EP 1 | Batch 56300/56584 | CE: 2.6344 | PPL: 13.94 | BPC: 2.4469 | time: 428ms | 1196 smp/s
+EP 1 | Batch 56400/56584 | CE: 2.6321 | PPL: 13.90 | BPC: 2.4447 | time: 427ms | 1199 smp/s
+EP 1 | Batch 56500/56584 | CE: 2.6151 | PPL: 13.67 | BPC: 2.4289 | time: 430ms | 1190 smp/s
+
+[RESULT] EP 1 | Train CE: 2.7481 | Val CE: 3.0072 | Val PPL: 20.23 | Val BPC: 2.7778
+[SAVE] EP 1 latest saved (/content/drive/MyDrive/glim22_transformer_latest.pt)
+[SAVE] Best model saved! (Val CE: 3.0072)
+
+============================================================
+[GEN] EP 1 — 시 생성 (GLIM-BPE+Transformer)
+============================================================
+
+[1] 프롬프트: 봄비가 내리는 저녁
+----------------------------------------
+봄비가 내리는 저녁 풍경을 보면서 나는 생각했다하지만 내 마음으로는 이렇게 가버리면 안 되겠다고 생각했다 어떻게든지 해봐요 하지만 그렇게 되면 아무리 마음이 추상적이라도 나는 다시 한번 되돌아오는 것이 더 좋겠다고 생각해요 이 집에서
+
+[2] 프롬프트: 창문에 맺힌 물방울이
+----------------------------------------
+창문에 맺힌 물방울이 이슬을 씻어 내렸다 물방울들이 쌓인 모래 위에 젖어 있었다 수면에 떠 있는 물방울이 이슬이 시퍼렇게 부어 올랐을 때 물방울들이 솟으면서 흘러내리는 물방울이 한 방울 방울 떨어지는 듯했다물방울이 뚝뚝 떨어지는 물방울
+
+[3] 프롬프트: 서울의 새벽 지하철은
+----------------------------------------
+서울의 새벽 지하철은 공문 앞 좌석에 비해 상대적으로 좁다 교통편이 불편하기 때문이다 게다가 수시로 교통편 위주의 지하철을 타면 지하철이나 지붕 때문에 지하철을 타면 지하철 타기를 쉬게 된다 지하철을 타면 지하철이 따뜻해진다 지하철이 
+
+[4] 프롬프트: 너 없는 방 안에서
+----------------------------------------
+너 없는 방 안에서 그 사람은 그 일에 대해 매우 진지한 태도를 가졌던 사람입니다 그런 사람은 그의 성품을 알고 싶어하고 그 일에 대해 더 많은 사람이 열정을 갖고 싶어하며 그런 태도는 그것을 자신의 감정을 드러내는 데 더 큰 힘이 
+
+[GEN] EP 1 완료!
+
+============================================================
+[FINAL] GLIM Transformer (v22)
+  Best Val CE: 3.0072 | Best Val BPC: 2.7778
+  ────────────────────────────────────────
+  [비교] BPE baseline: Val BPC ~3.24 (50M EP1)
+  [비교] GLIM+RWKV:   Val BPC ~3.39 (filter baseline)
+  [이 모델]           Val BPC 2.7778
+  Avg chars/token: 1.55
+============================================================

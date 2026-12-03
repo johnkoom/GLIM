@@ -1,0 +1,843 @@
+{
+  "code_version": "GLIM3_106I_FROZEN_101_GAIN_EXPOSURE_LOCAL",
+  "verdict": "FROZEN_101_GAIN_EXPOSURE_FAIL",
+  "claim_boundary": "Single-seed selector-only frozen-101 local exposure test; no broad meaning or packed recurrent execution claim.",
+  "source": {
+    "code": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_106I_FROZEN_101_GAIN_EXPOSURE_LOCAL.py",
+    "code_sha256": "2c3acf6b6ae75bea1446e0f5625b62be64d06c5e1ca235613fc65a1d86b48860",
+    "card": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_106I_실험카드.md",
+    "card_sha256": "4ada17887685f03779239859eb29cd16651ae3b1575eed518558b5e59a88139b",
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "source_106a": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_106a_multicontext_transition_fingerprint_results.json",
+    "source_106a_sha256": "443aab3d99682049e126c42a02211dbb115f21cf5fa2b6469d373e193a794a33",
+    "official_anchor": {
+      "official_validation": {
+        "context_mode": "full",
+        "windows": 50000,
+        "tokens": 12800000,
+        "glim_ce": 2.4839412800598146,
+        "glim_bpc": 3.5835697666016784,
+        "glim_ppl": 11.988421153095148,
+        "glim_accuracy": 0.4678996875,
+        "probe_ce": 2.429702714385986,
+        "probe_bpc": 3.505320056879116,
+        "probe_ppl": 11.355505749659878,
+        "probe_accuracy": 0.475648671875,
+        "glim_probe_agreement": 0.85193703125,
+        "frame_bit_accuracy": 0.8984930320581896,
+        "state_positive_rate": 0.4745890118408203,
+        "state_flip_rate": 0.969550868872549,
+        "state_sign_flip_rate": 0.4494409050245098,
+        "state_identity_change_rate": 0.9684728607177734,
+        "slot_bit_accuracy": {
+          "cho_length": 0.859575609375,
+          "cho_payload": 0.90497802734375,
+          "jung_length": 0.84517037109375,
+          "jung_payload": 0.8794903828125,
+          "jong_length": 0.9086641875,
+          "jong_payload": 0.9231201736111111
+        },
+        "layer_write_rates": [
+          0.29256091696739195,
+          0.11502004674196244,
+          0.12974834745883942,
+          0.19197845598220825,
+          0.2637582435131073,
+          0.12215786218643189
+        ],
+        "layer_memory_positive_rates": [
+          0.8300380082702636,
+          0.3762991160583496,
+          0.5698148626708984,
+          0.6192496360778809,
+          0.5196816896057129,
+          0.5261802046203613
+        ],
+        "layer_read_rates": [
+          0.32672249292373656,
+          0.5903649035644531,
+          0.44817680961608886,
+          0.5056387412643433,
+          0.4294356313228607,
+          0.3978479648399353
+        ],
+        "layer_bit_flip_rates": [
+          0.24753931732177734,
+          0.13619949035644532,
+          0.1377016731262207,
+          0.13191713745117187,
+          0.13835120315551758,
+          0.21919902877807618
+        ],
+        "layer_evidence_consensus": [
+          2.2935713790893555,
+          1.091829441871643,
+          2.214873960876465,
+          1.7342529681777954,
+          2.293833117828369,
+          2.350757658157349
+        ],
+        "layer_evidence_density": [
+          0.29256091696739195,
+          0.11502004674196244,
+          0.12974834745883942,
+          0.19197845598220825,
+          0.2637582435131073,
+          0.12215786218643189
+        ],
+        "output_valid_rate": 1.0
+      },
+      "official_semantic": {
+        "true_bpc": 3.970811605453491,
+        "foil_bpc": 4.265186309814453,
+        "margin_bpc": 0.2943747043609619,
+        "true_preferred_rate": 0.578125
+      }
+    }
+  },
+  "configuration": {
+    "steps": 300,
+    "batch": 12,
+    "sequence": 64,
+    "gradient_exposure_characters": 230400,
+    "gain_values": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "selector_only": true,
+    "validation_windows": 1024,
+    "continuation_pairs": 512,
+    "device": "cuda"
+  },
+  "initial_parity": {
+    "tokens": 384,
+    "state_max_error": 0.0,
+    "logits_max_error": 0.0,
+    "argmax_mismatch": 0
+  },
+  "frozen_body": {
+    "base_digest": "3083c5c7b208e8c6b0e962bead7d98eec8c5743cd74f89d80d566a580c02f6eb",
+    "candidate_before_digest": "3083c5c7b208e8c6b0e962bead7d98eec8c5743cd74f89d80d566a580c02f6eb",
+    "candidate_after_digest": "3083c5c7b208e8c6b0e962bead7d98eec8c5743cd74f89d80d566a580c02f6eb"
+  },
+  "base": {
+    "evaluation": {
+      "validation": {
+        "windows": 1024,
+        "tokens": 262144,
+        "bpc": 3.648667222415051,
+        "accuracy": 0.4614715576171875
+      },
+      "continuation_binding_margin_bpc": 0.16449642181396484,
+      "continuation_true_preferred_rate": 0.548828125,
+      "relation_operator": {
+        "train_lofo_paraphrase_ba": 0.5,
+        "dev_paraphrase_ba": 0.5,
+        "train_balanced_accuracy": 0.4947916666666667,
+        "dev_balanced_accuracy": 0.546875,
+        "encoding": {
+          "unique_sequences": 2192,
+          "length_groups": 22,
+          "batches": 49,
+          "unknown_characters": 0,
+          "q3_dimensions": 512
+        },
+        "fingerprint_quality": {
+          "phrases": 128,
+          "delta_min": -63,
+          "delta_max": 63,
+          "delta_nonzero_fraction": 0.9737186431884766,
+          "delta_positive_or_zero_fraction": 0.5389919281005859,
+          "mean_channel_sign_entropy": 0.7988257904799401,
+          "minimum_channel_sign_entropy": 0.0,
+          "unique_sign_fingerprints": 128,
+          "unique_sign_fingerprint_rate": 1.0
+        }
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      }
+    }
+  },
+  "candidate": {
+    "training": {
+      "history": [
+        {
+          "step": 1,
+          "ce": 3.2612767219543457,
+          "selector_grad_norm": 0.033134352415800095,
+          "lr": 3.2000000000000003e-06
+        },
+        {
+          "step": 25,
+          "ce": 3.376969337463379,
+          "selector_grad_norm": 0.03538760915398598,
+          "lr": 4.16e-05
+        },
+        {
+          "step": 50,
+          "ce": 3.5423293113708496,
+          "selector_grad_norm": 0.03872840851545334,
+          "lr": 8.16e-05
+        },
+        {
+          "step": 75,
+          "ce": 3.1996545791625977,
+          "selector_grad_norm": 0.03397542983293533,
+          "lr": 0.0001216
+        },
+        {
+          "step": 100,
+          "ce": 3.305006742477417,
+          "selector_grad_norm": 0.035140592604875565,
+          "lr": 0.00016160000000000002
+        },
+        {
+          "step": 125,
+          "ce": 3.2786636352539062,
+          "selector_grad_norm": 0.032980237156152725,
+          "lr": 0.00020160000000000002
+        },
+        {
+          "step": 150,
+          "ce": 3.313811779022217,
+          "selector_grad_norm": 0.0337783619761467,
+          "lr": 0.0002416
+        },
+        {
+          "step": 175,
+          "ce": 3.198720932006836,
+          "selector_grad_norm": 0.03286782279610634,
+          "lr": 0.0002816
+        },
+        {
+          "step": 200,
+          "ce": 3.329334259033203,
+          "selector_grad_norm": 0.03620030730962753,
+          "lr": 0.0003216
+        },
+        {
+          "step": 225,
+          "ce": 3.3469772338867188,
+          "selector_grad_norm": 0.033826567232608795,
+          "lr": 0.0003616
+        },
+        {
+          "step": 250,
+          "ce": 3.320542097091675,
+          "selector_grad_norm": 0.03596651926636696,
+          "lr": 0.0004016
+        },
+        {
+          "step": 275,
+          "ce": 3.029782295227051,
+          "selector_grad_norm": 0.0325356125831604,
+          "lr": 0.00044160000000000005
+        },
+        {
+          "step": 300,
+          "ce": 3.345777750015259,
+          "selector_grad_norm": 0.036340489983558655,
+          "lr": 0.0004816
+        }
+      ],
+      "first_selector_gradient_norm": 0.033134356019122645,
+      "elapsed_seconds": 41.25723829999333,
+      "peak_cuda_bytes": 702611968,
+      "selector_training_parameters": 111616,
+      "gradient_exposure_characters": 230400,
+      "body_trainable_parameters": 0
+    },
+    "evaluation": {
+      "validation": {
+        "windows": 1024,
+        "tokens": 262144,
+        "bpc": 3.648667222415051,
+        "accuracy": 0.4614715576171875
+      },
+      "continuation_binding_margin_bpc": 0.16449642181396484,
+      "continuation_true_preferred_rate": 0.548828125,
+      "relation_operator": {
+        "train_lofo_paraphrase_ba": 0.5,
+        "dev_paraphrase_ba": 0.5,
+        "train_balanced_accuracy": 0.4947916666666667,
+        "dev_balanced_accuracy": 0.546875,
+        "encoding": {
+          "unique_sequences": 2192,
+          "length_groups": 22,
+          "batches": 49,
+          "unknown_characters": 0,
+          "q3_dimensions": 512
+        },
+        "fingerprint_quality": {
+          "phrases": 128,
+          "delta_min": -63,
+          "delta_max": 63,
+          "delta_nonzero_fraction": 0.9737186431884766,
+          "delta_positive_or_zero_fraction": 0.5389919281005859,
+          "mean_channel_sign_entropy": 0.7988257904799401,
+          "minimum_channel_sign_entropy": 0.0,
+          "unique_sign_fingerprints": 128,
+          "unique_sign_fingerprint_rate": 1.0
+        }
+      },
+      "address": {
+        "active_rows": 2560,
+        "unique_input_words": 2560,
+        "input_word_collisions": 0,
+        "fixed_word_grid": true,
+        "exact_output_frame_addresses": true
+      }
+    },
+    "selector_audit": {
+      "modules": [
+        {
+          "module": "context_layers.0.write_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.0.value_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.0.read_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.0.delta_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.0.compose_up",
+          "outputs": 2048,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            2048,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.0.compose_down",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.1.write_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.1.value_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.1.read_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.1.delta_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.1.compose_up",
+          "outputs": 2048,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            2048,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.1.compose_down",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.2.write_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.2.value_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.2.read_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.2.delta_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.2.compose_up",
+          "outputs": 2048,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            2048,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.2.compose_down",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.3.write_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.3.value_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.3.read_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.3.delta_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.3.compose_up",
+          "outputs": 2048,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            2048,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.3.compose_down",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.4.write_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.4.value_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.4.read_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.4.delta_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.4.compose_up",
+          "outputs": 2048,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            2048,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.4.compose_down",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.write_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.value_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.read_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.delta_projection",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.compose_up",
+          "outputs": 2048,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            2048,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.compose_down",
+          "outputs": 512,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            512,
+            0,
+            0
+          ]
+        },
+        {
+          "module": "context_layers.5.role_projection",
+          "outputs": 256,
+          "changed": 0,
+          "change_rate": 0.0,
+          "histogram": [
+            0,
+            256,
+            0,
+            0
+          ]
+        }
+      ],
+      "total_output_channels": 27904,
+      "changed_channels": 0,
+      "change_rate": 0.0,
+      "global_histogram": [
+        0,
+        27904,
+        0,
+        0
+      ],
+      "gain_histogram": {
+        "0.5": 0,
+        "1.0": 27904,
+        "2.0": 0,
+        "4.0": 0
+      },
+      "category_entropy_bits": -0.0,
+      "normalized_category_entropy": -0.0,
+      "deployed_selector_bits": 55808,
+      "deployed_selector_bytes": 6976
+    }
+  },
+  "comparisons": {
+    "validation": {
+      "base_bpc": 3.648667222415051,
+      "candidate_bpc": 3.648667222415051,
+      "bpc_delta": 0.0,
+      "bpc_delta_bootstrap": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 1024,
+        "bootstrap_samples": 2000
+      },
+      "base_accuracy": 0.4614715576171875,
+      "candidate_accuracy": 0.4614715576171875,
+      "accuracy_delta": 0.0,
+      "top1_flip_rate": 0.0,
+      "helpful_top1_flips": 0,
+      "harmful_top1_flips": 0,
+      "neutral_top1_flips": 0,
+      "net_helpful_flips": 0
+    },
+    "continuation_binding": {
+      "pairs": 512,
+      "base_margin_bpc": 0.16449642181396484,
+      "candidate_margin_bpc": 0.16449642181396484,
+      "margin_delta": 0.0,
+      "base_true_preferred_rate": 0.548828125,
+      "candidate_true_preferred_rate": 0.548828125,
+      "delta_bootstrap": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n": 512,
+        "bootstrap_samples": 2000
+      }
+    },
+    "relation_dev_delta": 0.0
+  },
+  "generation": {
+    "evaluated": false,
+    "reason": "preliminary_gate_failed"
+  },
+  "gates": {
+    "initial_state_error_zero": true,
+    "initial_logits_error_zero": true,
+    "initial_argmax_mismatch_zero": true,
+    "frozen_body_insert_exact": true,
+    "frozen_body_training_unchanged": true,
+    "selector_gradient_nonzero": true,
+    "selector_change_rate_bounded": false,
+    "unit_and_nonunit_both_present": false,
+    "candidate_collision_zero": true,
+    "candidate_fixed_grid": true,
+    "candidate_exact_output_address": true,
+    "candidate_bpc_gain_ge_0005": false,
+    "candidate_relation_gain_and_absolute": false,
+    "candidate_continuation_gain_ge_0005": false,
+    "vocabulary_pair_storage_zero": true,
+    "passed": false,
+    "generation_repeat4_cost_le_002": false
+  },
+  "integrity": {
+    "body_trainable_parameters": 0,
+    "selector_training_parameters": 111616,
+    "deployed_selector_bits": 55808,
+    "deployed_selector_bytes": 6976,
+    "exact_frame_table_preserved": true,
+    "vocabulary_pair_storage": 0,
+    "learned_vocabulary_embedding_rows": 0,
+    "persistent_logit_addition": 0,
+    "actual_packed_recurrent_core": false
+  },
+  "elapsed_seconds": 96.32704289996764,
+  "next": "close gain/decay/input-normalization semantic exposure family"
+}

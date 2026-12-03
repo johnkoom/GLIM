@@ -1,0 +1,220 @@
+{
+  "verdict": "GLIM3_454P_QUALITY_FAIL",
+  "code_version": "GLIM3_454P_BINARY_HORIZON_PERMUTATION_ATTENTION_GATE_V1",
+  "configuration": {
+    "dim": 64,
+    "glim_layers": 2,
+    "heads": 2,
+    "head_dim": 16,
+    "sequence_length": 64,
+    "train_windows": 512,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 0.0008,
+    "weight_decay": 0.01,
+    "natural_next_character_only": true,
+    "human_semantic_labels": false,
+    "external_models_weights_embeddings": false,
+    "target_visible_to_relation_selector": false,
+    "forward_relation_binary_01": true,
+    "qkv_binary_pm1": true,
+    "state_q3": true,
+    "training_only_soft_surrogate_gradient": true,
+    "binary_query_key_address_bits_per_lane": 2,
+    "base_lanes": 16,
+    "horizon_banks": 4,
+    "all_native_writes_preserved_by_permutation": true,
+    "native_ab_memory_preserved": true,
+    "control": "same-coordinate_cross-document_key_address_roll"
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100296448
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 512,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_starts_sha256": "9b2e996f8671590fcfb9f1038206ccd4cbc77b2d55f9ec7d3f28ff938f83aff7",
+    "validation_starts_sha256": "2a72eea6961f27305dbc7eb325d296052802b1c43f9ff859deb33036a96d6615"
+  },
+  "input_gate": {
+    "frame_table_shape": [
+      2561,
+      58
+    ],
+    "initial_state_equal": {
+      "main": true,
+      "control": true,
+      "anchor": true
+    },
+    "unique_next_tokens_per_arm": 32768,
+    "total_exposed_next_tokens": 393216,
+    "under_one_million": true
+  },
+  "training": {
+    "main": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9999929666519165,
+      "relation_sign_flip_fraction": 0.060546875,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.1713811457157135
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.009794756770134
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.688443958759308
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.5127206444740295
+        }
+      ]
+    },
+    "control": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9999929666519165,
+      "relation_sign_flip_fraction": 0.05712890625,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.1756721287965775
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.006779164075851
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.685530975461006
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.514121785759926
+        }
+      ]
+    },
+    "anchor": {
+      "steps": 128,
+      "seen_next_tokens": 131072,
+      "parameter_changed_fraction": 0.9855884313583374,
+      "relation_sign_flip_fraction": 0.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_training_loss": 6.15253221988678
+        },
+        {
+          "epoch": 2,
+          "mean_training_loss": 5.00037744641304
+        },
+        {
+          "epoch": 3,
+          "mean_training_loss": 4.69167597591877
+        },
+        {
+          "epoch": 4,
+          "mean_training_loss": 4.538083046674728
+        }
+      ]
+    }
+  },
+  "xnor": {
+    "nonbinary_qk_values": 0,
+    "query_onehot_mismatches": 0,
+    "key_onehot_mismatches": 0,
+    "mass_permutation_mismatches": 0,
+    "weighted_value_permutation_mismatches": 0,
+    "zero_address_standard_memory_mismatches": 0,
+    "query_nonzero_fraction": 0.7490234375,
+    "key_nonzero_fraction": 0.6826171875,
+    "query_bucket_fractions": [
+      0.2509765625,
+      0.333984375,
+      0.201171875,
+      0.2138671875
+    ],
+    "key_bucket_fractions": [
+      0.3173828125,
+      0.197265625,
+      0.2265625,
+      0.2587890625
+    ],
+    "nonfinite_values": 0,
+    "tested_addresses": 8192
+  },
+  "activation": {
+    "selected_one_fraction": 0.6897544860839844,
+    "nonzero_gate_channel_fraction": 0.25,
+    "mid_q3_state_change_fraction": 0.6897544860839844,
+    "main_control_final_q3_difference_fraction": 0.8522167205810547,
+    "main_anchor_final_q3_difference_fraction": 0.8576641082763672,
+    "main_control_argmax_difference_fraction": 0.30889892578125,
+    "main_anchor_argmax_difference_fraction": 0.40411376953125
+  },
+  "direct_gate_pass": true,
+  "direct_gate_failures": [],
+  "quality": {
+    "arms": {
+      "main": {
+        "bpc": 6.691450050100684,
+        "accuracy": 0.25836181640625
+      },
+      "control": {
+        "bpc": 6.6649959068745375,
+        "accuracy": 0.26104736328125
+      },
+      "anchor": {
+        "bpc": 6.66339224204421,
+        "accuracy": 0.25335693359375
+      }
+    },
+    "comparisons": {
+      "anchor": {
+        "mean_bpc_difference": 0.028057808056473732,
+        "bpc_improvement": -0.028057808056473732,
+        "window_net_win_percentage_points": -21.875,
+        "bootstrap_95_interval": [
+          0.014526295382529497,
+          0.042155080987140534
+        ]
+      },
+      "control": {
+        "mean_bpc_difference": 0.026454143226146698,
+        "bpc_improvement": -0.026454143226146698,
+        "window_net_win_percentage_points": -17.1875,
+        "bootstrap_95_interval": [
+          0.012744824727997183,
+          0.0396491412539035
+        ]
+      }
+    },
+    "quality_gate_pass": false
+  },
+  "elapsed_seconds": 26.016137900063768,
+  "budget_le_600_seconds": true,
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "core": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "code": "5cc518281f5d4b9cbac30169c91af70e30222a5ffce47f3ef2cfdd178c42b223",
+    "card": "9650dbfd4ce69d6a1e98b0664421e7f6098e10775776aed77d62a787f02a5817"
+  },
+  "claim_boundary": "same-origin dim64 binary horizon-address primary screen; no official 58/66/38, packed-address speed, or quality claim before independent validation"
+}

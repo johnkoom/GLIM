@@ -1,0 +1,72 @@
+{
+  "experiment": "GLIM_COPY_FW_AB",
+  "smoke": true,
+  "config": {
+    "seed": 1061,
+    "hidden": 512,
+    "layers": 6,
+    "seq_len": 256,
+    "batch": 24,
+    "steps": 40,
+    "decay_mode": "s",
+    "dim_k": 64,
+    "beta": 0.5,
+    "key_seed": 108101,
+    "ref_61B_bpc": 3.406
+  },
+  "tracks": {
+    "BASE": {
+      "track": "BASE",
+      "channel": null,
+      "params": 19877657,
+      "metrics": {
+        "ce": 3.9246195256710052,
+        "bpc": 5.6620291270615555,
+        "ce_copyable": 3.1516673772144292,
+        "ce_rest": 3.993405040844574,
+        "copyable_frac": 0.08171844482421875
+      },
+      "steps": 40,
+      "seconds": 7.618302345275879
+    },
+    "COPY": {
+      "track": "COPY",
+      "channel": "real",
+      "params": 19907353,
+      "metrics": {
+        "ce": 3.986536756157875,
+        "bpc": 5.7513568084305415,
+        "ce_copyable": 2.9773534497519343,
+        "ce_rest": 4.07634465437569,
+        "copyable_frac": 0.08171844482421875
+      },
+      "steps": 40,
+      "seconds": 12.833589553833008
+    },
+    "COPY_NOISE": {
+      "track": "COPY_NOISE",
+      "channel": "noise",
+      "params": 19907353,
+      "metrics": {
+        "ce": 4.025224827229977,
+        "bpc": 5.807171896707822,
+        "ce_copyable": 3.3028779908195283,
+        "ce_rest": 4.089506978290829,
+        "copyable_frac": 0.08171844482421875
+      },
+      "steps": 40,
+      "seconds": 14.348100185394287
+    }
+  },
+  "judgment": {
+    "copy_gain": -0.08932768136898606,
+    "noise_penalty": 0.055815088277280545,
+    "delta_bpc_copyable": 0.25148183870802,
+    "delta_bpc_rest": -0.11965656913458855,
+    "attribution_ok": true,
+    "copy_pass": false,
+    "content_pass": true,
+    "base_sanity_diff_vs_61B": 2.2560291270615553,
+    "verdict": "COPY_CHANNEL_NO_GAIN"
+  }
+}

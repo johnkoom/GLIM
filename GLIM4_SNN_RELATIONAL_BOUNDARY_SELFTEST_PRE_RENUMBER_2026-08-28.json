@@ -1,0 +1,90 @@
+{
+  "schema": "GLIM_SNN_RELATIONAL_BOUNDARY_CPU_SELFTEST_V1",
+  "mode": "SELF_TEST",
+  "device": "cpu",
+  "optimizer_steps": 0,
+  "configuration": {
+    "small_model": {
+      "d_model": 16,
+      "layers": 2,
+      "heads": 4,
+      "ff_hidden": 31
+    },
+    "full_model": {
+      "d_model": 768,
+      "layers": 12,
+      "heads": 8,
+      "ff_hidden": 3993
+    },
+    "spike": "ternary {-alpha,0,+alpha}",
+    "state": "decayed key-value relation matrix with query read",
+    "program_input": "GLIM (choice_state, observed_bit) events; no character embedding",
+    "long_clock": "one boundary macro-event per character"
+  },
+  "grammar": {
+    "legal_words": 11185,
+    "minimal_states": 240,
+    "choice_states": 59,
+    "prefix_free": true,
+    "uniform_probability": {
+      "normalization_error": 2.220446049250313e-16,
+      "uniform_leaf_max_abs_error": 6.952446431063297e-18,
+      "minimum_probability": 8.940545373267074e-05,
+      "maximum_probability": 8.940545373267783e-05
+    }
+  },
+  "metrics": {
+    "compose_decay_max_error": 5.551115123125783e-17,
+    "compose_relation_max_error": 1.1102230246251565e-15,
+    "compose_normalizer_max_error": 4.440892098500626e-16,
+    "compose_max_error": 1.1102230246251565e-15,
+    "address_remove_read_delta": 1.25,
+    "content_remove_read_delta": 1.25,
+    "query_remove_read_delta": 1.25,
+    "query_before_observe_error": 0.0,
+    "observed_value_changes_next_state": 2.0,
+    "legal_mass_max_error": 1.1102230246251565e-16,
+    "single_batch_max_error": 0.0,
+    "finite": true,
+    "small_actual_parameters": 7322,
+    "small_analytic_parameters": 7322,
+    "full_analytic_parameters": 102179064,
+    "target_parameters": 102174855,
+    "full_parameter_gap": 4209,
+    "full_parameter_gap_ratio": 4.1194088310670956e-05,
+    "character_lookup_parameters": 0,
+    "external_pretrained_weights": 0,
+    "external_embeddings": 0,
+    "external_teachers": 0
+  },
+  "exact_gates": {
+    "cpu_only": true,
+    "optimizer_steps_zero": true,
+    "legal_words_11185": true,
+    "minimal_states_240": true,
+    "choice_states_59": true,
+    "prefix_free": true,
+    "uniform_leaf_error_le_1e_12": true,
+    "uniform_mass_error_le_1e_10": true,
+    "compose_error_le_1e_6": true,
+    "address_ablation_changes_read": true,
+    "content_ablation_changes_read": true,
+    "query_ablation_changes_read": true,
+    "query_before_observe_exact": true,
+    "observed_value_changes_next_state": true,
+    "legal_mass_error_le_1e_10": true,
+    "single_batch_error_le_1e_6": true,
+    "all_values_finite": true,
+    "small_parameter_formula_exact": true,
+    "full_parameter_gap_within_0_5pct": true,
+    "no_character_lookup": true,
+    "no_external_pretrained_weight_embedding_teacher": true
+  },
+  "verdict": "CPU_SELFTEST_PASS__READY_TO_PREREGISTER_SEPARATE_GPU_SMOKE",
+  "provenance": {
+    "code_sha256": "df31ff334c9da5ab42de56841589caf3171f97920f4fa5cf2131772a6b03a426",
+    "contract_sha256": "b640dc95cead489394a041585b003ba37ea0092f6cc6b970d6869866f8caf3a5",
+    "program_code_sha256": "0df54c8a5183b1a090eacbe563f4685596f374e68701bb3a641f1a5825326b6c"
+  },
+  "elapsed_seconds": 0.8188206999911927
+}

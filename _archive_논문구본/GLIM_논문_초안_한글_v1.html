@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Hangul is Binary</title>
+<style>
+  @page { size: A4; margin: 25mm 22mm 25mm 22mm; }
+  body {
+    font-family: "Batang", "바탕", serif;
+    font-size: 10.5pt; line-height: 1.75; color: #000; margin: 0;
+    text-align: justify; word-break: keep-all;
+  }
+  .titleblock { text-align: center; margin-bottom: 26pt; }
+  .maintitle {
+    font-family: "Times New Roman", serif;
+    font-size: 25pt; font-weight: bold; letter-spacing: .3pt; margin: 0 0 8pt 0;
+  }
+  .subtitle { font-size: 13pt; font-weight: normal; margin: 0 0 18pt 0; color: #1a1a1a; }
+  .authors { font-size: 10.5pt; margin: 0 0 3pt 0; }
+  .affil { font-size: 9.5pt; color: #333; margin: 0 0 3pt 0; }
+  .meta { font-size: 9pt; color: #555; margin-top: 8pt; font-family: "Times New Roman", serif; }
+  .rule { border: 0; border-top: .7pt solid #000; margin: 16pt 0 18pt 0; }
+
+  .abstract { margin: 0 14pt 22pt 14pt; font-size: 9.8pt; line-height: 1.68; }
+  .abstract .lbl {
+    text-align: center; font-weight: bold; font-size: 10.5pt;
+    margin-bottom: 8pt; letter-spacing: 2pt;
+  }
+  .keywords { margin-top: 10pt; font-size: 9.3pt; }
+
+  h2 { font-size: 12.5pt; font-weight: bold; margin: 20pt 0 7pt 0; page-break-after: avoid; }
+  h3 { font-size: 11pt; font-weight: bold; margin: 14pt 0 5pt 0; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; font-weight: bold; margin: 11pt 0 4pt 0; page-break-after: avoid; }
+  p { margin: 0 0 7pt 0; }
+  ul, ol { margin: 4pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3.5pt; }
+
+  code, .mono {
+    font-family: "Consolas", "D2Coding", monospace; font-size: 9.3pt;
+    background: #f4f4f4; padding: 0 2pt; border-radius: 2px;
+  }
+  .note {
+    border-left: 2.2pt solid #666; background: #f7f7f7; padding: 8pt 11pt;
+    margin: 10pt 0 12pt 0; font-size: 9.6pt; line-height: 1.65; page-break-inside: avoid;
+  }
+  .note .nt { font-weight: bold; }
+  .schema {
+    font-family: "Consolas", monospace; font-size: 9.3pt; background: #f6f6f6;
+    border: .5pt solid #ddd; padding: 9pt 12pt; margin: 9pt 0 11pt 0;
+    line-height: 1.6; white-space: pre; page-break-inside: avoid;
+  }
+  table { border-collapse: collapse; margin: 10pt auto 6pt auto; font-size: 9.8pt; width: 88%; }
+  caption { caption-side: top; font-size: 9.3pt; text-align: left; margin-bottom: 5pt; font-weight: bold; }
+  thead th {
+    border-top: 1.1pt solid #000; border-bottom: .6pt solid #000;
+    padding: 5pt 8pt; font-weight: bold; text-align: right;
+  }
+  thead th:first-child { text-align: left; }
+  tbody td { padding: 4pt 8pt; text-align: right; }
+  tbody td:first-child { text-align: left; }
+  tbody tr:last-child td { border-bottom: 1.1pt solid #000; }
+  .win { font-weight: bold; }
+
+  .refs { font-size: 9.5pt; line-height: 1.6; }
+  .refs .r { padding-left: 22pt; text-indent: -22pt; margin-bottom: 6pt; }
+  .refs .anno { color: #444; font-size: 9.2pt; }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="maintitle">Hangul is Binary</div>
+  <div class="subtitle">한글의 숨은 이진 질서와 그 위에 세운 언어모델</div>
+  <div class="authors">[저자명]</div>
+  <div class="affil">[소속]&nbsp;·&nbsp;[이메일]</div>
+  <div class="meta">arXiv: cs.CL (Computation and Language); 부: cs.LG &nbsp;|&nbsp; v2 &mdash; 2026년 7월 24일 (초안)</div>
+</div>
+
+<hr class="rule">
+
+<div class="abstract">
+  <div class="lbl">초 록</div>
+  <p>한글은 발명된 문자가 아니라, 이미 이진 질서를 품고 있던 문자다. 그 질서는 580년 동안 문자를 코드포인트 번호로만 다루어 온 계산 관행에 가려 보이지 않았다. 본 논문은 GLIM(Geometric Linguistic Information Mapping)을 소개한다. GLIM은 새로운 부호화 규칙을 발명한 것이 아니라, 한글 자형에 이미 새겨져 있던 이진 구조를 비트로 드러낸다(reveal).</p>
+  <p>우리는 세 가지를 보인다. 첫째, 한글의 제자 원리가 자음의 가획(加劃)과 모음의 방향이라는 두 개의 독립적인 이진 채널로 기술된다는 것. 둘째, 이 표현 위에서 언어모델을 세우는 두 가지 방식 &mdash; 신경망 트랙과 백본 없는 순수 이진 트랙 &mdash; 의 동작 원리. 셋째, 파라미터를 맞춘 동일 조건에서 표준 스택과 비교한 데이터 스케일링 곡선이다.</p>
+  <p>본 논문은 성능 경쟁을 주장하지 않는다. 우리의 우위는 저데이터 구간에 국한되며 데이터가 증가하면 마진이 좁아진다. 우리가 주장하는 것은 <strong>표현 자체의 성질</strong>이다. 한글 비트는 임의의 식별 번호가 아니라 음운 자질을 담은 비트이며, 따라서 비트 거리가 곧 음운 거리가 된다. 임베딩은 학습되어야만 하는가 &mdash; 문자의 구조가 이미 표현이라면 그렇지 않다.</p>
+  <div class="keywords"><strong>키워드:</strong> 한글, 자질 문자(featural writing system), 이진 표현, 언어모델, 학습 없는 임베딩, XNOR/popcount 연산</div>
+</div>
+
+<hr class="rule">
+
+<h2>1. 서론</h2>
+
+<h3>1.1 문제 제기</h3>
+<p>현대 자연어 처리는 문자를 식별자로 다룬다. 유니코드 코드포인트든 BPE 서브워드 토큰이든, 기호에 배정되는 정수는 그 기호의 내부 구조와 무관하다. <code>U+AC00</code>(가)과 <code>U+AC01</code>(각)이 인접한 정수를 갖는 것은 배열 순서의 결과일 뿐, 두 음절이 종성 유무만 다르다는 사실을 표현하지 않는다.</p>
+<p>이 관행은 대부분의 문자에 대해 합리적이다. 라틴 알파벳의 <code>A</code>와 <code>B</code> 사이에는 분해 가능한 구조 관계가 없기 때문이다. 그러나 한글은 다르다. <code>ㄱ</code>에 획을 하나 더하면 <code>ㅋ</code>이 되고, <code>ㅏ</code>의 점을 반대쪽에 찍으면 <code>ㅓ</code>가 된다. 이는 은유가 아니라 창제 문헌에 명시된 설계 규칙이다. 그럼에도 계산 파이프라인은 이 관계를 무관한 두 정수로 뭉갠다.</p>
+<p>본 논문의 출발점은 단순하다. <strong>질서를 볼 수 없는 도구로는 질서를 발견할 수 없다.</strong> 그리고 그 질서가 이미 문자 안에 있다면, 임베딩을 학습으로 획득할 이유도 그만큼 줄어든다.</p>
+
+<h3>1.2 기여</h3>
+<ol>
+  <li>한글 제자 원리를 두 개의 독립적 이진 채널(자음 가획 / 모음 방향)로 정식화한다(§2).</li>
+  <li>이 구조를 고정 길이 비트 프레임으로 표현하는 GLIM을 제시하고, 그 성질 &mdash; 완성형 음절 전역에 대한 무충돌 가역성, 구조 관계의 거리 보존, 학습 파라미터 0 &mdash; 을 서술한다(§2).</li>
+  <li>GLIM 표현 위에 언어모델을 세우는 두 경로의 동작 원리를 제시한다(§3).</li>
+  <li>파라미터를 맞춘 동일 조건에서 표준 스택과의 데이터 스케일링 곡선을 보고한다(§4).</li>
+</ol>
+
+<h3>1.3 본 논문이 주장하지 않는 것</h3>
+<p>학술적 정직성을 위해 범위를 먼저 좁힌다.</p>
+<ul>
+  <li>대규모 스케일에서의 성능 우위를 주장하지 <strong>않는다</strong>. §4에서 보이듯 마진은 데이터가 늘어남에 따라 축소된다.</li>
+  <li>한글의 이진 구조가 특정 고대 문자로부터 전승되었다고 주장하지 <strong>않는다</strong>(§2.2).</li>
+  <li>음양(陰陽) 개념이 어휘 <em>의미</em>를 결정한다고 주장하지 <strong>않는다</strong>. 주장은 전적으로 음운층에 국한된다(§2.5).</li>
+</ul>
+
+<h2>2. GLIM 원리</h2>
+
+<h3>2.1 한글은 어떤 종류의 문자인가</h3>
+<p>Sampson[1]은 한글을 세계 문자 체계 가운데 유일한 <strong>자질 문자(featural writing system)</strong>로 분류했다. 자모의 형태가 음운 자질과 체계적으로 대응한다는 뜻이다. 본 논문은 이 분류를 계산적으로 밀어붙인다. 자질이 형태에 대응한다면, 형태를 비트로 옮길 때 <strong>자질이 비트에 보존되어야 한다.</strong></p>
+<p>두 번째 특성은 결합 방식이다. 초성·중성·종성은 시간축을 따라 일렬로 나열되지 않고, 하나의 사각 블록 안에서 <strong>결합</strong>하여 단일한 음절 단위를 이룬다. 이는 대부분의 문자 체계가 취하는 선형 나열과 범주적으로 다르다. 나열식 문자에서 기호는 통짜 단위이며 내부로 분해되지 않지만, 조합식 문자에서 기호는 부품으로 분해되고 규칙에 따라 재조립된다. <strong>분해 가능성이 곧 비트 표현 가능성이다.</strong></p>
+
+<h3>2.2 기원에 관한 유보</h3>
+<p>훈민정음 창제 기록에는 글자가 &ldquo;옛 전서를 본떴다(字倣古篆)&rdquo;는 구절이 있다[2]. 그러나 한글 자형은 전서체와 형태적으로 닮지 않았다. 파스파 문자 영향설[3]을 비롯한 여러 계통 가설이 제기되어 왔으나, 후보로 거론되는 문자들은 모두 선형 나열식이며 한글의 조합 구조를 설명하지 못한다.</p>
+<p><strong>본 논문은 기원 문제에 입장을 취하지 않는다.</strong> 우리의 주장은 계통이 아니라 구조에 관한 것이다. 출처가 무엇이었든, 결과물인 한글 자형에 이진 질서가 새겨져 있다는 사실과 그것이 계산 가능하다는 사실은 독립적으로 검증된다. 유사역사학적 문헌에 근거한 계통 주장은 본 논문의 범위 밖이며 인용하지 않는다.</p>
+
+<h3>2.3 채널 1 &mdash; 자음의 가획</h3>
+<p>한글 자음은 기본자에 획을 더해 파생된다. <code>ㄱ → ㅋ</code>, <code>ㄴ → ㄷ → ㅌ</code>. 획의 추가는 조음 방식의 강화(평음 → 격음)에 대응한다. 즉 형태적 연산이 음운 자질 변화와 일대일로 맞물린다. GLIM은 이 관계를 비트 패턴의 체계적 변화로 표현한다.</p>
+
+<h3>2.4 채널 2 &mdash; 모음의 방향</h3>
+<p>모음은 점(<code>•</code>)을 기본 축(<code>ㅡ</code>, <code>ㅣ</code>)의 어느 쪽에 배치하느냐로 파생된다. 훈민정음 제자해는 이를 명시한다. 점이 <strong>위 또는 밖</strong>에 놓이면(<code>ㅗ</code>, <code>ㅏ</code>) 양(陽), <strong>아래 또는 안</strong>에 놓이면(<code>ㅜ</code>, <code>ㅓ</code>) 음(陰)이다[2].</p>
+<p>이 구조의 대수적 성질을 짚어 둘 가치가 있다. <code>ㅏ ↔ ㅓ</code>는 수평 반전이고 <code>ㅗ ↔ ㅜ</code>는 수직 반전이며, 두 반전은 서로 독립이고 각각 자기 자신이 역원이다. 따라서 네 방향은 연속 벡터 공간의 점이 아니라 <strong>클라인 4군 Z₂ × Z₂</strong>를 이룬다. 이 군의 연산은 비트별 XOR과 동일하다. 방향 구조가 비트 표현과 맞물리는 것은 우연이 아니라 대수적 필연이다.</p>
+
+<h3>2.5 왜 이것이 &ldquo;의미 있는 비트&rdquo;인가</h3>
+<p>ASCII에서 <code>A = 01000001</code>이라는 사실은 <code>A</code>에 대해 아무것도 말해 주지 않는다. 비트는 식별 번호를 이진으로 적은 것일 뿐이며, 두 문자의 해밍 거리는 언어적으로 무의미하다.</p>
+<p>GLIM 비트는 다르다. 비트가 음운 자질에 대응하므로 <strong>비트 거리가 음운 거리의 대리값이 된다.</strong> 이 성질이 §3의 동작 원리 전체를 떠받친다.</p>
+
+<div class="note">
+  <span class="nt">범위 제한 &mdash; 음운층과 의미층의 구분.</span> 음양 대립이 어휘 <em>의미</em>를 가르는 사례는 존재한다(어머니/아버지, 나/너, 엄마/아빠). Jakobson[4]이 지적한 mama/papa의 범언어적 대립과 같은 층위의 현상이다. 그러나 이는 소수의 기초 어휘에 남은 흔적이며, 현대 어휘 대부분에서 소리와 의미의 대응은 임의적이다. <strong>GLIM은 의미층이 아니라 음운층에 기반한다.</strong> 의미 대응이 소실된 어휘에서도 <code>ㅏ</code>와 <code>ㅓ</code>의 음운적 구별은 예외 없이 유지되며, 우리가 사용하는 것은 후자뿐이다.
+</div>
+
+<h3>2.6 프레임 설계</h3>
+<p>GLIM은 완성형 한글 음절을 고정 길이 비트 프레임으로 사상한다. 설계 원칙은 세 가지다.</p>
+<ul>
+  <li><strong>(P1) 가역성.</strong> 사상은 전단사(全單射)여야 한다. 표현에서 원 음절이 손실 없이 복원된다.</li>
+  <li><strong>(P2) 구조 보존.</strong> 구조적으로 가까운 음절은 비트 거리에서도 가까워야 한다.</li>
+  <li><strong>(P3) 고정 폭.</strong> 프레임 길이가 고정되어야 비트 병렬 연산(XNOR, popcount)이 성립한다.</li>
+</ul>
+<p>현재 구현은 58비트 프레임을 사용하며, 완성형 한글 음절 11,172자 전체에 대해 충돌 없는 1:1 가역 사상을 달성한다. 사상은 결정론적이며 <strong>학습 파라미터를 갖지 않는다.</strong> 이 점이 학습형 임베딩과의 본질적 차이다.</p>
+
+<div class="note">
+  <span class="nt">공개 범위에 관한 고지.</span> 본 논문은 GLIM 프레임의 <strong>구조와 성질</strong>을 서술하되, 비트 할당 테이블 자체는 공개하지 않는다. 해당 사상은 산업 재산권 절차가 진행 중이다. 재현성 제약을 인정하며 §5.3에서 다룬다.
+</div>
+
+<h2>3. GLIM이 언어모델이 되는 과정</h2>
+<p>우리는 두 개의 병행 트랙을 운영한다. 세대 교체 관계가 아니라, 서로 다른 질문에 답하는 두 실험 계열이다.</p>
+
+<h3>3.1 트랙 A &mdash; 구조가 주소를 결정하는 임베딩</h3>
+<p>표준 임베딩은 조회 테이블이다. 음절 ID가 행 번호로 쓰이고, 해당 행의 벡터는 문맥으로부터 학습된다. 식별자가 주소를 결정하며, 주소들 사이의 관계는 전적으로 학습에 맡겨진다.</p>
+<p>GLIM 임베딩은 조회를 함수로 대체한다.</p>
+
+<div class="schema">표준 :  음절 ID    →  nn.Embedding 조회  →  벡터
+GLIM :  구조 피처  →  MLP                →  벡터</div>
+
+<p><strong>구조가 주소를 결정한다.</strong> <code>ㄱ</code>과 <code>ㅋ</code>은 입력 피처가 유사하므로 네트워크는 자동으로 유사한 벡터를 생성한다. 유사성이 학습의 결과물이 아니라 입력의 성질로부터 나온다. 임베딩 조회 테이블이 존재하지 않으므로 <strong>해당 파라미터는 0이다.</strong></p>
+<p>이 설계는 부수적으로 어휘 외(OOV) 문제를 해소한다. 조회 테이블은 학습 시 보지 못한 음절에 대해 행을 갖지 못하지만, 함수형 임베딩은 구조 피처만 계산되면 임의의 음절에 대해 벡터를 생성한다. 완성형 11,172자 전체가 원리적으로 표현 가능하다.</p>
+
+<h4>소거 실험이 알려준 것</h4>
+<p>초기 구현은 58비트에 더해 가획·방향·복합도를 별도 채널로 명시 공급했다(총 71차원). 이 부가 채널을 제거하고 58비트만 사용한 대조 실험 결과, 부가 채널은 유의한 신호를 추가하지 못했다. 해석은 명확하다. <strong>해당 자질들은 이미 58비트 안에 인코딩되어 있었고, 별도 공급은 중복이었다.</strong> 표현의 자족성을 보여주는 증거다.</p>
+
+<h3>3.2 트랙 B &mdash; 백본 없는 순수 이진 모델</h3>
+<p>두 번째 트랙은 반대 방향의 질문을 던진다. <strong>신경망 백본 없이도 언어모델이 성립하는가?</strong></p>
+<p>우리는 MLP와 순환 백본을 모두 제거하고, XNOR·popcount·dyadic 연산만으로 구성된 모델을 구축했다. 이 구성에서도 언어모델이 학습되고 수렴하며 BPC 3.58에 도달한다.</p>
+<p>이 트랙은 성능 경쟁이 아니다. 절대 BPC는 트랙 A(§4)에 미치지 못하며, 학습 조건도 동일하지 않으므로 두 수치는 직접 비교 대상이 아니다. 이 실험이 답하는 질문은 &ldquo;얼마나 잘하는가&rdquo;가 아니라 <strong>&ldquo;없이도 되는가&rdquo;</strong>이며, 답은 &ldquo;된다&rdquo;이다. 우리는 이를 표현 substrate의 <strong>존재 증명</strong>으로 제시한다. 언어 능력의 일부가 학습된 밀집 파라미터가 아니라 표현 자체의 구조에 담길 수 있음을 시사한다.</p>
+
+<h2>4. 표준 스택과의 비교</h2>
+
+<h3>4.1 실험 설정</h3>
+<p>GLIM 스택(58비트 표현 + MLP + 순환 백본)과 표준 스택(<code>nn.Embedding</code> 조회 + 문자 단위 Transformer[5])을 네 개의 데이터 규모에서 비교했다. 조건은 다음과 같다.</p>
+<ul>
+  <li>문자 단위 동일 잣대, 동일 코퍼스 prefix, 동일 검증 슬라이스.</li>
+  <li><strong>파라미터 매칭(약 20.3M)</strong> &mdash; 두 스택의 총 파라미터 수를 맞추었다.</li>
+  <li>4점 커브는 측정 전 사전 등록되었다.</li>
+</ul>
+<p>지표는 BPC(bits per character)이며, 한글 음절이 하나의 코드포인트에 대응하므로 <code>BPC = ValCE / ln 2</code>로 계산된다.</p>
+
+<h3>4.2 결과</h3>
+<table>
+  <caption>표 1. 데이터 규모별 BPC 비교 (낮을수록 우수). d = 표준 &minus; GLIM.</caption>
+  <thead>
+    <tr><th>학습 데이터</th><th>표준 스택 BPC</th><th>GLIM 스택 BPC</th><th>차이 d</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>50M</td><td>3.2560</td><td class="win">2.9115</td><td>+0.3445</td></tr>
+    <tr><td>100M</td><td>3.0086</td><td class="win">2.7814</td><td>+0.2272</td></tr>
+    <tr><td>200M</td><td>2.8096</td><td class="win">2.6991</td><td>+0.1105</td></tr>
+    <tr><td>400M</td><td>2.6696</td><td class="win">2.6446</td><td>+0.0250</td></tr>
+  </tbody>
+</table>
+<p>네 지점 모두에서 GLIM 스택이 낮은 BPC를 기록했다.</p>
+
+<h3>4.3 해석 &mdash; 마진은 축소된다</h3>
+<p>정직하게 읽어야 할 부분은 차이의 추이다. d는 0.3445에서 0.0250으로 감소하며, 인접 구간의 변화량은 각각 &minus;0.117, &minus;0.117, &minus;0.086으로 거의 일정하다. 즉 <strong>두 스택의 스케일링 기울기가 다르며, 격차는 데이터가 늘어남에 따라 닫히는 방향이다.</strong></p>
+<ul>
+  <li><strong>주장 가능:</strong> GLIM 표현은 <strong>데이터 효율적</strong>이다. 저데이터 구간에서 동일 성능에 도달하는 데 더 적은 데이터를 요구하며, 이를 임베딩 조회 테이블 없이 달성한다.</li>
+  <li><strong>주장 불가:</strong> 대규모 스케일에서의 우위. 400M 지점의 마진은 1% 미만이며, 현재 추세를 외삽하면 그 너머에서 역전될 가능성을 배제할 수 없다.</li>
+</ul>
+<p>이 한계를 은폐하지 않는 것이 본 논문의 입장이다. 우리는 이 결과를 표현 효율의 근거로 제시할 뿐, 아키텍처 패러다임의 우월성 주장으로 확대하지 않는다.</p>
+
+<div class="note">
+  <span class="nt">미실행 실험에 관한 고지.</span> 위 비교는 표현과 백본이 함께 교체되는 패키지 비교이므로, 관측된 우위가 표현에 귀속되는지 백본 궁합에 귀속되는지 분리하지 못한다. 이를 분리하는 실험 &mdash; 백본을 Transformer로 고정하고 입력 표현만 교체 &mdash; 은 설계를 마쳤으나 아직 수행하지 않았다. 향후 과제로 명시한다(§5.2).
+</div>
+
+<h2>5. 미래 방향</h2>
+
+<h3>5.1 왜 작동하는가</h3>
+<p>세 가지가 맞물린다. 첫째, 비트가 식별 번호가 아니라 자질이므로 비트 거리가 음운 거리를 근사한다. 둘째, 표현 공간이 학습 이전에 이미 구조적으로 정렬되어 있어 학습이 관계를 처음부터 발견할 필요가 없다 &mdash; 저데이터 효율의 직접적 설명이다. 셋째, 고정 폭 프레임이므로 연산이 비트 병렬 원시연산으로 내려간다.</p>
+
+<h3>5.2 향후 과제</h3>
+<ul>
+  <li><strong>귀속 분리 실험.</strong> 백본 고정 후 입력 표현만 교체하여 우위의 귀속을 분리한다.</li>
+  <li><strong>스케일 확장.</strong> 400M 이상 구간에서 마진 축소 추세의 종착점을 확인한다.</li>
+  <li><strong>국소 학습.</strong> 순전파는 비트 연산으로 환원되었으나 학습은 아직 부동소수점 역전파에 의존한다. 이진 순전파와 정합적인 학습 규칙이 남은 과제다.</li>
+  <li><strong>출력층.</strong> 입력 표현과 달리 출력층을 저차원 코드 기하로 축약하는 시도는 아직 성공적이지 않다. 표현의 선형 접근성이 입력과 출력에서 비대칭임을 시사하며, 이 비대칭의 규명이 다음 과제다.</li>
+  <li><strong>다국어 확장.</strong> 음성 사상을 통해 한글 프레임을 언어 간 중간 표현으로 사용하는 방향.</li>
+  <li><strong>하드웨어.</strong> 비트 병렬 연산으로 환원되는 표현은 범용 가속기 의존도를 낮출 여지를 갖는다.</li>
+</ul>
+
+<h3>5.3 한계</h3>
+<ul>
+  <li>비트 할당 테이블 비공개로 인해 완전한 재현이 제약된다. 우리는 구조·성질·측정 결과를 공개하되 사상 자체는 공개하지 않으며, 이는 산업 연구에서 드물지 않은 형태이지만 학술적 재현성 기준에는 미달한다. 이 제약을 명시적으로 인정한다.</li>
+  <li>결과는 한국어 단일 언어에 대한 것이며, 문자 단위 모델링에 한정된다.</li>
+  <li>트랙 B의 절대 성능은 실용 수준에 이르지 못했다.</li>
+</ul>
+
+<h3>5.4 결론</h3>
+<p>한글은 이진이다. 이 문장은 새로운 주장이 아니라, 문헌에 기록되어 있었으나 계산적으로는 사용된 적 없던 사실의 진술이다. 자음의 가획과 모음의 방향은 두 개의 독립적인 이진 채널을 이루며, 이를 고정 폭 비트 프레임으로 옮기면 구조 관계가 비트 거리로 보존된다.</p>
+<p>이 표현 위에서 언어모델은 두 가지 방식으로 선다. 구조가 주소를 결정하는 함수형 임베딩은 저데이터 구간에서 조회 기반 표준 스택보다 효율적이며, 신경망 백본을 완전히 제거한 순수 이진 구성에서도 언어모델이 성립한다.</p>
+<p>GLIM은 한글에 질서를 부여하지 않았다. 이미 있던 질서를 비트로 옮겼을 뿐이다.</p>
+
+<h2>참고문헌</h2>
+<div class="refs">
+  <div class="r">[1] Sampson, G. (1985). <em>Writing Systems: A Linguistic Introduction.</em> Stanford University Press. <span class="anno">&mdash; 한글을 자질 문자(featural writing system)로 분류.</span></div>
+  <div class="r">[2] 『훈민정음』 해례본 (1446). 제자해(制字解) 및 정인지 서문.</div>
+  <div class="r">[3] Ledyard, G. K. (1998). <em>The Korean Language Reform of 1446.</em> 국립국어연구원. <span class="anno">(원저: Ph.D. dissertation, University of California, Berkeley, 1966.)</span></div>
+  <div class="r">[4] Jakobson, R. (1960). Why &ldquo;Mama&rdquo; and &ldquo;Papa&rdquo;? In <em>Perspectives in Psychological Theory.</em></div>
+  <div class="r">[5] Vaswani, A. et al. (2017). Attention Is All You Need. <em>NeurIPS.</em></div>
+  <div class="r">[6] Peng, B. et al. (2023). RWKV: Reinventing RNNs for the Transformer Era. <em>EMNLP Findings.</em></div>
+  <div class="r">[7] Sennrich, R., Haddow, B., &amp; Birch, A. (2016). Neural Machine Translation of Rare Words with Subword Units. <em>ACL.</em> <span class="anno">&mdash; BPE.</span></div>
+</div>
+
+</body>
+</html>

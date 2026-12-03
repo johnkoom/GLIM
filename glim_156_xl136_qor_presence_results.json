@@ -1,0 +1,224 @@
+{
+  "experiment_name": "GLIM156_XL136_QOR_PRESENCE_FROM_SCRATCH",
+  "code_version": "156_XL136_MUON_QOR_PRESENCE_FROM_SCRATCH_V1",
+  "smoke": false,
+  "config": {
+    "cache": "D:\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "qor_lanes": 4,
+    "qor_dimension": 4,
+    "qor_params": 24577,
+    "batch": 24,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061
+  },
+  "optimizer": {
+    "body": "sealed 136 hybrid Muon",
+    "qor_group": "adamw",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw",
+      "qor_params": 24577,
+      "qor_group": "adamw",
+      "qor_names": [
+        "scale",
+        "query.weight",
+        "value.weight"
+      ]
+    }
+  },
+  "self_tests": {
+    "step0_max": 0.0,
+    "true_shuffle_active_diff": 0.21391478180885315,
+    "multiset_equal": true,
+    "qor_params": 24577
+  },
+  "step0_identity_max_abs": 0.0,
+  "early": {
+    "candidate": {
+      "ce": 2.4531431198120117,
+      "bpc": 3.5391374135436697,
+      "ppl": 11.624827583214746,
+      "ce_front": 2.4879988277659697,
+      "ce_mid": 2.4513741661520565,
+      "ce_back": 2.420441039772921
+    },
+    "sealed_136_bpc": 3.540730015886322,
+    "delta_vs_136": 0.0015926023426522384,
+    "hurt_cut": 0.05,
+    "hurt": false
+  },
+  "seconds": 7199.588195323944,
+  "track": {
+    "track": "QOR_PRESENCE_50M",
+    "metrics": {
+      "ce": 2.0131246484816074,
+      "bpc": 2.904324947055753,
+      "ppl": 7.486674062294777,
+      "ce_front": 2.0925288088181437,
+      "ce_mid": 1.990724339204676,
+      "ce_back": 1.9567835719086404
+    },
+    "tail": {
+      "rare_ce": 14.534161658514114,
+      "rare_bpc": 20.968362948216825,
+      "rare_entropy": 4.309734299069359,
+      "rare_tokens": 42,
+      "head_ce": 2.0091111611784993,
+      "head_tokens": 131030
+    },
+    "steps": 8138,
+    "body_params": 102174855,
+    "qor_params": 24577
+  },
+  "ownership": {
+    "shuffle_audit": {
+      "bins": [
+        {
+          "kind": "hangul",
+          "size": 280
+        },
+        {
+          "kind": "hangul",
+          "size": 280
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "other",
+          "size": 6
+        },
+        {
+          "kind": "other",
+          "size": 6
+        }
+      ],
+      "movable_rows": 2246,
+      "moved_rows": 2246,
+      "moved_rate_excluding_unk": 1.0,
+      "column_sums_equal": true,
+      "true_row_multiset_sha256": "32364a209081eb93b2fecab126cba9ae134d6de6cc54f589e9e8999de1b72463",
+      "row_multiset_equal": true
+    },
+    "multiset_equal": true,
+    "step0": {
+      "D": 0.0,
+      "E": 0.0
+    },
+    "curve": [
+      {
+        "epoch": 1,
+        "train_bpc": {
+          "D": 2.6721209049114014,
+          "E": 2.6728494234204563
+        }
+      },
+      {
+        "epoch": 2,
+        "train_bpc": {
+          "D": 2.6695802589547837,
+          "E": 2.6711376908453346
+        }
+      },
+      {
+        "epoch": 3,
+        "train_bpc": {
+          "D": 2.6669591842365983,
+          "E": 2.668394465449374
+        }
+      },
+      {
+        "epoch": 4,
+        "train_bpc": {
+          "D": 2.6641705876675568,
+          "E": 2.6649351311675096
+        }
+      },
+      {
+        "epoch": 5,
+        "train_bpc": {
+          "D": 2.661095425006515,
+          "E": 2.6608771628991965
+        }
+      },
+      {
+        "epoch": 6,
+        "train_bpc": {
+          "D": 2.657988811018197,
+          "E": 2.6566339746903624
+        }
+      }
+    ],
+    "cal": {
+      "tokens": 16384,
+      "windows": 64,
+      "bpc": {
+        "A": 2.7755661641423135,
+        "D": 2.773501988096247,
+        "E": 2.77607195408291
+      }
+    },
+    "test": {
+      "tokens": 65536,
+      "windows": 256,
+      "bpc": {
+        "A": 2.9344549491403225,
+        "D": 2.931268622102212,
+        "E": 2.9354653037671707
+      }
+    },
+    "gain_from_frozen_body": 0.0031863270381102815,
+    "ownership_e_minus_d": 0.004196681664958568,
+    "owned": true,
+    "scales": {
+      "D": -0.5545958280563354,
+      "E": -0.6321230530738831
+    }
+  },
+  "verdict": {
+    "bpc": 2.904324947055753,
+    "gain_vs_sealed_136": -0.0032196603345133745,
+    "gain_vs_sealed_xl": 0.06147509643621207,
+    "ownership_e_minus_d": 0.004196681664958568,
+    "owned": true,
+    "status": "JOINT_WORSE",
+    "excellent": true
+  },
+  "claim_boundary": "From-scratch 50M sealed XL+Muon plus coda-presence QOR-O; ownership is frozen-body true vs frequency-matched shuffle. Not slope, not 2G, not 1.5."
+}

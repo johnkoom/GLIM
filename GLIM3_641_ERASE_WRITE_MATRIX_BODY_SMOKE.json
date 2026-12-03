@@ -1,0 +1,102 @@
+{
+  "experiment": "GLIM3_641_ERASE_WRITE_MATRIX_BODY_V1",
+  "smoke": true,
+  "verdict": "KILL_NO_BODY_GAIN",
+  "question": "Can an erase/write matrix-state body beat a matched GLIM-input Transformer before GLIM routing is introduced?",
+  "configuration": {
+    "seq": 256,
+    "hidden": 256,
+    "layers": 4,
+    "heads": 4,
+    "train_chars": 131072,
+    "steps": 2,
+    "effective_batch": 8,
+    "micro_batch": 2,
+    "lr": 0.0008,
+    "seed": 641256004,
+    "external_pretrained_weights_embeddings_teachers": false,
+    "external_code_copied": false
+  },
+  "hashes": {
+    "code": "d96d1db1bae7f08e591760077d4efb8126628a4dab4150e94c4af25925ff16f4",
+    "cache": "cf25de178962fb649f8301c8d785ac8c58bfa9a31cac28bfc0e8697c7389efed"
+  },
+  "self_test": {
+    "shape": [
+      2,
+      12,
+      32
+    ],
+    "finite": true,
+    "gradient_l1": 0.21403091272804886,
+    "erase_write_distinct": true
+  },
+  "parameter_matching": {
+    "EW": 4538055,
+    "TF": 4536391,
+    "relative_difference": 0.000366676913347238,
+    "tf_ff_hidden": 1376,
+    "table_shape": [
+      2247,
+      58
+    ]
+  },
+  "initial": {
+    "EW": {
+      "bpc": 11.347865898473374,
+      "tokens": 1024
+    },
+    "TF": {
+      "bpc": 11.618703489121522,
+      "tokens": 1024
+    }
+  },
+  "results": {
+    "EW": {
+      "params": 4538055,
+      "body": {
+        "kind": "erase_write_matrix_state",
+        "hidden": 256,
+        "layers": 4,
+        "heads": 4,
+        "head_dim": 64,
+        "ff_hidden": 1024,
+        "input": "raw_glim58_projection"
+      },
+      "steps": 2,
+      "seconds": 14.973060369491577,
+      "rate": 0.13357322755975182,
+      "first_loss": 7.8650970458984375,
+      "last_loss": 6.5564515590667725,
+      "metrics": {
+        "bpc": 9.005124419795626,
+        "tokens": 1024
+      },
+      "peak_vram_bytes": 455248384
+    },
+    "TF": {
+      "params": 4536391,
+      "body": {
+        "kind": "matched_glim_transformer",
+        "hidden": 256,
+        "layers": 4,
+        "heads": 4,
+        "ff_hidden": 1376,
+        "input": "raw_glim58_projection"
+      },
+      "steps": 2,
+      "seconds": 0.1488969326019287,
+      "rate": 13.432110151972958,
+      "first_loss": 8.037376165390015,
+      "last_loss": 6.442040324211121,
+      "metrics": {
+        "bpc": 9.014213014963122,
+        "tokens": 1024
+      },
+      "peak_vram_bytes": 181847552
+    }
+  },
+  "gain_TF_minus_EW_bpc": 0.009088595167495939,
+  "gate": 0.03,
+  "claim_boundary": "Small H256x4 body scout. No GLIM ownership or scaling claim before 50M/100M and true/shuffle hard routing."
+}

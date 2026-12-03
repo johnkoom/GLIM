@@ -1,0 +1,107 @@
+{
+  "code_version": "GLIM3_271P_DONOR_RELIABILITY_LOCAL_LEARNING_V1",
+  "verdict": "GLIM3_271P_DONOR_RELIABILITY_DEVELOPMENT_FAIL",
+  "split_audit": {
+    "offset": 2800000,
+    "valid": 400000,
+    "unique": 377668,
+    "duplicates_removed": 16768,
+    "excluded_prior_exact": 5564,
+    "documents_scanned": 42615,
+    "train": 302247,
+    "test": 75421,
+    "exact_train_test_overlap": 0,
+    "exact_prior_overlap": 0
+  },
+  "vocabulary": 29623,
+  "folds": [
+    {
+      "fit_rows": 150920,
+      "calibration_rows_source": 151327,
+      "graph_pairs": 942322,
+      "queries": 2000,
+      "main_mistakes": 1010,
+      "main_coordinate_updates": 118296,
+      "control_mistakes": {
+        "271501": 1862,
+        "271502": 1855,
+        "271503": 1852
+      },
+      "control_coordinate_updates": {
+        "271501": 170449,
+        "271502": 171009,
+        "271503": 171316
+      }
+    },
+    {
+      "fit_rows": 151327,
+      "calibration_rows_source": 150920,
+      "graph_pairs": 941343,
+      "queries": 2000,
+      "main_mistakes": 1016,
+      "main_coordinate_updates": 124096,
+      "control_mistakes": {
+        "271501": 1861,
+        "271502": 1846,
+        "271503": 1851
+      },
+      "control_coordinate_updates": {
+        "271501": 171979,
+        "271502": 167983,
+        "271503": 172526
+      }
+    }
+  ],
+  "test_queries": 1545,
+  "accuracy_percent": {
+    "기준": 49.64401294498382,
+    "대여자신뢰": 49.579288025889966
+  },
+  "control_accuracy_percent": {
+    "271501": 50.74433656957929,
+    "271502": 51.5210355987055,
+    "271503": 50.74433656957929
+  },
+  "strongest_control_seed": "271502",
+  "delta_percent_points": {
+    "main_vs_base": -0.06472491909385525,
+    "main_vs_strongest_control": -1.9417475728155367
+  },
+  "bootstrap_vs_base": {
+    "sentences": 1484,
+    "ci95": [
+      -0.9868421052631579,
+      0.8397932816537468
+    ]
+  },
+  "bootstrap_vs_control": {
+    "sentences": 1484,
+    "ci95": [
+      -3.1027795733678087,
+      -0.7707129094412332
+    ]
+  },
+  "reliability_state": {
+    "dtype": "int8",
+    "bytes": 29623,
+    "nonzero": 19455,
+    "positive": 3454,
+    "negative": 16001,
+    "minimum": -102,
+    "maximum": 34
+  },
+  "gates": {
+    "G1_base_exact_reproduction": true,
+    "G2_calibration_each_fold_ge_2000": true,
+    "G3_gain_over_base_ge_1pp": false,
+    "G4_base_bootstrap_low_gt_zero": false,
+    "G5_gain_over_control_ge_1pp": false,
+    "G6_control_bootstrap_low_gt_zero": false,
+    "G7_q7_local_state": true
+  },
+  "claim_boundary": [
+    "외부8 개발판의 대여자별 정수 국소신뢰 학습",
+    "외부9 독립 재현 전 승격 아님",
+    "자유생성·101·packed-XNOR 주장이 아님"
+  ]
+}

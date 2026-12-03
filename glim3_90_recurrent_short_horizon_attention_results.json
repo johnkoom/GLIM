@@ -1,0 +1,144 @@
+{
+  "code_version": "GLIM3_90_LOCAL_RECURRENT_SHORT_HORIZON_ATTENTION_V1",
+  "status": "screening",
+  "completed": [
+    "direct_xnor",
+    "recurrent_short_horizon_attention"
+  ],
+  "screen_results": {
+    "direct_xnor": {
+      "config": {
+        "name": "direct_xnor",
+        "family": "recurrent_short_attention",
+        "rotation": 3,
+        "second_round": false,
+        "error_read": false
+      },
+      "steps": 180,
+      "validation_bpc": 7.464112859473625,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.48828125,
+        "same_suffix_pair_margin": 0.012886103242635727,
+        "last2_pair_accuracy": 0.498046875,
+        "full_context_pair_gain": -0.009765625,
+        "true_continuation_bpc": 7.699062347412109,
+        "foil_continuation_bpc": 7.6716413497924805,
+        "semantic_margin_bpc": -0.02742188237607479,
+        "semantic_win_rate": 0.5,
+        "state_signature_unique": 0.60546875
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁  아  사  아  사 아  사   사 이 하  하   하  히  사 가 아 아  사  시  이  사하  시  하  사   사   사   사   사   시  시    사  ",
+          "오늘 아침에 일어나니  자애  하  가  사  이  하  이  시  아  하 이  사   사   하  아 사  사   사  시   사   하  하  사   히 아 하  사  사  가   사  ",
+          "한글은 세종대왕이 만든  아시  사  사   사  시   사  시  시  이다  사   사   하  하  하  사   사   사 아 아  시  히   하  시  히  사    사   히  하  ",
+          "인공지능이란 컴퓨터가  시 아 가  사 하 사  사   히  하  기  이  하  히  사  지   아  사   지  가  사   사   사  사  아  사  하  자 사 아  시  이  사 "
+        ],
+        "repeat4": 0.5026881720430108,
+        "unique_char_ratio": 0.09635416666666666
+      },
+      "binary_sign_change": 0.10466666666666667,
+      "parameters": 48001,
+      "xnor_eligible_ops_per_token": 119944,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 1152,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.388156890869141,
+          "gradient": 0.43194320797920227,
+          "ce": 7.238394260406494,
+          "frame": 0.7488133311271667
+        },
+        {
+          "step": 80,
+          "loss": 5.542901039123535,
+          "gradient": 0.13550956547260284,
+          "ce": 5.4313788414001465,
+          "frame": 0.5576109886169434
+        },
+        {
+          "step": 160,
+          "loss": 5.319622039794922,
+          "gradient": 0.17289786040782928,
+          "ce": 5.205803871154785,
+          "frame": 0.5690908432006836
+        },
+        {
+          "step": 180,
+          "loss": 5.275707721710205,
+          "gradient": 0.18602271378040314,
+          "ce": 5.1633219718933105,
+          "frame": 0.5619285702705383
+        }
+      ]
+    },
+    "recurrent_short_horizon_attention": {
+      "config": {
+        "name": "recurrent_short_horizon_attention",
+        "family": "recurrent_short_attention",
+        "rotation": 3,
+        "second_round": true,
+        "error_read": false
+      },
+      "steps": 180,
+      "validation_bpc": 7.458443508715483,
+      "semantic": {
+        "same_suffix_pair_accuracy": 0.482421875,
+        "same_suffix_pair_margin": -0.03840699419379234,
+        "last2_pair_accuracy": 0.498046875,
+        "full_context_pair_gain": -0.015625,
+        "true_continuation_bpc": 7.659351348876953,
+        "foil_continuation_bpc": 7.668617248535156,
+        "semantic_margin_bpc": 0.009266207925975323,
+        "semantic_win_rate": 0.4791666865348816,
+        "state_signature_unique": 0.60546875
+      },
+      "generation": {
+        "texts": [
+          "봄비가 내리는 저녁  아 히 이 사  사희  사  시  사   가 사  사  하   하 아 사  가  하 아 사  가  사  사  아  하  사  사  사  사   시  사  사  아  가 ",
+          "오늘 아침에 일어나니  자  이 아 가 사 사 가   하  사   하  지 사  하  하  사  사  사  시  하  아 사  하  하  가  하  가  사   사  사  사   하  하  사",
+          "한글은 세종대왕이 만든  자히  기 아  자 사  자  아  사   사 사  아 사 사 사  아  아  사  사  가 사  하  가  가  하  아   사  사  사  사   사  사  아  사",
+          "인공지능이란 컴퓨터가  하  이 아 가 아 사  하   사  사  이 하   사 사 사 사  아사  가 사 기 기 기 가  아 사  가  사   사  사   하 사   하  아  자 하  아 "
+        ],
+        "repeat4": 0.5241935483870968,
+        "unique_char_ratio": 0.08854166666666666
+      },
+      "binary_sign_change": 0.10364583333333334,
+      "parameters": 48001,
+      "xnor_eligible_ops_per_token": 119944,
+      "actual_packed_xnor_per_token": 0,
+      "state_bits_per_stream": 1152,
+      "history": [
+        {
+          "step": 1,
+          "loss": 7.38723087310791,
+          "gradient": 0.44297024607658386,
+          "ce": 7.238678455352783,
+          "frame": 0.7427610158920288
+        },
+        {
+          "step": 80,
+          "loss": 5.530969619750977,
+          "gradient": 0.1785356104373932,
+          "ce": 5.419125080108643,
+          "frame": 0.5592218637466431
+        },
+        {
+          "step": 160,
+          "loss": 5.317071437835693,
+          "gradient": 0.18463538587093353,
+          "ce": 5.202404499053955,
+          "frame": 0.5733339786529541
+        },
+        {
+          "step": 180,
+          "loss": 5.268545150756836,
+          "gradient": 0.17606337368488312,
+          "ce": 5.155824661254883,
+          "frame": 0.5636013150215149
+        }
+      ]
+    }
+  }
+}

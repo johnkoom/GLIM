@@ -1,0 +1,118 @@
+{
+  "schema": "GLIM4_01_TO_02_RECURRENT_BIT_LATTICE_V1",
+  "arm": "TRUE",
+  "config": {
+    "arm": "TRUE",
+    "device": "cuda:0",
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "GLIM4_01_TO_02_RECURRENT_BIT_LATTICE_TRUE_100K.json",
+    "checkpoint": "GLIM4_01_TO_02_RECURRENT_BIT_LATTICE_TRUE_100K.pt",
+    "train_chars": 100000,
+    "test_chars": 25000,
+    "sequence_length": 128,
+    "batch_size": 16,
+    "channels": 16,
+    "steps": 800,
+    "learning_rate": 0.001,
+    "log_every": 100,
+    "eval_chunk": 512,
+    "generation_characters": 64
+  },
+  "algorithm": {
+    "state": "64 persistent GLIM bit-position nodes x channels",
+    "update": "shared local neighbor recurrent gate/candidate",
+    "input": "canonical bit plus previous-frame XOR bit",
+    "output": "exact sequential jamo grammar",
+    "token_embedding_or_head": false
+  },
+  "metrics": {
+    "open_grammar_bpc": 7.496278762817383,
+    "previous_joint_closed_bpc": 7.089385,
+    "exact_bigram_100k_bpc": 6.01546107459764,
+    "finite": true,
+    "parameters": 5617,
+    "curve": [
+      {
+        "step": 1,
+        "train_bpc": 12.810237884521484,
+        "elapsed_seconds": 3.1830333000107203
+      },
+      {
+        "step": 100,
+        "train_bpc": 8.001113891601562,
+        "elapsed_seconds": 20.9047120000032
+      },
+      {
+        "step": 200,
+        "train_bpc": 7.602988243103027,
+        "elapsed_seconds": 38.65562600000703
+      },
+      {
+        "step": 300,
+        "train_bpc": 7.599165916442871,
+        "elapsed_seconds": 56.773214800006826
+      },
+      {
+        "step": 400,
+        "train_bpc": 7.5732574462890625,
+        "elapsed_seconds": 74.56516260000353
+      },
+      {
+        "step": 500,
+        "train_bpc": 7.377423286437988,
+        "elapsed_seconds": 92.25175870000385
+      },
+      {
+        "step": 600,
+        "train_bpc": 7.450303554534912,
+        "elapsed_seconds": 109.98707540000032
+      },
+      {
+        "step": 700,
+        "train_bpc": 7.447379112243652,
+        "elapsed_seconds": 127.7770395999978
+      },
+      {
+        "step": 800,
+        "train_bpc": 7.32010555267334,
+        "elapsed_seconds": 145.77887490000285
+      }
+    ]
+  },
+  "generation": {
+    "continuation": "요시긔<2>료들<2>근히는<2>휴펵<10><2>밤<2>정여툐희두이싱<2>다을은<2>이송겅바섷<2>흰에<2>격내른<10>성과이<2>자저이론<2>렆의테에<2><2>겨옇은<2>적과아",
+    "characters": 64,
+    "unique_fraction": 0.6875,
+    "all_frames_legal": true
+  },
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "provenance": {
+    "code_sha256": "02c7cab720886a4bdd4645d83bde32e31e3050cfe31083cc52e9af25093ed459",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "956823501f4335c33d8e7ccbebc9a8931de5590214d30a7f2830d39fc5ae5781",
+    "test_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "3dd388753c9c3f96eff828491214a7142164e8e727d79187e650554ff7ae9448"
+    },
+    "frame_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 159.8676242000074
+}

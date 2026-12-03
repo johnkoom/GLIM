@@ -1,0 +1,123 @@
+{
+  "schema": "GLIM4_01_COUNTERFACTUAL_STRUCTURAL_RESONANCE_V1",
+  "verdict": "KILL_COUNTERFACTUAL_STRUCTURAL_RESONANCE",
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_COUNTERFACTUAL_STRUCTURAL_RESONANCE_100K.json",
+    "device": "cuda:0",
+    "batch": 128,
+    "parent_alpha": 0.5,
+    "structural_alpha_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "top_k": 64,
+    "temperature": 8.0
+  },
+  "algorithm": {
+    "floor": "fixed exact bigram plus exact-pair XNOR successor memory",
+    "structural_branch": "exclude every identical current GLIM64 frame then XNOR-read successors",
+    "learned_projection_embedding_head": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_structural_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.173452753429952,
+        "0.125": 5.26174545015055,
+        "0.25": 5.379123029530282,
+        "0.5": 5.698529862191605,
+        "0.75": 6.220724297734712,
+        "1.0": 8.215889248466286
+      },
+      "exact_floor_bpc": 5.700996609727709,
+      "combined_bpc": 5.700996609727709,
+      "gain_over_exact_floor": 0.0,
+      "structural_only_bpc": 8.280410182974082,
+      "finite": true,
+      "calibration_audit": {
+        "queries": 24998,
+        "mean_excluded_same_frame_events": 5782.0890071205695
+      },
+      "test_audit": {
+        "queries": 24998,
+        "mean_excluded_same_frame_events": 5842.850108008641
+      }
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_structural_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.167251269889645,
+        "0.125": 5.252451708298778,
+        "0.25": 5.369221791566646,
+        "0.5": 5.688725627861231,
+        "0.75": 6.21403923231995,
+        "1.0": 8.274404845551539
+      },
+      "exact_floor_bpc": 5.704330985137978,
+      "combined_bpc": 5.704330985137978,
+      "gain_over_exact_floor": 0.0,
+      "structural_only_bpc": 8.328850672960867,
+      "finite": true,
+      "calibration_audit": {
+        "queries": 24998,
+        "mean_excluded_same_frame_events": 5782.0890071205695
+      },
+      "test_audit": {
+        "queries": 24998,
+        "mean_excluded_same_frame_events": 5842.850108008641
+      }
+    }
+  },
+  "comparisons": {
+    "exact_floor_minus_true": {
+      "delta_bpc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": 0.0033343754102692054,
+      "ci95_low": -0.005675885618057948,
+      "ci95_high": 0.01234463643859636,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "floor_minus_true_ge_0_15": false,
+    "floor_minus_true_ci_positive": false,
+    "token_minus_true_ge_0_15": false,
+    "token_minus_true_ci_positive": false,
+    "true_alpha_positive": false,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "31d619c02fe8197be6e2185c97ac8d844e225f1bc5d4fac686358b56cc023142",
+    "parent_code_sha256": "f866013c0003665606d41b3c31619154413803c59a4fe840c0b64fdd41033563",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "true_frame_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_frames": 1817,
+      "roundtrip_failures": 0,
+      "frames_sha256": "41ba8670fbf40041e53710203ed020a036626d9d4deb1172dd8296ef8f4efa36"
+    },
+    "token_frame_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "full_multiset_equal": true,
+      "hangul_multiset_equal": true,
+      "frames_sha256": "1bca730413edc7458f2bd9127e3d10e6949f2b482f77f22d0317538186c36075"
+    }
+  },
+  "elapsed_seconds": 5.304231899994193
+}

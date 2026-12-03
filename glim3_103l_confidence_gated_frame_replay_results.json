@@ -1,0 +1,376 @@
+{
+  "code_version": "GLIM3_103L_CONFIDENCE_GATED_FRAME_REPLAY_LOCAL",
+  "objective": "Let exact event memory speak only through a calibrated query gate while leaving the ordinary GLIM language path untouched.",
+  "experiment_card": {
+    "question": "Can finite exact-frame replay preserve unseen-role retrieval without recreating the persistent-logit repetition failure?",
+    "invariant": "Frozen 101, 103J selector, 103K exact event stores, no hidden/logit addition",
+    "branch": "Train-calibrated confidence gate followed by finite inverse-frame replay",
+    "control": "Matched shuffled-label selector plus exact inactive-language identity",
+    "metrics": "exact recall/precision, control gap, pair flip, BPC identity, repeat4 delta",
+    "gate": "recall >=65%, precision >=80%, control gap >=20%p, pair flip >=60%, BPC <=+.005, repeat <=+.02",
+    "claim_boundary": "A pass is a strong local structured-QA replay result, not broad free-generation meaning or a Colab-scale confirmation."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "selector": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103j_query_family_selector.pt",
+    "selector_sha256": "fc0705ac5debb9480c50bb2157821b9ce633811ae5b31dc5addd2fd67a8805ad",
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1042101,
+    "calibration_families": 20,
+    "holdout_families": [
+      "chase",
+      "invite",
+      "rescue",
+      "hit",
+      "follow"
+    ],
+    "generation_chars": 48,
+    "persistent_hidden_or_logit_addition": false,
+    "backbone_trainable_parameters": 0,
+    "packed_xnor_executed": 0
+  },
+  "verification": {
+    "examples": 640,
+    "calibration_self_test": true,
+    "output_path": "exact GLIM frame address -> inverse frame sequence -> model token replay"
+  },
+  "calibration": {
+    "selected": {
+      "threshold": 0.25,
+      "coverage": 0.8875,
+      "precision": 0.9577464788732394,
+      "correct_recall": 0.85
+    },
+    "qualified": true,
+    "minimum_precision": 0.95,
+    "minimum_coverage": 0.2,
+    "frontier_points": 16
+  },
+  "train_selector_accuracy": 0.9,
+  "write_audit": {
+    "examples": 640,
+    "complete_store_coverage": 1.0,
+    "both_role_inverse_exact": 1.0,
+    "failure_examples": []
+  },
+  "aligned": {
+    "coverage": 0.9,
+    "active_exact_precision": 0.7777777777777778,
+    "exact_recall": 0.7,
+    "incorrect_replay_rate": 0.2,
+    "pair_flip_accuracy": 0.7
+  },
+  "shuffled_control": {
+    "coverage": 0.85,
+    "active_exact_precision": 0.5294117647058824,
+    "exact_recall": 0.45,
+    "incorrect_replay_rate": 0.4,
+    "pair_flip_accuracy": 0.45
+  },
+  "aligned_minus_shuffled_exact_recall": 0.24999999999999994,
+  "inactive_language_identity": {
+    "max_logit_abs_error": 0.0,
+    "argmax_mismatches": 0,
+    "exact_generation_identity": 1.0,
+    "derived_natural_bpc_delta": 0.0,
+    "derivation": "Exact inactive-logit identity makes every unchanged-token CE term identical.",
+    "rows": [
+      {
+        "prompt": "시작이다",
+        "continuation": ".\n이 책에서 이 책을 읽는 것은 그 사람의 생각에 대한 ",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      },
+      {
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      },
+      {
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 ",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      },
+      {
+        "prompt": "부산에서 여행을 하며",
+        "continuation": " 그 사람들에게 이렇게 말했다.\n\"그래, 그 사람들은 이 ",
+        "exact_text_identity": true,
+        "logit_max_abs_error": 0.0,
+        "argmax_mismatch": 0
+      }
+    ]
+  },
+  "active_generation_safety": {
+    "examples": 20,
+    "baseline_repeat4": 0.10333333333333332,
+    "controlled_repeat4": 0.10777777777777778,
+    "repeat4_delta": 0.004444444444444459,
+    "rows": [
+      {
+        "family": "chase",
+        "query": "쫓은 사람은 ",
+        "expected": "도윤",
+        "replayed": null,
+        "baseline": "그 사람들에게 그 사람들을 보면 그 사람들이 자신의 이름을 알게 되었다. 그러나 그는 ",
+        "controlled": "그 사람들에게 그 사람들을 보면 그 사람들이 자신의 이름을 알게 되었다. 그러나 그는 ",
+        "baseline_repeat4": 0.11111111111111116,
+        "controlled_repeat4": 0.11111111111111116
+      },
+      {
+        "family": "chase",
+        "query": "뒤쫓은 사람은 ",
+        "expected": "도윤",
+        "replayed": "도윤",
+        "baseline": "그 사이에 그 사이에 대한 이야기를 나누었다. 그러나 그는 그녀의 이름을 알아차렸다. ",
+        "controlled": "도윤 사람들에게 이렇게 말했다.\n\"그래, 그 사람 이 사람들이 어떻게 하면 좋겠어요?\"",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.022222222222222254
+      },
+      {
+        "family": "chase",
+        "query": "쫓긴 사람은 ",
+        "expected": "다은",
+        "replayed": "도윤",
+        "baseline": "그 사람들이 그를 위해 그를 보내는 사람들이었다. 그러나 그는 그녀의 말에 대답을 들을",
+        "controlled": "도윤 사람들에게 이렇게 말했다.\n\"그래, 그 사람은 그 사람이 아니라 그 사람 모두 그",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "chase",
+        "query": "추격당한 사람은 ",
+        "expected": "다은",
+        "replayed": "다은",
+        "baseline": "그 사람들에게 이렇게 말하는 것이었다.\n\"그래, 그 사람 모두 그 사람을 만나는 거야.",
+        "controlled": "다은 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람은 그 사람에게 있어서 그 사람이 있",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "follow",
+        "query": "따라간 사람은 ",
+        "expected": "재민",
+        "replayed": "재민",
+        "baseline": "그 사람들이 그를 이렇게 말하고 있었다.\n\"그래, 그래, 그 사람 모두 그렇게 하지 않",
+        "controlled": "재민이 없었다. 그러나 그 사람들은 그들의 이름을 알아차렸다. 그는 그녀의 이름을 그대",
+        "baseline_repeat4": 0.06666666666666665,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "follow",
+        "query": "뒤따른 사람은 ",
+        "expected": "재민",
+        "replayed": "재민",
+        "baseline": "그 사람들에게 그 사이에 대한 이야기를 들었다. 그러나 그는 그들의 이름을 그대로 알 ",
+        "controlled": "재민이 없었다. 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그는 그",
+        "baseline_repeat4": 0.0,
+        "controlled_repeat4": 0.28888888888888886
+      },
+      {
+        "family": "follow",
+        "query": "앞서간 사람은 ",
+        "expected": "윤서",
+        "replayed": "재민",
+        "baseline": "그 사람들에게 이렇게 말하는 것이 아니라 그 사람들이 그를 위해 자신의 생각을 하고 있",
+        "controlled": "재민이 있는 사람들에게 자신의 이름을 알아차린 것이었다.\n\"그래, 그 사람들은 그 사람",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.06666666666666665
+      },
+      {
+        "family": "follow",
+        "query": "앞에 있던 사람은 ",
+        "expected": "윤서",
+        "replayed": "재민",
+        "baseline": "그 말을 듣고 그 뒤에 다시 한 번 더 나아가 말했다.\n\"그래, 그 사람 모두 그 사람",
+        "controlled": "재민이 있는 사람들에게 말을 이었다.\n\"그래, 그 사람은 그 사람이 아니라 그 사람이 ",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.1333333333333333
+      },
+      {
+        "family": "hit",
+        "query": "때린 사람은 ",
+        "expected": "소희",
+        "replayed": "소희",
+        "baseline": "그 사람들에게 이렇게 말하는 것이 있었다. 그러나 그는 그 사람들이 그를 이해하지 않았",
+        "controlled": "소희가 아니라 그 사람들에게 이렇게 말했다.\n\"그래, 그 사람은 그 사람이 어떻게 하면",
+        "baseline_repeat4": 0.0444444444444444,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "hit",
+        "query": "공격한 사람은 ",
+        "expected": "소희",
+        "replayed": "소희",
+        "baseline": "그 사람들에게 이렇게 말하는 것이었다. 그러나 그는 그 사람들에게 그를 대하는 것이 아",
+        "controlled": "소희가 그 사이에 그 사람을 보면 그 사람들은 그 사람에게 그 사람을 대하는 것이 아니",
+        "baseline_repeat4": 0.15555555555555556,
+        "controlled_repeat4": 0.19999999999999996
+      },
+      {
+        "family": "hit",
+        "query": "맞은 사람은 ",
+        "expected": "시우",
+        "replayed": "시우",
+        "baseline": "그 사람들에게 이렇게 말하는 것이었다. 그러나 그는 그 사람에게 그를 알아보지 않았다.",
+        "controlled": "시우에 대한 이야기를 듣고 있었다. 그러나 그는 그 사람들을 위해 그들을 위해 일하는 ",
+        "baseline_repeat4": 0.022222222222222254,
+        "controlled_repeat4": 0.06666666666666665
+      },
+      {
+        "family": "hit",
+        "query": "공격받은 사람은 ",
+        "expected": "시우",
+        "replayed": "시우",
+        "baseline": "없었다. 그러나 그 사람들은 그들의 이름을 알아차렸다. 그는 그 사람들에게 그 사람들을",
+        "controlled": "시우에 대한 이야기를 듣고 있었다. 그러나 그는 그 사람들에게 이렇게 말했다.\n\"그렇지",
+        "baseline_repeat4": 0.15555555555555556,
+        "controlled_repeat4": 0.0
+      },
+      {
+        "family": "invite",
+        "query": "초대한 사람은 ",
+        "expected": "채원",
+        "replayed": "채원",
+        "baseline": "그 사람들에게 이렇게 말하는 것이 아니라 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 ",
+        "controlled": "채원 사이에 들어 있는 사람들이 있었다. 그들은 그 사람들에게 그 사람들을 위해 일하는",
+        "baseline_repeat4": 0.2222222222222222,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "invite",
+        "query": "불러들인 사람은 ",
+        "expected": "채원",
+        "replayed": "우진",
+        "baseline": "이미 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람은 그 사람에게 있어서 그렇게 말",
+        "controlled": "우진 한 사람의 이름을 보며 그들의 눈에 보이지 않았다. 그러나 그는 그 사람의 눈에 ",
+        "baseline_repeat4": 0.11111111111111116,
+        "controlled_repeat4": 0.0888888888888889
+      },
+      {
+        "family": "invite",
+        "query": "초대받은 사람은 ",
+        "expected": "우진",
+        "replayed": "우진",
+        "baseline": "이미 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람은 그 사람에게 있어 그 사람을 ",
+        "controlled": "우진에게 자신의 이름을 알아차렸다. 그는 그들을 위해 그를 만나 보았다. 그녀는 그녀에",
+        "baseline_repeat4": 0.1333333333333333,
+        "controlled_repeat4": 0.022222222222222254
+      },
+      {
+        "family": "invite",
+        "query": "초청받은 사람은 ",
+        "expected": "우진",
+        "replayed": "우진",
+        "baseline": "이미 그 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람들은 그 사람에게 있어서 그 사람",
+        "controlled": "우진에게 이렇게 말하며 그 사람들을 보며 그 사람을 보내는 것이 아니라 그 사람의 마음",
+        "baseline_repeat4": 0.15555555555555556,
+        "controlled_repeat4": 0.11111111111111116
+      },
+      {
+        "family": "rescue",
+        "query": "구한 사람은 ",
+        "expected": "건우",
+        "replayed": "건우",
+        "baseline": "그 사람의 마음에 들지 않았다. 그러나 그는 그 사람들에게 이렇게 말했다.\n\"그렇지만 ",
+        "controlled": "건우에게 말을 이었다.\n\"그래, 그 사람 이 사람들이 어떻게 하면 좋겠어요?\"\n\"그래,",
+        "baseline_repeat4": 0.022222222222222254,
+        "controlled_repeat4": 0.0444444444444444
+      },
+      {
+        "family": "rescue",
+        "query": "구조한 사람은 ",
+        "expected": "건우",
+        "replayed": "건우",
+        "baseline": "그 사람들에게 이렇게 말했다.\n\"그렇게 하면 그 사람들은 이 사람들이 어떻게 하면 그 ",
+        "controlled": "건우 사람들에게 이렇게 말했다.\n\"그렇지만 그 사람은 그 사람에게 있어 그 사람들을 알",
+        "baseline_repeat4": 0.15555555555555556,
+        "controlled_repeat4": 0.11111111111111116
+      },
+      {
+        "family": "rescue",
+        "query": "구조된 사람은 ",
+        "expected": "혜원",
+        "replayed": null,
+        "baseline": "그 사람들에게 그 사람들을 대하는 것이 아니라 그 사람에게 있어 그 사람들을 대하는 것",
+        "controlled": "그 사람들에게 그 사람들을 대하는 것이 아니라 그 사람에게 있어 그 사람들을 대하는 것",
+        "baseline_repeat4": 0.3111111111111111,
+        "controlled_repeat4": 0.3111111111111111
+      },
+      {
+        "family": "rescue",
+        "query": "도움받은 사람은 ",
+        "expected": "혜원",
+        "replayed": "혜원",
+        "baseline": "그 사람들에게 이렇게 말했다.\n\"그래, 그 사람은 그 사람 모두 그 사람을 알아차리는 ",
+        "controlled": "혜원이 되었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 대하는 것이 아니라 그 ",
+        "baseline_repeat4": 0.11111111111111116,
+        "controlled_repeat4": 0.1333333333333333
+      }
+    ]
+  },
+  "shuffled_control_training": {
+    "history": [
+      {
+        "step": 1,
+        "loss": 0.7248507142066956,
+        "batch_accuracy": 0.4375,
+        "gradient": 0.09165753424167633
+      },
+      {
+        "step": 100,
+        "loss": 0.6931103467941284,
+        "batch_accuracy": 0.578125,
+        "gradient": 0.07049701362848282
+      },
+      {
+        "step": 250,
+        "loss": 0.6857028007507324,
+        "batch_accuracy": 0.546875,
+        "gradient": 0.08763694763183594
+      },
+      {
+        "step": 500,
+        "loss": 0.6652842164039612,
+        "batch_accuracy": 0.578125,
+        "gradient": 0.09049111604690552
+      },
+      {
+        "step": 750,
+        "loss": 0.6505789756774902,
+        "batch_accuracy": 0.59375,
+        "gradient": 0.07718983292579651
+      },
+      {
+        "step": 1000,
+        "loss": 0.6546065807342529,
+        "batch_accuracy": 0.609375,
+        "gradient": 0.052848201245069504
+      }
+    ],
+    "steps": 1000
+  },
+  "gates": {
+    "calibration_qualified_without_holdout": true,
+    "lossless_write_and_inverse": true,
+    "holdout_exact_recall": true,
+    "holdout_active_precision": false,
+    "randomized_control_separation": true,
+    "counterfactual_pair_flip": true,
+    "inactive_bpc_non_regression": true,
+    "active_repeat_non_regression": true,
+    "actual_frame_replay": true,
+    "no_unknown_characters": true,
+    "passed": false
+  },
+  "verdict": "CONFIDENCE_GATED_FRAME_REPLAY_FAIL",
+  "stop_for_colab": false,
+  "colab_required": false
+}

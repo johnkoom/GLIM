@@ -1,0 +1,119 @@
+{
+  "experiment": "GLIM3_644_FIXED_BUDGET_PREDICTIVE_PARTITION_V1",
+  "verdict": "FBPP_PROMOTE",
+  "configuration": {
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "max_chars": 150000,
+    "vocab": 192,
+    "context": 2,
+    "horizons": 3,
+    "min_support": 4,
+    "state_budget": 128,
+    "state_alpha": 16.0,
+    "shuffle_seed": 618911,
+    "gain_gate": 0.5,
+    "ownership_gate": 0.03,
+    "external_pretrained_weights_embeddings_teachers": false
+  },
+  "hashes": {
+    "code": "61ed196d83b2d30f91c165a5330df283a407d4a7a335cfec34046450738ed0cc"
+  },
+  "self_test": {
+    "exact_budget": true,
+    "all_assigned": true,
+    "deterministic": true,
+    "partition_sha_equal": true
+  },
+  "shuffle_audit": {
+    "hangul_rows": 185,
+    "moved_rows": 185,
+    "moved_rate": 1.0,
+    "frequency_window": 32
+  },
+  "split": {
+    "induction_end": 60000,
+    "fit_end": 120000,
+    "evaluation_end": 150000
+  },
+  "arms": {
+    "TRUE_GLIM": {
+      "arm": "TRUE_GLIM",
+      "bpc": 4.494118621072022,
+      "unigram_bpc": 5.700134117688944,
+      "gain_over_unigram": 1.2060154966169225,
+      "fit_state_coverage": 0.8629120970699024,
+      "heldout_state_coverage": 0.8657577171811454,
+      "partition": {
+        "states": 128,
+        "contexts": 1712,
+        "feature_dimension": 174,
+        "max_depth": 9,
+        "mean_depth": 7.1875,
+        "used_dimensions": 64,
+        "leaf_mass_min_mean_max": [
+          51.0,
+          442.6484375,
+          1839.0
+        ],
+        "feature_sha256": "a806de9ebf0bab3850addc7da6b0dac973b493c0044849a461b81071d0a4d390",
+        "partition_sha256": "797449a3743c96e44bd338d5449581ff9d6d713ee6fdd2e3dd15f75bc19cc6da"
+      },
+      "elapsed_seconds": 0.20785832405090332
+    },
+    "SHUFFLED_GLIM": {
+      "arm": "SHUFFLED_GLIM",
+      "bpc": 4.571795925408618,
+      "unigram_bpc": 5.700134117688944,
+      "gain_over_unigram": 1.1283381922803262,
+      "fit_state_coverage": 0.8629120970699024,
+      "heldout_state_coverage": 0.8657577171811454,
+      "partition": {
+        "states": 128,
+        "contexts": 1712,
+        "feature_dimension": 174,
+        "max_depth": 9,
+        "mean_depth": 7.2109375,
+        "used_dimensions": 57,
+        "leaf_mass_min_mean_max": [
+          19.0,
+          442.6484375,
+          2440.0
+        ],
+        "feature_sha256": "501c759e609d225f0accbb5d3dc31bee83a82500333af73761789d9abeab1cfc",
+        "partition_sha256": "effab18f65c776d22ad4d96c70352e8e9caafbbe8847afef6728c863d2d31de4"
+      },
+      "elapsed_seconds": 0.22202515602111816
+    },
+    "UNICODE": {
+      "arm": "UNICODE",
+      "bpc": 4.582574882647638,
+      "unigram_bpc": 5.700134117688944,
+      "gain_over_unigram": 1.1175592350413064,
+      "fit_state_coverage": 0.8629120970699024,
+      "heldout_state_coverage": 0.8657577171811454,
+      "partition": {
+        "states": 128,
+        "contexts": 1712,
+        "feature_dimension": 63,
+        "max_depth": 8,
+        "mean_depth": 7.1953125,
+        "used_dimensions": 29,
+        "leaf_mass_min_mean_max": [
+          33.0,
+          442.6484375,
+          1779.0
+        ],
+        "feature_sha256": "8b520c3b74f2ff96ea9c295685a3e8ba21444cecd4b5bcb0670922504fe7335b",
+        "partition_sha256": "76cbc013cd5f058d41ce0cfd75e3e52f2c24f2f460cf32ba269698e164adb2cd"
+      },
+      "elapsed_seconds": 0.08933639526367188
+    }
+  },
+  "gains": {
+    "unigram_minus_true": 1.2060154966169225,
+    "shuffle_minus_true": 0.07767730433659636,
+    "unicode_minus_true": 0.08845626157561615
+  },
+  "elapsed_seconds": 0.5663948059082031,
+  "claim_boundary": "Fixed-budget 2M-character automaton scout; no neural scaling or generation claim."
+}

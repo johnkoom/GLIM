@@ -1,0 +1,166 @@
+{
+  "experiment": "GLIM3_643_ANNEALED_QUOTIENT_GRADIENT_V1",
+  "arm": "BASE",
+  "smoke": false,
+  "verdict": "AWAIT_PAIRED_MERGE",
+  "question": "Can annealed GLIM quotient-gradient preconditioning improve LM learning without changing forward capacity?",
+  "configuration": {
+    "seq": 256,
+    "hidden": 256,
+    "layers": 4,
+    "heads": 4,
+    "train_chars": 1000000,
+    "steps": 300,
+    "effective_batch": 8,
+    "micro_batch": 2,
+    "lr": 0.0008,
+    "seed": 643256004,
+    "lambda0": 1.0,
+    "anneal_fraction": 0.75,
+    "total_gain_gate": 0.03,
+    "ownership_gate": 0.015,
+    "external_pretrained_weights_embeddings_teachers": false
+  },
+  "hashes": {
+    "code": "5159f9ef6470bd7d07522cc2733bbd5ab671b28fed65a0266659538ec371bc2c",
+    "cache": "cf25de178962fb649f8301c8d785ac8c58bfa9a31cac28bfc0e8697c7389efed"
+  },
+  "self_test": {
+    "idempotence_max_abs": 0.0,
+    "nullspace_projection_max_abs": 5.960464477539063e-08,
+    "shared_scale_max_abs": 2.384185791015625e-07,
+    "finite": true
+  },
+  "initial_parameter_max_abs": 0.0,
+  "group_audit": {
+    "true_counts": [
+      346,
+      221,
+      0,
+      0,
+      663,
+      24,
+      66,
+      0,
+      580,
+      8,
+      244,
+      0,
+      5,
+      0,
+      23,
+      14,
+      0,
+      0,
+      40,
+      13
+    ],
+    "shuffle_counts": [
+      346,
+      221,
+      0,
+      0,
+      663,
+      24,
+      66,
+      0,
+      580,
+      8,
+      244,
+      0,
+      5,
+      0,
+      23,
+      14,
+      0,
+      0,
+      40,
+      13
+    ],
+    "counts_equal": true,
+    "group_assignment_moved_rate": 0.7685803174972534,
+    "frame_shuffle": {
+      "bins": [
+        {
+          "kind": "hangul",
+          "size": 280
+        },
+        {
+          "kind": "hangul",
+          "size": 280
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "hangul",
+          "size": 279
+        },
+        {
+          "kind": "other",
+          "size": 6
+        },
+        {
+          "kind": "other",
+          "size": 6
+        }
+      ],
+      "movable_rows": 2246,
+      "moved_rows": 2246,
+      "moved_rate_excluding_unk": 1.0,
+      "column_sums_equal": true,
+      "true_row_multiset_sha256": "32364a209081eb93b2fecab126cba9ae134d6de6cc54f589e9e8999de1b72463",
+      "row_multiset_equal": true
+    }
+  },
+  "initial": {
+    "bpc": 11.549839614919906,
+    "tokens": 8192
+  },
+  "result": {
+    "params": 3814087,
+    "body": {
+      "kind": "matched_glim_transformer",
+      "hidden": 256,
+      "layers": 4,
+      "heads": 4,
+      "ff_hidden": 1024,
+      "input": "raw_glim58_projection",
+      "output": "joint_token_softmax"
+    },
+    "optimizer_intervention": "BASE",
+    "steps": 300,
+    "seconds": 12.332027673721313,
+    "rate": 24.326899674355985,
+    "first_loss": 8.010168313980103,
+    "last_loss": 3.7628015279769897,
+    "metrics": {
+      "bpc": 5.402853507985764,
+      "tokens": 8192
+    },
+    "geometry_mean": {
+      "strength": 0.0,
+      "cosine": 1.0,
+      "norm_ratio_before_match": 1.0
+    },
+    "peak_vram_bytes": 123448320
+  },
+  "claim_boundary": "H256x4 T256 optimizer death gate; no 50M, slope, or packed-speed claim."
+}

@@ -1,0 +1,138 @@
+{
+  "experiment": "GLIM_GACTM_DENSE_EQUAL_CAPACITY_CTW_V1",
+  "verdict": "SMOKE_CORRECTNESS_PASS",
+  "configuration": {
+    "seed": 715101,
+    "train_chars": 20000,
+    "validation_chars": 2000,
+    "ctw_depth": 4,
+    "ctw_depth_rule": "floor(mean legal grammar choices per character)=16",
+    "choice_states": 59,
+    "tree_size_per_choice_state": 31,
+    "equal_capacity_nodes_per_arm": 1829,
+    "prior_strength": 1.0,
+    "prior_mean_rule": "accepted suffix count ratio; uniform legal leaf probability at step0",
+    "external_pretrained_model_weight_embedding_teacher": false,
+    "gpu_used": false,
+    "canonical_1m_gate_run": false
+  },
+  "provenance": {
+    "code_sha256": "ddffe090a1e01f4d91951bcb8405c96bd511852a93c76bd3c177150972b13fa1",
+    "compiler_sha256": "c81836a44a002b8c0477492711582c307beffd3e260a068e3d7a629573046f37",
+    "encoder_sha256": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b983a94d739212f1abfdb6a990e001b38a6c3a4899e39557a1fb11e8bd15456e",
+    "validation_sha256": "b9e91f35912c8e7dd0d939fd5512105c45701008b2f0b90351664030d5ce7ca3"
+  },
+  "grammar": {
+    "legal_words": 11185,
+    "trie_nodes": 77253,
+    "minimal_states": 240,
+    "choice_states": 59,
+    "mean_choices_per_legal_word": 16.969512740277157,
+    "maximum_choices_per_legal_word": 22,
+    "legal_candidates_to_mean_choices_ratio": 659.1232271185012
+  },
+  "code_audit": {
+    "TRUE": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "SHUFFLE": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "dc6e284aa0f49128670bb3eab0bf5561910a7c060a753ed43e5cc7109382faf4",
+      "lengths_sha256": "50ee3633e9b2020d802a823d8ce248bb4b7db73b18b363088af2902f76e6abc0"
+    },
+    "TOKEN": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "ddc7d6e488618f2846a9b081a354e73a80dc8dc0c156cbd45b5e6b937dcfc076",
+      "lengths_sha256": "d3600459a7ae9acabf14bbe5a69023084140a29e0d2e1e4608eeef796df112ee"
+    }
+  },
+  "scores": {
+    "TRUE": {
+      "bpc": 7.661909337978592,
+      "scored_branch_events": 26009,
+      "total_validation_branch_events": 26014,
+      "mean_scored_choices_per_char": 13.011005502751376,
+      "minimum_branch_probability": 0.0002812213659773538,
+      "maximum_branch_probability": 0.9999282940429994,
+      "finite": true,
+      "train_branch_events": 256636,
+      "tree_capacity_nodes": 1829,
+      "active_nodes": 516,
+      "active_node_rate": 0.28212137780207763,
+      "counts_bytes": 14632,
+      "stop_bytes": 7316,
+      "elapsed_seconds": 2.1731021000014152
+    },
+    "SHUFFLE": {
+      "bpc": 8.161206584082995,
+      "scored_branch_events": 26088,
+      "total_validation_branch_events": 26093,
+      "mean_scored_choices_per_char": 13.050525262631316,
+      "minimum_branch_probability": 4.039712967045106e-05,
+      "maximum_branch_probability": 0.9999847126574088,
+      "finite": true,
+      "train_branch_events": 260758,
+      "tree_capacity_nodes": 1829,
+      "active_nodes": 521,
+      "active_node_rate": 0.28485511208310554,
+      "counts_bytes": 14632,
+      "stop_bytes": 7316,
+      "elapsed_seconds": 0.002928799993242137
+    },
+    "TOKEN": {
+      "bpc": 9.217384522704938,
+      "scored_branch_events": 28486,
+      "total_validation_branch_events": 28491,
+      "mean_scored_choices_per_char": 14.250125062531266,
+      "minimum_branch_probability": 0.00013934727676882653,
+      "maximum_branch_probability": 0.9999281797192141,
+      "finite": true,
+      "train_branch_events": 282537,
+      "tree_capacity_nodes": 1829,
+      "active_nodes": 519,
+      "active_node_rate": 0.28376161837069436,
+      "counts_bytes": 14632,
+      "stop_bytes": 7316,
+      "elapsed_seconds": 0.0029471000016201288
+    }
+  },
+  "token_bigram_bpc": 5.891505896528942,
+  "control_minus_true_bpc": {
+    "SHUFFLE": 0.49929724610440296,
+    "TOKEN": 1.5554751847263457
+  },
+  "true_advantage_over_token_bigram_bpc": -1.7704034414496501,
+  "correctness_gates": {
+    "all_finite": true,
+    "branch_probability_open_interval": true,
+    "equal_tree_capacity": true,
+    "compiler_shape": true,
+    "control_multisets": true,
+    "controls_moved": true,
+    "step0_identity": true,
+    "native_legal_normalization": true
+  },
+  "performance_gates": {
+    "shuffle_minus_true_ge_0_15": true,
+    "token_minus_true_ge_0_15": true,
+    "true_beats_token_bigram_ge_0_10": false,
+    "legal_candidate_scoring_ratio_ge_100": true
+  },
+  "elapsed_seconds": 3.6759060000040336,
+  "claim_boundary": "Frozen 1M dense equal-capacity CTW forest over native GLIM grammar choices; not 50M, GPU, Transformer victory, or whole-model 100x evidence."
+}

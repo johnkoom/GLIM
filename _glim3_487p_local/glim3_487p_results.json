@@ -1,0 +1,132 @@
+{
+  "verdict": "GLIM3_487P_FAIL_CLOSE_FEATURE_MASK",
+  "code_version": "GLIM3_487P_Q3_XNOR_LEARNED_FEATURE_SUCCESSOR_ATTENTION_GATE_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 11.314421500079334,
+  "split_audit": {
+    "prior_486_minimum_distance": 639,
+    "within_487_minimum_distance": 1458,
+    "starts_sha256": "0b99405e3a310b0c8e6eb0695f7666506357b7fcf226f76ea2bea968b355f7fe"
+  },
+  "training": {
+    "main": {
+      "steps": 64,
+      "seen_next_tokens": 131072,
+      "gradient_nonzero_steps": 64,
+      "nonfinite_gradient_values": 0,
+      "active_fraction": 0.111328125,
+      "flip_fraction_from_all_one": 0.888671875,
+      "history": [
+        2.276808872818947,
+        2.27279794216156,
+        2.272798001766205,
+        2.2727979868650436
+      ]
+    },
+    "control": {
+      "steps": 64,
+      "seen_next_tokens": 131072,
+      "gradient_nonzero_steps": 25,
+      "nonfinite_gradient_values": 0,
+      "active_fraction": 0.0,
+      "flip_fraction_from_all_one": 1.0,
+      "history": [
+        2.496787130832672,
+        2.4575835466384888,
+        2.4580980837345123,
+        2.4568152725696564
+      ]
+    },
+    "main_control_mask_difference_fraction": 0.111328125
+  },
+  "xnor": {
+    "tested_scores": 65536,
+    "q3_dot_xnor_mismatches": 0,
+    "plane_pairs_per_score": 36
+  },
+  "quality": {
+    "tokens": 32768,
+    "arms": {
+      "base": {
+        "bpc": 3.3251009471714497,
+        "accuracy": 0.486114501953125
+      },
+      "identity": {
+        "bpc": 3.2997588124126196,
+        "accuracy": 0.4891357421875
+      },
+      "main": {
+        "bpc": 3.2731410916894674,
+        "accuracy": 0.491546630859375
+      },
+      "control": {
+        "bpc": 3.4559220373630524,
+        "accuracy": 0.485137939453125
+      }
+    },
+    "comparisons": {
+      "base": {
+        "gain_bpc": 0.05195985548198223,
+        "wins": 80,
+        "losses": 48,
+        "ties": 0,
+        "net_win_fraction": 0.25,
+        "bootstrap_95": [
+          -0.07041082410141826,
+          -0.03399318251758814
+        ]
+      },
+      "identity": {
+        "gain_bpc": 0.02661772072315216,
+        "wins": 102,
+        "losses": 26,
+        "ties": 0,
+        "net_win_fraction": 0.59375,
+        "bootstrap_95": [
+          -0.03217419721186161,
+          -0.02081257295794785
+        ]
+      },
+      "control": {
+        "gain_bpc": 0.18278094567358494,
+        "wins": 128,
+        "losses": 0,
+        "ties": 0,
+        "net_win_fraction": 1.0,
+        "bootstrap_95": [
+          -0.2008902513887733,
+          -0.1654400382656604
+        ]
+      }
+    },
+    "main_target_attention_mass": 0.25483503622167253,
+    "control_target_attention_mass": 0.060985047676984004,
+    "target_attention_mass_gap": 0.19384998854468852
+  },
+  "direct_gates": {
+    "q3_xnor_exact": true,
+    "training_gradients_exact": false,
+    "main_mask_density_20_95pct": false,
+    "main_mask_flips_ge_5pct": true,
+    "main_control_mask_difference_ge_5pct": true,
+    "target_mass_gap_ge_002": true
+  },
+  "quality_gates": {
+    "gain_over_base_ge_001": true,
+    "gain_over_control_ge_002": true,
+    "gain_over_identity_ge_0005": true,
+    "accuracy_noninferior_all": true,
+    "base_window_net_ge_10pct": true,
+    "identity_window_net_ge_10pct": true,
+    "base_bootstrap_upper_lt_zero": true,
+    "identity_bootstrap_upper_lt_zero": true
+  },
+  "asset_hashes": {
+    "code": "c6da542228ac30940fb919dfc234ea4b03baea5fa1e7918988e339da485272ae",
+    "card": "d233183b41633a0d534542f451b4f30b7b1c9b712b27d5d7ba7f139e5ef39291",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a",
+    "direct_486": "e6739480adef90f99dcc88ea2d13c4c97531c729f85eb8296c881dd8f7e0f6f4"
+  },
+  "claim_boundary": "learned 512-bit Q/K feature selection with Q3/XNOR scores and causal observed successor values; independent packed end-to-end audit still required"
+}

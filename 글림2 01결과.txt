@@ -1,0 +1,1211 @@
+Mounted at /content/drive
+[DEVICE] cuda | GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition
+[STRUCT] table built: V=2561, dim=58, nonzero_rows=2560, nonhangul_mode=True
+[CODEBOOK] valid codes: 2561 / vocab 2561
+[RARE-POOL] mode=train_freq<5 | candidates=473 | freq_range=[1, 4]
+[COMMON-VAL] range=[45,000,000, 50,000,000) chars=5,000,000 windows=4,999,744 | rare_pool=473 (200M-ref, fixed all tracks)
+
+[TEMPLATE] v31 init 순서 재현 → RWKV+head 초기 템플릿 생성 (학습 전 가중치)...
+[TEMPLATE] Captured 98 RWKV+head 초기 가중치 (3트랙 공정 비교용).
+[TEMPLATE] BITPROJ 템플릿 캡처 (codehead/bithead 공유 init).
+[SKIP] base: loading existing checkpoint /content/drive/MyDrive/glim2_01_base.pt
+[DATA-rank58] chars=50,000,000 | train~45,000,000 val=5,000,000(shared) | starts=11,249,936/4,999,744 | batches=21,973 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: glim2_01/rank58 (head_mode=rank58, data=50,000,000, ep=1, stride=4)
+######################################################################
+[RNG] glim2_01/rank58/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] rank58/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=rank58 | head_mode=rank58 | emb_depth=1 | no LIF (본체)
+[PROBE] base 본체 101 tensors 로드+동결. bitproj(180,853 params)만 학습 — convex, 발산 불가.
+[RNG] glim2_01/rank58/train: seed=1043
+
+[START-glim2_01-rank58]
+  Params: 19,126,389 (head/bitproj: 180,853)
+  Batches/EP: 21973
+[glim2_01-rank58] B 0/21973 | loss: 8.0451 | avg vocabCE(raw): 8.0395
+[glim2_01-rank58] B 100/21973 | loss: 5.6036 | avg vocabCE(raw): 6.9924
+[glim2_01-rank58] B 200/21973 | loss: 3.8605 | avg vocabCE(raw): 5.4345
+[glim2_01-rank58] B 300/21973 | loss: 3.3870 | avg vocabCE(raw): 4.5846
+[glim2_01-rank58] B 400/21973 | loss: 3.1848 | avg vocabCE(raw): 4.0663
+[glim2_01-rank58] B 500/21973 | loss: 3.0939 | avg vocabCE(raw): 3.7217
+[glim2_01-rank58] B 600/21973 | loss: 3.0344 | avg vocabCE(raw): 3.4780
+[glim2_01-rank58] B 700/21973 | loss: 3.0193 | avg vocabCE(raw): 3.2982
+[glim2_01-rank58] B 800/21973 | loss: 3.0049 | avg vocabCE(raw): 3.1602
+[glim2_01-rank58] B 900/21973 | loss: 2.9832 | avg vocabCE(raw): 3.0513
+[glim2_01-rank58] B 1000/21973 | loss: 2.9773 | avg vocabCE(raw): 2.9633
+  [MiniVal-glim2_01-rank58] vocabCE: 2.3106 | PPL: 10.08
+[glim2_01-rank58] B 1100/21973 | loss: 2.9640 | avg vocabCE(raw): 2.8904
+[glim2_01-rank58] B 1200/21973 | loss: 2.9495 | avg vocabCE(raw): 2.8291
+[glim2_01-rank58] B 1300/21973 | loss: 2.9379 | avg vocabCE(raw): 2.7771
+[glim2_01-rank58] B 1400/21973 | loss: 2.9579 | avg vocabCE(raw): 2.7322
+[glim2_01-rank58] B 1500/21973 | loss: 2.9356 | avg vocabCE(raw): 2.6931
+[glim2_01-rank58] B 1600/21973 | loss: 2.9637 | avg vocabCE(raw): 2.6585
+[glim2_01-rank58] B 1700/21973 | loss: 2.9395 | avg vocabCE(raw): 2.6280
+[glim2_01-rank58] B 1800/21973 | loss: 2.9273 | avg vocabCE(raw): 2.6007
+[glim2_01-rank58] B 1900/21973 | loss: 2.9571 | avg vocabCE(raw): 2.5762
+[glim2_01-rank58] B 2000/21973 | loss: 2.9380 | avg vocabCE(raw): 2.5541
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2784 | PPL: 9.76
+[glim2_01-rank58] B 2100/21973 | loss: 2.9389 | avg vocabCE(raw): 2.5339
+[glim2_01-rank58] B 2200/21973 | loss: 2.9341 | avg vocabCE(raw): 2.5157
+[glim2_01-rank58] B 2300/21973 | loss: 2.9386 | avg vocabCE(raw): 2.4990
+[glim2_01-rank58] B 2400/21973 | loss: 2.9518 | avg vocabCE(raw): 2.4837
+[glim2_01-rank58] B 2500/21973 | loss: 2.9244 | avg vocabCE(raw): 2.4695
+[glim2_01-rank58] B 2600/21973 | loss: 2.9322 | avg vocabCE(raw): 2.4564
+[glim2_01-rank58] B 2700/21973 | loss: 2.9119 | avg vocabCE(raw): 2.4443
+[glim2_01-rank58] B 2800/21973 | loss: 2.9480 | avg vocabCE(raw): 2.4330
+[glim2_01-rank58] B 2900/21973 | loss: 2.9329 | avg vocabCE(raw): 2.4225
+[glim2_01-rank58] B 3000/21973 | loss: 2.9486 | avg vocabCE(raw): 2.4127
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2895 | PPL: 9.87
+[glim2_01-rank58] B 3100/21973 | loss: 2.9339 | avg vocabCE(raw): 2.4034
+[glim2_01-rank58] B 3200/21973 | loss: 2.9285 | avg vocabCE(raw): 2.3948
+[glim2_01-rank58] B 3300/21973 | loss: 2.9204 | avg vocabCE(raw): 2.3867
+[glim2_01-rank58] B 3400/21973 | loss: 2.9205 | avg vocabCE(raw): 2.3790
+[glim2_01-rank58] B 3500/21973 | loss: 2.9408 | avg vocabCE(raw): 2.3717
+[glim2_01-rank58] B 3600/21973 | loss: 2.9349 | avg vocabCE(raw): 2.3648
+[glim2_01-rank58] B 3700/21973 | loss: 2.9426 | avg vocabCE(raw): 2.3584
+[glim2_01-rank58] B 3800/21973 | loss: 2.9254 | avg vocabCE(raw): 2.3522
+[glim2_01-rank58] B 3900/21973 | loss: 2.9367 | avg vocabCE(raw): 2.3464
+[glim2_01-rank58] B 4000/21973 | loss: 2.9174 | avg vocabCE(raw): 2.3408
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2931 | PPL: 9.91
+[glim2_01-rank58] B 4100/21973 | loss: 2.9360 | avg vocabCE(raw): 2.3355
+[glim2_01-rank58] B 4200/21973 | loss: 2.9180 | avg vocabCE(raw): 2.3304
+[glim2_01-rank58] B 4300/21973 | loss: 2.9419 | avg vocabCE(raw): 2.3255
+[glim2_01-rank58] B 4400/21973 | loss: 2.9164 | avg vocabCE(raw): 2.3209
+[glim2_01-rank58] B 4500/21973 | loss: 2.9193 | avg vocabCE(raw): 2.3165
+[glim2_01-rank58] B 4600/21973 | loss: 2.9382 | avg vocabCE(raw): 2.3123
+[glim2_01-rank58] B 4700/21973 | loss: 2.9320 | avg vocabCE(raw): 2.3082
+[glim2_01-rank58] B 4800/21973 | loss: 2.9315 | avg vocabCE(raw): 2.3043
+[glim2_01-rank58] B 4900/21973 | loss: 2.9456 | avg vocabCE(raw): 2.3006
+[glim2_01-rank58] B 5000/21973 | loss: 2.9202 | avg vocabCE(raw): 2.2970
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2875 | PPL: 9.85
+[glim2_01-rank58] B 5100/21973 | loss: 2.9407 | avg vocabCE(raw): 2.2935
+[glim2_01-rank58] B 5200/21973 | loss: 2.9283 | avg vocabCE(raw): 2.2902
+[glim2_01-rank58] B 5300/21973 | loss: 2.9324 | avg vocabCE(raw): 2.2870
+[glim2_01-rank58] B 5400/21973 | loss: 2.9127 | avg vocabCE(raw): 2.2839
+[glim2_01-rank58] B 5500/21973 | loss: 2.9283 | avg vocabCE(raw): 2.2810
+[glim2_01-rank58] B 5600/21973 | loss: 2.9274 | avg vocabCE(raw): 2.2781
+[glim2_01-rank58] B 5700/21973 | loss: 2.9355 | avg vocabCE(raw): 2.2753
+[glim2_01-rank58] B 5800/21973 | loss: 2.9586 | avg vocabCE(raw): 2.2726
+[glim2_01-rank58] B 5900/21973 | loss: 2.9128 | avg vocabCE(raw): 2.2700
+[glim2_01-rank58] B 6000/21973 | loss: 2.9275 | avg vocabCE(raw): 2.2675
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2834 | PPL: 9.81
+[glim2_01-rank58] B 6100/21973 | loss: 2.9196 | avg vocabCE(raw): 2.2651
+[glim2_01-rank58] B 6200/21973 | loss: 2.9187 | avg vocabCE(raw): 2.2627
+[glim2_01-rank58] B 6300/21973 | loss: 2.9259 | avg vocabCE(raw): 2.2605
+[glim2_01-rank58] B 6400/21973 | loss: 2.9254 | avg vocabCE(raw): 2.2583
+[glim2_01-rank58] B 6500/21973 | loss: 2.9361 | avg vocabCE(raw): 2.2561
+[glim2_01-rank58] B 6600/21973 | loss: 2.9267 | avg vocabCE(raw): 2.2541
+[glim2_01-rank58] B 6700/21973 | loss: 2.9286 | avg vocabCE(raw): 2.2520
+[glim2_01-rank58] B 6800/21973 | loss: 2.9299 | avg vocabCE(raw): 2.2501
+[glim2_01-rank58] B 6900/21973 | loss: 2.9174 | avg vocabCE(raw): 2.2482
+[glim2_01-rank58] B 7000/21973 | loss: 2.9232 | avg vocabCE(raw): 2.2463
+  [MiniVal-glim2_01-rank58] vocabCE: 2.3054 | PPL: 10.03
+[glim2_01-rank58] B 7100/21973 | loss: 2.9235 | avg vocabCE(raw): 2.2445
+[glim2_01-rank58] B 7200/21973 | loss: 2.9494 | avg vocabCE(raw): 2.2428
+[glim2_01-rank58] B 7300/21973 | loss: 2.9287 | avg vocabCE(raw): 2.2411
+[glim2_01-rank58] B 7400/21973 | loss: 2.9226 | avg vocabCE(raw): 2.2394
+[glim2_01-rank58] B 7500/21973 | loss: 2.9146 | avg vocabCE(raw): 2.2379
+[glim2_01-rank58] B 7600/21973 | loss: 2.9260 | avg vocabCE(raw): 2.2363
+[glim2_01-rank58] B 7700/21973 | loss: 2.9231 | avg vocabCE(raw): 2.2348
+[glim2_01-rank58] B 7800/21973 | loss: 2.9208 | avg vocabCE(raw): 2.2333
+[glim2_01-rank58] B 7900/21973 | loss: 2.9288 | avg vocabCE(raw): 2.2318
+[glim2_01-rank58] B 8000/21973 | loss: 2.9433 | avg vocabCE(raw): 2.2304
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2797 | PPL: 9.77
+[glim2_01-rank58] B 8100/21973 | loss: 2.9270 | avg vocabCE(raw): 2.2290
+[glim2_01-rank58] B 8200/21973 | loss: 2.9253 | avg vocabCE(raw): 2.2277
+[glim2_01-rank58] B 8300/21973 | loss: 2.9373 | avg vocabCE(raw): 2.2263
+[glim2_01-rank58] B 8400/21973 | loss: 2.9402 | avg vocabCE(raw): 2.2250
+[glim2_01-rank58] B 8500/21973 | loss: 2.9201 | avg vocabCE(raw): 2.2238
+[glim2_01-rank58] B 8600/21973 | loss: 2.9509 | avg vocabCE(raw): 2.2226
+[glim2_01-rank58] B 8700/21973 | loss: 2.9193 | avg vocabCE(raw): 2.2214
+[glim2_01-rank58] B 8800/21973 | loss: 2.9255 | avg vocabCE(raw): 2.2202
+[glim2_01-rank58] B 8900/21973 | loss: 2.9179 | avg vocabCE(raw): 2.2190
+[glim2_01-rank58] B 9000/21973 | loss: 2.9310 | avg vocabCE(raw): 2.2179
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2843 | PPL: 9.82
+[glim2_01-rank58] B 9100/21973 | loss: 2.9400 | avg vocabCE(raw): 2.2168
+[glim2_01-rank58] B 9200/21973 | loss: 2.9223 | avg vocabCE(raw): 2.2158
+[glim2_01-rank58] B 9300/21973 | loss: 2.9342 | avg vocabCE(raw): 2.2147
+[glim2_01-rank58] B 9400/21973 | loss: 2.9181 | avg vocabCE(raw): 2.2137
+[glim2_01-rank58] B 9500/21973 | loss: 2.9300 | avg vocabCE(raw): 2.2126
+[glim2_01-rank58] B 9600/21973 | loss: 2.9453 | avg vocabCE(raw): 2.2117
+[glim2_01-rank58] B 9700/21973 | loss: 2.9175 | avg vocabCE(raw): 2.2107
+[glim2_01-rank58] B 9800/21973 | loss: 2.9358 | avg vocabCE(raw): 2.2097
+[glim2_01-rank58] B 9900/21973 | loss: 2.9534 | avg vocabCE(raw): 2.2088
+[glim2_01-rank58] B 10000/21973 | loss: 2.9225 | avg vocabCE(raw): 2.2079
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2814 | PPL: 9.79
+[glim2_01-rank58] B 10100/21973 | loss: 2.9317 | avg vocabCE(raw): 2.2070
+[glim2_01-rank58] B 10200/21973 | loss: 2.9233 | avg vocabCE(raw): 2.2061
+[glim2_01-rank58] B 10300/21973 | loss: 2.9136 | avg vocabCE(raw): 2.2052
+[glim2_01-rank58] B 10400/21973 | loss: 2.9234 | avg vocabCE(raw): 2.2044
+[glim2_01-rank58] B 10500/21973 | loss: 2.9309 | avg vocabCE(raw): 2.2036
+[glim2_01-rank58] B 10600/21973 | loss: 2.9200 | avg vocabCE(raw): 2.2027
+[glim2_01-rank58] B 10700/21973 | loss: 2.9221 | avg vocabCE(raw): 2.2019
+[glim2_01-rank58] B 10800/21973 | loss: 2.9455 | avg vocabCE(raw): 2.2011
+[glim2_01-rank58] B 10900/21973 | loss: 2.9097 | avg vocabCE(raw): 2.2003
+[glim2_01-rank58] B 11000/21973 | loss: 2.9333 | avg vocabCE(raw): 2.1996
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2731 | PPL: 9.71
+[glim2_01-rank58] B 11100/21973 | loss: 2.9461 | avg vocabCE(raw): 2.1989
+[glim2_01-rank58] B 11200/21973 | loss: 2.9328 | avg vocabCE(raw): 2.1981
+[glim2_01-rank58] B 11300/21973 | loss: 2.9318 | avg vocabCE(raw): 2.1974
+[glim2_01-rank58] B 11400/21973 | loss: 2.9371 | avg vocabCE(raw): 2.1967
+[glim2_01-rank58] B 11500/21973 | loss: 2.9293 | avg vocabCE(raw): 2.1960
+[glim2_01-rank58] B 11600/21973 | loss: 2.9438 | avg vocabCE(raw): 2.1953
+[glim2_01-rank58] B 11700/21973 | loss: 2.9230 | avg vocabCE(raw): 2.1946
+[glim2_01-rank58] B 11800/21973 | loss: 2.9129 | avg vocabCE(raw): 2.1940
+[glim2_01-rank58] B 11900/21973 | loss: 2.9181 | avg vocabCE(raw): 2.1933
+[glim2_01-rank58] B 12000/21973 | loss: 2.9240 | avg vocabCE(raw): 2.1927
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2773 | PPL: 9.75
+[glim2_01-rank58] B 12100/21973 | loss: 2.9106 | avg vocabCE(raw): 2.1920
+[glim2_01-rank58] B 12200/21973 | loss: 2.9085 | avg vocabCE(raw): 2.1914
+[glim2_01-rank58] B 12300/21973 | loss: 2.9351 | avg vocabCE(raw): 2.1908
+[glim2_01-rank58] B 12400/21973 | loss: 2.9020 | avg vocabCE(raw): 2.1902
+[glim2_01-rank58] B 12500/21973 | loss: 2.9224 | avg vocabCE(raw): 2.1896
+[glim2_01-rank58] B 12600/21973 | loss: 2.9271 | avg vocabCE(raw): 2.1890
+[glim2_01-rank58] B 12700/21973 | loss: 2.9349 | avg vocabCE(raw): 2.1885
+[glim2_01-rank58] B 12800/21973 | loss: 2.9337 | avg vocabCE(raw): 2.1879
+[glim2_01-rank58] B 12900/21973 | loss: 2.9275 | avg vocabCE(raw): 2.1873
+[glim2_01-rank58] B 13000/21973 | loss: 2.9196 | avg vocabCE(raw): 2.1868
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2741 | PPL: 9.72
+[glim2_01-rank58] B 13100/21973 | loss: 2.9153 | avg vocabCE(raw): 2.1862
+[glim2_01-rank58] B 13200/21973 | loss: 2.9242 | avg vocabCE(raw): 2.1857
+[glim2_01-rank58] B 13300/21973 | loss: 2.9298 | avg vocabCE(raw): 2.1852
+[glim2_01-rank58] B 13400/21973 | loss: 2.9328 | avg vocabCE(raw): 2.1847
+[glim2_01-rank58] B 13500/21973 | loss: 2.9124 | avg vocabCE(raw): 2.1841
+[glim2_01-rank58] B 13600/21973 | loss: 2.9083 | avg vocabCE(raw): 2.1836
+[glim2_01-rank58] B 13700/21973 | loss: 2.9271 | avg vocabCE(raw): 2.1831
+[glim2_01-rank58] B 13800/21973 | loss: 2.9084 | avg vocabCE(raw): 2.1826
+[glim2_01-rank58] B 13900/21973 | loss: 2.9105 | avg vocabCE(raw): 2.1821
+[glim2_01-rank58] B 14000/21973 | loss: 2.9476 | avg vocabCE(raw): 2.1817
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2809 | PPL: 9.79
+[glim2_01-rank58] B 14100/21973 | loss: 2.9241 | avg vocabCE(raw): 2.1812
+[glim2_01-rank58] B 14200/21973 | loss: 2.9251 | avg vocabCE(raw): 2.1807
+[glim2_01-rank58] B 14300/21973 | loss: 2.9190 | avg vocabCE(raw): 2.1803
+[glim2_01-rank58] B 14400/21973 | loss: 2.9334 | avg vocabCE(raw): 2.1798
+[glim2_01-rank58] B 14500/21973 | loss: 2.9286 | avg vocabCE(raw): 2.1794
+[glim2_01-rank58] B 14600/21973 | loss: 2.9199 | avg vocabCE(raw): 2.1789
+[glim2_01-rank58] B 14700/21973 | loss: 2.9246 | avg vocabCE(raw): 2.1785
+[glim2_01-rank58] B 14800/21973 | loss: 2.9148 | avg vocabCE(raw): 2.1780
+[glim2_01-rank58] B 14900/21973 | loss: 2.9121 | avg vocabCE(raw): 2.1776
+[glim2_01-rank58] B 15000/21973 | loss: 2.9277 | avg vocabCE(raw): 2.1772
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2810 | PPL: 9.79
+[glim2_01-rank58] B 15100/21973 | loss: 2.9262 | avg vocabCE(raw): 2.1768
+[glim2_01-rank58] B 15200/21973 | loss: 2.9075 | avg vocabCE(raw): 2.1764
+[glim2_01-rank58] B 15300/21973 | loss: 2.9269 | avg vocabCE(raw): 2.1760
+[glim2_01-rank58] B 15400/21973 | loss: 2.9238 | avg vocabCE(raw): 2.1756
+[glim2_01-rank58] B 15500/21973 | loss: 2.9302 | avg vocabCE(raw): 2.1752
+[glim2_01-rank58] B 15600/21973 | loss: 2.9371 | avg vocabCE(raw): 2.1748
+[glim2_01-rank58] B 15700/21973 | loss: 2.9326 | avg vocabCE(raw): 2.1744
+[glim2_01-rank58] B 15800/21973 | loss: 2.9134 | avg vocabCE(raw): 2.1740
+[glim2_01-rank58] B 15900/21973 | loss: 2.9201 | avg vocabCE(raw): 2.1736
+[glim2_01-rank58] B 16000/21973 | loss: 2.9133 | avg vocabCE(raw): 2.1732
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2772 | PPL: 9.75
+[glim2_01-rank58] B 16100/21973 | loss: 2.9376 | avg vocabCE(raw): 2.1729
+[glim2_01-rank58] B 16200/21973 | loss: 2.9210 | avg vocabCE(raw): 2.1725
+[glim2_01-rank58] B 16300/21973 | loss: 2.9368 | avg vocabCE(raw): 2.1722
+[glim2_01-rank58] B 16400/21973 | loss: 2.9250 | avg vocabCE(raw): 2.1718
+[glim2_01-rank58] B 16500/21973 | loss: 2.9216 | avg vocabCE(raw): 2.1715
+[glim2_01-rank58] B 16600/21973 | loss: 2.9140 | avg vocabCE(raw): 2.1711
+[glim2_01-rank58] B 16700/21973 | loss: 2.9406 | avg vocabCE(raw): 2.1708
+[glim2_01-rank58] B 16800/21973 | loss: 2.9319 | avg vocabCE(raw): 2.1704
+[glim2_01-rank58] B 16900/21973 | loss: 2.9294 | avg vocabCE(raw): 2.1701
+[glim2_01-rank58] B 17000/21973 | loss: 2.9236 | avg vocabCE(raw): 2.1698
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2823 | PPL: 9.80
+[glim2_01-rank58] B 17100/21973 | loss: 2.8984 | avg vocabCE(raw): 2.1694
+[glim2_01-rank58] B 17200/21973 | loss: 2.9261 | avg vocabCE(raw): 2.1691
+[glim2_01-rank58] B 17300/21973 | loss: 2.9232 | avg vocabCE(raw): 2.1688
+[glim2_01-rank58] B 17400/21973 | loss: 2.9135 | avg vocabCE(raw): 2.1685
+[glim2_01-rank58] B 17500/21973 | loss: 2.9265 | avg vocabCE(raw): 2.1682
+[glim2_01-rank58] B 17600/21973 | loss: 2.9310 | avg vocabCE(raw): 2.1678
+[glim2_01-rank58] B 17700/21973 | loss: 2.9147 | avg vocabCE(raw): 2.1675
+[glim2_01-rank58] B 17800/21973 | loss: 2.9094 | avg vocabCE(raw): 2.1672
+[glim2_01-rank58] B 17900/21973 | loss: 2.9216 | avg vocabCE(raw): 2.1669
+[glim2_01-rank58] B 18000/21973 | loss: 2.9269 | avg vocabCE(raw): 2.1666
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2821 | PPL: 9.80
+[glim2_01-rank58] B 18100/21973 | loss: 2.9193 | avg vocabCE(raw): 2.1663
+[glim2_01-rank58] B 18200/21973 | loss: 2.9164 | avg vocabCE(raw): 2.1661
+[glim2_01-rank58] B 18300/21973 | loss: 2.9389 | avg vocabCE(raw): 2.1658
+[glim2_01-rank58] B 18400/21973 | loss: 2.9202 | avg vocabCE(raw): 2.1655
+[glim2_01-rank58] B 18500/21973 | loss: 2.9388 | avg vocabCE(raw): 2.1652
+[glim2_01-rank58] B 18600/21973 | loss: 2.9232 | avg vocabCE(raw): 2.1649
+[glim2_01-rank58] B 18700/21973 | loss: 2.9241 | avg vocabCE(raw): 2.1647
+[glim2_01-rank58] B 18800/21973 | loss: 2.9188 | avg vocabCE(raw): 2.1644
+[glim2_01-rank58] B 18900/21973 | loss: 2.9349 | avg vocabCE(raw): 2.1641
+[glim2_01-rank58] B 19000/21973 | loss: 2.9277 | avg vocabCE(raw): 2.1639
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2853 | PPL: 9.83
+[glim2_01-rank58] B 19100/21973 | loss: 2.9300 | avg vocabCE(raw): 2.1636
+[glim2_01-rank58] B 19200/21973 | loss: 2.9290 | avg vocabCE(raw): 2.1634
+[glim2_01-rank58] B 19300/21973 | loss: 2.9381 | avg vocabCE(raw): 2.1631
+[glim2_01-rank58] B 19400/21973 | loss: 2.9393 | avg vocabCE(raw): 2.1629
+[glim2_01-rank58] B 19500/21973 | loss: 2.9140 | avg vocabCE(raw): 2.1626
+[glim2_01-rank58] B 19600/21973 | loss: 2.9073 | avg vocabCE(raw): 2.1624
+[glim2_01-rank58] B 19700/21973 | loss: 2.9436 | avg vocabCE(raw): 2.1621
+[glim2_01-rank58] B 19800/21973 | loss: 2.9116 | avg vocabCE(raw): 2.1619
+[glim2_01-rank58] B 19900/21973 | loss: 2.9135 | avg vocabCE(raw): 2.1617
+[glim2_01-rank58] B 20000/21973 | loss: 2.9255 | avg vocabCE(raw): 2.1615
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2755 | PPL: 9.73
+[glim2_01-rank58] B 20100/21973 | loss: 2.9350 | avg vocabCE(raw): 2.1612
+[glim2_01-rank58] B 20200/21973 | loss: 2.9235 | avg vocabCE(raw): 2.1610
+[glim2_01-rank58] B 20300/21973 | loss: 2.9303 | avg vocabCE(raw): 2.1608
+[glim2_01-rank58] B 20400/21973 | loss: 2.9107 | avg vocabCE(raw): 2.1606
+[glim2_01-rank58] B 20500/21973 | loss: 2.9214 | avg vocabCE(raw): 2.1603
+[glim2_01-rank58] B 20600/21973 | loss: 2.9192 | avg vocabCE(raw): 2.1601
+[glim2_01-rank58] B 20700/21973 | loss: 2.9290 | avg vocabCE(raw): 2.1599
+[glim2_01-rank58] B 20800/21973 | loss: 2.9138 | avg vocabCE(raw): 2.1597
+[glim2_01-rank58] B 20900/21973 | loss: 2.9200 | avg vocabCE(raw): 2.1595
+[glim2_01-rank58] B 21000/21973 | loss: 2.9277 | avg vocabCE(raw): 2.1593
+  [MiniVal-glim2_01-rank58] vocabCE: 2.2701 | PPL: 9.68
+[glim2_01-rank58] B 21100/21973 | loss: 2.9124 | avg vocabCE(raw): 2.1591
+[glim2_01-rank58] B 21200/21973 | loss: 2.9249 | avg vocabCE(raw): 2.1589
+[glim2_01-rank58] B 21300/21973 | loss: 2.9279 | avg vocabCE(raw): 2.1587
+[glim2_01-rank58] B 21400/21973 | loss: 2.9212 | avg vocabCE(raw): 2.1585
+[glim2_01-rank58] B 21500/21973 | loss: 2.9278 | avg vocabCE(raw): 2.1583
+[glim2_01-rank58] B 21600/21973 | loss: 2.9332 | avg vocabCE(raw): 2.1581
+[glim2_01-rank58] B 21700/21973 | loss: 2.9244 | avg vocabCE(raw): 2.1580
+[glim2_01-rank58] B 21800/21973 | loss: 2.9130 | avg vocabCE(raw): 2.1578
+[glim2_01-rank58] B 21900/21973 | loss: 2.9454 | avg vocabCE(raw): 2.1576
+
+[RESULT-glim2_01-rank58] Train loss: 2.9618 (vocabCE raw 2.1575) | Val CE: 2.2781 | Val PPL: 9.76 | BPC: 3.2866 | bitBPC: nan
+[DECAY-STATS] rank58/learned
+  L0: decay min=0.0179 med=0.4384 max=0.9990 | >0.9: 21.3% | >0.99: 12.3%
+  L1: decay min=0.0388 med=0.4216 max=0.9990 | >0.9: 23.0% | >0.99: 8.2%
+  L2: decay min=0.0362 med=0.4785 max=0.9990 | >0.9: 25.0% | >0.99: 7.4%
+  L3: decay min=0.0175 med=0.5555 max=0.9990 | >0.9: 27.9% | >0.99: 7.8%
+  L4: decay min=0.0154 med=0.5703 max=0.9990 | >0.9: 25.6% | >0.99: 13.7%
+  L5: decay min=0.0398 med=0.5620 max=0.9990 | >0.9: 24.0% | >0.99: 12.7%
+
+[NATIVE-glim2_01-rank58] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6362 | far_n=73 far=0.1249 | gap=0.5113
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.3727 (낮을수록 자신감)
+[DIST-PRED] front=2.3356 | mid=2.2506 | back=2.2419 | back-front=-0.0937 (음수 클수록 먼 문맥 활용)
+[SAVE-glim2_01-rank58] /content/drive/MyDrive/glim2_01_rank58.pt
+[RNG] glim2_01/rank58/generation: seed=2043
+
+============================================================
+[GEN-glim2_01-rank58] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=21.997 | a=53875.465 | b=35154.594
+[STATE] step=  1 | prev_x=17.083 | a=50248.125 | b=32910.645
+[STATE] step=  5 | prev_x=16.846 | a=74228.391 | b=56603.934
+[STATE] step= 10 | prev_x=19.591 | a=112007.117 | b=76283.000
+[STATE] step= 20 | prev_x=21.321 | a=25022792.000 | b=54054760.000
+[STATE] step= 50 | prev_x=21.285 | a=47277632.000 | b=109186128.000
+[STATE] step=100 | prev_x=16.511 | a=93390240.000 | b=206638448.000
+[RESCALE] '봄비가 내리는 저녁' hits=0 max_scale=1.000e+00
+봄비가 내리는 저녁 시간에 와 있겠지. 그때였다. 가지를 잡고, 어떠한 아기가 나앉아 내 손을 잡았다. 어머니가 난 나를 떠올렸다. 무슨 말을 해도 어깨에서 함담이 나올 것 같았다. 그러면 그것이 어떤 것이 되면 난 고개를 걷어잡고 
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=18.307 | a=7543.287 | b=3622.354
+[STATE] step=  1 | prev_x=16.231 | a=23454.391 | b=11216.111
+[STATE] step=  5 | prev_x=21.940 | a=9536.303 | b=4946.195
+[STATE] step= 10 | prev_x=17.016 | a=7499.738 | b=4491.600
+[STATE] step= 20 | prev_x=15.955 | a=117925.523 | b=86539.984
+[STATE] step= 50 | prev_x=21.111 | a=485722.438 | b=393238.688
+[STATE] step=100 | prev_x=20.313 | a=24711110.000 | b=59483644.000
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이 하이슈트 비틀즈 기품 가지고 있는 문장이 오히려 아름다워. 그런 것들이 어디 있는지 그렇게 말하는 게 많아. 이 모든 거리부터 오늘 나는 아내가 아닌, 말로 대절하는 거다. 말하자면 가장 바뀌지 않는 것인데. 그런
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니 바람이 없는 아들이 우는 것 같았다. 아기는 울적하다. 어머님은 아버지가 잠들어 있는 곳에 왔기 때문에 우리는 어디가 아름다웠는지 아빠가 혼자 아빠를 불러왔다.
+아기는 한참만에 아기를 내었다. 아기는 나가려고 걸음
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=0 max_scale=1.000e+00
+엄마가 전화를 걸어왔다. 마치 무서워하는 바다를 갖고 있는 것 같은 마음에 전화를 했다.
+"그러면 바위 때문이야? 우리 어미 다리를 다 떨어버려야 해."
+"안 그래서 어떻게 하는 게야? 아버지 식구들은 아무 일도 없었나?"
+그는 다시 한
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=0 max_scale=1.000e+00
+한글은 세종대왕이 만든 것입니다. 신이 이 역할에 처해 있을 때에도 한불 후부러 한자를 소장한 세자르의 아우처럼 말이지요."
+"하하! 과연 내 친연이 그렇게 될지 모르겠는가?"
+"하하하. 아주 깊이 살아 있는 세자가 직업 있으니까."
+"
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=0 max_scale=1.000e+00
+인공지능이란 컴퓨터가 모든 판매기술을 통해 수준 중심의 상품화를 하는 것으로 이해되며, 이러한 예비지식을 가지고 있는 사람은 그 지식을 갖고 있어야 하는 것은 피해야 할 일은 아닌지? 그래도 그녀에게 상당히 좋은 아이디어를 얻을 수도 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해 그 친구와 함께 가지 않고 하늘에서 내린 소녀를 보고 자신의 손자에 대해 그럴 수 없다는 사실을 아름다운 것으로 해서 더 좋은 것이다.
+그에게 유명 인사장은 모든 사람들이 아직도 소중하다고 생각하는 이 작고 소중한
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=0 max_scale=1.000e+00
+눈물이 멈추지 않았다.
+이 일이 큰 성공에 무섭게 달라진 줄은 모른다.
+지금까지 나의 신조에 의해 수백만 명의 사람들이 그렇게 마음을 열고 이 세상을 안 갈 것이라고 말했었다. 내가 이런 말을 한 적은 없다. 나는 이런 사람들을 대하고
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=0 max_scale=1.000e+00
+서울의 새벽 지하철은 선화와 동생 양쪽에서 주는 남양 집의 집으로 가서 선화를 찾고 있을 때였다.
+선화는 방 안을 돌아다니면서 용춘을 만나 주는 것들을 생각하니 기분이 원통했고 그때마다 용춘은 아버지의 마음을 알아주고 고개를 끄덕였다.
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 있었다. 그는 그 소년의 목을 가양하였다. 그 어디에서도 소를 만나보지 못하고 하늘을 나는 데 가면 다른 어떤 놈이 누구라고 한 번 산을 돌아보고 싶었던 것이다.
+어린 제자 주미가 자기 어머니를 알아보지 못하였다는
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=0 max_scale=1.000e+00
+교육이 중요한 이유는 아이가 자신의 삶을 평가하기 위해서이며 성과를 내기 위해서는 자신의 성취 결과를 평가할 수 있는 역량을 줄 수 있어야 할 것이다. 그리고 당장 아이에게 적립되지 못하고 나름대로의 학교 내용을 지향하며 경제성과를 우
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 적당하게 경영자에게 많은 집합재료를 쌓아야 한다.
+경축방법은 무역용 등 정보기술, 기술방법 등을 생각하는 것이다. 이렇게 된다면 대부분의 경영이 용이하면서 국내에서 발달한 기업을 진적하기 위해서는 이 역시 정책경쟁
+
+[GEN-glim2_01-rank58] EP 1 완료!
+[DATA-codehead] chars=50,000,000 | train~45,000,000 val=5,000,000(shared) | starts=11,249,936/4,999,744 | batches=21,973 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: glim2_01/codehead (head_mode=codehead, data=50,000,000, ep=1, stride=4)
+######################################################################
+[RNG] glim2_01/codehead/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] codehead/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=codehead | head_mode=codehead | emb_depth=1 | no LIF (본체)
+[PROBE] base 본체 101 tensors 로드+동결. bitproj(29,754 params)만 학습 — convex, 발산 불가.
+[RNG] glim2_01/codehead/train: seed=1043
+
+[START-glim2_01-codehead]
+  Params: 18,975,290 (head/bitproj: 29,754)
+  Batches/EP: 21973
+[glim2_01-codehead] B 0/21973 | loss: 8.2558 | avg vocabCE(raw): 8.2558
+[glim2_01-codehead] B 100/21973 | loss: 5.9025 | avg vocabCE(raw): 7.0648
+[glim2_01-codehead] B 200/21973 | loss: 4.9803 | avg vocabCE(raw): 5.9480
+[glim2_01-codehead] B 300/21973 | loss: 4.7544 | avg vocabCE(raw): 5.3959
+[glim2_01-codehead] B 400/21973 | loss: 4.6684 | avg vocabCE(raw): 5.0721
+[glim2_01-codehead] B 500/21973 | loss: 4.6256 | avg vocabCE(raw): 4.8591
+[glim2_01-codehead] B 600/21973 | loss: 4.5904 | avg vocabCE(raw): 4.7085
+[glim2_01-codehead] B 700/21973 | loss: 4.5834 | avg vocabCE(raw): 4.5971
+[glim2_01-codehead] B 800/21973 | loss: 4.5702 | avg vocabCE(raw): 4.5115
+[glim2_01-codehead] B 900/21973 | loss: 4.5663 | avg vocabCE(raw): 4.4437
+[glim2_01-codehead] B 1000/21973 | loss: 4.5621 | avg vocabCE(raw): 4.3889
+  [MiniVal-glim2_01-codehead] vocabCE: 3.9427 | PPL: 51.56
+[glim2_01-codehead] B 1100/21973 | loss: 4.5455 | avg vocabCE(raw): 4.3436
+[glim2_01-codehead] B 1200/21973 | loss: 4.5441 | avg vocabCE(raw): 4.3054
+[glim2_01-codehead] B 1300/21973 | loss: 4.5470 | avg vocabCE(raw): 4.2729
+[glim2_01-codehead] B 1400/21973 | loss: 4.5550 | avg vocabCE(raw): 4.2450
+[glim2_01-codehead] B 1500/21973 | loss: 4.5307 | avg vocabCE(raw): 4.2207
+[glim2_01-codehead] B 1600/21973 | loss: 4.5636 | avg vocabCE(raw): 4.1993
+[glim2_01-codehead] B 1700/21973 | loss: 4.5491 | avg vocabCE(raw): 4.1804
+[glim2_01-codehead] B 1800/21973 | loss: 4.5393 | avg vocabCE(raw): 4.1636
+[glim2_01-codehead] B 1900/21973 | loss: 4.5677 | avg vocabCE(raw): 4.1486
+[glim2_01-codehead] B 2000/21973 | loss: 4.5423 | avg vocabCE(raw): 4.1350
+  [MiniVal-glim2_01-codehead] vocabCE: 3.9264 | PPL: 50.73
+[glim2_01-codehead] B 2100/21973 | loss: 4.5424 | avg vocabCE(raw): 4.1227
+[glim2_01-codehead] B 2200/21973 | loss: 4.5427 | avg vocabCE(raw): 4.1116
+[glim2_01-codehead] B 2300/21973 | loss: 4.5524 | avg vocabCE(raw): 4.1014
+[glim2_01-codehead] B 2400/21973 | loss: 4.5717 | avg vocabCE(raw): 4.0922
+[glim2_01-codehead] B 2500/21973 | loss: 4.5494 | avg vocabCE(raw): 4.0836
+[glim2_01-codehead] B 2600/21973 | loss: 4.5455 | avg vocabCE(raw): 4.0758
+[glim2_01-codehead] B 2700/21973 | loss: 4.5385 | avg vocabCE(raw): 4.0686
+[glim2_01-codehead] B 2800/21973 | loss: 4.5565 | avg vocabCE(raw): 4.0619
+[glim2_01-codehead] B 2900/21973 | loss: 4.5569 | avg vocabCE(raw): 4.0558
+[glim2_01-codehead] B 3000/21973 | loss: 4.5657 | avg vocabCE(raw): 4.0502
+  [MiniVal-glim2_01-codehead] vocabCE: 3.9445 | PPL: 51.65
+[glim2_01-codehead] B 3100/21973 | loss: 4.5598 | avg vocabCE(raw): 4.0449
+[glim2_01-codehead] B 3200/21973 | loss: 4.5661 | avg vocabCE(raw): 4.0401
+[glim2_01-codehead] B 3300/21973 | loss: 4.5550 | avg vocabCE(raw): 4.0356
+[glim2_01-codehead] B 3400/21973 | loss: 4.5572 | avg vocabCE(raw): 4.0313
+[glim2_01-codehead] B 3500/21973 | loss: 4.5654 | avg vocabCE(raw): 4.0273
+[glim2_01-codehead] B 3600/21973 | loss: 4.5753 | avg vocabCE(raw): 4.0237
+[glim2_01-codehead] B 3700/21973 | loss: 4.5735 | avg vocabCE(raw): 4.0202
+[glim2_01-codehead] B 3800/21973 | loss: 4.5694 | avg vocabCE(raw): 4.0169
+[glim2_01-codehead] B 3900/21973 | loss: 4.5797 | avg vocabCE(raw): 4.0139
+[glim2_01-codehead] B 4000/21973 | loss: 4.5723 | avg vocabCE(raw): 4.0109
+  [MiniVal-glim2_01-codehead] vocabCE: 3.9655 | PPL: 52.75
+[glim2_01-codehead] B 4100/21973 | loss: 4.5836 | avg vocabCE(raw): 4.0082
+[glim2_01-codehead] B 4200/21973 | loss: 4.5638 | avg vocabCE(raw): 4.0056
+[glim2_01-codehead] B 4300/21973 | loss: 4.5795 | avg vocabCE(raw): 4.0031
+[glim2_01-codehead] B 4400/21973 | loss: 4.5714 | avg vocabCE(raw): 4.0007
+[glim2_01-codehead] B 4500/21973 | loss: 4.5679 | avg vocabCE(raw): 3.9985
+[glim2_01-codehead] B 4600/21973 | loss: 4.5956 | avg vocabCE(raw): 3.9965
+[glim2_01-codehead] B 4700/21973 | loss: 4.5891 | avg vocabCE(raw): 3.9945
+[glim2_01-codehead] B 4800/21973 | loss: 4.5776 | avg vocabCE(raw): 3.9926
+[glim2_01-codehead] B 4900/21973 | loss: 4.6018 | avg vocabCE(raw): 3.9908
+[glim2_01-codehead] B 5000/21973 | loss: 4.5730 | avg vocabCE(raw): 3.9892
+  [MiniVal-glim2_01-codehead] vocabCE: 3.9730 | PPL: 53.14
+[glim2_01-codehead] B 5100/21973 | loss: 4.5978 | avg vocabCE(raw): 3.9876
+[glim2_01-codehead] B 5200/21973 | loss: 4.5857 | avg vocabCE(raw): 3.9862
+[glim2_01-codehead] B 5300/21973 | loss: 4.5917 | avg vocabCE(raw): 3.9848
+[glim2_01-codehead] B 5400/21973 | loss: 4.5763 | avg vocabCE(raw): 3.9835
+[glim2_01-codehead] B 5500/21973 | loss: 4.6088 | avg vocabCE(raw): 3.9824
+[glim2_01-codehead] B 5600/21973 | loss: 4.6009 | avg vocabCE(raw): 3.9813
+[glim2_01-codehead] B 5700/21973 | loss: 4.6100 | avg vocabCE(raw): 3.9802
+[glim2_01-codehead] B 5800/21973 | loss: 4.6347 | avg vocabCE(raw): 3.9793
+[glim2_01-codehead] B 5900/21973 | loss: 4.6019 | avg vocabCE(raw): 3.9784
+[glim2_01-codehead] B 6000/21973 | loss: 4.6153 | avg vocabCE(raw): 3.9777
+  [MiniVal-glim2_01-codehead] vocabCE: 3.9921 | PPL: 54.17
+[glim2_01-codehead] B 6100/21973 | loss: 4.6050 | avg vocabCE(raw): 3.9770
+[glim2_01-codehead] B 6200/21973 | loss: 4.6150 | avg vocabCE(raw): 3.9763
+[glim2_01-codehead] B 6300/21973 | loss: 4.6216 | avg vocabCE(raw): 3.9758
+[glim2_01-codehead] B 6400/21973 | loss: 4.6231 | avg vocabCE(raw): 3.9753
+[glim2_01-codehead] B 6500/21973 | loss: 4.6272 | avg vocabCE(raw): 3.9748
+[glim2_01-codehead] B 6600/21973 | loss: 4.6280 | avg vocabCE(raw): 3.9744
+[glim2_01-codehead] B 6700/21973 | loss: 4.6357 | avg vocabCE(raw): 3.9741
+[glim2_01-codehead] B 6800/21973 | loss: 4.6372 | avg vocabCE(raw): 3.9738
+[glim2_01-codehead] B 6900/21973 | loss: 4.6375 | avg vocabCE(raw): 3.9735
+[glim2_01-codehead] B 7000/21973 | loss: 4.6367 | avg vocabCE(raw): 3.9733
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0303 | PPL: 56.28
+[glim2_01-codehead] B 7100/21973 | loss: 4.6320 | avg vocabCE(raw): 3.9731
+[glim2_01-codehead] B 7200/21973 | loss: 4.6635 | avg vocabCE(raw): 3.9729
+[glim2_01-codehead] B 7300/21973 | loss: 4.6558 | avg vocabCE(raw): 3.9727
+[glim2_01-codehead] B 7400/21973 | loss: 4.6415 | avg vocabCE(raw): 3.9726
+[glim2_01-codehead] B 7500/21973 | loss: 4.6425 | avg vocabCE(raw): 3.9726
+[glim2_01-codehead] B 7600/21973 | loss: 4.6571 | avg vocabCE(raw): 3.9725
+[glim2_01-codehead] B 7700/21973 | loss: 4.6553 | avg vocabCE(raw): 3.9724
+[glim2_01-codehead] B 7800/21973 | loss: 4.6442 | avg vocabCE(raw): 3.9724
+[glim2_01-codehead] B 7900/21973 | loss: 4.6412 | avg vocabCE(raw): 3.9724
+[glim2_01-codehead] B 8000/21973 | loss: 4.6687 | avg vocabCE(raw): 3.9724
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0278 | PPL: 56.14
+[glim2_01-codehead] B 8100/21973 | loss: 4.6640 | avg vocabCE(raw): 3.9724
+[glim2_01-codehead] B 8200/21973 | loss: 4.6574 | avg vocabCE(raw): 3.9724
+[glim2_01-codehead] B 8300/21973 | loss: 4.6613 | avg vocabCE(raw): 3.9725
+[glim2_01-codehead] B 8400/21973 | loss: 4.6653 | avg vocabCE(raw): 3.9725
+[glim2_01-codehead] B 8500/21973 | loss: 4.6633 | avg vocabCE(raw): 3.9726
+[glim2_01-codehead] B 8600/21973 | loss: 4.6797 | avg vocabCE(raw): 3.9726
+[glim2_01-codehead] B 8700/21973 | loss: 4.6688 | avg vocabCE(raw): 3.9727
+[glim2_01-codehead] B 8800/21973 | loss: 4.6677 | avg vocabCE(raw): 3.9728
+[glim2_01-codehead] B 8900/21973 | loss: 4.6478 | avg vocabCE(raw): 3.9729
+[glim2_01-codehead] B 9000/21973 | loss: 4.6769 | avg vocabCE(raw): 3.9730
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0454 | PPL: 57.13
+[glim2_01-codehead] B 9100/21973 | loss: 4.6769 | avg vocabCE(raw): 3.9731
+[glim2_01-codehead] B 9200/21973 | loss: 4.6666 | avg vocabCE(raw): 3.9732
+[glim2_01-codehead] B 9300/21973 | loss: 4.6829 | avg vocabCE(raw): 3.9734
+[glim2_01-codehead] B 9400/21973 | loss: 4.6588 | avg vocabCE(raw): 3.9735
+[glim2_01-codehead] B 9500/21973 | loss: 4.6732 | avg vocabCE(raw): 3.9737
+[glim2_01-codehead] B 9600/21973 | loss: 4.6787 | avg vocabCE(raw): 3.9738
+[glim2_01-codehead] B 9700/21973 | loss: 4.6753 | avg vocabCE(raw): 3.9740
+[glim2_01-codehead] B 9800/21973 | loss: 4.6891 | avg vocabCE(raw): 3.9742
+[glim2_01-codehead] B 9900/21973 | loss: 4.6931 | avg vocabCE(raw): 3.9743
+[glim2_01-codehead] B 10000/21973 | loss: 4.6668 | avg vocabCE(raw): 3.9745
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0490 | PPL: 57.34
+[glim2_01-codehead] B 10100/21973 | loss: 4.6868 | avg vocabCE(raw): 3.9747
+[glim2_01-codehead] B 10200/21973 | loss: 4.6732 | avg vocabCE(raw): 3.9749
+[glim2_01-codehead] B 10300/21973 | loss: 4.6805 | avg vocabCE(raw): 3.9751
+[glim2_01-codehead] B 10400/21973 | loss: 4.6860 | avg vocabCE(raw): 3.9753
+[glim2_01-codehead] B 10500/21973 | loss: 4.6953 | avg vocabCE(raw): 3.9755
+[glim2_01-codehead] B 10600/21973 | loss: 4.6842 | avg vocabCE(raw): 3.9758
+[glim2_01-codehead] B 10700/21973 | loss: 4.6952 | avg vocabCE(raw): 3.9760
+[glim2_01-codehead] B 10800/21973 | loss: 4.6932 | avg vocabCE(raw): 3.9762
+[glim2_01-codehead] B 10900/21973 | loss: 4.6765 | avg vocabCE(raw): 3.9765
+[glim2_01-codehead] B 11000/21973 | loss: 4.6923 | avg vocabCE(raw): 3.9768
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0597 | PPL: 57.96
+[glim2_01-codehead] B 11100/21973 | loss: 4.7129 | avg vocabCE(raw): 3.9771
+[glim2_01-codehead] B 11200/21973 | loss: 4.6875 | avg vocabCE(raw): 3.9774
+[glim2_01-codehead] B 11300/21973 | loss: 4.6956 | avg vocabCE(raw): 3.9776
+[glim2_01-codehead] B 11400/21973 | loss: 4.7150 | avg vocabCE(raw): 3.9779
+[glim2_01-codehead] B 11500/21973 | loss: 4.7068 | avg vocabCE(raw): 3.9782
+[glim2_01-codehead] B 11600/21973 | loss: 4.7248 | avg vocabCE(raw): 3.9785
+[glim2_01-codehead] B 11700/21973 | loss: 4.7076 | avg vocabCE(raw): 3.9789
+[glim2_01-codehead] B 11800/21973 | loss: 4.7090 | avg vocabCE(raw): 3.9792
+[glim2_01-codehead] B 11900/21973 | loss: 4.6998 | avg vocabCE(raw): 3.9795
+[glim2_01-codehead] B 12000/21973 | loss: 4.7146 | avg vocabCE(raw): 3.9799
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0796 | PPL: 59.12
+[glim2_01-codehead] B 12100/21973 | loss: 4.7122 | avg vocabCE(raw): 3.9802
+[glim2_01-codehead] B 12200/21973 | loss: 4.6950 | avg vocabCE(raw): 3.9806
+[glim2_01-codehead] B 12300/21973 | loss: 4.7310 | avg vocabCE(raw): 3.9809
+[glim2_01-codehead] B 12400/21973 | loss: 4.6969 | avg vocabCE(raw): 3.9813
+[glim2_01-codehead] B 12500/21973 | loss: 4.7226 | avg vocabCE(raw): 3.9817
+[glim2_01-codehead] B 12600/21973 | loss: 4.7220 | avg vocabCE(raw): 3.9821
+[glim2_01-codehead] B 12700/21973 | loss: 4.7246 | avg vocabCE(raw): 3.9825
+[glim2_01-codehead] B 12800/21973 | loss: 4.7231 | avg vocabCE(raw): 3.9829
+[glim2_01-codehead] B 12900/21973 | loss: 4.7314 | avg vocabCE(raw): 3.9833
+[glim2_01-codehead] B 13000/21973 | loss: 4.7198 | avg vocabCE(raw): 3.9837
+  [MiniVal-glim2_01-codehead] vocabCE: 4.0872 | PPL: 59.57
+[glim2_01-codehead] B 13100/21973 | loss: 4.7194 | avg vocabCE(raw): 3.9841
+[glim2_01-codehead] B 13200/21973 | loss: 4.7306 | avg vocabCE(raw): 3.9845
+[glim2_01-codehead] B 13300/21973 | loss: 4.7371 | avg vocabCE(raw): 3.9849
+[glim2_01-codehead] B 13400/21973 | loss: 4.7279 | avg vocabCE(raw): 3.9854
+[glim2_01-codehead] B 13500/21973 | loss: 4.7460 | avg vocabCE(raw): 3.9858
+[glim2_01-codehead] B 13600/21973 | loss: 4.7222 | avg vocabCE(raw): 3.9862
+[glim2_01-codehead] B 13700/21973 | loss: 4.7477 | avg vocabCE(raw): 3.9867
+[glim2_01-codehead] B 13800/21973 | loss: 4.7392 | avg vocabCE(raw): 3.9871
+[glim2_01-codehead] B 13900/21973 | loss: 4.7300 | avg vocabCE(raw): 3.9876
+[glim2_01-codehead] B 14000/21973 | loss: 4.7679 | avg vocabCE(raw): 3.9880
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1171 | PPL: 61.38
+[glim2_01-codehead] B 14100/21973 | loss: 4.7453 | avg vocabCE(raw): 3.9885
+[glim2_01-codehead] B 14200/21973 | loss: 4.7508 | avg vocabCE(raw): 3.9890
+[glim2_01-codehead] B 14300/21973 | loss: 4.7477 | avg vocabCE(raw): 3.9894
+[glim2_01-codehead] B 14400/21973 | loss: 4.7571 | avg vocabCE(raw): 3.9899
+[glim2_01-codehead] B 14500/21973 | loss: 4.7620 | avg vocabCE(raw): 3.9904
+[glim2_01-codehead] B 14600/21973 | loss: 4.7508 | avg vocabCE(raw): 3.9908
+[glim2_01-codehead] B 14700/21973 | loss: 4.7463 | avg vocabCE(raw): 3.9913
+[glim2_01-codehead] B 14800/21973 | loss: 4.7510 | avg vocabCE(raw): 3.9918
+[glim2_01-codehead] B 14900/21973 | loss: 4.7494 | avg vocabCE(raw): 3.9923
+[glim2_01-codehead] B 15000/21973 | loss: 4.7544 | avg vocabCE(raw): 3.9928
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1363 | PPL: 62.57
+[glim2_01-codehead] B 15100/21973 | loss: 4.7570 | avg vocabCE(raw): 3.9932
+[glim2_01-codehead] B 15200/21973 | loss: 4.7572 | avg vocabCE(raw): 3.9937
+[glim2_01-codehead] B 15300/21973 | loss: 4.7642 | avg vocabCE(raw): 3.9942
+[glim2_01-codehead] B 15400/21973 | loss: 4.7584 | avg vocabCE(raw): 3.9947
+[glim2_01-codehead] B 15500/21973 | loss: 4.7633 | avg vocabCE(raw): 3.9952
+[glim2_01-codehead] B 15600/21973 | loss: 4.7719 | avg vocabCE(raw): 3.9957
+[glim2_01-codehead] B 15700/21973 | loss: 4.7772 | avg vocabCE(raw): 3.9961
+[glim2_01-codehead] B 15800/21973 | loss: 4.7621 | avg vocabCE(raw): 3.9966
+[glim2_01-codehead] B 15900/21973 | loss: 4.7700 | avg vocabCE(raw): 3.9971
+[glim2_01-codehead] B 16000/21973 | loss: 4.7569 | avg vocabCE(raw): 3.9976
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1365 | PPL: 62.58
+[glim2_01-codehead] B 16100/21973 | loss: 4.7720 | avg vocabCE(raw): 3.9981
+[glim2_01-codehead] B 16200/21973 | loss: 4.7648 | avg vocabCE(raw): 3.9986
+[glim2_01-codehead] B 16300/21973 | loss: 4.7846 | avg vocabCE(raw): 3.9990
+[glim2_01-codehead] B 16400/21973 | loss: 4.7764 | avg vocabCE(raw): 3.9995
+[glim2_01-codehead] B 16500/21973 | loss: 4.7835 | avg vocabCE(raw): 4.0000
+[glim2_01-codehead] B 16600/21973 | loss: 4.7704 | avg vocabCE(raw): 4.0005
+[glim2_01-codehead] B 16700/21973 | loss: 4.7802 | avg vocabCE(raw): 4.0010
+[glim2_01-codehead] B 16800/21973 | loss: 4.7845 | avg vocabCE(raw): 4.0014
+[glim2_01-codehead] B 16900/21973 | loss: 4.7656 | avg vocabCE(raw): 4.0019
+[glim2_01-codehead] B 17000/21973 | loss: 4.7752 | avg vocabCE(raw): 4.0024
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1432 | PPL: 63.00
+[glim2_01-codehead] B 17100/21973 | loss: 4.7708 | avg vocabCE(raw): 4.0029
+[glim2_01-codehead] B 17200/21973 | loss: 4.7805 | avg vocabCE(raw): 4.0033
+[glim2_01-codehead] B 17300/21973 | loss: 4.7812 | avg vocabCE(raw): 4.0038
+[glim2_01-codehead] B 17400/21973 | loss: 4.7854 | avg vocabCE(raw): 4.0043
+[glim2_01-codehead] B 17500/21973 | loss: 4.8005 | avg vocabCE(raw): 4.0048
+[glim2_01-codehead] B 17600/21973 | loss: 4.7819 | avg vocabCE(raw): 4.0052
+[glim2_01-codehead] B 17700/21973 | loss: 4.7765 | avg vocabCE(raw): 4.0057
+[glim2_01-codehead] B 17800/21973 | loss: 4.7808 | avg vocabCE(raw): 4.0062
+[glim2_01-codehead] B 17900/21973 | loss: 4.7872 | avg vocabCE(raw): 4.0066
+[glim2_01-codehead] B 18000/21973 | loss: 4.7888 | avg vocabCE(raw): 4.0071
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1526 | PPL: 63.60
+[glim2_01-codehead] B 18100/21973 | loss: 4.7814 | avg vocabCE(raw): 4.0075
+[glim2_01-codehead] B 18200/21973 | loss: 4.7649 | avg vocabCE(raw): 4.0080
+[glim2_01-codehead] B 18300/21973 | loss: 4.7974 | avg vocabCE(raw): 4.0084
+[glim2_01-codehead] B 18400/21973 | loss: 4.7758 | avg vocabCE(raw): 4.0089
+[glim2_01-codehead] B 18500/21973 | loss: 4.8195 | avg vocabCE(raw): 4.0093
+[glim2_01-codehead] B 18600/21973 | loss: 4.7785 | avg vocabCE(raw): 4.0098
+[glim2_01-codehead] B 18700/21973 | loss: 4.7815 | avg vocabCE(raw): 4.0102
+[glim2_01-codehead] B 18800/21973 | loss: 4.7850 | avg vocabCE(raw): 4.0107
+[glim2_01-codehead] B 18900/21973 | loss: 4.7968 | avg vocabCE(raw): 4.0111
+[glim2_01-codehead] B 19000/21973 | loss: 4.7944 | avg vocabCE(raw): 4.0115
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1547 | PPL: 63.73
+[glim2_01-codehead] B 19100/21973 | loss: 4.8042 | avg vocabCE(raw): 4.0119
+[glim2_01-codehead] B 19200/21973 | loss: 4.7996 | avg vocabCE(raw): 4.0124
+[glim2_01-codehead] B 19300/21973 | loss: 4.8063 | avg vocabCE(raw): 4.0128
+[glim2_01-codehead] B 19400/21973 | loss: 4.7971 | avg vocabCE(raw): 4.0132
+[glim2_01-codehead] B 19500/21973 | loss: 4.7874 | avg vocabCE(raw): 4.0136
+[glim2_01-codehead] B 19600/21973 | loss: 4.7705 | avg vocabCE(raw): 4.0140
+[glim2_01-codehead] B 19700/21973 | loss: 4.8090 | avg vocabCE(raw): 4.0144
+[glim2_01-codehead] B 19800/21973 | loss: 4.7858 | avg vocabCE(raw): 4.0148
+[glim2_01-codehead] B 19900/21973 | loss: 4.7754 | avg vocabCE(raw): 4.0152
+[glim2_01-codehead] B 20000/21973 | loss: 4.7938 | avg vocabCE(raw): 4.0156
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1482 | PPL: 63.32
+[glim2_01-codehead] B 20100/21973 | loss: 4.7902 | avg vocabCE(raw): 4.0160
+[glim2_01-codehead] B 20200/21973 | loss: 4.7791 | avg vocabCE(raw): 4.0164
+[glim2_01-codehead] B 20300/21973 | loss: 4.8076 | avg vocabCE(raw): 4.0168
+[glim2_01-codehead] B 20400/21973 | loss: 4.7769 | avg vocabCE(raw): 4.0172
+[glim2_01-codehead] B 20500/21973 | loss: 4.7848 | avg vocabCE(raw): 4.0176
+[glim2_01-codehead] B 20600/21973 | loss: 4.7900 | avg vocabCE(raw): 4.0180
+[glim2_01-codehead] B 20700/21973 | loss: 4.7929 | avg vocabCE(raw): 4.0184
+[glim2_01-codehead] B 20800/21973 | loss: 4.7804 | avg vocabCE(raw): 4.0187
+[glim2_01-codehead] B 20900/21973 | loss: 4.7950 | avg vocabCE(raw): 4.0191
+[glim2_01-codehead] B 21000/21973 | loss: 4.7961 | avg vocabCE(raw): 4.0195
+  [MiniVal-glim2_01-codehead] vocabCE: 4.1488 | PPL: 63.36
+[glim2_01-codehead] B 21100/21973 | loss: 4.7747 | avg vocabCE(raw): 4.0198
+[glim2_01-codehead] B 21200/21973 | loss: 4.7981 | avg vocabCE(raw): 4.0202
+[glim2_01-codehead] B 21300/21973 | loss: 4.7931 | avg vocabCE(raw): 4.0206
+[glim2_01-codehead] B 21400/21973 | loss: 4.7857 | avg vocabCE(raw): 4.0209
+[glim2_01-codehead] B 21500/21973 | loss: 4.7846 | avg vocabCE(raw): 4.0213
+[glim2_01-codehead] B 21600/21973 | loss: 4.8139 | avg vocabCE(raw): 4.0216
+[glim2_01-codehead] B 21700/21973 | loss: 4.7916 | avg vocabCE(raw): 4.0220
+[glim2_01-codehead] B 21800/21973 | loss: 4.7813 | avg vocabCE(raw): 4.0223
+[glim2_01-codehead] B 21900/21973 | loss: 4.8078 | avg vocabCE(raw): 4.0226
+[BIT-REGION-codehead] len(14b)=4.6562 | slot(44b)=5.8685 nats/bit (len≪slot이면 길이 prefix는 이미 공짜 — 02는 슬롯 loss 집중이 정답)
+
+[RESULT-glim2_01-codehead] Train loss: 4.7049 (vocabCE raw 4.0229) | Val CE: 4.1559 | Val PPL: 63.81 | BPC: 5.9957 | bitBPC: 466.5717
+[DECAY-STATS] codehead/learned
+  L0: decay min=0.0179 med=0.4384 max=0.9990 | >0.9: 21.3% | >0.99: 12.3%
+  L1: decay min=0.0388 med=0.4216 max=0.9990 | >0.9: 23.0% | >0.99: 8.2%
+  L2: decay min=0.0362 med=0.4785 max=0.9990 | >0.9: 25.0% | >0.99: 7.4%
+  L3: decay min=0.0175 med=0.5555 max=0.9990 | >0.9: 27.9% | >0.99: 7.8%
+  L4: decay min=0.0154 med=0.5703 max=0.9990 | >0.9: 25.6% | >0.99: 13.7%
+  L5: decay min=0.0398 med=0.5620 max=0.9990 | >0.9: 24.0% | >0.99: 12.7%
+
+[NATIVE-glim2_01-codehead] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6362 | far_n=73 far=0.1249 | gap=0.5113
+[RARE] mode=train_freq<5 n=100 평균 entropy = 5.0264 (낮을수록 자신감)
+[DIST-PRED] front=4.1985 | mid=4.1320 | back=4.1306 | back-front=-0.0678 (음수 클수록 먼 문맥 활용)
+[BIT-VALID] free-bit valid-code rate = 0.0000 (0/262,144)
+[SAVE-glim2_01-codehead] /content/drive/MyDrive/glim2_01_codehead.pt
+[RNG] glim2_01/codehead/generation: seed=2043
+
+============================================================
+[GEN-glim2_01-codehead] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=21.997 | a=53875.465 | b=35154.594
+[STATE] step=  1 | prev_x=19.024 | a=49870.492 | b=32522.211
+[STATE] step=  5 | prev_x=21.301 | a=43591.512 | b=28488.209
+[STATE] step= 10 | prev_x=21.436 | a=340809.750 | b=396964.094
+[STATE] step= 20 | prev_x=16.239 | a=338398.781 | b=391754.250
+[STATE] step= 50 | prev_x=21.554 | a=2412009.750 | b=2268227.250
+[STATE] step=100 | prev_x=21.252 | a=823206400.000 | b=220749792.000
+[RESCALE] '봄비가 내리는 저녁' hits=0 max_scale=1.000e+00
+봄비가 내리는 저녁으로 마음을 다사조인 서앙싀 번덩는 서훙어락!"
+그 개산겔드을 낭눈 더 너눈대로 디고 고궈나 먼 소릴 둘러꺼바리겐 알 주써번쯔러지큰 고겡으로 너널저루 서렁어럼 덜 떼았다.
+"오나, 바라민자" 나닟-올른 "오히혀"(긔
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=18.307 | a=7543.287 | b=3622.354
+[STATE] step=  1 | prev_x=16.231 | a=23454.391 | b=11216.111
+[STATE] step=  5 | prev_x=19.579 | a=18599.619 | b=7900.220
+[STATE] step= 10 | prev_x=21.504 | a=107375.766 | b=52812.945
+[STATE] step= 20 | prev_x=17.035 | a=241288.000 | b=130884.586
+[STATE] step= 50 | prev_x=19.668 | a=598999360.000 | b=204056448.000
+[STATE] step=100 | prev_x=17.490 | a=32748348.000 | b=54671864.000
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이 비그러지믄 거드릐듼 망낭제릐 아루 삭어!"
+"이 살 서란다. 난 날 사루라곷의 누나 값이 어따긴 타그맨의 구너르 상걍허건 어뗘배! 잉- 이 거란 서라겨쥬. 앙, 으임이리로 우릴 아누라라과 어짜리러!"
+"서랄 바러쇼
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니 의비룰끼리 눈살으로 다긍항 )갈 소시파에 시거내맀가 뵈늤더리."
+"으임사, 아니 디더린 감", '구부리가", '꺼디-'(나느넨 아빠'(!(" '호로뷔이 
+껴라() 소리! "( 구버리견"()"리 '
+"비(바라비 스밈
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=7 max_scale=2.054e+01
+엄마가 전화를 걸어왔다."
+"닌 거: 어떼녀. 이개 시래구 얼지""
+스남인더러 '사나?"""
+나늰 겅근증잉 기로 알퍼 
+"고걍히 바라빈듸" 혀"(나늰 !""기부"루가 
+소눠그른 거 낟싸리! 누거다". 노눈가뢰"아리
+
+사러 나간 서룽앤디가
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=0 max_scale=1.000e+00
+한글은 세종대왕이 만든 어르돈 서아프리비어으롸,(난새, 우우(순이너는 허시)."
+여도주겐들은 나을 서다.(거시거지으러 에게 따띠르오, 소 피러 어띵?" "어이 고갱기 하디(나 아시러우, 저 공궁써퍼('!",!"(! ) "
+"서나"! '조
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=0 max_scale=1.000e+00
+인공지능이란 컴퓨터가 거니그랄 나위 없이 무갯샆읏이 너스리를 겅긍지걸 눙피저롱 새!"
+내 굴러아서흔 던킨 허릉 강강기, 니디, 오고무 하카나, 비링, 티 허릐 강 히티싀, 러누거 허리(머를!(시건싱더팀, 지기, ! 어)"., 로노!(리
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해(!(! 긔! 니! 너 아시늰 파이트 멈즤려(시른드로브, 네 ! 일럼브르끄래:"(! "오해"(부보 디으리기"떠더-" 
+히릭아! 니까리이 디퍼겐디그 서(시, 귀 나언 시, 피부(소시퍼드 서시, 거 '우인", '자니!:
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=3 max_scale=1.076e+01
+눈물이 멈추지 않았다.(사람으루그느- 리간디구(키!!" 러널 비셔!" '니! ! !"" 히끄므러지겨! 
+라므리! 아너 래러 뵤" "이 지기"오르거내녀려 버르더라
+르, '다"
+'자리래-", '외쏘'., '듸-',!",""
+"다림아님(시긴
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=2 max_scale=4.465e+01
+서울의 새벽 지하철은 보가져쟈 울겿)일 어루몬-!"
+"이 아기! 이! 느끄미름(우러러(나! 니께! 이 아이길 사르른 서랑 아강이 바랖에 나사라(히까지 처점깨리))"
+긔겅글"(기가 두 반 나읜 오릐펴"
+""키! 키! 아내(나!(!""너!
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이 있이서 우리 서롯사르리 갚의 강안어거키이다."
+
+구룬바! 너늬 하러기 배올랴, 의기너 저기 개걀 조사:
+히러시(소르조이느 파! 어짜도 키트(비, 에걸루, 매꾀다, 서고, 너초러뤄)..
+! 누고 머크르므려 았어", 
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=0 max_scale=1.000e+00
+교육이 중요한 이유는 디조이크!"
+"아히릐고, 어떠서? 요감힌 아지버 겨? 애디러시"
+
+기겁흐르긴 했자(나니의 군 국페건!! 요기 느릌힐 소려-"
+"너 아무! 고카나: 오란 고갸' 우으-!"
+! 오느나 ? 으느, 노리-: 고: 노우밀류
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 갸누리큭 나무(나)아다기(대나먀!"
+"구 자르느리의(우리!! 오해흐릐", 
+"구부링' 히그리 군(시 긴 서랑(주바-수반! 자싸!"
+"사캄즈-고피! 스미거 더 닐거라."
+'시가 디, 미이(나물 아마 기븬이 도나!..
+
+[GEN-glim2_01-codehead] EP 1 완료!
+[DATA-bithead] chars=50,000,000 | train~45,000,000 val=5,000,000(shared) | starts=11,249,936/4,999,744 | batches=21,973 | unk=0 (0.000000%)
+
+
+######################################################################
+# EXPERIMENT: glim2_01/bithead (head_mode=bithead, data=50,000,000, ep=1, stride=4)
+######################################################################
+[RNG] glim2_01/bithead/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] bithead/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=bithead | head_mode=bithead | emb_depth=1 | no LIF (본체)
+[PROBE] base 본체 101 tensors 로드+동결. bitproj(29,754 params)만 학습 — convex, 발산 불가.
+[RNG] glim2_01/bithead/train: seed=1043
+
+[START-glim2_01-bithead]
+  Params: 18,975,290 (head/bitproj: 29,754)
+  Batches/EP: 21973
+[glim2_01-bithead] B 0/21973 | loss: 46.8742 | avg vocabCE(raw): 8.2557
+[glim2_01-bithead] B 100/21973 | loss: 23.9933 | avg vocabCE(raw): 7.2878
+[glim2_01-bithead] B 200/21973 | loss: 13.1420 | avg vocabCE(raw): 6.4051
+[glim2_01-bithead] B 300/21973 | loss: 12.6418 | avg vocabCE(raw): 5.9646
+[glim2_01-bithead] B 400/21973 | loss: 12.6125 | avg vocabCE(raw): 5.7344
+[glim2_01-bithead] B 500/21973 | loss: 12.6218 | avg vocabCE(raw): 5.5944
+[glim2_01-bithead] B 600/21973 | loss: 12.6420 | avg vocabCE(raw): 5.5003
+[glim2_01-bithead] B 700/21973 | loss: 12.6211 | avg vocabCE(raw): 5.4327
+[glim2_01-bithead] B 800/21973 | loss: 12.6031 | avg vocabCE(raw): 5.3818
+[glim2_01-bithead] B 900/21973 | loss: 12.6261 | avg vocabCE(raw): 5.3421
+W0706 13:30:45.871000 1474 torch/_dynamo/convert_frame.py:1743] [0/8] torch._dynamo hit config.recompile_limit (8)
+W0706 13:30:45.871000 1474 torch/_dynamo/convert_frame.py:1743] [0/8]    function: 'forward' (/tmp/ipykernel_1474/3262706008.py:1331)
+W0706 13:30:45.871000 1474 torch/_dynamo/convert_frame.py:1743] [0/8]    last reason: 0/7: GLOBAL_STATE changed: grad_mode 
+W0706 13:30:45.871000 1474 torch/_dynamo/convert_frame.py:1743] [0/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0706 13:30:45.871000 1474 torch/_dynamo/convert_frame.py:1743] [0/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[glim2_01-bithead] B 1000/21973 | loss: 12.5659 | avg vocabCE(raw): 5.3104
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0547 | PPL: 156.75
+[glim2_01-bithead] B 1100/21973 | loss: 12.5785 | avg vocabCE(raw): 5.2844
+[glim2_01-bithead] B 1200/21973 | loss: 12.5541 | avg vocabCE(raw): 5.2628
+[glim2_01-bithead] B 1300/21973 | loss: 12.5717 | avg vocabCE(raw): 5.2444
+[glim2_01-bithead] B 1400/21973 | loss: 12.5728 | avg vocabCE(raw): 5.2287
+[glim2_01-bithead] B 1500/21973 | loss: 12.5424 | avg vocabCE(raw): 5.2150
+[glim2_01-bithead] B 1600/21973 | loss: 12.6455 | avg vocabCE(raw): 5.2030
+[glim2_01-bithead] B 1700/21973 | loss: 12.5688 | avg vocabCE(raw): 5.1924
+[glim2_01-bithead] B 1800/21973 | loss: 12.5565 | avg vocabCE(raw): 5.1830
+[glim2_01-bithead] B 1900/21973 | loss: 12.6253 | avg vocabCE(raw): 5.1746
+[glim2_01-bithead] B 2000/21973 | loss: 12.5533 | avg vocabCE(raw): 5.1670
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0462 | PPL: 155.42
+[glim2_01-bithead] B 2100/21973 | loss: 12.5662 | avg vocabCE(raw): 5.1601
+[glim2_01-bithead] B 2200/21973 | loss: 12.5452 | avg vocabCE(raw): 5.1538
+[glim2_01-bithead] B 2300/21973 | loss: 12.5891 | avg vocabCE(raw): 5.1481
+[glim2_01-bithead] B 2400/21973 | loss: 12.6220 | avg vocabCE(raw): 5.1429
+[glim2_01-bithead] B 2500/21973 | loss: 12.5105 | avg vocabCE(raw): 5.1381
+[glim2_01-bithead] B 2600/21973 | loss: 12.5413 | avg vocabCE(raw): 5.1337
+[glim2_01-bithead] B 2700/21973 | loss: 12.5114 | avg vocabCE(raw): 5.1296
+[glim2_01-bithead] B 2800/21973 | loss: 12.5877 | avg vocabCE(raw): 5.1258
+[glim2_01-bithead] B 2900/21973 | loss: 12.5430 | avg vocabCE(raw): 5.1222
+[glim2_01-bithead] B 3000/21973 | loss: 12.5863 | avg vocabCE(raw): 5.1190
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0563 | PPL: 157.01
+[glim2_01-bithead] B 3100/21973 | loss: 12.5593 | avg vocabCE(raw): 5.1158
+[glim2_01-bithead] B 3200/21973 | loss: 12.5563 | avg vocabCE(raw): 5.1129
+[glim2_01-bithead] B 3300/21973 | loss: 12.5500 | avg vocabCE(raw): 5.1102
+[glim2_01-bithead] B 3400/21973 | loss: 12.5391 | avg vocabCE(raw): 5.1076
+[glim2_01-bithead] B 3500/21973 | loss: 12.5459 | avg vocabCE(raw): 5.1051
+[glim2_01-bithead] B 3600/21973 | loss: 12.5571 | avg vocabCE(raw): 5.1029
+[glim2_01-bithead] B 3700/21973 | loss: 12.5729 | avg vocabCE(raw): 5.1007
+[glim2_01-bithead] B 3800/21973 | loss: 12.5351 | avg vocabCE(raw): 5.0986
+[glim2_01-bithead] B 3900/21973 | loss: 12.5765 | avg vocabCE(raw): 5.0967
+[glim2_01-bithead] B 4000/21973 | loss: 12.5592 | avg vocabCE(raw): 5.0948
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0718 | PPL: 159.46
+[glim2_01-bithead] B 4100/21973 | loss: 12.5759 | avg vocabCE(raw): 5.0930
+[glim2_01-bithead] B 4200/21973 | loss: 12.5191 | avg vocabCE(raw): 5.0913
+[glim2_01-bithead] B 4300/21973 | loss: 12.5484 | avg vocabCE(raw): 5.0897
+[glim2_01-bithead] B 4400/21973 | loss: 12.5174 | avg vocabCE(raw): 5.0881
+[glim2_01-bithead] B 4500/21973 | loss: 12.5140 | avg vocabCE(raw): 5.0867
+[glim2_01-bithead] B 4600/21973 | loss: 12.5709 | avg vocabCE(raw): 5.0853
+[glim2_01-bithead] B 4700/21973 | loss: 12.5735 | avg vocabCE(raw): 5.0839
+[glim2_01-bithead] B 4800/21973 | loss: 12.5333 | avg vocabCE(raw): 5.0826
+[glim2_01-bithead] B 4900/21973 | loss: 12.6002 | avg vocabCE(raw): 5.0814
+[glim2_01-bithead] B 5000/21973 | loss: 12.5295 | avg vocabCE(raw): 5.0802
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0640 | PPL: 158.22
+[glim2_01-bithead] B 5100/21973 | loss: 12.5990 | avg vocabCE(raw): 5.0791
+[glim2_01-bithead] B 5200/21973 | loss: 12.5353 | avg vocabCE(raw): 5.0779
+[glim2_01-bithead] B 5300/21973 | loss: 12.5604 | avg vocabCE(raw): 5.0769
+[glim2_01-bithead] B 5400/21973 | loss: 12.5050 | avg vocabCE(raw): 5.0759
+[glim2_01-bithead] B 5500/21973 | loss: 12.5852 | avg vocabCE(raw): 5.0749
+[glim2_01-bithead] B 5600/21973 | loss: 12.5557 | avg vocabCE(raw): 5.0739
+[glim2_01-bithead] B 5700/21973 | loss: 12.5661 | avg vocabCE(raw): 5.0729
+[glim2_01-bithead] B 5800/21973 | loss: 12.6501 | avg vocabCE(raw): 5.0720
+[glim2_01-bithead] B 5900/21973 | loss: 12.5357 | avg vocabCE(raw): 5.0712
+[glim2_01-bithead] B 6000/21973 | loss: 12.5583 | avg vocabCE(raw): 5.0703
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0543 | PPL: 156.70
+[glim2_01-bithead] B 6100/21973 | loss: 12.5221 | avg vocabCE(raw): 5.0695
+[glim2_01-bithead] B 6200/21973 | loss: 12.5437 | avg vocabCE(raw): 5.0687
+[glim2_01-bithead] B 6300/21973 | loss: 12.5676 | avg vocabCE(raw): 5.0680
+[glim2_01-bithead] B 6400/21973 | loss: 12.5533 | avg vocabCE(raw): 5.0672
+[glim2_01-bithead] B 6500/21973 | loss: 12.5406 | avg vocabCE(raw): 5.0665
+[glim2_01-bithead] B 6600/21973 | loss: 12.5478 | avg vocabCE(raw): 5.0659
+[glim2_01-bithead] B 6700/21973 | loss: 12.5350 | avg vocabCE(raw): 5.0652
+[glim2_01-bithead] B 6800/21973 | loss: 12.5524 | avg vocabCE(raw): 5.0645
+[glim2_01-bithead] B 6900/21973 | loss: 12.5648 | avg vocabCE(raw): 5.0639
+[glim2_01-bithead] B 7000/21973 | loss: 12.5733 | avg vocabCE(raw): 5.0633
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0675 | PPL: 158.77
+[glim2_01-bithead] B 7100/21973 | loss: 12.5498 | avg vocabCE(raw): 5.0627
+[glim2_01-bithead] B 7200/21973 | loss: 12.6092 | avg vocabCE(raw): 5.0621
+[glim2_01-bithead] B 7300/21973 | loss: 12.5800 | avg vocabCE(raw): 5.0615
+[glim2_01-bithead] B 7400/21973 | loss: 12.5350 | avg vocabCE(raw): 5.0610
+[glim2_01-bithead] B 7500/21973 | loss: 12.5334 | avg vocabCE(raw): 5.0605
+[glim2_01-bithead] B 7600/21973 | loss: 12.5722 | avg vocabCE(raw): 5.0600
+[glim2_01-bithead] B 7700/21973 | loss: 12.5754 | avg vocabCE(raw): 5.0594
+[glim2_01-bithead] B 7800/21973 | loss: 12.5505 | avg vocabCE(raw): 5.0590
+[glim2_01-bithead] B 7900/21973 | loss: 12.5314 | avg vocabCE(raw): 5.0585
+[glim2_01-bithead] B 8000/21973 | loss: 12.5802 | avg vocabCE(raw): 5.0580
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0534 | PPL: 156.56
+[glim2_01-bithead] B 8100/21973 | loss: 12.5609 | avg vocabCE(raw): 5.0575
+[glim2_01-bithead] B 8200/21973 | loss: 12.5299 | avg vocabCE(raw): 5.0571
+[glim2_01-bithead] B 8300/21973 | loss: 12.5298 | avg vocabCE(raw): 5.0567
+[glim2_01-bithead] B 8400/21973 | loss: 12.5962 | avg vocabCE(raw): 5.0562
+[glim2_01-bithead] B 8500/21973 | loss: 12.5468 | avg vocabCE(raw): 5.0558
+[glim2_01-bithead] B 8600/21973 | loss: 12.5939 | avg vocabCE(raw): 5.0554
+[glim2_01-bithead] B 8700/21973 | loss: 12.5796 | avg vocabCE(raw): 5.0550
+[glim2_01-bithead] B 8800/21973 | loss: 12.5685 | avg vocabCE(raw): 5.0546
+[glim2_01-bithead] B 8900/21973 | loss: 12.4885 | avg vocabCE(raw): 5.0542
+[glim2_01-bithead] B 9000/21973 | loss: 12.5473 | avg vocabCE(raw): 5.0539
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0615 | PPL: 157.83
+[glim2_01-bithead] B 9100/21973 | loss: 12.5649 | avg vocabCE(raw): 5.0535
+[glim2_01-bithead] B 9200/21973 | loss: 12.5579 | avg vocabCE(raw): 5.0531
+[glim2_01-bithead] B 9300/21973 | loss: 12.5843 | avg vocabCE(raw): 5.0528
+[glim2_01-bithead] B 9400/21973 | loss: 12.4923 | avg vocabCE(raw): 5.0525
+[glim2_01-bithead] B 9500/21973 | loss: 12.5585 | avg vocabCE(raw): 5.0521
+[glim2_01-bithead] B 9600/21973 | loss: 12.5708 | avg vocabCE(raw): 5.0518
+[glim2_01-bithead] B 9700/21973 | loss: 12.5531 | avg vocabCE(raw): 5.0515
+[glim2_01-bithead] B 9800/21973 | loss: 12.5585 | avg vocabCE(raw): 5.0512
+[glim2_01-bithead] B 9900/21973 | loss: 12.6125 | avg vocabCE(raw): 5.0509
+[glim2_01-bithead] B 10000/21973 | loss: 12.5131 | avg vocabCE(raw): 5.0506
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0559 | PPL: 156.95
+[glim2_01-bithead] B 10100/21973 | loss: 12.5731 | avg vocabCE(raw): 5.0503
+[glim2_01-bithead] B 10200/21973 | loss: 12.5278 | avg vocabCE(raw): 5.0500
+[glim2_01-bithead] B 10300/21973 | loss: 12.5370 | avg vocabCE(raw): 5.0497
+[glim2_01-bithead] B 10400/21973 | loss: 12.5736 | avg vocabCE(raw): 5.0494
+[glim2_01-bithead] B 10500/21973 | loss: 12.5709 | avg vocabCE(raw): 5.0491
+[glim2_01-bithead] B 10600/21973 | loss: 12.5252 | avg vocabCE(raw): 5.0489
+[glim2_01-bithead] B 10700/21973 | loss: 12.5589 | avg vocabCE(raw): 5.0486
+[glim2_01-bithead] B 10800/21973 | loss: 12.5631 | avg vocabCE(raw): 5.0483
+[glim2_01-bithead] B 10900/21973 | loss: 12.5006 | avg vocabCE(raw): 5.0481
+[glim2_01-bithead] B 11000/21973 | loss: 12.5430 | avg vocabCE(raw): 5.0478
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0567 | PPL: 157.07
+[glim2_01-bithead] B 11100/21973 | loss: 12.6108 | avg vocabCE(raw): 5.0476
+[glim2_01-bithead] B 11200/21973 | loss: 12.5449 | avg vocabCE(raw): 5.0474
+[glim2_01-bithead] B 11300/21973 | loss: 12.5479 | avg vocabCE(raw): 5.0471
+[glim2_01-bithead] B 11400/21973 | loss: 12.5699 | avg vocabCE(raw): 5.0469
+[glim2_01-bithead] B 11500/21973 | loss: 12.5617 | avg vocabCE(raw): 5.0466
+[glim2_01-bithead] B 11600/21973 | loss: 12.6086 | avg vocabCE(raw): 5.0464
+[glim2_01-bithead] B 11700/21973 | loss: 12.5817 | avg vocabCE(raw): 5.0462
+[glim2_01-bithead] B 11800/21973 | loss: 12.5492 | avg vocabCE(raw): 5.0460
+[glim2_01-bithead] B 11900/21973 | loss: 12.5297 | avg vocabCE(raw): 5.0458
+[glim2_01-bithead] B 12000/21973 | loss: 12.5401 | avg vocabCE(raw): 5.0456
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0630 | PPL: 158.06
+[glim2_01-bithead] B 12100/21973 | loss: 12.5354 | avg vocabCE(raw): 5.0454
+[glim2_01-bithead] B 12200/21973 | loss: 12.4916 | avg vocabCE(raw): 5.0452
+[glim2_01-bithead] B 12300/21973 | loss: 12.5475 | avg vocabCE(raw): 5.0450
+[glim2_01-bithead] B 12400/21973 | loss: 12.4821 | avg vocabCE(raw): 5.0448
+[glim2_01-bithead] B 12500/21973 | loss: 12.5303 | avg vocabCE(raw): 5.0446
+[glim2_01-bithead] B 12600/21973 | loss: 12.5560 | avg vocabCE(raw): 5.0444
+[glim2_01-bithead] B 12700/21973 | loss: 12.5715 | avg vocabCE(raw): 5.0442
+[glim2_01-bithead] B 12800/21973 | loss: 12.5471 | avg vocabCE(raw): 5.0440
+[glim2_01-bithead] B 12900/21973 | loss: 12.5695 | avg vocabCE(raw): 5.0438
+[glim2_01-bithead] B 13000/21973 | loss: 12.5018 | avg vocabCE(raw): 5.0436
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0452 | PPL: 155.27
+[glim2_01-bithead] B 13100/21973 | loss: 12.5204 | avg vocabCE(raw): 5.0434
+[glim2_01-bithead] B 13200/21973 | loss: 12.5616 | avg vocabCE(raw): 5.0432
+[glim2_01-bithead] B 13300/21973 | loss: 12.5843 | avg vocabCE(raw): 5.0431
+[glim2_01-bithead] B 13400/21973 | loss: 12.5422 | avg vocabCE(raw): 5.0429
+[glim2_01-bithead] B 13500/21973 | loss: 12.5501 | avg vocabCE(raw): 5.0427
+[glim2_01-bithead] B 13600/21973 | loss: 12.5031 | avg vocabCE(raw): 5.0426
+[glim2_01-bithead] B 13700/21973 | loss: 12.5499 | avg vocabCE(raw): 5.0424
+[glim2_01-bithead] B 13800/21973 | loss: 12.5278 | avg vocabCE(raw): 5.0422
+[glim2_01-bithead] B 13900/21973 | loss: 12.5172 | avg vocabCE(raw): 5.0421
+[glim2_01-bithead] B 14000/21973 | loss: 12.6078 | avg vocabCE(raw): 5.0419
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0524 | PPL: 156.40
+[glim2_01-bithead] B 14100/21973 | loss: 12.5576 | avg vocabCE(raw): 5.0418
+[glim2_01-bithead] B 14200/21973 | loss: 12.5721 | avg vocabCE(raw): 5.0416
+[glim2_01-bithead] B 14300/21973 | loss: 12.5388 | avg vocabCE(raw): 5.0414
+[glim2_01-bithead] B 14400/21973 | loss: 12.5776 | avg vocabCE(raw): 5.0413
+[glim2_01-bithead] B 14500/21973 | loss: 12.5691 | avg vocabCE(raw): 5.0411
+[glim2_01-bithead] B 14600/21973 | loss: 12.5139 | avg vocabCE(raw): 5.0410
+[glim2_01-bithead] B 14700/21973 | loss: 12.5515 | avg vocabCE(raw): 5.0409
+[glim2_01-bithead] B 14800/21973 | loss: 12.5337 | avg vocabCE(raw): 5.0407
+[glim2_01-bithead] B 14900/21973 | loss: 12.5398 | avg vocabCE(raw): 5.0406
+[glim2_01-bithead] B 15000/21973 | loss: 12.5563 | avg vocabCE(raw): 5.0404
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0607 | PPL: 157.69
+[glim2_01-bithead] B 15100/21973 | loss: 12.5678 | avg vocabCE(raw): 5.0403
+[glim2_01-bithead] B 15200/21973 | loss: 12.5103 | avg vocabCE(raw): 5.0402
+[glim2_01-bithead] B 15300/21973 | loss: 12.5464 | avg vocabCE(raw): 5.0400
+[glim2_01-bithead] B 15400/21973 | loss: 12.5420 | avg vocabCE(raw): 5.0399
+[glim2_01-bithead] B 15500/21973 | loss: 12.5304 | avg vocabCE(raw): 5.0398
+[glim2_01-bithead] B 15600/21973 | loss: 12.5333 | avg vocabCE(raw): 5.0396
+[glim2_01-bithead] B 15700/21973 | loss: 12.5853 | avg vocabCE(raw): 5.0395
+[glim2_01-bithead] B 15800/21973 | loss: 12.5508 | avg vocabCE(raw): 5.0394
+[glim2_01-bithead] B 15900/21973 | loss: 12.5387 | avg vocabCE(raw): 5.0392
+[glim2_01-bithead] B 16000/21973 | loss: 12.5190 | avg vocabCE(raw): 5.0391
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0572 | PPL: 157.16
+[glim2_01-bithead] B 16100/21973 | loss: 12.5444 | avg vocabCE(raw): 5.0390
+[glim2_01-bithead] B 16200/21973 | loss: 12.5423 | avg vocabCE(raw): 5.0389
+[glim2_01-bithead] B 16300/21973 | loss: 12.5786 | avg vocabCE(raw): 5.0387
+[glim2_01-bithead] B 16400/21973 | loss: 12.5568 | avg vocabCE(raw): 5.0386
+[glim2_01-bithead] B 16500/21973 | loss: 12.6055 | avg vocabCE(raw): 5.0385
+[glim2_01-bithead] B 16600/21973 | loss: 12.5300 | avg vocabCE(raw): 5.0384
+[glim2_01-bithead] B 16700/21973 | loss: 12.5855 | avg vocabCE(raw): 5.0383
+[glim2_01-bithead] B 16800/21973 | loss: 12.5844 | avg vocabCE(raw): 5.0382
+[glim2_01-bithead] B 16900/21973 | loss: 12.5171 | avg vocabCE(raw): 5.0380
+[glim2_01-bithead] B 17000/21973 | loss: 12.5330 | avg vocabCE(raw): 5.0379
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0545 | PPL: 156.73
+[glim2_01-bithead] B 17100/21973 | loss: 12.5325 | avg vocabCE(raw): 5.0378
+[glim2_01-bithead] B 17200/21973 | loss: 12.5807 | avg vocabCE(raw): 5.0377
+[glim2_01-bithead] B 17300/21973 | loss: 12.5580 | avg vocabCE(raw): 5.0376
+[glim2_01-bithead] B 17400/21973 | loss: 12.5321 | avg vocabCE(raw): 5.0375
+[glim2_01-bithead] B 17500/21973 | loss: 12.5775 | avg vocabCE(raw): 5.0374
+[glim2_01-bithead] B 17600/21973 | loss: 12.5701 | avg vocabCE(raw): 5.0373
+[glim2_01-bithead] B 17700/21973 | loss: 12.5354 | avg vocabCE(raw): 5.0372
+[glim2_01-bithead] B 17800/21973 | loss: 12.5247 | avg vocabCE(raw): 5.0371
+[glim2_01-bithead] B 17900/21973 | loss: 12.5413 | avg vocabCE(raw): 5.0370
+[glim2_01-bithead] B 18000/21973 | loss: 12.5367 | avg vocabCE(raw): 5.0369
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0585 | PPL: 157.36
+[glim2_01-bithead] B 18100/21973 | loss: 12.5064 | avg vocabCE(raw): 5.0368
+[glim2_01-bithead] B 18200/21973 | loss: 12.4751 | avg vocabCE(raw): 5.0367
+[glim2_01-bithead] B 18300/21973 | loss: 12.5883 | avg vocabCE(raw): 5.0366
+[glim2_01-bithead] B 18400/21973 | loss: 12.5135 | avg vocabCE(raw): 5.0365
+[glim2_01-bithead] B 18500/21973 | loss: 12.6020 | avg vocabCE(raw): 5.0364
+[glim2_01-bithead] B 18600/21973 | loss: 12.4943 | avg vocabCE(raw): 5.0363
+[glim2_01-bithead] B 18700/21973 | loss: 12.5212 | avg vocabCE(raw): 5.0362
+[glim2_01-bithead] B 18800/21973 | loss: 12.5128 | avg vocabCE(raw): 5.0362
+[glim2_01-bithead] B 18900/21973 | loss: 12.5823 | avg vocabCE(raw): 5.0361
+[glim2_01-bithead] B 19000/21973 | loss: 12.5716 | avg vocabCE(raw): 5.0360
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0584 | PPL: 157.35
+[glim2_01-bithead] B 19100/21973 | loss: 12.6133 | avg vocabCE(raw): 5.0359
+[glim2_01-bithead] B 19200/21973 | loss: 12.5754 | avg vocabCE(raw): 5.0358
+[glim2_01-bithead] B 19300/21973 | loss: 12.5650 | avg vocabCE(raw): 5.0357
+[glim2_01-bithead] B 19400/21973 | loss: 12.5569 | avg vocabCE(raw): 5.0356
+[glim2_01-bithead] B 19500/21973 | loss: 12.5646 | avg vocabCE(raw): 5.0355
+[glim2_01-bithead] B 19600/21973 | loss: 12.5141 | avg vocabCE(raw): 5.0355
+[glim2_01-bithead] B 19700/21973 | loss: 12.5746 | avg vocabCE(raw): 5.0354
+[glim2_01-bithead] B 19800/21973 | loss: 12.5167 | avg vocabCE(raw): 5.0353
+[glim2_01-bithead] B 19900/21973 | loss: 12.5177 | avg vocabCE(raw): 5.0352
+[glim2_01-bithead] B 20000/21973 | loss: 12.5871 | avg vocabCE(raw): 5.0352
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0503 | PPL: 156.06
+[glim2_01-bithead] B 20100/21973 | loss: 12.5517 | avg vocabCE(raw): 5.0351
+[glim2_01-bithead] B 20200/21973 | loss: 12.5507 | avg vocabCE(raw): 5.0350
+[glim2_01-bithead] B 20300/21973 | loss: 12.6284 | avg vocabCE(raw): 5.0349
+[glim2_01-bithead] B 20400/21973 | loss: 12.5014 | avg vocabCE(raw): 5.0349
+[glim2_01-bithead] B 20500/21973 | loss: 12.5526 | avg vocabCE(raw): 5.0348
+[glim2_01-bithead] B 20600/21973 | loss: 12.5539 | avg vocabCE(raw): 5.0347
+[glim2_01-bithead] B 20700/21973 | loss: 12.5728 | avg vocabCE(raw): 5.0347
+[glim2_01-bithead] B 20800/21973 | loss: 12.5042 | avg vocabCE(raw): 5.0346
+[glim2_01-bithead] B 20900/21973 | loss: 12.5417 | avg vocabCE(raw): 5.0345
+[glim2_01-bithead] B 21000/21973 | loss: 12.5757 | avg vocabCE(raw): 5.0345
+  [MiniVal-glim2_01-bithead] vocabCE: 5.0524 | PPL: 156.39
+[glim2_01-bithead] B 21100/21973 | loss: 12.5040 | avg vocabCE(raw): 5.0344
+[glim2_01-bithead] B 21200/21973 | loss: 12.5564 | avg vocabCE(raw): 5.0343
+[glim2_01-bithead] B 21300/21973 | loss: 12.5180 | avg vocabCE(raw): 5.0343
+[glim2_01-bithead] B 21400/21973 | loss: 12.5424 | avg vocabCE(raw): 5.0342
+[glim2_01-bithead] B 21500/21973 | loss: 12.5434 | avg vocabCE(raw): 5.0341
+[glim2_01-bithead] B 21600/21973 | loss: 12.5835 | avg vocabCE(raw): 5.0341
+[glim2_01-bithead] B 21700/21973 | loss: 12.5649 | avg vocabCE(raw): 5.0340
+[glim2_01-bithead] B 21800/21973 | loss: 12.5062 | avg vocabCE(raw): 5.0339
+[glim2_01-bithead] B 21900/21973 | loss: 12.6234 | avg vocabCE(raw): 5.0339
+[BIT-REGION-bithead] len(14b)=0.2739 | slot(44b)=0.2006 nats/bit (len≪slot이면 길이 prefix는 이미 공짜 — 02는 슬롯 loss 집중이 정답)
+
+[RESULT-glim2_01-bithead] Train loss: 12.6892 (vocabCE raw 5.0338) | Val CE: 5.0567 | Val PPL: 157.07 | BPC: 7.2953 | bitBPC: 18.2625
+[DECAY-STATS] bithead/learned
+  L0: decay min=0.0179 med=0.4384 max=0.9990 | >0.9: 21.3% | >0.99: 12.3%
+  L1: decay min=0.0388 med=0.4216 max=0.9990 | >0.9: 23.0% | >0.99: 8.2%
+  L2: decay min=0.0362 med=0.4785 max=0.9990 | >0.9: 25.0% | >0.99: 7.4%
+  L3: decay min=0.0175 med=0.5555 max=0.9990 | >0.9: 27.9% | >0.99: 7.8%
+  L4: decay min=0.0154 med=0.5703 max=0.9990 | >0.9: 25.6% | >0.99: 13.7%
+  L5: decay min=0.0398 med=0.5620 max=0.9990 | >0.9: 24.0% | >0.99: 12.7%
+
+[NATIVE-glim2_01-bithead] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6362 | far_n=73 far=0.1249 | gap=0.5113
+[RARE] mode=train_freq<5 n=100 평균 entropy = 6.0167 (낮을수록 자신감)
+[DIST-PRED] front=5.0851 | mid=5.0387 | back=5.0366 | back-front=-0.0485 (음수 클수록 먼 문맥 활용)
+[BIT-VALID] free-bit valid-code rate = 0.4328 (113,451/262,144)
+[SAVE-glim2_01-bithead] /content/drive/MyDrive/glim2_01_bithead.pt
+[RNG] glim2_01/bithead/generation: seed=2043
+
+============================================================
+[GEN-glim2_01-bithead] EP 1 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=21.997 | a=53875.465 | b=35154.594
+[STATE] step=  1 | prev_x=21.818 | a=49875.180 | b=32524.531
+[STATE] step=  5 | prev_x=19.930 | a=136659714048.000 | b=34719813632.000
+[STATE] step= 10 | prev_x=19.818 | a=50587328512.000 | b=12956072960.000
+[STATE] step= 20 | prev_x=21.416 | a=6970457600.000 | b=1791233408.000
+[STATE] step= 50 | prev_x=19.955 | a=566259648.000 | b=669236352.000
+[STATE] step=100 | prev_x=16.582 | a=41105244.000 | b=107744304.000
+[RESCALE] '봄비가 내리는 저녁' hits=1 max_scale=2.205e+00
+봄비가 내리는 저녁응옹)(의닝이).".
+어띄낸 그느꺼이수터이더그! 느끄누부노'느그어시지오(소그롱(디즈그링"어어보구,,"(조너구므꼬으-!"거브렝그
+, 노꼬라도 자쇠로 후투트, 수싱어꾸이고 호뵈너터. -" 우트븨오느잉오-응:( 겅강니드드
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=18.307 | a=7543.287 | b=3622.354
+[STATE] step=  1 | prev_x=20.561 | a=51338960.000 | b=6998876.000
+[STATE] step=  5 | prev_x=22.057 | a=23247846.000 | b=3205726.750
+[STATE] step= 10 | prev_x=19.833 | a=8646246.000 | b=1217925.250
+[STATE] step= 20 | prev_x=22.202 | a=1241391.125 | b=212579.344
+[STATE] step= 50 | prev_x=22.001 | a=11638322.000 | b=37479648.000
+[STATE] step=100 | prev_x=18.112 | a=54619784.000 | b=81588440.000
+[RESCALE] '창문에 맺힌 물방울이' hits=0 max_scale=1.000e+00
+창문에 맺힌 물방울이(쿠깨우미소으도 시저끼트기오기 겅흐끅옹우! 응!(우끼포니가, 호드끼꼬우드디)
+늬구누구어끼끼토. 히고(주망그르 사러 호보붕))오, 호통너로 터츠머꼬!
+노보부구! 도퍼브투고(도까바브 허누? 거기너시')우러꺼티(가다푸긔!
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=0 max_scale=1.000e+00
+오늘 아침에 일어나니-)이고 서통노꺼라오-, 서고)-.(스므리구!, 누거거더이"(구늬쿠사티하이푸우투느오(디두그끄꾸피." 오고,으오"오오모노)오스서어)거꺼레'()."옹겅이이누 노퍼구오-(오고도구그러그
+으로
+도구(두트러즌 겅승기으리드 넌디
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=0 max_scale=1.000e+00
+엄마가 전화를 걸어왔다.(스푀씨소!."
+그늬)니그오느그
+'이껑윙어토프.''"(농너트릐-."(시커디-구-:".
+누서던" -!
+의지서! )((누꺼)!으)!"! :"
+,." 이벙고,!, 옹소다." 노피-,(고호하늬(시즈티!: 고히(늬트리꼬드투
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=0 max_scale=1.000e+00
+한글은 세종대왕이 만든!
+투소도(소도꽁수오느서(고주더드'응누꾸티,.")"우꼬-. )
+수거늬 저흐티나!(숭소누그 바타느기투'"그버리듸(자드토트끄라긔)"
+느르너느부이소긍, 기투. 송후괴꾸-- 송넝오느느그 구틔 후투시.
+-.(노틔우으트 농서두
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=1 max_scale=3.482e+01
+인공지능이란 컴퓨터가(구거싀지가 합성쇠애끄릉의 긱! 응이 선당괴픠어기-그고 누가 고회가"(겅고수어
+스고끼토)오토소'오븨너우므꼬 자구펑외거너기이싀으뤼즈, 시터!
+두 강카포고수거. 거티도(더)농누니(나토스공후가 터제꼬피)(겅깅, 궁고커끼 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=0 max_scale=1.000e+00
+사랑한다는 말을 하지 못해!"
+더!으끼느비디, 상서껀그림: 노토투서- 시정-고기)'이디오으릉깅."
+가싀서투긔 소거듸스기공(소더드 대송툐(당기싱!-위강소깅(노키누이))의):으로" 공스끙고 히고 두 수이기긔"(농하브로.", 고괴삿거비!: 서토소
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=0 max_scale=1.000e+00
+눈물이 멈추지 않았다')"오그랭기노호트아흐너노)흐끄퍼기(크롱느느그
+토소서으티호! 두(디더니!!,)'잉오호- 기고니소니 상구! 도나느싀))노티늬 새우티
+의기희도! 공소드르기! 서븨니우느!(수순느루
+이가., 호소끼끼! 늬너저끼으그루'-
+소
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=0 max_scale=1.000e+00
+서울의 새벽 지하철은 저파렌그끄리꺼기)!. 히터트끄러트어딩,(수너디고히그거고-(구버토누기!"
+늬티스보의 가송교포옹긔,(크리모-고아노소느
+(강공긍구!), 소토구)'
+긔)요!",(, 긔- 주어오(코프픠 커시어)?
+-(-! 후거주우고이트,(
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=0 max_scale=1.000e+00
+옛날 옛적에 한 소년이"소꼬링이어구., 후두그릭),"의!(능자소티우느!)고!.
+흐로나노고기으까소너오이가 너버라시아너스:(너추고우츠꼬토트
+: 나누소긔 어틔의(나무너피디(궁더너르!"외호듸'(눙니거스
+나우차오,! 그 하나-엉너코고응',!(수히
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=1 max_scale=1.042e+00
+교육이 중요한 이유는 각)고-)잉의!(깅딩-이서: 긔수호두(공호크티, 너추토꼬고
+-! 허구구, 너노터거기그기, 네거키소노어!)의 더(자주 노티어그리으듸"(주기거호그티)니!):"으끄보노(더))우기히구!(니더브. 거도두- 호소공구,,(가늬
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=0 max_scale=1.000e+00
+환경을 보호하기 위해서는 도부노외거서오끄꾸르도"오드부느"그끼꺼히-오브더기(시거부느디!'소으꽁(기바구느)
+드라해브!, 농두비교스도 넉나터(누허누니으꾀 서-으꼬 스패머'(나오기구으루,(나이저 보서(두)
+호소토소드(코피)호누어드)그루크요.(구너
+
+[GEN-glim2_01-bithead] EP 1 완료!
+
+
+============================================================================================================================================
+GLIM2 01 — Bit-native Head Ladder (base / codehead / bithead, 50M EP1, 본체 동결)
+============================================================================================================================================
+
+Track           Params      HeadP  TrainRaw    ValCE  ValPPL     BPC   bitBPC  bitLen  bitSlot   Valid   GahGap  RareEnt    DistF    DistB     ΔB-F
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+base        20,259,329  1,313,793    2.0051   1.9945    7.35  2.8774      nan     nan      nan     nan   0.5113   4.2293   2.0742   1.9447  -0.1296
+rank58      19,126,389    180,853    2.1575   2.2781    9.76  3.2866      nan     nan      nan     nan   0.5113   4.3727   2.3356   2.2419  -0.0937
+codehead    18,975,290     29,754    4.0229   4.1559   63.81  5.9957 466.5717  4.6562   5.8685  0.0000   0.5113   5.0264   4.1985   4.1306  -0.0678
+bithead     18,975,290     29,754    5.0338   5.0567  157.07  7.2953  18.2625  0.2739   0.2006  0.4328   0.5113   6.0167   5.0851   5.0366  -0.0485
+
+Track     |   iMedHL   iTop10   iMaxHL  i>.9% i>.99% |   lMedHL   lTop10   lMaxHL  l>.9% l>.99%
+--------------------------------------------------------------------------------------------------------------------------------------------
+base      |    1.611    71.18    256.0   32.4   10.4 |    1.007    71.84    693.1   24.5   10.4
+rank58    |    1.611    71.18    256.0   32.4   10.4 |    1.007    71.84    693.1   24.5   10.4
+codehead  |    1.611    71.18    256.0   32.4   10.4 |    1.007    71.84    693.1   24.5   10.4
+bithead   |    1.611    71.18    256.0   32.4   10.4 |    1.007    71.84    693.1   24.5   10.4
+
+[판정1a] rank58 PPL - base PPL = +2.410 (58차원 병목의 비용)
+[판정1b] codehead PPL - rank58 PPL = +54.052 (고정 코드북 기하의 비용)
+[판정1]  codehead PPL - base PPL = +56.462 (±0.1 이내면 출력 의미가 코드 기하에 선형 접근 가능 — head 97% 절감 공짜)
+         해석: 1a가 크면 rank 병목이 주범 / 1b가 크면 코드북 기하가 주범.
+[판정2] bithead bitBPC = 18.2625 vs base BPC = 2.8774 | 유효 코드율 = 0.4328
+        비교는 단방향: bitBPC ≤ base BPC = 진짜 승리(2^58 핸디캡 극복) → (b)BNN/(c)VSA 개시. bitBPC > base BPC = 판정 불가(패배 아님) → 유효 코드율+생성 정성+RareEnt로 종합 판정.
+[SAVE] All results → /content/drive/MyDrive/glim2_01_results.json

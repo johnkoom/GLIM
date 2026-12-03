@@ -1,0 +1,79 @@
+{
+  "code_version": "GLIM3_117F_FINALIZE_BLIND_AUDIT_v1",
+  "seal": {
+    "audit_sha256": "91b8d5311ed5cc8ec02d2575a92f240ce2f793fb17991ebbfe886bd778c1463b",
+    "manual_labels_sha256": "bf780f499d9320f93316c24531d98a0e0bb90e897089ec4950095564b150817c",
+    "labels_frozen_before_unblinding": true
+  },
+  "sample": {
+    "SOP": 128,
+    "OP_NO_S": 128
+  },
+  "manual_audit": {
+    "SOP_valid_same_event": {
+      "k": 11,
+      "n": 128,
+      "rate": 0.0859375,
+      "wilson95_low": 0.04866313137138619,
+      "wilson95_high": 0.14734091054261295
+    },
+    "SOP_same_scope_any": {
+      "k": 12,
+      "n": 128,
+      "rate": 0.09375,
+      "wilson95_low": 0.054443804399147026,
+      "wilson95_high": 0.15672997257307855
+    },
+    "OP_NO_S_valid_omission": {
+      "k": 30,
+      "n": 128,
+      "rate": 0.234375,
+      "wilson95_low": 0.16939357691207274,
+      "wilson95_high": 0.31483543110822865
+    },
+    "OP_NO_S_prior_subject_carry": {
+      "k": 19,
+      "n": 30,
+      "rate": 0.6333333333333333,
+      "wilson95_low": 0.4551356365479487,
+      "wilson95_high": 0.7812607919389929
+    },
+    "OP_NO_S_false_no_subject_due_explicit_subject": {
+      "k": 89,
+      "n": 128,
+      "rate": 0.6953125,
+      "wilson95_low": 0.6108489916080531,
+      "wilson95_high": 0.7683943848476078
+    }
+  },
+  "corpus_proxy_rates": {
+    "SOP": 0.20140743289745355,
+    "OP_NO_S": 0.29924466620784584,
+    "OP_NO_S_prior_subject_surface_within_4": 0.8363394874684483
+  },
+  "precision_only_corrected_rates": {
+    "SOP": 0.017308451264624915,
+    "OP_NO_S": 0.07013546864246387,
+    "warning": "Detector precision correction only; false negatives were not audited, so these are not recall-corrected prevalence estimates."
+  },
+  "registered_discourse_accumulator_gates": {
+    "corrected_SOP_le_0_25": true,
+    "corrected_OP_ge_corrected_SOP": true,
+    "carry_rate_ge_0_50": true,
+    "all_key_wilson_lowers_gt_0_40": false,
+    "pass": false
+  },
+  "registered_scanner_over_pruning_gates": {
+    "117D_has_subject_width8_or_episode": true,
+    "117E_subject_episode_is_zero": true,
+    "general_explicit_subject_nonzero": true,
+    "pass": true,
+    "117D_subject_width8_cells": 1,
+    "117D_subject_episodes": 33,
+    "117E_subject_width8_cells": 1,
+    "117E_subject_episodes": 0,
+    "general_explicit_subject_count": 234266
+  },
+  "verdict": "SCANNER_OVER_PRUNING_CONFIRMED__DISCOURSE_ACCUMULATOR_NOT_YET_JUSTIFIED",
+  "claim_boundary": "The carry signal is conditional on 30 audited valid omission events. Natural-discourse coreference, 114D natural read, frozen 101 BPC, binding, and generation remain untested."
+}

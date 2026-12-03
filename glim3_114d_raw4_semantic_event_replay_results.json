@@ -1,0 +1,1984 @@
+{
+  "code_version": "GLIM3_114D_RAW4_SEMANTIC_EVENT_REPLAY_LOCAL",
+  "verdict": "RAW4_SEMANTIC_EVENT_REPLAY_PASS",
+  "claim_boundary": "A pass is task-level compositional evidence on the same sealed KorLex relation set used by 114C: corpus-derived raw4 signatures can select one of eight semantic event slots and exactly replay an entity frame address. It is not an independent-label replication, natural sentence event scanner, coreference result, unknown-query abstention solution, BPC gain, generation gain, or 101 integration result.",
+  "source": {
+    "code": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_114D_RAW4_SEMANTIC_EVENT_REPLAY_LOCAL.py",
+    "code_sha256": "29e03af7db268f8aafa45487045127efc98cfdd4f39a92538526fab50defa507",
+    "card": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_114D_실험카드.md",
+    "card_sha256": "feeb4fea9f4a809d840bc98c3ab71818232917011771f8fbe0305c8333183908",
+    "source_114c_results": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_114c_raw4_gleom_relation_scale_results.json",
+    "source_114c_results_sha256": "478942b5eac29da83818922223e243ad723f821473f9c724c7ec1f866dd2905f",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf",
+    "korlex_root": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\external_eval\\Korlex-Embedding-model",
+    "korlex_commit": "d80fc8444e4aff125816820ce652fefb3f1da9ee",
+    "relation_labels": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\external_eval\\Korlex-Embedding-model\\Korlex\\KorLex_API\\transR\\new_korean_simlex_shp_transR.txt",
+    "relation_labels_sha256": "0036c4e99c23b9ad6d5646ef6c3b7e3596828f72ec81e1916c6fd4676ccafc5e",
+    "sense_inventory": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\external_eval\\Korlex-Embedding-model\\Korlex\\KorLex_API\\KorLex_api\\all_kwn_korean_synsets_vocab.json",
+    "sense_inventory_sha256": "d852c375b809349046609cc8606d41b9c0358d1d2a84935fb31f449e8e33c8e8",
+    "dependency_104a_sha256": "e96e1ed608202a4581ff0917278875bf00c6d951d055cbdaf6d2913b88806a0c",
+    "dependency_104c_sha256": "60447869b6c5d9b1082120a057b9c2eb4229de331286b4601beddc14a58015f6",
+    "dependency_114a_sha256": "43838a2ccc97bd8b32d4be71748d80a9cf41e2443f7b1f58f08d24c23474333b",
+    "dependency_114b_sha256": "fae70268b7481a85f7cddf345ff9bce3665bf1d459bcdc935475264deb63c6b1",
+    "dependency_114c_sha256": "fccdda6e90c6320b85bd8fe941e4161285ee30e7c95e3631f57540f54aa89518"
+  },
+  "configuration": {
+    "seed": 114040101,
+    "selection_chars": 200000000,
+    "collision_observation_chars": 450000000,
+    "vocabulary": 20000,
+    "top_k_per_direction": 16,
+    "raw4_weight": "min(exact_count,15) for count>=2",
+    "signature_bits": 256,
+    "episode_width": 8,
+    "episodes": 144,
+    "episode_controls": 32,
+    "roles": 2,
+    "entity_swaps": 2,
+    "tie_policy": "abstain"
+  },
+  "verification": {
+    "exact_word_inverse": true,
+    "episode_derangements": 32,
+    "derangement_fixed_points": 0,
+    "packed_xnor": true
+  },
+  "source_114c_integrity": {
+    "result_file_exists": true,
+    "114c_code_hash_match": true,
+    "114c_card_hash_match": true,
+    "relation_hash_match": true,
+    "inventory_hash_match": true,
+    "vocabulary_hash_registered": true,
+    "selection_registered": true,
+    "passed": true
+  },
+  "external_label_audit": {
+    "inventory_entries": 136944,
+    "inventory_unique_surfaces": 130252,
+    "relation_parsed_rows": 2221,
+    "relation_malformed_or_nontriple_rows": 0,
+    "relation_unique_surface_pairs": 2153,
+    "known_near_surface_pairs_ge_one_third": 345
+  },
+  "preflight": {
+    "pair_selection": {
+      "undirected_pairs": 72,
+      "directed_pairs": 144,
+      "endpoints": 87,
+      "components": 26,
+      "component_pair_sizes": [
+        8,
+        1,
+        3,
+        14,
+        1,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        7,
+        4,
+        1
+      ]
+    },
+    "episode_manifest": {
+      "episodes": 144,
+      "width": 8,
+      "relation_queries": 1152,
+      "entity_replay_queries": 4608,
+      "directed_anchor_coverage": 144,
+      "directed_anchor_count_min": 1,
+      "directed_anchor_count_max": 1,
+      "unique_episode_keys": 144,
+      "query_duplicates_within_episode": 0,
+      "target_duplicates_within_episode": 0,
+      "off_diagonal_known_near_leaks": 0,
+      "off_diagonal_root_overlap_leaks": 0,
+      "control_mappings": 4608,
+      "control_fixed_points": 0,
+      "control_endpoint_multiset_mismatches": 0,
+      "episode_manifest_sha256": "068106fd2bde83316fa21fe1f425127592bb4c8b1294b82dec4fe2de859e3899"
+    },
+    "known_near_pairs_ge_one_fourth": 1132
+  },
+  "graph": {
+    "train_words": 109768251,
+    "boundaries": 10994616,
+    "selection_prefix_chars": 200000000,
+    "collision_observation_chars": 450000000,
+    "vocabulary_frozen_from_prefix": true,
+    "ordered_vocabulary_sha256": "9defab999d53abb45122901a1419d97ec349ed8e319b8257fdceda77137477d9",
+    "vocabulary": 20000,
+    "forced_endpoints": 100,
+    "in_vocab_events_candidate_pass": 75721066,
+    "candidate_transitions": 48077229,
+    "exact_transitions": 48077229,
+    "exact_outgoing_edges": 310897,
+    "exact_incoming_edges": 319789,
+    "candidate_out_slots": 310897,
+    "candidate_in_slots": 319789,
+    "row_max": 16,
+    "top_k": 16,
+    "max_outgoing_edges_bound": 320000,
+    "max_incoming_edges_bound": 320000,
+    "address_payload_bytes": 486845,
+    "address_collisions": 0
+  },
+  "relation": {
+    "queries": 1152,
+    "aligned_correct": 318,
+    "aligned_accuracy": 0.2760416666666667,
+    "unique_top1_rate": 0.921875,
+    "ties_or_abstentions": 90,
+    "control_accuracies": [
+      0.09635416666666667,
+      0.0920138888888889,
+      0.08072916666666667,
+      0.0920138888888889,
+      0.08246527777777778,
+      0.0920138888888889,
+      0.0876736111111111,
+      0.09809027777777778,
+      0.09288194444444445,
+      0.09375,
+      0.1154513888888889,
+      0.11458333333333333,
+      0.09375,
+      0.0998263888888889,
+      0.0920138888888889,
+      0.0876736111111111,
+      0.0798611111111111,
+      0.08506944444444445,
+      0.08159722222222222,
+      0.10416666666666667,
+      0.08940972222222222,
+      0.08680555555555555,
+      0.09375,
+      0.078125,
+      0.08940972222222222,
+      0.09809027777777778,
+      0.0954861111111111,
+      0.09375,
+      0.10503472222222222,
+      0.08506944444444445,
+      0.08333333333333333,
+      0.09288194444444445
+    ],
+    "control_p95_accuracy": 0.11458333333333333,
+    "control_max_accuracy": 0.1154513888888889,
+    "strongest_control_index": 10,
+    "aligned_minus_control_p95": 0.16145833333333337,
+    "aligned_minus_control_max": 0.1605902777777778,
+    "component_bootstrap_vs_strongest_control": {
+      "components": 26,
+      "directed_pair_first_then_component_equal_weight": true,
+      "samples": 4000,
+      "mean": 0.22779246165174574,
+      "ci95_low": 0.09410526834530958,
+      "ci95_high": 0.37272812177045683,
+      "per_component_gap": [
+        -0.011431277056277063,
+        0.6681818181818182,
+        0.3349882688117982,
+        0.06641156462585034,
+        0.2222222222222222,
+        0.1664021164021164,
+        0.08333333333333333,
+        0.6633089133089133,
+        -0.10170454545454546,
+        -0.20555555555555555,
+        -0.10714285714285714,
+        0.021527777777777785,
+        0.3755681818181818,
+        0.6041666666666667,
+        0.15313492063492062,
+        0.15109890109890112,
+        0.9166666666666667,
+        -0.20512820512820512,
+        0.3611111111111111,
+        -0.10555555555555556,
+        0.5404040404040404,
+        -0.25681818181818183,
+        1.0,
+        -0.17009894867037725,
+        0.013068181818181826,
+        0.7444444444444445
+      ]
+    }
+  },
+  "replay": {
+    "queries": 4608,
+    "exact_entity_replay_accuracy": 0.2760416666666667,
+    "actor_accuracy": 0.2760416666666667,
+    "patient_accuracy": 0.2760416666666667,
+    "correctly_selected_swap_pairs": 636,
+    "correctly_selected_swap_flip_rate": 1.0,
+    "inverse_frame_mismatches": 0
+  },
+  "integrity": {
+    "packed_xnor_mismatches": 0,
+    "exact_address_texts": 119,
+    "exact_address_collisions": 0,
+    "exact_address_inverse_mismatches": 0
+  },
+  "efficiency": {
+    "episode_width": 8,
+    "signature_bits": 256,
+    "logical_64bit_popcounts_per_query": 32,
+    "event_address_bytes_max_per_slot": 73,
+    "signature_storage_bytes": 640000,
+    "exact_address_payload_bytes": 486845,
+    "outgoing_edges": 310897,
+    "incoming_edges": 319789,
+    "graph_storage_order": "O(V*K)",
+    "signature_storage_order": "O(V)",
+    "vocabulary_pair_table_entries": 0,
+    "attention_n2": 0,
+    "persistent_hidden_or_logit_addition": 0,
+    "learned_float_parameters": 0,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "runtime_relation_read": "8 candidates x packed 256-bit XNOR+popcount"
+  },
+  "score_samples": [
+    {
+      "episode": 0,
+      "query": "법인",
+      "expected_relation": "업체",
+      "predicted_relation": "동물",
+      "scores": [
+        150,
+        125,
+        136,
+        153,
+        142,
+        124,
+        132,
+        130
+      ],
+      "correct": false
+    },
+    {
+      "episode": 0,
+      "query": "인치",
+      "expected_relation": "야드",
+      "predicted_relation": "야드",
+      "scores": [
+        135,
+        234,
+        113,
+        122,
+        117,
+        133,
+        131,
+        141
+      ],
+      "correct": true
+    },
+    {
+      "episode": 0,
+      "query": "분통",
+      "expected_relation": "욕구불만",
+      "predicted_relation": "욕구불만",
+      "scores": [
+        119,
+        114,
+        137,
+        134,
+        117,
+        121,
+        133,
+        119
+      ],
+      "correct": true
+    },
+    {
+      "episode": 0,
+      "query": "개인",
+      "expected_relation": "동물",
+      "predicted_relation": "동물",
+      "scores": [
+        131,
+        122,
+        129,
+        144,
+        129,
+        119,
+        127,
+        125
+      ],
+      "correct": true
+    },
+    {
+      "episode": 0,
+      "query": "단검",
+      "expected_relation": "대포",
+      "predicted_relation": "대포",
+      "scores": [
+        135,
+        130,
+        119,
+        144,
+        157,
+        135,
+        139,
+        121
+      ],
+      "correct": true
+    },
+    {
+      "episode": 0,
+      "query": "소파",
+      "expected_relation": "의자",
+      "predicted_relation": "의자",
+      "scores": [
+        141,
+        128,
+        123,
+        146,
+        139,
+        153,
+        135,
+        149
+      ],
+      "correct": true
+    },
+    {
+      "episode": 0,
+      "query": "혼령",
+      "expected_relation": "하늘",
+      "predicted_relation": "하늘",
+      "scores": [
+        127,
+        120,
+        133,
+        138,
+        119,
+        123,
+        141,
+        137
+      ],
+      "correct": true
+    },
+    {
+      "episode": 0,
+      "query": "변소",
+      "expected_relation": "주방",
+      "predicted_relation": "주방",
+      "scores": [
+        122,
+        131,
+        128,
+        129,
+        130,
+        138,
+        118,
+        148
+      ],
+      "correct": true
+    },
+    {
+      "episode": 1,
+      "query": "자식",
+      "expected_relation": "아들",
+      "predicted_relation": "리더",
+      "scores": [
+        130,
+        122,
+        134,
+        126,
+        134,
+        128,
+        141,
+        129
+      ],
+      "correct": false
+    },
+    {
+      "episode": 1,
+      "query": "변소",
+      "expected_relation": "침실",
+      "predicted_relation": "사발",
+      "scores": [
+        132,
+        132,
+        134,
+        136,
+        128,
+        122,
+        125,
+        117
+      ],
+      "correct": false
+    },
+    {
+      "episode": 1,
+      "query": "후보자",
+      "expected_relation": "성공인",
+      "predicted_relation": "법인",
+      "scores": [
+        138,
+        136,
+        130,
+        116,
+        130,
+        174,
+        139,
+        145
+      ],
+      "correct": false
+    },
+    {
+      "episode": 1,
+      "query": "접시",
+      "expected_relation": "사발",
+      "predicted_relation": "사발",
+      "scores": [
+        125,
+        121,
+        133,
+        153,
+        113,
+        113,
+        114,
+        112
+      ],
+      "correct": true
+    },
+    {
+      "episode": 1,
+      "query": "분통",
+      "expected_relation": "욕구불만",
+      "predicted_relation": "리더",
+      "scores": [
+        127,
+        125,
+        121,
+        127,
+        137,
+        113,
+        142,
+        130
+      ],
+      "correct": false
+    },
+    {
+      "episode": 1,
+      "query": "기업소",
+      "expected_relation": "법인",
+      "predicted_relation": "개인",
+      "scores": [
+        121,
+        109,
+        119,
+        123,
+        129,
+        123,
+        134,
+        138
+      ],
+      "correct": false
+    },
+    {
+      "episode": 1,
+      "query": "코치",
+      "expected_relation": "리더",
+      "predicted_relation": null,
+      "scores": [
+        127,
+        121,
+        119,
+        133,
+        133,
+        127,
+        130,
+        128
+      ],
+      "correct": false
+    },
+    {
+      "episode": 1,
+      "query": "동물",
+      "expected_relation": "개인",
+      "predicted_relation": "법인",
+      "scores": [
+        139,
+        131,
+        131,
+        121,
+        119,
+        153,
+        132,
+        144
+      ],
+      "correct": false
+    },
+    {
+      "episode": 2,
+      "query": "어깨",
+      "expected_relation": "몸통",
+      "predicted_relation": "햇빛",
+      "scores": [
+        132,
+        103,
+        120,
+        120,
+        114,
+        130,
+        133,
+        137
+      ],
+      "correct": false
+    },
+    {
+      "episode": 2,
+      "query": "의전",
+      "expected_relation": "페스티벌",
+      "predicted_relation": "페스티벌",
+      "scores": [
+        135,
+        138,
+        123,
+        125,
+        133,
+        123,
+        118,
+        132
+      ],
+      "correct": true
+    },
+    {
+      "episode": 2,
+      "query": "이야기",
+      "expected_relation": "주제",
+      "predicted_relation": "아동",
+      "scores": [
+        137,
+        126,
+        125,
+        139,
+        129,
+        143,
+        128,
+        128
+      ],
+      "correct": false
+    },
+    {
+      "episode": 2,
+      "query": "바다",
+      "expected_relation": "해양",
+      "predicted_relation": "햇빛",
+      "scores": [
+        137,
+        136,
+        143,
+        123,
+        127,
+        133,
+        126,
+        152
+      ],
+      "correct": false
+    },
+    {
+      "episode": 2,
+      "query": "하느님",
+      "expected_relation": "유령",
+      "predicted_relation": "몸통",
+      "scores": [
+        140,
+        123,
+        130,
+        136,
+        126,
+        118,
+        127,
+        115
+      ],
+      "correct": false
+    },
+    {
+      "episode": 2,
+      "query": "대인",
+      "expected_relation": "아동",
+      "predicted_relation": "유령",
+      "scores": [
+        135,
+        120,
+        133,
+        137,
+        141,
+        129,
+        126,
+        128
+      ],
+      "correct": false
+    },
+    {
+      "episode": 2,
+      "query": "대포",
+      "expected_relation": "단검",
+      "predicted_relation": "단검",
+      "scores": [
+        128,
+        137,
+        128,
+        130,
+        132,
+        124,
+        157,
+        127
+      ],
+      "correct": true
+    },
+    {
+      "episode": 2,
+      "query": "광선",
+      "expected_relation": "햇빛",
+      "predicted_relation": "햇빛",
+      "scores": [
+        142,
+        123,
+        136,
+        128,
+        148,
+        118,
+        129,
+        151
+      ],
+      "correct": true
+    }
+  ],
+  "pair_outcomes": [
+    {
+      "directed_id": 0,
+      "query": "개인",
+      "target": "동물",
+      "component": 0,
+      "occurrences": 4,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 1,
+      "query": "동물",
+      "target": "개인",
+      "component": 0,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 2,
+      "query": "광선",
+      "target": "햇빛",
+      "component": 1,
+      "occurrences": 11,
+      "aligned_accuracy": 0.6363636363636364,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 3,
+      "query": "햇빛",
+      "target": "광선",
+      "component": 1,
+      "occurrences": 10,
+      "aligned_accuracy": 0.8,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 4,
+      "query": "구름",
+      "target": "날씨",
+      "component": 2,
+      "occurrences": 11,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 5,
+      "query": "날씨",
+      "target": "구름",
+      "component": 2,
+      "occurrences": 4,
+      "aligned_accuracy": 0.75,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 6,
+      "query": "구름",
+      "target": "안개",
+      "component": 2,
+      "occurrences": 17,
+      "aligned_accuracy": 0.4117647058823529,
+      "strongest_control_accuracy": 0.11764705882352941
+    },
+    {
+      "directed_id": 7,
+      "query": "안개",
+      "target": "구름",
+      "component": 2,
+      "occurrences": 13,
+      "aligned_accuracy": 0.23076923076923078,
+      "strongest_control_accuracy": 0.15384615384615385
+    },
+    {
+      "directed_id": 8,
+      "query": "구름",
+      "target": "폭풍",
+      "component": 2,
+      "occurrences": 10,
+      "aligned_accuracy": 0.1,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 9,
+      "query": "폭풍",
+      "target": "구름",
+      "component": 2,
+      "occurrences": 9,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 10,
+      "query": "귀신",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 3,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 11,
+      "query": "하느님",
+      "target": "귀신",
+      "component": 3,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 12,
+      "query": "귀신",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 6,
+      "aligned_accuracy": 0.8333333333333334,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 13,
+      "query": "하늘",
+      "target": "귀신",
+      "component": 3,
+      "occurrences": 4,
+      "aligned_accuracy": 0.5,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 14,
+      "query": "기술",
+      "target": "이해력",
+      "component": 4,
+      "occurrences": 5,
+      "aligned_accuracy": 0.2,
+      "strongest_control_accuracy": 0.2
+    },
+    {
+      "directed_id": 15,
+      "query": "이해력",
+      "target": "기술",
+      "component": 4,
+      "occurrences": 9,
+      "aligned_accuracy": 0.4444444444444444,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 16,
+      "query": "기업소",
+      "target": "법인",
+      "component": 5,
+      "occurrences": 14,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.21428571428571427
+    },
+    {
+      "directed_id": 17,
+      "query": "법인",
+      "target": "기업소",
+      "component": 5,
+      "occurrences": 7,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.14285714285714285
+    },
+    {
+      "directed_id": 18,
+      "query": "난간",
+      "target": "담벼락",
+      "component": 6,
+      "occurrences": 9,
+      "aligned_accuracy": 0.2222222222222222,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 19,
+      "query": "담벼락",
+      "target": "난간",
+      "component": 6,
+      "occurrences": 9,
+      "aligned_accuracy": 0.2222222222222222,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 20,
+      "query": "난간",
+      "target": "울타리",
+      "component": 6,
+      "occurrences": 12,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 21,
+      "query": "울타리",
+      "target": "난간",
+      "component": 6,
+      "occurrences": 7,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 22,
+      "query": "단검",
+      "target": "대포",
+      "component": 7,
+      "occurrences": 13,
+      "aligned_accuracy": 0.9230769230769231,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 23,
+      "query": "대포",
+      "target": "단검",
+      "component": 7,
+      "occurrences": 12,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 24,
+      "query": "단도",
+      "target": "대포",
+      "component": 7,
+      "occurrences": 9,
+      "aligned_accuracy": 0.4444444444444444,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 25,
+      "query": "대포",
+      "target": "단도",
+      "component": 7,
+      "occurrences": 7,
+      "aligned_accuracy": 0.2857142857142857,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 26,
+      "query": "대양",
+      "target": "바다",
+      "component": 8,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.18181818181818182
+    },
+    {
+      "directed_id": 27,
+      "query": "바다",
+      "target": "대양",
+      "component": 8,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.125
+    },
+    {
+      "directed_id": 28,
+      "query": "대인",
+      "target": "아동",
+      "component": 0,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.4
+    },
+    {
+      "directed_id": 29,
+      "query": "아동",
+      "target": "대인",
+      "component": 0,
+      "occurrences": 7,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 30,
+      "query": "도둑질",
+      "target": "범죄",
+      "component": 9,
+      "occurrences": 9,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 31,
+      "query": "범죄",
+      "target": "도둑질",
+      "component": 9,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3
+    },
+    {
+      "directed_id": 32,
+      "query": "동물",
+      "target": "사람",
+      "component": 0,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 33,
+      "query": "사람",
+      "target": "동물",
+      "component": 0,
+      "occurrences": 8,
+      "aligned_accuracy": 0.125,
+      "strongest_control_accuracy": 0.125
+    },
+    {
+      "directed_id": 34,
+      "query": "동물",
+      "target": "인간",
+      "component": 0,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.375
+    },
+    {
+      "directed_id": 35,
+      "query": "인간",
+      "target": "동물",
+      "component": 0,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.16666666666666666
+    },
+    {
+      "directed_id": 36,
+      "query": "리더",
+      "target": "코치",
+      "component": 10,
+      "occurrences": 14,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.21428571428571427
+    },
+    {
+      "directed_id": 37,
+      "query": "코치",
+      "target": "리더",
+      "component": 10,
+      "occurrences": 9,
+      "aligned_accuracy": 0.1111111111111111,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 38,
+      "query": "마귀",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.5
+    },
+    {
+      "directed_id": 39,
+      "query": "하느님",
+      "target": "마귀",
+      "component": 3,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2
+    },
+    {
+      "directed_id": 40,
+      "query": "마귀",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 2,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 41,
+      "query": "하늘",
+      "target": "마귀",
+      "component": 3,
+      "occurrences": 3,
+      "aligned_accuracy": 0.3333333333333333,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 42,
+      "query": "몸통",
+      "target": "복부",
+      "component": 11,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.4
+    },
+    {
+      "directed_id": 43,
+      "query": "복부",
+      "target": "몸통",
+      "component": 11,
+      "occurrences": 12,
+      "aligned_accuracy": 0.5833333333333334,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 44,
+      "query": "몸통",
+      "target": "어깨",
+      "component": 11,
+      "occurrences": 8,
+      "aligned_accuracy": 0.125,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 45,
+      "query": "어깨",
+      "target": "몸통",
+      "component": 11,
+      "occurrences": 9,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2222222222222222
+    },
+    {
+      "directed_id": 46,
+      "query": "바다",
+      "target": "해양",
+      "component": 8,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 47,
+      "query": "해양",
+      "target": "바다",
+      "component": 8,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 48,
+      "query": "방갈로",
+      "target": "오두막집",
+      "component": 12,
+      "occurrences": 9,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 49,
+      "query": "오두막집",
+      "target": "방갈로",
+      "component": 12,
+      "occurrences": 11,
+      "aligned_accuracy": 0.7272727272727273,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 50,
+      "query": "방갈로",
+      "target": "오막살이",
+      "component": 12,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 51,
+      "query": "오막살이",
+      "target": "방갈로",
+      "component": 12,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.125
+    },
+    {
+      "directed_id": 52,
+      "query": "배경",
+      "target": "세태",
+      "component": 13,
+      "occurrences": 12,
+      "aligned_accuracy": 0.8333333333333334,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 53,
+      "query": "세태",
+      "target": "배경",
+      "component": 13,
+      "occurrences": 15,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 54,
+      "query": "배경",
+      "target": "형세",
+      "component": 13,
+      "occurrences": 8,
+      "aligned_accuracy": 0.25,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 55,
+      "query": "형세",
+      "target": "배경",
+      "component": 13,
+      "occurrences": 9,
+      "aligned_accuracy": 0.5555555555555556,
+      "strongest_control_accuracy": 0.2222222222222222
+    },
+    {
+      "directed_id": 56,
+      "query": "법인",
+      "target": "사업체",
+      "component": 5,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2
+    },
+    {
+      "directed_id": 57,
+      "query": "사업체",
+      "target": "법인",
+      "component": 5,
+      "occurrences": 7,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 58,
+      "query": "법인",
+      "target": "업체",
+      "component": 5,
+      "occurrences": 9,
+      "aligned_accuracy": 0.6666666666666666,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 59,
+      "query": "업체",
+      "target": "법인",
+      "component": 5,
+      "occurrences": 10,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 60,
+      "query": "변소",
+      "target": "부엌",
+      "component": 14,
+      "occurrences": 12,
+      "aligned_accuracy": 0.5833333333333334,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 61,
+      "query": "부엌",
+      "target": "변소",
+      "component": 14,
+      "occurrences": 9,
+      "aligned_accuracy": 0.2222222222222222,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 62,
+      "query": "변소",
+      "target": "주방",
+      "component": 14,
+      "occurrences": 10,
+      "aligned_accuracy": 0.9,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 63,
+      "query": "주방",
+      "target": "변소",
+      "component": 14,
+      "occurrences": 7,
+      "aligned_accuracy": 0.42857142857142855,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 64,
+      "query": "변소",
+      "target": "침실",
+      "component": 14,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 65,
+      "query": "침실",
+      "target": "변소",
+      "component": 14,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.125
+    },
+    {
+      "directed_id": 66,
+      "query": "부엌",
+      "target": "화장실",
+      "component": 14,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.16666666666666666
+    },
+    {
+      "directed_id": 67,
+      "query": "화장실",
+      "target": "부엌",
+      "component": 14,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 68,
+      "query": "분통",
+      "target": "욕구불만",
+      "component": 15,
+      "occurrences": 13,
+      "aligned_accuracy": 0.3076923076923077,
+      "strongest_control_accuracy": 0.07692307692307693
+    },
+    {
+      "directed_id": 69,
+      "query": "욕구불만",
+      "target": "분통",
+      "component": 15,
+      "occurrences": 14,
+      "aligned_accuracy": 0.2857142857142857,
+      "strongest_control_accuracy": 0.21428571428571427
+    },
+    {
+      "directed_id": 70,
+      "query": "사람",
+      "target": "아동",
+      "component": 0,
+      "occurrences": 5,
+      "aligned_accuracy": 0.4,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 71,
+      "query": "아동",
+      "target": "사람",
+      "component": 0,
+      "occurrences": 11,
+      "aligned_accuracy": 0.2727272727272727,
+      "strongest_control_accuracy": 0.18181818181818182
+    },
+    {
+      "directed_id": 72,
+      "query": "사발",
+      "target": "접시",
+      "component": 16,
+      "occurrences": 6,
+      "aligned_accuracy": 0.8333333333333334,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 73,
+      "query": "접시",
+      "target": "사발",
+      "component": 16,
+      "occurrences": 13,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 74,
+      "query": "사탄",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 2,
+      "aligned_accuracy": 0.5,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 75,
+      "query": "하느님",
+      "target": "사탄",
+      "component": 3,
+      "occurrences": 2,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 76,
+      "query": "사탄",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2
+    },
+    {
+      "directed_id": 77,
+      "query": "하늘",
+      "target": "사탄",
+      "component": 3,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 78,
+      "query": "생물",
+      "target": "해부학",
+      "component": 17,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 79,
+      "query": "해부학",
+      "target": "생물",
+      "component": 17,
+      "occurrences": 13,
+      "aligned_accuracy": 0.07692307692307693,
+      "strongest_control_accuracy": 0.15384615384615385
+    },
+    {
+      "directed_id": 80,
+      "query": "성경",
+      "target": "코란",
+      "component": 18,
+      "occurrences": 7,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 81,
+      "query": "코란",
+      "target": "성경",
+      "component": 18,
+      "occurrences": 9,
+      "aligned_accuracy": 0.7777777777777778,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 82,
+      "query": "성공인",
+      "target": "후보",
+      "component": 19,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2
+    },
+    {
+      "directed_id": 83,
+      "query": "후보",
+      "target": "성공인",
+      "component": 19,
+      "occurrences": 9,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2222222222222222
+    },
+    {
+      "directed_id": 84,
+      "query": "성공인",
+      "target": "후보자",
+      "component": 19,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 85,
+      "query": "후보자",
+      "target": "성공인",
+      "component": 19,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 86,
+      "query": "성서",
+      "target": "코란",
+      "component": 18,
+      "occurrences": 15,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.2
+    },
+    {
+      "directed_id": 87,
+      "query": "코란",
+      "target": "성서",
+      "component": 18,
+      "occurrences": 15,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.13333333333333333
+    },
+    {
+      "directed_id": 88,
+      "query": "소파",
+      "target": "의자",
+      "component": 20,
+      "occurrences": 11,
+      "aligned_accuracy": 0.6363636363636364,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 89,
+      "query": "의자",
+      "target": "소파",
+      "component": 20,
+      "occurrences": 9,
+      "aligned_accuracy": 0.5555555555555556,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 90,
+      "query": "스토리",
+      "target": "주제",
+      "component": 23,
+      "occurrences": 7,
+      "aligned_accuracy": 0.14285714285714285,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 91,
+      "query": "주제",
+      "target": "스토리",
+      "component": 23,
+      "occurrences": 12,
+      "aligned_accuracy": 0.25,
+      "strongest_control_accuracy": 0.16666666666666666
+    },
+    {
+      "directed_id": 92,
+      "query": "스토리",
+      "target": "테마",
+      "component": 23,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 93,
+      "query": "테마",
+      "target": "스토리",
+      "component": 23,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.6
+    },
+    {
+      "directed_id": 94,
+      "query": "아동",
+      "target": "어른",
+      "component": 0,
+      "occurrences": 3,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 95,
+      "query": "어른",
+      "target": "아동",
+      "component": 0,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 96,
+      "query": "아동",
+      "target": "인간",
+      "component": 0,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.125
+    },
+    {
+      "directed_id": 97,
+      "query": "인간",
+      "target": "아동",
+      "component": 0,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.5
+    },
+    {
+      "directed_id": 98,
+      "query": "아동",
+      "target": "인류",
+      "component": 0,
+      "occurrences": 6,
+      "aligned_accuracy": 0.16666666666666666,
+      "strongest_control_accuracy": 0.16666666666666666
+    },
+    {
+      "directed_id": 99,
+      "query": "인류",
+      "target": "아동",
+      "component": 0,
+      "occurrences": 7,
+      "aligned_accuracy": 0.14285714285714285,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 100,
+      "query": "아들",
+      "target": "자녀",
+      "component": 21,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.45454545454545453
+    },
+    {
+      "directed_id": 101,
+      "query": "자녀",
+      "target": "아들",
+      "component": 21,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.18181818181818182
+    },
+    {
+      "directed_id": 102,
+      "query": "아들",
+      "target": "자식",
+      "component": 21,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.09090909090909091
+    },
+    {
+      "directed_id": 103,
+      "query": "자식",
+      "target": "아들",
+      "component": 21,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3
+    },
+    {
+      "directed_id": 104,
+      "query": "악마",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 3,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 105,
+      "query": "하느님",
+      "target": "악마",
+      "component": 3,
+      "occurrences": 3,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 106,
+      "query": "악마",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 107,
+      "query": "하늘",
+      "target": "악마",
+      "component": 3,
+      "occurrences": 1,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 108,
+      "query": "야드",
+      "target": "인치",
+      "component": 22,
+      "occurrences": 11,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 109,
+      "query": "인치",
+      "target": "야드",
+      "component": 22,
+      "occurrences": 12,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 110,
+      "query": "얘기",
+      "target": "이야깃거리",
+      "component": 23,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 111,
+      "query": "이야깃거리",
+      "target": "얘기",
+      "component": 23,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 112,
+      "query": "얘기",
+      "target": "주제",
+      "component": 23,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 113,
+      "query": "주제",
+      "target": "얘기",
+      "component": 23,
+      "occurrences": 11,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.09090909090909091
+    },
+    {
+      "directed_id": 114,
+      "query": "얘기",
+      "target": "테마",
+      "component": 23,
+      "occurrences": 9,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 115,
+      "query": "테마",
+      "target": "얘기",
+      "component": 23,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 116,
+      "query": "영혼",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 5,
+      "aligned_accuracy": 0.2,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 117,
+      "query": "하느님",
+      "target": "영혼",
+      "component": 3,
+      "occurrences": 6,
+      "aligned_accuracy": 0.3333333333333333,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 118,
+      "query": "영혼",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 5,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 119,
+      "query": "하늘",
+      "target": "영혼",
+      "component": 3,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 120,
+      "query": "유령",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.16666666666666666
+    },
+    {
+      "directed_id": 121,
+      "query": "하느님",
+      "target": "유령",
+      "component": 3,
+      "occurrences": 7,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 122,
+      "query": "유령",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.5
+    },
+    {
+      "directed_id": 123,
+      "query": "하늘",
+      "target": "유령",
+      "component": 3,
+      "occurrences": 7,
+      "aligned_accuracy": 0.14285714285714285,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 124,
+      "query": "의례",
+      "target": "축제",
+      "component": 24,
+      "occurrences": 11,
+      "aligned_accuracy": 0.5454545454545454,
+      "strongest_control_accuracy": 0.09090909090909091
+    },
+    {
+      "directed_id": 125,
+      "query": "축제",
+      "target": "의례",
+      "component": 24,
+      "occurrences": 8,
+      "aligned_accuracy": 0.25,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 126,
+      "query": "의례",
+      "target": "페스티벌",
+      "component": 24,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 127,
+      "query": "페스티벌",
+      "target": "의례",
+      "component": 24,
+      "occurrences": 12,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.5
+    },
+    {
+      "directed_id": 128,
+      "query": "의전",
+      "target": "축제",
+      "component": 24,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 129,
+      "query": "축제",
+      "target": "의전",
+      "component": 24,
+      "occurrences": 8,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 130,
+      "query": "의전",
+      "target": "페스티벌",
+      "component": 24,
+      "occurrences": 6,
+      "aligned_accuracy": 0.8333333333333334,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 131,
+      "query": "페스티벌",
+      "target": "의전",
+      "component": 24,
+      "occurrences": 9,
+      "aligned_accuracy": 0.1111111111111111,
+      "strongest_control_accuracy": 0.1111111111111111
+    },
+    {
+      "directed_id": 132,
+      "query": "이야기",
+      "target": "주제",
+      "component": 23,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 133,
+      "query": "주제",
+      "target": "이야기",
+      "component": 23,
+      "occurrences": 4,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 134,
+      "query": "이야기",
+      "target": "테마",
+      "component": 23,
+      "occurrences": 6,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 135,
+      "query": "테마",
+      "target": "이야기",
+      "component": 23,
+      "occurrences": 3,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.3333333333333333
+    },
+    {
+      "directed_id": 136,
+      "query": "일몰",
+      "target": "해뜨기",
+      "component": 25,
+      "occurrences": 10,
+      "aligned_accuracy": 0.6,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 137,
+      "query": "해뜨기",
+      "target": "일몰",
+      "component": 25,
+      "occurrences": 9,
+      "aligned_accuracy": 0.8888888888888888,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 138,
+      "query": "주방",
+      "target": "화장실",
+      "component": 14,
+      "occurrences": 3,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 139,
+      "query": "화장실",
+      "target": "주방",
+      "component": 14,
+      "occurrences": 10,
+      "aligned_accuracy": 0.0,
+      "strongest_control_accuracy": 0.1
+    },
+    {
+      "directed_id": 140,
+      "query": "하느님",
+      "target": "혼령",
+      "component": 3,
+      "occurrences": 6,
+      "aligned_accuracy": 0.8333333333333334,
+      "strongest_control_accuracy": 0.16666666666666666
+    },
+    {
+      "directed_id": 141,
+      "query": "혼령",
+      "target": "하느님",
+      "component": 3,
+      "occurrences": 4,
+      "aligned_accuracy": 1.0,
+      "strongest_control_accuracy": 0.0
+    },
+    {
+      "directed_id": 142,
+      "query": "하늘",
+      "target": "혼령",
+      "component": 3,
+      "occurrences": 4,
+      "aligned_accuracy": 0.25,
+      "strongest_control_accuracy": 0.25
+    },
+    {
+      "directed_id": 143,
+      "query": "혼령",
+      "target": "하늘",
+      "component": 3,
+      "occurrences": 4,
+      "aligned_accuracy": 0.25,
+      "strongest_control_accuracy": 0.25
+    }
+  ],
+  "gates": {
+    "authorized_114c_source_integrity": true,
+    "frozen_pair_endpoint_component_exact": true,
+    "episode_144_width8_anchor_coverage_exact": true,
+    "episode_and_control_alignment_clean": true,
+    "unique_top1_relation_accuracy_ge_020": true,
+    "aligned_minus_control_p95_ge_005": true,
+    "component_bootstrap_ci95_low_gt_zero": true,
+    "exact_entity_replay_equals_relation_accuracy": true,
+    "actor_patient_each_equal_relation_accuracy": true,
+    "correctly_selected_counterfactual_swap_flip_exact": true,
+    "inverse_address_and_packed_xnor_mismatch_zero": true,
+    "bounded_o_vk_no_v2_or_persistent_addition": true,
+    "no_learned_float_backward_or_optimizer": true,
+    "passed": true
+  },
+  "elapsed_seconds": 493.38431692123413
+}

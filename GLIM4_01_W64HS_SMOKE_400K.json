@@ -1,0 +1,58 @@
+{
+  "schema": "GLIM4_01_W64HS_V1",
+  "verdict": "PASS_W64HS_SMOKE_GATES",
+  "hypothesis": "window64_hamming_select_peaked_mix",
+  "config": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "GLIM4_01_W64HS_SMOKE_400K.json",
+    "train_chars": 400000,
+    "val_chars": 20000,
+    "sample_positions": 128,
+    "local_bits": 22,
+    "window": 64,
+    "lambda": 0.15,
+    "hamm_cut": 8,
+    "peak_frac": 0.35,
+    "linspace_start": 64,
+    "true_only": false
+  },
+  "t64_projected_hint": 6.099937,
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "local_projected_bpc": 5.340258953122634,
+      "mix_projected_bpc": 5.305241226974219,
+      "select_gain_projected_bpc": 0.03501772614841503,
+      "apply_rate": 0.046875,
+      "sample_count": 128,
+      "elapsed_seconds": 5.399837600001774
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "local_projected_bpc": 5.852289276242429,
+      "mix_projected_bpc": 5.7985350260156965,
+      "select_gain_projected_bpc": 0.0537542502267323,
+      "apply_rate": 0.0390625,
+      "sample_count": 128,
+      "elapsed_seconds": 2.3618214999951306
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "local_projected_bpc": 5.6539156811646185,
+      "mix_projected_bpc": 5.6138665592022905,
+      "select_gain_projected_bpc": 0.040049121962328016,
+      "apply_rate": 0.0546875,
+      "sample_count": 128,
+      "elapsed_seconds": 2.4542388999980176
+    }
+  },
+  "gates": {
+    "select_helps_true": true,
+    "not_exploded": true,
+    "sometimes_applies": true,
+    "mix_beats_shuffle": true,
+    "true_gain_beats_shuffle_gain": false,
+    "mix_beats_token": true
+  },
+  "elapsed_seconds": 11.941199000000779
+}

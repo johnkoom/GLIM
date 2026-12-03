@@ -1,0 +1,240 @@
+{
+  "experiment": "GLIM3_700_KRONECKER_PROGRAM_STATE_BODY_V5_FUSED_CUDA",
+  "verdict": "KPS_PARTIAL_MEASUREMENT",
+  "configuration": {
+    "output": ".\\GLIM3_700_KPS_FUSED_CUDA_RUNTIME_PROBE.json",
+    "arms": "TF,TRUE",
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 10,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "mode_size": 4,
+    "tf_ff": 1365,
+    "kps_ff": 1714,
+    "lr": 0.0003,
+    "eval_windows": 8,
+    "eval_batch": 2,
+    "eval_every": 10,
+    "seed": 700101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": false,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "TRUE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "407be1b071a5b214d731331fe9f58e0216ddcb1d15e49b75222546eca4b618fd",
+    "dependency_683_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "dependency_699_audit_sha256": "f646c304b2bc4eb59350de17baabab545aa747985e6319722a79053dde0cc044",
+    "fused_cuda_code_sha256": "aaebbcc6c904239c0bb5f0c5de9097e4b18b9ae8d929336a6314a02c056094e9",
+    "fused_cuda_source_sha256": "ca4d88d4631a716f0b9f8a5ae21e1ec8c3827bbdf19d434a4951e4d85d994cfd",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "66d66e55954e4b9fbe6685ee3d8b10da94d880beb91bab8c6544488cc03832e3",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "frame_table_sha256": "221a845a0115c09a2669e2958c310a27a0879c207deb149c981c93877c408f26",
+    "schedule_sha256": "4bdb7db52c5fb5226b8787b59242efe3a72ee5e230cd96a1e40f5aa7ceb02dfd",
+    "eval_starts_sha256": "38a83ab926d180e556fa8bef5695b7d53165c0b42dd789ed096044a4cf287b93",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "67054f8f9eec28231c31dea2fd11f126108fe58bf740e5bac5cdc5465ddbb9c8"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 23020032,
+      "TRUE": 23066701
+    },
+    "parameter_delta_true_vs_tf": 0.0020273212478592556,
+    "role_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "learned_token_embedding_in_kps": false,
+    "learned_position_embedding_in_kps": false,
+    "canonical_glim58_input": true,
+    "component_program_audit": {
+      "role_sizes": [
+        19,
+        21,
+        28
+      ],
+      "unique_programs": [
+        19,
+        21,
+        28
+      ],
+      "maximum_lengths": [
+        16,
+        10,
+        18
+      ],
+      "program_sha256": "4089882231c6568aa79ae60c42571648545e2f0e437a0f4e23494d7b572a9684"
+    },
+    "fixed_program_operator_cache": true,
+    "trainable_component_or_token_operator_table": false,
+    "tensor_state_width": 64,
+    "tensor_lanes": 8,
+    "parallel_scan_sequential_max_abs_error": 2.220446049250313e-16,
+    "custom_adjoint_autograd_max_abs_error": 8.881784197001252e-16,
+    "fused_cuda_forward_max_abs_error": 2.9802322387695312e-08,
+    "fused_cuda_gradient_max_abs_error": 7.152557373046875e-07,
+    "cuda_scan_backend": "nvrtc_fused_sm86",
+    "parallel_scan_stages": 7,
+    "wall_time_ratio_true_vs_tf": 1.2362611565915023
+  },
+  "arms": {
+    "TF": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.019508361816406,
+          "window_bpc": [
+            10.944086074829102,
+            11.124704360961914,
+            11.004476547241211,
+            10.988790512084961,
+            10.99281120300293,
+            11.097063064575195,
+            10.992894172668457,
+            11.011238098144531
+          ],
+          "finite": true
+        },
+        {
+          "step": 10,
+          "bpc": 7.588972091674805,
+          "window_bpc": [
+            7.392906188964844,
+            7.656723499298096,
+            7.675034523010254,
+            7.548794269561768,
+            7.673135280609131,
+            7.819077491760254,
+            7.678868770599365,
+            7.267234802246094
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 7.588972091674805,
+      "role_gate_max_abs_by_layer": [],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.41171770000073593
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 11.101423263549805,
+          "window_bpc": [
+            11.126028060913086,
+            10.966176986694336,
+            11.116676330566406,
+            11.118863105773926,
+            11.14950942993164,
+            11.121999740600586,
+            10.997621536254883,
+            11.21451187133789
+          ],
+          "finite": true
+        },
+        {
+          "step": 10,
+          "bpc": 7.585936546325684,
+          "window_bpc": [
+            7.383220672607422,
+            7.604118824005127,
+            7.609857082366943,
+            7.547845840454102,
+            7.726795673370361,
+            7.95582914352417,
+            7.575322151184082,
+            7.2845048904418945
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 7.585936546325684,
+      "role_gate_max_abs_by_layer": [
+        0.002108320826664567,
+        0.0025970146525651217,
+        0.0017543182475492358,
+        0.0012766587315127254,
+        0.0018725419649854302,
+        0.0022459831088781357,
+        0.0018487527268007398
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.5089905999921029
+    }
+  },
+  "final_bpc": {
+    "TF": 7.588972091674805,
+    "TRUE": 7.585936546325684
+  },
+  "gains": {
+    "TF_minus_TRUE": 0.0030355453491210938
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "parallel_scan_exact": true,
+    "custom_adjoint_exact": true,
+    "fused_cuda_forward_exact": true,
+    "fused_cuda_adjoint_exact": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_program_path_used": true,
+    "wall_time_ratio_le_1_25": true,
+    "tf_gap_ge_0_15": false,
+    "gi_program_gain_ge_0_15": false,
+    "token_and_shuffle_ownership_ge_0_10": false
+  },
+  "claim_boundary": "One-seed scratch KPS screen; only all registered gates permit scaling."
+}

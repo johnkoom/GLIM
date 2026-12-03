@@ -1,0 +1,129 @@
+{
+  "base": {
+    "body_variant": "adapted_frozen_j06",
+    "manifest_filename": "glim_j_final_manifest.json",
+    "manifest_sha256": "15b8f497c46118f0b358f4991a2550c035e4aab25e57887a46285ca4f4a10363",
+    "model_filename": "adapted_j06.pt",
+    "model_sha256": "dcc487572f0bc31dfb24e92682bd21a6d6587f7121adfae7a88db2eb94f9287c"
+  },
+  "claim_boundary": "Competition scorer package using deterministic GLIM frames and a float PyTorch RWKV body. It is not packed-XNOR execution evidence.",
+  "code_version": "GLIM_J_20",
+  "fusion_head": {
+    "best_epoch": 6,
+    "bytes": 1684032,
+    "filename": "glim_j20_fusion_head.pt",
+    "rule_alignment": {
+      "maximum_absolute_delta": 1.0,
+      "reason": "J20 recomputes rule features after the exact J10B serving normalization so training and HTTP inference are identical.",
+      "train_changed_elements": 6,
+      "train_changed_rows": 6,
+      "validation_changed_elements": 2,
+      "validation_changed_rows": 2
+    },
+    "sha256": "cbfe2805fbc5fb99bbd268cb6b43e5aa2db5e57afe516fae85654f899b8d4342",
+    "thresholds": [
+      [
+        1.05,
+        2.6000000000000014,
+        3.2500000000000018,
+        3.950000000000003
+      ],
+      [
+        1.05,
+        3.0000000000000018,
+        3.5000000000000018,
+        4.350000000000003
+      ],
+      [
+        1.05,
+        2.8000000000000016,
+        3.450000000000002,
+        4.400000000000003
+      ]
+    ],
+    "validation_metrics": {
+      "continuous": {
+        "domains": {
+          "content": {
+            "rmse": 0.5708367228507996,
+            "spearman": 0.5006920381329222
+          },
+          "expression": {
+            "rmse": 0.5715370178222656,
+            "spearman": 0.5026711415424304
+          },
+          "organization": {
+            "rmse": 0.799603283405304,
+            "spearman": 0.49554647760054876
+          }
+        },
+        "joint_proxy": 0.1476891421357041,
+        "mean_rmse": 0.6473256945610046,
+        "mean_spearman": 0.49963655242530053
+      },
+      "integer": {
+        "domains": {
+          "content": {
+            "rmse": 0.6475723895825598,
+            "spearman": 0.5065343096865577
+          },
+          "expression": {
+            "rmse": 0.6006506888366981,
+            "spearman": 0.476152103192819
+          },
+          "organization": {
+            "rmse": 0.8180579135978088,
+            "spearman": 0.5142427191609341
+          }
+        },
+        "joint_proxy": 0.18978395332558523,
+        "mean_rmse": 0.6887603306723555,
+        "mean_spearman": 0.4989763773467703
+      }
+    }
+  },
+  "inference": {
+    "batch_size": 64,
+    "device_target": "single NVIDIA L40S 48GB or compatible",
+    "external_api": false,
+    "integer_scores": true,
+    "max_chars": 1792,
+    "seed": 42,
+    "temperature": 0
+  },
+  "rationale_engine": {
+    "code_version": "GLIM_J_08",
+    "deterministic": true,
+    "exact_essay_substrings": true,
+    "official_llm_judge_observed": 4.1038,
+    "source": "participant-supplied official leaderboard result"
+  },
+  "selection_evidence": {
+    "j19_audit": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\GLIM_J_19_RESULTS\\glim_j_19_multiseed_audit.json",
+    "j19_audit_sha256": "356bcba029289a943ca795f463fcc83382a336da46e6461c328db3ccd344ed28",
+    "j19_verdict": "J15_MULTI_SEED_STABLE",
+    "selected_seed": 42
+  },
+  "source_code": {
+    "GLIM_J_08_COLAB.py": {
+      "code_version": "GLIM_J_08",
+      "sha256": "0e7e317cb7ab5bca945ac75f2d773ba7d879ffc316c298749bf3f7c6d0b2a93a"
+    },
+    "GLIM_J_09_COLAB.py": {
+      "code_version": "GLIM_J_09",
+      "sha256": "5914c768506845a5a0009c0aa9585fa489813e19ad0c9850596c6db627d6a0e5"
+    },
+    "GLIM_J_10_COLAB.py": {
+      "code_version": "GLIM_J_10B",
+      "sha256": "877064759fd055b68ab326f72d46888a5caae3ee9eea4df937340f90e6cdea3c"
+    },
+    "GLIM_J_15A_COLAB.py": {
+      "code_version": "GLIM_J_15A",
+      "sha256": "fe04365eaf88ff1c5aa50cb518a492d3b10a2571df654ff23cd971688e156960"
+    },
+    "GLIM_J_20_COLAB.py": {
+      "code_version": "GLIM_J_20",
+      "sha256": "9abc231e6c1c20e1016d90c94626b4926afebacbe1e310cb6447b7b2cdf4da5d"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "GLIM4_01_DLL_V1",
+  "verdict": "HOLD_DLL_NO_FAR_HELP",
+  "hypothesis": "dilated_local_lookup_lag8",
+  "config": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "GLIM4_01_DLL_SMOKE_400K.json",
+    "train_chars": 400000,
+    "val_chars": 8000,
+    "local_bits": 22
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "local_char_bpc": 5.9952354302601245,
+      "mix_char_bpc": 10.399260252599918,
+      "far_gain_bpc": -4.404024822339793,
+      "both_hit_rate": 0.5694868662186927,
+      "elapsed_seconds": 3.3471489000003203
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "local_char_bpc": 6.321549616205326,
+      "mix_char_bpc": 11.451191194306345,
+      "far_gain_bpc": -5.129641578101018,
+      "both_hit_rate": 0.6124415719314444,
+      "elapsed_seconds": 0.7698382000016863
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "local_char_bpc": 6.427945394562429,
+      "mix_char_bpc": 15.787822785861426,
+      "far_gain_bpc": -9.359877391298996,
+      "both_hit_rate": 0.7354261231933895,
+      "elapsed_seconds": 0.834300099995744
+    }
+  },
+  "gates": {
+    "far_helps_true": false,
+    "mix_beats_shuffle": true,
+    "mix_beats_token": true,
+    "does_not_hurt_local": false
+  },
+  "passed_smoke_gates": false,
+  "elapsed_seconds": 6.49481100000412
+}

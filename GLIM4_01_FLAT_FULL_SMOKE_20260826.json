@@ -1,0 +1,130 @@
+{
+  "schema": "GLIM4_01_CEPS_ONE_EXPERIMENT_V1",
+  "arm": "FLAT_FULL",
+  "verdict": "ARM_COMPLETE",
+  "configuration": {
+    "arm": "FLAT_FULL",
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "GLIM4_01_FLAT_FULL_SMOKE_20260826.json",
+    "checkpoint": "GLIM4_01_FLAT_FULL_SMOKE_20260826.pt",
+    "device": "cuda:0",
+    "train_chars": 20000,
+    "validation_chars": 2048,
+    "window": 64,
+    "batch_size": 4,
+    "input_size": 32,
+    "hidden_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "log_every": 20
+  },
+  "grammar_audit": {
+    "legal_words": 11185,
+    "minimal_states": 240,
+    "choice_states": 59,
+    "maximum_choices": 22,
+    "prefix_free": true,
+    "probability": {
+      "normalization_error": 2.220446049250313e-16,
+      "uniform_leaf_max_abs_error": 6.952446431063297e-18,
+      "minimum_probability": 8.940545373267074e-05,
+      "maximum_probability": 8.940545373267783e-05
+    }
+  },
+  "shuffle_audit": {
+    "active_hangul": 1804,
+    "moved": 1804,
+    "moved_rate": 1.0,
+    "choice_length_mismatches": 0,
+    "observed_codeword_multiset_equal": true,
+    "full_mapping_unique": true,
+    "mean_within_bucket_rank_span": 1.8913525498891353,
+    "mapping_sha256": "7d8d1427c04843e17ca9231afcdee61c25defadba1eb86a11cd40b16aaaa913c"
+  },
+  "exact_gates": {
+    "legal_words_11185": true,
+    "minimal_states_240": true,
+    "choice_states_59": true,
+    "prefix_free": true,
+    "uniform_leaf_error_le_1e_12": true,
+    "normalization_error_le_1e_10": true,
+    "shuffle_moved_rate_ge_0_98": true,
+    "shuffle_choice_length_mismatch_zero": true,
+    "shuffle_observed_multiset_equal": true,
+    "shuffle_mapping_unique": true,
+    "ceps_arm_step0_state_identity": true
+  },
+  "step0_identity_max_error": 0.0,
+  "metrics": {
+    "evaluation": {
+      "bpc": 7.497036826108328,
+      "nll_nats": 10309.955078125,
+      "characters": 1984,
+      "elapsed_seconds": 0.034551599994301796,
+      "microseconds_per_character": 17.415120964869857,
+      "finite": true
+    },
+    "strict_reload_replay": {
+      "bpc": 7.497036826108328,
+      "nll_nats": 10309.955078125,
+      "characters": 1984,
+      "elapsed_seconds": 0.020319600007496774,
+      "microseconds_per_character": 10.241733874746357,
+      "finite": true
+    },
+    "strict_reload_bpc_error": 0.0,
+    "parameters": 3455185,
+    "parameter_bytes": 13820740,
+    "mean_train_choice_events_per_character": 12.8318,
+    "mac_estimate": {
+      "ceps_per_character": 2841473.792,
+      "flat_full_per_character": 3084544.0,
+      "ceps_over_flat_full": 0.9211973607768279,
+      "counting_rule": "GRU input+recurrent and active output dot products; bias/nonlinearity omitted"
+    },
+    "curve": [
+      {
+        "step": 1,
+        "train_bpc": 13.446368623285418,
+        "elapsed_seconds": 0.451160800002981
+      },
+      {
+        "step": 20,
+        "train_bpc": 7.581930835653298,
+        "elapsed_seconds": 0.5590755000011995
+      },
+      {
+        "step": 40,
+        "train_bpc": 6.9126018757193854,
+        "elapsed_seconds": 0.669621900015045
+      },
+      {
+        "step": 60,
+        "train_bpc": 7.213337618324127,
+        "elapsed_seconds": 0.7776221000240184
+      },
+      {
+        "step": 78,
+        "train_bpc": 6.810281829484462,
+        "elapsed_seconds": 0.8805802999995649
+      }
+    ]
+  },
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "provenance": {
+    "code_sha256": "0df54c8a5183b1a090eacbe563f4685596f374e68701bb3a641f1a5825326b6c",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "d11b2a214be74e45a01a75d05b87039f835801ab84d49e4ad9e0e6aa2fce1ddc",
+    "validation_sha256": "d62bdffad1ca9477a44248b6b8b536363be60c4c315ff0d38a4de3bb5d5266b7",
+    "mapping_sha256": "517ad403daf28f8a689ac324428b2a4857a57a1838211665f6b08e0a24a0b380",
+    "checkpoint_sha256": "daeb79ab1792a3490532b3e827f9e797b490ad83979ea04ec553190cc84a2f30",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 3.6302005000179633
+}

@@ -1,0 +1,107 @@
+{
+  "experiment_name": "GLIM145_MUON_TO_ADAMW_HANDOFF",
+  "code_version": "145_BITS58_XL12_MUON_TO_ADAMW_HANDOFF_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "scout_steps": 1000,
+    "scout_switch_step": 500,
+    "proposed_100m_switch_step": 8138,
+    "batch": 24,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "base_lr": 0.0008,
+    "warmup_ratio": 0.02,
+    "dropout": 0.0,
+    "seed": 1061
+  },
+  "optimizer": {
+    "name": "temporal Muon-to-AdamW handoff",
+    "before": "sealed GLIM136 hybrid Muon",
+    "after": "AdamW for all parameters",
+    "existing_adamw_state": "preserved",
+    "new_matrix_adamw_state": "cold-started at handoff",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "sealed 136: 0.2*sqrt(max(shape))",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "first_step_input_route": "muon",
+    "second_step_input_route": "adamw",
+    "head_adamw_step_after_two_updates": 2,
+    "switched_tensors": 73,
+    "muon_buffer_released": true,
+    "actual_state_routing": "pass"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322
+  },
+  "claim_boundary": "One-thousand-step temporal handoff scout only; not a 50M-to-100M slope result, not 200M, not 2G, and not BPC 1.5 evidence.",
+  "smoke": false,
+  "scout": {
+    "at_switch": {
+      "ce": 2.6422579884529114,
+      "bpc": 3.8119724966902635,
+      "ppl": 14.044881009813261,
+      "ce_front": 2.6677584031048944,
+      "ce_mid": 2.644560421214384,
+      "ce_back": 2.61477845214134
+    },
+    "final": {
+      "ce": 2.5201487690210342,
+      "bpc": 3.6358061313690717,
+      "ppl": 12.430445791279062,
+      "ce_front": 2.543558390000287,
+      "ce_mid": 2.5243023143095127,
+      "ce_back": 2.4929061046866483
+    },
+    "sealed_136_step1000_bpc": 3.540730015886322,
+    "gain_bpc": -0.09507611548274975,
+    "promote_gain_bpc": 0.02,
+    "optimizer_step": 1000,
+    "handoff_done": true,
+    "switched_tensors": 73
+  },
+  "early": {
+    "gain_bpc": -0.09507611548274975,
+    "metrics": {
+      "ce": 2.5201487690210342,
+      "bpc": 3.6358061313690717,
+      "ppl": 12.430445791279062,
+      "ce_front": 2.543558390000287,
+      "ce_mid": 2.5243023143095127,
+      "ce_back": 2.4929061046866483
+    }
+  },
+  "result": {
+    "bpc": 3.6358061313690717
+  },
+  "verdict": {
+    "status": "EARLY_NO_LARGE_SIGNAL",
+    "promote": false,
+    "rule": "BPC gain vs sealed 136 at step1000 >= 0.020",
+    "next": "close simple temporal handoff; its expected slope gain is too small"
+  },
+  "seconds": 644.2166831493378
+}

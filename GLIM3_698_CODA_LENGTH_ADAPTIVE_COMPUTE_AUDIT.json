@@ -1,0 +1,164 @@
+{
+  "experiment": "GLIM3_698_CODA_LENGTH_ADAPTIVE_COMPUTE_AUDIT_V1",
+  "verdict": "KILL_GLIM_CODA_ADAPTIVE_COMPUTE_PREFLIGHT",
+  "cpu_only": true,
+  "model_training": false,
+  "configuration": {
+    "train_tokens": 10000000,
+    "cal_tokens": 1000000,
+    "test_tokens": 1000000,
+    "shallow_order": 1,
+    "deep_order": 4,
+    "deep_budget": 0.25,
+    "shuffle_seed": 630078
+  },
+  "provenance": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "val_sha256": "166d251805df9f05eb3871824843b10ab38b5c8ea57487c7a87ce8e21f56425e"
+  },
+  "shuffle_audit": {
+    "bins": [
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 226
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "hangul",
+        "size": 225
+      },
+      {
+        "kind": "other",
+        "size": 6
+      },
+      {
+        "kind": "other",
+        "size": 6
+      }
+    ],
+    "movable_rows": 1816,
+    "moved_rows": 1816,
+    "moved_rate_excluding_unk": 1.0,
+    "column_sums_equal": true,
+    "true_row_multiset_sha256": "5aa96c2f521c50dd00e8dcc06e46c3cedea91a567f9ba425ab4c277639bb845f",
+    "row_multiset_equal": true
+  },
+  "baselines": {
+    "test_shallow_bpc": 4.875464627950972,
+    "test_full_deep_bpc": 4.111717381899805,
+    "test_full_deep_gain": 0.7637472460511674
+  },
+  "arms": {
+    "TRUE": {
+      "name": "TRUE",
+      "group_count": 13,
+      "group_map_sha256": "51d6532c2265376c4b9ed0759fcfb218bf80cae467497cb2cd7c3f315738757f",
+      "policy": {
+        "cal_tokens": 999996,
+        "requested_deep_fraction": 0.25,
+        "cal_realized_deep_fraction": 0.25,
+        "active_groups": 1,
+        "fractional_groups": 1
+      },
+      "test_realized_deep_fraction": 0.2496455046416213,
+      "test_bpc": 4.574305677461523,
+      "test_gain_over_shallow": 0.30115895048944896,
+      "selected_test_gain_per_deep_token": 1.2063463787252122,
+      "finite": true
+    },
+    "SHUFFLE": {
+      "name": "SHUFFLE",
+      "group_count": 13,
+      "group_map_sha256": "08bf31ce0a9f4ac2bc17b21db79eb5f8c43cb355c04a1240111f00a0c310d257",
+      "policy": {
+        "cal_tokens": 999996,
+        "requested_deep_fraction": 0.25,
+        "cal_realized_deep_fraction": 0.25,
+        "active_groups": 4,
+        "fractional_groups": 1
+      },
+      "test_realized_deep_fraction": 0.24631397873240732,
+      "test_bpc": 4.624482672109446,
+      "test_gain_over_shallow": 0.25098195584152627,
+      "selected_test_gain_per_deep_token": 1.0189513284351188,
+      "finite": true
+    },
+    "TOKEN": {
+      "name": "TOKEN",
+      "group_count": 1817,
+      "group_map_sha256": "042d64c81b8d7184e5d9b637a5a29f20258f989d518e0c9f7adf3b540407235e",
+      "policy": {
+        "cal_tokens": 999996,
+        "requested_deep_fraction": 0.25,
+        "cal_realized_deep_fraction": 0.25,
+        "active_groups": 221,
+        "fractional_groups": 1
+      },
+      "test_realized_deep_fraction": 0.2506712801897118,
+      "test_bpc": 4.4901105933900665,
+      "test_gain_over_shallow": 0.38535403456090567,
+      "selected_test_gain_per_deep_token": 1.5372883334272054,
+      "finite": true
+    },
+    "FREQ": {
+      "name": "FREQ",
+      "group_count": 13,
+      "group_map_sha256": "016d778919e58037bdc967ece38a98fa1784226b1f1422f1361aab30eac283a2",
+      "policy": {
+        "cal_tokens": 999996,
+        "requested_deep_fraction": 0.25,
+        "cal_realized_deep_fraction": 0.25,
+        "active_groups": 1,
+        "fractional_groups": 1
+      },
+      "test_realized_deep_fraction": 0.25719187250794256,
+      "test_bpc": 4.604160977022035,
+      "test_gain_over_shallow": 0.27130365092893705,
+      "selected_test_gain_per_deep_token": 1.054868679493589,
+      "finite": true
+    }
+  },
+  "ownership_bpc": {
+    "SHUFFLE": 0.05017699464792269,
+    "TOKEN": -0.0841950840714567,
+    "FREQ": 0.029855299560511916
+  },
+  "true_full_deep_gain_retention": 0.39431755996050133,
+  "gates": {
+    "train_10m_cal1m_test1m": true,
+    "frame_row_multiset_equal": true,
+    "shuffle_moved_ge_90pct": true,
+    "all_finite": true,
+    "deep_fraction_near_025": true,
+    "retain_half_full_deep_gain": false,
+    "beats_shuffle_ge_005": true,
+    "beats_token_ge_005": false,
+    "beats_freq_ge_005": false
+  },
+  "claim_boundary": "Train-count PPM compute-routing proxy only. A pass opens a neural/body design; it does not itself prove a Transformer, BPC, latency, or GLIM model win."
+}

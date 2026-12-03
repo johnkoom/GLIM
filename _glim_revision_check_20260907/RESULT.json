@@ -1,0 +1,159 @@
+{
+  "status": "PASS_BOUNDED_CORRECTNESS",
+  "scope": "CPU_CONTRACT_CHECK_ONLY",
+  "natural_corpus_used": false,
+  "learner_executed": false,
+  "gpu_used": false,
+  "new_glim_operation_adopted": false,
+  "omega_size": 1112065,
+  "shared_oracle_component": "expression semantics; direct expected-value witnesses included",
+  "witnesses": [
+    {
+      "case": "absent_read",
+      "correct": true,
+      "missing_watch_mutant_detected": true
+    },
+    {
+      "case": "shadowed_old_value",
+      "correct": true
+    },
+    {
+      "case": "derived_write_and_historical_outputs",
+      "correct": true,
+      "revision_work": {
+        "initial_seed_nodes": 3,
+        "processed_nodes": 6,
+        "write_nodes": 4,
+        "changed_rows": 2,
+        "notifications": 3,
+        "read_calls": 3,
+        "bucket_entries_inspected": 3,
+        "output_nodes": 2,
+        "changed_outputs": 2
+      }
+    },
+    {
+      "case": "new_higher_ranked_row",
+      "correct": true
+    },
+    {
+      "case": "normalizer_changes_unchanged_values",
+      "correct": true,
+      "stale_denominator_mutant_mass": "5/6"
+    },
+    {
+      "case": "paired_address_value",
+      "correct": true
+    },
+    {
+      "case": "same_time_writes_not_read",
+      "correct": true
+    },
+    {
+      "case": "completed_raw_word_capture",
+      "correct": true
+    },
+    {
+      "case": "actual_raw58_field_and_legal_assembly",
+      "correct": true
+    },
+    {
+      "case": "all_unicode_scalars_and_eos",
+      "correct": true,
+      "alphabet_size": 1112065
+    }
+  ],
+  "exhaustive": {
+    "alphabet": "가나다",
+    "max_length": 5,
+    "strings": 363,
+    "revision_pairs": 2904,
+    "block_compositions": 2004,
+    "future_perturbations": 363,
+    "independent_empty_state_block_mutant_detected": true
+  },
+  "random": {
+    "seed": 20260907,
+    "cases": 300,
+    "nonidentical_program_edits": 268,
+    "edit_types": {
+      "guard": 50,
+      "value": 50,
+      "write_address": 50,
+      "add_rule": 50,
+      "delete_rule": 50,
+      "query_and_mode": 50
+    }
+  },
+  "locality": {
+    "global_influence": [
+      {
+        "events": 8,
+        "initial_seed_nodes": 8,
+        "processed_nodes": 16,
+        "write_nodes": 8,
+        "changed_rows": 1,
+        "notifications": 8,
+        "output_nodes": 8,
+        "read_calls": 8,
+        "bucket_entries_inspected": 8,
+        "changed_outputs": 8
+      },
+      {
+        "events": 32,
+        "initial_seed_nodes": 32,
+        "processed_nodes": 64,
+        "write_nodes": 32,
+        "changed_rows": 1,
+        "notifications": 32,
+        "output_nodes": 32,
+        "read_calls": 32,
+        "bucket_entries_inspected": 32,
+        "changed_outputs": 32
+      },
+      {
+        "events": 128,
+        "initial_seed_nodes": 128,
+        "processed_nodes": 256,
+        "write_nodes": 128,
+        "changed_rows": 1,
+        "notifications": 128,
+        "output_nodes": 128,
+        "read_calls": 128,
+        "bucket_entries_inspected": 128,
+        "changed_outputs": 128
+      },
+      {
+        "events": 512,
+        "initial_seed_nodes": 512,
+        "processed_nodes": 1024,
+        "write_nodes": 512,
+        "changed_rows": 1,
+        "notifications": 512,
+        "output_nodes": 512,
+        "read_calls": 512,
+        "bucket_entries_inspected": 512,
+        "changed_outputs": 512
+      }
+    ],
+    "successive_program_revisions": 4
+  },
+  "checks": {
+    "trace_comparisons": 8439,
+    "distributions_checked": 43046
+  },
+  "mismatches": 0,
+  "verification_wall_seconds": 1.2003392000333406,
+  "hashes": {
+    "verify_revision.py": "53f285336983b69831523c2238b8853506021c00a0419d0c0d6e11f6fd9eabf0",
+    "CONTRACT.md": "e4ec7a2b9369c5633e995057b46ad930fbe01997433a5ce0ce9f9705c6cc0951",
+    "glim_encoder.py": "23d3cb94b34a625f158f59c3b8c49328bcd48a8dba4cad68b95cf4ebe90a1184"
+  },
+  "limitations": [
+    "Finite checks are not an automated universal proof.",
+    "Candidate grammar is specified but no natural rule discovery learner is implemented.",
+    "Runtime is verifier duration, not a cold-versus-incremental benchmark.",
+    "One changed rule initially seeds all its event nodes; this is linear work.",
+    "Raw58 ownership, ordinary-jamo controls, natural BPC, total memory and energy are unmeasured."
+  ]
+}

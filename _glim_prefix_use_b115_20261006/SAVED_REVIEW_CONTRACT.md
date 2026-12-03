@@ -1,0 +1,1 @@
+B115 저장 문서손실 읽기 분해와 보고 필드 대조. 기존 RESULT/MODEL/LOCK 수정0, 새 자연 fit/재채점0. status/support_vs_reference_bpc/new_input_signal_proven 필드를 저장점수와 대조하고 기존 seed11502 재표집의 대조별 구간과 최강대조 빈도를 설명용으로 기록한다. 채택 관문 변경0. CPU1 최대5초/256MiB, 기존 AUDIT30초와 전체60초의 남은 한도 안에서 WATCH 과금한다. 새 독립시험 또는 사전 독립가설로 표현하지 않는다.

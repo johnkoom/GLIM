@@ -1,0 +1,174 @@
+{
+  "config": {
+    "experiment": "GLIM3_617_CONTEXTUAL_OPERATOR_METRIC_SCOUT_V1",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "chars": 300000,
+    "vocab": 192,
+    "dim": 32,
+    "rounds": 4,
+    "seq_len": 12,
+    "burn_in": 2,
+    "batch_size": 6,
+    "negative_samples": 16,
+    "half_lives": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "tbptt": 2,
+    "round_grad_scale": 0.5,
+    "control_margin": 0.05,
+    "steps": 3,
+    "lr": 0.002,
+    "device": "cuda",
+    "coverage_train": 0.900866687297821,
+    "coverage_eval": 0.835266649723053,
+    "shuffle": {
+      "hangul_rows": 187,
+      "moved_hangul_rows": 187,
+      "moved_rate": 1.0,
+      "unique_true": 192,
+      "unique_shuffled": 192
+    },
+    "parameters_per_arm": 3009,
+    "context_dependence_self_test": {
+      "token_pair": [
+        1,
+        15
+      ],
+      "program_hamming": 45,
+      "distances": [
+        20,
+        17,
+        13,
+        16,
+        10,
+        12,
+        17,
+        16,
+        13,
+        14,
+        20,
+        14,
+        18,
+        21,
+        11,
+        17
+      ],
+      "unique_distances": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21
+      ],
+      "pass": true
+    },
+    "binary_contract": {
+      "token_input": "fixed 58-bit address, no embedding table",
+      "context": "bipolar Feistel plus log2-spaced binary overwrite lanes",
+      "candidate_output": "address-assembled intervention plus XNOR score",
+      "train_scaffold": "STE, CE, AdamW"
+    },
+    "verdict_contract": {
+      "KILL": "true GLIM does not beat both controls by 0.050 BPC",
+      "PARK_PENDING_101": "true GLIM beats both controls by >= 0.050; absolute 101 gate remains",
+      "PROMOTE": "reserved for a paired GLIM3-101 absolute BPC win"
+    }
+  },
+  "initial": {
+    "true_bpc": 9.352446134935482,
+    "shuffled_bpc": 9.057043230368695,
+    "commuting_bpc": 8.9363306715199,
+    "gain_vs_shuffled": -0.295402904566787,
+    "gain_vs_commuting": -0.4161154634155828
+  },
+  "history": [
+    {
+      "step": 1,
+      "train_true_bpc": 5.668439479402828,
+      "train_shuffled_bpc": 4.952026485176901,
+      "train_commuting_bpc": 5.150379579861807,
+      "grad_norm_true": 0.7175513505935669,
+      "grad_norm_shuffled": 0.5059818029403687,
+      "grad_norm_commuting": 1.8739126920700073,
+      "heldout_true_bpc": 9.319599512412497,
+      "heldout_shuffled_bpc": 9.240710382531123,
+      "heldout_commuting_bpc": 9.254385754997129,
+      "gain_vs_shuffled": -0.07888912988137342,
+      "gain_vs_commuting": -0.06521375741536772,
+      "excess_vs_shuffled": 0.21651377468541355,
+      "excess_vs_commuting": 0.3509017060002151,
+      "elapsed_sec": 0.7729482650756836
+    },
+    {
+      "step": 2,
+      "train_true_bpc": 5.191126397434826,
+      "train_shuffled_bpc": 5.549923482970852,
+      "train_commuting_bpc": 5.516289179906915,
+      "grad_norm_true": 0.5888109803199768,
+      "grad_norm_shuffled": 0.674301266670227,
+      "grad_norm_commuting": 2.465848684310913,
+      "heldout_true_bpc": 8.86641215670753,
+      "heldout_shuffled_bpc": 8.732108840856952,
+      "heldout_commuting_bpc": 8.833187172352645,
+      "gain_vs_shuffled": -0.13430331585057687,
+      "gain_vs_commuting": -0.03322498435488441,
+      "excess_vs_shuffled": 0.1610995887162101,
+      "excess_vs_commuting": 0.3828904790606984,
+      "elapsed_sec": 1.1809329986572266
+    },
+    {
+      "step": 3,
+      "train_true_bpc": 5.200043697882063,
+      "train_shuffled_bpc": 5.351388430641334,
+      "train_commuting_bpc": 5.3139154748101385,
+      "grad_norm_true": 0.6280821561813354,
+      "grad_norm_shuffled": 0.6564023494720459,
+      "grad_norm_commuting": 1.988385796546936,
+      "heldout_true_bpc": 9.014075772807734,
+      "heldout_shuffled_bpc": 9.248920834283313,
+      "heldout_commuting_bpc": 8.89508785598179,
+      "gain_vs_shuffled": 0.23484506147557838,
+      "gain_vs_commuting": -0.11898791682594378,
+      "excess_vs_shuffled": 0.5302479660423653,
+      "excess_vs_commuting": 0.297127546589639,
+      "elapsed_sec": 1.5675199031829834
+    }
+  ],
+  "final": {
+    "true_bpc": 9.014075772807734,
+    "shuffled_bpc": 9.248920834283313,
+    "commuting_bpc": 8.89508785598179,
+    "gain_vs_shuffled": 0.23484506147557838,
+    "gain_vs_commuting": -0.11898791682594378,
+    "excess_vs_shuffled": 0.5302479660423653,
+    "excess_vs_commuting": 0.297127546589639,
+    "verdict": "PARK_PENDING_101"
+  },
+  "generations": [
+    {
+      "prompt": "오늘 연구실에서 우리는",
+      "true": "역드배사경환되정보와?연으집가무되운인인야에를은으증허를된아어유식다향\n수주용,우성거시운구소스아력제영기라반아히아식적간도행점에채면허설행으치되역내유조산게증투행높들반에세으가은장대래식리식등되불\n",
+      "shuffled": "받방은된식높일의역시종법선인.다필모들히다소스라화률향현도제점점전해업성채신입하니필른 력람받나선미우할급업.특내러그유표운불익그장체어운술른소무되라 은그를비관리들목전생.재여는높전?일에형\n용단공",
+      "commuting": "자의신물,불는,사품에계게술사되수우은형당점러의운분일실다의여법환내를의제사?용어불의불용어관중하미없차되도변으달표관 결부본으변해직공으츠의아우적법집법모변따상라공고더으화우람여회한무방야려다많미에"
+    },
+    {
+      "prompt": "인공지능이 긴 문맥을 기억하려면",
+      "true": "고를반대임산.따미지운리무전은문선부여실,으용않어차게모바투조는위?권장고시발정장?원용소게다야펀더부발매력부,운펀정수받다미그산?에내술임와표달일점내지금달위급사면리.과의연채도수구아성산점게수효같",
+      "shuffled": ",야표고기환원소높유대진구는게변용저불이포유할시익에리러더대통리게경보투무과비?반와다과선전개체있전달상종영업익효률법산소된행러.제물종면한등성하허있에마를명따\n야사에특계게면수시은불생라동불이로일니",
+      "commuting": "관치아주집유만만게되작래있주여우생필와라구어지적어하활야결따대면는어용과용러회하업,도계자형능?행으도용면래된분직하많국.나으식다부형의경라?영니래차은\n이리당고경인시 인\n신으러운적향선거라 분니생"
+    }
+  ]
+}

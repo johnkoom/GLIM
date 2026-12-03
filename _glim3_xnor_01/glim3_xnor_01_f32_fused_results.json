@@ -1,0 +1,220 @@
+{
+  "code_version": "GLIM3_XNOR_01_F32_FUSED_RECURRENT_V1",
+  "verdict": "GLIM3_XNOR_01_F32_FUSED_RECURRENT_PASS",
+  "performance_opened": true,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "stop_reason": "completed",
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "checkpoint_complete": true,
+    "data_m": 100,
+    "corpus_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\korean_corpus.txt",
+    "trace_start": 950000,
+    "trace_steps": 256,
+    "vocabulary": 2561,
+    "word_bits": 6,
+    "fraction_bits": 3,
+    "weight_bits": 1,
+    "device": "CPU actual packed XNOR + fused float32 recurrence",
+    "fastmath": false,
+    "training_forward_changed": false,
+    "external_model_or_embedding": false,
+    "candidate_set": false,
+    "body_or_checkpoint_changed": false
+  },
+  "asset_hashes": {
+    "code": "7b5636b90f9471e75d0c27460974cc47e2bd4b07d761885f41fc697f11b88886",
+    "card": "be96b2f5eaeac31165c4709196bb71c31a594d35f7327b0423c0c0f499e2c224",
+    "v2_code": "5bcb1b8f3fd4dcc4f00636567010a5756a57d66c3b4628e756c4f4ac6bcee7ad",
+    "source": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "trace_text": "45bb6c7e818c7812ddd5f7af83bf6a4ddffa976f615086279eba13398e4ffe70"
+  },
+  "shape_sweep": {
+    "module_count": 41,
+    "unique_shapes": [
+      [
+        58,
+        512,
+        true
+      ],
+      [
+        512,
+        512,
+        true
+      ],
+      [
+        512,
+        1,
+        true
+      ],
+      [
+        512,
+        2048,
+        true
+      ],
+      [
+        2048,
+        512,
+        true
+      ],
+      [
+        512,
+        256,
+        true
+      ]
+    ],
+    "tested_output_values": 30728,
+    "mismatches": 0,
+    "max_abs_error": 0.0,
+    "includes_non_multiple_64_width_58": true
+  },
+  "backward_optimizer": {
+    "output": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "loss_reference": 0.7249687910079956,
+    "loss_candidate": 0.7249687910079956,
+    "loss_abs_error": 0.0,
+    "gradients": {
+      "input": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "weight": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "bias": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "parameters_after_adamw": {
+      "weight": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "bias": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "packed_forward_with_reference_ste_surrogate": true,
+    "packed_backward_claimed": false,
+    "training_acceleration_claimed": false
+  },
+  "trajectory_and_performance": {
+    "steps": 256,
+    "rounds": [
+      {
+        "order": [
+          "v2",
+          "f32f"
+        ],
+        "v2_seconds": 3.9329561999766156,
+        "f32f_seconds": 3.375520100002177,
+        "speed_ratio_v2_over_f32f": 1.1651408030347914,
+        "comparison": {
+          "states": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "cache_a": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "cache_b": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "final_logits": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "argmax_reference": 502,
+          "argmax_candidate": 502,
+          "argmax_equal": true
+        }
+      },
+      {
+        "order": [
+          "f32f",
+          "v2"
+        ],
+        "v2_seconds": 4.29906089999713,
+        "f32f_seconds": 3.554804400075227,
+        "speed_ratio_v2_over_f32f": 1.209366371861741,
+        "comparison": {
+          "states": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "cache_a": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "cache_b": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "final_logits": {
+            "equal": true,
+            "mismatches": 0,
+            "max_abs_error": 0.0
+          },
+          "argmax_reference": 502,
+          "argmax_candidate": 502,
+          "argmax_equal": true
+        }
+      }
+    ],
+    "minimum_speed_ratio_v2_over_f32f": 1.1651408030347914,
+    "both_orders_improved": true,
+    "all_trajectory_values_exact": true,
+    "state_changes": 754629
+  },
+  "fused_recurrent_execution": {
+    "calls": 3072,
+    "processed_cells": 1572864
+  },
+  "packed_projection_execution": {
+    "calls": 39089,
+    "xnor_words": 2262375072,
+    "logical_xnor_bits": 144489682944,
+    "popcount_words": 2262375072,
+    "weight_pack_calls": 42,
+    "input_pack_calls": 39089
+  },
+  "gates": {
+    "strict_checkpoint_frame_and_input": true,
+    "actual_fused_recurrent_activation": true,
+    "all_module_shapes_bit_exact": true,
+    "loss_exact": true,
+    "gradient_exact": true,
+    "optimizer_update_exact": true,
+    "long_trajectory_bit_exact": true,
+    "both_orders_faster": true,
+    "no_external_or_contract_change": true
+  },
+  "elapsed_seconds": 19.556997300009243,
+  "claim_boundary": "Bit-exact CPU inference fusion of the existing float32 A/B recurrence inside the actual packed-XNOR model. No semantic/BPC, generation, GPU, packed output, packed backward, or training-speed claim is made."
+}

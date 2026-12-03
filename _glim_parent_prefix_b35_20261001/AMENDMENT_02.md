@@ -1,0 +1,3 @@
+# Whole-output point entry before final integration claim
+
+Attempt2 main and audit passed. Preserve its source/contract/lock/outputs/logs under ATTEMPT_02 with MANIFEST. Add Parent.read_probability for legal scalar/EOS: Han uses the tested sparse prefix getter/Fork point; all non-Han scalar/EOS uses unchanged original RECENT scalar formula. Main now exercises this actual callable entry for all144Han point cases and72non-Han cases, rather than recording non-Han result as a copied list. This strengthens implementation evidence, without changing codec/table/sample/theta/gates/caps/learning. Relock and verify within remaining aggregate60seconds.

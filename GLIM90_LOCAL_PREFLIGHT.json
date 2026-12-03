@@ -1,0 +1,138 @@
+{
+  "experiment": "GLIM_90_TTT_MLP_WEIGHT_STATE_DIRECT",
+  "mode": "preflight",
+  "status": "complete",
+  "verdict": "PASS_PREFLIGHT_AUTHORIZE_RUN",
+  "source_hashes": {
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_90_TTT_MLP_WEIGHT_STATE_DIRECT.py": "978ff3d9f1bfd58a4ec6ea934724ce5a9dcdea516dc4df15247ac4ab847b9469",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_90_TTT_MLP_WEIGHT_STATE_DIRECT_CARD.md": "aac787197a2623194d25cf516dcf65aef0e0d4f727b6235eb2b1e5388d99457c",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_61P_BACKBONE_TOURNAMENT.py": "974b76d5d3efce10985931098dab35eea8d48dc91d58b3f29838a6153efc6236",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM_81_RWKV_CONTEXT_128_256_DIRECT.py": "e01402ec955dd8ee940157096353a610bc304bd5a49f91951d5a4b19e52685b9",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "cuda": "12.1"
+  },
+  "sample_contract": {
+    "train_starts": [
+      123456,
+      123584,
+      123712,
+      123840,
+      123968,
+      124096,
+      124224,
+      124352,
+      124480,
+      124608,
+      124736,
+      124864,
+      124992,
+      125120,
+      125248,
+      125376,
+      125504,
+      125632,
+      125760,
+      125888,
+      126016,
+      126144,
+      126272,
+      126400
+    ],
+    "eval_starts": [
+      8489,
+      47779,
+      2665,
+      32581,
+      43012,
+      1726,
+      6545,
+      10502
+    ],
+    "train_starts_sha256": "d894b9a2ea151773bfb56cc94522fd676742eec8dacaa5851b0f043e83cfc496",
+    "eval_starts_sha256": "9e0dd0d03ee8519c3eff7f25902bab513f9568c9be0390275447d43980929630",
+    "raw_union": 4105,
+    "rare_sites": 24,
+    "pass": true
+  },
+  "parameter_contract": {
+    "counts": {
+      "TTT_MLP_TRUE": {
+        "total": 478953,
+        "body": 224680
+      },
+      "TTT_MLP_OWNER_SHUFFLE": {
+        "total": 478953,
+        "body": 224680
+      },
+      "RWKV": {
+        "total": 477953,
+        "body": 223680
+      }
+    },
+    "ttt_initial_state_exact": true,
+    "shared_projection_head_exact": true,
+    "pass": true
+  },
+  "direct_activation": {
+    "inner_weight_state_deltas": [
+      {
+        "W1_delta": 0.01196646224707365,
+        "b1_delta": 0.08784656971693039,
+        "W2_delta": 0.011492032557725906,
+        "b2_delta": 1.7717933654785156
+      },
+      {
+        "W1_delta": 0.011632539331912994,
+        "b1_delta": 0.08955326676368713,
+        "W2_delta": 0.011167776770889759,
+        "b2_delta": 1.768420934677124
+      }
+    ],
+    "true_vs_owner_changed_token_rate": 1.0,
+    "true_vs_static_changed_token_rate": 1.0,
+    "true_vs_owner_max_abs_logit": 0.37030982971191406,
+    "true_vs_static_max_abs_logit": 0.524644672870636,
+    "weight_state_live": true,
+    "pass": true
+  },
+  "training_contract": {
+    "TTT_MLP_TRUE": {
+      "steps": 3,
+      "finite": true,
+      "all_registered_gradients_live": true,
+      "loss_drop_gate_pass": true
+    },
+    "TTT_MLP_OWNER_SHUFFLE": {
+      "steps": 3,
+      "finite": true,
+      "all_registered_gradients_live": true,
+      "loss_drop_gate_pass": true
+    },
+    "RWKV": {
+      "steps": 3,
+      "finite": true,
+      "all_registered_gradients_live": true,
+      "loss_drop_gate_pass": true
+    }
+  },
+  "dry_score_schema_sha256": "7f45b00eaf3d844a0cc4f30b9e433b2ae22d8fdd1771ee131e642468dabce797",
+  "dry_output_schema_sha256": "f98fe7daaed65822a30a44b585f3959e04c3af85a9974ac2a02fb735039a5a17",
+  "performance_score_opened": false,
+  "cost_ledger": {
+    "wall_seconds": 7.484281100099906,
+    "training_characters": 9204,
+    "evaluation_characters": 3072,
+    "generation_characters": 576,
+    "gpu_peak_bytes": 157522432,
+    "external_pretrained_calls": 0,
+    "agents": 1,
+    "compression_count": 1
+  }
+}

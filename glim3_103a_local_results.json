@@ -1,0 +1,469 @@
+{
+  "code_version": "GLIM3_103A_EXACT_FRAME_USAGE_MEMORY_LOCAL",
+  "objective": "Improve GLIM3 semantic usage learning with exact reversible GLIM-frame addresses and binary online memory, without hidden-vector identity.",
+  "experiment_card": {
+    "question": "Does exact GLIM-frame-addressed role memory improve held-out next-frame prediction at natural re-mentions without harming overall language quality?",
+    "invariant": "Frozen GLIM3 101 100M body/output, vocabulary, validation region, and decoder",
+    "branch": "Length-prefixed raw 58-bit frame-sequence address plus role/horizon q7 counters",
+    "control": "Identical frozen 101 logits with the memory read disabled",
+    "primary_metrics": [
+      "memory-active held-out BPC",
+      "overall held-out BPC",
+      "greedy repeat4",
+      "generated continuations"
+    ],
+    "gate": {
+      "active_bpc_gain": 0.02,
+      "overall_bpc_tolerance": 0.002,
+      "minimum_active_tokens": 64,
+      "repeat4_tolerance": 0.01
+    },
+    "claim_boundary": "A pass establishes useful exact-address usage memory only. It does not establish pronoun resolution, synonym binding, proposition reasoning, from-scratch no-BP learning, or actual packed-XNOR execution."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "checkpoint_metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "strict_load": true,
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1031101,
+    "train_chars": 8000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "max_entity_frames": 8,
+    "overlength_policy": "reject_without_truncation",
+    "excluded_pronouns": [
+      "그",
+      "그녀",
+      "자신"
+    ],
+    "min_address_support": 4,
+    "min_role_support": 2,
+    "horizons": [
+      1,
+      4,
+      16
+    ],
+    "q7_limit": 63,
+    "read_scale": 0.25,
+    "xnor_divisor": 8.0,
+    "backward_calls": 0,
+    "optimizer_bytes": 0,
+    "packed_xnor_executed": 0,
+    "address_similarity_search": false,
+    "learned_entity_embedding": false
+  },
+  "verification": {
+    "address": {
+      "same_address_across_roles": true,
+      "distinct_sequence_no_collision": true,
+      "length_prefix_exact": true,
+      "overlength_rejected_not_truncated": true,
+      "pronouns_excluded": true,
+      "particle_boundary_scan": true,
+      "address_bytes": 17
+    },
+    "counter_and_alignment": {
+      "q7_saturation": true,
+      "future_alignment": true,
+      "scheduled_positions": [
+        3,
+        6
+      ]
+    }
+  },
+  "memory": {
+    "mentions_seen": 324570,
+    "eligible_addresses": 37431,
+    "retained_addresses": 9262,
+    "role_updates": 857462,
+    "excluded_short_or_long_or_unknown": 28169,
+    "elapsed_seconds": 15.949045599991223,
+    "logical_bytes": 3528670,
+    "digest": "db702a1ec002c1ced3434220e003a7657a2c604d3c18b353cc8eea76547ad92d",
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103a_exact_frame_usage_memory.pt",
+    "checkpoint_sha256": "4b8d14c1e26ed2341b065f7846278172e4b7635eb4bb77681730a1fdb00b8834",
+    "top_addresses": [
+      {
+        "text": "것",
+        "length_frames": 1,
+        "subject_support": 5262,
+        "object_support": 4348
+      },
+      {
+        "text": "일",
+        "length_frames": 1,
+        "subject_support": 1648,
+        "object_support": 1794
+      },
+      {
+        "text": "내",
+        "length_frames": 1,
+        "subject_support": 3157,
+        "object_support": 2
+      },
+      {
+        "text": "말",
+        "length_frames": 1,
+        "subject_support": 819,
+        "object_support": 2131
+      },
+      {
+        "text": "사람",
+        "length_frames": 2,
+        "subject_support": 1886,
+        "object_support": 806
+      },
+      {
+        "text": "없",
+        "length_frames": 1,
+        "subject_support": 1527,
+        "object_support": 673
+      },
+      {
+        "text": "있",
+        "length_frames": 1,
+        "subject_support": 0,
+        "object_support": 2178
+      },
+      {
+        "text": "사람들",
+        "length_frames": 3,
+        "subject_support": 1317,
+        "object_support": 451
+      },
+      {
+        "text": "그것",
+        "length_frames": 2,
+        "subject_support": 728,
+        "object_support": 1024
+      },
+      {
+        "text": "우리",
+        "length_frames": 2,
+        "subject_support": 1315,
+        "object_support": 322
+      },
+      {
+        "text": "나",
+        "length_frames": 1,
+        "subject_support": 258,
+        "object_support": 1356
+      },
+      {
+        "text": "고개",
+        "length_frames": 2,
+        "subject_support": 9,
+        "object_support": 1524
+      },
+      {
+        "text": "많",
+        "length_frames": 1,
+        "subject_support": 1484,
+        "object_support": 46
+      },
+      {
+        "text": "마음",
+        "length_frames": 2,
+        "subject_support": 682,
+        "object_support": 804
+      },
+      {
+        "text": "생각",
+        "length_frames": 2,
+        "subject_support": 707,
+        "object_support": 667
+      },
+      {
+        "text": "몸",
+        "length_frames": 1,
+        "subject_support": 365,
+        "object_support": 992
+      },
+      {
+        "text": "같",
+        "length_frames": 1,
+        "subject_support": 1328,
+        "object_support": 24
+      },
+      {
+        "text": "수",
+        "length_frames": 1,
+        "subject_support": 1289,
+        "object_support": 54
+      },
+      {
+        "text": "시간",
+        "length_frames": 2,
+        "subject_support": 602,
+        "object_support": 656
+      },
+      {
+        "text": "눈",
+        "length_frames": 1,
+        "subject_support": 364,
+        "object_support": 888
+      }
+    ]
+  },
+  "evaluation": {
+    "baseline_bpc": 3.6059379903850535,
+    "candidate_bpc": 3.602660623600975,
+    "bpc_delta": -0.0032773667840785147,
+    "baseline_active_bpc": 4.424562776010713,
+    "candidate_active_bpc": 4.386712885932932,
+    "active_bpc_gain": 0.03784989007778138,
+    "active_fraction": 0.08658854166666667,
+    "active_tokens": 4256,
+    "tokens": 49152,
+    "active_argmax_change": 0.09328007518796992,
+    "mean_prior_abs": 0.8501255144890314,
+    "mean_priors_per_active": 1.0230263157894737
+  },
+  "generation": {
+    "runs": [
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람에게 있어서 그 사람의 이야기를 듣는 것은 아니다. 그러나 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에게 있",
+        "repeat4": 0.32799999999999996,
+        "unique_char_ratio": 0.3125
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에",
+        "repeat4": 0.20799999999999996,
+        "unique_char_ratio": 0.328125
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 그 사람 모두 그 사이에 그 사람이 있을 수 있을 거야. 그래서 그 사람이 그 사람 때문에 그 사람이 그렇게 하면 그 사람이 그 사람에게 있어서 그 사람에게 그 사람을 만나",
+        "repeat4": 0.30400000000000005,
+        "unique_char_ratio": 0.28125
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 생각에 대해 알아차리는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람은 그 사람에게 있어서 자신의 가치를 가지고 있는 것이다. 그러나 그것은 ",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다. 그녀는 그녀에게 그를 쓰는 것이 아니었다. 그녀는 그녀",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 없었다. 그녀는 그녀에게 말을 하지 않았다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을",
+        "repeat4": 0.41600000000000004,
+        "unique_char_ratio": 0.2265625
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 것에 대해서 주장하지 않았다.\n마치 그 기억을 내보이던 한 사람은 다소 서울에서 지내다 주었는데, 그렇게 하지 않았던 것이다.\n\"내가 왜 아버지의 소식이 무엇을 하셨는가?\"\n\"우리에게 이렇게 말하라는 기색이 없느냐에 따라 그에게",
+        "repeat4": 0.016000000000000014,
+        "unique_char_ratio": 0.4453125
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 적극적인 방향으로 이루어져 있다.\n실지로 시간에 오히려 다른 부서의 생각에 대한 의미에서 사회적 반영되는 것, 그리스 지방의 개요의 분열이 되기 때문에 한 부분이라도 이를 이루어야 한다.\n시장 내에서 학생들은 정부에 대해서 가장",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.4921875
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 일하고 있었다. 일어났던 사람들은 그녀를 비웃거나 그를 무엇보다 훨씬 더 큰 시간은 없었다.\n\"엄마가 그렇게 기억하고 있는 거 아닌가? 너희들을 사랑하세 하면 좋을 거야.\"\n\"나는 우리가 나에게 물었다. 나는 이렇게 말하지 않았",
+        "repeat4": 0.016000000000000014,
+        "unique_char_ratio": 0.484375
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그에게 물었다.\n\"이렇게 하면 어떻게 해야 할까요? 그만두 마음은 아빠만 다 같은 사람입니다. 그 사람이 사는 겁니다. 그래서 마사는 그 남자가 다 들어 있어라. 아니면 저 멀리 돌아다니는데 그래도 없다면 그때의 오빠는 아들 사",
+        "repeat4": 0.016000000000000014,
+        "unique_char_ratio": 0.421875
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 거절해서 한 잔을 잡고 있었다. 그들은 무엇을 하는지, 또 여직원들인지 다 하고자 한 것이 당신의 인생이었다.\n그러나 이 사람들은 대화 없는 시간이 흐르지 않아도 당신이 어떻게 된다면 나에게는 상관없는 일을 해야만 결국에는 그들",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.4921875
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이런 생각에 잠시 의문이 있었고 그 그림에 대해서는 의심이 없었다.\n그들은 모두들 자신이 그의 행동이 전부를 이해하지 않았다. 이른바 당부하는 생각이 들었다. 그가 어떤 말을 할까하는지 도움을 했으나 아직도 여자를 다시 한 번 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.4609375
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 보면 그 사람들이 그렇게 하는 것이 아니라 그 사람에게 있어서 그 사람에게 그 사람을 대하는 것이 아니라 그 사람에게 있어서 그 사람에게 그 사람을 대하는 것이 아니라 그 사람에게 있어서",
+        "repeat4": 0.544,
+        "unique_char_ratio": 0.2109375
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 가지고 있는 것이다. 그러나 그것은 그 사람의 사람들에게 자신의 의지를 부여하는 것이다. 그러나 그 사람의 생각에 대한 이야기를 하면 그 사람",
+        "repeat4": 0.19199999999999995,
+        "unique_char_ratio": 0.3359375
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 그 사람 모두 그 사이에 그 사람이 있을 수 있을 거야. 그래서 그 사람이 그 사람 때문에 그 사람이 그렇게 하면 그 사람이 그 사람에게 있어서 그 사람의 마음을 알게 되었",
+        "repeat4": 0.264,
+        "unique_char_ratio": 0.3046875
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사이에 대한 이야기를 하고 있었다. 그러나 그는 그 사람들에게 그 사랑을 받아들이는 것이 아니라 그들에게 그 사랑을 받아들이는 것이 아니라 그 사람의 이름을 알 수 있을 것이다. 그러나 그 사람의 이름을 그대로 하는 것은 아",
+        "repeat4": 0.30400000000000005,
+        "unique_char_ratio": 0.2734375
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 가지고 있었다. 그는 그들을 위해 그를 만나 보았다. 그녀는 그녀에게 그를 이해하지 못했다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다",
+        "repeat4": 0.28800000000000003,
+        "unique_char_ratio": 0.3046875
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 없었다. 그녀는 그 말을 듣고 그녀의 눈을 감았다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀의",
+        "repeat4": 0.352,
+        "unique_char_ratio": 0.2421875
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 것에 대해서 주장하지 않았다.\n마치 그 기억을 다 흘려보낸 마음에 담고 있다는 말이었다.\n\"여보 씨는 좀 더 가시지 않는 거 이 세상에서 한번 반드시 주문했어.\"\n김 아래 이 세상이 모두 남자에게 서 있는 사이네 가지 말이 없었",
+        "repeat4": 0.016000000000000014,
+        "unique_char_ratio": 0.4765625
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 적극적인 방향으로 이루어져 있다.\n실지로 시간에 오히려 다른 부서의 생각에 대한 의미에서 사회적 반영되는 것, 그리스 지방의 개요의 분열이 있으며 그의 대두주이에는 현재 '한 사회'와 관련론자에 대한 지식을 강조한다.\n그들은 기",
+        "repeat4": 0.016000000000000014,
+        "unique_char_ratio": 0.515625
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 후였다.\n\"아니, 그건 내일 그라시오? 우리는 그 사람이 너의 존재를 알아주니, 무슨 일이 일어질 거예요. 당신은 이미 그리 있는가? 내가 한반도 한 푼에 나무가 있다는 소용이라는 뜻대로는 알 수 없는 것 같아서, 그래서 나는 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.4765625
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그에게 물었다.\n\"이렇게 하면 어떻게 해야 할까요? 그만두 마음은 아빠만 다 같은 사람입니다. 그 사람이 누구는 말씀드친 것입니다.\"\n\"그럼 당시 대교를 했어! 그게 어느 쪽으로 가면 무슨 일이 있잖아?\"\n\"네! 선생님, 너무 ",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.515625
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 거절해서 한 잔에 지나쳐 오고 있었다.\n\"주먹이 말거나 저 집에 있구 없어!\"\n나를 쳐 보라고 하며 그만 대답을 하였다.\n\"예, 이 집 아이를 한 번 알 수 있다. 안 그래? 사회가 좀 나고, 좀 해야 할지도 모른다\"고 말한다.",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.453125
+      },
+      {
+        "arm": "exact-memory",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이런 생각에 잠시 의문이 있었고 그 그림에 대해서는 \"예를 들어보니 내 안에 안정적으로 반응하는 사람 나와요. 대화를 하고 있는데 이것은 부리나에 대한 의지가 없을 뿐만 아니냐에 속한다.\n우리는 자신의 사회를 다 해보는 것이 무",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5
+      }
+    ],
+    "summary": {
+      "baseline_greedy": {
+        "repeat4": 0.28400000000000003,
+        "unique_char_ratio": 0.30078125
+      },
+      "baseline_sample": {
+        "repeat4": 0.009333333333333341,
+        "unique_char_ratio": 0.4661458333333333
+      },
+      "exact-memory_greedy": {
+        "repeat4": 0.324,
+        "unique_char_ratio": 0.2786458333333333
+      },
+      "exact-memory_sample": {
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.4895833333333333
+      }
+    }
+  },
+  "repeat4_delta": 0.03999999999999998,
+  "gates": {
+    "exact_address_invariants": true,
+    "q7_and_alignment": true,
+    "enough_active_tokens": true,
+    "active_bpc_improvement": true,
+    "overall_bpc_non_degradation": true,
+    "greedy_repeat_non_degradation": false,
+    "frozen_body": true,
+    "no_backprop_optimizer": true
+  },
+  "verdict": "EXACT_GLIM_ADDRESS_MEMORY_FAIL",
+  "scale_authorized": false
+}

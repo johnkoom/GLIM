@@ -1,0 +1,248 @@
+{
+  "experiment": "GLIM3_673_COMPOSITIONAL_IDENTITY_DROPOUT_V1",
+  "verdict": "COMPOSITIONAL_IDENTITY_DROPOUT_FAIL",
+  "configuration": {
+    "seed": 673101,
+    "smoke": true,
+    "train_chars_pool": 100000,
+    "steps": 3,
+    "batch_size": 4,
+    "observed_train_tokens": 768,
+    "seq_len": 64,
+    "dim": 64,
+    "layers": 2,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "drop_probability": 0.2,
+    "structure_active_only_on_dropped_hangul_during_training": true,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "00727d9176005d64c23d6da8b7d23dbba5acaf43d8e0d6ea6b183923973e3e89",
+    "dependency_647": "ab01003b12d8a50b40888858ad06dfa662b57554dfe5393b65bc239a02a8d745",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "07dd4784ca172e6dabc32a3504be97ad02899bfb2caeee89513f541cda4f4ddb",
+    "test_starts": "2adacc2289a4a047f06bb7186a3608ac47c10dcffd82054a63d38585af5506e0"
+  },
+  "table_audit": {
+    "hangul_rows": 1804,
+    "frequency_bins": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "shuffle_moved_rate": 1.0,
+    "shuffle_row_multiset_equal": true,
+    "token_unique_rows": 1804,
+    "true_sha256": "677eaa6e2dbf9bc89cf62cc4cf44453fcaf2c4f4117fa9ed86909cf4417e438b",
+    "token_sha256": "aac869af5159890c9a12a1a16a51ce7be3d9ae6b4d738a56255afd500ea3380b",
+    "shuffle_sha256": "683f3bbbb525c1996e2e9ee9261b431216cb65e0e80dcb44d73fd75af1f2af0b"
+  },
+  "identity_audit": {
+    "parameter_counts": {
+      "CLEAN": 340608,
+      "DROP": 340608,
+      "TRUE": 340608,
+      "TOKEN": 340608,
+      "SHUFFLE": 340608
+    },
+    "parameter_identity_max_error": 0.0,
+    "step0": {
+      "max_eval_logit_error": 0.0,
+      "finite": true,
+      "structure_disabled_at_evaluation": true
+    }
+  },
+  "dropout_audit": {
+    "eligible_hangul_occurrences": 553,
+    "dropped_hangul_occurrences": 117,
+    "realized_drop_rate": 0.2115732368896926,
+    "shared_mask_across_drop_arms": true
+  },
+  "training_curve": [
+    {
+      "step": 1,
+      "seconds": 0.30045390129089355,
+      "train_bpc": {
+        "CLEAN": 11.13950066178584,
+        "DROP": 11.13844400037894,
+        "TRUE": 11.13844400037894,
+        "TOKEN": 11.13844400037894,
+        "SHUFFLE": 11.13844400037894
+      }
+    },
+    {
+      "step": 2,
+      "seconds": 0.33628249168395996,
+      "train_bpc": {
+        "CLEAN": 11.044929465868192,
+        "DROP": 11.057961623219972,
+        "TRUE": 10.8910091209296,
+        "TOKEN": 11.053734977592368,
+        "SHUFFLE": 10.892418002805467
+      }
+    },
+    {
+      "step": 3,
+      "seconds": 0.3704240322113037,
+      "train_bpc": {
+        "CLEAN": 10.953528254171248,
+        "DROP": 10.964799309178193,
+        "TRUE": 10.819508365729291,
+        "TOKEN": 10.967440962695445,
+        "SHUFFLE": 10.820212806667225
+      }
+    }
+  ],
+  "evaluation": {
+    "windows": 8,
+    "tokens": 512,
+    "bpc": {
+      "CLEAN": 10.930252075195312,
+      "DROP": 10.928756713867188,
+      "TRUE": 10.9508056640625,
+      "TOKEN": 10.934602737426758,
+      "SHUFFLE": 10.950428009033203
+    },
+    "window_bpc": {
+      "CLEAN": [
+        10.776315689086914,
+        11.056158065795898,
+        10.938455581665039,
+        10.935495376586914,
+        10.95003890991211,
+        11.053670883178711,
+        10.875665664672852,
+        10.856218338012695
+      ],
+      "DROP": [
+        10.777082443237305,
+        11.054252624511719,
+        10.936928749084473,
+        10.93363094329834,
+        10.948746681213379,
+        11.054500579833984,
+        10.874637603759766,
+        10.850268363952637
+      ],
+      "TRUE": [
+        10.798267364501953,
+        11.075340270996094,
+        10.962200164794922,
+        10.95344066619873,
+        10.97195053100586,
+        11.078954696655273,
+        10.894347190856934,
+        10.8719482421875
+      ],
+      "TOKEN": [
+        10.783671379089355,
+        11.060140609741211,
+        10.943940162658691,
+        10.939180374145508,
+        10.955703735351562,
+        11.059432983398438,
+        10.87924575805664,
+        10.855506896972656
+      ],
+      "SHUFFLE": [
+        10.797927856445312,
+        11.075363159179688,
+        10.96156120300293,
+        10.953073501586914,
+        10.971624374389648,
+        11.078995704650879,
+        10.893352508544922,
+        10.871527671813965
+      ]
+    },
+    "by_input_frequency": {
+      "CLEAN": {
+        "lt20": 11.030784481861552,
+        "20_99": 10.873324862393465,
+        "100_999": 10.865955257890237,
+        "ge1000": 10.981134815705127
+      },
+      "DROP": {
+        "lt20": 11.025646272252818,
+        "20_99": 10.869642223011363,
+        "100_999": 10.86225002915112,
+        "ge1000": 10.983672626201923
+      },
+      "TRUE": {
+        "lt20": 11.036424980788935,
+        "20_99": 10.891465065696023,
+        "100_999": 10.8842676267102,
+        "ge1000": 11.009346203926283
+      },
+      "TOKEN": {
+        "lt20": 11.029104764344263,
+        "20_99": 10.875835071910512,
+        "100_999": 10.8689062014148,
+        "ge1000": 10.989334184695513
+      },
+      "SHUFFLE": {
+        "lt20": 11.036776433225539,
+        "20_99": 10.891837380149148,
+        "100_999": 10.883964576531405,
+        "ge1000": 11.008451021634615
+      }
+    },
+    "bucket_tokens": {
+      "lt20": 61,
+      "20_99": 55,
+      "100_999": 201,
+      "ge1000": 195
+    }
+  },
+  "adjudication": {
+    "comparisons": {
+      "CLEAN_minus_TRUE": {
+        "mean": -0.0205538272857666,
+        "ci95": [
+          -0.022605353593826295,
+          -0.018518620729446416
+        ],
+        "positive_rate": 0.0
+      },
+      "DROP_minus_TRUE": {
+        "mean": -0.022050142288208008,
+        "ci95": [
+          -0.02341435253620148,
+          -0.020762118697166442
+        ],
+        "positive_rate": 0.0
+      },
+      "TOKEN_minus_TRUE": {
+        "mean": -0.01620340347290039,
+        "ci95": [
+          -0.017477041482925414,
+          -0.015150898694992065
+        ],
+        "positive_rate": 0.0
+      },
+      "SHUFFLE_minus_TRUE": {
+        "mean": -0.00037789344787597656,
+        "ci95": [
+          -0.0005909204483032227,
+          -0.00017867982387542733
+        ],
+        "positive_rate": 0.25
+      }
+    },
+    "gates": {
+      "clean_minus_true_ge_003_ci_positive": false,
+      "drop_minus_true_ge_0015_ci_positive": false,
+      "token_minus_true_ge_0015_ci_positive": false,
+      "shuffle_minus_true_ge_0015_ci_positive": false
+    }
+  },
+  "finite": true,
+  "elapsed_seconds": 3.0185911655426025,
+  "claim_boundary": "Tiny dense full-LM denoising scout; GLIM/TOKEN/SHUFFLE codes replace identity only during shared-mask Hangul dropout and are disabled at evaluation."
+}

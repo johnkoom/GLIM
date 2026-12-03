@@ -1,0 +1,108 @@
+{
+  "experiment": "GLIM3_706_GLIM_STRUCTURAL_HOMOTOPY_V1",
+  "verdict": "GSH_PROBE_PASS",
+  "configuration": {
+    "output": ".\\GLIM3_706_GSH_FULL_PLATE_PROBE.json",
+    "arms": "TF,BASE,TRUE,TOKEN,SHUFFLE",
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1000,
+    "homotopy_steps": 250,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "mode_size": 4,
+    "tf_ff": 1365,
+    "kps_ff": 1714,
+    "lr": 0.0003,
+    "eval_windows": 64,
+    "eval_batch": 8,
+    "eval_every": 100,
+    "seed": 706101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": true,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "BASE",
+      "TRUE",
+      "TOKEN",
+      "SHUFFLE"
+    ]
+  },
+  "provenance": {
+    "code_sha256": "d3b2e4fd6868f077420e2dba5f90b61e9281def0e34ada1a88b614bd1839df62",
+    "dependency_700_sha256": "407be1b071a5b214d731331fe9f58e0216ddcb1d15e49b75222546eca4b618fd",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "66d66e55954e4b9fbe6685ee3d8b10da94d880beb91bab8c6544488cc03832e3",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "5402446c41c9e5e5d7fa45957397acfbf105bf8a860b578f8e56141d0c12b191",
+    "eval_starts_sha256": "0c223426b93a08c6929af6ba93b0796a34b4b9da26a7bcd739bef63b86e0149f",
+    "frame_table_sha256": "221a845a0115c09a2669e2958c310a27a0879c207deb149c981c93877c408f26",
+    "role_map_sha256": {
+      "TRUE": "55d88b3e37332a361397840b50d8cc2ee683fb2c9c992c775f795e4d5d19809a",
+      "TOKEN": "948c11b2da9433688888ba01a0822a57c787cd23159baacdc4649d867380ff46",
+      "SHUFFLE": "cf95775c65f8e328c4bc7bde019f420e82aa87a4f3b4bff5296a00cc869cad87"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 23020032,
+      "BASE": 23066701,
+      "TRUE": 23066701,
+      "TOKEN": 23066701,
+      "SHUFFLE": 23066701
+    },
+    "parameter_delta_true_vs_tf": 0.0020273212478592556,
+    "role_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "parallel_scan_sequential_max_abs_error": 2.220446049250313e-16,
+    "custom_adjoint_autograd_max_abs_error": 8.881784197001252e-16,
+    "fused_cuda_forward_max_abs_error": 2.9802322387695312e-08,
+    "fused_cuda_gradient_max_abs_error": 7.152557373046875e-07,
+    "same_final_dense_joint_graph": true,
+    "same_final_exact_ce": true,
+    "inference_structure_path_calls": 0,
+    "role_map_audit": {
+      "vocab": 1817,
+      "hangul_rows": 1804,
+      "role_sizes": [
+        19,
+        21,
+        28
+      ],
+      "difference_from_true": {
+        "GI": 1.0,
+        "TRUE": 0.0,
+        "TOKEN": 1.0,
+        "SHUFFLE": 1.0
+      },
+      "frequency_bin_sizes": [
+        226,
+        226,
+        226,
+        226,
+        225,
+        225,
+        225,
+        225
+      ],
+      "triple_multiset_preserved": {
+        "TOKEN": true,
+        "SHUFFLE": true
+      },
+      "target_or_future_used": false,
+      "sha256": {
+        "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+        "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+        "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+        "SHUFFLE": "67054f8f9eec28231c31dea2fd11f126108fe58bf740e5bac5cdc5465ddbb9c8"
+      }
+    }
+  },
+  "claim_boundary": "Architecture, parameter, identity, causal and map probe only."
+}

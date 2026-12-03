@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\글림파일들\_glim_conditional_templates_b85_20261004\run.py", line 3, in <module>
+    start=time.perf_counter();k.verify();assert k.read(k.H/'SMOKE.json')['status']=='PASS';records=k.read(k.B77/'TRAIN_RECORDS.json');hide=np.array([k.hidden(r) for r in records]);fit=[r for r,h in zip(records,hide) if not h];assert len(fit)>0 and hide.any();model=k.fitting(fit);k.write('MODEL.json',model);k.write('FIT_SPLIT.json',dict(FIT_indices=np.flatnonzero(~hide).tolist(),HIDDEN_indices=np.flatnonzero(hide).tolist(),TRAIN_rows=len(records),cell_rule='canonical tagged word-program SHA256%5==0',parameters_from_FIT_only=True));frozen={n:k.sha(k.H/n) for n in ('MODEL.json','FIT_SPLIT.json')};k.write('TRAIN_FREEZE.json',dict(files=frozen,seconds=time.perf_counter()-start,EVAL_or_hidden_scores_used_to_fit=False))
+                                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_conditional_templates_b85_20261004\core.py", line 81, in fitting
+    vocab=vocabulary(records);bas=base(records);ca=cache(records,bas,vocab);D=len(vocab)+1;counts=np.bincount(ca['cat'],minlength=D)[1:]+1;prior=np.r_[.5,.5*counts/counts.sum()];globalw,cert=fit_weights(np.zeros(len(records),int),ca,1,prior,1);globalw=globalw[0];source,context=eligibility(records);z,c,joint,trace=alternating(records,ca,globalw,source,context);bi,ai=indices(records,source,context);valid=(bi>=0)&(ai>=0)
+                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_conditional_templates_b85_20261004\core.py", line 69, in alternating
+    g=z[bi[good]]*K+c[ai[good]];w,cert=fit_weights(g,cc,K*K,globalw,64)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_conditional_templates_b85_20261004\core.py", line 42, in fit_weights
+    assert iteration<maxiter,'pi not certified';new=(counts+alpha*prior)/(ng[:,None]+alpha);assert np.max(np.abs(new.sum(axis=1)-1))<1e-12;w=new
+           ^^^^^^^^^^^^^^^^^
+AssertionError: pi not certified

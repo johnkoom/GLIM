@@ -1,0 +1,297 @@
+{
+  "schema": "GLIM4_01_SHARED_OPERATOR_CAUSAL_DECOMPOSITION_V1",
+  "verdict": "CONFIRM_STATE_TRANSPORT_FAILURE",
+  "root_cause_hypothesis": "COPY32 fails because the shared continuous state does not preserve a linearly addressable input bit across 32 subsequent transitions; the readout itself is not the primary bottleneck.",
+  "configuration": {
+    "copy_lag": 32,
+    "tape_width": 33,
+    "shared_state": 128,
+    "shared_rank": 32,
+    "sequence": 96,
+    "batch": 256,
+    "steps": 1200,
+    "learning_rate": 0.001
+  },
+  "exact_tape": {
+    "exact_read_accuracy": 1.0,
+    "learned_read_test_accuracy": 1.0,
+    "learned_read_test_loss_bits": 0.43903782963752747,
+    "learned_weight": [
+      -0.004080253653228283,
+      -0.0004524830146692693,
+      -0.0009153988212347031,
+      0.0013633179478347301,
+      -0.0010089094284921885,
+      0.0017201746813952923,
+      0.0007009401451796293,
+      -0.0014727162197232246,
+      -0.0007796790450811386,
+      0.001781512051820755,
+      -0.004014288075268269,
+      0.0008517136448062956,
+      -0.0028870468959212303,
+      0.0014894065679982305,
+      0.0008569248020648956,
+      1.1837312740681227e-05,
+      -0.0011435557389631867,
+      0.003940280061215162,
+      -3.382770955795422e-05,
+      -0.0048754457384347916,
+      0.002308004768565297,
+      -0.00037999838241375983,
+      0.0007131070015020669,
+      0.002475429093465209,
+      0.0003989934630226344,
+      -0.0024948427453637123,
+      -0.0015345049323514104,
+      -0.0018301494419574738,
+      -0.0032405895181000233,
+      0.0016056637978181243,
+      -0.001926632598042488,
+      0.002285744296386838,
+      1.033762812614441
+    ],
+    "learned_bias": -0.001092378399334848,
+    "curve": [
+      {
+        "step": 1,
+        "loss_bits": 1.0,
+        "fresh_training_batch_accuracy": 0.49346923828125
+      },
+      {
+        "step": 200,
+        "loss_bits": 0.8663955926895142,
+        "fresh_training_batch_accuracy": 1.0
+      },
+      {
+        "step": 400,
+        "loss_bits": 0.751534104347229,
+        "fresh_training_batch_accuracy": 1.0
+      },
+      {
+        "step": 600,
+        "loss_bits": 0.6537560820579529,
+        "fresh_training_batch_accuracy": 1.0
+      },
+      {
+        "step": 800,
+        "loss_bits": 0.5705845355987549,
+        "fresh_training_batch_accuracy": 1.0
+      },
+      {
+        "step": 1000,
+        "loss_bits": 0.4997720718383789,
+        "fresh_training_batch_accuracy": 1.0
+      },
+      {
+        "step": 1200,
+        "loss_bits": 0.4392944574356079,
+        "fresh_training_batch_accuracy": 1.0
+      }
+    ],
+    "elapsed_seconds": 2.3548789999913424
+  },
+  "shared_operator": {
+    "test_accuracy": 0.5538243055343628,
+    "test_loss_bits": 1.2044039964675903,
+    "curve": [
+      {
+        "step": 1,
+        "loss_bits": 1.000103235244751,
+        "fresh_training_batch_accuracy": 0.49737548828125,
+        "gradient_norm": 0.015401887707412243
+      },
+      {
+        "step": 200,
+        "loss_bits": 0.9235191345214844,
+        "fresh_training_batch_accuracy": 0.63134765625,
+        "gradient_norm": 0.1184399425983429
+      },
+      {
+        "step": 400,
+        "loss_bits": 0.8840580582618713,
+        "fresh_training_batch_accuracy": 0.6622314453125,
+        "gradient_norm": 0.1774965077638626
+      },
+      {
+        "step": 600,
+        "loss_bits": 0.8594629764556885,
+        "fresh_training_batch_accuracy": 0.6787109375,
+        "gradient_norm": 0.31060945987701416
+      },
+      {
+        "step": 800,
+        "loss_bits": 0.8410195708274841,
+        "fresh_training_batch_accuracy": 0.6846923828125,
+        "gradient_norm": 0.23377375304698944
+      },
+      {
+        "step": 1000,
+        "loss_bits": 0.8188332915306091,
+        "fresh_training_batch_accuracy": 0.699462890625,
+        "gradient_norm": 0.5035948157310486
+      },
+      {
+        "step": 1200,
+        "loss_bits": 0.798550546169281,
+        "fresh_training_batch_accuracy": 0.708740234375,
+        "gradient_norm": 0.2642572820186615
+      }
+    ],
+    "parameters": 8769,
+    "finite": true,
+    "elapsed_seconds": 185.9962544000009
+  },
+  "frozen_state_probe": {
+    "method": "frozen-state ridge linear probe with bias",
+    "ridge": 0.01,
+    "train_samples": 65536,
+    "test_samples": 98304,
+    "accuracy_by_lag": {
+      "1": 0.6911112666130066,
+      "2": 0.6708170771598816,
+      "3": 0.6548563838005066,
+      "4": 0.641632080078125,
+      "5": 0.6295573115348816,
+      "6": 0.6209920644760132,
+      "7": 0.6144816279411316,
+      "8": 0.610626220703125,
+      "9": 0.6114603877067566,
+      "10": 0.617340087890625,
+      "11": 0.6184285879135132,
+      "12": 0.6144816279411316,
+      "13": 0.6060384511947632,
+      "14": 0.597900390625,
+      "15": 0.590911865234375,
+      "16": 0.5885518789291382,
+      "17": 0.5888773798942566,
+      "18": 0.5914510488510132,
+      "19": 0.5930074453353882,
+      "20": 0.5896199941635132,
+      "21": 0.59051513671875,
+      "22": 0.5883992910385132,
+      "23": 0.5832113027572632,
+      "24": 0.5814921259880066,
+      "25": 0.58770751953125,
+      "26": 0.590545654296875,
+      "27": 0.5962626338005066,
+      "28": 0.5954386591911316,
+      "29": 0.5956624746322632,
+      "30": 0.5947469472885132,
+      "31": 0.595062255859375,
+      "32": 0.606292724609375,
+      "33": 0.6136576533317566,
+      "34": 0.609619140625,
+      "35": 0.6047770380973816,
+      "36": 0.6005147695541382,
+      "37": 0.6014608144760132,
+      "38": 0.60321044921875,
+      "39": 0.60260009765625,
+      "40": 0.6062418818473816,
+      "41": 0.608642578125,
+      "42": 0.6081339716911316,
+      "43": 0.6030172109603882,
+      "44": 0.6011454463005066,
+      "45": 0.59698486328125,
+      "46": 0.5946044921875,
+      "47": 0.5866292715072632,
+      "48": 0.5828654170036316,
+      "49": 0.5824686884880066,
+      "50": 0.581329345703125,
+      "51": 0.5815531611442566,
+      "52": 0.5814718008041382,
+      "53": 0.5803019404411316,
+      "54": 0.5789998769760132,
+      "55": 0.5783284902572632,
+      "56": 0.5787252187728882,
+      "57": 0.5806986689567566,
+      "58": 0.5782674551010132,
+      "59": 0.5749613642692566,
+      "60": 0.5741984248161316,
+      "61": 0.57269287109375,
+      "62": 0.5711873769760132,
+      "63": 0.5695699453353882,
+      "64": 0.569793701171875
+    },
+    "selected_accuracy": {
+      "1": 0.6911112666130066,
+      "2": 0.6708170771598816,
+      "4": 0.641632080078125,
+      "8": 0.610626220703125,
+      "16": 0.5885518789291382,
+      "24": 0.5814921259880066,
+      "32": 0.606292724609375,
+      "40": 0.6062418818473816,
+      "48": 0.5828654170036316,
+      "64": 0.569793701171875
+    },
+    "lag32_accuracy": 0.606292724609375
+  },
+  "counterfactual_influence": {
+    "1": {
+      "mean_state_rms_delta": 0.05898575484752655,
+      "mean_absolute_logit_delta": 0.09649133682250977
+    },
+    "2": {
+      "mean_state_rms_delta": 0.05288393050432205,
+      "mean_absolute_logit_delta": 0.12317933887243271
+    },
+    "4": {
+      "mean_state_rms_delta": 0.042745672166347504,
+      "mean_absolute_logit_delta": 0.04115111380815506
+    },
+    "8": {
+      "mean_state_rms_delta": 0.039376500993967056,
+      "mean_absolute_logit_delta": 0.06728698313236237
+    },
+    "16": {
+      "mean_state_rms_delta": 0.04579511657357216,
+      "mean_absolute_logit_delta": 0.09394016116857529
+    },
+    "24": {
+      "mean_state_rms_delta": 0.061720240861177444,
+      "mean_absolute_logit_delta": 0.05403333157300949
+    },
+    "32": {
+      "mean_state_rms_delta": 0.2533820867538452,
+      "mean_absolute_logit_delta": 1.1926500797271729
+    },
+    "40": {
+      "mean_state_rms_delta": 0.060631562024354935,
+      "mean_absolute_logit_delta": 0.09722369909286499
+    },
+    "48": {
+      "mean_state_rms_delta": 0.03676369786262512,
+      "mean_absolute_logit_delta": 0.058693595230579376
+    },
+    "64": {
+      "mean_state_rms_delta": 0.031441014260053635,
+      "mean_absolute_logit_delta": 0.05841047689318657
+    }
+  },
+  "parent_step1200_fresh_training_accuracy": 0.708923,
+  "reproduced_step1200_fresh_training_accuracy": 0.708740234375,
+  "gates": {
+    "exact_tape_exact_read_eq_1": true,
+    "exact_tape_learned_read_ge_0_98": true,
+    "shared_operator_failure_reproduced": true,
+    "step1200_matches_parent_within_0_03": true,
+    "lag32_probe_ge_0_98": false,
+    "all_finite": true
+  },
+  "diagnostic_valid": true,
+  "device": {
+    "requested": "cuda:0",
+    "name": "NVIDIA GeForce RTX 3060",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1"
+  },
+  "provenance": {
+    "code_sha256": "871f80c1ffcda7790668b5aba8ca77a91c214113ad8ae2b88dccd3da92566d91",
+    "design_sha256": "26a36a538e2b2ce983c6c78101af7b6e00b977f8ee958b92dfe3ba0647d7ae76",
+    "parent_code_sha256": "d07c01168c64dfeaae7a7bd3bd3f29c5d834746202f7d00d827c9355fe63c975",
+    "parent_result_sha256": "50d5a5df33cefcbaba947b5da8135d1f50e30a09eda74a83ed850e60cf265e95",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 190.8837532000034
+}

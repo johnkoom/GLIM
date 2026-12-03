@@ -1,0 +1,1229 @@
+{
+  "code_version": "GLIM3_155_FINITE_ELIGIBILITY_TRACE_BINDER_V1",
+  "question": "금표준 술어 도착시점에서 과거 exact 후보주소의 유한 자격흔적을 전역 BPTT 없이 학습해 올바른 역할주소를 결속할 수 있는가?",
+  "status": "문서분리_기전판_새독립재현아님",
+  "provenance": {
+    "corpus_zip_sha256": "5e5c554bf408c4de4e804e568d1c9492046fc84ab92c9007eba2358f9157ba78",
+    "card_sha256": "cf2db4b5bc8c2f4e9e90e2845cfae9fcdd4bb8a175efd9d10d72d8a5b4ad8eed",
+    "source_sha256": "ed26b3ba5351feeb0effb56c9c7e27a7489cf8241f6b7bd4e9f00ba6b2bc260b",
+    "eprop_reference": "https://www.nature.com/articles/s41467-020-17236-y"
+  },
+  "dataset_audits": {
+    "sxml": {
+      "documents": 75,
+      "queries": 16231,
+      "split_queries": {
+        "test": 4155,
+        "dev": 3086,
+        "train": 8990
+      },
+      "audit": {
+        "원시질의_주어": 24714,
+        "보류_단일정답아님_주어": 22203,
+        "원시질의_목적어": 24714,
+        "후보안정답_목적어": 4360,
+        "후보밖정답_목적어": 9360,
+        "보류_단일정답아님_목적어": 10994,
+        "후보안정답_주어": 1940,
+        "후보밖정답_주어": 571
+      },
+      "unique_entities": 5264,
+      "address_collisions": 0,
+      "inverse_mismatches": 0,
+      "future_leaks": 0,
+      "boundary_residual": 0
+    },
+    "nxml": {
+      "documents": 1027,
+      "queries": 34222,
+      "split_queries": {
+        "train": 21132,
+        "dev": 6323,
+        "test": 6767
+      },
+      "audit": {
+        "원시질의_주어": 40721,
+        "보류_단일정답아님_주어": 32009,
+        "원시질의_목적어": 40721,
+        "보류_단일정답아님_목적어": 15211,
+        "후보안정답_목적어": 15542,
+        "후보밖정답_목적어": 9968,
+        "후보안정답_주어": 7908,
+        "후보밖정답_주어": 804
+      },
+      "unique_entities": 16541,
+      "address_collisions": 0,
+      "inverse_mismatches": 0,
+      "future_leaks": 0,
+      "boundary_residual": 0
+    }
+  },
+  "learning_contract": {
+    "candidate_content": "reversible_exact_glim_address",
+    "learned_value": "two_uint16_saturating_success_failure_counts",
+    "global_backprop": false,
+    "bptt": false,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "float_learning": false,
+    "address_similarity": false,
+    "packed_xnor_executed": 0
+  },
+  "support": 8,
+  "calibration": [
+    {
+      "support": 2,
+      "correct": 4968,
+      "present": 5419,
+      "conditional": 0.9167743126038015
+    },
+    {
+      "support": 4,
+      "correct": 4967,
+      "present": 5419,
+      "conditional": 0.9165897767115704
+    },
+    {
+      "support": 8,
+      "correct": 4968,
+      "present": 5419,
+      "conditional": 0.9167743126038015
+    },
+    {
+      "support": 16,
+      "correct": 4960,
+      "present": 5419,
+      "conditional": 0.9152980254659532
+    },
+    {
+      "support": 32,
+      "correct": 4955,
+      "present": 5419,
+      "conditional": 0.914375346004798
+    }
+  ],
+  "distance_support": 32,
+  "distance_calibration": [
+    {
+      "support": 2,
+      "correct": 4720,
+      "present": 5419,
+      "conditional": 0.8710094113305038
+    },
+    {
+      "support": 4,
+      "correct": 4720,
+      "present": 5419,
+      "conditional": 0.8710094113305038
+    },
+    {
+      "support": 8,
+      "correct": 4720,
+      "present": 5419,
+      "conditional": 0.8710094113305038
+    },
+    {
+      "support": 16,
+      "correct": 4720,
+      "present": 5419,
+      "conditional": 0.8710094113305038
+    },
+    {
+      "support": 32,
+      "correct": 4720,
+      "present": 5419,
+      "conditional": 0.8710094113305038
+    }
+  ],
+  "evaluations": {
+    "sxml": {
+      "주어": {
+        "learned_trace": {
+          "queries": 642,
+          "candidate_present": 507,
+          "candidate_coverage": 0.7897196261682243,
+          "correct": 425,
+          "overall_accuracy": 0.661993769470405,
+          "conditional_accuracy": 0.8382642998027613
+        },
+        "latest": {
+          "queries": 642,
+          "candidate_present": 507,
+          "candidate_coverage": 0.7897196261682243,
+          "correct": 416,
+          "overall_accuracy": 0.6479750778816199,
+          "conditional_accuracy": 0.8205128205128205
+        },
+        "farthest": {
+          "queries": 642,
+          "candidate_present": 507,
+          "candidate_coverage": 0.7897196261682243,
+          "correct": 406,
+          "overall_accuracy": 0.632398753894081,
+          "conditional_accuracy": 0.8007889546351085
+        },
+        "distance_only": {
+          "queries": 642,
+          "candidate_present": 507,
+          "candidate_coverage": 0.7897196261682243,
+          "correct": 400,
+          "overall_accuracy": 0.6230529595015576,
+          "conditional_accuracy": 0.7889546351084813
+        },
+        "role_flip": {
+          "queries": 642,
+          "candidate_present": 507,
+          "candidate_coverage": 0.7897196261682243,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "conditional_accuracy": 0.0
+        }
+      },
+      "목적어": {
+        "learned_trace": {
+          "queries": 3513,
+          "candidate_present": 1187,
+          "candidate_coverage": 0.33788784514659836,
+          "correct": 1181,
+          "overall_accuracy": 0.33617990321662394,
+          "conditional_accuracy": 0.9949452401010952
+        },
+        "latest": {
+          "queries": 3513,
+          "candidate_present": 1187,
+          "candidate_coverage": 0.33788784514659836,
+          "correct": 1181,
+          "overall_accuracy": 0.33617990321662394,
+          "conditional_accuracy": 0.9949452401010952
+        },
+        "farthest": {
+          "queries": 3513,
+          "candidate_present": 1187,
+          "candidate_coverage": 0.33788784514659836,
+          "correct": 1036,
+          "overall_accuracy": 0.29490463990890975,
+          "conditional_accuracy": 0.8727885425442291
+        },
+        "distance_only": {
+          "queries": 3513,
+          "candidate_present": 1187,
+          "candidate_coverage": 0.33788784514659836,
+          "correct": 1181,
+          "overall_accuracy": 0.33617990321662394,
+          "conditional_accuracy": 0.9949452401010952
+        },
+        "role_flip": {
+          "queries": 3513,
+          "candidate_present": 1187,
+          "candidate_coverage": 0.33788784514659836,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "conditional_accuracy": 0.0
+        }
+      }
+    },
+    "nxml": {
+      "주어": {
+        "learned_trace": {
+          "queries": 1731,
+          "candidate_present": 1581,
+          "candidate_coverage": 0.9133448873483535,
+          "correct": 1198,
+          "overall_accuracy": 0.6920854997111496,
+          "conditional_accuracy": 0.7577482605945604
+        },
+        "latest": {
+          "queries": 1731,
+          "candidate_present": 1581,
+          "candidate_coverage": 0.9133448873483535,
+          "correct": 939,
+          "overall_accuracy": 0.5424610051993067,
+          "conditional_accuracy": 0.5939278937381404
+        },
+        "farthest": {
+          "queries": 1731,
+          "candidate_present": 1581,
+          "candidate_coverage": 0.9133448873483535,
+          "correct": 1042,
+          "overall_accuracy": 0.6019641825534373,
+          "conditional_accuracy": 0.6590765338393422
+        },
+        "distance_only": {
+          "queries": 1731,
+          "candidate_present": 1581,
+          "candidate_coverage": 0.9133448873483535,
+          "correct": 954,
+          "overall_accuracy": 0.5511265164644714,
+          "conditional_accuracy": 0.603415559772296
+        },
+        "role_flip": {
+          "queries": 1731,
+          "candidate_present": 1581,
+          "candidate_coverage": 0.9133448873483535,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "conditional_accuracy": 0.0
+        }
+      },
+      "목적어": {
+        "learned_trace": {
+          "queries": 5036,
+          "candidate_present": 3139,
+          "candidate_coverage": 0.6233121525019857,
+          "correct": 3128,
+          "overall_accuracy": 0.6211278792692613,
+          "conditional_accuracy": 0.9964956992672825
+        },
+        "latest": {
+          "queries": 5036,
+          "candidate_present": 3139,
+          "candidate_coverage": 0.6233121525019857,
+          "correct": 3128,
+          "overall_accuracy": 0.6211278792692613,
+          "conditional_accuracy": 0.9964956992672825
+        },
+        "farthest": {
+          "queries": 5036,
+          "candidate_present": 3139,
+          "candidate_coverage": 0.6233121525019857,
+          "correct": 1449,
+          "overall_accuracy": 0.28772835583796663,
+          "conditional_accuracy": 0.46161197833705003
+        },
+        "distance_only": {
+          "queries": 5036,
+          "candidate_present": 3139,
+          "candidate_coverage": 0.6233121525019857,
+          "correct": 3128,
+          "overall_accuracy": 0.6211278792692613,
+          "conditional_accuracy": 0.9964956992672825
+        },
+        "role_flip": {
+          "queries": 5036,
+          "candidate_present": 3139,
+          "candidate_coverage": 0.6233121525019857,
+          "correct": 0,
+          "overall_accuracy": 0.0,
+          "conditional_accuracy": 0.0
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "sxml_주어": {
+      "documents": 19,
+      "candidate_present": 507,
+      "observed_delta": 0.01775147928994083,
+      "ci95_low": 0.0049261083743842365,
+      "ci95_high": 0.03291139240506329
+    },
+    "sxml_목적어": {
+      "documents": 19,
+      "candidate_present": 1187,
+      "observed_delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "nxml_주어": {
+      "documents": 206,
+      "candidate_present": 1581,
+      "observed_delta": 0.16382036685641999,
+      "ci95_low": 0.14133333333333334,
+      "ci95_high": 0.18685567010309279
+    },
+    "nxml_목적어": {
+      "documents": 208,
+      "candidate_present": 3139,
+      "observed_delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  },
+  "unseen_subsets": {
+    "sxml_주어": {
+      "learned": {
+        "미본참여자": {
+          "queries": 235,
+          "candidate_present": 124,
+          "candidate_coverage": 0.5276595744680851,
+          "correct": 102,
+          "overall_accuracy": 0.4340425531914894,
+          "conditional_accuracy": 0.8225806451612904
+        },
+        "미본술어": {
+          "queries": 346,
+          "candidate_present": 271,
+          "candidate_coverage": 0.7832369942196532,
+          "correct": 229,
+          "overall_accuracy": 0.661849710982659,
+          "conditional_accuracy": 0.8450184501845018
+        }
+      },
+      "latest": {
+        "미본참여자": {
+          "queries": 235,
+          "candidate_present": 124,
+          "candidate_coverage": 0.5276595744680851,
+          "correct": 102,
+          "overall_accuracy": 0.4340425531914894,
+          "conditional_accuracy": 0.8225806451612904
+        },
+        "미본술어": {
+          "queries": 346,
+          "candidate_present": 271,
+          "candidate_coverage": 0.7832369942196532,
+          "correct": 224,
+          "overall_accuracy": 0.6473988439306358,
+          "conditional_accuracy": 0.8265682656826568
+        }
+      }
+    },
+    "sxml_목적어": {
+      "learned": {
+        "미본참여자": {
+          "queries": 2570,
+          "candidate_present": 551,
+          "candidate_coverage": 0.21439688715953306,
+          "correct": 547,
+          "overall_accuracy": 0.21284046692607003,
+          "conditional_accuracy": 0.9927404718693285
+        },
+        "미본술어": {
+          "queries": 1365,
+          "candidate_present": 513,
+          "candidate_coverage": 0.3758241758241758,
+          "correct": 511,
+          "overall_accuracy": 0.37435897435897436,
+          "conditional_accuracy": 0.9961013645224172
+        }
+      },
+      "latest": {
+        "미본참여자": {
+          "queries": 2570,
+          "candidate_present": 551,
+          "candidate_coverage": 0.21439688715953306,
+          "correct": 547,
+          "overall_accuracy": 0.21284046692607003,
+          "conditional_accuracy": 0.9927404718693285
+        },
+        "미본술어": {
+          "queries": 1365,
+          "candidate_present": 513,
+          "candidate_coverage": 0.3758241758241758,
+          "correct": 511,
+          "overall_accuracy": 0.37435897435897436,
+          "conditional_accuracy": 0.9961013645224172
+        }
+      }
+    },
+    "nxml_주어": {
+      "learned": {
+        "미본참여자": {
+          "queries": 855,
+          "candidate_present": 747,
+          "candidate_coverage": 0.8736842105263158,
+          "correct": 577,
+          "overall_accuracy": 0.6748538011695906,
+          "conditional_accuracy": 0.7724230254350736
+        },
+        "미본술어": {
+          "queries": 644,
+          "candidate_present": 585,
+          "candidate_coverage": 0.9083850931677019,
+          "correct": 472,
+          "overall_accuracy": 0.7329192546583851,
+          "conditional_accuracy": 0.8068376068376069
+        }
+      },
+      "latest": {
+        "미본참여자": {
+          "queries": 855,
+          "candidate_present": 747,
+          "candidate_coverage": 0.8736842105263158,
+          "correct": 456,
+          "overall_accuracy": 0.5333333333333333,
+          "conditional_accuracy": 0.6104417670682731
+        },
+        "미본술어": {
+          "queries": 644,
+          "candidate_present": 585,
+          "candidate_coverage": 0.9083850931677019,
+          "correct": 430,
+          "overall_accuracy": 0.6677018633540373,
+          "conditional_accuracy": 0.7350427350427351
+        }
+      }
+    },
+    "nxml_목적어": {
+      "learned": {
+        "미본참여자": {
+          "queries": 2743,
+          "candidate_present": 1021,
+          "candidate_coverage": 0.3722201968647466,
+          "correct": 1019,
+          "overall_accuracy": 0.3714910681735326,
+          "conditional_accuracy": 0.9980411361410382
+        },
+        "미본술어": {
+          "queries": 1843,
+          "candidate_present": 1081,
+          "candidate_coverage": 0.5865436787845903,
+          "correct": 1074,
+          "overall_accuracy": 0.5827455236028215,
+          "conditional_accuracy": 0.9935245143385754
+        }
+      },
+      "latest": {
+        "미본참여자": {
+          "queries": 2743,
+          "candidate_present": 1021,
+          "candidate_coverage": 0.3722201968647466,
+          "correct": 1019,
+          "overall_accuracy": 0.3714910681735326,
+          "conditional_accuracy": 0.9980411361410382
+        },
+        "미본술어": {
+          "queries": 1843,
+          "candidate_present": 1081,
+          "candidate_coverage": 0.5865436787845903,
+          "correct": 1074,
+          "overall_accuracy": 0.5827455236028215,
+          "conditional_accuracy": 0.9935245143385754
+        }
+      }
+    }
+  },
+  "shuffled_controls": {
+    "runs": [
+      {
+        "seed": 155100,
+        "support": 2,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 421,
+            "overall_accuracy": 0.6557632398753894,
+            "conditional_accuracy": 0.8303747534516766
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 954,
+            "overall_accuracy": 0.5511265164644714,
+            "conditional_accuracy": 0.603415559772296
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155101,
+        "support": 16,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 417,
+            "overall_accuracy": 0.6495327102803738,
+            "conditional_accuracy": 0.8224852071005917
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 963,
+            "overall_accuracy": 0.5563258232235702,
+            "conditional_accuracy": 0.6091081593927894
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3127,
+            "overall_accuracy": 0.6209293089753772,
+            "conditional_accuracy": 0.9961771264733992
+          }
+        }
+      },
+      {
+        "seed": 155102,
+        "support": 2,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 421,
+            "overall_accuracy": 0.6557632398753894,
+            "conditional_accuracy": 0.8303747534516766
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 954,
+            "overall_accuracy": 0.5511265164644714,
+            "conditional_accuracy": 0.603415559772296
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155103,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 419,
+            "overall_accuracy": 0.6526479750778816,
+            "conditional_accuracy": 0.8264299802761341
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 956,
+            "overall_accuracy": 0.5522819179664934,
+            "conditional_accuracy": 0.6046805819101835
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155104,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 419,
+            "overall_accuracy": 0.6526479750778816,
+            "conditional_accuracy": 0.8264299802761341
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 963,
+            "overall_accuracy": 0.5563258232235702,
+            "conditional_accuracy": 0.6091081593927894
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155105,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 417,
+            "overall_accuracy": 0.6495327102803738,
+            "conditional_accuracy": 0.8224852071005917
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 959,
+            "overall_accuracy": 0.5540150202195263,
+            "conditional_accuracy": 0.6065781151170145
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155106,
+        "support": 2,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 416,
+            "overall_accuracy": 0.6479750778816199,
+            "conditional_accuracy": 0.8205128205128205
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 951,
+            "overall_accuracy": 0.5493934142114385,
+            "conditional_accuracy": 0.6015180265654649
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155107,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 417,
+            "overall_accuracy": 0.6495327102803738,
+            "conditional_accuracy": 0.8224852071005917
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 953,
+            "overall_accuracy": 0.5505488157134605,
+            "conditional_accuracy": 0.6027830487033523
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155108,
+        "support": 4,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 418,
+            "overall_accuracy": 0.6510903426791277,
+            "conditional_accuracy": 0.8244575936883629
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 967,
+            "overall_accuracy": 0.5586366262276141,
+            "conditional_accuracy": 0.6116382036685643
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155109,
+        "support": 32,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 416,
+            "overall_accuracy": 0.6479750778816199,
+            "conditional_accuracy": 0.8205128205128205
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 961,
+            "overall_accuracy": 0.5551704217215483,
+            "conditional_accuracy": 0.6078431372549019
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3127,
+            "overall_accuracy": 0.6209293089753772,
+            "conditional_accuracy": 0.9961771264733992
+          }
+        }
+      },
+      {
+        "seed": 155110,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 419,
+            "overall_accuracy": 0.6526479750778816,
+            "conditional_accuracy": 0.8264299802761341
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 965,
+            "overall_accuracy": 0.5574812247255921,
+            "conditional_accuracy": 0.6103731815306768
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155111,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 417,
+            "overall_accuracy": 0.6495327102803738,
+            "conditional_accuracy": 0.8224852071005917
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 968,
+            "overall_accuracy": 0.559214326978625,
+            "conditional_accuracy": 0.6122707147375079
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155112,
+        "support": 2,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 426,
+            "overall_accuracy": 0.6635514018691588,
+            "conditional_accuracy": 0.8402366863905325
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 953,
+            "overall_accuracy": 0.5505488157134605,
+            "conditional_accuracy": 0.6027830487033523
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155113,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 418,
+            "overall_accuracy": 0.6510903426791277,
+            "conditional_accuracy": 0.8244575936883629
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 960,
+            "overall_accuracy": 0.5545927209705372,
+            "conditional_accuracy": 0.6072106261859582
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155114,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 418,
+            "overall_accuracy": 0.6510903426791277,
+            "conditional_accuracy": 0.8244575936883629
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 954,
+            "overall_accuracy": 0.5511265164644714,
+            "conditional_accuracy": 0.603415559772296
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      },
+      {
+        "seed": 155115,
+        "support": 8,
+        "sxml": {
+          "주어": {
+            "queries": 642,
+            "candidate_present": 507,
+            "candidate_coverage": 0.7897196261682243,
+            "correct": 418,
+            "overall_accuracy": 0.6510903426791277,
+            "conditional_accuracy": 0.8244575936883629
+          },
+          "목적어": {
+            "queries": 3513,
+            "candidate_present": 1187,
+            "candidate_coverage": 0.33788784514659836,
+            "correct": 1181,
+            "overall_accuracy": 0.33617990321662394,
+            "conditional_accuracy": 0.9949452401010952
+          }
+        },
+        "nxml": {
+          "주어": {
+            "queries": 1731,
+            "candidate_present": 1581,
+            "candidate_coverage": 0.9133448873483535,
+            "correct": 955,
+            "overall_accuracy": 0.5517042172154824,
+            "conditional_accuracy": 0.6040480708412397
+          },
+          "목적어": {
+            "queries": 5036,
+            "candidate_present": 3139,
+            "candidate_coverage": 0.6233121525019857,
+            "correct": 3128,
+            "overall_accuracy": 0.6211278792692613,
+            "conditional_accuracy": 0.9964956992672825
+          }
+        }
+      }
+    ],
+    "p95": {
+      "sxml": {
+        "주어": 0.8402366863905325,
+        "목적어": 0.9949452401010952
+      },
+      "nxml": {
+        "주어": 0.6122707147375079,
+        "목적어": 0.9964956992672825
+      }
+    }
+  },
+  "logical_storage": {
+    "sxml": {
+      "keys": 622,
+      "nonzero_cells": 942,
+      "logical_total_bytes": 27327,
+      "saturated_cells": 0
+    },
+    "nxml": {
+      "keys": 906,
+      "nonzero_cells": 1469,
+      "logical_total_bytes": 39404,
+      "saturated_cells": 0
+    }
+  },
+  "integrity": {
+    "address_collisions": 0,
+    "inverse_mismatches": 0,
+    "future_leaks": 0,
+    "boundary_residual": 0,
+    "split_document_overlap": 0
+  },
+  "per_role_gates": {
+    "sxml": {
+      "주어": {
+        "sample": true,
+        "conditional_over_latest_5pp": false,
+        "overall_over_latest_3pp": false,
+        "conditional_over_distance_3pp": true,
+        "conditional_over_shuffle_p95_10pp": false,
+        "over_role_flip_20pp": true,
+        "paired_ci_low_positive": true,
+        "unseen_not_worse": true
+      },
+      "목적어": {
+        "sample": true,
+        "conditional_over_latest_5pp": false,
+        "overall_over_latest_3pp": false,
+        "conditional_over_distance_3pp": false,
+        "conditional_over_shuffle_p95_10pp": false,
+        "over_role_flip_20pp": true,
+        "paired_ci_low_positive": false,
+        "unseen_not_worse": true
+      }
+    },
+    "nxml": {
+      "주어": {
+        "sample": true,
+        "conditional_over_latest_5pp": true,
+        "overall_over_latest_3pp": true,
+        "conditional_over_distance_3pp": true,
+        "conditional_over_shuffle_p95_10pp": true,
+        "over_role_flip_20pp": true,
+        "paired_ci_low_positive": true,
+        "unseen_not_worse": true
+      },
+      "목적어": {
+        "sample": true,
+        "conditional_over_latest_5pp": false,
+        "overall_over_latest_3pp": false,
+        "conditional_over_distance_3pp": false,
+        "conditional_over_shuffle_p95_10pp": false,
+        "over_role_flip_20pp": true,
+        "paired_ci_low_positive": false,
+        "unseen_not_worse": true
+      }
+    }
+  },
+  "passed_roles": {
+    "주어": false,
+    "목적어": false
+  },
+  "gates": {
+    "G1_양쪽자료_두역할_개별문턱": false,
+    "G2_저장4MiB": true,
+    "G3_무결성": true,
+    "G4_무역전파": true
+  },
+  "verdict": "GLIM3_155_ELIGIBILITY_TRACE_BINDER_FAIL__SWITCH_TRACE_STATE",
+  "claim_boundary": "금표준 술어시점 아래 원시 조사후보 exact 주소의 결속 선택만 판정한다. 자연 술어찾기, 주어생략, 생성, BPC, packed-XNOR은 아니다."
+}

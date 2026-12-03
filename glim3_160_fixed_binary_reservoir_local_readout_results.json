@@ -1,0 +1,1856 @@
+{
+  "code_version": "GLIM3_160_FIXED_BINARY_RESERVOIR_LOCAL_READOUT_V1",
+  "question": "고정 256비트 인과 순환상태가 현재어절 전용 너머 술어경계 정보를 보존하는가?",
+  "status": "고정이진저수지_위_국소int16판독_독립재현아님",
+  "provenance": {
+    "corpus_zip_sha256": "5e5c554bf408c4de4e804e568d1c9492046fc84ab92c9007eba2358f9157ba78",
+    "card_sha256": "756dc93091a07bb04d6f4859d7b987900fd6416a872fbe0e0453049445540f11",
+    "source_sha256": "172d25a6499133ff7d082c25d5d713667621a5bbb787bea69780ffe46e07e0fe",
+    "reference_157_results_sha256": "44ff200e13c25f53c3d2bef36f00887f081ebdab9297074b1b187904f4998a20"
+  },
+  "corpus_audit": {
+    "sxml": {
+      "sentences": 16439,
+      "kept": 16439,
+      "words": 109953,
+      "positive_words": 24714
+    },
+    "nxml": {
+      "sentences": 13907,
+      "kept": 13883,
+      "words": 225408,
+      "positive_words": 40408,
+      "length_excluded": 24
+    }
+  },
+  "learning_contract": {
+    "recurrent_state_learned_parameters": 0,
+    "readout_dtype": "int16",
+    "readout_limit": 15,
+    "epochs": 6,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "float_parameter_updates": 0,
+    "actual_python_integer_packed_boolean_state": true,
+    "packed_xnor_matrix_ops": 0
+  },
+  "seed_runs": [
+    {
+      "seed_index": 0,
+      "rotations": [
+        [
+          1,
+          7,
+          19,
+          31
+        ],
+        [
+          3,
+          11,
+          23,
+          37
+        ],
+        [
+          5,
+          13,
+          29,
+          43
+        ],
+        [
+          17,
+          27,
+          41,
+          53
+        ]
+      ],
+      "state_health": {
+        "rows": 330512,
+        "unique_states": 221577,
+        "unique_state_rate": 0.6704053105484824,
+        "state_one_rate": 0.23437885292364574,
+        "word_state_flip_rate": 0.28885739046892367,
+        "sentence_end_residual_bits": 0,
+        "character_updates": 1380865,
+        "packed_64bit_boolean_bank_updates": 5523460,
+        "python_integer_boolean_execution": true,
+        "packed_xnor_matrix_ops": 0
+      },
+      "main_training": [
+        {
+          "epoch": 1,
+          "mistakes": 36723
+        },
+        {
+          "epoch": 2,
+          "mistakes": 35250
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34943
+        },
+        {
+          "epoch": 4,
+          "mistakes": 35152
+        },
+        {
+          "epoch": 5,
+          "mistakes": 34866
+        },
+        {
+          "epoch": 6,
+          "mistakes": 34848
+        }
+      ],
+      "input_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35228
+        },
+        {
+          "epoch": 2,
+          "mistakes": 34427
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34304
+        },
+        {
+          "epoch": 4,
+          "mistakes": 33933
+        },
+        {
+          "epoch": 5,
+          "mistakes": 33990
+        },
+        {
+          "epoch": 6,
+          "mistakes": 33843
+        }
+      ],
+      "main_threshold": {
+        "threshold": 179,
+        "dev_precision": 0.9097744360902256,
+        "dev_recall": 0.01973898858075041,
+        "dev_f1": 0.038639629570493376,
+        "dev_wilson_low": 0.869262517820611,
+        "met_precision_gate": true
+      },
+      "input_threshold": {
+        "threshold": 131,
+        "dev_precision": 0.33490458102604,
+        "dev_recall": 0.596900489396411,
+        "dev_f1": 0.42906980153029817,
+        "dev_wilson_low": 0.3286763796833386,
+        "met_precision_gate": false
+      },
+      "evaluations": {
+        "순환상태": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 52,
+            "tp": 41,
+            "fp": 11,
+            "fn": 6214,
+            "precision": 0.7884615384615384,
+            "recall": 0.006554756195043965,
+            "f1": 0.013001426985888695,
+            "wilson95": [
+              0.6596789537149542,
+              0.8775562946751251
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 252,
+            "tp": 208,
+            "fp": 44,
+            "fn": 7727,
+            "precision": 0.8253968253968254,
+            "recall": 0.026212980466288595,
+            "f1": 0.050812263344326376,
+            "wilson95": [
+              0.7737372148326506,
+              0.8672847710329749
+            ]
+          }
+        },
+        "현재입력": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 10442,
+            "tp": 3567,
+            "fp": 6875,
+            "fn": 2688,
+            "precision": 0.34160122581880864,
+            "recall": 0.5702637889688249,
+            "f1": 0.4272623824639157,
+            "wilson95": [
+              0.3325647534517915,
+              0.3507542005031671
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 14266,
+            "tp": 4706,
+            "fp": 9560,
+            "fn": 3229,
+            "precision": 0.32987522781438383,
+            "recall": 0.5930686830497794,
+            "f1": 0.42394486734831766,
+            "wilson95": [
+              0.32220668414951037,
+              0.3376353670738709
+            ]
+          }
+        }
+      },
+      "learned_bytes": 1026
+    },
+    {
+      "seed_index": 1,
+      "rotations": [
+        [
+          3,
+          9,
+          21,
+          35
+        ],
+        [
+          5,
+          15,
+          25,
+          39
+        ],
+        [
+          7,
+          17,
+          31,
+          45
+        ],
+        [
+          19,
+          29,
+          43,
+          55
+        ]
+      ],
+      "state_health": {
+        "rows": 330512,
+        "unique_states": 217154,
+        "unique_state_rate": 0.6570230430362589,
+        "state_one_rate": 0.238166418692816,
+        "word_state_flip_rate": 0.29724038616783427,
+        "sentence_end_residual_bits": 0,
+        "character_updates": 1380865,
+        "packed_64bit_boolean_bank_updates": 5523460,
+        "python_integer_boolean_execution": true,
+        "packed_xnor_matrix_ops": 0
+      },
+      "main_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35622
+        },
+        {
+          "epoch": 2,
+          "mistakes": 34532
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34577
+        },
+        {
+          "epoch": 4,
+          "mistakes": 34386
+        },
+        {
+          "epoch": 5,
+          "mistakes": 34776
+        },
+        {
+          "epoch": 6,
+          "mistakes": 34406
+        }
+      ],
+      "input_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35000
+        },
+        {
+          "epoch": 2,
+          "mistakes": 34872
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34734
+        },
+        {
+          "epoch": 4,
+          "mistakes": 34621
+        },
+        {
+          "epoch": 5,
+          "mistakes": 34632
+        },
+        {
+          "epoch": 6,
+          "mistakes": 34791
+        }
+      ],
+      "main_threshold": {
+        "threshold": 33,
+        "dev_precision": 0.39189845742742624,
+        "dev_recall": 0.5263458401305057,
+        "dev_f1": 0.44927939845436193,
+        "dev_wilson_low": 0.384468103948309,
+        "met_precision_gate": false
+      },
+      "input_threshold": {
+        "threshold": 28,
+        "dev_precision": 0.38303477344573233,
+        "dev_recall": 0.5336867862969005,
+        "dev_f1": 0.445981868993252,
+        "dev_wilson_low": 0.3757718323083402,
+        "met_precision_gate": false
+      },
+      "evaluations": {
+        "순환상태": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 6625,
+            "tp": 2685,
+            "fp": 3940,
+            "fn": 3570,
+            "precision": 0.4052830188679245,
+            "recall": 0.4292565947242206,
+            "f1": 0.4169254658385093,
+            "wilson95": [
+              0.3935192454733075,
+              0.4171565705352306
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 11771,
+            "tp": 4564,
+            "fp": 7207,
+            "fn": 3371,
+            "precision": 0.38773256307875287,
+            "recall": 0.5751732829237555,
+            "f1": 0.46320917487059776,
+            "wilson95": [
+              0.3789686147630144,
+              0.3965697643104386
+            ]
+          }
+        },
+        "현재입력": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 7095,
+            "tp": 2688,
+            "fp": 4407,
+            "fn": 3567,
+            "precision": 0.3788583509513742,
+            "recall": 0.42973621103117504,
+            "f1": 0.40269662921348315,
+            "wilson95": [
+              0.3676390645686096,
+              0.39020874623662394
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 12309,
+            "tp": 4720,
+            "fp": 7589,
+            "fn": 3215,
+            "precision": 0.38345925745389553,
+            "recall": 0.594833018273472,
+            "f1": 0.46631100573009293,
+            "wilson95": [
+              0.37490719541055373,
+              0.39208403812435866
+            ]
+          }
+        }
+      },
+      "learned_bytes": 1026
+    },
+    {
+      "seed_index": 2,
+      "rotations": [
+        [
+          5,
+          11,
+          23,
+          37
+        ],
+        [
+          7,
+          17,
+          27,
+          41
+        ],
+        [
+          9,
+          19,
+          33,
+          47
+        ],
+        [
+          21,
+          31,
+          45,
+          57
+        ]
+      ],
+      "state_health": {
+        "rows": 330512,
+        "unique_states": 224585,
+        "unique_state_rate": 0.6795063416759451,
+        "state_one_rate": 0.24284543989703852,
+        "word_state_flip_rate": 0.30582503384813087,
+        "sentence_end_residual_bits": 0,
+        "character_updates": 1380865,
+        "packed_64bit_boolean_bank_updates": 5523460,
+        "python_integer_boolean_execution": true,
+        "packed_xnor_matrix_ops": 0
+      },
+      "main_training": [
+        {
+          "epoch": 1,
+          "mistakes": 36538
+        },
+        {
+          "epoch": 2,
+          "mistakes": 36041
+        },
+        {
+          "epoch": 3,
+          "mistakes": 35688
+        },
+        {
+          "epoch": 4,
+          "mistakes": 35870
+        },
+        {
+          "epoch": 5,
+          "mistakes": 35814
+        },
+        {
+          "epoch": 6,
+          "mistakes": 35657
+        }
+      ],
+      "input_training": [
+        {
+          "epoch": 1,
+          "mistakes": 34832
+        },
+        {
+          "epoch": 2,
+          "mistakes": 34490
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34019
+        },
+        {
+          "epoch": 4,
+          "mistakes": 34405
+        },
+        {
+          "epoch": 5,
+          "mistakes": 33939
+        },
+        {
+          "epoch": 6,
+          "mistakes": 34239
+        }
+      ],
+      "main_threshold": {
+        "threshold": 163,
+        "dev_precision": 0.9481865284974094,
+        "dev_recall": 0.04477977161500816,
+        "dev_f1": 0.08552067918062155,
+        "dev_wilson_low": 0.926997167036037,
+        "met_precision_gate": true
+      },
+      "input_threshold": {
+        "threshold": 113,
+        "dev_precision": 0.9004739336492891,
+        "dev_recall": 0.03099510603588907,
+        "dev_f1": 0.059927456237186566,
+        "dev_wilson_low": 0.8681993731123866,
+        "met_precision_gate": true
+      },
+      "evaluations": {
+        "순환상태": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 86,
+            "tp": 80,
+            "fp": 6,
+            "fn": 6175,
+            "precision": 0.9302325581395349,
+            "recall": 0.012789768185451638,
+            "f1": 0.025232613152499608,
+            "wilson95": [
+              0.8560385935896314,
+              0.9676345854900786
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 511,
+            "tp": 487,
+            "fp": 24,
+            "fn": 7448,
+            "precision": 0.9530332681017613,
+            "recall": 0.06137366099558916,
+            "f1": 0.11532086194648355,
+            "wilson95": [
+              0.9310678651781192,
+              0.968238109637034
+            ]
+          }
+        },
+        "현재입력": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 91,
+            "tp": 82,
+            "fp": 9,
+            "fn": 6173,
+            "precision": 0.9010989010989011,
+            "recall": 0.01310951239008793,
+            "f1": 0.025843050740624013,
+            "wilson95": [
+              0.8226142190849851,
+              0.9470913601808583
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 358,
+            "tp": 315,
+            "fp": 43,
+            "fn": 7620,
+            "precision": 0.8798882681564246,
+            "recall": 0.03969754253308128,
+            "f1": 0.07596768358856866,
+            "wilson95": [
+              0.8421171046504756,
+              0.909593329213285
+            ]
+          }
+        }
+      },
+      "learned_bytes": 1026
+    },
+    {
+      "seed_index": 3,
+      "rotations": [
+        [
+          7,
+          13,
+          25,
+          39
+        ],
+        [
+          9,
+          19,
+          29,
+          43
+        ],
+        [
+          11,
+          21,
+          35,
+          49
+        ],
+        [
+          23,
+          33,
+          47,
+          59
+        ]
+      ],
+      "state_health": {
+        "rows": 330512,
+        "unique_states": 219515,
+        "unique_state_rate": 0.6641665053008665,
+        "state_one_rate": 0.24354580922931693,
+        "word_state_flip_rate": 0.3069129710668144,
+        "sentence_end_residual_bits": 0,
+        "character_updates": 1380865,
+        "packed_64bit_boolean_bank_updates": 5523460,
+        "python_integer_boolean_execution": true,
+        "packed_xnor_matrix_ops": 0
+      },
+      "main_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35797
+        },
+        {
+          "epoch": 2,
+          "mistakes": 35235
+        },
+        {
+          "epoch": 3,
+          "mistakes": 35325
+        },
+        {
+          "epoch": 4,
+          "mistakes": 35375
+        },
+        {
+          "epoch": 5,
+          "mistakes": 35518
+        },
+        {
+          "epoch": 6,
+          "mistakes": 35201
+        }
+      ],
+      "input_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35043
+        },
+        {
+          "epoch": 2,
+          "mistakes": 34016
+        },
+        {
+          "epoch": 3,
+          "mistakes": 33983
+        },
+        {
+          "epoch": 4,
+          "mistakes": 33676
+        },
+        {
+          "epoch": 5,
+          "mistakes": 33833
+        },
+        {
+          "epoch": 6,
+          "mistakes": 33840
+        }
+      ],
+      "main_threshold": {
+        "threshold": 29,
+        "dev_precision": 0.357006786522205,
+        "dev_recall": 0.4891517128874388,
+        "dev_f1": 0.4127606855255007,
+        "dev_wilson_low": 0.34979486131921184,
+        "met_precision_gate": false
+      },
+      "input_threshold": {
+        "threshold": 101,
+        "dev_precision": 0.3281000797448166,
+        "dev_recall": 0.5369494290375204,
+        "dev_f1": 0.4073134513055315,
+        "dev_wilson_low": 0.32163679431070386,
+        "met_precision_gate": false
+      },
+      "evaluations": {
+        "순환상태": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 7416,
+            "tp": 2566,
+            "fp": 4850,
+            "fn": 3689,
+            "precision": 0.3460086299892125,
+            "recall": 0.41023181454836133,
+            "f1": 0.37539316801989614,
+            "wilson95": [
+              0.33526424970041946,
+              0.35691246153041345
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 11635,
+            "tp": 4308,
+            "fp": 7327,
+            "fn": 3627,
+            "precision": 0.37026214009454234,
+            "recall": 0.5429111531190927,
+            "f1": 0.4402657128257537,
+            "wilson95": [
+              0.36153226748332856,
+              0.37907765398681925
+            ]
+          }
+        },
+        "현재입력": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 9351,
+            "tp": 3069,
+            "fp": 6282,
+            "fn": 3186,
+            "precision": 0.32820019249278154,
+            "recall": 0.4906474820143885,
+            "f1": 0.39331026528258367,
+            "wilson95": [
+              0.31875524995733157,
+              0.3377862302865204
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 13231,
+            "tp": 4395,
+            "fp": 8836,
+            "fn": 3540,
+            "precision": 0.3321744388179276,
+            "recall": 0.553875236294896,
+            "f1": 0.41528867050930734,
+            "wilson95": [
+              0.3241987733824627,
+              0.340247528160486
+            ]
+          }
+        }
+      },
+      "learned_bytes": 1026
+    },
+    {
+      "seed_index": 4,
+      "rotations": [
+        [
+          9,
+          15,
+          27,
+          41
+        ],
+        [
+          11,
+          21,
+          31,
+          45
+        ],
+        [
+          13,
+          23,
+          37,
+          51
+        ],
+        [
+          25,
+          35,
+          49,
+          61
+        ]
+      ],
+      "state_health": {
+        "rows": 330512,
+        "unique_states": 216863,
+        "unique_state_rate": 0.656142590889287,
+        "state_one_rate": 0.2382053379491516,
+        "word_state_flip_rate": 0.30242968163497125,
+        "sentence_end_residual_bits": 0,
+        "character_updates": 1380865,
+        "packed_64bit_boolean_bank_updates": 5523460,
+        "python_integer_boolean_execution": true,
+        "packed_xnor_matrix_ops": 0
+      },
+      "main_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35440
+        },
+        {
+          "epoch": 2,
+          "mistakes": 34704
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34997
+        },
+        {
+          "epoch": 4,
+          "mistakes": 34521
+        },
+        {
+          "epoch": 5,
+          "mistakes": 35419
+        },
+        {
+          "epoch": 6,
+          "mistakes": 35160
+        }
+      ],
+      "input_training": [
+        {
+          "epoch": 1,
+          "mistakes": 35348
+        },
+        {
+          "epoch": 2,
+          "mistakes": 35013
+        },
+        {
+          "epoch": 3,
+          "mistakes": 34577
+        },
+        {
+          "epoch": 4,
+          "mistakes": 34818
+        },
+        {
+          "epoch": 5,
+          "mistakes": 34865
+        },
+        {
+          "epoch": 6,
+          "mistakes": 34953
+        }
+      ],
+      "main_threshold": {
+        "threshold": 178,
+        "dev_precision": 0.9605911330049262,
+        "dev_recall": 0.015905383360522024,
+        "dev_f1": 0.03129262617347348,
+        "dev_wilson_low": 0.9241761225881618,
+        "met_precision_gate": true
+      },
+      "input_threshold": {
+        "threshold": 138,
+        "dev_precision": 0.9864864864864865,
+        "dev_recall": 0.017862969004893963,
+        "dev_f1": 0.035090530363723754,
+        "dev_wilson_low": 0.9610294180216449,
+        "met_precision_gate": true
+      },
+      "evaluations": {
+        "순환상태": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 2,
+            "tp": 0,
+            "fp": 2,
+            "fn": 6255,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 161,
+            "tp": 155,
+            "fp": 6,
+            "fn": 7780,
+            "precision": 0.9627329192546584,
+            "recall": 0.019533711405166982,
+            "f1": 0.038290513833992096,
+            "wilson95": [
+              0.9210886045972584,
+              0.9828102147044706
+            ]
+          }
+        },
+        "현재입력": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 2,
+            "tp": 0,
+            "fp": 2,
+            "fn": 6255,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 183,
+            "tp": 180,
+            "fp": 3,
+            "fn": 7755,
+            "precision": 0.9836065573770492,
+            "recall": 0.022684310018903593,
+            "f1": 0.04434589800443459,
+            "wilson95": [
+              0.9529178679740284,
+              0.994409353281835
+            ]
+          }
+        }
+      },
+      "learned_bytes": 1026
+    }
+  ],
+  "chosen_seed_index": 2,
+  "selected_evaluations": {
+    "순환상태": {
+      "sxml": {
+        "rows": 26522,
+        "positives": 6255,
+        "predicted": 86,
+        "tp": 80,
+        "fp": 6,
+        "fn": 6175,
+        "precision": 0.9302325581395349,
+        "recall": 0.012789768185451638,
+        "f1": 0.025232613152499608,
+        "wilson95": [
+          0.8560385935896314,
+          0.9676345854900786
+        ]
+      },
+      "nxml": {
+        "rows": 43981,
+        "positives": 7935,
+        "predicted": 511,
+        "tp": 487,
+        "fp": 24,
+        "fn": 7448,
+        "precision": 0.9530332681017613,
+        "recall": 0.06137366099558916,
+        "f1": 0.11532086194648355,
+        "wilson95": [
+          0.9310678651781192,
+          0.968238109637034
+        ]
+      }
+    },
+    "현재입력": {
+      "sxml": {
+        "rows": 26522,
+        "positives": 6255,
+        "predicted": 91,
+        "tp": 82,
+        "fp": 9,
+        "fn": 6173,
+        "precision": 0.9010989010989011,
+        "recall": 0.01310951239008793,
+        "f1": 0.025843050740624013,
+        "wilson95": [
+          0.8226142190849851,
+          0.9470913601808583
+        ]
+      },
+      "nxml": {
+        "rows": 43981,
+        "positives": 7935,
+        "predicted": 358,
+        "tp": 315,
+        "fp": 43,
+        "fn": 7620,
+        "precision": 0.8798882681564246,
+        "recall": 0.03969754253308128,
+        "f1": 0.07596768358856866,
+        "wilson95": [
+          0.8421171046504756,
+          0.909593329213285
+        ]
+      }
+    }
+  },
+  "deranged_evaluations": {
+    "sxml": {
+      "rows": 26522,
+      "positives": 6255,
+      "predicted": 86,
+      "tp": 80,
+      "fp": 6,
+      "fn": 6175,
+      "precision": 0.9302325581395349,
+      "recall": 0.012789768185451638,
+      "f1": 0.025232613152499608,
+      "wilson95": [
+        0.8560385935896314,
+        0.9676345854900786
+      ],
+      "unchanged_singleton_rows": 0
+    },
+    "nxml": {
+      "rows": 43981,
+      "positives": 7935,
+      "predicted": 511,
+      "tp": 487,
+      "fp": 24,
+      "fn": 7448,
+      "precision": 0.9530332681017613,
+      "recall": 0.06137366099558916,
+      "f1": 0.11532086194648355,
+      "wilson95": [
+        0.9310678651781192,
+        0.968238109637034
+      ],
+      "unchanged_singleton_rows": 0
+    }
+  },
+  "suffix_reference": {
+    "chosen": {
+      "support": 4,
+      "ratio": [
+        3,
+        4
+      ],
+      "metrics": {
+        "rows": 62337,
+        "positives": 12260,
+        "predicted": 7903,
+        "tp": 7136,
+        "fp": 767,
+        "fn": 5124,
+        "precision": 0.902948247500949,
+        "recall": 0.5820554649265905,
+        "f1": 0.7078311759162823,
+        "wilson95": [
+          0.8962245553473028,
+          0.9092804030068181
+        ]
+      }
+    },
+    "evaluations": {
+      "sxml": {
+        "rows": 26522,
+        "positives": 6255,
+        "predicted": 3212,
+        "tp": 2721,
+        "fp": 491,
+        "fn": 3534,
+        "precision": 0.8471357409713575,
+        "recall": 0.43501199040767385,
+        "f1": 0.5748389141227422,
+        "wilson95": [
+          0.8342767432013297,
+          0.8591654020522429
+        ]
+      },
+      "nxml": {
+        "rows": 43981,
+        "positives": 7935,
+        "predicted": 5871,
+        "tp": 5477,
+        "fp": 394,
+        "fn": 2458,
+        "precision": 0.9328904786237439,
+        "recall": 0.6902331442974166,
+        "f1": 0.7934231493553527,
+        "wilson95": [
+          0.9262029664280682,
+          0.9390118713899303
+        ]
+      }
+    },
+    "logical_storage": 8209396,
+    "matches_157_reported_f1": {
+      "sxml": true,
+      "nxml": true
+    }
+  },
+  "shuffled_controls": {
+    "runs": [
+      {
+        "seed": 160100,
+        "threshold": {
+          "threshold": -29,
+          "dev_precision": 0.1969748169603347,
+          "dev_recall": 0.9984502446982055,
+          "dev_f1": 0.32903702708151333,
+          "dev_wilson_low": 0.19386668092687542,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26404,
+            "tp": 6251,
+            "fp": 20153,
+            "fn": 4,
+            "precision": 0.23674443266171794,
+            "recall": 0.9993605115907274,
+            "f1": 0.3828041274993111,
+            "wilson95": [
+              0.23165566481863417,
+              0.24190979028763768
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43849,
+            "tp": 7906,
+            "fp": 35943,
+            "fn": 29,
+            "precision": 0.18030057698009078,
+            "recall": 0.9963453056080656,
+            "f1": 0.30534528039548897,
+            "wilson95": [
+              0.17673035784526714,
+              0.18392680672347145
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160101,
+        "threshold": {
+          "threshold": -143,
+          "dev_precision": 0.19667292298314004,
+          "dev_recall": 1.0,
+          "dev_f1": 0.32869954555813236,
+          "dev_wilson_low": 0.19357137377357925,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26520,
+            "tp": 6255,
+            "fp": 20265,
+            "fn": 0,
+            "precision": 0.23585972850678733,
+            "recall": 1.0,
+            "f1": 0.38169336384439356,
+            "wilson95": [
+              0.2307887535633038,
+              0.2410072145376564
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43979,
+            "tp": 7934,
+            "fp": 36045,
+            "fn": 1,
+            "precision": 0.18040428386275267,
+            "recall": 0.9998739760554506,
+            "f1": 0.30565935971029007,
+            "wilson95": [
+              0.1768384891093945,
+              0.18402590555871354
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160102,
+        "threshold": {
+          "threshold": -25,
+          "dev_precision": 0.1975348951106032,
+          "dev_recall": 0.9869494290375204,
+          "dev_f1": 0.3291845201659525,
+          "dev_wilson_low": 0.19440098874949913,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26149,
+            "tp": 6170,
+            "fp": 19979,
+            "fn": 85,
+            "precision": 0.2359554858694405,
+            "recall": 0.9864108713029577,
+            "f1": 0.3808171830638193,
+            "wilson95": [
+              0.23084820399228087,
+              0.24114033607732707
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43096,
+            "tp": 7812,
+            "fp": 35284,
+            "fn": 123,
+            "precision": 0.18126972340820494,
+            "recall": 0.9844990548204159,
+            "f1": 0.306166839764065,
+            "wilson95": [
+              0.17766102054388572,
+              0.18493524268720196
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160103,
+        "threshold": {
+          "threshold": -92,
+          "dev_precision": 0.19670447799509042,
+          "dev_recall": 1.0,
+          "dev_f1": 0.328743614839047,
+          "dev_wilson_low": 0.193602490532765,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26521,
+            "tp": 6255,
+            "fp": 20266,
+            "fn": 0,
+            "precision": 0.23585083518721014,
+            "recall": 1.0,
+            "f1": 0.3816817183304857,
+            "wilson95": [
+              0.2307800229857478,
+              0.24099815816750025
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43976,
+            "tp": 7934,
+            "fp": 36042,
+            "fn": 1,
+            "precision": 0.18041659086774603,
+            "recall": 0.9998739760554506,
+            "f1": 0.305677024137466,
+            "wilson95": [
+              0.17685057878503613,
+              0.18403843155125282
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160104,
+        "threshold": {
+          "threshold": -116,
+          "dev_precision": 0.1966823884236532,
+          "dev_recall": 1.0,
+          "dev_f1": 0.3287127651017508,
+          "dev_wilson_low": 0.1935807077509013,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26517,
+            "tp": 6255,
+            "fp": 20262,
+            "fn": 0,
+            "precision": 0.2358864124901007,
+            "recall": 1.0,
+            "f1": 0.3817283046503112,
+            "wilson95": [
+              0.2308149492608257,
+              0.24103438773140826
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43977,
+            "tp": 7934,
+            "fp": 36043,
+            "fn": 1,
+            "precision": 0.18041248834618095,
+            "recall": 0.9998739760554506,
+            "f1": 0.30567113576822313,
+            "wilson95": [
+              0.1768465487094674,
+              0.18403425603096743
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160105,
+        "threshold": {
+          "threshold": -70,
+          "dev_precision": 0.19670079270836677,
+          "dev_recall": 0.999836867862969,
+          "dev_f1": 0.328729652176245,
+          "dev_wilson_low": 0.19359860491582348,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26521,
+            "tp": 6254,
+            "fp": 20267,
+            "fn": 1,
+            "precision": 0.23581312921835526,
+            "recall": 0.9998401278976818,
+            "f1": 0.38162069807175986,
+            "wilson95": [
+              0.23074260479735353,
+              0.2409601753397148
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43965,
+            "tp": 7928,
+            "fp": 36037,
+            "fn": 7,
+            "precision": 0.18032525872853405,
+            "recall": 0.9991178323881538,
+            "f1": 0.30551059730250485,
+            "wilson95": [
+              0.17675952163250855,
+              0.18394685435136474
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160106,
+        "threshold": {
+          "threshold": -84,
+          "dev_precision": 0.19667607802874743,
+          "dev_recall": 1.0,
+          "dev_f1": 0.32870395195452834,
+          "dev_wilson_low": 0.19357448499932642,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26522,
+            "tp": 6255,
+            "fp": 20267,
+            "fn": 0,
+            "precision": 0.23584194253827012,
+            "recall": 1.0,
+            "f1": 0.3816700735271685,
+            "wilson95": [
+              0.23077129306887564,
+              0.2409891024777636
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43981,
+            "tp": 7935,
+            "fp": 36046,
+            "fn": 0,
+            "precision": 0.1804188172165253,
+            "recall": 1.0,
+            "f1": 0.30568610832883886,
+            "wilson95": [
+              0.17685298876544064,
+              0.1840404675331807
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160107,
+        "threshold": {
+          "threshold": -103,
+          "dev_precision": 0.19667607802874743,
+          "dev_recall": 1.0,
+          "dev_f1": 0.32870395195452834,
+          "dev_wilson_low": 0.19357448499932642,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26522,
+            "tp": 6255,
+            "fp": 20267,
+            "fn": 0,
+            "precision": 0.23584194253827012,
+            "recall": 1.0,
+            "f1": 0.3816700735271685,
+            "wilson95": [
+              0.23077129306887564,
+              0.2409891024777636
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43981,
+            "tp": 7935,
+            "fp": 36046,
+            "fn": 0,
+            "precision": 0.1804188172165253,
+            "recall": 1.0,
+            "f1": 0.30568610832883886,
+            "wilson95": [
+              0.17685298876544064,
+              0.1840404675331807
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160108,
+        "threshold": {
+          "threshold": -142,
+          "dev_precision": 0.19667292298314004,
+          "dev_recall": 1.0,
+          "dev_f1": 0.32869954555813236,
+          "dev_wilson_low": 0.19357137377357925,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26522,
+            "tp": 6255,
+            "fp": 20267,
+            "fn": 0,
+            "precision": 0.23584194253827012,
+            "recall": 1.0,
+            "f1": 0.3816700735271685,
+            "wilson95": [
+              0.23077129306887564,
+              0.2409891024777636
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43981,
+            "tp": 7935,
+            "fp": 36046,
+            "fn": 0,
+            "precision": 0.1804188172165253,
+            "recall": 1.0,
+            "f1": 0.30568610832883886,
+            "wilson95": [
+              0.17685298876544064,
+              0.1840404675331807
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160109,
+        "threshold": {
+          "threshold": -16,
+          "dev_precision": 0.1982761451321622,
+          "dev_recall": 0.985073409461664,
+          "dev_f1": 0.33010796774634416,
+          "dev_wilson_low": 0.1951289202700724,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 25929,
+            "tp": 6150,
+            "fp": 19779,
+            "fn": 105,
+            "precision": 0.23718616221219485,
+            "recall": 0.9832134292565947,
+            "f1": 0.3821774794929158,
+            "wilson95": [
+              0.2320479606813636,
+              0.2424022255181789
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 42966,
+            "tp": 7799,
+            "fp": 35167,
+            "fn": 136,
+            "precision": 0.18151561699948796,
+            "recall": 0.9828607435412728,
+            "f1": 0.3064379874658651,
+            "wilson95": [
+              0.17789955802848226,
+              0.1851886203110262
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160110,
+        "threshold": {
+          "threshold": -48,
+          "dev_precision": 0.19693177230520792,
+          "dev_recall": 0.9946982055464927,
+          "dev_f1": 0.3287726629372515,
+          "dev_wilson_low": 0.19381841447545323,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26351,
+            "tp": 6222,
+            "fp": 20129,
+            "fn": 33,
+            "precision": 0.236120071344541,
+            "recall": 0.9947242206235012,
+            "f1": 0.3816475495307612,
+            "wilson95": [
+              0.23103099364873209,
+              0.24128607485916936
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43674,
+            "tp": 7886,
+            "fp": 35788,
+            "fn": 49,
+            "precision": 0.18056509593808673,
+            "recall": 0.9938248267170763,
+            "f1": 0.30560561142436393,
+            "wilson95": [
+              0.17698570290476706,
+              0.18420067746373386
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160111,
+        "threshold": {
+          "threshold": -79,
+          "dev_precision": 0.19669448010269577,
+          "dev_recall": 0.999836867862969,
+          "dev_f1": 0.3287208366854385,
+          "dev_wilson_low": 0.19359237998895915,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26519,
+            "tp": 6254,
+            "fp": 20265,
+            "fn": 1,
+            "precision": 0.23583091368452808,
+            "recall": 0.9998401278976818,
+            "f1": 0.381643986086532,
+            "wilson95": [
+              0.23076006377591782,
+              0.24097828591208795
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43965,
+            "tp": 7928,
+            "fp": 36037,
+            "fn": 7,
+            "precision": 0.18032525872853405,
+            "recall": 0.9991178323881538,
+            "f1": 0.30551059730250485,
+            "wilson95": [
+              0.17675952163250855,
+              0.18394685435136474
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160112,
+        "threshold": {
+          "threshold": -84,
+          "dev_precision": 0.19670447799509042,
+          "dev_recall": 1.0,
+          "dev_f1": 0.328743614839047,
+          "dev_wilson_low": 0.193602490532765,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26520,
+            "tp": 6255,
+            "fp": 20265,
+            "fn": 0,
+            "precision": 0.23585972850678733,
+            "recall": 1.0,
+            "f1": 0.38169336384439356,
+            "wilson95": [
+              0.2307887535633038,
+              0.2410072145376564
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43971,
+            "tp": 7932,
+            "fp": 36039,
+            "fn": 3,
+            "precision": 0.18039162175069934,
+            "recall": 0.9996219281663516,
+            "f1": 0.30562940700497054,
+            "wilson95": [
+              0.17682560464330208,
+              0.18401347816907823
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160113,
+        "threshold": {
+          "threshold": -37,
+          "dev_precision": 0.19762858725039903,
+          "dev_recall": 0.9897226753670473,
+          "dev_f1": 0.3294686252681311,
+          "dev_wilson_low": 0.1944977417158142,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26243,
+            "tp": 6205,
+            "fp": 20038,
+            "fn": 50,
+            "precision": 0.23644400411538316,
+            "recall": 0.9920063948840927,
+            "f1": 0.38186965351713953,
+            "wilson95": [
+              0.231342065693029,
+              0.2416230900685536
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43257,
+            "tp": 7850,
+            "fp": 35407,
+            "fn": 85,
+            "precision": 0.18147351873685183,
+            "recall": 0.9892879647132955,
+            "f1": 0.3066885450851695,
+            "wilson95": [
+              0.17786987891427147,
+              0.1851337273324754
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160114,
+        "threshold": {
+          "threshold": -109,
+          "dev_precision": 0.19667292298314004,
+          "dev_recall": 1.0,
+          "dev_f1": 0.32869954555813236,
+          "dev_wilson_low": 0.19357137377357925,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26522,
+            "tp": 6255,
+            "fp": 20267,
+            "fn": 0,
+            "precision": 0.23584194253827012,
+            "recall": 1.0,
+            "f1": 0.3816700735271685,
+            "wilson95": [
+              0.23077129306887564,
+              0.2409891024777636
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43981,
+            "tp": 7935,
+            "fp": 36046,
+            "fn": 0,
+            "precision": 0.1804188172165253,
+            "recall": 1.0,
+            "f1": 0.30568610832883886,
+            "wilson95": [
+              0.17685298876544064,
+              0.1840404675331807
+            ]
+          }
+        }
+      },
+      {
+        "seed": 160115,
+        "threshold": {
+          "threshold": -46,
+          "dev_precision": 0.1968502670355833,
+          "dev_recall": 0.9981239804241435,
+          "dev_f1": 0.3288455336988068,
+          "dev_wilson_low": 0.19374335699675477,
+          "met_precision_gate": false
+        },
+        "evaluations": {
+          "sxml": {
+            "rows": 26522,
+            "positives": 6255,
+            "predicted": 26432,
+            "tp": 6248,
+            "fp": 20184,
+            "fn": 7,
+            "precision": 0.23638014527845036,
+            "recall": 0.998880895283773,
+            "f1": 0.3822926545721541,
+            "wilson95": [
+              0.23129682758277084,
+              0.24154007750654852
+            ]
+          },
+          "nxml": {
+            "rows": 43981,
+            "positives": 7935,
+            "predicted": 43896,
+            "tp": 7915,
+            "fp": 35981,
+            "fn": 20,
+            "precision": 0.18031255695279752,
+            "recall": 0.9974795211090107,
+            "f1": 0.30541567787617446,
+            "wilson95": [
+              0.1767441404024711,
+              0.18393692204904794
+            ]
+          }
+        }
+      }
+    ],
+    "p95_f1": {
+      "sxml": 0.38242052280394334,
+      "nxml": 0.3065006268706912
+    }
+  },
+  "bootstrap_vs_suffix": {
+    "sxml": {
+      "documents": 19,
+      "observed": -0.5496063009702427,
+      "ci95_low": -0.5670528103158565,
+      "ci95_high": -0.5344852189558749
+    },
+    "nxml": {
+      "documents": 208,
+      "observed": -0.6781022874088691,
+      "ci95_low": -0.6913940010890575,
+      "ci95_high": -0.6645769566321561
+    }
+  },
+  "learned_storage_bytes": 1026,
+  "storage_reduction_ratio_vs_suffix": 8001.360623781677,
+  "integrity": {
+    "address_collisions": 0,
+    "inverse_mismatches": 0,
+    "sentence_end_residual_bits": 0,
+    "test_updates": 0,
+    "backward_calls": 0,
+    "optimizer_steps": 0,
+    "float_parameter_updates": 0
+  },
+  "per_corpus_gates": {
+    "sxml": {
+      "common": {
+        "sample": true,
+        "precision_90": true,
+        "wilson_low_85": true,
+        "recall_50": false,
+        "over_input_5pp": false,
+        "over_deranged_5pp": false,
+        "over_shuffle_10pp": false
+      },
+      "accuracy_route": {
+        "over_suffix_3pp": false,
+        "bootstrap_low_positive": false,
+        "five_seed_mean_direction_positive": false
+      },
+      "efficiency_route": {
+        "within_suffix_2pp": false,
+        "storage_100x_smaller": true
+      },
+      "accuracy_pass": false,
+      "efficiency_pass": false
+    },
+    "nxml": {
+      "common": {
+        "sample": true,
+        "precision_90": true,
+        "wilson_low_85": true,
+        "recall_50": false,
+        "over_input_5pp": false,
+        "over_deranged_5pp": false,
+        "over_shuffle_10pp": false
+      },
+      "accuracy_route": {
+        "over_suffix_3pp": false,
+        "bootstrap_low_positive": false,
+        "five_seed_mean_direction_positive": false
+      },
+      "efficiency_route": {
+        "within_suffix_2pp": false,
+        "storage_100x_smaller": true
+      },
+      "accuracy_pass": false,
+      "efficiency_pass": false
+    }
+  },
+  "gates": {
+    "G1_정확도승격": false,
+    "G2_초소형효율승격": false,
+    "G3_무결성": true,
+    "G4_국소정수학습": true
+  },
+  "verdict": "GLIM3_160_BINARY_RESERVOIR_FAIL__STOP_FIXED_RESERVOIR_FAMILY",
+  "claim_boundary": "고정 packed 불 저수지와 국소 int16 술어경계 판독만 판정한다. 학습된 순환몸통, 역할결속, 생성, BPC, XNOR 행렬곱은 아니다."
+}

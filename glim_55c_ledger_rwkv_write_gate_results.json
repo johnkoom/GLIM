@@ -1,0 +1,819 @@
+{
+  "experiment_name": "GLIM55C_LEDGER_RWKV_WRITE_GATE",
+  "question": "55A 장부점수로 마지막 RWKV 현재 쓰기량을 조절하면 BPC 역할읽기 생성이 함께 좋아지는가",
+  "claim_boundary": "24글자 지역 장부의 로컬 자연문 환류 판이다. 2G 전체나 장거리 의미 이해를 증명하지 않는다.",
+  "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+  "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+  "ledger_sidecar": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_55a_finite_ngram_role_ledger_sidecar.pt",
+  "device": "cuda",
+  "verification": {
+    "max_error": 7.62939453125e-06,
+    "relative_error": 4.1780457483475305e-07,
+    "argmax_mismatch": 0.0
+  },
+  "zero_start_logits_max_abs": 0.0,
+  "corpus": {
+    "path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl",
+    "documents": 2000,
+    "train_documents": 1700,
+    "val_documents": 300,
+    "train_characters": 1733032,
+    "val_characters": 305636,
+    "unknown_characters": [
+      "\t",
+      "\u000b",
+      "\r",
+      "%",
+      "&",
+      "*",
+      "+",
+      "/",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      ";",
+      "<",
+      "=",
+      ">",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z",
+      "[",
+      "]",
+      "_",
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i",
+      "j",
+      "k",
+      "l",
+      "m",
+      "n",
+      "o",
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "v",
+      "w",
+      "x",
+      "y",
+      "z",
+      "~",
+      "·",
+      "ᄁ",
+      "ᄄ",
+      "ᅠ",
+      "ᆞ",
+      "ᆯ",
+      "‘",
+      "’",
+      "“",
+      "”",
+      "•",
+      "…",
+      "‧",
+      "→",
+      "∼",
+      "○",
+      "　",
+      "「",
+      "」",
+      "『",
+      "』",
+      "ㄴ",
+      "ㄷ",
+      "ㄹ",
+      "ㅁ",
+      "ㅂ",
+      "ㅇ",
+      "ㅎ",
+      "ㅏ",
+      "ㅓ",
+      "ㅔ",
+      "ㅡ",
+      "ㅣ",
+      "ㆍ",
+      "人",
+      "全",
+      "公",
+      "匠",
+      "實",
+      "意",
+      "採",
+      "故",
+      "正",
+      "死",
+      "生",
+      "用",
+      "社",
+      "質",
+      "車",
+      "갺",
+      "괏",
+      "됟",
+      "섕",
+      "앚",
+      "앛",
+      "얾",
+      "읺",
+      "쨰",
+      "툥",
+      "퍈",
+      "푕",
+      "핤",
+      "핮",
+      "햝",
+      "",
+      "﻿",
+      "％",
+      "＇",
+      "･"
+    ],
+    "unknown_rate": 0.009774519441125284
+  },
+  "ledger": {
+    "entries": 750,
+    "fragment_lengths": [
+      2,
+      3,
+      4
+    ],
+    "span": 24,
+    "score_scale": 3.2579915523529053,
+    "train_coverage": 0.9347127079963684,
+    "validation_coverage": 0.93109130859375,
+    "sealed_direct_role_accuracy": 0.90625
+  },
+  "data": {
+    "sequence_length": 128,
+    "train_windows": 384,
+    "validation_windows": 128
+  },
+  "training": {
+    "seeds": [
+      621,
+      622,
+      623
+    ],
+    "steps": 180,
+    "batch_size": 4,
+    "learning_rate": 0.01,
+    "new_parameters": 512
+  },
+  "seeds": [
+    {
+      "seed": 621,
+      "zero": {
+        "validation": {
+          "ce": 1.7774354219436646,
+          "bpc": 2.5642972687385073,
+          "ppl": 5.914668322795822
+        },
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      },
+      "aligned": {
+        "validation": {
+          "ce": 1.777314305305481,
+          "bpc": 2.5641225343652305,
+          "ppl": 5.913952001432688
+        },
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        "training": {
+          "mode": "aligned",
+          "steps": 180,
+          "batch_size": 4,
+          "learning_rate": 0.01,
+          "history": [
+            {
+              "step": 1,
+              "loss": 1.6271417140960693,
+              "gradient": 0.004505192395299673,
+              "beta_abs_mean": 0.009976129047572613,
+              "beta_abs_max": 0.009999946691095829
+            },
+            {
+              "step": 30,
+              "loss": 1.8252127170562744,
+              "gradient": 0.0045785256661474705,
+              "beta_abs_mean": 0.05539649352431297,
+              "beta_abs_max": 0.17812350392341614
+            },
+            {
+              "step": 60,
+              "loss": 1.9343061447143555,
+              "gradient": 0.004579294007271528,
+              "beta_abs_mean": 0.08153463900089264,
+              "beta_abs_max": 0.2643992602825165
+            },
+            {
+              "step": 120,
+              "loss": 1.6957910060882568,
+              "gradient": 0.00442483089864254,
+              "beta_abs_mean": 0.13404108583927155,
+              "beta_abs_max": 0.5285321474075317
+            },
+            {
+              "step": 180,
+              "loss": 1.7167136669158936,
+              "gradient": 0.004920016974210739,
+              "beta_abs_mean": 0.18881160020828247,
+              "beta_abs_max": 0.7627854347229004
+            }
+          ]
+        }
+      },
+      "time_deranged": {
+        "validation": {
+          "ce": 1.777413249015808,
+          "bpc": 2.5642652799654466,
+          "ppl": 5.914537178735736
+        },
+        "training": {
+          "mode": "time_deranged",
+          "steps": 180,
+          "batch_size": 4,
+          "learning_rate": 0.01,
+          "history": [
+            {
+              "step": 1,
+              "loss": 1.6271417140960693,
+              "gradient": 0.005008263047784567,
+              "beta_abs_mean": 0.009966539219021797,
+              "beta_abs_max": 0.009999957866966724
+            },
+            {
+              "step": 30,
+              "loss": 1.8258148431777954,
+              "gradient": 0.004675442818552256,
+              "beta_abs_mean": 0.05464199557900429,
+              "beta_abs_max": 0.21097828447818756
+            },
+            {
+              "step": 60,
+              "loss": 1.9352807998657227,
+              "gradient": 0.004037288948893547,
+              "beta_abs_mean": 0.07890208810567856,
+              "beta_abs_max": 0.33901259303092957
+            },
+            {
+              "step": 120,
+              "loss": 1.69722580909729,
+              "gradient": 0.0037232935428619385,
+              "beta_abs_mean": 0.12170524150133133,
+              "beta_abs_max": 0.46897998452186584
+            },
+            {
+              "step": 180,
+              "loss": 1.718668818473816,
+              "gradient": 0.0037089078687131405,
+              "beta_abs_mean": 0.161516934633255,
+              "beta_abs_max": 0.6709296703338623
+            }
+          ]
+        }
+      },
+      "ledger_deranged": {
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      },
+      "aligned_bpc_gain": 0.00017473437327675256,
+      "time_deranged_bpc_gain": 3.198877306065384e-05,
+      "aligned_minus_time_deranged_gain": 0.00014274560021609872,
+      "aligned_role_gain": 0.0,
+      "aligned_minus_ledger_deranged_role": 0.0
+    },
+    {
+      "seed": 622,
+      "zero": {
+        "validation": {
+          "ce": 1.7774354219436646,
+          "bpc": 2.5642972687385073,
+          "ppl": 5.914668322795822
+        },
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      },
+      "aligned": {
+        "validation": {
+          "ce": 1.777250051498413,
+          "bpc": 2.5640298357164153,
+          "ppl": 5.913572019709545
+        },
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        },
+        "training": {
+          "mode": "aligned",
+          "steps": 180,
+          "batch_size": 4,
+          "learning_rate": 0.01,
+          "history": [
+            {
+              "step": 1,
+              "loss": 1.8729610443115234,
+              "gradient": 0.004902854561805725,
+              "beta_abs_mean": 0.009991707280278206,
+              "beta_abs_max": 0.009999965317547321
+            },
+            {
+              "step": 30,
+              "loss": 1.7270371913909912,
+              "gradient": 0.003438665997236967,
+              "beta_abs_mean": 0.05457235872745514,
+              "beta_abs_max": 0.20120391249656677
+            },
+            {
+              "step": 60,
+              "loss": 1.853829264640808,
+              "gradient": 0.0027046927716583014,
+              "beta_abs_mean": 0.07973131537437439,
+              "beta_abs_max": 0.30817878246307373
+            },
+            {
+              "step": 120,
+              "loss": 1.6317732334136963,
+              "gradient": 0.004232755396515131,
+              "beta_abs_mean": 0.13115833699703217,
+              "beta_abs_max": 0.6138184666633606
+            },
+            {
+              "step": 180,
+              "loss": 1.5919928550720215,
+              "gradient": 0.004648584872484207,
+              "beta_abs_mean": 0.1792459338903427,
+              "beta_abs_max": 0.7933236360549927
+            }
+          ]
+        }
+      },
+      "time_deranged": {
+        "validation": {
+          "ce": 1.7772281169891357,
+          "bpc": 2.5639981909086567,
+          "ppl": 5.913442309831783
+        },
+        "training": {
+          "mode": "time_deranged",
+          "steps": 180,
+          "batch_size": 4,
+          "learning_rate": 0.01,
+          "history": [
+            {
+              "step": 1,
+              "loss": 1.8729610443115234,
+              "gradient": 0.005215038545429707,
+              "beta_abs_mean": 0.009989654645323753,
+              "beta_abs_max": 0.009999961592257023
+            },
+            {
+              "step": 30,
+              "loss": 1.7270832061767578,
+              "gradient": 0.003620072267949581,
+              "beta_abs_mean": 0.054286178201436996,
+              "beta_abs_max": 0.20497867465019226
+            },
+            {
+              "step": 60,
+              "loss": 1.8537883758544922,
+              "gradient": 0.003089857753366232,
+              "beta_abs_mean": 0.07779715210199356,
+              "beta_abs_max": 0.29401668906211853
+            },
+            {
+              "step": 120,
+              "loss": 1.6309986114501953,
+              "gradient": 0.0033304402604699135,
+              "beta_abs_mean": 0.12307222187519073,
+              "beta_abs_max": 0.4213739037513733
+            },
+            {
+              "step": 180,
+              "loss": 1.5935626029968262,
+              "gradient": 0.006903905887156725,
+              "beta_abs_mean": 0.16324260830879211,
+              "beta_abs_max": 0.6694170832633972
+            }
+          ]
+        }
+      },
+      "ledger_deranged": {
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.8125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.875
+        }
+      },
+      "aligned_bpc_gain": 0.0002674330220919785,
+      "time_deranged_bpc_gain": 0.0002990778298506136,
+      "aligned_minus_time_deranged_gain": -3.1644807758635096e-05,
+      "aligned_role_gain": 0.0,
+      "aligned_minus_ledger_deranged_role": 0.0
+    },
+    {
+      "seed": 623,
+      "zero": {
+        "validation": {
+          "ce": 1.7774354219436646,
+          "bpc": 2.5642972687385073,
+          "ppl": 5.914668322795822
+        },
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.78125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.8125
+        }
+      },
+      "aligned": {
+        "validation": {
+          "ce": 1.7774102687835693,
+          "bpc": 2.564260980399175,
+          "ppl": 5.914519552067624
+        },
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.78125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.8125
+        },
+        "training": {
+          "mode": "aligned",
+          "steps": 180,
+          "batch_size": 4,
+          "learning_rate": 0.01,
+          "history": [
+            {
+              "step": 1,
+              "loss": 1.7190823554992676,
+              "gradient": 0.002771314699202776,
+              "beta_abs_mean": 0.00998944416642189,
+              "beta_abs_max": 0.009999875910580158
+            },
+            {
+              "step": 30,
+              "loss": 1.88507080078125,
+              "gradient": 0.0026250320952385664,
+              "beta_abs_mean": 0.056529104709625244,
+              "beta_abs_max": 0.2100200653076172
+            },
+            {
+              "step": 60,
+              "loss": 1.6135306358337402,
+              "gradient": 0.0034972766879945993,
+              "beta_abs_mean": 0.08291414380073547,
+              "beta_abs_max": 0.3019237816333771
+            },
+            {
+              "step": 120,
+              "loss": 2.021106719970703,
+              "gradient": 0.003850294044241309,
+              "beta_abs_mean": 0.13552595674991608,
+              "beta_abs_max": 0.4689335823059082
+            },
+            {
+              "step": 180,
+              "loss": 1.5873394012451172,
+              "gradient": 0.0037103614304214716,
+              "beta_abs_mean": 0.18154439330101013,
+              "beta_abs_max": 0.654186487197876
+            }
+          ]
+        }
+      },
+      "time_deranged": {
+        "validation": {
+          "ce": 1.777545690536499,
+          "bpc": 2.5644563526905553,
+          "ppl": 5.915320560908888
+        },
+        "training": {
+          "mode": "time_deranged",
+          "steps": 180,
+          "batch_size": 4,
+          "learning_rate": 0.01,
+          "history": [
+            {
+              "step": 1,
+              "loss": 1.7190823554992676,
+              "gradient": 0.003306557424366474,
+              "beta_abs_mean": 0.009995108470320702,
+              "beta_abs_max": 0.009999881498515606
+            },
+            {
+              "step": 30,
+              "loss": 1.8851735591888428,
+              "gradient": 0.0027632899582386017,
+              "beta_abs_mean": 0.05482421815395355,
+              "beta_abs_max": 0.17257700860500336
+            },
+            {
+              "step": 60,
+              "loss": 1.613525390625,
+              "gradient": 0.002800112357363105,
+              "beta_abs_mean": 0.07593148946762085,
+              "beta_abs_max": 0.2713440954685211
+            },
+            {
+              "step": 120,
+              "loss": 2.0209760665893555,
+              "gradient": 0.00414155051112175,
+              "beta_abs_mean": 0.11948152631521225,
+              "beta_abs_max": 0.3833892047405243
+            },
+            {
+              "step": 180,
+              "loss": 1.5886907577514648,
+              "gradient": 0.003158979583531618,
+              "beta_abs_mean": 0.16224494576454163,
+              "beta_abs_max": 0.598225474357605
+            }
+          ]
+        }
+      },
+      "ledger_deranged": {
+        "role": {
+          "train_accuracy": 1.0,
+          "sealed_accuracy": 0.78125,
+          "sealed_agent_accuracy": 0.75,
+          "sealed_patient_accuracy": 0.8125
+        }
+      },
+      "aligned_bpc_gain": 3.6288339332113395e-05,
+      "time_deranged_bpc_gain": -0.0001590839520480003,
+      "aligned_minus_time_deranged_gain": 0.0001953722913801137,
+      "aligned_role_gain": 0.0,
+      "aligned_minus_ledger_deranged_role": 0.0
+    }
+  ],
+  "aggregate": {
+    "baseline_bpc": 2.5642972687385073,
+    "aligned_bpc_mean": 2.564137783493607,
+    "time_deranged_bpc_mean": 2.5642399411882195,
+    "bpc_gain_mean": 0.0001594852449002815,
+    "causal_gain_mean": 0.00010215769461252577,
+    "baseline_role_accuracy_mean": 0.8020833333333334,
+    "aligned_role_accuracy_mean": 0.8020833333333334,
+    "role_gain_mean": 0.0,
+    "semantic_role_gap_mean": 0.0,
+    "generation_repeat_delta": -0.014880952380952384,
+    "generation_unique_delta": 0.0029296875,
+    "generation_runtime_ratio": 0.5958181448806357
+  },
+  "generation": {
+    "baseline": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 이 연구를 통해 우리가 어떤 사람들이 어떤 사람인지를 알아보고 그 사람의 연구 결과를 분석하는 데 도움을 줄 수 있다고 생각한다. 그러나 이 연구 결과는 우리가 연구 결과를 통해 얻은 결과에 대해 우리가 어떤 결과를 얻었는지를 ",
+          "trigram_repeat_rate": 0.2857142857142857,
+          "unique_character_ratio": 0.375
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 ",
+          "trigram_repeat_rate": 0.7301587301587302,
+          "unique_character_ratio": 0.1640625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 비만에 대한 연구를 집중적으로 했으며, 우리와 비교하는 데 많은 어려움을 겪었다. 만성적인 관절염 관리에 대한 지속적인 연구 결과들을 검토하고자 한다.\n나는 지난 몇 년간 내가 연구한 연구 결과를 바탕으로, 이 연구에 대해 적절",
+          "trigram_repeat_rate": 0.10317460317460314,
+          "unique_character_ratio": 0.46875
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 곧 언어가 주체의 언어가 되어 있다는 것이다. 이러한 언어 이해는 언어가 언어의 사용 방법을 규정한다는 의미에서 언어의 이해 체계를 구성하는 지표라고 보았다.\n그러나 언어 이해의 가능성을 제기하고자 하는 시도는 언어 이해를 위한",
+          "trigram_repeat_rate": 0.18253968253968256,
+          "unique_character_ratio": 0.3828125
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 상대방이 이해를 하고 있는지 여부를 먼저 알 필요가 있다. 다시 말해서 문제를 이해하는 것과 관련한 질문을 하는 것이다.\n문제를 풀려면 그 문제를 어떻게 배워야 할지 모르겠다는 생각이 들 때가",
+          "trigram_repeat_rate": 0.07936507936507942,
+          "unique_character_ratio": 0.4375
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 도착했다. 그 마을은 작은 마을이었는데, 이상하게도 그 마을의 작은 마을에 살고 있는 사람 몇 명이 그 마을에 발을 들여놓고 있었다. 그 마을은 작은 마을 사람들이 가장 먼저 찾는 곳인 마을이었다. 그곳에는 모든 사람들이 모두 ",
+          "trigram_repeat_rate": 0.2936507936507936,
+          "unique_character_ratio": 0.328125
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.39087301587301587,
+      "mean_unique_character_ratio": 0.310546875,
+      "elapsed_seconds": 12.911891600000672
+    },
+    "candidate": {
+      "records": [
+        {
+          "mode": "greedy",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21000,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 이 연구를 통해 우리가 어떤 사람들이 어떤 사람인지를 알아보고 그 사람의 연구 결과를 분석하는 데 도움을 줄 수 있다고 생각한다. 그러나 이 연구 결과는 우리가 연구 결과를 통해 얻은 결과에 대해 우리가 어떤 결과를 얻었는지를 ",
+          "trigram_repeat_rate": 0.2857142857142857,
+          "unique_character_ratio": 0.375
+        },
+        {
+          "mode": "greedy",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21001,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 그 자체로 의미가 있다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해되는 것이다. 언어는 언어의 기능을 통해 이해되고 이해된다. 언어는 언어의 기능을 통해 이해된다. 언어는 언어",
+          "trigram_repeat_rate": 0.6666666666666667,
+          "unique_character_ratio": 0.1875
+        },
+        {
+          "mode": "greedy",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21002,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 인공지능(에이아이) 기술이 필요하다. 인공지능(에이아이) 기술은 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이) 기술을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 인공지능(에이아이)을 이용하여 ",
+          "trigram_repeat_rate": 0.7301587301587302,
+          "unique_character_ratio": 0.1640625
+        },
+        {
+          "mode": "greedy",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21003,
+          "temperature": 0.0,
+          "top_k": 0,
+          "continuation": " 사는 한 여인이 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀는 그 마을에 살고 있었다. 그녀",
+          "trigram_repeat_rate": 0.7857142857142857,
+          "unique_character_ratio": 0.140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "오늘 연구실에서 우리는",
+          "seed": 21500,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 비만에 대한 연구를 집중적으로 했으며, 우리와 비교하는 데 많은 어려움을 겪었다. 만성적인 통증으로 인해 생기는 심각한 불안정에 대한 지식이 많이 부족하다는 증거라고 생각되어졌다. 그러나 이러한 연구에서는 아직 심리적인 고통이 ",
+          "trigram_repeat_rate": 0.06349206349206349,
+          "unique_character_ratio": 0.484375
+        },
+        {
+          "mode": "sample",
+          "prompt": "사람이 언어의 의미를 이해한다는 것은",
+          "seed": 21501,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 곧 언어가 주체의 언어가 되어 있다는 것이다. 이러한 언어 이해는 언어가 언어의 사용 방법을 규정한다는 의미에서 언어의 이해 안에 언어의 의미를 반영한다.\n이처럼 언어의 모든 언어와 문법은 서로 밀접하게 관련되고 있다. 이는 언",
+          "trigram_repeat_rate": 0.19841269841269837,
+          "unique_character_ratio": 0.375
+        },
+        {
+          "mode": "sample",
+          "prompt": "인공지능이 긴 문맥을 기억하려면",
+          "seed": 21502,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 여러 가지 문제가 발생한다. 그래서 상대방이 이해를 하고 있는지 여부를 먼저 알 필요가 있다. 다시 말해서 문제를 이해하고 지금의 실패를 잘 이해할 수 있는지, 지금까지 논의한 사항이 얼마나 중요한지 알지 못하는 것이다.\n이 책",
+          "trigram_repeat_rate": 0.06349206349206349,
+          "unique_character_ratio": 0.4140625
+        },
+        {
+          "mode": "sample",
+          "prompt": "옛날 어느 작은 마을에",
+          "seed": 21503,
+          "temperature": 0.8,
+          "top_k": 40,
+          "continuation": " 도착했다. 그 마을은 작은 마을이었는데, 이상하게도 그 마을의 작은 마을에 살고 있었다. 작은 마을은 이제 마을을 뒤덮고 있었고, 여기저기서 유령의 울음소리가 들려왔다. 마을 사람들은 마치 사람들이 마을 가장자리에 사는 사람들처",
+          "trigram_repeat_rate": 0.2142857142857143,
+          "unique_character_ratio": 0.3671875
+        }
+      ],
+      "mean_trigram_repeat_rate": 0.3759920634920635,
+      "mean_unique_character_ratio": 0.3134765625,
+      "elapsed_seconds": 7.6931393000122625
+    }
+  },
+  "gates": {
+    "checkpoint_sha_exact": true,
+    "ledger_identity_exact": true,
+    "selected_windows_unknown_zero": true,
+    "zero_start_logits_exact": true,
+    "parameter_count_exact_512": true,
+    "coverage_between_010_and_098": true,
+    "direct_ledger_role_ge_085": true,
+    "bpc_gain_mean_ge_0005": false,
+    "no_seed_bpc_regression_gt_0003": true,
+    "causal_gain_mean_ge_0003": false,
+    "role_gain_mean_ge_002": false,
+    "semantic_role_gap_mean_ge_005": false,
+    "generation_repeat_delta_le_002": true,
+    "generation_unique_delta_ge_neg002": true,
+    "runtime_ratio_le_110": true
+  },
+  "numeric_verdict": "GLIM55C_NUMERIC_FAIL",
+  "webapp_visual_audit": "PRESERVE_ONLY: 탐욕 생성은 원본과 사실상 동일했고 표본추출 일부가 조금 전개됐으나 독립적인 품질 승리는 없었다.",
+  "final_verdict": "GLIM55C_FAIL",
+  "elapsed_seconds": 93.63289451599121
+}

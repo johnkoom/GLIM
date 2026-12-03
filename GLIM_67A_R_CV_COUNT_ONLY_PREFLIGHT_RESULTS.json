@@ -1,0 +1,427 @@
+{
+  "code_version": "GLIM_67A_R_CV_COUNT_ONLY_PREFLIGHT_V1",
+  "experiment": "GLIM_67A_R_CV_COUNT_ONLY_PREFLIGHT",
+  "predecessor": {
+    "experiment": "GLIM_67A_COUNT_ONLY_PREFLIGHT_V1",
+    "verdict": "INVALID_RAW_103B_OVERCOUNT__NO_SCORES_OPENED",
+    "raw_candidate_queries": 2176,
+    "required_queries": 4269,
+    "scores_opened": false,
+    "invalidation_reason": "raw 103B can compose multiple subject/object mentions and emits only after the object is already observed"
+  },
+  "verdict": "GLIM_67A_R_VALID_FAIL__INSUFFICIENT_DENOMINATOR",
+  "claim_boundary": "A pass authorizes only construction of the GLIM67B direct probe; it does not establish model quality or document-level generalization.",
+  "invariants": {
+    "data": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl",
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+    "essay_only": true,
+    "prompt_excluded": true,
+    "fold_assignment": "SHA256(normalized essay content) mod 5",
+    "out_of_fold_once": true,
+    "pair_and_sentence_train_leakage_removed_per_fold": true,
+    "registered_delta": 0.03
+  },
+  "provenance": {
+    "data_sha256": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "code_sha256": "213efbfba14dc6b408e1cbe7378a0d897b43f7c98cba94e1844c57d07486a3e8",
+    "checkpoint_metadata": {
+      "experiment_name": "glim_50_finite_role_replay_2g_ep1",
+      "vocab_size": 2561,
+      "frame_width": 58
+    }
+  },
+  "source_read": {
+    "rows_seen": 2000,
+    "documents": 2000,
+    "characters": 2036670,
+    "prompt_characters_excluded": 717138
+  },
+  "self_test": {
+    "pass": true,
+    "pairs": [
+      [
+        "철수",
+        "영희"
+      ],
+      [
+        "민수",
+        "지수"
+      ]
+    ],
+    "sentence_reset": true,
+    "directed_pair_tuple": true,
+    "address_roundtrip": true,
+    "tensor_contract": {
+      "input_container": "list[int]",
+      "input_dtype": "torch.int64",
+      "lookup_shape": [
+        12,
+        58
+      ],
+      "lookup_dtype": "torch.uint8",
+      "binary": true
+    }
+  },
+  "actual_tensor_path": {
+    "input_container": "list[int]",
+    "input_dtype": "torch.int64",
+    "lookup_shape": [
+      12,
+      58
+    ],
+    "lookup_dtype": "torch.uint8",
+    "binary": true
+  },
+  "analysis": {
+    "documents": {
+      "total": 2000,
+      "unique_content_sha": 2000,
+      "eligible": 1547,
+      "out_of_fold_once": true
+    },
+    "characters": 2036670,
+    "events_total": 3868,
+    "address_contract": {
+      "characters": 2036670,
+      "oov_characters": 19902,
+      "oov_rate": 0.009771833433987832,
+      "known_frame_rows": 2560,
+      "known_frame_row_collisions": 0,
+      "observed_addresses": 1789,
+      "roundtrip_failures": 0,
+      "address_text_collisions": 0,
+      "raw_103b_events_diagnostic_only": 35749,
+      "strict_events_used": 3868,
+      "raw_events_excluded": 31881,
+      "content_sha_overlap_by_fold": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "unique_content_sha": 2000
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "documents": {
+          "train": 1561,
+          "test": 439,
+          "overlap": 0
+        },
+        "events": {
+          "train": 3030,
+          "test": 838
+        },
+        "train_test_pair_overlap_removed": 93,
+        "raw_pair_and_sentence_disjoint": 722,
+        "eligible_one_pair_one_sentence": 706,
+        "eligible_documents": 331,
+        "participant_disjoint": 19,
+        "clean_role_swap": 687,
+        "same_subject_new_object": 529,
+        "feasible_by_delay": {
+          "16": 706,
+          "64": 706,
+          "128": 706
+        },
+        "sample_for_manual_audit_only": [
+          {
+            "document_id": "GWGR2400049040.1",
+            "sentence_index": 2,
+            "sentence_sha256": "96b8c01fbc2c1a203e02a554dd1ba9caf174707e30998d841afbb5a1e3b7dc61",
+            "subject": "피고",
+            "object": "크기",
+            "origin": 278,
+            "close": 288
+          },
+          {
+            "document_id": "GWGR2400049040.1",
+            "sentence_index": 9,
+            "sentence_sha256": "dbc3ca0f481388695ca46b91a04a3ed42193dec32d2aee1c5abdc06b72e24c0f",
+            "subject": "화제성",
+            "object": "침해",
+            "origin": 800,
+            "close": 813
+          },
+          {
+            "document_id": "GWGR2400050810.1",
+            "sentence_index": 8,
+            "sentence_sha256": "26674b7d4e228c12a9754cb141a1a054c0bb7cc7286732048088b5ed76add174",
+            "subject": "자유",
+            "object": "실험",
+            "origin": 506,
+            "close": 525
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "documents": {
+          "train": 1578,
+          "test": 422,
+          "overlap": 0
+        },
+        "events": {
+          "train": 3031,
+          "test": 837
+        },
+        "train_test_pair_overlap_removed": 112,
+        "raw_pair_and_sentence_disjoint": 699,
+        "eligible_one_pair_one_sentence": 693,
+        "eligible_documents": 329,
+        "participant_disjoint": 22,
+        "clean_role_swap": 671,
+        "same_subject_new_object": 524,
+        "feasible_by_delay": {
+          "16": 693,
+          "64": 693,
+          "128": 693
+        },
+        "sample_for_manual_audit_only": [
+          {
+            "document_id": "GWGR2400049100.1",
+            "sentence_index": 3,
+            "sentence_sha256": "239e685008cac2f7a1d73611ae67999a8e8736c01d565c3e1fe7e51be41d776f",
+            "subject": "많",
+            "object": "생각",
+            "origin": 169,
+            "close": 176
+          },
+          {
+            "document_id": "GWGR2400049100.1",
+            "sentence_index": 4,
+            "sentence_sha256": "c05c86a5c411b345a205eec1b65cbaef3e97dc579306f102447f3082ebda40fd",
+            "subject": "생각",
+            "object": "고민",
+            "origin": 199,
+            "close": 211
+          },
+          {
+            "document_id": "GWGR2400049100.1",
+            "sentence_index": 13,
+            "sentence_sha256": "5284e38587d3f7aa3d4607e85857e0bb87b69ac890abb146281144a7238187b7",
+            "subject": "생각",
+            "object": "동물들",
+            "origin": 711,
+            "close": 715
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "documents": {
+          "train": 1651,
+          "test": 349,
+          "overlap": 0
+        },
+        "events": {
+          "train": 3193,
+          "test": 675
+        },
+        "train_test_pair_overlap_removed": 91,
+        "raw_pair_and_sentence_disjoint": 572,
+        "eligible_one_pair_one_sentence": 566,
+        "eligible_documents": 265,
+        "participant_disjoint": 20,
+        "clean_role_swap": 551,
+        "same_subject_new_object": 433,
+        "feasible_by_delay": {
+          "16": 566,
+          "64": 566,
+          "128": 566
+        },
+        "sample_for_manual_audit_only": [
+          {
+            "document_id": "GWGR2400049700.1",
+            "sentence_index": 4,
+            "sentence_sha256": "3fcbefeab123c6bfff5b0703a51e3259f19da3a8467bfbf7080438028c5c7ab9",
+            "subject": "창작물",
+            "object": "있",
+            "origin": 330,
+            "close": 347
+          },
+          {
+            "document_id": "GWGR2400049700.1",
+            "sentence_index": 11,
+            "sentence_sha256": "1cbc3333765dbad96d8a97321894bd6622bc7fa9742d885881e2097449a60898",
+            "subject": "인간",
+            "object": "아이디어",
+            "origin": 714,
+            "close": 780
+          },
+          {
+            "document_id": "GWGR2400049700.1",
+            "sentence_index": 15,
+            "sentence_sha256": "af61bd937a587df177e27e056487f8dd56607972fd0e9dcb6882d1e08ab71530",
+            "subject": "시대",
+            "object": "세상",
+            "origin": 1035,
+            "close": 1055
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "documents": {
+          "train": 1592,
+          "test": 408,
+          "overlap": 0
+        },
+        "events": {
+          "train": 3050,
+          "test": 818
+        },
+        "train_test_pair_overlap_removed": 93,
+        "raw_pair_and_sentence_disjoint": 702,
+        "eligible_one_pair_one_sentence": 695,
+        "eligible_documents": 336,
+        "participant_disjoint": 28,
+        "clean_role_swap": 674,
+        "same_subject_new_object": 513,
+        "feasible_by_delay": {
+          "16": 695,
+          "64": 695,
+          "128": 695
+        },
+        "sample_for_manual_audit_only": [
+          {
+            "document_id": "GWGR2400049260.1",
+            "sentence_index": 14,
+            "sentence_sha256": "22c11ce445a99f89a821d3af921f23baaf65f5cdbebb49b3b02d8b5e98ce4007",
+            "subject": "규제",
+            "object": "권리",
+            "origin": 769,
+            "close": 774
+          },
+          {
+            "document_id": "GWGR2400049610.1",
+            "sentence_index": 5,
+            "sentence_sha256": "dcda046c0cacc8a0824a19ebc58b6104342763be95a389fe7560ee36f8d987cf",
+            "subject": "실험",
+            "object": "기여",
+            "origin": 267,
+            "close": 270
+          },
+          {
+            "document_id": "GWGR2400049610.1",
+            "sentence_index": 11,
+            "sentence_sha256": "9ddf33838878d4c67452b7a057b51e7654a27726795e698d33516b0b810f84bc",
+            "subject": "논란",
+            "object": "권리",
+            "origin": 536,
+            "close": 544
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "documents": {
+          "train": 1618,
+          "test": 382,
+          "overlap": 0
+        },
+        "events": {
+          "train": 3168,
+          "test": 700
+        },
+        "train_test_pair_overlap_removed": 84,
+        "raw_pair_and_sentence_disjoint": 594,
+        "eligible_one_pair_one_sentence": 587,
+        "eligible_documents": 286,
+        "participant_disjoint": 23,
+        "clean_role_swap": 565,
+        "same_subject_new_object": 444,
+        "feasible_by_delay": {
+          "16": 587,
+          "64": 587,
+          "128": 587
+        },
+        "sample_for_manual_audit_only": [
+          {
+            "document_id": "GWGR2400049360.1",
+            "sentence_index": 1,
+            "sentence_sha256": "2beeebbdc8f25f4192c1fc2b648893820a6d8322cc439cb732be6459b3ef0687",
+            "subject": "시험",
+            "object": "안락사",
+            "origin": 110,
+            "close": 174
+          },
+          {
+            "document_id": "GWGR2400049360.1",
+            "sentence_index": 7,
+            "sentence_sha256": "2d8354dcf803f7200fbc942f3450d6bceea86824516aeb3507cb8e2add772d2c",
+            "subject": "연구",
+            "object": "생명",
+            "origin": 508,
+            "close": 518
+          },
+          {
+            "document_id": "GWGR2400049360.1",
+            "sentence_index": 9,
+            "sentence_sha256": "7287197630782b461d65e2684eea0bd6848229b2670c59468b3b7bbb660882b8",
+            "subject": "사례",
+            "object": "동물실험",
+            "origin": 648,
+            "close": 651
+          }
+        ]
+      }
+    ],
+    "pooled": {
+      "eligible_one_pair_one_sentence": 3247,
+      "unique_directed_pairs": 3247,
+      "unique_sentence_sha": 3247,
+      "participant_disjoint": 112,
+      "clean_role_swap": 3148,
+      "same_subject_new_object": 2443,
+      "feasible_by_delay": {
+        "16": 3247,
+        "64": 3247,
+        "128": 3247
+      }
+    },
+    "statistical_contract": {
+      "registered_delta": 0.03,
+      "required_sentence_clusters_95ci": 4269,
+      "available_sentence_clusters": 3247,
+      "sentence_worst_case_95ci_halfwidth": 0.03439592130964342,
+      "available_document_clusters": 1547,
+      "document_cluster_optimistic_95ci_halfwidth": 0.04983138226556158,
+      "document_generalization_3pp_worst_case_resolved": false,
+      "boundary": "sentence count can authorize only the direct probe; document-cluster or hierarchical bootstrap is primary in GLIM67B"
+    },
+    "gates": {
+      "actual_container_and_dtype": true,
+      "frame_width_58": true,
+      "binary_frame_table": true,
+      "known_frame_rows_unique": true,
+      "address_roundtrip": true,
+      "address_text_collision_zero": true,
+      "document_split_disjoint_each_fold": true,
+      "content_sha_split_disjoint_each_fold": true,
+      "each_fold_direct_event_activation": true,
+      "pooled_query_denominator": false,
+      "delay_16_denominator": false,
+      "delay_64_denominator": false,
+      "delay_128_denominator": false,
+      "role_swap_denominator": true,
+      "interference_denominator": true,
+      "oov_le_1pct": true,
+      "wall_clock_le_600s": true
+    },
+    "pass": false,
+    "elapsed_seconds": 2.09685239999817,
+    "scores_opened": false,
+    "models_instantiated": 0,
+    "training_steps": 0
+  },
+  "elapsed_seconds": 2.2658892999970703,
+  "scores_opened": false,
+  "models_instantiated": 0,
+  "training_steps": 0,
+  "agents_total": 3,
+  "subagents": 2
+}

@@ -1,0 +1,168 @@
+{
+  "code_version": "GLIM3_103K_BOUND_EXACT_FRAME_RETRIEVAL_LOCAL",
+  "objective": "Join event write, learned role selection, exact address read, and inverse GLIM-frame output.",
+  "experiment_card": {
+    "question": "Can the 103J selector retrieve the correct exact entity frame sequence from an unseen event/query family?",
+    "invariant": "Frozen 101, 103J selector, deterministic event-close scanner and inverse codec",
+    "branch": "Predicted role selects subject or object exact-frame address",
+    "control": "Matched shuffled-label selector, forced roles, and rolled event stores",
+    "metrics": "exact sequence accuracy, strongest-control gap, counterfactual pair flip",
+    "gate": "exact >=75%, control gap >=20%p, pair flip >=60%, lossless write/inverse",
+    "claim_boundary": "A pass is exact structured retrieval on synthetic disjoint families; it is not yet free generation or BPC improvement."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "selector": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103j_query_family_selector.pt",
+    "selector_sha256": "fc0705ac5debb9480c50bb2157821b9ce633811ae5b31dc5addd2fd67a8805ad",
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1041101,
+    "holdout_examples": 640,
+    "holdout_families": [
+      "chase",
+      "invite",
+      "rescue",
+      "hit",
+      "follow"
+    ],
+    "backbone_trainable_parameters": 0,
+    "packed_xnor_executed": 0
+  },
+  "verification": {
+    "examples": 640,
+    "balanced_roles": true,
+    "counterfactual_groups": 320,
+    "fully_disjoint_from_selector_training": true
+  },
+  "write_audit": {
+    "examples": 640,
+    "complete_store_coverage": 1.0,
+    "both_role_inverse_exact": 1.0,
+    "failure_examples": []
+  },
+  "metrics": {
+    "aligned_exact_sequence_accuracy": 0.8,
+    "shuffled_exact_sequence_accuracy": 0.45,
+    "forced_subject_accuracy": 0.5,
+    "forced_object_accuracy": 0.5,
+    "event_roll_accuracy": 0.1328125,
+    "aligned_pair_flip_accuracy": 0.8,
+    "shuffled_pair_flip_accuracy": 0.45,
+    "aligned_mean_selector_confidence": 0.6312500238418579,
+    "shuffled_mean_selector_confidence": 0.40625,
+    "aligned_minus_strongest_role_control": 0.30000000000000004
+  },
+  "gates": {
+    "write_path_complete": true,
+    "inverse_path_exact": true,
+    "exact_retrieval": true,
+    "strongest_control_separation": true,
+    "counterfactual_pair_flip": true,
+    "no_unknown_characters": true,
+    "passed": true
+  },
+  "shuffled_control_training": {
+    "history": [
+      {
+        "step": 1,
+        "loss": 0.7248507142066956,
+        "batch_accuracy": 0.4375,
+        "gradient": 0.09165753424167633
+      },
+      {
+        "step": 100,
+        "loss": 0.6931103467941284,
+        "batch_accuracy": 0.578125,
+        "gradient": 0.07049701362848282
+      },
+      {
+        "step": 250,
+        "loss": 0.6857028007507324,
+        "batch_accuracy": 0.546875,
+        "gradient": 0.08763694763183594
+      },
+      {
+        "step": 500,
+        "loss": 0.6652842164039612,
+        "batch_accuracy": 0.578125,
+        "gradient": 0.09049111604690552
+      },
+      {
+        "step": 750,
+        "loss": 0.6505789756774902,
+        "batch_accuracy": 0.59375,
+        "gradient": 0.07718983292579651
+      },
+      {
+        "step": 1000,
+        "loss": 0.6546065807342529,
+        "batch_accuracy": 0.609375,
+        "gradient": 0.052848201245069504
+      }
+    ],
+    "steps": 1000
+  },
+  "sample_outputs": [
+    {
+      "family": "chase",
+      "query": "쫓은 사람은 ",
+      "expected": "도윤",
+      "aligned": "도윤",
+      "shuffled": "다은"
+    },
+    {
+      "family": "chase",
+      "query": "쫓긴 사람은 ",
+      "expected": "규민",
+      "aligned": "소희",
+      "shuffled": "규민"
+    },
+    {
+      "family": "chase",
+      "query": "쫓은 사람은 ",
+      "expected": "미래",
+      "aligned": "미래",
+      "shuffled": "우진"
+    },
+    {
+      "family": "chase",
+      "query": "쫓긴 사람은 ",
+      "expected": "윤서",
+      "aligned": "우진",
+      "shuffled": "윤서"
+    },
+    {
+      "family": "chase",
+      "query": "쫓은 사람은 ",
+      "expected": "세라",
+      "aligned": "세라",
+      "shuffled": "도윤"
+    },
+    {
+      "family": "chase",
+      "query": "쫓긴 사람은 ",
+      "expected": "혜원",
+      "aligned": "진우",
+      "shuffled": "혜원"
+    },
+    {
+      "family": "chase",
+      "query": "쫓은 사람은 ",
+      "expected": "혁진",
+      "aligned": "혁진",
+      "shuffled": "채원"
+    },
+    {
+      "family": "chase",
+      "query": "쫓긴 사람은 ",
+      "expected": "재민",
+      "aligned": "채원",
+      "shuffled": "재민"
+    }
+  ],
+  "verdict": "BOUND_EXACT_FRAME_RETRIEVAL_PASS",
+  "language_arbitration_authorized": true,
+  "colab_required": false
+}

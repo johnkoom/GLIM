@@ -1,0 +1,223 @@
+{
+  "experiment": "GLIM3_693_TRIADIC_ROUTED_STATE_LATTICE_V1",
+  "verdict": "KILL_TRSL_SCREEN_GATE_FAIL",
+  "configuration": {
+    "output": ".\\GLIM3_693_TRSL_FULL_PLATE_PROBE.json",
+    "arms": "TF,TRUE,SHUFFLE",
+    "train_chars": 100000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1,
+    "hidden": 480,
+    "layers": 7,
+    "heads": 12,
+    "basis": 8,
+    "tf_ff": 1280,
+    "trsl_ff": 1440,
+    "lr": 0.0003,
+    "eval_windows": 4,
+    "eval_batch": 2,
+    "eval_every": 1,
+    "seed": 693101,
+    "checkpoint_blocks": true,
+    "allow_cpu": false,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "TRUE",
+      "SHUFFLE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti",
+    "total_memory": 8589410304,
+    "amp_dtype": "torch.bfloat16"
+  },
+  "provenance": {
+    "code_sha256": "9efecebd8973203a91928bf42f751b24113c33f0f16cedacfc39473d178e6d87",
+    "dependency_683_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "schedule_sha256": "97a34049788ed3da0cdfeb487c8610136c086442fdb968f240f39dff3a4c9d41",
+    "eval_starts_sha256": "61d31e840109b9a9a0097474bdd08895734b2a58d37547f4022cf9be3140a58c",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "5c5133ce5f3cce95a83ea3685cc4384afa0ab5f36a8d2b2dcb0bfb5ce6151ae2"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 20294400,
+      "TRUE": 20227445,
+      "SHUFFLE": 20227445
+    },
+    "parameter_delta_true_vs_tf": -0.003299185982339956,
+    "step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 2.4437904357910156e-06
+  },
+  "arms": {
+    "TF": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.82328987121582,
+          "window_bpc": [
+            10.694961547851562,
+            10.865434646606445,
+            10.788276672363281,
+            10.944486618041992
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 9.191329002380371,
+          "window_bpc": [
+            9.133675575256348,
+            9.229471206665039,
+            9.204302787780762,
+            9.197863578796387
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 9.191329002380371,
+      "role_gate_max_abs_by_layer": [],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.18511609999404754
+    },
+    "TRUE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.907357215881348,
+          "window_bpc": [
+            10.927072525024414,
+            10.874677658081055,
+            10.84792709350586,
+            10.979751586914062
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.188238143920898,
+          "window_bpc": [
+            10.12493896484375,
+            10.21624755859375,
+            10.235965728759766,
+            10.175802230834961
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.188238143920898,
+      "role_gate_max_abs_by_layer": [
+        0.00029999297112226486,
+        0.0002999707357957959,
+        0.0002999589778482914,
+        0.0002999696007464081,
+        0.00029991412884555757,
+        0.00029993747011758387,
+        0.0002999488788191229
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 1.0045294000010472
+    },
+    "SHUFFLE": {
+      "milestones": [
+        {
+          "step": 0,
+          "bpc": 10.907357215881348,
+          "window_bpc": [
+            10.927072525024414,
+            10.874677658081055,
+            10.84792709350586,
+            10.979751586914062
+          ],
+          "finite": true
+        },
+        {
+          "step": 1,
+          "bpc": 10.188584327697754,
+          "window_bpc": [
+            10.125898361206055,
+            10.216681480407715,
+            10.236166000366211,
+            10.175592422485352
+          ],
+          "finite": true
+        }
+      ],
+      "final_bpc": 10.188584327697754,
+      "role_gate_max_abs_by_layer": [
+        0.00029999177786521614,
+        0.0002999733842443675,
+        0.00029992195777595043,
+        0.0002999716089107096,
+        0.00029994064243510365,
+        0.00029992469353601336,
+        0.00029994695796631277
+      ],
+      "role_path_used": true,
+      "finite": true,
+      "elapsed_seconds": 0.33439100001123734
+    }
+  },
+  "final_bpc": {
+    "TF": 9.191329002380371,
+    "TRUE": 10.188238143920898,
+    "SHUFFLE": 10.188584327697754
+  },
+  "gains": {
+    "TF_minus_TRUE": -0.9969091415405273,
+    "SHUFFLE_minus_TRUE": 0.00034618377685546875
+  },
+  "gates": {
+    "finite": true,
+    "step0_exact": true,
+    "causal": true,
+    "role_parameters_equal": true,
+    "parameter_delta_abs_le_0_5pct": true,
+    "true_path_used": true,
+    "tf_gap_ge_0_15": false,
+    "shuffle_ownership_ge_0_05": false
+  },
+  "claim_boundary": "One-seed hard-routed GLIM state-topology screen."
+}

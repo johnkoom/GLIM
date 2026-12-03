@@ -1,0 +1,311 @@
+{
+  "code_version": "GLIM3_103F_BOUNDARY_CACHE_WRITE_LOCAL",
+  "objective": "Test whether a one-shot event write into the native 101 A/B recurrent cache produces event-specific role behavior before any language expansion.",
+  "experiment_card": {
+    "question": "Does sentence-boundary cache write separate aligned event content from a bit-statistics-matched scrambled write?",
+    "invariant": "101 checkpoint, frozen 102F event composer, no training, no direct state/logit read, write mass, prompts, and scoring",
+    "branch": "One close-only write into layer 4 or 5 native long-horizon A/B cache",
+    "control": "No write plus identical cache write with event content rolled across active batch rows or rotated for singleton batches",
+    "first_gate": "Aligned-scrambled role margin >= 0.010 and accuracy >= 0.05 or pair-flip >= 0.10; generation is forbidden before this gate",
+    "automatic_repeat_close": "Any promoted configuration is rejected if repeat4 exceeds source by 0.02",
+    "claim_boundary": "A pass would authorize post-boundary BPC and generation tests only; it would not prove learned meaning or packed XNOR execution."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "event_branch": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_102f_event_close_reset_branch.pt",
+    "event_branch_sha256": "62d0920bd70343d81a7b9203a61b456c0beb5c1b4ea6b93ba90b23fbcbca8ac9",
+    "event_branch_verdict": "EVENT_CLOSE_RESET_FAIL",
+    "reused_component": "102F event composer only; persistent read is disabled"
+  },
+  "configuration": {
+    "seed": 1036101,
+    "write_mass": 1.0,
+    "scramble_shift": 127,
+    "time_horizons": [
+      4,
+      16,
+      64,
+      256
+    ],
+    "trainable_parameters": 0,
+    "backward_calls": 0,
+    "direct_logit_addition": 0,
+    "direct_hidden_addition": 0,
+    "packed_xnor_executed": 0
+  },
+  "verification": {
+    "event_writes": 1,
+    "configuration": "L5_H256",
+    "changed_cache_entries": [
+      {
+        "layer": 5,
+        "cache_tensor": 0,
+        "changed_values": 128
+      },
+      {
+        "layer": 5,
+        "cache_tensor": 1,
+        "changed_values": 128
+      }
+    ],
+    "trainable_parameters": 0,
+    "backward_calls": 0,
+    "direct_logit_addition": 0,
+    "direct_hidden_addition": 0
+  },
+  "control": {
+    "accuracy": 0.5,
+    "mean_margin": -0.003670787811279297,
+    "pair_flip_rate": 0.0,
+    "event_writes": 0
+  },
+  "configurations": [
+    {
+      "configuration": {
+        "layer": 4,
+        "lane_indices": [
+          2
+        ]
+      },
+      "name": "L4_H64",
+      "control": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003670787811279297,
+        "pair_flip_rate": 0.0,
+        "event_writes": 0
+      },
+      "scrambled": {
+        "accuracy": 0.5,
+        "mean_margin": -0.0005079984664916992,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "aligned": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003015446662902832,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "deltas": {
+        "margin_aligned_minus_scrambled": -0.002507448196411133,
+        "accuracy_aligned_minus_scrambled": 0.0,
+        "pair_flip_aligned_minus_scrambled": 0.0,
+        "margin_aligned_minus_control": 0.0006553411483764646
+      },
+      "first_control_separation_gate": false
+    },
+    {
+      "configuration": {
+        "layer": 4,
+        "lane_indices": [
+          3
+        ]
+      },
+      "name": "L4_H256",
+      "control": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003670787811279297,
+        "pair_flip_rate": 0.0,
+        "event_writes": 0
+      },
+      "scrambled": {
+        "accuracy": 0.5,
+        "mean_margin": -0.005070281028747558,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "aligned": {
+        "accuracy": 0.5,
+        "mean_margin": -0.005012655258178711,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "deltas": {
+        "margin_aligned_minus_scrambled": 5.762577056884783e-05,
+        "accuracy_aligned_minus_scrambled": 0.0,
+        "pair_flip_aligned_minus_scrambled": 0.0,
+        "margin_aligned_minus_control": -0.0013418674468994138
+      },
+      "first_control_separation_gate": false
+    },
+    {
+      "configuration": {
+        "layer": 4,
+        "lane_indices": [
+          2,
+          3
+        ]
+      },
+      "name": "L4_H64_256",
+      "control": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003670787811279297,
+        "pair_flip_rate": 0.0,
+        "event_writes": 0
+      },
+      "scrambled": {
+        "accuracy": 0.5,
+        "mean_margin": 0.008859944343566895,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "aligned": {
+        "accuracy": 0.5,
+        "mean_margin": -0.015619874000549316,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "deltas": {
+        "margin_aligned_minus_scrambled": -0.02447981834411621,
+        "accuracy_aligned_minus_scrambled": 0.0,
+        "pair_flip_aligned_minus_scrambled": 0.0,
+        "margin_aligned_minus_control": -0.01194908618927002
+      },
+      "first_control_separation_gate": false
+    },
+    {
+      "configuration": {
+        "layer": 5,
+        "lane_indices": [
+          2
+        ]
+      },
+      "name": "L5_H64",
+      "control": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003670787811279297,
+        "pair_flip_rate": 0.0,
+        "event_writes": 0
+      },
+      "scrambled": {
+        "accuracy": 0.5,
+        "mean_margin": -0.0019722461700439455,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "aligned": {
+        "accuracy": 0.5,
+        "mean_margin": 0.005264544486999511,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "deltas": {
+        "margin_aligned_minus_scrambled": 0.007236790657043457,
+        "accuracy_aligned_minus_scrambled": 0.0,
+        "pair_flip_aligned_minus_scrambled": 0.0,
+        "margin_aligned_minus_control": 0.008935332298278809
+      },
+      "first_control_separation_gate": false
+    },
+    {
+      "configuration": {
+        "layer": 5,
+        "lane_indices": [
+          3
+        ]
+      },
+      "name": "L5_H256",
+      "control": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003670787811279297,
+        "pair_flip_rate": 0.0,
+        "event_writes": 0
+      },
+      "scrambled": {
+        "accuracy": 0.5,
+        "mean_margin": 0.004187917709350586,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "aligned": {
+        "accuracy": 0.5,
+        "mean_margin": -0.00428617000579834,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "deltas": {
+        "margin_aligned_minus_scrambled": -0.008474087715148926,
+        "accuracy_aligned_minus_scrambled": 0.0,
+        "pair_flip_aligned_minus_scrambled": 0.0,
+        "margin_aligned_minus_control": -0.0006153821945190431
+      },
+      "first_control_separation_gate": false
+    },
+    {
+      "configuration": {
+        "layer": 5,
+        "lane_indices": [
+          2,
+          3
+        ]
+      },
+      "name": "L5_H64_256",
+      "control": {
+        "accuracy": 0.5,
+        "mean_margin": -0.003670787811279297,
+        "pair_flip_rate": 0.0,
+        "event_writes": 0
+      },
+      "scrambled": {
+        "accuracy": 0.5,
+        "mean_margin": -0.0029129743576049804,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "aligned": {
+        "accuracy": 0.5,
+        "mean_margin": -0.012336015701293945,
+        "pair_flip_rate": 0.0,
+        "event_writes": 20
+      },
+      "deltas": {
+        "margin_aligned_minus_scrambled": -0.009423041343688964,
+        "accuracy_aligned_minus_scrambled": 0.0,
+        "pair_flip_aligned_minus_scrambled": 0.0,
+        "margin_aligned_minus_control": -0.008665227890014648
+      },
+      "first_control_separation_gate": false
+    }
+  ],
+  "best_configuration": {
+    "configuration": {
+      "layer": 5,
+      "lane_indices": [
+        2
+      ]
+    },
+    "name": "L5_H64",
+    "control": {
+      "accuracy": 0.5,
+      "mean_margin": -0.003670787811279297,
+      "pair_flip_rate": 0.0,
+      "event_writes": 0
+    },
+    "scrambled": {
+      "accuracy": 0.5,
+      "mean_margin": -0.0019722461700439455,
+      "pair_flip_rate": 0.0,
+      "event_writes": 20
+    },
+    "aligned": {
+      "accuracy": 0.5,
+      "mean_margin": 0.005264544486999511,
+      "pair_flip_rate": 0.0,
+      "event_writes": 20
+    },
+    "deltas": {
+      "margin_aligned_minus_scrambled": 0.007236790657043457,
+      "accuracy_aligned_minus_scrambled": 0.0,
+      "pair_flip_aligned_minus_scrambled": 0.0,
+      "margin_aligned_minus_control": 0.008935332298278809
+    },
+    "first_control_separation_gate": false
+  },
+  "first_control_separation_pass": false,
+  "generation_authorized": false,
+  "verdict": "BOUNDARY_CACHE_WRITE_CONTROL_INDISTINGUISHABLE",
+  "frozen_model_digest_unchanged": true,
+  "frozen_event_branch_digest_unchanged": true,
+  "colab_authorized": false
+}

@@ -1,0 +1,407 @@
+{
+  "code_version": "GLIM3_102F_EVENT_CLOSE_RESET_LOCAL",
+  "objective": "Improve GLIM3 semantic continuity and generation by replacing indefinite raw S/O latching with a composed fixed-word event state.",
+  "experiment_card": {
+    "question": "Can event close-and-reset preserve cross-sentence meaning while removing indefinite raw role contamination?",
+    "invariant": "101 body, 102 static S/O read, data split, frame output, and CE",
+    "branch": "At .?! sentence boundaries, compose ordered S/O relation plus current context into one six-bit event register, then clear raw roles.",
+    "control": "frozen 102 static S/O read with permanent role latching",
+    "primary_metrics": [
+      "BPC",
+      "semantic continuation margin",
+      "greedy repeat4"
+    ],
+    "claim_boundary": "A pass supports this event-state transition only. Packed execution, data scaling, no-BP learning, and general reasoning remain open."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "checkpoint_metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "static_branch": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_102_relation_branch.pt",
+    "static_branch_sha256": "f3ef6534027b49a4999f2312f937cf8178cd59d2b1d622187607979e9859ec9c",
+    "static_branch_verdict": "SUBJECT_OBJECT_BINDING_FAIL",
+    "strict_load": true
+  },
+  "configuration": {
+    "seed": 1028101,
+    "train_chars": 8000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "steps": 1,
+    "seq_len": 128,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "read_scale": 0.125,
+    "event_scale": 0.0625,
+    "sentence_end_characters": [
+      ".",
+      "!",
+      "?",
+      "。",
+      "！",
+      "？"
+    ],
+    "trainable_parameters": 524800,
+    "body_trainable": 0,
+    "static_relation_read_trainable": 0,
+    "event_state_bits_per_stream": 3072,
+    "event_xnor_eligible_per_close": 3145728,
+    "packed_xnor_executed": 0,
+    "external_model": null
+  },
+  "plumbing": {
+    "pre_boundary_state_error": 0.0,
+    "pre_boundary_logit_error": 0.0,
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "full_step_error": 0.0,
+    "event_gradient_norm": 0.030181674286723137,
+    "sentence_end_count": 1,
+    "event_active_steps": 7
+  },
+  "frozen_hash_before": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "static_control": "ce87aa4072efe2dc2b45e3962895f2c3c03bedeab3e8eaab1c68835ba3081bdd",
+    "candidate_relation_weight": "0d3ab2cbee2afa359620059e92f830c8c31176d91c31917a5c2c52d72977e79f",
+    "candidate_relation_bias": "1814bee681429d0e00894216ddb6df0eefa943dc9bd8aec212ba68a6026a8081"
+  },
+  "frozen_hash_after": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "static_control": "ce87aa4072efe2dc2b45e3962895f2c3c03bedeab3e8eaab1c68835ba3081bdd",
+    "candidate_relation_weight": "0d3ab2cbee2afa359620059e92f830c8c31176d91c31917a5c2c52d72977e79f",
+    "candidate_relation_bias": "1814bee681429d0e00894216ddb6df0eefa943dc9bd8aec212ba68a6026a8081"
+  },
+  "initial_static_evaluation": {
+    "baseline_ce": 2.38655948638916,
+    "candidate_ce": 2.3590972423553467,
+    "baseline_bpc": 3.443077535800153,
+    "candidate_bpc": 3.403457892520888,
+    "bpc_delta": -0.039619643279265225,
+    "active_fraction": 0.669921875,
+    "state_changed_fraction": 0.669921875,
+    "argmax_changed_fraction": 0.06640625,
+    "tokens": 1024
+  },
+  "initial_event_evaluation": {
+    "baseline_ce": 2.38655948638916,
+    "candidate_ce": 2.364427328109741,
+    "baseline_bpc": 3.443077535800153,
+    "candidate_bpc": 3.411147580806266,
+    "bpc_delta": -0.03192995499388732,
+    "active_fraction": 0.8203125,
+    "state_changed_fraction": 0.8203125,
+    "argmax_changed_fraction": 0.0458984375,
+    "tokens": 1024
+  },
+  "initial_static_semantic": {
+    "true_bpc": 3.995180368423462,
+    "foil_bpc": 4.034870624542236,
+    "margin_bpc": 0.039690420031547546,
+    "true_preferred_rate": 0.515625
+  },
+  "initial_event_semantic": {
+    "true_bpc": 4.008285045623779,
+    "foil_bpc": 4.047303199768066,
+    "margin_bpc": 0.039018332958221436,
+    "true_preferred_rate": 0.5
+  },
+  "training": {
+    "steps": 1,
+    "skipped": 0,
+    "history": [
+      {
+        "step": 1,
+        "static_loss": 2.575397491455078,
+        "event_loss": 2.5775909423828125,
+        "gradient": 0.001620570314116776,
+        "event_active_fraction": 0.79052734375,
+        "sentence_end_fraction": 0.02099609375,
+        "role_close_fraction": 0.3488371968269348,
+        "elapsed_seconds": 0.7130610000167508
+      }
+    ],
+    "peak_gradient": 0.001620570314116776,
+    "optimizer_bytes": 4198408,
+    "elapsed_seconds": 0.7144215000153054
+  },
+  "final_static_evaluation": {
+    "baseline_ce": 2.38655948638916,
+    "candidate_ce": 2.3590972423553467,
+    "baseline_bpc": 3.443077535800153,
+    "candidate_bpc": 3.403457892520888,
+    "bpc_delta": -0.039619643279265225,
+    "active_fraction": 0.669921875,
+    "state_changed_fraction": 0.669921875,
+    "argmax_changed_fraction": 0.06640625,
+    "tokens": 1024
+  },
+  "final_event_evaluation": {
+    "baseline_ce": 2.38655948638916,
+    "candidate_ce": 2.361569404602051,
+    "baseline_bpc": 3.443077535800153,
+    "candidate_bpc": 3.407024468734481,
+    "bpc_delta": -0.0360530670656723,
+    "active_fraction": 0.8203125,
+    "state_changed_fraction": 0.8203125,
+    "argmax_changed_fraction": 0.0498046875,
+    "tokens": 1024
+  },
+  "bpc_delta_vs_static": 0.00356657621359302,
+  "static_semantic": {
+    "true_bpc": 3.995180368423462,
+    "foil_bpc": 4.034870624542236,
+    "margin_bpc": 0.039690420031547546,
+    "true_preferred_rate": 0.515625
+  },
+  "event_semantic": {
+    "true_bpc": 4.002323627471924,
+    "foil_bpc": 4.040884971618652,
+    "margin_bpc": 0.038561027497053146,
+    "true_preferred_rate": 0.5
+  },
+  "semantic_margin_delta": -0.0011293925344944,
+  "generation": {
+    "runs": [
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 상관이",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 없다.",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 여인의",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그를 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이른바",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 어머구",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "event",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "event",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "event",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "event",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "event",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "event",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "event",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 상관이",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "event",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 없다.",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "event",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 여인의",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      },
+      {
+        "arm": "event",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그를 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "event",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이어 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "event",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 아마운",
+        "repeat4": 0.0,
+        "unique_char_ratio": 1.0
+      }
+    ],
+    "summary": {
+      "static_greedy": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.9166666666666666
+      },
+      "static_sample": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.9583333333333334
+      },
+      "event_greedy": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8333333333333334
+      },
+      "event_sample": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.9166666666666666
+      }
+    }
+  },
+  "repeat4_delta_vs_static": 0.0,
+  "gates": {
+    "pre_close_static_identity": true,
+    "read_off_exact": true,
+    "full_step_exact": true,
+    "frozen_anchor_and_static_read": true,
+    "bpc_improvement": false,
+    "semantic_margin_improvement": false,
+    "greedy_repeat4_improvement": false,
+    "finite_gradient": true
+  },
+  "verdict": "EVENT_CLOSE_RESET_FAIL",
+  "scale_authorized": false
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\글림파일들\_glim_field_substitution_learning_b56_20261001\audit.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\글림파일들\_glim_field_substitution_learning_b56_20261001\audit.py", line 58, in main
+    saved=next(e for e in r['entries'] if e['index']==source['index'] and e['parent']==parent and e['kind']==kind);assert saved['program']==p;root=kind=='ROOT';mom=moments(E,parent,root);assert mom['N']==saved['moments']['N'];close(mom['G'],saved['moments']['G']);close(mom['H'],saved['moments']['H']);assert np.allclose(mom['half'],saved['moments']['half'],atol=1e-6,rtol=0);v=max(-1.,min(1.,mom['G']/(mom['H']+1)));close(v,saved['v'],1e-12);b,t=V['b'][parent],V['t'];f=np.ones(len(t)) if root else V['phi'];val=gain(b,t,f,v);close(val,saved['select_gain_bits']);assert len(t)==saved['select_symbols'];cap=capacity(b,t,f)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\글림파일들\_glim_field_substitution_learning_b56_20261001\audit.py", line 46, in close
+    def close(a,b,tol=1e-6):assert abs(a-b)<tol,(a,b)
+                                   ^^^^^^^^^^^^
+AssertionError: (-0.7790956041065207, -0.7790980777839097)

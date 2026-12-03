@@ -1,0 +1,98 @@
+{
+  "experiment": "GLIM154_DCHRM_T4096",
+  "code_version": "154_FROZEN_XL136_DYNAMIC_CARRY_HRM_T4096_V3_FUSED",
+  "smoke": true,
+  "checkpoint": {
+    "path": "D:\\글림파일들\\glim_148_xl136_muon50m.pt",
+    "sha256": "0eb7addb8b1273379ccb0e6d3087a8ac02e825483fc46cdbae0b888a9bdd27dd",
+    "body_metrics_saved": {
+      "ce": 2.0108929499983788,
+      "bpc": 2.9011052867212395,
+      "ppl": 7.46998469289247,
+      "ce_front": 2.0910973941578583,
+      "ce_mid": 1.9890712709987866,
+      "ce_back": 1.9531891345977783
+    },
+    "params": 102174855,
+    "all_frozen": true,
+    "sha256_live": "0eb7addb8b1273379ccb0e6d3087a8ac02e825483fc46cdbae0b888a9bdd27dd"
+  },
+  "config": {
+    "context": 4096,
+    "body_chunk": 256,
+    "write_block": 32,
+    "blocks": 128,
+    "slots_per_level": 8,
+    "max_levels": 8,
+    "key_dim": 128,
+    "train_steps": 3,
+    "eval_sequences": 1,
+    "lr": 0.002,
+    "seed": 154001,
+    "body_frozen": true,
+    "gpu_contract": "CUDA_VISIBLE_DEVICES=1; visible cuda:0 must be RTX 3060 Ti"
+  },
+  "formula": {
+    "write": "top-surprise (h_s, h_{s+1}) landmarks after each observed block",
+    "carry": "equal-span summaries merge; retain S highest-importance landmarks",
+    "read": "sum_l sigmoid(g_l(q))*softmax(qK_l)*V_l",
+    "combine": "joint_head(h + 0.5*tanh(strength)*W_o*read)"
+  },
+  "self_tests": {
+    "device": "NVIDIA GeForce RTX 3060 Ti",
+    "step0_identity_max_abs": 0.0,
+    "future_prefix_max_abs": 0.0,
+    "gradient_max": {
+      "strength": 0.7656197547912598,
+      "q": 0.0007929423591122031,
+      "k": 0.0008555589593015611,
+      "v": 0.023764967918395996,
+      "out": 0.02376626990735531,
+      "gate": 0.012659847736358643
+    },
+    "memory": {
+      "mean_active_levels": 3.5,
+      "mean_live_slots": 28.0,
+      "max_active_levels": 7,
+      "max_live_slots": 56,
+      "final_live_slots": 8
+    },
+    "capacity_contract": "at most slots_per_level * O(log2(context/write_block))"
+  },
+  "history": [
+    {
+      "step": 1,
+      "A_body_bpc": 3.100054979324341,
+      "B_dchrm_bpc": 3.100054979324341,
+      "gain": 0.0
+    },
+    {
+      "step": 3,
+      "A_body_bpc": 2.7527401447296143,
+      "B_dchrm_bpc": 2.752718925476074,
+      "gain": 2.1219253540039062e-05
+    }
+  ],
+  "evaluation": {
+    "A_body_bpc": 2.9726747167438194,
+    "B_dchrm_bpc": 2.972679188292742,
+    "gain": -4.471548922433025e-06,
+    "late_A_body_bpc": 2.9584406070416893,
+    "late_B_dchrm_bpc": 2.958444276004908,
+    "late_gain": -3.6689632184065844e-06,
+    "tokens": 4096,
+    "sequences": 1,
+    "memory": {
+      "mean_active_levels": 3.5,
+      "mean_live_slots": 28.0,
+      "max_active_levels": 7,
+      "max_live_slots": 56,
+      "final_live_slots": 8
+    }
+  },
+  "gate_bpc": 0.05,
+  "verdict": "EARLY_NO_LARGE_SIGNAL",
+  "next": "Close DCHRM-T4096; do not tune slots or thresholds on this plate.",
+  "seconds": 23.7849760055542,
+  "claim_boundary": "Frozen-body T4096 1000-step scaling-memory scout only; no GLIM ownership, 50M joint-training, slope, 2G, meaning, or BPC 1.5 claim."
+}

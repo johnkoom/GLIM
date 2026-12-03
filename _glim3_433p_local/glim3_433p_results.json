@@ -1,0 +1,183 @@
+{
+  "code_version": "GLIM3_433P_CAUSAL_ATTENTION_FULL_VOCAB_GATE_V1",
+  "verdict": "GLIM3_433P_ATTENTION_LOGIT_ORACLE_QUALITY_FAIL",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "configuration": {
+    "sequence_length": 256,
+    "train_windows": 256,
+    "validation_windows": 256,
+    "epochs": 4,
+    "batch_size": 8,
+    "heads": 4,
+    "head_dim": 32,
+    "learning_rate": 0.001,
+    "past_only": true,
+    "body_frozen": true,
+    "pm4_readout_frozen": true,
+    "attention_float_oracle": true,
+    "full_vocabulary_residual": true,
+    "human_labels": false,
+    "external_model_or_embedding": false,
+    "candidate_set": false
+  },
+  "data": {
+    "train_source": [
+      100263168,
+      100328960
+    ],
+    "validation_source": [
+      45000000,
+      50000000
+    ],
+    "train_windows": 256,
+    "validation_windows": 256,
+    "train_oov": 0,
+    "validation_oov": 0,
+    "train_validation_overlap": 0,
+    "train_prior_100m_overlap": 0,
+    "train_starts_sha256": "7533b2c0ba6bb21fde1f34b1052a4644ce16fa930c25787409a7afe4b0abfdfe",
+    "validation_starts_sha256": "2ed5c17e41e7c405182371f42428b4a6692ad8662ddbabd48c62a4fee5361de1"
+  },
+  "training": {
+    "ordered": {
+      "steps": 128,
+      "seen_next_tokens": 262144,
+      "parameter_changed_fraction": 1.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 2.227905184030533
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 2.03640678524971
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 1.9449762403964996
+        },
+        {
+          "epoch": 4,
+          "mean_loss": 1.8659297786653042
+        }
+      ]
+    },
+    "value_ownership_control": {
+      "steps": 128,
+      "seen_next_tokens": 262144,
+      "parameter_changed_fraction": 1.0,
+      "nonfinite_parameters": 0,
+      "history": [
+        {
+          "epoch": 1,
+          "mean_loss": 2.3155869096517563
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 2.282573066651821
+        },
+        {
+          "epoch": 3,
+          "mean_loss": 2.278149165213108
+        },
+        {
+          "epoch": 4,
+          "mean_loss": 2.2797070741653442
+        }
+      ]
+    }
+  },
+  "activation": {
+    "ordered_delta_nonzero_fraction": 0.99609375,
+    "ordered_control_argmax_difference_fraction": 0.26116943359375,
+    "ordered_base_argmax_difference_fraction": 0.2633819580078125,
+    "tokens": 65536
+  },
+  "input_gates": {
+    "checkpoint_and_artifact_exact": true,
+    "checkpoint_complete_100m": true,
+    "vocabulary_2561_unknown_zero": true,
+    "oov_zero": true,
+    "train_validation_overlap_zero": true,
+    "no_external_human_label_candidate": true,
+    "budget_le_600_seconds": true
+  },
+  "activation_gates": {
+    "ordered_delta_nonzero_ge_20pct": true,
+    "ordered_control_argmax_difference_ge_20pct": true,
+    "ordered_base_argmax_difference_ge_20pct": true,
+    "ordered_parameter_change_ge_1pct": true,
+    "control_parameter_change_ge_1pct": true,
+    "nonfinite_zero": true
+  },
+  "quality": {
+    "tokens": 65536,
+    "base": {
+      "bpc": 3.344125047589606,
+      "accuracy": 0.4813995361328125
+    },
+    "ordered": {
+      "bpc": 3.6283964913019493,
+      "accuracy": 0.4519500732421875
+    },
+    "control": {
+      "bpc": 3.4723114981489944,
+      "accuracy": 0.4700927734375
+    },
+    "ordered_vs_base": {
+      "wins": 0,
+      "losses": 256,
+      "ties": 0,
+      "net_win_fraction": -1.0,
+      "mean_delta_bpc": 0.28427144371234325,
+      "bootstrap_95": [
+        0.2729499429524302,
+        0.295596145835249
+      ]
+    },
+    "ordered_vs_control": {
+      "wins": 5,
+      "losses": 251,
+      "ties": 0,
+      "net_win_fraction": -0.9609375,
+      "mean_delta_bpc": 0.15608499315295482,
+      "bootstrap_95": [
+        0.14656194648087334,
+        0.16570802190552508
+      ]
+    }
+  },
+  "quality_gates": {
+    "ordered_bpc_improves_base_ge_0_02": false,
+    "ordered_bpc_improves_control_ge_0_02": false,
+    "ordered_base_net_win_ge_20pct": false,
+    "ordered_control_net_win_ge_20pct": false,
+    "ordered_accuracy_nonregression": false,
+    "ordered_base_bootstrap_upper_lt_zero": false,
+    "ordered_control_bootstrap_upper_lt_zero": false
+  },
+  "asset_hashes": {
+    "code": "da2a55abe11698ece11a950e31a9632bcea203a19bd8d71a916d2de99f0fe05c",
+    "card": "6ce572386b5b7ee56791f34d1d6182824e67f779752899c48bb67404c88023b3",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4_artifact": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a"
+  },
+  "official_score_before": {
+    "learning": 58,
+    "inference": 66,
+    "output": 38
+  },
+  "official_score_after": {
+    "learning": 58,
+    "inference": 66,
+    "output": 38
+  },
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "claim_boundary": "frozen GLIM3 and PM4 plus float past-only attention full-vocabulary residual; no packed-XNOR attention or official score claim",
+  "elapsed_seconds": 12.430231799953617
+}

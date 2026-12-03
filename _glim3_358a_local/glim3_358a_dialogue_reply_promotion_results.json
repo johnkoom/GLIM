@@ -1,0 +1,176 @@
+{
+  "code_version": "GLIM3_358A_DIALOGUE_REPLY_PROMOTION_V1",
+  "source": {
+    "corpus": "D:\\COPURS_말뭉치\\NIKL_EC_2022_v1.0_JSON.zip",
+    "corpus_sha256": "2cc857e95a292db717d8f279055718cc6638b283c805711bffe2b7a042783be7",
+    "member": "MXEC2202210100.json",
+    "code_sha256": "843e9f420084deeb20cae78eb85fd0cbecbbf709022ef99b335a15deeff20d0f",
+    "card_sha256": "d46c31bc6ed106e29503441964236577877760f054320a553e8ead2ac900655a",
+    "vocabulary_sha256": null,
+    "wrapper_sha256": "88907a2d375cdd9dd2a5feb9e81fb0ffe0aa962d8539a9699f55853d79066c6b",
+    "base_352p_sha256": "843e9f420084deeb20cae78eb85fd0cbecbbf709022ef99b335a15deeff20d0f"
+  },
+  "configuration": {
+    "document_sample_modulus": 10,
+    "document_sample_remainder": 1,
+    "development_fraction": 0.2,
+    "query_limit": 256,
+    "queries_per_document_limit": 4,
+    "minimum_training_frequency": 4,
+    "backprop_used": false,
+    "external_pretrained_used": false,
+    "old_sample_excluded_by_modular_arithmetic": true
+  },
+  "scan": {
+    "전체문서": 21335,
+    "표본문서": 2155,
+    "표본발화": 104508,
+    "유효발화": 82795,
+    "화자교대쌍": 41243,
+    "같은화자연속": 39398,
+    "학습문서": 1728,
+    "개발문서": 427,
+    "학습화답쌍": 33206,
+    "개발화답쌍": 8037,
+    "문서겹침": 0,
+    "scan_seconds": 7.024434699997073
+  },
+  "graphs": {
+    "raw_reply_pairs": 236431,
+    "positive_reply_edges": 224559,
+    "positive_sentence_adjacency_edges": 87550,
+    "deranged_positive_edges": [
+      228865,
+      228855,
+      228762
+    ]
+  },
+  "queries": {
+    "eligible_vocabulary": 4961,
+    "queries": 256,
+    "documents": 182,
+    "candidate_universe_min": 2379,
+    "candidate_universe_mean": 4332.7421875,
+    "candidate_duplicates": 0,
+    "selected_target_direct_leaks": 0,
+    "envelope_sha256": "01c18f06c4467106ce3b42f05cb4548890d2fa09be1ae4b1aa24e6ad70996f24"
+  },
+  "integrity": {
+    "address_roundtrip_mismatches": 0,
+    "address_collisions": 0
+  },
+  "direct": {
+    "main_nonzero_query_rate": 1.0,
+    "rank_difference_vs_controls": [
+      0.9863135983024227,
+      0.9850040120407051,
+      0.9852071569541294
+    ],
+    "derangements": [
+      {
+        "seed": 352201,
+        "pairs": 33206,
+        "bins": 26,
+        "movable_pairs": 33205,
+        "singleton_pairs": 1,
+        "movable_fixed_points": 0,
+        "target_utterance_multiset_exact": true
+      },
+      {
+        "seed": 352202,
+        "pairs": 33206,
+        "bins": 26,
+        "movable_pairs": 33205,
+        "singleton_pairs": 1,
+        "movable_fixed_points": 0,
+        "target_utterance_multiset_exact": true
+      },
+      {
+        "seed": 352203,
+        "pairs": 33206,
+        "bins": 26,
+        "movable_pairs": 33205,
+        "singleton_pairs": 1,
+        "movable_fixed_points": 0,
+        "target_utterance_multiset_exact": true
+      }
+    ],
+    "gates": {
+      "sample_documents_ge_150": true,
+      "train_switch_pairs_ge_2000": true,
+      "queries_ge_128": true,
+      "query_documents_ge_30": true,
+      "positive_reply_edges_ge_30000": true,
+      "derangement_contract": true,
+      "integrity_zero": true,
+      "main_nonzero_query_rate_ge_080": true,
+      "rank_difference_each_control_ge_080": true
+    },
+    "resource_gate": true
+  },
+  "performance": {
+    "queries": 256,
+    "document_groups": 182,
+    "auc": {
+      "main": 0.7832566739351775,
+      "adjacency": 0.7545982134813491,
+      "deranged_352201": 0.7752013118870988,
+      "deranged_352202": 0.7811654082931287,
+      "deranged_352203": 0.7656442695956348,
+      "frequency": 0.7911962297627045,
+      "shorter": 0.5910535268390982,
+      "longer": 0.4089464731609018,
+      "address": 0.499522054771796,
+      "reverse_address": 0.500477945228204
+    },
+    "top100_expected_recall": {
+      "main": 0.234375,
+      "adjacency": 0.12523696638446002,
+      "deranged_352201": 0.21484375,
+      "deranged_352202": 0.2265625,
+      "deranged_352203": 0.2109375,
+      "frequency": 0.23579545454545453,
+      "shorter": 0.049123047604727264,
+      "longer": 0.01936848155817129,
+      "address": 0.038944128787878785,
+      "reverse_address": 0.01171875
+    },
+    "strongest_deranged": "deranged_352202",
+    "strongest_candidate_only": "frequency",
+    "main_minus_deranged_ci95": [
+      -0.009679503973507808,
+      0.013151321087354551
+    ],
+    "main_minus_adjacency_ci95": [
+      0.006360924671426935,
+      0.050730591595084425
+    ],
+    "main_minus_candidate_ci95": [
+      -0.020560529830296045,
+      0.005322607072380552
+    ],
+    "target_positive_rate": 0.9921875,
+    "gates": {
+      "main_auc_ge_065": true,
+      "main_minus_deranged_ge_005_and_low_gt_0": false,
+      "main_minus_adjacency_ge_003_and_low_gt_0": false,
+      "main_minus_candidate_ge_005_and_low_gt_0": false,
+      "top100_main_minus_all_controls_ge_002": false,
+      "target_positive_rate_ge_050": true
+    }
+  },
+  "answer_reads_after_direct_gate": 256,
+  "verdict": "GLIM3_358A_DIALOGUE_REPLY_RELATION_FAIL",
+  "elapsed_seconds": 40.45524799998384,
+  "rss_bytes": 242298880,
+  "stop_reason": "completed",
+  "claim_boundary": "옛 352P 1%와 문서교집합 0인 새 10% 일상대화에서, 같은 화답관계 학습식의 첫 엄격미본 성능만 판정했다. 일반문서·자유생성·BPC·packed-XNOR 증거가 아니다.",
+  "base_verdict": "GLIM3_352P_DIALOGUE_REPLY_BOUNDARY_FAIL",
+  "independence_audit": {
+    "all_documents": 21335,
+    "old_1pct_documents": 213,
+    "new_10pct_documents": 2155,
+    "intersection": 0
+  },
+  "smoke": false
+}

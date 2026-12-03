@@ -1,0 +1,488 @@
+{
+  "experiment_name": "GLIM129_XL_VS_PARAM_MATCHED_TF_FIXED",
+  "code_version": "129_XL_VS_PARAM_MATCHED_TF_H768_12L_T256_V2",
+  "question": "같은 데이터·학습 레시피와 같은 파라미터 수에서 bits58+엑셀 H768x12가 오리지날 룩업 트포머 H768x12를 기울기에서 이기는가.",
+  "smoke": false,
+  "config": {
+    "seq_len": 256,
+    "batch": 24,
+    "micro_batch": 8,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "xl_ff_factor": 4,
+    "tf_ff_hidden": 3896,
+    "tf_ff_factor_effective": 5.072916666666667,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "vocab": 2247,
+    "xl_input": "bits58",
+    "tf_input": "char_lookup",
+    "tf_tied_head": true,
+    "tf_is_glim_transformer": false,
+    "tf_init_std": 0.02,
+    "loss_logit_clamp": null,
+    "val_chars": 2000000,
+    "train_regions": {
+      "50M": [
+        0,
+        50000000
+      ],
+      "100M": [
+        0,
+        100000000
+      ],
+      "200M": [
+        0,
+        200000000
+      ]
+    },
+    "validation_region": "same cached val[0:2,000,000] for every arm and size",
+    "window_order": "stride=256, seed=1061, same permutation per arm",
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "cache_mode": "read_only_104_450m",
+    "not": [
+      "glim-on-transformer",
+      "v45 substrate",
+      "128 inject",
+      "119 cache",
+      "T512",
+      "2G",
+      "heads16",
+      "1.5",
+      "TF44 6L H512 numbers as gate"
+    ]
+  },
+  "tracks": {
+    "XL50M": {
+      "track": "XL50M",
+      "params": 102174855,
+      "body": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 2.0557359382510185,
+        "bpc": 2.965800043491965,
+        "ppl": 7.812585337876226,
+        "ce_front": 2.1340444396523868,
+        "ce_mid": 2.037070254718556,
+        "ce_back": 1.9967866858770682
+      },
+      "tail": {
+        "rare_ce": 14.582117534819103,
+        "rare_bpc": 21.037548653143517,
+        "rare_entropy": 4.323245298294794,
+        "rare_tokens": 42,
+        "head_ce": 2.0517207786981033,
+        "head_tokens": 131030
+      },
+      "steps": 8138,
+      "seconds": 4889.328410148621,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 50000000,
+      "arm": "XL",
+      "input": "bits58",
+      "reused_from": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_129_xl_vs_original_tf_results.json",
+      "reuse_reason": "same cache, prefix, vocab, val, seed, and optimizer recipe",
+      "data_contract": {
+        "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+        "train_region": [
+          0,
+          50000000
+        ],
+        "train_prefix_sha256": "21aaec8717afc55c1f57ae088ad4568a7868e2c582679111fd9b3501a8669839",
+        "validation_region": [
+          0,
+          2000000
+        ],
+        "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+        "stride": 256,
+        "start_order_seed": 1061
+      }
+    },
+    "XL100M": {
+      "track": "XL100M",
+      "params": 102174855,
+      "body": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 1.9465092290192842,
+        "bpc": 2.808219211750721,
+        "ppl": 7.004194816137488,
+        "ce_front": 2.0343882560729982,
+        "ce_mid": 1.9199096511392033,
+        "ce_back": 1.8859423260356105
+      },
+      "tail": {
+        "rare_ce": 14.919454487887295,
+        "rare_bpc": 21.52422300244359,
+        "rare_entropy": 4.2064860029654065,
+        "rare_tokens": 22,
+        "head_ce": 1.9443314011976582,
+        "head_tokens": 131050
+      },
+      "steps": 16276,
+      "seconds": 9239.44322347641,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 100000000,
+      "arm": "XL",
+      "input": "bits58",
+      "reused_from": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_129_xl_vs_original_tf_results.json",
+      "reuse_reason": "same cache, prefix, vocab, val, seed, and optimizer recipe",
+      "data_contract": {
+        "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+        "train_region": [
+          0,
+          100000000
+        ],
+        "train_prefix_sha256": "483df410f443faecc319c8fbfe847cb2edf4b1f5f2bc2b8b8e935ac986d9e0f8",
+        "validation_region": [
+          0,
+          2000000
+        ],
+        "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+        "stride": 256,
+        "start_order_seed": 1061
+      }
+    },
+    "XL200M": {
+      "track": "XL200M",
+      "params": 102174855,
+      "body": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 1.8678624629974365,
+        "bpc": 2.6947559124290468,
+        "ppl": 6.474442237816074,
+        "ce_front": 1.9611080786761115,
+        "ce_mid": 1.8395378337186925,
+        "ce_back": 1.8036962803020034
+      },
+      "tail": {
+        "rare_ce": 15.14126992225647,
+        "rare_bpc": 21.84423502960063,
+        "rare_entropy": 3.818282812833786,
+        "rare_tokens": 8,
+        "head_ce": 1.8670522562569623,
+        "head_tokens": 131064
+      },
+      "steps": 32552,
+      "seconds": 18334.00230407715,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 200000000,
+      "arm": "XL",
+      "input": "bits58",
+      "reused_from": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_129_xl_vs_original_tf_results.json",
+      "reuse_reason": "same cache, prefix, vocab, val, seed, and optimizer recipe",
+      "data_contract": {
+        "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+        "train_region": [
+          0,
+          200000000
+        ],
+        "train_prefix_sha256": "fa3a0d1a835e55a2842af3372836d0da6ff367477a568089e66799af42499014",
+        "validation_region": [
+          0,
+          2000000
+        ],
+        "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+        "stride": 256,
+        "start_order_seed": 1061
+      }
+    },
+    "TF50M": {
+      "track": "TF50M",
+      "params": 102176160,
+      "body": {
+        "kind": "original_transformer",
+        "input": "char_lookup",
+        "glim_bits58": false,
+        "tied_head": true,
+        "pos_emb": true,
+        "blocks": 12,
+        "heads": 8,
+        "ff_hidden": 3896,
+        "ff_factor_effective": 5.072916666666667,
+        "init_std": 0.02,
+        "hidden": 768,
+        "context": 256,
+        "parent": "GLIM44 TFLM"
+      },
+      "projection": {
+        "kind": "char_lookup",
+        "dim": 0,
+        "rank": 0,
+        "eff_rank": 0.0
+      },
+      "metrics": {
+        "ce": 2.189042218029499,
+        "bpc": 3.1581203522477352,
+        "ppl": 8.92665922570914,
+        "ce_front": 2.2684882164001463,
+        "ce_mid": 2.17003093326793,
+        "ce_back": 2.1293103057284686
+      },
+      "tail": {
+        "rare_ce": 14.730472087860107,
+        "rare_bpc": 21.251579031109074,
+        "rare_entropy": 4.424318552017212,
+        "rare_tokens": 42,
+        "head_ce": 2.185022230715294,
+        "head_tokens": 131030
+      },
+      "steps": 8138,
+      "seconds": 1924.3662118911743,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 50000000,
+      "arm": "TF",
+      "input": "char_lookup",
+      "data_contract": {
+        "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+        "train_region": [
+          0,
+          50000000
+        ],
+        "train_prefix_sha256": "21aaec8717afc55c1f57ae088ad4568a7868e2c582679111fd9b3501a8669839",
+        "validation_region": [
+          0,
+          2000000
+        ],
+        "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+        "stride": 256,
+        "start_order_seed": 1061
+      },
+      "initial_distribution": {
+        "ce": 7.87864875793457,
+        "bpc": 11.366487491978196,
+        "uniform_bpc": 11.133784409179908,
+        "logit_std": 0.556538462638855,
+        "logit_abs_max": 2.609375,
+        "tok_emb_std": 0.020001359283924103
+      }
+    },
+    "TF100M": {
+      "track": "TF100M",
+      "params": 102176160,
+      "body": {
+        "kind": "original_transformer",
+        "input": "char_lookup",
+        "glim_bits58": false,
+        "tied_head": true,
+        "pos_emb": true,
+        "blocks": 12,
+        "heads": 8,
+        "ff_hidden": 3896,
+        "ff_factor_effective": 5.072916666666667,
+        "init_std": 0.02,
+        "hidden": 768,
+        "context": 256,
+        "parent": "GLIM44 TFLM"
+      },
+      "projection": {
+        "kind": "char_lookup",
+        "dim": 0,
+        "rank": 0,
+        "eff_rank": 0.0
+      },
+      "metrics": {
+        "ce": 2.0120333544909954,
+        "bpc": 2.902750542627345,
+        "ppl": 7.478508356284267,
+        "ce_front": 2.1016008320976707,
+        "ce_mid": 1.9881120261024026,
+        "ce_back": 1.947150518727857
+      },
+      "tail": {
+        "rare_ce": 14.913324876265092,
+        "rare_bpc": 21.515379842153664,
+        "rare_entropy": 4.010379005562175,
+        "rare_tokens": 22,
+        "head_ce": 2.0098675697789488,
+        "head_tokens": 131050
+      },
+      "steps": 16276,
+      "seconds": 3908.593099594116,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 100000000,
+      "arm": "TF",
+      "input": "char_lookup",
+      "data_contract": {
+        "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+        "train_region": [
+          0,
+          100000000
+        ],
+        "train_prefix_sha256": "483df410f443faecc319c8fbfe847cb2edf4b1f5f2bc2b8b8e935ac986d9e0f8",
+        "validation_region": [
+          0,
+          2000000
+        ],
+        "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+        "stride": 256,
+        "start_order_seed": 1061
+      },
+      "initial_distribution": {
+        "ce": 7.87864875793457,
+        "bpc": 11.366487491978196,
+        "uniform_bpc": 11.133784409179908,
+        "logit_std": 0.556538462638855,
+        "logit_abs_max": 2.609375,
+        "tok_emb_std": 0.020001359283924103
+      }
+    },
+    "TF200M": {
+      "track": "TF200M",
+      "params": 102176160,
+      "body": {
+        "kind": "original_transformer",
+        "input": "char_lookup",
+        "glim_bits58": false,
+        "tied_head": true,
+        "pos_emb": true,
+        "blocks": 12,
+        "heads": 8,
+        "ff_hidden": 3896,
+        "ff_factor_effective": 5.072916666666667,
+        "init_std": 0.02,
+        "hidden": 768,
+        "context": 256,
+        "parent": "GLIM44 TFLM"
+      },
+      "projection": {
+        "kind": "char_lookup",
+        "dim": 0,
+        "rank": 0,
+        "eff_rank": 0.0
+      },
+      "metrics": {
+        "ce": 1.8864050935953856,
+        "bpc": 2.7215072736377435,
+        "ppl": 6.595615391185017,
+        "ce_front": 1.983129400365493,
+        "ce_mid": 1.857744862051571,
+        "ce_back": 1.8191324749658273
+      },
+      "tail": {
+        "rare_ce": 14.624608635902405,
+        "rare_bpc": 21.09885035395831,
+        "rare_entropy": 3.689011961221695,
+        "rare_tokens": 8,
+        "head_ce": 1.8856275887132192,
+        "head_tokens": 131064
+      },
+      "steps": 32552,
+      "seconds": 8201.062047243118,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 200000000,
+      "arm": "TF",
+      "input": "char_lookup",
+      "data_contract": {
+        "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+        "train_region": [
+          0,
+          200000000
+        ],
+        "train_prefix_sha256": "fa3a0d1a835e55a2842af3372836d0da6ff367477a568089e66799af42499014",
+        "validation_region": [
+          0,
+          2000000
+        ],
+        "validation_sha256": "744d4f243ff1bd97311bc1dfa3336a2bb3402851bd71810c289d04a9fc87b806",
+        "stride": 256,
+        "start_order_seed": 1061
+      },
+      "initial_distribution": {
+        "ce": 7.87864875793457,
+        "bpc": 11.366487491978196,
+        "uniform_bpc": 11.133784409179908,
+        "logit_std": 0.556538462638855,
+        "logit_abs_max": 2.609375,
+        "tok_emb_std": 0.020001359283924103
+      }
+    }
+  },
+  "bpc_by_tag": {
+    "XL50M": 2.965800043491965,
+    "XL100M": 2.808219211750721,
+    "XL200M": 2.6947559124290468,
+    "TF50M": 3.1581203522477352,
+    "TF100M": 2.902750542627345,
+    "TF200M": 2.7215072736377435
+  },
+  "v44_historical": {
+    "tf44": {
+      "50": 3.256,
+      "100": 3.0086,
+      "200": 2.8096,
+      "400": 2.6696
+    },
+    "slope": -0.196,
+    "note": "other exam, not gate"
+  },
+  "glim60_bpc": 2.9125728549,
+  "seconds": 12117.542128801346,
+  "partial": false,
+  "claim_boundary": "Matched-data, matched-recipe, parameter-matched original TF vs bits58 xLSTM. TF is lookup+pos+tied, not GLIM projection. Not 2G, not 1.5.",
+  "verdict": {
+    "xl_slope": -0.13552206553145937,
+    "tf_slope": -0.2183065393049961,
+    "slope_gap_xl_minus_tf": 0.08278447377353673,
+    "xl_200": 2.6947559124290468,
+    "tf_200": 2.7215072736377435,
+    "pass": false,
+    "rule": "XL 기울기 <= TF 기울기 − 0.015 (-0.015) AND XL200 <= TF200 − 0.010",
+    "gap_xl_minus_tf": {
+      "50": -0.19232030875577033,
+      "100": -0.0945313308766238,
+      "200": -0.0267513612086967
+    },
+    "next_if_pass": "400M는 사람. 2G도 사람. 1.5 아님.",
+    "next_if_fail": "오리지날 트포머가 기울기에서 이김. 2G는 보기만. TF 이겼다고 말하지 마."
+  }
+}

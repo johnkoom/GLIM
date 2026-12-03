@@ -1,0 +1,87 @@
+{
+  "experiment_name": "GLIM138_MUON_EMB_ADAMW",
+  "code_version": "138_BITS58_XL12_MUON_EMB_ADAMW_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "change": "emb.lin.weight AdamW; other 2D Muon; head AdamW"
+  },
+  "optimizer": {
+    "name": "hybrid Muon, Keller input+output AdamW",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "0.2*sqrt(max(shape))",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 72,
+      "muon_params": 99975168,
+      "adamw_tensors": 175,
+      "adamw_params": 2199687,
+      "input_projection_group": "adamw",
+      "lm_head_group": "adamw",
+      "change_vs_136": "emb.lin.weight moved Muon -> AdamW"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 72,
+      "muon_params": 99975168,
+      "adamw_tensors": 175,
+      "adamw_params": 2199687,
+      "input_projection_group": "adamw",
+      "lm_head_group": "adamw",
+      "change_vs_136": "emb.lin.weight moved Muon -> AdamW"
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.6740049123764038
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.6420528888702393
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.6643691062927246
+      }
+    },
+    "actual_state_routing": "pass",
+    "input_projection_group": "adamw"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322,
+    "full_bpc": 2.9011052867212395
+  },
+  "claim_boundary": "50M split scout vs sealed 136 Muon; not TF slope, not 2G, not 1.5.",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.8201093673706055,
+      "bpc": 11.282033003514902,
+      "ppl": 2490.1777373436967,
+      "ce_front": 7.8131620519301475,
+      "ce_mid": 7.806999655330882,
+      "ce_back": 7.839933173601017
+    },
+    "steps": 3
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "schema": "GLIM4_01_CONFIDENCE_GATED_DUAL_RAIL_SCALE_40M_V1",
+  "verdict": "KILL_CONFIDENCE_GATED_DUAL_RAIL_AT_40M",
+  "configuration": {
+    "memory_train_chars": 20000000,
+    "rail_train_chars": 20000000,
+    "calibration_slice": [
+      262500,
+      275000
+    ],
+    "test_slice": [
+      275000,
+      325000
+    ],
+    "rail_train_examples": 800000,
+    "base_table_bits": 26,
+    "trie_node_cap": 50000001,
+    "confidence_threshold": 0.5,
+    "weights": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_full_exact_weight": 1.0,
+      "selected_full_fallback_weight": 0.5,
+      "selected_exact_only_weight": 1.0,
+      "selected_fallback_only_weight": 0.5,
+      "base_bpc": 3.9637047498820723,
+      "full_bpc": 3.8530556489388177,
+      "exact_only_bpc": 3.8695910720895617,
+      "canonical_fallback_only_bpc": 3.9471693267313293,
+      "gain_over_base_bpc": 0.11064910094325464,
+      "gain_over_exact_only_bpc": 0.016535423150743966,
+      "gain_over_canonical_fallback_only_bpc": 0.09411367779251156,
+      "canonical_fallback_unique_mean_bits_per_fallback_choice": 0.012092601397355206,
+      "exact_rail_shuffle": {
+        "delta_bpc": 1.2124205242325805,
+        "ci95_low": 1.1934524877479973,
+        "ci95_high": 1.2313885607171637,
+        "blocks": 2485
+      },
+      "canonical_fallback_shuffle": {
+        "delta_bpc": 0.0051385683187870155,
+        "ci95_low": 0.004141167919613565,
+        "ci95_high": 0.006135968717960466,
+        "blocks": 2485
+      },
+      "train_audit": {
+        "examples": 800000,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.718355,
+        "exact_path_confidence_coverage": 0.9405475,
+        "exact_path_state_coverage": 0.95446625,
+        "mean_exact_support_when_active": 516116.20843179105,
+        "maximum_word_path_depth_bits": 865,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "router_train_audit": {
+        "exact_route_examples": 722360,
+        "canonical_fallback_examples": 77640,
+        "exact_route_fraction": 0.90295,
+        "exact_phase_candidates": 30,
+        "canonical_phase_candidates": 26,
+        "exact_models": 30,
+        "canonical_models": 25
+      },
+      "calibration_audit": {
+        "examples": 157203,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7113477478165176,
+        "exact_path_confidence_coverage": 0.9472910822312551,
+        "exact_path_state_coverage": 0.9623544079947584,
+        "mean_exact_support_when_active": 515539.29890475905,
+        "maximum_word_path_depth_bits": 275,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "calibration_route_coverage": {
+        "exact_route_coverage": 0.9999509446655828,
+        "canonical_fallback_coverage": 0.9259667746605087,
+        "total_route_coverage": 0.9931235408993467
+      },
+      "test_audit": {
+        "examples": 636314,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7087522826780489,
+        "exact_path_confidence_coverage": 0.9315196585333656,
+        "exact_path_state_coverage": 0.9458820645153179,
+        "mean_exact_support_when_active": 515380.90705858736,
+        "maximum_word_path_depth_bits": 249,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "test_exact_route_fraction": 0.8925530477091499,
+      "test_route_coverage": {
+        "exact_route_coverage": 0.9999119631512966,
+        "canonical_fallback_coverage": 0.9263858417434547,
+        "total_route_coverage": 0.992011805492257
+      },
+      "base_hash": {
+        "inserted": 33011115,
+        "matched": 375464327,
+        "dropped": 224740,
+        "drop_rate": 0.0005498896499145675,
+        "load": 0.4919039458036423,
+        "allocated_bytes": 1149239296
+      },
+      "trie": {
+        "nodes": 21566567,
+        "node_cap": 50000001,
+        "overflow": 0,
+        "actual_bytes": 345065072,
+        "allocated_bytes": 800000016
+      },
+      "working_set_bytes_at_arm_end": 2947514368,
+      "finite": true,
+      "elapsed_seconds": 481.0357917000074
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_full_exact_weight": 0.75,
+      "selected_full_fallback_weight": 0.25,
+      "selected_exact_only_weight": 0.75,
+      "selected_fallback_only_weight": 0.25,
+      "base_bpc": 4.0293421264506035,
+      "full_bpc": 3.9377607996631308,
+      "exact_only_bpc": 3.9441414746805035,
+      "canonical_fallback_only_bpc": 4.022961451433231,
+      "gain_over_base_bpc": 0.09158132678747277,
+      "gain_over_exact_only_bpc": 0.006380675017372717,
+      "gain_over_canonical_fallback_only_bpc": 0.08520065177010006,
+      "canonical_fallback_unique_mean_bits_per_fallback_choice": 0.00426264965619962,
+      "exact_rail_shuffle": {
+        "delta_bpc": 1.0460783291875144,
+        "ci95_low": 1.0328606768243676,
+        "ci95_high": 1.0592959815506613,
+        "blocks": 2597
+      },
+      "canonical_fallback_shuffle": {
+        "delta_bpc": 0.0016381642784883093,
+        "ci95_low": 0.0010962296352401378,
+        "ci95_high": 0.0021800989217364806,
+        "blocks": 2597
+      },
+      "train_audit": {
+        "examples": 800000,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7109,
+        "exact_path_confidence_coverage": 0.93873,
+        "exact_path_state_coverage": 0.9532175,
+        "mean_exact_support_when_active": 472878.338535841,
+        "maximum_word_path_depth_bits": 816,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "router_train_audit": {
+        "exact_route_examples": 718907,
+        "canonical_fallback_examples": 81093,
+        "exact_route_fraction": 0.89863375,
+        "exact_phase_candidates": 30,
+        "canonical_phase_candidates": 26,
+        "exact_models": 30,
+        "canonical_models": 26
+      },
+      "calibration_audit": {
+        "examples": 164844,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7116364562859431,
+        "exact_path_confidence_coverage": 0.9452512678653757,
+        "exact_path_state_coverage": 0.9608296328650118,
+        "mean_exact_support_when_active": 470884.61543200765,
+        "maximum_word_path_depth_bits": 296,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 32
+      },
+      "calibration_route_coverage": {
+        "exact_route_coverage": 0.9999396038009342,
+        "canonical_fallback_coverage": 0.9772554965883244,
+        "total_route_coverage": 0.9977615199825289
+      },
+      "test_audit": {
+        "examples": 664916,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.7028932978000229,
+        "exact_path_confidence_coverage": 0.9293519782950027,
+        "exact_path_state_coverage": 0.9441974625366212,
+        "mean_exact_support_when_active": 473680.8082810495,
+        "maximum_word_path_depth_bits": 260,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "test_exact_route_fraction": 0.8874384132732556,
+      "test_route_coverage": {
+        "exact_route_coverage": 0.9998017191122439,
+        "canonical_fallback_coverage": 0.9807466196355086,
+        "total_route_coverage": 0.9976568468799066
+      },
+      "base_hash": {
+        "inserted": 32025005,
+        "matched": 404883468,
+        "dropped": 181575,
+        "drop_rate": 0.00041541783170501287,
+        "load": 0.47720976173877716,
+        "allocated_bytes": 1149239296
+      },
+      "trie": {
+        "nodes": 24310697,
+        "node_cap": 50000001,
+        "overflow": 0,
+        "actual_bytes": 388971152,
+        "allocated_bytes": 800000016
+      },
+      "working_set_bytes_at_arm_end": 2994130944,
+      "finite": true,
+      "elapsed_seconds": 377.1058367000078
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_full_exact_weight": 0.75,
+      "selected_full_fallback_weight": 0.125,
+      "selected_exact_only_weight": 0.75,
+      "selected_fallback_only_weight": 0.125,
+      "base_bpc": 4.049439903098737,
+      "full_bpc": 3.992106698007231,
+      "exact_only_bpc": 3.9969331796235252,
+      "canonical_fallback_only_bpc": 4.044613421482443,
+      "gain_over_base_bpc": 0.05733320509150586,
+      "gain_over_exact_only_bpc": 0.004826481616294398,
+      "gain_over_canonical_fallback_only_bpc": 0.0525067234752119,
+      "canonical_fallback_unique_mean_bits_per_fallback_choice": 0.0030191550313983157,
+      "exact_rail_shuffle": {
+        "delta_bpc": 1.731255771068622,
+        "ci95_low": 1.7152300534970595,
+        "ci95_high": 1.7472814886401846,
+        "blocks": 2706
+      },
+      "canonical_fallback_shuffle": {
+        "delta_bpc": 0.001715965177809293,
+        "ci95_low": 0.001392048001959438,
+        "ci95_high": 0.0020398823536591478,
+        "blocks": 2706
+      },
+      "train_audit": {
+        "examples": 800000,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.65937875,
+        "exact_path_confidence_coverage": 0.9368175,
+        "exact_path_state_coverage": 0.95170875,
+        "mean_exact_support_when_active": 438079.23443466844,
+        "maximum_word_path_depth_bits": 775,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "router_train_audit": {
+        "exact_route_examples": 716997,
+        "canonical_fallback_examples": 83003,
+        "exact_route_fraction": 0.89624625,
+        "exact_phase_candidates": 30,
+        "canonical_phase_candidates": 29,
+        "exact_models": 30,
+        "canonical_models": 29
+      },
+      "calibration_audit": {
+        "examples": 171310,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.658035140972506,
+        "exact_path_confidence_coverage": 0.9441363609830132,
+        "exact_path_state_coverage": 0.9600548712859728,
+        "mean_exact_support_when_active": 435529.1104426858,
+        "maximum_word_path_depth_bits": 340,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "calibration_route_coverage": {
+        "exact_route_coverage": 0.9992750292901112,
+        "canonical_fallback_coverage": 0.9945306462160395,
+        "total_route_coverage": 0.9988091763469733
+      },
+      "test_audit": {
+        "examples": 692931,
+        "canonical_address_coverage": 1.0,
+        "canonical_prefix_survival_coverage": 0.6501989375565532,
+        "exact_path_confidence_coverage": 0.9268440869292902,
+        "exact_path_state_coverage": 0.942528188232306,
+        "mean_exact_support_when_active": 436109.2846884104,
+        "maximum_word_path_depth_bits": 294,
+        "selected_position_coverage": 1.0,
+        "active_phase_count": 33
+      },
+      "test_exact_route_fraction": 0.8846479663920361,
+      "test_route_coverage": {
+        "exact_route_coverage": 0.9989086460032627,
+        "canonical_fallback_coverage": 0.9956212233051006,
+        "total_route_coverage": 0.9985294351097007
+      },
+      "base_hash": {
+        "inserted": 26784778,
+        "matched": 464807724,
+        "dropped": 52773,
+        "drop_rate": 0.00010733958543586126,
+        "load": 0.39912429451942444,
+        "allocated_bytes": 1149239296
+      },
+      "trie": {
+        "nodes": 27951723,
+        "node_cap": 50000001,
+        "overflow": 0,
+        "actual_bytes": 447227568,
+        "allocated_bytes": 800000016
+      },
+      "working_set_bytes_at_arm_end": 3082657792,
+      "finite": true,
+      "elapsed_seconds": 556.716805300006
+    }
+  },
+  "margins": {
+    "SHUFFLE": 0.08470515072431306,
+    "TOKEN": 0.13905104906841315
+  },
+  "gates": {
+    "true_gain_ge_0_15": false,
+    "exact_adds_ge_0_10": false,
+    "canonical_fallback_adds_ge_0_015": true,
+    "exact_shuffle_ci_positive": true,
+    "canonical_fallback_shuffle_ci_positive": true,
+    "shuffle_margin_ge_0_08": true,
+    "token_margin_ge_0_08": true,
+    "base_drop_lt_0_01": true,
+    "trie_overflow_zero": true,
+    "all_finite": true
+  },
+  "claim_boundary": "40M scale audit; no 100M/executable/4-02 claim",
+  "provenance": {
+    "code_sha256": "91e12867288e5972a7b0d36d4d066b448a34c1596114d9194d9395b9d0b3e6fa",
+    "design_sha256": "21c12829ebfadbebf329db57871749b1b1c5fac894db3632cb4e3d932e775519",
+    "parent_sha256": "d026f17b86ab8a2a10686ec8586ee967c816b64714e79607ee574b0cb0a40de7",
+    "scale_source_sha256": "1b7cec7c8fc7f61a258a359dc40beb242a97d70e6aee60b04d568f1f59ee4bd1",
+    "router_source_sha256": "2ef668d978b49584951119e525116c961fb250a5be4b0d601f6ad0df82e1e0f0",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "memory_train_sha256": "336f6932778ca985da807dfbdeecfbd0edc6e32fdff937b39bacb56702c5d867",
+    "rail_train_sha256": "e176770a11e9ebb427b3c5dc688ea786d6591f8df97714e903f3f948d4e3bf59",
+    "calibration_sha256": "673a52712cec3fc828e1bef368bf7f53fe5575d8f36c933a9caa8a7fabe8d657",
+    "test_sha256": "0d6d78154c72f6b64fdbf9f15e75b886b57961d8e33bad030fe917dea68fda66",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "98a729dbadc7157ea2c282606bb223065bd0462c1a22e1e4ac8a4c5507119f28",
+      "lengths_sha256": "bbf46d3caaca280faec8759dcc93e776bfafc481f8025bc7bbc354ab0a5689d1"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "58698f745b31bfa4ca5fa78e3ce6be049158196b2736ab60b83cc17bb1db539c",
+      "lengths_sha256": "7304d78bb598bc5aa40768b493b7b099a462f4598ed267071c93001cbeab7ad7"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 1418.1994789000018
+}

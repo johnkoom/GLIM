@@ -1,0 +1,127 @@
+{
+  "code_version": "GLIM3_117G_FINALIZE_RANDOM_AUDIT_V1",
+  "seal": {
+    "audit_sha256": "41a0b171e6c1e540badf287a59234b9746a2a30fbd3296d5a886b42aecbd5b5f",
+    "current_event_labels_sha256": "d1182ff3fc5f356fff5a2570540c5715b0dfd2bb4d98885e6577d88e59146239",
+    "prior_coreference_labels_sha256": "c7a8903fc1c34ee372779b26132d0f516c63f53935bc9c64b78a525c2e770a38",
+    "labels_frozen_before_manifest_inspection": true
+  },
+  "sample": {
+    "random_rows": 384,
+    "finite_auditable_rows": 382,
+    "human_SOP": 75,
+    "human_OP_NO_S": 51,
+    "human_OTHER": 256,
+    "human_UNAUDITABLE": 2
+  },
+  "population_estimates": {
+    "finite_auditable": {
+      "k": 382,
+      "n": 384,
+      "rate": 0.9947916666666666,
+      "wilson95_low": 0.9812112699927402,
+      "wilson95_high": 0.9985705232056001
+    },
+    "SOP": {
+      "k": 75,
+      "n": 382,
+      "rate": 0.19633507853403143,
+      "wilson95_low": 0.15960813084932957,
+      "wilson95_high": 0.23910863559381823
+    },
+    "OP_NO_S": {
+      "k": 51,
+      "n": 382,
+      "rate": 0.13350785340314136,
+      "wilson95_low": 0.10302361765244952,
+      "wilson95_high": 0.17128972115824606
+    },
+    "prior_4_subject_carry_given_OP_NO_S": {
+      "k": 32,
+      "n": 51,
+      "rate": 0.6274509803921569,
+      "wilson95_low": 0.4902521346885088,
+      "wilson95_high": 0.7467948053373558
+    }
+  },
+  "prevalence_order_test": {
+    "SOP_plus_OP_NO_S_n": 126,
+    "OP_NO_S_k": 51,
+    "OP_NO_S_share": 0.40476190476190477,
+    "one_sided_exact_p_for_OP_NO_S_gt_SOP": 0.9872283179851085,
+    "diagnostic_one_sided_exact_p_for_SOP_gt_OP_NO_S": 0.020017879678141927
+  },
+  "qualified_ledger_confusion": {
+    "OP_NO_S": {
+      "SOP": 41,
+      "OP_NO_S": 25,
+      "OTHER": 60,
+      "UNAUDITABLE": 0
+    },
+    "P_ONLY": {
+      "SOP": 10,
+      "OP_NO_S": 10,
+      "OTHER": 92,
+      "UNAUDITABLE": 2
+    },
+    "SOP": {
+      "SOP": 20,
+      "OP_NO_S": 11,
+      "OTHER": 45,
+      "UNAUDITABLE": 0
+    },
+    "SP_NO_O": {
+      "SOP": 4,
+      "OP_NO_S": 5,
+      "OTHER": 59,
+      "UNAUDITABLE": 0
+    }
+  },
+  "raw_particle_confusion": {
+    "OP_NO_S": {
+      "SOP": 35,
+      "OP_NO_S": 25,
+      "OTHER": 56,
+      "UNAUDITABLE": 0
+    },
+    "P_ONLY": {
+      "SOP": 9,
+      "OP_NO_S": 9,
+      "OTHER": 80,
+      "UNAUDITABLE": 2
+    },
+    "SOP": {
+      "SOP": 27,
+      "OP_NO_S": 14,
+      "OTHER": 57,
+      "UNAUDITABLE": 0
+    },
+    "SP_NO_O": {
+      "SOP": 4,
+      "OP_NO_S": 3,
+      "OTHER": 63,
+      "UNAUDITABLE": 0
+    }
+  },
+  "registered_audit_gates": {
+    "sample_rows_exact_384": true,
+    "unique_blind_ids_exact_384": true,
+    "finite_auditable_rate_ge_0_95": true,
+    "labels_sealed_before_manifest_inspection": true,
+    "raw4_frozen101_105b_closed": true,
+    "pass": true
+  },
+  "registered_discourse_accumulator_gates": {
+    "SOP_point_le_0_25": true,
+    "SOP_wilson_high_lt_0_30": true,
+    "OP_count_gt_SOP_and_exact_p_lt_0_05": false,
+    "OP_sample_ge_40": true,
+    "carry_point_ge_0_50": true,
+    "carry_wilson_low_gt_0_40": true,
+    "pass": false
+  },
+  "verdict": "AUDIT_ESTABLISHED__DISCOURSE_ACCUMULATOR_NOT_JUSTIFIED__OP_NO_S_LESS_COMMON_THAN_SOP",
+  "surviving_claim": "Finite four-sentence subject carry remains useful as a secondary mechanism: 32 of 51 true omitted-subject events had a plausible prior subject.",
+  "rejected_claim": "True omitted-subject O/P events are not more prevalent than same-event explicit S/O/P events in this frozen population.",
+  "claim_boundary": "This audit does not test a new scanner, 114D natural read, deranged control, frozen 101 BPC, binding, or generation."
+}

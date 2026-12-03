@@ -1,0 +1,96 @@
+{
+  "experiment": "GLIM_CACHE_LADDER_SCOUT_CPU",
+  "smoke": true,
+  "config": {
+    "train_chars": 2000000,
+    "val_chars": 200000,
+    "vocab": 1817,
+    "kmax": 4,
+    "copy_window": 4096,
+    "tail_cutoff": 115,
+    "rng_seed": 108001,
+    "jong_zone": [
+      35,
+      58
+    ],
+    "rand_mask_bits": [
+      0,
+      4,
+      8,
+      9,
+      15,
+      16,
+      17,
+      21,
+      22,
+      26,
+      28,
+      31,
+      34,
+      35,
+      41,
+      43,
+      46,
+      47,
+      48,
+      51,
+      52,
+      55
+    ]
+  },
+  "subset_sizes": {
+    "all": 199996,
+    "backoff_active": 199910,
+    "tail": 1877
+  },
+  "ladders": {
+    "NAIVE": {
+      "bpc_all": 6.826157493586209,
+      "bpc_backoff_active": 6.826185994065128,
+      "bpc_tail": 15.384932104007465
+    },
+    "GLIM": {
+      "bpc_all": 6.825708084442978,
+      "bpc_backoff_active": 6.825673654375801,
+      "bpc_tail": 15.384932104007465
+    },
+    "CONTROL": {
+      "bpc_all": 6.825948526379638,
+      "bpc_backoff_active": 6.8259769369622045,
+      "bpc_tail": 15.385563892257498
+    }
+  },
+  "copy_ceiling": {
+    "E2": {
+      "coverage": 0.74057481149623,
+      "acc_on_covered": 0.379577616938533,
+      "covered_correct": 0.2811056221124422
+    },
+    "E3": {
+      "coverage": 0.45257405148102964,
+      "acc_on_covered": 0.43418072542065783,
+      "covered_correct": 0.19649892997859958
+    },
+    "J2": {
+      "coverage": 0.7723154463089261,
+      "acc_on_covered": 0.3729120807976175,
+      "covered_correct": 0.2880057601152023
+    },
+    "J3": {
+      "coverage": 0.48349466989339784,
+      "acc_on_covered": 0.41494565498412567,
+      "covered_correct": 0.2006240124802496
+    }
+  },
+  "judgment": {
+    "delta_backoff_glim_vs_naive": 0.0005123396893269572,
+    "delta_backoff_glim_vs_control": 0.0003032825864037747,
+    "delta_copy_J2_vs_E2": 0.00690013800276007,
+    "delta_copy_J3_vs_E3": 0.004125082501650029,
+    "cache_glim_pass": false,
+    "ownership_pass": false,
+    "copy_struct_pass": true,
+    "verdict": "STRUCT_MASK_NO_GAIN"
+  },
+  "elapsed_seconds": 4.782442808151245
+}

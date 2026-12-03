@@ -1,0 +1,33 @@
+{
+  "schema": "GLIM4_01_SHARED_OPERATOR_FLOW_SYNTHETIC_EARLY_GATE_V1",
+  "verdict": "KILL_SHARED_OPERATOR_FLOW_AT_COPY32",
+  "configuration": {
+    "state": 128,
+    "rank": 32,
+    "sequence": 96,
+    "batch": 256,
+    "registered_steps": 1200,
+    "learning_rate": 0.001,
+    "registered_accuracy_gate": 0.98
+  },
+  "copy32_observed_curve": [
+    {"step": 1, "loss_bits": 1.000103, "fresh_training_batch_accuracy": 0.497375},
+    {"step": 200, "loss_bits": 0.923519, "fresh_training_batch_accuracy": 0.631348},
+    {"step": 400, "loss_bits": 0.884057, "fresh_training_batch_accuracy": 0.662231},
+    {"step": 600, "loss_bits": 0.859456, "fresh_training_batch_accuracy": 0.678467},
+    {"step": 800, "loss_bits": 0.841015, "fresh_training_batch_accuracy": 0.684265},
+    {"step": 1000, "loss_bits": 0.816765, "fresh_training_batch_accuracy": 0.700867},
+    {"step": 1200, "loss_bits": 0.798365, "fresh_training_batch_accuracy": 0.708923}
+  ],
+  "gates": {
+    "copy32_final_observed_accuracy_ge_0_98": false,
+    "language_training_allowed": false
+  },
+  "stop_reason": "The first registered task remained 0.271077 below its gate after all 1200 registered updates. XOR and language stages were stopped immediately to avoid experiment-for-experiment's-sake.",
+  "claim_boundary": "The held-out test metric was not persisted because the original all-task runner advanced directly to XOR; this verdict uses only the explicitly logged fresh step-1200 batch and does not claim an unrecorded test value.",
+  "provenance": {
+    "code_sha256": "d07c01168c64dfeaae7a7bd3bd3f29c5d834746202f7d00d827c9355fe63c975",
+    "design_sha256": "5ebc6f5c89950a02e74d5817c4baba44ee86a543da511e83482f5ed08c099c5f",
+    "external_pretrained_model_weight_embedding_teacher": false
+  }
+}

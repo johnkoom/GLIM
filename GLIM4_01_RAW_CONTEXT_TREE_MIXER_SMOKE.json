@@ -1,0 +1,202 @@
+{
+  "schema": "GLIM4_01_RAW_CONTEXT_TREE_MIXER_V1",
+  "verdict": "FAIL_RAW_CONTEXT_TREE_MIXER",
+  "configuration": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_RAW_CONTEXT_TREE_MIXER_SMOKE.json",
+    "train_chars": 100000,
+    "base_table_bits": 20,
+    "tree_table_bits": 20,
+    "bloom_bits": 24,
+    "calibration_chars": 10000,
+    "test_chars": 20000,
+    "orders": [
+      128,
+      512,
+      2048
+    ],
+    "alphas": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "minimum_count": 4.0,
+    "shrink": 16.0
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 0.0,
+      "calibration_raw_bpc_by_alpha": {
+        "0.0": 7.084802210793964,
+        "0.25": 7.0850201627869565,
+        "0.5": 7.085287644563742,
+        "0.75": 7.085589498875826,
+        "1.0": 7.085919547335649
+      },
+      "test_raw_bpc_by_alpha": {
+        "0.0": 6.9537054329024555,
+        "0.25": 6.953911574031865,
+        "0.5": 6.954195773007514,
+        "0.75": 6.95453256113431,
+        "1.0": 6.954911676569428
+      },
+      "base_raw_bpc": 6.9537054329024555,
+      "mixed_raw_bpc": 6.9537054329024555,
+      "gain_over_base_raw_bpc": 0.0,
+      "validation_bits": 414972,
+      "mean_bits_per_char": 20.7486,
+      "context_usage_rate": {
+        "128": 0.007660757834263517,
+        "512": 0.0,
+        "2048": 0.0
+      },
+      "incremental_bytes": 14680064,
+      "tree_entries": 722332,
+      "tree_load": 0.6888694763183594,
+      "tree_matched": 152737,
+      "tree_dropped": 23190,
+      "tree_drop_rate": 0.003736906324991927,
+      "bloom_first_seen": 5307409,
+      "train_bits": 2069452,
+      "base_hash_load": 0.7321949005126953,
+      "base_hash_drop_rate": 0.02040506661872979,
+      "finite": true,
+      "elapsed_seconds": 6.138085500017041
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_alpha": 0.0,
+      "calibration_raw_bpc_by_alpha": {
+        "0.0": 7.5882982540148864,
+        "0.25": 7.588663754681207,
+        "0.5": 7.589097144958014,
+        "0.75": 7.589583260009527,
+        "1.0": 7.590116244023155
+      },
+      "test_raw_bpc_by_alpha": {
+        "0.0": 7.380360288829122,
+        "0.25": 7.380540946279351,
+        "0.5": 7.380887171016738,
+        "0.75": 7.381329982252115,
+        "1.0": 7.381848539880833
+      },
+      "base_raw_bpc": 7.380360288829122,
+      "mixed_raw_bpc": 7.380360288829122,
+      "gain_over_base_raw_bpc": 0.0,
+      "validation_bits": 447612,
+      "mean_bits_per_char": 22.3806,
+      "context_usage_rate": {
+        "128": 0.009816537536973986,
+        "512": 0.0,
+        "2048": 0.0
+      },
+      "incremental_bytes": 14680064,
+      "tree_entries": 820824,
+      "tree_load": 0.7827987670898438,
+      "tree_matched": 207317,
+      "tree_dropped": 54967,
+      "tree_drop_rate": 0.008234671431860853,
+      "bloom_first_seen": 5591961,
+      "train_bits": 2225919,
+      "base_hash_load": 0.7327775955200195,
+      "base_hash_drop_rate": 0.019174654233990982,
+      "finite": true,
+      "elapsed_seconds": 1.738900399999693
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 0.0,
+      "calibration_raw_bpc_by_alpha": {
+        "0.0": 7.689286592904713,
+        "0.25": 7.690171415292791,
+        "0.5": 7.691161615026269,
+        "0.75": 7.692246574135708,
+        "1.0": 7.6934245153111185
+      },
+      "test_raw_bpc_by_alpha": {
+        "0.0": 7.533098456006516,
+        "0.25": 7.534158179221243,
+        "0.5": 7.535518809118125,
+        "0.75": 7.537054289163699,
+        "1.0": 7.538732011215756
+      },
+      "base_raw_bpc": 7.533098456006516,
+      "mixed_raw_bpc": 7.533098456006516,
+      "gain_over_base_raw_bpc": 0.0,
+      "validation_bits": 502706,
+      "mean_bits_per_char": 25.1353,
+      "context_usage_rate": {
+        "128": 0.020936690630308768,
+        "512": 0.0,
+        "2048": 0.0
+      },
+      "incremental_bytes": 14680064,
+      "tree_entries": 953949,
+      "tree_load": 0.9097566604614258,
+      "tree_matched": 341848,
+      "tree_dropped": 177331,
+      "tree_drop_rate": 0.023568224794913873,
+      "bloom_first_seen": 6051028,
+      "train_bits": 2508948,
+      "base_hash_load": 0.7124490737915039,
+      "base_hash_drop_rate": 0.014482933447700252,
+      "finite": true,
+      "elapsed_seconds": 1.8974248000013176
+    }
+  },
+  "margins": {
+    "SHUFFLE": 0.4266548559266665,
+    "TOKEN": 0.5793930231040605
+  },
+  "gates": {
+    "true_gain_ge_0_05": false,
+    "true_alpha_positive": false,
+    "controls_not_better_than_true": true,
+    "tree_drop_lt_0_10": true,
+    "incremental_bytes_le_512MiB": true,
+    "allocated_bytes_identical": true,
+    "base_hash_load_lt_0_85": true,
+    "base_hash_drop_lt_0_10": true,
+    "control_pair_multisets_equal": true,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "0411ffdf381b97edaa9860cb8e048011484e07d3bc8aaa0860b18a264f1588a5",
+    "design_sha256": "ab0d83530977ca4e1ba20b69f4629c77404d9f6309b99f5af5e25aa065c988a7",
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "calibration_sha256": "dd64757285fa8a797e57b6b6269f8bbc56bcbd815dcf4786d0b476f71de966a6",
+    "test_sha256": "1ce47412ad1af703fd1f64e7a75a71d9f4e49c1e0d3aee01903d36e00aea7af6",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "5077f299f48b1aeabee388bb14394c9e8c32017f68258720ba7cdfecadb5c7c6",
+      "lengths_sha256": "1ce788c9eca45ad36171b9172b63560937bed0086ec12986677ffc84a3647140"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "e510ccb4f94e962b7387c5bc7275c605a7e33dda5e7bc1fff5d75a45ac9e9e4a",
+      "lengths_sha256": "c4a89feea479dbe32b25f6339f20e05a07a1a43e3f17ab96d3272bd9d6379760"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 11.663311299984343
+}

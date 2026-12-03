@@ -1,0 +1,160 @@
+{
+  "schema": "GLIM4_01_WORD_PATH_RESIDUAL_SCALE_V1",
+  "verdict": "FAIL_WORD_PATH_RESIDUAL_SCALE",
+  "configuration": {
+    "cache": "D:\\글림파일들\\GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_WORD_PATH_RESIDUAL_SCALE_SMOKE_CAP5.json",
+    "train_chars": 100000,
+    "table_bits": 24,
+    "calibration_chars": 10000,
+    "test_chars": 20000,
+    "sample_positions": 32,
+    "node_cap_per_train_char": 5,
+    "trie_k": 8.0,
+    "alpha_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "calibration_source": "far-held-out validation prefix",
+    "test_source": "far-held-out validation after calibration prefix"
+  },
+  "word_audit": {
+    "train_word_types": 9057,
+    "test_words": 4797,
+    "oov_words": 2896,
+    "oov_word_rate": 0.6037106524911403,
+    "oov_characters": 10069
+  },
+  "legal_audit": {
+    "codewords": 11185,
+    "unique_codewords": 11185,
+    "prefix_free": true,
+    "minimum_bits": 5,
+    "maximum_bits": 59,
+    "mean_bits": 38.05426911041574,
+    "fair_bit_kraft_mass": 0.4062894047275821,
+    "fair_bit_projection_gain_bpc": 1.2994203526326227,
+    "codes_sha256": "6269c5975cabae460fbea0a2bbd6dad2110923472f4b1a581b97da5ab566f1aa",
+    "lengths_sha256": "c0b2bd746093f49a4c9db9906ea67dece251e0ca49937df22c722b69fe37f580"
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 0.75,
+      "calibration_raw_bpc_by_alpha": {
+        "0.0": 7.0884688119800865,
+        "0.125": 6.948973643762517,
+        "0.25": 6.851759879822696,
+        "0.5": 6.72235827556194,
+        "0.75": 6.66452869421732,
+        "1.0": 6.710433123145072
+      },
+      "base_projected_bpc": 6.8853380109287246,
+      "combined_projected_bpc": 6.173928279603145,
+      "gain_over_base_projected_bpc": 0.7114097313255794,
+      "base_oov_projected_bpc": 8.858398849957121,
+      "combined_oov_projected_bpc": 8.133487719272487,
+      "oov_gain_over_base_projected_bpc": 0.7249111306846332,
+      "sample_count": 32,
+      "oov_sample_count": 18,
+      "base_normalization_error_max": 1.021405182655144e-14,
+      "combined_normalization_error_max": 1.0436096431476471e-14,
+      "base_table_bytes": 293601280,
+      "word_path_actual_bytes": 6381920,
+      "word_path_allocated_bytes": 8000016,
+      "word_path_nodes": 398870,
+      "word_path_node_cap": 500001,
+      "word_path_overflow": 0,
+      "hash_load": 0.04773592948913574,
+      "hash_drop_rate": 0.0,
+      "finite": true,
+      "elapsed_seconds": 5.422021300008055
+    },
+    "LENGTH_MATCHED": {
+      "arm": "LENGTH_MATCHED",
+      "selected_alpha": 0.75,
+      "calibration_raw_bpc_by_alpha": {
+        "0.0": 7.376634464643536,
+        "0.125": 7.233888798316134,
+        "0.25": 7.133321479323102,
+        "0.5": 6.999177412710693,
+        "0.75": 6.93740436729054,
+        "1.0": 6.977560354052663
+      },
+      "base_projected_bpc": 6.426363642847524,
+      "combined_projected_bpc": 5.914079793160409,
+      "gain_over_base_projected_bpc": 0.5122838496871145,
+      "base_oov_projected_bpc": 8.439607686701468,
+      "combined_oov_projected_bpc": 7.846891177630537,
+      "oov_gain_over_base_projected_bpc": 0.59271650907093,
+      "sample_count": 32,
+      "oov_sample_count": 18,
+      "base_normalization_error_max": 8.43769498715119e-15,
+      "combined_normalization_error_max": 8.43769498715119e-15,
+      "base_table_bytes": 293601280,
+      "word_path_actual_bytes": 6573472,
+      "word_path_allocated_bytes": 8000016,
+      "word_path_nodes": 410842,
+      "word_path_node_cap": 500001,
+      "word_path_overflow": 0,
+      "hash_load": 0.05178886651992798,
+      "hash_drop_rate": 0.0,
+      "finite": true,
+      "elapsed_seconds": 1.103938400017796
+    }
+  },
+  "comparison": {
+    "matched_minus_true_combined_bpc": -0.2598484864427357,
+    "matched_minus_true_combined_oov_bpc": -0.28659654164195025
+  },
+  "oov_gate_active": false,
+  "gates": {
+    "true_gain_ge_0_10": true,
+    "ownership_ge_0_10": false,
+    "oov_ownership_if_enough_samples": true,
+    "normalization_errors_le_1e_9": true,
+    "word_path_overflow_zero": true,
+    "true_incremental_trie_le_512MiB": true,
+    "hash_load_lt_0_85": true,
+    "hash_drop_rate_lt_0_10": true,
+    "matched_lengths_identical": true,
+    "matched_pair_multiset_equal": true,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "33ac25c2af4377240e50233543491b05d5d3e5e64ff63e493df2046686fba700",
+    "design_sha256": "95fb73abc2cf1d8fcb0e390f01bcc6709724c70361c3ec96ffbea56cddf53cff",
+    "parent_code_sha256": "4656422c0d9e9a3fd7a49af9559527cc7e2c297e97e5cf0ae9487c18d9b6bbbf",
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "train_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "calibration_sha256": "dd64757285fa8a797e57b6b6269f8bbc56bcbd815dcf4786d0b476f71de966a6",
+    "test_sha256": "1ce47412ad1af703fd1f64e7a75a71d9f4e49c1e0d3aee01903d36e00aea7af6",
+    "sample_positions_sha256": "022c2a2228ead7f5c6c84a391cfd42936ca383726c53c966210d1612f7a25128",
+    "true_code_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "matched_audit": {
+      "groups": 29,
+      "moved_rate": 0.9994456762749445,
+      "per_character_lengths_identical": true,
+      "pair_multiset_equal": true,
+      "codes_sha256": "15348ef840626f34a8065d7e88efcdc59f06a2e5fa6283386701c21d854395d5",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "elapsed_seconds": 8.379605800000718
+}

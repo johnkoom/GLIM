@@ -1,0 +1,410 @@
+{
+  "code_version": "GLIM3_102G_EVENT_XOR_RELATION_READ_LOCAL",
+  "objective": "Improve GLIM3 language quality by reading the frozen 102F event as a current/event XOR relation instead of a persistent additive constant.",
+  "experiment_card": {
+    "question": "Does context-dependent XOR event read improve BPC, semantic margin, and greedy repetition together over the 102F constant event read?",
+    "invariant": "101 body, static S/O router/read, trained 102F event write/composition, event lifecycle, data split, frame output, and CE",
+    "branch": "Replace event addition with six-bit XOR(current hidden, event), oriented by one learned bipolar bit per channel.",
+    "control": "frozen trained 102F constant additive event read",
+    "primary_metrics": [
+      "BPC",
+      "semantic continuation margin",
+      "greedy repeat4"
+    ],
+    "gate": "all three improve: BPC <= -0.002, semantic margin >= +0.005, repeat4 <= -0.02",
+    "claim_boundary": "A pass supports this event-read formula only. It does not prove packed binary speed, data scaling, no-BP learning, or general reasoning."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "checkpoint_metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "event_branch": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_102f_event_close_reset_branch.pt",
+    "event_branch_sha256": "62d0920bd70343d81a7b9203a61b456c0beb5c1b4ea6b93ba90b23fbcbca8ac9",
+    "event_branch_verdict": "EVENT_CLOSE_RESET_FAIL",
+    "strict_state_transition_load": true
+  },
+  "configuration": {
+    "seed": 1029101,
+    "train_chars": 1000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "steps": 1,
+    "seq_len": 128,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "read_scale": 0.125,
+    "event_scale": 0.0625,
+    "trainable_parameters": 512,
+    "body_trainable": 0,
+    "static_relation_read_trainable": 0,
+    "event_composer_trainable": 0,
+    "event_state_bits_per_stream": 3072,
+    "event_xor_bit_operations_per_active_token": 3072,
+    "orientation_bit_operations_per_active_token": 512,
+    "packed_xnor_executed": 0,
+    "integer_word_xor_simulated": true,
+    "external_model": null
+  },
+  "plumbing": {
+    "state_transition_error": 0.0,
+    "pre_event_state_error": 0.0,
+    "pre_event_logit_error": 0.0,
+    "post_event_logit_delta": 1.4609375,
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "full_step_error": 0.0,
+    "final_step_state_error": 0.0,
+    "mask_gradient_norm": 0.033888522535562515,
+    "sentence_end_count": 1,
+    "event_active_steps": 7
+  },
+  "frozen_hash_before": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "control": "6943a9c9dfc978c120df5299e32ff70b56c20ee91cb92b0b40512472e6afa6b4",
+    "candidate_relation_read": "df62b1634e8aeeadba7d515bba4cab050c66c86b0267e02a222784b41e66b341",
+    "candidate_event_compose": "10010abad94d6ff6c331f3f9f7228bcb8182b39df8b43c8dd420c32460722dff"
+  },
+  "frozen_hash_after": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "control": "6943a9c9dfc978c120df5299e32ff70b56c20ee91cb92b0b40512472e6afa6b4",
+    "candidate_relation_read": "df62b1634e8aeeadba7d515bba4cab050c66c86b0267e02a222784b41e66b341",
+    "candidate_event_compose": "10010abad94d6ff6c331f3f9f7228bcb8182b39df8b43c8dd420c32460722dff"
+  },
+  "mask_sha256_before": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+  "mask_sha256_after": "439e3a7880d565c28164575a5a162449b76d1a82090979227772502d261a5461",
+  "initial_control_evaluation": {
+    "baseline_ce": 2.399407982826233,
+    "candidate_ce": 2.373268246650696,
+    "baseline_bpc": 3.4616139978927976,
+    "candidate_bpc": 3.4239023301422042,
+    "bpc_delta": -0.037711667750593224,
+    "active_fraction": 0.814453125,
+    "state_changed_fraction": 0.814453125,
+    "argmax_changed_fraction": 0.078125,
+    "tokens": 2048
+  },
+  "initial_candidate_evaluation": {
+    "baseline_ce": 2.399407982826233,
+    "candidate_ce": 2.400786519050598,
+    "baseline_bpc": 3.4616139978927976,
+    "candidate_bpc": 3.463602805267375,
+    "bpc_delta": 0.001988807374577519,
+    "active_fraction": 0.814453125,
+    "state_changed_fraction": 0.814453125,
+    "argmax_changed_fraction": 0.04638671875,
+    "tokens": 2048
+  },
+  "initial_control_semantic": {
+    "true_bpc": 3.9809513092041016,
+    "foil_bpc": 4.014064788818359,
+    "margin_bpc": 0.0331132672727108,
+    "true_preferred_rate": 0.546875
+  },
+  "initial_candidate_semantic": {
+    "true_bpc": 4.035665988922119,
+    "foil_bpc": 4.07999324798584,
+    "margin_bpc": 0.04432747885584831,
+    "true_preferred_rate": 0.515625
+  },
+  "training": {
+    "steps": 1,
+    "skipped": 0,
+    "history": [
+      {
+        "step": 1,
+        "control_loss": 2.5007619857788086,
+        "candidate_loss": 2.5246455669403076,
+        "gradient": 0.0021255468018352985,
+        "event_active_fraction": 0.7373046875,
+        "mask_positive_fraction": 0.4296875,
+        "elapsed_seconds": 1.221242200001143
+      }
+    ],
+    "peak_gradient": 0.0021255468018352985,
+    "optimizer_bytes": 4100,
+    "elapsed_seconds": 1.2246105000085663
+  },
+  "final_control_evaluation": {
+    "baseline_ce": 2.399407982826233,
+    "candidate_ce": 2.373268246650696,
+    "baseline_bpc": 3.4616139978927976,
+    "candidate_bpc": 3.4239023301422042,
+    "bpc_delta": -0.037711667750593224,
+    "active_fraction": 0.814453125,
+    "state_changed_fraction": 0.814453125,
+    "argmax_changed_fraction": 0.078125,
+    "tokens": 2048
+  },
+  "final_candidate_evaluation": {
+    "baseline_ce": 2.399407982826233,
+    "candidate_ce": 2.3920363187789917,
+    "baseline_bpc": 3.4616139978927976,
+    "candidate_bpc": 3.450978934728743,
+    "bpc_delta": -0.01063506316405436,
+    "active_fraction": 0.814453125,
+    "state_changed_fraction": 0.814453125,
+    "argmax_changed_fraction": 0.0439453125,
+    "tokens": 2048
+  },
+  "bpc_delta_vs_102f": 0.02707660458653871,
+  "control_semantic": {
+    "true_bpc": 3.9809513092041016,
+    "foil_bpc": 4.014064788818359,
+    "margin_bpc": 0.0331132672727108,
+    "true_preferred_rate": 0.546875
+  },
+  "candidate_semantic": {
+    "true_bpc": 4.027262210845947,
+    "foil_bpc": 4.074558258056641,
+    "margin_bpc": 0.04729562625288963,
+    "true_preferred_rate": 0.53125
+  },
+  "semantic_margin_delta": 0.014182358980178833,
+  "generation": {
+    "runs": [
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.6666666666666666
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5833333333333334
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛을 보며 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8333333333333334
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 마음을 알",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그 사람의 이름을 알",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 사업에 이어지는 것도",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8333333333333334
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 당시 수입이 없는 업",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 들고 다시 한 여자를",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 부리는 일들에 대해 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 가까운 곳에 보다 한",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102F-control",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이 소설 전체를 고수",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.6666666666666666
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5833333333333334
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛을 보며 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8333333333333334
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.6666666666666666
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그는",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 사업에 이어지는 것도",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.8333333333333334
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 당시 수입이 없는 업",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 들고 다시 한 여자를",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 부리는 일들에 대해 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 지붕 쪽으로 다가왔다",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      },
+      {
+        "arm": "102G-xor",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그들이 그녀를 위해 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.6666666666666666
+      }
+    ],
+    "summary": {
+      "102F-control_greedy": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.7222222222222223
+      },
+      "102F-control_sample": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.763888888888889
+      },
+      "102G-xor_greedy": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.7083333333333334
+      },
+      "102G-xor_sample": {
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.75
+      }
+    }
+  },
+  "repeat4_delta_vs_102f": 0.0,
+  "gates": {
+    "state_transition_identical": true,
+    "pre_event_identity": true,
+    "read_off_exact": true,
+    "xor_read_active": true,
+    "full_step_exact": true,
+    "frozen_102f_transition": true,
+    "mask_changed": true,
+    "finite_gradient": true,
+    "bpc_improvement": false,
+    "semantic_margin_improvement": true,
+    "greedy_repeat4_improvement": false
+  },
+  "verdict": "EVENT_XOR_RELATION_READ_FAIL",
+  "scale_authorized": false
+}

@@ -1,0 +1,222 @@
+{
+  "experiment": "GLIM3_678_MULTIPLICATIVE_TRIADIC_TAIL_V1",
+  "verdict": "MULTIPLICATIVE_TRIADIC_FAIL",
+  "configuration": {
+    "seed": 678101,
+    "smoke": true,
+    "head_mass": 0.95,
+    "head_count": 240,
+    "head_train_mass_realized": 0.95011,
+    "rank": 8,
+    "train_chars_pool": 100000,
+    "steps": 3,
+    "batch_size": 4,
+    "observed_train_tokens": 768,
+    "seq_len": 64,
+    "dim": 64,
+    "base_layers": 2,
+    "hybrid_layers": 5,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "d68479e182793b3c8399ed4db6007ba53801289926db7871f0a737983a5316c6",
+    "dependency_676": "ad76fcfa9acd58e71dd0cda821d85425112639bee77ebb867be05a5f2d5814c1",
+    "reference_677": "d1d40f280cac901db93494e07ec0e715909d70509ffa1bedcb83348d23be1399",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "f42a1041fb406d84213ba8d3c5f8606804b23610683d1fcd66127844660dc160",
+    "test_starts": "53e05730ce2e3d384dad23ea201b42c4dccd124eb784f2119e37c3df665a73f2",
+    "head_ids": "074c282782789555ba440f75d474090793799ce8f3785dc8f28c97be7ca0ebc2"
+  },
+  "map_audit": {
+    "tail_hangul_rows": 1571,
+    "frequency_bins": [
+      197,
+      197,
+      197,
+      196,
+      196,
+      196,
+      196,
+      196
+    ],
+    "shuffle_moved_rate": 1.0,
+    "true_tuple_multiset_sha256": "899227750513435d36a16abaa1e58c5e694ea89b83bfb6416486701a6d0801e9",
+    "shuffle_tuple_multiset_sha256": "899227750513435d36a16abaa1e58c5e694ea89b83bfb6416486701a6d0801e9",
+    "token_unique_triples": 1571,
+    "maps_sha256": {
+      "TRUE": "a56ecf06d1e17436e2d06aac7540c591688ca1f930699ad4468056e95b47fdf2",
+      "TOKEN": "d703bc767dd364fcd7267efea385b3d278f8cf4a7d1b405a4f3a96f841d3881b",
+      "SHUFFLE": "f2c10d91e516da06dbf16b217181d368db3b5991a777fa839f84a467974da1f0"
+    }
+  },
+  "support_audit": {
+    "branch_counts": [
+      240,
+      1571,
+      6
+    ]
+  },
+  "budget_audit": {
+    "parameter_counts": {
+      "BASE": 336896,
+      "ADDITIVE": 336896,
+      "TRUE": 336896,
+      "TOKEN": 336896,
+      "SHUFFLE": 336896
+    },
+    "multiplicative_identity_error": 0.0,
+    "true_padding": 96,
+    "additive_padding": 83,
+    "true_adapter_width": 267,
+    "additive_adapter_width": 304,
+    "bilinear_parameters": 4760,
+    "step0": {
+      "expected_uniform_nll": 7.504942068396171,
+      "max_expected_error": 9.5367431640625e-07,
+      "max_arm_error": 9.5367431640625e-07,
+      "finite": true
+    },
+    "finite": true
+  },
+  "training_curve": [
+    {
+      "step": 1,
+      "seconds": 0.29874348640441895,
+      "train_bpc": {
+        "BASE": 10.820212806667225,
+        "TRUE": 10.811282091573222,
+        "TOKEN": 10.811139002007705,
+        "SHUFFLE": 10.811174774399083
+      }
+    },
+    {
+      "step": 2,
+      "seconds": 0.3832285404205322,
+      "train_bpc": {
+        "BASE": 10.816514491743073,
+        "TRUE": 10.79709145908523,
+        "TOKEN": 10.796975198813247,
+        "SHUFFLE": 10.797337050310661
+      }
+    },
+    {
+      "step": 3,
+      "seconds": 0.46842503547668457,
+      "train_bpc": {
+        "BASE": 10.795557373839534,
+        "TRUE": 10.737897094450062,
+        "TOKEN": 10.738210790805235,
+        "SHUFFLE": 10.7382637614617
+      }
+    }
+  ],
+  "evaluation": {
+    "windows": 8,
+    "tokens": 512,
+    "bpc": {
+      "BASE": 10.786666870117188,
+      "ADDITIVE": 10.6837797164917,
+      "TRUE": 10.685245513916016,
+      "TOKEN": 10.68763542175293,
+      "SHUFFLE": 10.688278198242188
+    },
+    "window_bpc": {
+      "BASE": [
+        10.795795440673828,
+        10.784870147705078,
+        10.790559768676758,
+        10.785517692565918,
+        10.778635025024414,
+        10.78580093383789,
+        10.787041664123535,
+        10.78510856628418
+      ],
+      "ADDITIVE": [
+        10.695305824279785,
+        10.691497802734375,
+        10.699007987976074,
+        10.684467315673828,
+        10.668148040771484,
+        10.673377990722656,
+        10.683221817016602,
+        10.675209045410156
+      ],
+      "TRUE": [
+        10.696635246276855,
+        10.692902565002441,
+        10.700450897216797,
+        10.685948371887207,
+        10.669848442077637,
+        10.674958229064941,
+        10.684653282165527,
+        10.676568984985352
+      ],
+      "TOKEN": [
+        10.697183609008789,
+        10.68617057800293,
+        10.700090408325195,
+        10.685446739196777,
+        10.6728515625,
+        10.68122673034668,
+        10.687580108642578,
+        10.690537452697754
+      ],
+      "SHUFFLE": [
+        10.700480461120605,
+        10.694368362426758,
+        10.700069427490234,
+        10.68681812286377,
+        10.675576210021973,
+        10.679046630859375,
+        10.683672904968262,
+        10.686195373535156
+      ]
+    }
+  },
+  "adjudication": {
+    "comparisons": {
+      "BASE_minus_TRUE": {
+        "mean": 0.10142040252685547,
+        "ci95": [
+          0.09644186794757843,
+          0.10648715496063232
+        ],
+        "positive_rate": 1.0
+      },
+      "ADDITIVE_minus_TRUE": {
+        "mean": -0.0014662742614746094,
+        "ci95": [
+          -0.001553422212600708,
+          -0.0013923615217208863
+        ],
+        "positive_rate": 0.0
+      },
+      "TOKEN_minus_TRUE": {
+        "mean": 0.002390146255493164,
+        "ci95": [
+          -0.0011746466159820556,
+          0.0066554546356201155
+        ],
+        "positive_rate": 0.625
+      },
+      "SHUFFLE_minus_TRUE": {
+        "mean": 0.003032684326171875,
+        "ci95": [
+          0.0008610516786575318,
+          0.005590683221817014
+        ],
+        "positive_rate": 0.75
+      }
+    },
+    "gates": {
+      "utility_ge_009455_ci_positive": true,
+      "beats_additive_ge_002_ci_positive": false,
+      "token_ownership_ge_0015_ci_positive": false,
+      "shuffle_ownership_ge_0015_ci_positive": false
+    }
+  },
+  "elapsed_seconds": 3.072601318359375,
+  "claim_boundary": "One-seed fixed-95%-mass 40M full-LM scout of rank-8 multiplicative tail conditioning; requires 3-seed replication if all gates pass."
+}

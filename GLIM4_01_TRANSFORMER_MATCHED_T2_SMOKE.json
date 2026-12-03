@@ -1,0 +1,89 @@
+{
+  "schema": "GLIM4_01_TRANSFORMER_MATCHED_SCALING_V1",
+  "verdict": "PASS_MATCHED_TRANSFORMER_RUN",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "seed": 40002,
+    "context_characters": 2,
+    "markers": [
+      100000
+    ],
+    "validation_chars": 2000,
+    "sample_positions": 64,
+    "sample_rule": "unique linspace positions from 1 through validation_chars-1",
+    "tokens_per_step": 4096,
+    "width": 256,
+    "layers": 6,
+    "heads": 8,
+    "expansion": 1024,
+    "peak_lr": 0.0003,
+    "warmup_targets": 100000,
+    "lr_floor_ratio": 0.1,
+    "weight_decay": 0.1,
+    "single_continuous_corpus_pass": true,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "gpu_total_bytes": 8589410304,
+    "torch": "2.5.1+cu121",
+    "bf16": true,
+    "peak_allocated_bytes": 920570880,
+    "peak_reserved_bytes": 1235222528
+  },
+  "model": {
+    "architecture": "causal pre-LN Transformer, tied legal-character embedding/head",
+    "parameter_count": 7589120,
+    "parameter_bytes_fp32": 30356480,
+    "checkpoint_bytes": 41825975,
+    "checkpoint_sha256": "4abd63b869bc87d5d78b248bf2df7014a2e966cba8d75f172f82c55c46a269d5"
+  },
+  "scale": [
+    {
+      "train_prefix_chars": 100000,
+      "target_exposures_cumulative": 99999,
+      "target_exposures_stage": 99999,
+      "optimizer_steps_cumulative": 26,
+      "sampled_validation_bpc": 10.130668253526801,
+      "train_stage_seconds": 2.0249360000016168,
+      "sample_eval_seconds": 0.024702199996681884,
+      "stage_targets_per_second": 49383.78299359592,
+      "learning_rate_end": 0.000299997
+    }
+  ],
+  "final_validation": {
+    "sampled_bpc": 10.130668253526801,
+    "full_bpc": null,
+    "full_scored_characters": null,
+    "full_eval_seconds": null,
+    "strict_loaded_sampled_bpc": 10.130668253526801,
+    "strict_load_error": 0.0
+  },
+  "timing": {
+    "load_seconds": 1.251989100011997,
+    "training_seconds": 2.050934099999722,
+    "targets_per_second_overall": 48757.78309991216
+  },
+  "alphabet_audit": {
+    "source_vocab": 1817,
+    "legal_vocab": 11185,
+    "hangul_in_cache": 1804,
+    "specials": 13,
+    "mapping_sha256": "af461b83984cff6bebd903fe4c43575aa22057188200b91d97c7e5ffe6a2ca9c"
+  },
+  "provenance": {
+    "code_sha256": "78d267c58b064d0b73a85f4074aaa587abbfcfae2650d8b0401e3d4641e798c6",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_prefix_sha256": "b6b8c4252aa895050eac835fe5af55f6a4a6edf711a0699f9a3492596a558356",
+    "validation_sha256": "e73ca99db5e09df9f5ca6cda65dc47b5e174546b77faa41282bc285bb5357956",
+    "sample_positions_sha256": "324ede4a9adae2d68d8096be90b31a3ba8ed5c87c99df86d5d2e56f5c73878c8"
+  },
+  "gates": {
+    "finite_scale_bpc": true,
+    "strict_checkpoint_load": true,
+    "same_legal_output_vocab_as_glim4_01": true,
+    "single_corpus_pass": true,
+    "no_external_model": true
+  },
+  "claim_boundary": "One fixed Transformer configuration; compare both seeds and both context lanes before a winner claim."
+}

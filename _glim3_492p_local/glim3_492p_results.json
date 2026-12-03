@@ -1,0 +1,103 @@
+{
+  "verdict": "GLIM3_492P_DIRECT_FAIL_QUALITY_SEALED",
+  "code_version": "GLIM3_492P_Q3_XNOR_RELATION_DISTRIBUTION_INTERNALIZATION_GATE_V1",
+  "device": "NVIDIA GeForce RTX 3060 Ti",
+  "elapsed_seconds": 21.189144700067118,
+  "split_audit": {
+    "prior_minimum_distance": 304,
+    "within_minimum_distance": 1955,
+    "starts_sha256": "306a67efb90b193281dd474554ca473732417ce213d5bab925f6669e57e447d5",
+    "direct_quality_overlap": 0
+  },
+  "training": {
+    "main": {
+      "steps": 64,
+      "teacher_tokens": 32768,
+      "gradient_nonzero_steps": 64,
+      "nonfinite_gradient_values": 0,
+      "parameter_changed_fraction": 0.9997994899749756,
+      "teacher_probability_sum_max_error": 4.76837158203125e-07,
+      "history": [
+        2.76315501332283,
+        2.724213019013405,
+        2.711200401186943,
+        2.7043300718069077
+      ]
+    },
+    "control": {
+      "steps": 64,
+      "teacher_tokens": 32768,
+      "gradient_nonzero_steps": 64,
+      "nonfinite_gradient_values": 0,
+      "parameter_changed_fraction": 0.9998293519020081,
+      "teacher_probability_sum_max_error": 4.76837158203125e-07,
+      "history": [
+        3.0646224170923233,
+        3.02032807469368,
+        3.0044828057289124,
+        3.0054151713848114
+      ]
+    },
+    "anchor": {
+      "steps": 64,
+      "teacher_tokens": 32768,
+      "gradient_nonzero_steps": 64,
+      "nonfinite_gradient_values": 0,
+      "parameter_changed_fraction": 0.9998887777328491,
+      "teacher_probability_sum_max_error": 4.76837158203125e-07,
+      "history": [
+        2.4850801676511765,
+        2.4802179038524628,
+        2.47586427628994,
+        2.4741683900356293
+      ]
+    }
+  },
+  "parameter_difference": {
+    "main_control": 0.9998649954795837,
+    "main_anchor": 0.9999381303787231
+  },
+  "direct_audit": {
+    "initial_state_mismatches": 0,
+    "initial_logit_mismatches": 0,
+    "teacher_bpc": {
+      "base": 3.5382563397288322,
+      "main": 3.5614816397428513,
+      "control": 3.6894074231386185
+    },
+    "teacher_main_gain_over_base": -0.023225300014019012,
+    "teacher_main_gain_over_control": 0.1279257833957672,
+    "main_control_argmax_difference_fraction": 0.11669921875,
+    "main_anchor_argmax_difference_fraction": 0.123046875,
+    "packed_xnor": {
+      "tested_scores": 4096,
+      "packed_bytes_per_plane": 64,
+      "plane_pairs_per_score": 36,
+      "q3_dot_xnor_mismatches": 0,
+      "max_absolute_error": 0
+    },
+    "tokens": 2048
+  },
+  "direct_gates": {
+    "source_and_split_exact": true,
+    "step0_exact": true,
+    "training_gradients_finite_nonzero": true,
+    "students_changed_ge_20pct": true,
+    "frozen_modules_exact": true,
+    "parameter_ownership_diff_ge_5pct": true,
+    "inference_argmax_diff_ge_1pct": true,
+    "teacher_gain_ge_001": false,
+    "packed_xnor_exact": true,
+    "teacher_probability_exact": true
+  },
+  "quality": null,
+  "quality_gates": null,
+  "sign_sha256": "0ece3f1ed34c40b27fa99d5e04e0ceac82ef0d39c3501e52c1961cc55d249aa0",
+  "asset_hashes": {
+    "code": "c3cd93ed85c3bf9660716ff0177edccd8a6003cd5cbacf811734be634c0e3753",
+    "card": "03782711cb8273585fe40da7d1c5492703518db221c3a0ddb256a3c79cd4f9fc",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a"
+  },
+  "claim_boundary": "final existing A/B layer distillation only; helper-free inference; no full-body or no-BP claim"
+}

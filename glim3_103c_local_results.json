@@ -1,0 +1,602 @@
+{
+  "code_version": "GLIM3_103C_SHARED_BINARY_RELATION_PATTERN_LOCAL",
+  "objective": "Learn a shared GLIM-native binary relation expression across exact, pair-disjoint entities without converting identity into a vector.",
+  "experiment_card": {
+    "question": "Can one BP-trained binary event operator transfer next-frame relation patterns to exact S/O pairs excluded from its training data?",
+    "invariant": "Frozen 101 body/output, exact address codec, role router, sentence lifetime, raw frame input, and GLIM frame output geometry",
+    "branch": "Shared 4-frame XNOR-threshold tape trained with CE; pair identity never enters the operator",
+    "control": "Paired frozen 101 baseline plus reproduced exact-pair 103B memory",
+    "primary_metrics": [
+      "heldout exact-pair active BPC",
+      "all relation-active BPC",
+      "overall BPC",
+      "coverage",
+      "greedy repeat4",
+      "greedy top1 change"
+    ],
+    "claim_boundary": "A pass proves transfer of local relation-expression patterns after S/O completion. It does not prove proposition storage, entity query answering, coreference, full semantic reasoning, BP-free body learning, or actual packed-XNOR execution."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "checkpoint_metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "relation_memory": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103b_directed_relation_memory.pt",
+    "relation_memory_sha256": "58289070b3463c6b5bcff5fa3dc28bff5b90e406593f35844cf01838fab3e08a",
+    "strict_load": true,
+    "external_model": null
+  },
+  "configuration": {
+    "seed": 1033101,
+    "train_chars": 8000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "context_frames": 4,
+    "max_event_steps": 24,
+    "maximum_train_samples": 400000,
+    "holdout_modulus": 5,
+    "holdout_bucket": 0,
+    "hidden_bits": 256,
+    "steps": 1000,
+    "batch_size": 512,
+    "learning_rate": 0.0003,
+    "read_scale": 0.25,
+    "train_score_scale": 1.0,
+    "trainable_parameters": 74240,
+    "xnor_eligible_ops_per_active_token": 74240,
+    "packed_xnor_executed": 0,
+    "learned_entity_embedding": false,
+    "address_similarity_search": false,
+    "body_trainable_parameters": 0
+  },
+  "verification": {
+    "entity_frames_excluded_from_pattern_input": true,
+    "raw_event_frame_input": true,
+    "binary_weight_activation": true,
+    "finite_nonzero_bp_credit": true,
+    "pair_split_deterministic": true,
+    "self_test_gradient": 0.45587754740446523,
+    "first_context_valid_frames": 1
+  },
+  "samples": {
+    "kept": 400000,
+    "eligible_seen": 1072265,
+    "train_pair_events": 91079,
+    "heldout_pair_events_excluded": 22529,
+    "train_unique_pairs": 76309,
+    "heldout_unique_pairs": 19080
+  },
+  "training": {
+    "history": [
+      {
+        "step": 1,
+        "loss": 8.347702026367188,
+        "bpc": 12.043188316258693,
+        "gradient": 0.23651452362537384,
+        "frame_bit_accuracy": 0.4846443831920624,
+        "top1_accuracy": 0.0
+      },
+      {
+        "step": 100,
+        "loss": 6.560712814331055,
+        "bpc": 9.465107841932088,
+        "gradient": 0.01746230758726597,
+        "frame_bit_accuracy": 0.7761651277542114,
+        "top1_accuracy": 0.125
+      },
+      {
+        "step": 200,
+        "loss": 6.448403835296631,
+        "bpc": 9.303080234831821,
+        "gradient": 0.01794017292559147,
+        "frame_bit_accuracy": 0.7992659211158752,
+        "top1_accuracy": 0.173828125
+      },
+      {
+        "step": 300,
+        "loss": 6.355340957641602,
+        "bpc": 9.168818882748054,
+        "gradient": 0.013832743279635906,
+        "frame_bit_accuracy": 0.806270182132721,
+        "top1_accuracy": 0.171875
+      },
+      {
+        "step": 400,
+        "loss": 6.31356954574585,
+        "bpc": 9.108555473955123,
+        "gradient": 0.014725125394761562,
+        "frame_bit_accuracy": 0.8064048886299133,
+        "top1_accuracy": 0.169921875
+      },
+      {
+        "step": 500,
+        "loss": 6.32572078704834,
+        "bpc": 9.12608600952287,
+        "gradient": 0.016869664192199707,
+        "frame_bit_accuracy": 0.8127020597457886,
+        "top1_accuracy": 0.2109375
+      },
+      {
+        "step": 600,
+        "loss": 6.422933578491211,
+        "bpc": 9.266334421648473,
+        "gradient": 0.020111780613660812,
+        "frame_bit_accuracy": 0.8059671521186829,
+        "top1_accuracy": 0.18359375
+      },
+      {
+        "step": 700,
+        "loss": 6.294045925140381,
+        "bpc": 9.080388843327416,
+        "gradient": 0.014334915205836296,
+        "frame_bit_accuracy": 0.8182246685028076,
+        "top1_accuracy": 0.234375
+      },
+      {
+        "step": 800,
+        "loss": 6.322196006774902,
+        "bpc": 9.12100082650216,
+        "gradient": 0.014650585129857063,
+        "frame_bit_accuracy": 0.8156654238700867,
+        "top1_accuracy": 0.1953125
+      },
+      {
+        "step": 900,
+        "loss": 6.368492126464844,
+        "bpc": 9.18779200879124,
+        "gradient": 0.015154816210269928,
+        "frame_bit_accuracy": 0.8117928504943848,
+        "top1_accuracy": 0.197265625
+      },
+      {
+        "step": 1000,
+        "loss": 6.3289618492126465,
+        "bpc": 9.130761873834528,
+        "gradient": 0.01384185440838337,
+        "frame_bit_accuracy": 0.8171807527542114,
+        "top1_accuracy": 0.22265625
+      }
+    ],
+    "peak_gradient": 0.23651452362537384,
+    "elapsed_seconds": 4.074721300014062,
+    "optimizer_bytes": 593928,
+    "backward_calls": 1000
+  },
+  "initial_pattern_digest": "295ed25285a6b24f2a00ede5f384fb16cae194a134bfb5f06f758a98783f2960",
+  "final_pattern_digest": "662a8c2a8051dd820a3de090949198be787b84348157e8e790bb4a687b37be25",
+  "exact_relation_103b_evaluation": {
+    "baseline_bpc": 3.615442267619685,
+    "candidate_bpc": 3.61534341749449,
+    "bpc_delta": -9.885012519484974e-05,
+    "baseline_active_bpc": 4.484546446778487,
+    "candidate_active_bpc": 4.441165363264404,
+    "active_bpc_gain": 0.04338108351408281,
+    "active_tokens": 112,
+    "tokens": 49152,
+    "active_fraction": 0.0022786458333333335,
+    "active_argmax_change": 0.05357142857142857,
+    "mean_priors_per_active": 1.0
+  },
+  "shared_pattern_103c_evaluation": {
+    "baseline_bpc": 3.615442267619685,
+    "candidate_bpc": 3.6123389644093638,
+    "bpc_delta": -0.003103303210320989,
+    "baseline_active_bpc": 3.414334510131085,
+    "candidate_active_bpc": 3.386525292374712,
+    "active_bpc_gain": 0.02780921775637334,
+    "active_tokens": 5485,
+    "active_fraction": 0.11159261067708333,
+    "active_argmax_change": 0.10683682771194165,
+    "baseline_heldout_bpc": 3.359657016645651,
+    "candidate_heldout_bpc": 3.3331707114414724,
+    "heldout_active_bpc_gain": 0.026486305204178717,
+    "heldout_active_tokens": 1002,
+    "heldout_argmax_change": 0.11477045908183632,
+    "tokens": 49152
+  },
+  "generation": {
+    "runs": [
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람에게 있어서 그 사람의 이야기를 듣는 것은 아니다. 그러나 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에게 있",
+        "repeat4": 0.32799999999999996,
+        "unique_char_ratio": 0.3125,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에",
+        "repeat4": 0.20799999999999996,
+        "unique_char_ratio": 0.328125,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 그 사람 모두 그 사이에 그 사람이 있을 수 있을 거야. 그래서 그 사람이 그 사람 때문에 그 사람이 그렇게 하면 그 사람이 그 사람에게 있어서 그 사람에게 그 사람을 만나",
+        "repeat4": 0.30400000000000005,
+        "unique_char_ratio": 0.28125,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 생각에 대해 알아차리는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람은 그 사람에게 있어서 자신의 가치를 가지고 있는 것이다. 그러나 그것은 ",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다. 그녀는 그녀에게 그를 쓰는 것이 아니었다. 그녀는 그녀",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 없었다. 그녀는 그녀에게 말을 하지 않았다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을",
+        "repeat4": 0.41600000000000004,
+        "unique_char_ratio": 0.2265625,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 죽음이라는 것이다.\n그렇다는 이유로 그녀에게는 그 시대에 대한 두려움 속에서 나타나는 인간적 관계라고 보면 그의 자연 속에서 죽어지고 있는 것이다. 그런데 그는 그에게 자아가 필차 없이 아마만큼 오죽하도록 한다. 지금은 지나가고",
+        "repeat4": 0.040000000000000036,
+        "unique_char_ratio": 0.4453125,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 매우 중요한 일이 많았다. 이를 통해 사용하는 시각 원리에 해당한 방법으로 이미 가치가 적절하지 않을 것이다. 그래서 나는 새로운 시간에 일하는 것에 매우 중요한 점에서 벗어버렸을 뿐이라고 생각하기에 이름을 제대로 알려준다.\n\"",
+        "repeat4": 0.040000000000000036,
+        "unique_char_ratio": 0.4921875,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 아는 그는 대교를 들어보지 못하지만 우리는 그들이 이 일을 시작했다. 그들은 자신들의 자아에서 벗어나 어머니를 다시 이야기하더라도 계생의 그것이 끝나지 않았다. 그리하여 이제 우리 아버지의 눈에서 이들도 내일 어린 집에서 세상에",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.421875,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 아이의 인생을 살 때 자연의 사랑으로 삼고 싶은 남의 눈을 보는가 봅니다. 부모의 의지를 보거나 그것을 주님의 속셈을 만들고자 어느 정도 그가 할 수 있는 것은 무엇이라는 것을 알지 못합니다. 그러나 마는 사람을 인정할 만했는지",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.4609375,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 별로 없었고 아이들의 눈에 시원한 노래를 기다리고 있음을 알아차리고 있었다.\n\"그래, 아무리 그렇게 생각하며 자네 할 일밖에 없었는데, 일단 내 생각에 두려고 하면 이제 뭐하셨군. 거지의 눈에 보였다고 생각하라고. 그게 더 사실",
+        "repeat4": 0.03200000000000003,
+        "unique_char_ratio": 0.484375,
+        "activations": 0
+      },
+      {
+        "arm": "baseline",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 마치 인도에서 사라진 수필들을 불러 보낸 것 같았다.\n어느 이들은 이제는 하루 가시오를 보자 사이에 걸음을 멈추었다. 조금 더 자연스럽게 사랑했을 만큼 내 눈에 보이지 않았다. 그러나 나는 사람들이 어디 있는지 알지도 모르는 것",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5078125,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람에게 있어서 그 사람의 이야기를 듣는 것은 아니다. 그러나 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에게 있",
+        "repeat4": 0.32799999999999996,
+        "unique_char_ratio": 0.3125,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에",
+        "repeat4": 0.20799999999999996,
+        "unique_char_ratio": 0.328125,
+        "activations": 5
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛이 그녀의 눈에 보였다.\n\"그래, 그 사람은 그 사람 모두 그 사이에 그 사람이 있을 수 있을 거야. 그래서 그 사람이 그 사람 때문에 그 사람이 그렇게 하면 그 사람이 그 사람에게 있어서 그 사람에게 그 사람을 만나",
+        "repeat4": 0.30400000000000005,
+        "unique_char_ratio": 0.28125,
+        "activations": 3
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 생각에 대해 알아차리는 것이 아니라 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람은 그 사람에게 있어서 자신의 가치를 가지고 있는 것이다. 그러나 그것은 ",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125,
+        "activations": 2
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다. 그녀는 그녀에게 그를 쓰는 것이 아니었다. 그녀는 그녀",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 없었다. 그녀는 그녀에게 말을 하지 않았다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을",
+        "repeat4": 0.41600000000000004,
+        "unique_char_ratio": 0.2265625,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 죽음이라는 것이다.\n그렇다는 이유로 그녀에게는 그 시대에 대한 두려움 속에서 나타나는 인간적 관계라고 보면 그의 자연 속에서 죽어지고 있는 것이다. 그런데 그는 그에게 자아가 필차 없이 아마만큼 오죽하도록 한다. 지금은 지나가고",
+        "repeat4": 0.040000000000000036,
+        "unique_char_ratio": 0.4453125,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 매우 중요한 일이 많았다. 이를 통해 사용하는 시각 원리에 해당한 방법으로 이미 가치가 적절하지 않을 것이다. 그래서 나는 새로운 시간에 일하는 것에 매우 중요한 점에서 벗어버렸을 뿐이라고 생각하기에 이름을 제대로 알려준다.\n\"",
+        "repeat4": 0.040000000000000036,
+        "unique_char_ratio": 0.4921875,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 아는 그는 대교를 들어보지 못하지만 우리는 그들이 이 일을 시작했다. 그들은 자신들의 자아에서 벗어나 어머니를 다시 이야기하더라도 계생의 그것이 끝나지 않았다. 그리하여 이제 우리 아버지의 눈에서 이들도 내일 어린 집에서 세상에",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.421875,
+        "activations": 2
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 아이의 인생을 살 때 자연의 사랑으로 삼고 싶은 남의 눈을 보는가 봅니다. 부모의 의지를 보거나 그것을 주님의 속셈을 만들고자 어느 정도 그가 할 수 있는 것은 무엇이라는 것을 알지 못합니다. 그러나 마는 사람을 인정할 만했는지",
+        "repeat4": 0.008000000000000007,
+        "unique_char_ratio": 0.4609375,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 별로 없었고 아이들의 눈에 시원한 노래를 기다리고 있음을 알아차리고 있었다.\n\"그래, 아무리 그렇게 생각하며 자네 할 일밖에 없었는데, 일단 내 생각에 두려고 하면 이제 뭐하셨군. 거지의 눈에 보였다고 생각하라고. 그게 더 사실",
+        "repeat4": 0.03200000000000003,
+        "unique_char_ratio": 0.484375,
+        "activations": 0
+      },
+      {
+        "arm": "relation-103B",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 마치 인도에서 사라진 수필들을 불러 보낸 것 같았다.\n어느 이들은 이제는 하루 가시오를 보자 사이에 걸음을 멈추었다. 조금 더 자연스럽게 사랑했을 만큼 내 눈에 보이지 않았다. 그러나 나는 사람들이 어디 있는지 알지도 모르는 것",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5078125,
+        "activations": 0
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을 것이다. 그러나 그 사람에게 있어서 그 사람의 이야기를 듣는 것은 아니다. 그러나 그 사람에게 있어서 그 사람의 생각을 갖게 된다. 그러나 그 사람에게 있",
+        "repeat4": 0.32799999999999996,
+        "unique_char_ratio": 0.3125,
+        "activations": 0
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 하나의 이미지를 이루어 내는 것이다. 그러나 그것은 그 사람의 삶을",
+        "repeat4": 0.248,
+        "unique_char_ratio": 0.3359375,
+        "activations": 27
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 아이들이 나타나 있었다. 그러나 그 사람은 그 사람들에게 그 사람들을 보면 그 사람들이 그 사람을 이해하지 못하는 사람이 있었다. 그러나 그는 그 사람들에게 그들을 대하는 것이 아니라 그 사람에게 그 사람이 있었다. 그는 그녀에",
+        "repeat4": 0.32799999999999996,
+        "unique_char_ratio": 0.234375,
+        "activations": 60
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 하는 것은 아니지만 그 사람에게 그 사랑을 하는 것이 아니라 그 사랑에 대한 사랑이 없는 것이다. 그러나 그대는 그대의 사랑에 대한 그대의 인간이 그대의 인간이 존재하는 것이다. 그러한 사랑은 그대의 인간이 존재하는 ",
+        "repeat4": 0.352,
+        "unique_char_ratio": 0.234375,
+        "activations": 54
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다. 그녀는 그녀에게 그를 쓰는 것이 아니었다. 그녀는 그녀",
+        "repeat4": 0.22399999999999998,
+        "unique_char_ratio": 0.328125,
+        "activations": 4
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 없었다. 그녀는 그녀에게 말을 하지 않았다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 말을",
+        "repeat4": 0.41600000000000004,
+        "unique_char_ratio": 0.2265625,
+        "activations": 4
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 죽음이라는 것이다.\n그렇다는 이유로 그녀에게는 그 시대에 대한 두려움 속에서 나타나는 인간적 관계라고 보면 그의 자연 속에서 죽어지고 있는 것이다. 그런데 그는 그에게 자아가 필차 없이 아마만큼 오죽하도록 한다. 지금은 지나가고",
+        "repeat4": 0.040000000000000036,
+        "unique_char_ratio": 0.4453125,
+        "activations": 0
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 매우 중요한 일이 많았다. 이를 통해 사용하는 시각 원리에 해당한 방법으로 이미 가치가 적어지고 있다.\n이것은 이미 그가 가장 잘 알지만 모든 경우를 말하는 것은 이 점에 대다수의 경우가 많다. 한편 그럴 경우에는 아마추어가 많",
+        "repeat4": 0.016000000000000014,
+        "unique_char_ratio": 0.453125,
+        "activations": 11
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 머리와 거울의 얼굴에는 마루에 대었다.\n그런데 나는 이렇게 기억하며 사는 모습을 보며, 그리고 거짓말을 하며 죽었다.\n\"그는 남들이 하나님을 이렇게 이야식을 나누는 거야. 내가 오빠는 그대로가 나를 믿고 있네. 내가 왜 ",
+        "repeat4": 0.040000000000000036,
+        "unique_char_ratio": 0.4453125,
+        "activations": 50
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 아이의 인생을 살 때 자기 어려움으로 상상력이 존재하는 것이다.\n그렇지만 이론적 감정이 있을 것은 없다.\n\"만일에는 너무 오랫동안 사는 사람, 남자는 그 말을 듣지 말아라.\"\n\"그건 그만큼 아버지를 위해 저 목이로구나 만난단 말",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5078125,
+        "activations": 33
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 별로 없었고 아이들의 눈에 시원한 노래를 기다리고 있음을 알아차리고 있었다.\n\"그래, 아무리 그렇게 생각하며 자네 할 일밖에 없었는데, 일단 내 생각에 두려고 하면 이제 뭐하셨군. 거지의 눈에 보였다고 생각하라고. 그게 더 사실",
+        "repeat4": 0.03200000000000003,
+        "unique_char_ratio": 0.484375,
+        "activations": 4
+      },
+      {
+        "arm": "shared-103C",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 마치 인도에서 사라진 수필들을 불러 보낸 것 같았다.\n어느 이들은 이제는 하루 가시오를 보자 사이에 걸음을 멈추었다. 조금 더 자연스럽게 사랑했을 만큼 내 눈에 보이지 않았다. 그러나 나는 사람들이 어디 있는지 알지도 모르는 것",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5078125,
+        "activations": 4
+      }
+    ],
+    "summary": {
+      "baseline_greedy": {
+        "repeat4": 0.28400000000000003,
+        "unique_char_ratio": 0.30078125,
+        "activations": 0
+      },
+      "baseline_sample": {
+        "repeat4": 0.021333333333333353,
+        "unique_char_ratio": 0.46875,
+        "activations": 0
+      },
+      "relation-103B_greedy": {
+        "repeat4": 0.28400000000000003,
+        "unique_char_ratio": 0.30078125,
+        "activations": 10
+      },
+      "relation-103B_sample": {
+        "repeat4": 0.021333333333333353,
+        "unique_char_ratio": 0.46875,
+        "activations": 2
+      },
+      "shared-103C_greedy": {
+        "repeat4": 0.316,
+        "unique_char_ratio": 0.2786458333333333,
+        "activations": 149
+      },
+      "shared-103C_sample": {
+        "repeat4": 0.021333333333333353,
+        "unique_char_ratio": 0.4739583333333333,
+        "activations": 102
+      }
+    },
+    "greedy_changed_prompts": [
+      "인공지능 컴퓨터는",
+      "소년이 문을 열자",
+      "부엌에서 어머니가"
+    ]
+  },
+  "repeat4": {
+    "baseline": 0.28400000000000003,
+    "relation_103b": 0.28400000000000003,
+    "shared_103c": 0.316,
+    "shared_vs_baseline": 0.03199999999999997
+  },
+  "gates": {
+    "exact_address_not_learned_or_vectorized": true,
+    "bp_only_shared_binary_pattern": true,
+    "enough_heldout_pair_tokens": true,
+    "heldout_pair_transfer": false,
+    "all_relation_active_improvement": true,
+    "coverage_expansion": true,
+    "overall_bpc_non_degradation": true,
+    "greedy_repeat_non_degradation": false,
+    "generation_read_active": true,
+    "generation_top1_changed": true,
+    "frozen_101_body": true,
+    "finite_gradient": true
+  },
+  "verdict": "SHARED_BINARY_RELATION_PATTERN_FAIL",
+  "colab_authorized": false,
+  "pattern_checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_103c_shared_binary_relation_pattern.pt",
+  "pattern_checkpoint_sha256": "51a7be301976bb4ba375e3dc6b506a631cbd8b24ea47444100f9b4516db1787b"
+}

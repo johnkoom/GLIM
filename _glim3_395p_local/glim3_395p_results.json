@@ -1,0 +1,379 @@
+{
+  "code_version": "GLIM3_395P_CCTC_RELATION_STATE_RECALL_V1_HARNESS_FIX",
+  "code_sha256": "1ae89709ded5e4989bd90442273948ba3d680cae00f162a638106d04f1d48b27",
+  "card_sha256": "3169748754fbd5b96565c724ed71745a017b7cb43a6364b15e30c985462d41a4",
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus_20MB": "719024616418224b48ccb0cf6eca4b2a57cce6df7b486043a74ff228e1618089",
+    "vocabulary": "a08a2c0b269042f0f87bd7a24bd499b895ef92ae8e55b297319e7e1b7aacb112",
+    "labels": "d6dc493d69331756e6a1ef80455aee9b73d316287d5bedec611af3d60a2a61e2",
+    "code": "1ae89709ded5e4989bd90442273948ba3d680cae00f162a638106d04f1d48b27",
+    "card": "3169748754fbd5b96565c724ed71745a017b7cb43a6364b15e30c985462d41a4",
+    "graph_20MB_structural": "28bd4b31d3cc816dc329a8d194ed4f15cb902a4f7f17c3a25471fec7b4bc99f1"
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "device": "cuda",
+    "fp32_only": true,
+    "cctc_hops_changed": false,
+    "backprop_in_attachment": false,
+    "body_was_bp_trained": true,
+    "external_model_or_embedding": false,
+    "candidate_set_used": false,
+    "recall_coefficient": 1,
+    "top_k_or_threshold": null
+  },
+  "query_audit": {
+    "scan": {
+      "raw_lines": 75629,
+      "bytes_read": 19999462,
+      "duplicates_removed": 387,
+      "unique_documents": 75242,
+      "training_documents": 74493,
+      "test_documents": {
+        "기존": 390,
+        "추가": 346
+      },
+      "small_boundary_crossing_documents_excluded_from_10MB": 1,
+      "large_boundary_truncated_documents_excluded": 1,
+      "complete_line_boundary": true
+    },
+    "raw_direct_pairs": 694682,
+    "query_count": 512,
+    "eligible_documents": {
+      "기존": 256,
+      "추가": 256
+    },
+    "source_derangement": {
+      "seed": 334401,
+      "bins": 46,
+      "singletons": 7,
+      "fixed_points": 7
+    },
+    "source_activation": {
+      "source_activation_cache_size": 5064,
+      "source_activation_positive_count": 5061,
+      "source_control_activation_cache_size": 2881,
+      "source_control_activation_positive_count": 2880,
+      "all_selected_source_controls_positive": true,
+      "active_test_source_fixed_count": 6,
+      "active_test_source_fixed_rate": 0.0011855364552459987
+    }
+  },
+  "document_audit": {
+    "read_bytes": 19999462,
+    "raw_lines": 75629,
+    "duplicates_removed": 387,
+    "documents_recovered": 512,
+    "documents_missing": 0
+  },
+  "model_parity": {
+    "characters": 32,
+    "logits_bit_exact": true,
+    "state_bit_exact": true,
+    "max_logit_abs_difference": 0.0,
+    "max_state_abs_difference": 0.0
+  },
+  "activation": {
+    "strict_unseen_queries": 512,
+    "documents_recovered": 512,
+    "common_activation_rate": 0.767578125,
+    "active_queries": 393,
+    "mean_positive_relation_states": 9.05859375,
+    "main_vs_relation_shuffle_recall_state_change_rate_active": 0.9872773536895675,
+    "main_vs_frozen_argmax_change_rate": 0.314453125,
+    "vote_slow_rows": 128,
+    "vote_slow_mismatches": 0,
+    "derived_binary_state_errors": 0,
+    "raw_six_bit_fixed_word_errors": 0,
+    "output_frame_errors_all_arms": 0,
+    "unknown_input_character_rate": 0.0,
+    "relation_weight_right_shifts": {
+      "0": 393
+    }
+  },
+  "activation_gates": {
+    "strict_unseen_512": true,
+    "documents_512": true,
+    "strict_checkpoint_load_and_fp32_full_step_exact": true,
+    "activation_ge_20pct": true,
+    "ownership_state_change_ge_20pct": true,
+    "main_output_change_ge_20pct": true,
+    "binary_state_exact": true,
+    "raw_six_bit_fixed_word_exact": true,
+    "valid_output_frames": true,
+    "vote_128_exact": true
+  },
+  "verdict": "GLIM3_395P_CCTC_RELATION_STATE_RECALL_FAIL",
+  "performance_opened": true,
+  "labels_loaded_after_activation": true,
+  "metrics": {
+    "frozen": {
+      "first_character_exact": 0.126953125,
+      "first_character_exact_count": 65,
+      "target_bits_per_character": 7.302867889404297,
+      "active_first_character_exact": 0.1272264631043257,
+      "active_target_bits_per_character": 7.333147048950195
+    },
+    "main": {
+      "first_character_exact": 0.095703125,
+      "first_character_exact_count": 49,
+      "target_bits_per_character": 7.5797882080078125,
+      "active_first_character_exact": 0.08651399491094147,
+      "active_target_bits_per_character": 7.6939191818237305
+    },
+    "relation_shuffle": {
+      "first_character_exact": 0.103515625,
+      "first_character_exact_count": 53,
+      "target_bits_per_character": 7.551144599914551,
+      "active_first_character_exact": 0.09669211195928754,
+      "active_target_bits_per_character": 7.656602382659912
+    },
+    "uniform_recall": {
+      "first_character_exact": 0.099609375,
+      "first_character_exact_count": 51,
+      "target_bits_per_character": 7.583188533782959,
+      "active_first_character_exact": 0.0916030534351145,
+      "active_target_bits_per_character": 7.6983489990234375
+    },
+    "recent_recall": {
+      "first_character_exact": 0.09765625,
+      "first_character_exact_count": 50,
+      "target_bits_per_character": 7.588080406188965,
+      "active_first_character_exact": 0.089058524173028,
+      "active_target_bits_per_character": 7.704722881317139
+    }
+  },
+  "differences": {
+    "strongest_exact_recall_control": "relation_shuffle",
+    "strongest_bits_recall_control": "relation_shuffle",
+    "main_minus_frozen_exact_pp": -3.125,
+    "main_minus_strongest_control_exact_pp": -0.78125,
+    "main_minus_frozen_exact_bootstrap95_pp": [
+      -4.8828125,
+      -1.3671875
+    ],
+    "main_minus_strongest_control_exact_bootstrap95_pp": [
+      -2.34375,
+      0.78125
+    ],
+    "main_minus_frozen_target_bits": 0.2769206166267395,
+    "main_minus_strongest_control_target_bits": 0.028643541038036346,
+    "main_minus_frozen_target_bits_bootstrap95": [
+      0.18726675137877463,
+      0.36759263649582863
+    ],
+    "main_minus_strongest_control_target_bits_bootstrap95": [
+      -0.0420901264064014,
+      0.09975597131997346
+    ],
+    "main_minus_frozen_exact_count": -16
+  },
+  "performance_gates": {
+    "exact_main_minus_frozen_ge_1pp": false,
+    "exact_main_minus_control_ge_1pp": false,
+    "exact_main_minus_frozen_ci_low_gt_0": false,
+    "exact_main_minus_control_ci_low_gt_0": false,
+    "bits_main_minus_frozen_le_minus_002": false,
+    "bits_main_minus_control_le_minus_002": false,
+    "bits_main_minus_frozen_ci_high_lt_0": false,
+    "bits_main_minus_control_ci_high_lt_0": false,
+    "actual_output_at_least_five_more_than_frozen": false,
+    "actual_output_not_below_strongest_control": false
+  },
+  "candidate_free_output_examples": [
+    {
+      "query_id": 0,
+      "source": "것입니다",
+      "target_word": "백",
+      "target_first_character": "백",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "그",
+      "recent_recall": "그"
+    },
+    {
+      "query_id": 1,
+      "source": "조직이",
+      "target_word": "관리하는",
+      "target_first_character": "관",
+      "active": false,
+      "frozen": "있",
+      "main": "있",
+      "relation_shuffle": "있",
+      "uniform_recall": "있",
+      "recent_recall": "있"
+    },
+    {
+      "query_id": 2,
+      "source": "차를",
+      "target_word": "마시지",
+      "target_first_character": "마",
+      "active": true,
+      "frozen": "주",
+      "main": "주",
+      "relation_shuffle": "내",
+      "uniform_recall": "주",
+      "recent_recall": "내"
+    },
+    {
+      "query_id": 3,
+      "source": "심정으로",
+      "target_word": "하늘을",
+      "target_first_character": "하",
+      "active": true,
+      "frozen": "이",
+      "main": "이",
+      "relation_shuffle": "이",
+      "uniform_recall": "이",
+      "recent_recall": "이"
+    },
+    {
+      "query_id": 4,
+      "source": "후",
+      "target_word": "아기의",
+      "target_first_character": "아",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "이",
+      "recent_recall": "이"
+    },
+    {
+      "query_id": 5,
+      "source": "정리할",
+      "target_word": "기회가",
+      "target_first_character": "기",
+      "active": false,
+      "frozen": "수",
+      "main": "수",
+      "relation_shuffle": "수",
+      "uniform_recall": "수",
+      "recent_recall": "수"
+    },
+    {
+      "query_id": 6,
+      "source": "있다",
+      "target_word": "변화와",
+      "target_first_character": "변",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "그",
+      "recent_recall": "그"
+    },
+    {
+      "query_id": 7,
+      "source": "바르게",
+      "target_word": "이해하고",
+      "target_first_character": "이",
+      "active": true,
+      "frozen": "하",
+      "main": "하",
+      "relation_shuffle": "하",
+      "uniform_recall": "하",
+      "recent_recall": "하"
+    },
+    {
+      "query_id": 8,
+      "source": "얼굴은",
+      "target_word": "땀으로",
+      "target_first_character": "땀",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "그",
+      "recent_recall": "눈"
+    },
+    {
+      "query_id": 9,
+      "source": "마침내",
+      "target_word": "믿지",
+      "target_first_character": "믿",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "그",
+      "recent_recall": "그"
+    },
+    {
+      "query_id": 10,
+      "source": "생산할",
+      "target_word": "때의",
+      "target_first_character": "때",
+      "active": true,
+      "frozen": "수",
+      "main": "수",
+      "relation_shuffle": "수",
+      "uniform_recall": "수",
+      "recent_recall": "수"
+    },
+    {
+      "query_id": 11,
+      "source": "버는",
+      "target_word": "재능은",
+      "target_first_character": "재",
+      "active": false,
+      "frozen": "사",
+      "main": "사",
+      "relation_shuffle": "사",
+      "uniform_recall": "사",
+      "recent_recall": "사"
+    },
+    {
+      "query_id": 12,
+      "source": "부하들을",
+      "target_word": "시켜",
+      "target_first_character": "시",
+      "active": true,
+      "frozen": "위",
+      "main": "이",
+      "relation_shuffle": "이",
+      "uniform_recall": "이",
+      "recent_recall": "위"
+    },
+    {
+      "query_id": 13,
+      "source": "다가섰다",
+      "target_word": "그러고는",
+      "target_first_character": "그",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "그",
+      "recent_recall": "그"
+    },
+    {
+      "query_id": 14,
+      "source": "친구와",
+      "target_word": "오랫동안",
+      "target_first_character": "오",
+      "active": false,
+      "frozen": "함",
+      "main": "함",
+      "relation_shuffle": "함",
+      "uniform_recall": "함",
+      "recent_recall": "함"
+    },
+    {
+      "query_id": 15,
+      "source": "것만으로는",
+      "target_word": "네모",
+      "target_first_character": "네",
+      "active": true,
+      "frozen": "그",
+      "main": "그",
+      "relation_shuffle": "그",
+      "uniform_recall": "그",
+      "recent_recall": "그"
+    }
+  ],
+  "elapsed_seconds": 59.13048380007967
+}

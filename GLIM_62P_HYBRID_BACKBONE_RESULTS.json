@@ -1,0 +1,328 @@
+{
+  "experiment": "GLIM_62P_HYBRID_BACKBONE",
+  "mode": "run",
+  "status": "complete",
+  "contract": {
+    "source_characters": 500000,
+    "source_fraction_of_reference": 0.000519359730166943,
+    "frame_width": 58,
+    "vocab_size": 2561,
+    "steps_per_arm": 60,
+    "sequence_length": 128,
+    "batch_size": 8,
+    "holdout_characters": [
+      "테",
+      "펴",
+      "놓",
+      "밀",
+      "토",
+      "압",
+      "봐",
+      "됩",
+      "빼",
+      "틀",
+      "답",
+      "송",
+      "슈",
+      "왔",
+      "네",
+      "덕",
+      "쪽",
+      "헌",
+      "깜",
+      "석",
+      "앗",
+      "쳐",
+      "녀",
+      "티"
+    ],
+    "shuffle_changed_used_row_rate": 0.9918533563613892
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "device": "NVIDIA GeForce RTX 3060 Ti"
+  },
+  "stage1": {
+    "arms": [
+      {
+        "kind": "hawk2",
+        "condition": "true",
+        "parameters_total": 432833,
+        "parameters_backbone": 178560,
+        "direct_activation": {
+          "loss_bpc": 11.382859552409732,
+          "activation_delta_mean_abs": 0.16080598533153534,
+          "backbone_grad_norm": 0.2460157416313082,
+          "finite": true,
+          "input_dtype": "torch.int64",
+          "input_container": "list[int] -> torch.long tensor",
+          "frame_width": 58
+        },
+        "initial_validation_bpc": 11.368594865913577,
+        "final_validation_bpc": 4.491427849976031,
+        "validation_bpc_improvement": 6.877167015937546,
+        "validation_tokens": 8173,
+        "unseen_context_bpc": 8.026884122236805,
+        "unseen_context_tokens": 145,
+        "training": {
+          "steps": 60,
+          "loss_bpc_first": 11.382859552409732,
+          "loss_bpc_last": 4.6795055283421085,
+          "loss_bpc_mean_last_10": 4.572725903177253,
+          "characters": 61378,
+          "elapsed_seconds": 6.552909199963324,
+          "characters_per_second": 9366.526855025479,
+          "gpu_peak_bytes": 90278912
+        },
+        "branch_diagnostics": null,
+        "generation": {
+          "prompt": "인공지능 기술은",
+          "generated": " 사회 표현을 수 있다. ����������������������������������",
+          "trigram_repetition_rate": 0.6739130434782609,
+          "unique_character_ratio": 0.22916666666666666,
+          "valid_character_ratio": 0.2916666666666667
+        },
+        "direct_gate_pass": true,
+        "elapsed_seconds": 13.29662759997882
+      },
+      {
+        "kind": "hawk2",
+        "condition": "shuffle",
+        "parameters_total": 432833,
+        "parameters_backbone": 178560,
+        "direct_activation": {
+          "loss_bpc": 11.34215401067292,
+          "activation_delta_mean_abs": 0.159966841340065,
+          "backbone_grad_norm": 0.24695972370144242,
+          "finite": true,
+          "input_dtype": "torch.int64",
+          "input_container": "list[int] -> torch.long tensor",
+          "frame_width": 58
+        },
+        "initial_validation_bpc": 11.353515192753514,
+        "final_validation_bpc": 4.606603469276474,
+        "validation_bpc_improvement": 6.74691172347704,
+        "validation_tokens": 8173,
+        "unseen_context_bpc": 8.555813524575013,
+        "unseen_context_tokens": 145,
+        "training": {
+          "steps": 60,
+          "loss_bpc_first": 11.34215401067292,
+          "loss_bpc_last": 4.86304782110001,
+          "loss_bpc_mean_last_10": 4.698354895669732,
+          "characters": 61378,
+          "elapsed_seconds": 6.415545900003053,
+          "characters_per_second": 9567.073629692337,
+          "gpu_peak_bytes": 90278912
+        },
+        "branch_diagnostics": null,
+        "generation": null,
+        "direct_gate_pass": true,
+        "elapsed_seconds": 6.92668659996707
+      },
+      {
+        "kind": "hawk1_mlp",
+        "condition": "true",
+        "parameters_total": 404828,
+        "parameters_backbone": 150555,
+        "direct_activation": {
+          "loss_bpc": 11.372325959009686,
+          "activation_delta_mean_abs": 0.1290280520915985,
+          "backbone_grad_norm": 0.19540845537397025,
+          "finite": true,
+          "input_dtype": "torch.int64",
+          "input_container": "list[int] -> torch.long tensor",
+          "frame_width": 58
+        },
+        "initial_validation_bpc": 11.359814220359793,
+        "final_validation_bpc": 4.954472315329716,
+        "validation_bpc_improvement": 6.405341905030077,
+        "validation_tokens": 8173,
+        "unseen_context_bpc": 7.445039743112591,
+        "unseen_context_tokens": 145,
+        "training": {
+          "steps": 60,
+          "loss_bpc_first": 11.372325959009686,
+          "loss_bpc_last": 5.101707113806425,
+          "loss_bpc_mean_last_10": 5.0498851982588535,
+          "characters": 61378,
+          "elapsed_seconds": 3.5152505000587553,
+          "characters_per_second": 17460.49107993132,
+          "gpu_peak_bytes": 81898496
+        },
+        "branch_diagnostics": {
+          "gate_mean": 0.37817642092704773,
+          "branch_grad_norm": 0.0391283584996367,
+          "gate_grad_norm": 0.014786423508659332
+        },
+        "generation": {
+          "prompt": "인공지능 기술은",
+          "generated": " 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회",
+          "trigram_repetition_rate": 0.9347826086956522,
+          "unique_character_ratio": 0.0625,
+          "valid_character_ratio": 1.0
+        },
+        "direct_gate_pass": true,
+        "elapsed_seconds": 4.143315299996175
+      },
+      {
+        "kind": "hawk1_mlp",
+        "condition": "shuffle",
+        "parameters_total": 404828,
+        "parameters_backbone": 150555,
+        "direct_activation": {
+          "loss_bpc": 11.328385079644843,
+          "activation_delta_mean_abs": 0.1408306360244751,
+          "backbone_grad_norm": 0.21350154477141783,
+          "finite": true,
+          "input_dtype": "torch.int64",
+          "input_container": "list[int] -> torch.long tensor",
+          "frame_width": 58
+        },
+        "initial_validation_bpc": 11.341256386229535,
+        "final_validation_bpc": 5.055623586912905,
+        "validation_bpc_improvement": 6.28563279931663,
+        "validation_tokens": 8173,
+        "unseen_context_bpc": 7.7649334326197454,
+        "unseen_context_tokens": 145,
+        "training": {
+          "steps": 60,
+          "loss_bpc_first": 11.328385079644843,
+          "loss_bpc_last": 5.240749239618876,
+          "loss_bpc_mean_last_10": 5.156825455219614,
+          "characters": 61378,
+          "elapsed_seconds": 3.756831399980001,
+          "characters_per_second": 16337.704162163554,
+          "gpu_peak_bytes": 81898496
+        },
+        "branch_diagnostics": {
+          "gate_mean": 0.38616400957107544,
+          "branch_grad_norm": 0.0315829730748507,
+          "gate_grad_norm": 0.01376633870993121
+        },
+        "generation": null,
+        "direct_gate_pass": true,
+        "elapsed_seconds": 4.152289999998175
+      },
+      {
+        "kind": "hawk1_xlstm1",
+        "condition": "true",
+        "parameters_total": 404841,
+        "parameters_backbone": 150568,
+        "direct_activation": {
+          "loss_bpc": 11.38566974892483,
+          "activation_delta_mean_abs": 0.13248199224472046,
+          "backbone_grad_norm": 0.2023061982213268,
+          "finite": true,
+          "input_dtype": "torch.int64",
+          "input_container": "list[int] -> torch.long tensor",
+          "frame_width": 58
+        },
+        "initial_validation_bpc": 11.369823780497338,
+        "final_validation_bpc": 4.894538725113384,
+        "validation_bpc_improvement": 6.475285055383954,
+        "validation_tokens": 8173,
+        "unseen_context_bpc": 7.468366378675354,
+        "unseen_context_tokens": 145,
+        "training": {
+          "steps": 60,
+          "loss_bpc_first": 11.38566974892483,
+          "loss_bpc_last": 5.031519274162804,
+          "loss_bpc_mean_last_10": 4.988790012573288,
+          "characters": 61378,
+          "elapsed_seconds": 4.492180700064637,
+          "characters_per_second": 13663.297204210163,
+          "gpu_peak_bytes": 97980928
+        },
+        "branch_diagnostics": {
+          "gate_mean": 0.2042066752910614,
+          "branch_grad_norm": 0.050594857653363016,
+          "gate_grad_norm": 0.022121625544752235
+        },
+        "generation": {
+          "prompt": "인공지능 기술은",
+          "generated": " 것이 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회 사회",
+          "trigram_repetition_rate": 0.8695652173913043,
+          "unique_character_ratio": 0.10416666666666667,
+          "valid_character_ratio": 1.0
+        },
+        "direct_gate_pass": true,
+        "elapsed_seconds": 6.486035699956119
+      },
+      {
+        "kind": "hawk1_xlstm1",
+        "condition": "shuffle",
+        "parameters_total": 404841,
+        "parameters_backbone": 150568,
+        "direct_activation": {
+          "loss_bpc": 11.346016741011297,
+          "activation_delta_mean_abs": 0.12876173853874207,
+          "backbone_grad_norm": 0.20469206831294656,
+          "finite": true,
+          "input_dtype": "torch.int64",
+          "input_container": "list[int] -> torch.long tensor",
+          "frame_width": 58
+        },
+        "initial_validation_bpc": 11.35493510710706,
+        "final_validation_bpc": 5.0232851538690735,
+        "validation_bpc_improvement": 6.331649953237987,
+        "validation_tokens": 8173,
+        "unseen_context_bpc": 7.755007419528668,
+        "unseen_context_tokens": 145,
+        "training": {
+          "steps": 60,
+          "loss_bpc_first": 11.346016741011297,
+          "loss_bpc_last": 5.228090284619468,
+          "loss_bpc_mean_last_10": 5.113024879301344,
+          "characters": 61378,
+          "elapsed_seconds": 4.507221100036986,
+          "characters_per_second": 13617.703378140543,
+          "gpu_peak_bytes": 97980928
+        },
+        "branch_diagnostics": {
+          "gate_mean": 0.258017361164093,
+          "branch_grad_norm": 0.09744958788761957,
+          "gate_grad_norm": 0.031582236154763986
+        },
+        "generation": null,
+        "direct_gate_pass": true,
+        "elapsed_seconds": 5.041118799941614
+      }
+    ],
+    "errors": [],
+    "verdict": {
+      "pass": false,
+      "checks": {
+        "all_direct_gates": true,
+        "overall_bpc_preserved": false,
+        "unseen_bpc_better_than_hawk2": true,
+        "unseen_bpc_better_than_capacity_control": false,
+        "matched_shuffle_advantage": true,
+        "repetition_preserved": false,
+        "gate_active_not_collapsed": true,
+        "xlstm_branch_has_gradient": true
+      },
+      "deltas": {
+        "overall_bpc_vs_hawk2": 0.40311087513735355,
+        "unseen_bpc_vs_hawk2": -0.5585177435614508,
+        "unseen_bpc_vs_mlp_control": 0.023326635562762377,
+        "shuffle_minus_true_unseen_bpc": 0.286641040853314,
+        "repetition_vs_hawk2": 0.19565217391304346
+      }
+    }
+  },
+  "stage2": {
+    "status": "blocked_by_stage1_gate",
+    "reason": "Hawk+xLSTM did not pass every registered stage-1 gate"
+  },
+  "elapsed_seconds": 41.064547699992545,
+  "cost_ledger": {
+    "wall_clock_seconds": 41.064547699992545,
+    "agents_total": 1,
+    "subagents": 0,
+    "stage1_training_characters": 368268,
+    "stage2_training_characters": 0,
+    "classification": "직접발동 축소판"
+  }
+}

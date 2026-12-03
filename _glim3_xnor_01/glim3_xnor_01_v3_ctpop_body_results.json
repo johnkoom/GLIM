@@ -1,0 +1,73 @@
+{
+  "code_version": "GLIM3_XNOR_01_V3_CTPOP_BODY_PROBE_V1",
+  "verdict": "GLIM3_XNOR_01_V3_CTPOP_BODY_FAIL",
+  "performance_opened": false,
+  "mainline_promotion_opened": false,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "data_m": 100,
+    "prompt_start": 970000,
+    "prompt_length": 16,
+    "generate_steps": 32,
+    "num_threads": 8,
+    "single_change": "V2 SWAR popcount -> LLVM ctpop.i64",
+    "output": "PM1 cached FP32 candidate-free full vocabulary",
+    "external_model_or_embedding": false,
+    "candidate_set": false
+  },
+  "llvm_receipt": {
+    "compiled_signatures": 1,
+    "llvm_ctpop_i64": true
+  },
+  "module_equivalence": {
+    "module_count": 41,
+    "unique_shapes": 6,
+    "tested_values": 42251,
+    "mismatches": 0,
+    "max_abs_error": 0.0,
+    "includes_width_58_padding": true
+  },
+  "performance": {
+    "prompt_tokens": 16,
+    "generated_tokens": 32,
+    "rounds": [
+      {
+        "order": ["v2", "v3"],
+        "v2_seconds": 0.8499781000427902,
+        "v3_seconds": 0.9412853999529034,
+        "speed_ratio_v2_over_v3": 0.9029972206998199,
+        "all_values_exact": true
+      },
+      {
+        "order": ["v3", "v2"],
+        "v2_seconds": 0.8797558000078425,
+        "v3_seconds": 0.8738908000523224,
+        "speed_ratio_v2_over_v3": 1.00671136480115,
+        "all_values_exact": true
+      }
+    ],
+    "minimum_speed_ratio_v2_over_v3": 0.9029972206998199,
+    "both_orders_improved": false,
+    "all_end_to_end_values_exact": true,
+    "v3_timed_calls": 3654,
+    "v3_timed_xnor_words": 313202784,
+    "v3_timed_logical_xnor_bits": 19948800000
+  },
+  "gates": {
+    "llvm_ctpop_i64_present": true,
+    "actual_v3_xnor_popcount": true,
+    "all_module_shapes_exact": true,
+    "end_to_end_exact": true,
+    "both_orders_faster": false,
+    "minimum_speedup_ge_1_02": false,
+    "fixed_topology": true,
+    "input_contract": true,
+    "budget_le_600s": true
+  },
+  "elapsed_seconds": 8.831073999986984
+}

@@ -1,0 +1,4591 @@
+{
+  "baseline_signature": {
+    "probe_length": 96,
+    "row_limit_train": 8192,
+    "row_limit_val": 4096,
+    "train_batch": 160,
+    "val_batch": 80
+  },
+  "baselines": {
+    "exact_lags": {
+      "lag16_balanced_bit_accuracy": 0.9999809861183167,
+      "lag1_balanced_bit_accuracy": 0.9942362904548645,
+      "lag4_balanced_bit_accuracy": 0.9988648891448975,
+      "lag64_balanced_bit_accuracy": 0.9999666810035706,
+      "lag_mean_balanced_bit_accuracy": 0.9982622116804123,
+      "next_balanced_bit_accuracy": 0.5263917446136475,
+      "next_top_vocab_accuracy": 0.11877241730690002
+    },
+    "last_only": {
+      "lag16_balanced_bit_accuracy": 0.4999481737613678,
+      "lag1_balanced_bit_accuracy": 0.5152449011802673,
+      "lag4_balanced_bit_accuracy": 0.5016260147094727,
+      "lag64_balanced_bit_accuracy": 0.5000731348991394,
+      "lag_mean_balanced_bit_accuracy": 0.5042230561375618,
+      "next_balanced_bit_accuracy": 0.5197275280952454,
+      "next_top_vocab_accuracy": 0.09685133397579193
+    }
+  },
+  "candidates": {
+    "0599c149f1420bcf": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-C-C-L|src=c,e,b,b|sh=2,4,6,8|rot=0,0,0,0|delta=slot_level|w=1+2d+1n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5240559087093136,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.13373294472694397,
+        "novelty_ratio": 13.373294472694397,
+        "order_sensitivity": 0.08019037544727325,
+        "phase_a_score": 0.579706391017932,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1798,
+        "state_entropy": 0.2337196320295334,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "0a560e355b21e29e": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-C-X|src=c,c,e,b|sh=2,4,6,8|rot=0,0,1,3|delta=slot_event|w=1+0d+2n/1|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.653659707146447,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.2816947400569916,
+        "novelty_ratio": 1.0583269823236492,
+        "order_sensitivity": 0.1364942491054535,
+        "phase_a_score": 0.48525524893142497,
+        "repeat_motion": 0.256169855594635,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2842,
+        "state_entropy": 0.2915206253528595,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "0aca5170bdb45b89": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-C-X|src=c,c,e,b|sh=2,4,6,8|rot=0,0,1,3|delta=slot_level|w=0+1d+1n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8276283336744699,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.2282494306564331,
+        "novelty_ratio": 2.2648176506085713,
+        "order_sensitivity": 0.15535201132297516,
+        "phase_a_score": 0.5985603331683533,
+        "repeat_motion": 0.09078048914670944,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2784,
+        "state_entropy": 0.36910754442214966,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.007442057132720947,
+        "lag16_balanced_bit_accuracy": 0.5133113265037537,
+        "lag1_balanced_bit_accuracy": 0.7875038385391235,
+        "lag4_balanced_bit_accuracy": 0.601952850818634,
+        "lag64_balanced_bit_accuracy": 0.5000187754631042,
+        "lag_mean_balanced_bit_accuracy": 0.6006966978311539,
+        "lag_recovery_fraction_of_exact_oracle": 0.19527529470328475,
+        "next_balanced_bit_accuracy": 0.5271695852279663,
+        "next_top_vocab_accuracy": 0.12873655557632446,
+        "phase_b_score": 0.4125712828804826,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.03188522160053253
+      }
+    },
+    "143f2552b45069d7": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 2,
+        "novelty_write": 0,
+        "rotations": [
+          7,
+          0,
+          0,
+          5
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "L-A-C-X|src=c,c,e,b|sh=2,3,5,7|rot=7,0,0,5|delta=slot_event|w=0+2d+0n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.9393250681387729,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.42185574769973755,
+        "novelty_ratio": 1.0558340253165952,
+        "order_sensitivity": 0.14884158968925476,
+        "phase_a_score": 0.5370607744044753,
+        "repeat_motion": 0.3895474076271057,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1682,
+        "state_entropy": 0.4189223051071167,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "15222e1fff5ebdf1": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-A-A|src=c,c,e,b|sh=1,3,5,7|rot=0,0,1,3|delta=slot_event|w=0+1d+2n/2|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.3947670518335807,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.14147408306598663,
+        "novelty_ratio": 2.157325761837752,
+        "order_sensitivity": 0.018812859430909157,
+        "phase_a_score": 0.47445188578895436,
+        "repeat_motion": 0.05557845160365105,
+        "signature_uniqueness": 1.0,
+        "state_bits": 4698,
+        "state_entropy": 0.17605909705162048,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "18848da4ee97d253": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          5
+        ],
+        "shifts": [
+          0,
+          4,
+          6,
+          0
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "L-A-C-X|src=c,c,e,b|sh=0,4,6,0|rot=0,0,1,5|delta=slot_event|w=0+1d+1n/2|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8937839704033784,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.29266050457954407,
+        "novelty_ratio": 2.8146247292806037,
+        "order_sensitivity": 0.13784123957157135,
+        "phase_a_score": 0.6433018053426619,
+        "repeat_motion": 0.09397851675748825,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.39861178398132324,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.007186591625213623,
+        "lag16_balanced_bit_accuracy": 0.514884889125824,
+        "lag1_balanced_bit_accuracy": 0.7541710734367371,
+        "lag4_balanced_bit_accuracy": 0.595739483833313,
+        "lag64_balanced_bit_accuracy": 0.4999317526817322,
+        "lag_mean_balanced_bit_accuracy": 0.5911817997694016,
+        "lag_recovery_fraction_of_exact_oracle": 0.1760158939958705,
+        "next_balanced_bit_accuracy": 0.526914119720459,
+        "next_top_vocab_accuracy": 0.13511359691619873,
+        "phase_b_score": 0.4046279558260995,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.0382622629404068
+      }
+    },
+    "1bb56ce02b360270": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "C-C-C-C|src=c,c,c,e|sh=1,3,5,7|rot=0,0,1,3|delta=bit|w=1+0d+0n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.28038933806875,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.03157711774110794,
+        "novelty_ratio": 3.1276199880593603,
+        "order_sensitivity": 0.011763649061322212,
+        "phase_a_score": 0.515065375222576,
+        "repeat_motion": 9.621305071050301e-05,
+        "signature_uniqueness": 0.9479166666666666,
+        "state_bits": 986,
+        "state_entropy": 0.1250486671924591,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "1cb2098e136dcd72": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-C-C-L|src=c,e,b,b|sh=2,3,5,7|rot=1,3,5,7|delta=slot_level|w=0+1d+1n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.39114549117351716,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.2082659900188446,
+        "novelty_ratio": 2.762431587862684,
+        "order_sensitivity": 0.0576508603990078,
+        "phase_a_score": 0.5318764373115152,
+        "repeat_motion": 0.06539227068424225,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 1798,
+        "state_entropy": 0.17444394528865814,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "1f6ef87a74172a62": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          7,
+          2,
+          0,
+          2
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-C-X|src=c,c,e,b|sh=1,2,4,6|rot=7,2,0,2|delta=slot_level|w=1+1d+1n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.907247271091178,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.3448406755924225,
+        "novelty_ratio": 1.232399526595653,
+        "order_sensitivity": 0.1395474076271057,
+        "phase_a_score": 0.5363252131312511,
+        "repeat_motion": 0.2698124051094055,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2726,
+        "state_entropy": 0.40461617708206177,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "218fc4ce4bd76410": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-C-C-L|src=c,e,b,b|sh=1,2,4,6|rot=0,0,1,3|delta=bit|w=0+1d+1n/2|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.047142201026537,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.18262989819049835,
+        "novelty_ratio": 12.837273931089701,
+        "order_sensitivity": 0.13240841031074524,
+        "phase_a_score": 0.6687778813114793,
+        "repeat_motion": 0.004226532764732838,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.4670068323612213,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.009454607963562012,
+        "lag16_balanced_bit_accuracy": 0.5060004591941833,
+        "lag1_balanced_bit_accuracy": 0.9834824204444885,
+        "lag4_balanced_bit_accuracy": 0.5875022411346436,
+        "lag64_balanced_bit_accuracy": 0.5006545186042786,
+        "lag_mean_balanced_bit_accuracy": 0.6444099098443985,
+        "lag_recovery_fraction_of_exact_oracle": 0.2837565649078954,
+        "next_balanced_bit_accuracy": 0.5291821360588074,
+        "next_top_vocab_accuracy": 0.14268633723258972,
+        "phase_b_score": 0.4692422881751291,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.04583500325679779
+      }
+    },
+    "2362893736db4e03": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-C-C-L|src=c,e,b,b|sh=1,2,4,6|rot=0,0,1,3|delta=slot_event|w=1+2d+1n/2|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.6542682734099043,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.17509591579437256,
+        "novelty_ratio": 7.442098178174658,
+        "order_sensitivity": 0.06990840286016464,
+        "phase_a_score": 0.5903239536648549,
+        "repeat_motion": 0.013527762144804,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 2030,
+        "state_entropy": 0.29179203510284424,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "27101d2e9cbb3579": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          2,
+          2,
+          1
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "content",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-C-C|src=c,e,c,b|sh=1,3,5,7|rot=0,2,2,1|delta=bit|w=0+1d+0n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.695885532073821,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.3128463923931122,
+        "novelty_ratio": 0.9969535646628468,
+        "order_sensitivity": 0.33315372467041016,
+        "phase_a_score": 0.612373738619634,
+        "repeat_motion": 0.30380237102508545,
+        "signature_uniqueness": 1.0,
+        "state_bits": 986,
+        "state_entropy": 0.7563348412513733,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "28b3728e62d8224a": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-A-A|src=c,e,b,b|sh=2,3,5,7|rot=0,0,1,3|delta=slot_level|w=0+0d+2n/3|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.7938341619176513,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.04760925844311714,
+        "novelty_ratio": 2.7893913600296916,
+        "order_sensitivity": 0.10861171036958694,
+        "phase_a_score": 0.6078792566762314,
+        "repeat_motion": 0.007067973725497723,
+        "signature_uniqueness": 1.0,
+        "state_bits": 4698,
+        "state_entropy": 0.3540359437465668,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.008625686168670654,
+        "lag16_balanced_bit_accuracy": 0.5006870627403259,
+        "lag1_balanced_bit_accuracy": 0.8462442755699158,
+        "lag4_balanced_bit_accuracy": 0.5223314166069031,
+        "lag64_balanced_bit_accuracy": 0.500743567943573,
+        "lag_mean_balanced_bit_accuracy": 0.5925015807151794,
+        "lag_recovery_fraction_of_exact_oracle": 0.17868730360170978,
+        "next_balanced_bit_accuracy": 0.528353214263916,
+        "next_top_vocab_accuracy": 0.13312076032161713,
+        "phase_b_score": 0.4141138499232597,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.036269426345825195
+      }
+    },
+    "2bc9d64c5a699829": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 2
+      },
+      "label": "L-A-C-X|src=c,c,c,e|sh=1,2,4,6|rot=0,0,1,3|delta=bit|w=0+1d+1n/2|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.3413984568063964,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.2537236511707306,
+        "novelty_ratio": 2.8656043108868388,
+        "order_sensitivity": 0.15445402264595032,
+        "phase_a_score": 0.6684473226319367,
+        "repeat_motion": 0.07854106277227402,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.5982398986816406,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.006688475608825684,
+        "lag16_balanced_bit_accuracy": 0.5152469873428345,
+        "lag1_balanced_bit_accuracy": 0.7357875108718872,
+        "lag4_balanced_bit_accuracy": 0.575635552406311,
+        "lag64_balanced_bit_accuracy": 0.5012523531913757,
+        "lag_mean_balanced_bit_accuracy": 0.5819806009531021,
+        "lag_recovery_fraction_of_exact_oracle": 0.15739146167493603,
+        "next_balanced_bit_accuracy": 0.526416003704071,
+        "next_top_vocab_accuracy": 0.12873655557632446,
+        "phase_b_score": 0.394060803345157,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.03188522160053253
+      }
+    },
+    "2c91d460c288466e": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "L-A-C-X|src=c,c,c,e|sh=2,4,6,8|rot=0,0,1,3|delta=slot_level|w=0+2d+1n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8689432136909567,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.2758888900279999,
+        "novelty_ratio": 2.645487668865296,
+        "order_sensitivity": 0.13177981972694397,
+        "phase_a_score": 0.6261783908624919,
+        "repeat_motion": 0.09428659081459045,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.3875332474708557,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.006449759006500244,
+        "lag16_balanced_bit_accuracy": 0.5039999485015869,
+        "lag1_balanced_bit_accuracy": 0.695163369178772,
+        "lag4_balanced_bit_accuracy": 0.571643590927124,
+        "lag64_balanced_bit_accuracy": 0.5000209212303162,
+        "lag_mean_balanced_bit_accuracy": 0.5677069574594498,
+        "lag_recovery_fraction_of_exact_oracle": 0.12849973652823493,
+        "next_balanced_bit_accuracy": 0.5261772871017456,
+        "next_top_vocab_accuracy": 0.12833797931671143,
+        "phase_b_score": 0.378411406328414,
+        "promoted_to_colab": false,
+        "top_vocab_gain_over_last_only": 0.031486645340919495
+      }
+    },
+    "2d7712cf899715b1": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          3,
+          1,
+          5,
+          7
+        ],
+        "shifts": [
+          8,
+          5,
+          1,
+          3
+        ],
+        "sources": [
+          "bound",
+          "bound",
+          "content",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-A-A|src=b,b,c,e|sh=8,5,1,3|rot=3,1,5,7|delta=bit|w=0+1d+1n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.2635758824394585,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.10110853612422943,
+        "novelty_ratio": 2.478493818155469,
+        "order_sensitivity": 0.18754489719867706,
+        "phase_a_score": 0.6457042449871504,
+        "repeat_motion": 0.03079434670507908,
+        "signature_uniqueness": 1.0,
+        "state_bits": 4698,
+        "state_entropy": 0.5635324120521545,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.00823122262954712,
+        "lag16_balanced_bit_accuracy": 0.5271362066268921,
+        "lag1_balanced_bit_accuracy": 0.8431535959243774,
+        "lag4_balanced_bit_accuracy": 0.676304042339325,
+        "lag64_balanced_bit_accuracy": 0.50080406665802,
+        "lag_mean_balanced_bit_accuracy": 0.6368494778871536,
+        "lag_recovery_fraction_of_exact_oracle": 0.2684532597499521,
+        "next_balanced_bit_accuracy": 0.5279587507247925,
+        "next_top_vocab_accuracy": 0.12554803490638733,
+        "phase_b_score": 0.4469666617052429,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.028696700930595398
+      }
+    },
+    "2da0b1a58905b429": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-C-X|src=c,e,b,b|sh=1,2,4,6|rot=0,0,0,0|delta=slot_event|w=0+1d+1n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.001365615478205,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.20721887052059174,
+        "novelty_ratio": 20.721887052059174,
+        "order_sensitivity": 0.12684087455272675,
+        "phase_a_score": 0.6636308674518316,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2726,
+        "state_entropy": 0.4465912878513336,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.00908881425857544,
+        "lag16_balanced_bit_accuracy": 0.5013976097106934,
+        "lag1_balanced_bit_accuracy": 0.920772135257721,
+        "lag4_balanced_bit_accuracy": 0.5212365984916687,
+        "lag64_balanced_bit_accuracy": 0.4994581937789917,
+        "lag_mean_balanced_bit_accuracy": 0.6107161343097687,
+        "lag_recovery_fraction_of_exact_oracle": 0.21555594729165187,
+        "next_balanced_bit_accuracy": 0.5288163423538208,
+        "next_top_vocab_accuracy": 0.13272219896316528,
+        "phase_b_score": 0.4392616906074134,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.03587086498737335
+      }
+    },
+    "310f328968dad3dc": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "edge",
+          "bound",
+          "content",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-C-X|src=e,b,c,b|sh=1,2,4,6|rot=1,3,5,7|delta=slot_event|w=0+1d+0n/1|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.7588751808341254,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.4661121666431427,
+        "novelty_ratio": 1.0261613667220812,
+        "order_sensitivity": 0.15580099821090698,
+        "phase_a_score": 0.5058274200606451,
+        "repeat_motion": 0.4442289173603058,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2784,
+        "state_entropy": 0.33844485878944397,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "36df250c553ee7df": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 2,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          8,
+          8,
+          7,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "C-C-X-L|src=c,c,e,b|sh=8,8,7,6|rot=0,1,3,5|delta=bit|w=0+2d+0n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.9020696799350416,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.6813872456550598,
+        "novelty_ratio": 1.0037602957776506,
+        "order_sensitivity": 0.3799838423728943,
+        "phase_a_score": 0.6323821861535113,
+        "repeat_motion": 0.6688346266746521,
+        "signature_uniqueness": 1.0,
+        "state_bits": 754,
+        "state_entropy": 0.8482893109321594,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "378e3756d5608d01": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "L-A-C-X|src=c,c,e,b|sh=2,4,6,8|rot=0,1,3,5|delta=slot_event|w=0+0d+1n/7|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5981531447279097,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.11135191470384598,
+        "novelty_ratio": 6.991801450910045,
+        "order_sensitivity": 0.02667025849223137,
+        "phase_a_score": 0.5637556021531234,
+        "repeat_motion": 0.005926069337874651,
+        "signature_uniqueness": 0.9583333333333334,
+        "state_bits": 1798,
+        "state_entropy": 0.26676568388938904,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "3e2f5a6388996af2": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_level",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-A-A|src=c,e,b,b|sh=2,3,5,7|rot=0,0,1,3|delta=slot_level|w=0+0d+2n/7|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.7938341619176513,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.04760925844311714,
+        "novelty_ratio": 2.7893913600296916,
+        "order_sensitivity": 0.10861171036958694,
+        "phase_a_score": 0.6078792566762314,
+        "repeat_motion": 0.007067973725497723,
+        "signature_uniqueness": 1.0,
+        "state_bits": 4698,
+        "state_entropy": 0.3540359437465668,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.008625686168670654,
+        "lag16_balanced_bit_accuracy": 0.5006870627403259,
+        "lag1_balanced_bit_accuracy": 0.8462442755699158,
+        "lag4_balanced_bit_accuracy": 0.5223314166069031,
+        "lag64_balanced_bit_accuracy": 0.500743567943573,
+        "lag_mean_balanced_bit_accuracy": 0.5925015807151794,
+        "lag_recovery_fraction_of_exact_oracle": 0.17868730360170978,
+        "next_balanced_bit_accuracy": 0.528353214263916,
+        "next_top_vocab_accuracy": 0.13312076032161713,
+        "phase_b_score": 0.4141138499232597,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.036269426345825195
+      }
+    },
+    "40709ac3c171573a": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "C-C-X-L|src=c,c,e,b|sh=1,2,4,6|rot=0,0,1,3|delta=slot_event|w=1+1d+2n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.230831181767256,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.4188025891780853,
+        "novelty_ratio": 1.6130075745619727,
+        "order_sensitivity": 0.19576148688793182,
+        "phase_a_score": 0.6085208469860626,
+        "repeat_motion": 0.2496408075094223,
+        "signature_uniqueness": 1.0,
+        "state_bits": 754,
+        "state_entropy": 0.5489288568496704,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "40f87d68531cf1cf": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "bound",
+          "edge",
+          "bound",
+          "content"
+        ],
+        "write_cap": 7
+      },
+      "label": "L-A-C-X|src=b,e,b,c|sh=2,4,6,8|rot=1,3,5,7|delta=slot_level|w=0+0d+2n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5722752793728112,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.12071309238672256,
+        "novelty_ratio": 10.140295627796723,
+        "order_sensitivity": 0.09181932359933853,
+        "phase_a_score": 0.5874899112703372,
+        "repeat_motion": 0.0019042971543967724,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 1682,
+        "state_entropy": 0.2552246153354645,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "41ac150ae9d16341": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-C-C-L|src=c,c,c,e|sh=1,2,4,6|rot=0,0,0,0|delta=slot_event|w=1+0d+2n/1|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5987107910953798,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.06130267679691315,
+        "novelty_ratio": 5.0495581816638575,
+        "order_sensitivity": 0.07026760280132294,
+        "phase_a_score": 0.5868352173474884,
+        "repeat_motion": 0.00214020605199039,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.26701438426971436,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "4fdbcc149bf7fd3d": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-C-C|src=c,e,b,b|sh=1,3,5,7|rot=1,3,5,7|delta=slot_level|w=0+1d+1n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.2730956977966988,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.1389893889427185,
+        "novelty_ratio": 1.3404854017811032,
+        "order_sensitivity": 0.012571838684380054,
+        "phase_a_score": 0.4015365556685787,
+        "repeat_motion": 0.09368586540222168,
+        "signature_uniqueness": 0.9375,
+        "state_bits": 986,
+        "state_entropy": 0.12179583311080933,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "508134a5f22bdfe3": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          5,
+          0,
+          5,
+          2
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "L-A-C-X|src=c,e,b,b|sh=2,4,6,8|rot=5,0,5,2|delta=slot_level|w=1+1d+0n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8355721715685085,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.36348503828048706,
+        "novelty_ratio": 1.385520687685466,
+        "order_sensitivity": 0.1259428858757019,
+        "phase_a_score": 0.535132008950868,
+        "repeat_motion": 0.2523454427719116,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.3726503551006317,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "5313a1ea61024ffe": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          3,
+          2,
+          0,
+          7
+        ],
+        "shifts": [
+          1,
+          1,
+          8,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "L-A-C-X|src=c,c,c,e|sh=1,1,8,7|rot=3,2,0,7|delta=slot_level|w=1+1d+1n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.1041015174329476,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.4280179738998413,
+        "novelty_ratio": 1.6091713645117038,
+        "order_sensitivity": 0.13460847735404968,
+        "phase_a_score": 0.5777391853547625,
+        "repeat_motion": 0.2559865713119507,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.49240967631340027,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "55787b920049cb39": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-C-C-L|src=c,c,c,e|sh=1,2,4,6|rot=1,3,5,7|delta=bit|w=0+1d+1n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.2258108275077833,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.08817049860954285,
+        "novelty_ratio": 3.6143216096958235,
+        "order_sensitivity": 0.14982938766479492,
+        "phase_a_score": 0.6748752233853967,
+        "repeat_motion": 0.014394757337868214,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.5466898679733276,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.008406281471252441,
+        "lag16_balanced_bit_accuracy": 0.523261308670044,
+        "lag1_balanced_bit_accuracy": 0.9942411184310913,
+        "lag4_balanced_bit_accuracy": 0.6664371490478516,
+        "lag64_balanced_bit_accuracy": 0.5008108615875244,
+        "lag_mean_balanced_bit_accuracy": 0.6711876094341278,
+        "lag_recovery_fraction_of_exact_oracle": 0.33795813838501376,
+        "next_balanced_bit_accuracy": 0.5281338095664978,
+        "next_top_vocab_accuracy": 0.12953367829322815,
+        "phase_b_score": 0.47239100943672846,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.03268234431743622
+      }
+    },
+    "5958010faf77b599": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "C-C-X-L|src=c,c,e,b|sh=1,2,4,6|rot=0,2,3,1|delta=slot_event|w=0+0d+1n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8596820072542809,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.11751461774110794,
+        "novelty_ratio": 10.963830290647834,
+        "order_sensitivity": 0.07309626042842865,
+        "phase_a_score": 0.630756480509247,
+        "repeat_motion": 0.0007183908019214869,
+        "signature_uniqueness": 0.96875,
+        "state_bits": 754,
+        "state_entropy": 0.38340291380882263,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.007698118686676025,
+        "lag16_balanced_bit_accuracy": 0.4999029040336609,
+        "lag1_balanced_bit_accuracy": 0.963919460773468,
+        "lag4_balanced_bit_accuracy": 0.5130263566970825,
+        "lag64_balanced_bit_accuracy": 0.49996399879455566,
+        "lag_mean_balanced_bit_accuracy": 0.6192031800746918,
+        "lag_recovery_fraction_of_exact_oracle": 0.2327348402391097,
+        "next_balanced_bit_accuracy": 0.5274256467819214,
+        "next_top_vocab_accuracy": 0.13112793862819672,
+        "phase_b_score": 0.4287271597072925,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.034276604652404785
+      }
+    },
+    "5ab013fec5caeeee": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 2,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-C-C-L|src=c,e,b,b|sh=4,3,3,4|rot=0,1,3,5|delta=slot_event|w=1+2d+2n/7|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.6143526881729052,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.19081343710422516,
+        "novelty_ratio": 3.7114478064005407,
+        "order_sensitivity": 0.0928071141242981,
+        "phase_a_score": 0.5970703308721586,
+        "repeat_motion": 0.04141212999820709,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.2739903926849365,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.00873720645904541,
+        "lag16_balanced_bit_accuracy": 0.5055677890777588,
+        "lag1_balanced_bit_accuracy": 0.9723658561706543,
+        "lag4_balanced_bit_accuracy": 0.7198823094367981,
+        "lag64_balanced_bit_accuracy": 0.4998110830783844,
+        "lag_mean_balanced_bit_accuracy": 0.6744067594408989,
+        "lag_recovery_fraction_of_exact_oracle": 0.34447411990318694,
+        "next_balanced_bit_accuracy": 0.5284647345542908,
+        "next_top_vocab_accuracy": 0.13750497996807098,
+        "phase_b_score": 0.47075633767800046,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.04065364599227905
+      }
+    },
+    "5c5b7c58abcdaeba": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "bound",
+          "bound",
+          "edge",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-A-A|src=b,b,e,e|sh=1,2,4,6|rot=1,3,5,7|delta=slot_level|w=0+1d+1n/7|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5867596509407718,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.2400895059108734,
+        "novelty_ratio": 1.7437875250495287,
+        "order_sensitivity": 0.10133799910545349,
+        "phase_a_score": 0.5024820254219087,
+        "repeat_motion": 0.12768277525901794,
+        "signature_uniqueness": 0.9895833333333334,
+        "state_bits": 4698,
+        "state_entropy": 0.261684387922287,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "5d582c6f0a7656d2": {
+      "config": {
+        "bank_types": [
+          "xor",
+          "xor",
+          "xor",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 0,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "X-X-X-X|src=c,e,b,b|sh=0,0,0,0|rot=1,3,5,7|delta=bit|w=1+0d+0n/1|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 2.2232889561762126,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 928,
+        "novel_response": 0.9973958134651184,
+        "novelty_ratio": 0.9976323498407895,
+        "order_sensitivity": 0.5020653605461121,
+        "phase_a_score": 0.6794734163080712,
+        "repeat_motion": 0.9897629022598267,
+        "signature_uniqueness": 1.0,
+        "state_bits": 522,
+        "state_entropy": 0.9915474057197571,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "65aaad08d5d2496b": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-C-C-L|src=c,c,c,e|sh=2,3,5,7|rot=0,1,3,5|delta=slot_level|w=1+1d+0n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.3673104358188457,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.04936864599585533,
+        "novelty_ratio": 2.349875368945449,
+        "order_sensitivity": 0.06550826132297516,
+        "phase_a_score": 0.4961485864178764,
+        "repeat_motion": 0.01100904867053032,
+        "signature_uniqueness": 0.9479166666666666,
+        "state_bits": 2030,
+        "state_entropy": 0.16381393373012543,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "67238b8279ebf5b5": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          4,
+          1,
+          2,
+          3
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-C-X|src=c,e,b,b|sh=4,1,2,3|rot=0,0,0,0|delta=bit|w=0+0d+1n/2|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.6635619563156743,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.006621860899031162,
+        "novelty_ratio": 0.6621860899031162,
+        "order_sensitivity": 0.06833692640066147,
+        "phase_a_score": 0.43647613053209633,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2842,
+        "state_entropy": 0.29593685269355774,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "6945475995f921f8": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "C-C-C-C|src=c,c,e,b|sh=1,3,5,7|rot=0,0,1,3|delta=bit|w=1+1d+0n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.2837506860319976,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.03296216204762459,
+        "novelty_ratio": 2.118588508294977,
+        "order_sensitivity": 0.0015714798355475068,
+        "phase_a_score": 0.42383179745996563,
+        "repeat_motion": 0.005558548495173454,
+        "signature_uniqueness": 0.8125,
+        "state_bits": 1218,
+        "state_entropy": 0.12654776871204376,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "6c0bce92e690513b": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "C-C-X-L|src=c,c,c,e|sh=2,3,5,7|rot=0,0,0,0|delta=bit|w=0+1d+2n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.9886670487663586,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.05595047026872635,
+        "novelty_ratio": 5.595047026872635,
+        "order_sensitivity": 0.09428879618644714,
+        "phase_a_score": 0.6606074999876776,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 986,
+        "state_entropy": 0.4409279525279999,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.008018434047698975,
+        "lag16_balanced_bit_accuracy": 0.4999312162399292,
+        "lag1_balanced_bit_accuracy": 0.9942506551742554,
+        "lag4_balanced_bit_accuracy": 0.5049874782562256,
+        "lag64_balanced_bit_accuracy": 0.5010398626327515,
+        "lag_mean_balanced_bit_accuracy": 0.6250523030757904,
+        "lag_recovery_fraction_of_exact_oracle": 0.24457423178424262,
+        "next_balanced_bit_accuracy": 0.5277459621429443,
+        "next_top_vocab_accuracy": 0.1223595067858696,
+        "phase_b_score": 0.4370984636861918,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.025508172810077667
+      }
+    },
+    "6d3cd29710b47aa9": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-C-C|src=c,c,e,b|sh=1,3,5,7|rot=0,0,0,0|delta=slot_event|w=0+1d+0n/1|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.4058711308313221,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.02322893589735031,
+        "novelty_ratio": 2.322893589735031,
+        "order_sensitivity": 0.031788792461156845,
+        "phase_a_score": 0.5020270495187483,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1450,
+        "state_entropy": 0.18101131916046143,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "71ed7a42ed60ecf0": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          3,
+          7,
+          7,
+          5
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "L-A-C-X|src=c,e,b,b|sh=1,3,5,7|rot=3,7,7,5|delta=slot_event|w=1+2d+1n/2|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.805781092159599,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.396533340215683,
+        "novelty_ratio": 1.3259876380563957,
+        "order_sensitivity": 0.12329382449388504,
+        "phase_a_score": 0.5254505515722153,
+        "repeat_motion": 0.2890475392341614,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1798,
+        "state_entropy": 0.3593640625476837,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "744662309e64cbac": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 2,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-C-C-L|src=c,c,c,e|sh=2,4,6,8|rot=0,0,1,3|delta=bit|w=0+2d+0n/1|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 1.6919115081704714,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.32418254017829895,
+        "novelty_ratio": 0.9821223867815261,
+        "order_sensitivity": 0.29445043206214905,
+        "phase_a_score": 0.5904149153261655,
+        "repeat_motion": 0.3200836479663849,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2030,
+        "state_entropy": 0.754562497138977,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "7728b4a21ad1ee47": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "C-C-C-C|src=c,c,e,b|sh=2,4,6,8|rot=0,1,3,5|delta=bit|w=0+1d+0n/3|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.7156772002022629,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.32981836795806885,
+        "novelty_ratio": 0.9965688051862523,
+        "order_sensitivity": 0.33257004618644714,
+        "phase_a_score": 0.6121438005184741,
+        "repeat_motion": 0.32095393538475037,
+        "signature_uniqueness": 1.0,
+        "state_bits": 986,
+        "state_entropy": 0.7651615738868713,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "7786e2a967cda7d2": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 0,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-A-A|src=c,e,b,b|sh=1,2,4,6|rot=1,3,5,7|delta=slot_level|w=0+2d+0n/1|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.2972725245529791,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.24753746390342712,
+        "novelty_ratio": 1.084874562243648,
+        "order_sensitivity": 0.024245688691735268,
+        "phase_a_score": 0.38606578363187966,
+        "repeat_motion": 0.21817150712013245,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 4698,
+        "state_entropy": 0.1325782686471939,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "7dd4d19b3c4ddefe": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-A-A|src=c,c,e,b|sh=1,3,5,7|rot=1,3,5,7|delta=slot_event|w=1+1d+2n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.2605557879917387,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.14747291803359985,
+        "novelty_ratio": 1.6778132087408537,
+        "order_sensitivity": 0.001122485613450408,
+        "phase_a_score": 0.35574439517010764,
+        "repeat_motion": 0.07789590954780579,
+        "signature_uniqueness": 0.6979166666666666,
+        "state_bits": 4698,
+        "state_entropy": 0.11620325595140457,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "81d75b1664aec5df": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "bound",
+          "content",
+          "bound",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-A-C|src=b,c,b,e|sh=2,4,6,8|rot=0,1,3,5|delta=bit|w=1+1d+1n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.3037007604772865,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1914,
+        "novel_response": 0.08488218486309052,
+        "novelty_ratio": 1.4961487979997499,
+        "order_sensitivity": 0.05316092073917389,
+        "phase_a_score": 0.4304473217672624,
+        "repeat_motion": 0.046733785420656204,
+        "signature_uniqueness": 1.0,
+        "state_bits": 3770,
+        "state_entropy": 0.13544514775276184,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "8665004491082682": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          2,
+          2,
+          2,
+          7
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-C-C-L|src=c,c,e,b|sh=2,3,5,7|rot=2,2,2,7|delta=slot_level|w=0+1d+0n/3|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5009128159831807,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.2999694049358368,
+        "novelty_ratio": 0.9722136546360138,
+        "order_sensitivity": 0.08126796036958694,
+        "phase_a_score": 0.4372596588075561,
+        "repeat_motion": 0.29854267835617065,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 1798,
+        "state_entropy": 0.22339822351932526,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "869ff6b78e6cf07f": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "content"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-A-A|src=c,c,c,c|sh=1,3,5,7|rot=0,0,0,0|delta=bit|w=1+0d+0n/1|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.346134441489264,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.06822730600833893,
+        "novelty_ratio": 5.010827656815306,
+        "order_sensitivity": 0.011763649061322212,
+        "phase_a_score": 0.5104513864854345,
+        "repeat_motion": 0.0036159753799438477,
+        "signature_uniqueness": 0.9479166666666666,
+        "state_bits": 4698,
+        "state_entropy": 0.15436981618404388,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "8d8dd8c6ac29f730": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 2,
+        "novelty_write": 2,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-X-L|src=c,c,e,b|sh=1,3,5,7|rot=1,3,5,7|delta=bit|w=1+2d+2n/1|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 1.1585179797684961,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.3579135835170746,
+        "novelty_ratio": 1.3756252305683299,
+        "order_sensitivity": 0.18732039630413055,
+        "phase_a_score": 0.5865768514184684,
+        "repeat_motion": 0.25018247961997986,
+        "signature_uniqueness": 1.0,
+        "state_bits": 986,
+        "state_entropy": 0.5166784524917603,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "90b53bfe42e30980": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "edge",
+          "edge",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-C-C-L|src=e,e,e,b|sh=2,3,5,7|rot=0,1,3,5|delta=slot_event|w=1+0d+1n/2|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.4602199004442527,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.12470453232526779,
+        "novelty_ratio": 3.561630599326656,
+        "order_sensitivity": 0.07152478396892548,
+        "phase_a_score": 0.5638657644414069,
+        "repeat_motion": 0.025013325735926628,
+        "signature_uniqueness": 0.9895833333333334,
+        "state_bits": 2030,
+        "state_entropy": 0.20524990558624268,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "9972d122734d41e8": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          6,
+          6,
+          3,
+          7
+        ],
+        "sources": [
+          "bound",
+          "content",
+          "content",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-C-C-L|src=b,c,c,b|sh=6,6,3,7|rot=0,1,3,5|delta=slot_event|w=0+0d+2n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.1113776498142527,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.11989223212003708,
+        "novelty_ratio": 11.989223212003708,
+        "order_sensitivity": 0.11238326132297516,
+        "phase_a_score": 0.6617690791657598,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.4956547021865845,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.009146153926849365,
+        "lag16_balanced_bit_accuracy": 0.5002276301383972,
+        "lag1_balanced_bit_accuracy": 0.974453330039978,
+        "lag4_balanced_bit_accuracy": 0.5131136178970337,
+        "lag64_balanced_bit_accuracy": 0.5003799200057983,
+        "lag_mean_balanced_bit_accuracy": 0.6220436245203018,
+        "lag_recovery_fraction_of_exact_oracle": 0.2384842720680281,
+        "next_balanced_bit_accuracy": 0.5288736820220947,
+        "next_top_vocab_accuracy": 0.13551215827465057,
+        "phase_b_score": 0.44803001742431364,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.03866082429885864
+      }
+    },
+    "9b93025eadd8e00a": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          5,
+          8,
+          1,
+          3
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-A-C|src=c,c,e,b|sh=5,8,1,3|rot=0,0,0,0|delta=bit|w=1+1d+0n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.32526780891620743,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1914,
+        "novel_response": 0.016423389315605164,
+        "novelty_ratio": 1.231636783361299,
+        "order_sensitivity": 0.047189295291900635,
+        "phase_a_score": 0.4137170591229883,
+        "repeat_motion": 0.003334604436531663,
+        "signature_uniqueness": 1.0,
+        "state_bits": 3886,
+        "state_entropy": 0.14506366848945618,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "9cbd5be7a6d140c7": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-C-C|src=c,c,c,e|sh=1,2,4,6|rot=0,0,0,0|delta=bit|w=1+1d+1n/1|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.37527478868410225,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.01968989335000515,
+        "novelty_ratio": 1.3690474979398006,
+        "order_sensitivity": 0.021866019815206528,
+        "phase_a_score": 0.43219410116031687,
+        "repeat_motion": 0.004382184240967035,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1218,
+        "state_entropy": 0.1673658937215805,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "a0481bc37c528e8e": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          5,
+          0,
+          1,
+          0
+        ],
+        "shifts": [
+          1,
+          8,
+          3,
+          1
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-C-X|src=c,e,b,b|sh=1,8,3,1|rot=5,0,1,0|delta=bit|w=1+0d+1n/7|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8744546576034598,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.16654545068740845,
+        "novelty_ratio": 1.910148422783675,
+        "order_sensitivity": 0.07983117550611496,
+        "phase_a_score": 0.5553305117708768,
+        "repeat_motion": 0.07718979567289352,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2842,
+        "state_entropy": 0.38999125361442566,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "a29f23ac7eb16c7c": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          7,
+          3,
+          5,
+          2
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "edge",
+          "content",
+          "content",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-X-L|src=e,c,c,b|sh=2,4,6,8|rot=7,3,5,2|delta=slot_event|w=0+1d+2n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8575579392571081,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.44218873977661133,
+        "novelty_ratio": 15.481332086529678,
+        "order_sensitivity": 0.15113146603107452,
+        "phase_a_score": 0.6640001922705971,
+        "repeat_motion": 0.01856270618736744,
+        "signature_uniqueness": 1.0,
+        "state_bits": 754,
+        "state_entropy": 0.38245561718940735,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.00935673713684082,
+        "lag16_balanced_bit_accuracy": 0.5003789663314819,
+        "lag1_balanced_bit_accuracy": 0.9859398603439331,
+        "lag4_balanced_bit_accuracy": 0.6059111952781677,
+        "lag64_balanced_bit_accuracy": 0.49981898069381714,
+        "lag_mean_balanced_bit_accuracy": 0.64801225066185,
+        "lag_recovery_fraction_of_exact_oracle": 0.291048174848191,
+        "next_balanced_bit_accuracy": 0.5290842652320862,
+        "next_top_vocab_accuracy": 0.13909924030303955,
+        "phase_b_score": 0.48280571768288566,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.04224790632724762
+      }
+    },
+    "ac22576a5e18c46a": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "C-C-X-L|src=c,c,c,e|sh=2,3,5,7|rot=2,2,0,1|delta=bit|w=0+0d+2n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.81757867073812,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.007554689887911081,
+        "novelty_ratio": 0.7554689887911081,
+        "order_sensitivity": 0.07507184147834778,
+        "phase_a_score": 0.4702495750550143,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 0.9583333333333334,
+        "state_bits": 986,
+        "state_entropy": 0.36462557315826416,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "af91e4b194bbb3a1": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          8,
+          8,
+          6,
+          7
+        ],
+        "sources": [
+          "content",
+          "bound",
+          "content",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "L-A-C-X|src=c,b,c,b|sh=8,8,6,7|rot=0,1,3,5|delta=slot_event|w=0+1d+1n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8617277575111691,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.3265000581741333,
+        "novelty_ratio": 2.2480970640308597,
+        "order_sensitivity": 0.13460847735404968,
+        "phase_a_score": 0.5995933956160483,
+        "repeat_motion": 0.13523396849632263,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.38431528210639954,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.006678342819213867,
+        "lag16_balanced_bit_accuracy": 0.5233585834503174,
+        "lag1_balanced_bit_accuracy": 0.6812771558761597,
+        "lag4_balanced_bit_accuracy": 0.5854058265686035,
+        "lag64_balanced_bit_accuracy": 0.5066839456558228,
+        "lag_mean_balanced_bit_accuracy": 0.5741813778877258,
+        "lag_recovery_fraction_of_exact_oracle": 0.14160481201797415,
+        "next_balanced_bit_accuracy": 0.5264058709144592,
+        "next_top_vocab_accuracy": 0.1243523359298706,
+        "phase_b_score": 0.38619598481010603,
+        "promoted_to_colab": false,
+        "top_vocab_gain_over_last_only": 0.027501001954078674
+      }
+    },
+    "b3a25d346280b5b9": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          1,
+          5,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "C-C-C-C|src=c,e,b,b|sh=1,5,5,7|rot=0,0,1,3|delta=slot_level|w=1+2d+1n/7|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.3266482259127341,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.08715703338384628,
+        "novelty_ratio": 1.3703673143546102,
+        "order_sensitivity": 0.01126975566148758,
+        "phase_a_score": 0.4090435325423812,
+        "repeat_motion": 0.0536012202501297,
+        "signature_uniqueness": 0.9479166666666666,
+        "state_bits": 1450,
+        "state_entropy": 0.14567930996418,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "bed42cc65a203da3": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-A-A|src=c,c,c,e|sh=1,3,5,7|rot=0,0,0,0|delta=slot_level|w=0+1d+1n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.4506724867706836,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.09330842643976212,
+        "novelty_ratio": 8.97371972688164,
+        "order_sensitivity": 0.029768317937850952,
+        "phase_a_score": 0.5407670607177659,
+        "repeat_motion": 0.00039796531200408936,
+        "signature_uniqueness": 0.9895833333333334,
+        "state_bits": 4698,
+        "state_entropy": 0.2009919285774231,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "bee1d94fcdf74dd2": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          5,
+          4,
+          1,
+          4
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-C-X|src=c,c,e,b|sh=5,4,1,4|rot=1,3,5,7|delta=slot_event|w=1+1d+1n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.6518895391087856,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.2993725836277008,
+        "novelty_ratio": 1.0480427143763535,
+        "order_sensitivity": 0.14197197556495667,
+        "phase_a_score": 0.48657969796418676,
+        "repeat_motion": 0.27564921975135803,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2726,
+        "state_entropy": 0.29073116183280945,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "c011287b989c0274": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "bit",
+        "delta_write": 2,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "L-A-C-X|src=c,c,c,e|sh=1,2,4,6|rot=0,1,3,5|delta=bit|w=0+2d+2n/7|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 1.4030088579903575,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.2944558262825012,
+        "novelty_ratio": 2.3181054089664266,
+        "order_sensitivity": 0.1787446141242981,
+        "phase_a_score": 0.6401323488462555,
+        "repeat_motion": 0.11702434718608856,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1798,
+        "state_entropy": 0.625717043876648,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.007512331008911133,
+        "lag16_balanced_bit_accuracy": 0.5195040106773376,
+        "lag1_balanced_bit_accuracy": 0.781186044216156,
+        "lag4_balanced_bit_accuracy": 0.644839882850647,
+        "lag64_balanced_bit_accuracy": 0.5000398755073547,
+        "lag_mean_balanced_bit_accuracy": 0.6113924533128738,
+        "lag_recovery_fraction_of_exact_oracle": 0.21692490559286592,
+        "next_balanced_bit_accuracy": 0.5272398591041565,
+        "next_top_vocab_accuracy": 0.12355520576238632,
+        "phase_b_score": 0.42760550223516075,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.02670387178659439
+      }
+    },
+    "c10562dced4a595a": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-A-C|src=c,c,e,b|sh=2,3,5,7|rot=0,0,0,0|delta=slot_event|w=1+0d+2n/3|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.6304614177876562,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1914,
+        "novel_response": 0.06852474808692932,
+        "novelty_ratio": 5.580722537029787,
+        "order_sensitivity": 0.07790049910545349,
+        "phase_a_score": 0.5883770195920324,
+        "repeat_motion": 0.0022788308560848236,
+        "signature_uniqueness": 1.0,
+        "state_bits": 3770,
+        "state_entropy": 0.28117460012435913,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "ca92193deb12e15d": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-C-C-L|src=c,c,c,e|sh=2,3,5,7|rot=1,3,5,7|delta=slot_level|w=0+2d+1n/7|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.45743153495888084,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.13527438044548035,
+        "novelty_ratio": 1.9577684654956462,
+        "order_sensitivity": 0.07493714243173599,
+        "phase_a_score": 0.49515973278029446,
+        "repeat_motion": 0.059096209704875946,
+        "signature_uniqueness": 0.9895833333333334,
+        "state_bits": 2030,
+        "state_entropy": 0.2040063440799713,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "cbb7f323af4b617a": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          2,
+          7,
+          1
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-A-C|src=c,c,e,b|sh=1,2,4,6|rot=0,2,7,1|delta=bit|w=1+1d+0n/3|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.48816610257178217,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1914,
+        "novel_response": 0.10942849516868591,
+        "novelty_ratio": 2.7838484158365016,
+        "order_sensitivity": 0.03304597735404968,
+        "phase_a_score": 0.5348402007524267,
+        "repeat_motion": 0.02930835261940956,
+        "signature_uniqueness": 0.9895833333333334,
+        "state_bits": 3770,
+        "state_entropy": 0.21771341562271118,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "d30fefdda0986a4f": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-A-A|src=c,c,e,b|sh=1,2,4,6|rot=0,1,3,5|delta=slot_level|w=0+1d+1n/1|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.30536340868208284,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.1621837466955185,
+        "novelty_ratio": 1.7481388633080304,
+        "order_sensitivity": 0.019216954708099365,
+        "phase_a_score": 0.4297369794279315,
+        "repeat_motion": 0.08277509361505508,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 4698,
+        "state_entropy": 0.1361866593360901,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "d5909f150f121c25": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "bound",
+          "bound",
+          "content",
+          "edge"
+        ],
+        "write_cap": 1
+      },
+      "label": "C-C-C-C|src=b,b,c,e|sh=1,2,4,6|rot=0,0,0,0|delta=bit|w=0+1d+0n/1|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.9196675157993679,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.013493774458765984,
+        "novelty_ratio": 1.3493774458765984,
+        "order_sensitivity": 0.12437140941619873,
+        "phase_a_score": 0.5484185597837405,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1218,
+        "state_entropy": 0.41015538573265076,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "d857bfa11b391f71": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          0
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "content"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-C-C-L|src=c,c,e,c|sh=2,3,5,0|rot=0,1,3,0|delta=slot_level|w=0+1d+2n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.556444203521612,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.21131384372711182,
+        "novelty_ratio": 3.147313184457788,
+        "order_sensitivity": 0.025278376415371895,
+        "phase_a_score": 0.5600298339259336,
+        "repeat_motion": 0.057141028344631195,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 2030,
+        "state_entropy": 0.24816423654556274,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "db72a79f2665ff8b": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-C-X|src=c,c,c,e|sh=2,4,6,8|rot=1,3,5,7|delta=bit|w=0+1d+2n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 1.286385590177298,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.22266072034835815,
+        "novelty_ratio": 1.4729255424368108,
+        "order_sensitivity": 0.1813487708568573,
+        "phase_a_score": 0.5809036673207313,
+        "repeat_motion": 0.14116902649402618,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2726,
+        "state_entropy": 0.5737051367759705,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "dbb3e0b0dc6fefbf": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "shifts": [
+          4,
+          1,
+          2,
+          1
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-C-C-L|src=c,e,b,b|sh=4,1,2,1|rot=1,0,0,2|delta=slot_level|w=0+1d+1n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8216571405698524,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.22374045848846436,
+        "novelty_ratio": 4.286836798596132,
+        "order_sensitivity": 0.13887391984462738,
+        "phase_a_score": 0.6448858163360868,
+        "repeat_motion": 0.04219243675470352,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1798,
+        "state_entropy": 0.36644449830055237,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.010193049907684326,
+        "lag16_balanced_bit_accuracy": 0.518795371055603,
+        "lag1_balanced_bit_accuracy": 0.9864996671676636,
+        "lag4_balanced_bit_accuracy": 0.5924190878868103,
+        "lag64_balanced_bit_accuracy": 0.5002346634864807,
+        "lag_mean_balanced_bit_accuracy": 0.6494871973991394,
+        "lag_recovery_fraction_of_exact_oracle": 0.2940336603522069,
+        "next_balanced_bit_accuracy": 0.5299205780029297,
+        "next_top_vocab_accuracy": 0.14029493927955627,
+        "phase_b_score": 0.4849683080026103,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.04344360530376434
+      }
+    },
+    "dc32f7d37d977c4d": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          1,
+          3
+        ],
+        "shifts": [
+          8,
+          2,
+          6,
+          5
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "C-C-X-L|src=c,e,b,b|sh=8,2,6,5|rot=0,0,1,3|delta=slot_level|w=1+2d+1n/3|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8542515540424818,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.30473241209983826,
+        "novelty_ratio": 3.493555579607177,
+        "order_sensitivity": 0.12567348778247833,
+        "phase_a_score": 0.6545939421013947,
+        "repeat_motion": 0.07722701132297516,
+        "signature_uniqueness": 1.0,
+        "state_bits": 754,
+        "state_entropy": 0.3809810280799866,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.00972449779510498,
+        "lag16_balanced_bit_accuracy": 0.5020346641540527,
+        "lag1_balanced_bit_accuracy": 0.968022882938385,
+        "lag4_balanced_bit_accuracy": 0.517981231212616,
+        "lag64_balanced_bit_accuracy": 0.5013238191604614,
+        "lag_mean_balanced_bit_accuracy": 0.6223406493663788,
+        "lag_recovery_fraction_of_exact_oracle": 0.23908548928481047,
+        "next_balanced_bit_accuracy": 0.5294520258903503,
+        "next_top_vocab_accuracy": 0.13112793862819672,
+        "phase_b_score": 0.4689146251505445,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.034276604652404785
+      }
+    },
+    "dfc86fa533358351": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 0,
+        "novelty_write": 0,
+        "rotations": [
+          2,
+          5,
+          7,
+          2
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 2
+      },
+      "label": "L-A-C-X|src=c,c,c,e|sh=2,3,5,7|rot=2,5,7,2|delta=bit|w=1+0d+0n/2|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8059375271681367,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.36989349126815796,
+        "novelty_ratio": 1.4344024012856023,
+        "order_sensitivity": 0.12526939809322357,
+        "phase_a_score": 0.5340402679315361,
+        "repeat_motion": 0.24787288904190063,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1682,
+        "state_entropy": 0.3594338297843933,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "e3fb882c469fbfc8": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          4,
+          3,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "content"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-C-C-L|src=c,c,e,c|sh=4,3,4,6|rot=1,3,5,7|delta=slot_event|w=0+0d+1n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8707537434309491,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.11965830624103546,
+        "novelty_ratio": 7.5133608740776685,
+        "order_sensitivity": 0.03565014526247978,
+        "phase_a_score": 0.6098719856614997,
+        "repeat_motion": 0.005926069337874651,
+        "signature_uniqueness": 0.96875,
+        "state_bits": 1798,
+        "state_entropy": 0.38834071159362793,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.008951961994171143,
+        "lag16_balanced_bit_accuracy": 0.5001826286315918,
+        "lag1_balanced_bit_accuracy": 0.8452860116958618,
+        "lag4_balanced_bit_accuracy": 0.5242192149162292,
+        "lag64_balanced_bit_accuracy": 0.4996495842933655,
+        "lag_mean_balanced_bit_accuracy": 0.5923343598842621,
+        "lag_recovery_fraction_of_exact_oracle": 0.17834882672383232,
+        "next_balanced_bit_accuracy": 0.5286794900894165,
+        "next_top_vocab_accuracy": 0.1367078572511673,
+        "phase_b_score": 0.4161629730240781,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.039856523275375366
+      }
+    },
+    "e61bb6092f5a415d": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 0,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "bound",
+          "edge",
+          "content",
+          "edge"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-C-C-L|src=b,e,c,e|sh=2,3,5,7|rot=1,3,5,7|delta=bit|w=0+1d+0n/2|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.9835604915333644,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.5708378553390503,
+        "novelty_ratio": 0.9735396599125228,
+        "order_sensitivity": 0.40809088945388794,
+        "phase_a_score": 0.6301693930057475,
+        "repeat_motion": 0.5763529539108276,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.8846327662467957,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "e72523d1452ef458": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          3,
+          5,
+          2,
+          4
+        ],
+        "sources": [
+          "bound",
+          "bound",
+          "edge",
+          "edge"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-A-A|src=b,b,e,e|sh=3,5,2,4|rot=0,0,0,0|delta=bit|w=0+1d+1n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.5998605650197288,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.022067705169320107,
+        "novelty_ratio": 2.2067705169320107,
+        "order_sensitivity": 0.10968929529190063,
+        "phase_a_score": 0.5403189823245076,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 4698,
+        "state_entropy": 0.26752716302871704,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "e918ab5163c00e91": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 15,
+        "delta_mode": "slot_event",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "A-A-C-X|src=c,e,b,b|sh=2,3,5,7|rot=0,0,0,0|delta=slot_event|w=1+0d+1n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.7887616181059923,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.14425013959407806,
+        "novelty_ratio": 1.648640676303823,
+        "order_sensitivity": 0.10816271603107452,
+        "phase_a_score": 0.5351356075272665,
+        "repeat_motion": 0.07749640941619873,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2784,
+        "state_entropy": 0.3517736792564392,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "ead4f0315e690e93": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 1,
+        "counter_max": 31,
+        "delta_mode": "slot_level",
+        "delta_write": 2,
+        "novelty_write": 1,
+        "rotations": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shifts": [
+          2,
+          6,
+          1,
+          5
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 2
+      },
+      "label": "C-C-C-C|src=c,e,b,b|sh=2,6,1,5|rot=1,3,5,7|delta=slot_level|w=1+2d+1n/2|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 0.3016591867210534,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.04197951406240463,
+        "novelty_ratio": 1.2636174360459569,
+        "order_sensitivity": 0.048715874552726746,
+        "phase_a_score": 0.4175346597216525,
+        "repeat_motion": 0.02322169579565525,
+        "signature_uniqueness": 0.9791666666666666,
+        "state_bits": 1450,
+        "state_entropy": 0.13453464210033417,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "eeb7085db258bdf1": {
+      "config": {
+        "bank_types": [
+          "last",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          7,
+          7,
+          3,
+          7
+        ],
+        "shifts": [
+          5,
+          5,
+          7,
+          7
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 3
+      },
+      "label": "L-A-C-X|src=c,c,c,e|sh=5,5,7,7|rot=7,7,3,7|delta=bit|w=0+1d+2n/3|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.3988394406803593,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1276,
+        "novel_response": 0.237764373421669,
+        "novelty_ratio": 2.5515306841111416,
+        "order_sensitivity": 0.1668013632297516,
+        "phase_a_score": 0.6518306500512208,
+        "repeat_motion": 0.08318499475717545,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1740,
+        "state_entropy": 0.6238575577735901,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.005974113941192627,
+        "lag16_balanced_bit_accuracy": 0.513192355632782,
+        "lag1_balanced_bit_accuracy": 0.7590535283088684,
+        "lag4_balanced_bit_accuracy": 0.6243628859519958,
+        "lag64_balanced_bit_accuracy": 0.49989598989486694,
+        "lag_mean_balanced_bit_accuracy": 0.5991261899471283,
+        "lag_recovery_fraction_of_exact_oracle": 0.19209638091395181,
+        "next_balanced_bit_accuracy": 0.525701642036438,
+        "next_top_vocab_accuracy": 0.1195695549249649,
+        "phase_b_score": 0.39560895518993594,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.022718220949172974
+      }
+    },
+    "ef0b2e05108ceb9c": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "ab",
+          "ab"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "slot_level",
+        "delta_write": 0,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          7,
+          7,
+          6,
+          4
+        ],
+        "sources": [
+          "bound",
+          "bound",
+          "bound",
+          "edge"
+        ],
+        "write_cap": 2
+      },
+      "label": "A-A-A-A|src=b,b,b,e|sh=7,7,6,4|rot=0,0,0,0|delta=slot_level|w=0+0d+1n/2|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 0.7764222972744959,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 2088,
+        "novel_response": 0.009083992801606655,
+        "novelty_ratio": 0.9083992801606655,
+        "order_sensitivity": 0.13510237634181976,
+        "phase_a_score": 0.48913973807877126,
+        "repeat_motion": 0.0,
+        "signature_uniqueness": 1.0,
+        "state_bits": 4698,
+        "state_entropy": 0.3462705612182617,
+        "structural_pass": false
+      },
+      "phase_b": null
+    },
+    "f096ceb8a2f2cb0d": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 1
+      },
+      "label": "A-A-C-X|src=c,e,b,b|sh=1,2,4,6|rot=0,0,0,0|delta=bit|w=1+1d+1n/1|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.8444099142507615,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.17160558700561523,
+        "novelty_ratio": 2.004489238967462,
+        "order_sensitivity": 0.08791307359933853,
+        "phase_a_score": 0.560300240186924,
+        "repeat_motion": 0.07561063021421432,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2726,
+        "state_entropy": 0.37659183144569397,
+        "structural_pass": true
+      },
+      "phase_b": null
+    },
+    "f33d40324f33b1c6": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "xor",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 31,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          7,
+          1,
+          3,
+          3
+        ],
+        "shifts": [
+          1,
+          1,
+          6,
+          3
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 3
+      },
+      "label": "C-C-X-L|src=c,e,b,b|sh=1,1,6,3|rot=7,1,3,3|delta=slot_event|w=0+1d+2n/3|q=31",
+      "phase_a": {
+        "entropy_retention_ratio": 1.392883817570184,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1102,
+        "novel_response": 0.24701054394245148,
+        "novelty_ratio": 4.558985420693887,
+        "order_sensitivity": 0.22544001042842865,
+        "phase_a_score": 0.7082103676574174,
+        "repeat_motion": 0.044181033968925476,
+        "signature_uniqueness": 1.0,
+        "state_bits": 986,
+        "state_entropy": 0.6212014555931091,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.009282529354095459,
+        "lag16_balanced_bit_accuracy": 0.5002802014350891,
+        "lag1_balanced_bit_accuracy": 0.9941307306289673,
+        "lag4_balanced_bit_accuracy": 0.5029602646827698,
+        "lag64_balanced_bit_accuracy": 0.49994900822639465,
+        "lag_mean_balanced_bit_accuracy": 0.6243300512433052,
+        "lag_recovery_fraction_of_exact_oracle": 0.2431122994163687,
+        "next_balanced_bit_accuracy": 0.5290100574493408,
+        "next_top_vocab_accuracy": 0.13431645929813385,
+        "phase_b_score": 0.4752939957080741,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.03746512532234192
+      }
+    },
+    "f3b9acb786afe1c8": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "ab",
+          "counter",
+          "xor"
+        ],
+        "base_write": 1,
+        "counter_max": 7,
+        "delta_mode": "slot_level",
+        "delta_write": 1,
+        "novelty_write": 2,
+        "rotations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "shifts": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "sources": [
+          "content",
+          "edge",
+          "bound",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-A-C-X|src=c,e,b,b|sh=2,4,6,8|rot=0,0,0,0|delta=slot_level|w=1+1d+2n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.9460123473397127,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1624,
+        "novel_response": 0.18945154547691345,
+        "novelty_ratio": 2.169796244074308,
+        "order_sensitivity": 0.12253053486347198,
+        "phase_a_score": 0.5986771835998366,
+        "repeat_motion": 0.07731305807828903,
+        "signature_uniqueness": 1.0,
+        "state_bits": 2726,
+        "state_entropy": 0.42190471291542053,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.0077170729637146,
+        "lag16_balanced_bit_accuracy": 0.5020803213119507,
+        "lag1_balanced_bit_accuracy": 0.8880469799041748,
+        "lag4_balanced_bit_accuracy": 0.5168562531471252,
+        "lag64_balanced_bit_accuracy": 0.5002255439758301,
+        "lag_mean_balanced_bit_accuracy": 0.6018022745847702,
+        "lag_recovery_fraction_of_exact_oracle": 0.19751312695041004,
+        "next_balanced_bit_accuracy": 0.52744460105896,
+        "next_top_vocab_accuracy": 0.13710641860961914,
+        "phase_b_score": 0.41262617412874003,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.04025508463382721
+      }
+    },
+    "f55a13e72534462c": {
+      "config": {
+        "bank_types": [
+          "ab",
+          "counter",
+          "counter",
+          "last"
+        ],
+        "base_write": 0,
+        "counter_max": 15,
+        "delta_mode": "bit",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          1,
+          2,
+          4,
+          6
+        ],
+        "sources": [
+          "content",
+          "content",
+          "edge",
+          "bound"
+        ],
+        "write_cap": 7
+      },
+      "label": "A-C-C-L|src=c,c,e,b|sh=1,2,4,6|rot=0,1,3,5|delta=bit|w=0+1d+1n/7|q=15",
+      "phase_a": {
+        "entropy_retention_ratio": 1.0730113124362624,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.19012214243412018,
+        "novelty_ratio": 8.058566078890719,
+        "order_sensitivity": 0.11395473778247833,
+        "phase_a_score": 0.6623190959265859,
+        "repeat_motion": 0.01359255239367485,
+        "signature_uniqueness": 1.0,
+        "state_bits": 1914,
+        "state_entropy": 0.4785439968109131,
+        "structural_pass": true
+      },
+      "phase_b": {
+        "context_gain_over_last_only": 0.009413182735443115,
+        "lag16_balanced_bit_accuracy": 0.5228535532951355,
+        "lag1_balanced_bit_accuracy": 0.9809553027153015,
+        "lag4_balanced_bit_accuracy": 0.647509753704071,
+        "lag64_balanced_bit_accuracy": 0.5006224513053894,
+        "lag_mean_balanced_bit_accuracy": 0.6629852652549744,
+        "lag_recovery_fraction_of_exact_oracle": 0.32135551876037954,
+        "next_balanced_bit_accuracy": 0.5291407108306885,
+        "next_top_vocab_accuracy": 0.14069350063800812,
+        "phase_b_score": 0.4771325450298508,
+        "promoted_to_colab": true,
+        "top_vocab_gain_over_last_only": 0.043842166662216187
+      }
+    },
+    "fbdee7c765c7b7ae": {
+      "config": {
+        "bank_types": [
+          "counter",
+          "counter",
+          "counter",
+          "counter"
+        ],
+        "base_write": 0,
+        "counter_max": 7,
+        "delta_mode": "slot_event",
+        "delta_write": 1,
+        "novelty_write": 1,
+        "rotations": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "shifts": [
+          6,
+          3,
+          7,
+          3
+        ],
+        "sources": [
+          "content",
+          "content",
+          "content",
+          "edge"
+        ],
+        "write_cap": 7
+      },
+      "label": "C-C-C-C|src=c,c,c,e|sh=6,3,7,3|rot=0,1,3,5|delta=slot_event|w=0+1d+1n/7|q=7",
+      "phase_a": {
+        "entropy_retention_ratio": 0.16323117746378957,
+        "input_frame_entropy": 0.4459822475910187,
+        "integer_ops_per_token": 1392,
+        "novel_response": 0.16548645496368408,
+        "novelty_ratio": 1.356321404580501,
+        "order_sensitivity": 0.02150682546198368,
+        "phase_a_score": 0.3809065231774302,
+        "repeat_motion": 0.11201123893260956,
+        "signature_uniqueness": 0.8958333333333334,
+        "state_bits": 986,
+        "state_entropy": 0.07279820740222931,
+        "structural_pass": false
+      },
+      "phase_b": null
+    }
+  },
+  "claim_boundary": "Local state-information screening only; no semantic learning, sentence-quality, packed-kernel, or superiority claim.",
+  "code_version": "GLIM3_00_LOCAL_BINARY_DYNAMICS_SEARCH_V3",
+  "leaderboard": [
+    {
+      "key": "dbb3e0b0dc6fefbf",
+      "label": "A-C-C-L|src=c,e,b,b|sh=4,1,2,1|rot=1,0,0,2|delta=slot_level|w=0+1d+1n/7|q=7",
+      "phase_a_score": 0.6448858163360868,
+      "phase_b_score": 0.4849683080026103,
+      "promoted_to_colab": true,
+      "state_bits": 1798
+    },
+    {
+      "key": "a29f23ac7eb16c7c",
+      "label": "C-C-X-L|src=e,c,c,b|sh=2,4,6,8|rot=7,3,5,2|delta=slot_event|w=0+1d+2n/1|q=7",
+      "phase_a_score": 0.6640001922705971,
+      "phase_b_score": 0.48280571768288566,
+      "promoted_to_colab": true,
+      "state_bits": 754
+    },
+    {
+      "key": "f55a13e72534462c",
+      "label": "A-C-C-L|src=c,c,e,b|sh=1,2,4,6|rot=0,1,3,5|delta=bit|w=0+1d+1n/7|q=15",
+      "phase_a_score": 0.6623190959265859,
+      "phase_b_score": 0.4771325450298508,
+      "promoted_to_colab": true,
+      "state_bits": 1914
+    },
+    {
+      "key": "f33d40324f33b1c6",
+      "label": "C-C-X-L|src=c,e,b,b|sh=1,1,6,3|rot=7,1,3,3|delta=slot_event|w=0+1d+2n/3|q=31",
+      "phase_a_score": 0.7082103676574174,
+      "phase_b_score": 0.4752939957080741,
+      "promoted_to_colab": true,
+      "state_bits": 986
+    },
+    {
+      "key": "55787b920049cb39",
+      "label": "A-C-C-L|src=c,c,c,e|sh=1,2,4,6|rot=1,3,5,7|delta=bit|w=0+1d+1n/3|q=15",
+      "phase_a_score": 0.6748752233853967,
+      "phase_b_score": 0.47239100943672846,
+      "promoted_to_colab": true,
+      "state_bits": 1914
+    },
+    {
+      "key": "5ab013fec5caeeee",
+      "label": "A-C-C-L|src=c,e,b,b|sh=4,3,3,4|rot=0,1,3,5|delta=slot_event|w=1+2d+2n/7|q=15",
+      "phase_a_score": 0.5970703308721586,
+      "phase_b_score": 0.47075633767800046,
+      "promoted_to_colab": true,
+      "state_bits": 1914
+    },
+    {
+      "key": "218fc4ce4bd76410",
+      "label": "A-C-C-L|src=c,e,b,b|sh=1,2,4,6|rot=0,0,1,3|delta=bit|w=0+1d+1n/2|q=15",
+      "phase_a_score": 0.6687778813114793,
+      "phase_b_score": 0.4692422881751291,
+      "promoted_to_colab": true,
+      "state_bits": 1914
+    },
+    {
+      "key": "dc32f7d37d977c4d",
+      "label": "C-C-X-L|src=c,e,b,b|sh=8,2,6,5|rot=0,0,1,3|delta=slot_level|w=1+2d+1n/3|q=7",
+      "phase_a_score": 0.6545939421013947,
+      "phase_b_score": 0.4689146251505445,
+      "promoted_to_colab": true,
+      "state_bits": 754
+    },
+    {
+      "key": "9972d122734d41e8",
+      "label": "A-C-C-L|src=b,c,c,b|sh=6,6,3,7|rot=0,1,3,5|delta=slot_event|w=0+0d+2n/3|q=15",
+      "phase_a_score": 0.6617690791657598,
+      "phase_b_score": 0.44803001742431364,
+      "promoted_to_colab": true,
+      "state_bits": 1914
+    },
+    {
+      "key": "2d7712cf899715b1",
+      "label": "A-A-A-A|src=b,b,c,e|sh=8,5,1,3|rot=3,1,5,7|delta=bit|w=0+1d+1n/7|q=7",
+      "phase_a_score": 0.6457042449871504,
+      "phase_b_score": 0.4469666617052429,
+      "promoted_to_colab": true,
+      "state_bits": 4698
+    },
+    {
+      "key": "2da0b1a58905b429",
+      "label": "A-A-C-X|src=c,e,b,b|sh=1,2,4,6|rot=0,0,0,0|delta=slot_event|w=0+1d+1n/7|q=7",
+      "phase_a_score": 0.6636308674518316,
+      "phase_b_score": 0.4392616906074134,
+      "promoted_to_colab": true,
+      "state_bits": 2726
+    },
+    {
+      "key": "6c0bce92e690513b",
+      "label": "C-C-X-L|src=c,c,c,e|sh=2,3,5,7|rot=0,0,0,0|delta=bit|w=0+1d+2n/3|q=31",
+      "phase_a_score": 0.6606074999876776,
+      "phase_b_score": 0.4370984636861918,
+      "promoted_to_colab": true,
+      "state_bits": 986
+    },
+    {
+      "key": "5958010faf77b599",
+      "label": "C-C-X-L|src=c,c,e,b|sh=1,2,4,6|rot=0,2,3,1|delta=slot_event|w=0+0d+1n/2|q=7",
+      "phase_a_score": 0.630756480509247,
+      "phase_b_score": 0.4287271597072925,
+      "promoted_to_colab": true,
+      "state_bits": 754
+    },
+    {
+      "key": "c011287b989c0274",
+      "label": "L-A-C-X|src=c,c,c,e|sh=1,2,4,6|rot=0,1,3,5|delta=bit|w=0+2d+2n/7|q=31",
+      "phase_a_score": 0.6401323488462555,
+      "phase_b_score": 0.42760550223516075,
+      "promoted_to_colab": true,
+      "state_bits": 1798
+    },
+    {
+      "key": "e3fb882c469fbfc8",
+      "label": "A-C-C-L|src=c,c,e,c|sh=4,3,4,6|rot=1,3,5,7|delta=slot_event|w=0+0d+1n/1|q=7",
+      "phase_a_score": 0.6098719856614997,
+      "phase_b_score": 0.4161629730240781,
+      "promoted_to_colab": true,
+      "state_bits": 1798
+    },
+    {
+      "key": "3e2f5a6388996af2",
+      "label": "A-A-A-A|src=c,e,b,b|sh=2,3,5,7|rot=0,0,1,3|delta=slot_level|w=0+0d+2n/7|q=15",
+      "phase_a_score": 0.6078792566762314,
+      "phase_b_score": 0.4141138499232597,
+      "promoted_to_colab": true,
+      "state_bits": 4698
+    },
+    {
+      "key": "28b3728e62d8224a",
+      "label": "A-A-A-A|src=c,e,b,b|sh=2,3,5,7|rot=0,0,1,3|delta=slot_level|w=0+0d+2n/3|q=7",
+      "phase_a_score": 0.6078792566762314,
+      "phase_b_score": 0.4141138499232597,
+      "promoted_to_colab": true,
+      "state_bits": 4698
+    },
+    {
+      "key": "f3b9acb786afe1c8",
+      "label": "A-A-C-X|src=c,e,b,b|sh=2,4,6,8|rot=0,0,0,0|delta=slot_level|w=1+1d+2n/7|q=7",
+      "phase_a_score": 0.5986771835998366,
+      "phase_b_score": 0.41262617412874003,
+      "promoted_to_colab": true,
+      "state_bits": 2726
+    },
+    {
+      "key": "0aca5170bdb45b89",
+      "label": "A-A-C-X|src=c,c,e,b|sh=2,4,6,8|rot=0,0,1,3|delta=slot_level|w=0+1d+1n/3|q=15",
+      "phase_a_score": 0.5985603331683533,
+      "phase_b_score": 0.4125712828804826,
+      "promoted_to_colab": true,
+      "state_bits": 2784
+    },
+    {
+      "key": "18848da4ee97d253",
+      "label": "L-A-C-X|src=c,c,e,b|sh=0,4,6,0|rot=0,0,1,5|delta=slot_event|w=0+1d+1n/2|q=15",
+      "phase_a_score": 0.6433018053426619,
+      "phase_b_score": 0.4046279558260995,
+      "promoted_to_colab": true,
+      "state_bits": 1740
+    },
+    {
+      "key": "eeb7085db258bdf1",
+      "label": "L-A-C-X|src=c,c,c,e|sh=5,5,7,7|rot=7,7,3,7|delta=bit|w=0+1d+2n/3|q=15",
+      "phase_a_score": 0.6518306500512208,
+      "phase_b_score": 0.39560895518993594,
+      "promoted_to_colab": true,
+      "state_bits": 1740
+    },
+    {
+      "key": "2bc9d64c5a699829",
+      "label": "L-A-C-X|src=c,c,c,e|sh=1,2,4,6|rot=0,0,1,3|delta=bit|w=0+1d+1n/2|q=15",
+      "phase_a_score": 0.6684473226319367,
+      "phase_b_score": 0.394060803345157,
+      "promoted_to_colab": true,
+      "state_bits": 1740
+    },
+    {
+      "key": "af91e4b194bbb3a1",
+      "label": "L-A-C-X|src=c,b,c,b|sh=8,8,6,7|rot=0,1,3,5|delta=slot_event|w=0+1d+1n/3|q=15",
+      "phase_a_score": 0.5995933956160483,
+      "phase_b_score": 0.38619598481010603,
+      "promoted_to_colab": false,
+      "state_bits": 1740
+    },
+    {
+      "key": "2c91d460c288466e",
+      "label": "L-A-C-X|src=c,c,c,e|sh=2,4,6,8|rot=0,0,1,3|delta=slot_level|w=0+2d+1n/3|q=15",
+      "phase_a_score": 0.6261783908624919,
+      "phase_b_score": 0.378411406328414,
+      "promoted_to_colab": false,
+      "state_bits": 1740
+    },
+    {
+      "key": "5d582c6f0a7656d2",
+      "label": "X-X-X-X|src=c,e,b,b|sh=0,0,0,0|rot=1,3,5,7|delta=bit|w=1+0d+0n/1|q=15",
+      "phase_a_score": 0.6794734163080712,
+      "phase_b_score": null,
+      "promoted_to_colab": false,
+      "state_bits": 522
+    },
+    {
+      "key": "36df250c553ee7df",
+      "label": "C-C-X-L|src=c,c,e,b|sh=8,8,7,6|rot=0,1,3,5|delta=bit|w=0+2d+0n/7|q=7",
+      "phase_a_score": 0.6323821861535113,
+      "phase_b_score": null,
+      "promoted_to_colab": false,
+      "state_bits": 754
+    },
+    {
+      "key": "e61bb6092f5a415d",
+      "label": "A-C-C-L|src=b,e,c,e|sh=2,3,5,7|rot=1,3,5,7|delta=bit|w=0+1d+0n/2|q=15",
+      "phase_a_score": 0.6301693930057475,
+      "phase_b_score": null,
+      "promoted_to_colab": false,
+      "state_bits": 1914
+    },
+    {
+      "key": "27101d2e9cbb3579",
+      "label": "C-C-C-C|src=c,e,c,b|sh=1,3,5,7|rot=0,2,2,1|delta=bit|w=0+1d+0n/1|q=7",
+      "phase_a_score": 0.612373738619634,
+      "phase_b_score": null,
+      "promoted_to_colab": false,
+      "state_bits": 986
+    },
+    {
+      "key": "7728b4a21ad1ee47",
+      "label": "C-C-C-C|src=c,c,e,b|sh=2,4,6,8|rot=0,1,3,5|delta=bit|w=0+1d+0n/3|q=7",
+      "phase_a_score": 0.6121438005184741,
+      "phase_b_score": null,
+      "promoted_to_colab": false,
+      "state_bits": 986
+    },
+    {
+      "key": "40709ac3c171573a",
+      "label": "C-C-X-L|src=c,c,e,b|sh=1,2,4,6|rot=0,0,1,3|delta=slot_event|w=1+1d+2n/2|q=7",
+      "phase_a_score": 0.6085208469860626,
+      "phase_b_score": null,
+      "promoted_to_colab": false,
+      "state_bits": 754
+    }
+  ],
+  "question": "Which integer/bit recurrence preserves RWKV-required temporal information on real GLIM frame streams before language-model training?",
+  "round": 4,
+  "source_signature": "e8975b76d2276b5d292a",
+  "verdict": "COLAB_CANDIDATE_FOUND"
+}

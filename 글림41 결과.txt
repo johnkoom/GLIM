@@ -1,0 +1,1147 @@
+Mounted at /content/drive
+[DEVICE] cuda | GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition
+[STRUCT] table built: V=2561, dim=58, nonzero_rows=2560, nonhangul_mode=True
+[DATA] Train: 180,000,000 | Val: 20,000,000
+[DATA] Train starts: 22,499,968 | Val starts: 19,999,744
+[RARE-POOL] mode=train_freq<5 | candidates=484 | freq_range=[0, 4]
+
+[TEMPLATE] v31 init 순서 재현 → RWKV+head 초기 템플릿 생성 (학습 전 가중치)...
+[TEMPLATE] Captured 98 RWKV+head 초기 가중치 (3트랙 공정 비교용).
+
+
+######################################################################
+# EXPERIMENT: sharp_2.0_ep2 (decay_spread=True, nonhangul=True)
+######################################################################
+[RNG] glim41/sharp_2.0_ep2/model-init: seed=42
+[TEMPLATE-APPLY] Overwrote 98 RWKV+head tensors.
+[DECAY-SPREAD] half-life 0.3~256.0 tok (decay 0.099~0.9973), power=2.0
+[DECAY-STATS] sharp_2.0_ep2/init
+  L0: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L1: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L2: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L3: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L4: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+  L5: decay min=0.0992 med=0.6503 max=0.9973 | >0.9: 32.4% | >0.99: 10.4%
+[CONFIG] track=sharp_2.0_ep2 | emb_depth=1 | emb_struct_dim=58 | no LIF (본체)
+[VERIFY] RWKV chunked scan vs naive per-t loop...
+[VERIFY] max_err=5.39e-06 | mean_err=8.25e-08
+[VERIFY] PASS — chunked scan numerically equivalent to naive loop.
+[VERIFY] RWKV step (recurrent) vs forward (parallel)...
+[VERIFY] max_err=6.05e-06 | mean_err=3.95e-07
+[VERIFY] PASS — step recurrent equivalent to forward parallel.
+[RNG] glim41/sharp_2.0_ep2/train: seed=1043
+
+[START-glim41-sharp_2.0_ep2]
+  Params: 20,259,329
+  Batches/EP: 43946
+[glim41-sharp_2.0_ep2] EP1 B 0/43946 | CE: 8.1985 | PPL: 3635.40
+[glim41-sharp_2.0_ep2] EP1 B 100/43946 | CE: 4.3680 | PPL: 78.88
+[glim41-sharp_2.0_ep2] EP1 B 200/43946 | CE: 3.9355 | PPL: 51.19
+[glim41-sharp_2.0_ep2] EP1 B 300/43946 | CE: 3.7257 | PPL: 41.50
+[glim41-sharp_2.0_ep2] EP1 B 400/43946 | CE: 3.5572 | PPL: 35.07
+[glim41-sharp_2.0_ep2] EP1 B 500/43946 | CE: 3.4570 | PPL: 31.72
+[glim41-sharp_2.0_ep2] EP1 B 600/43946 | CE: 3.3590 | PPL: 28.76
+[glim41-sharp_2.0_ep2] EP1 B 700/43946 | CE: 3.3180 | PPL: 27.60
+[glim41-sharp_2.0_ep2] EP1 B 800/43946 | CE: 3.2799 | PPL: 26.57
+[glim41-sharp_2.0_ep2] EP1 B 900/43946 | CE: 3.2297 | PPL: 25.27
+[glim41-sharp_2.0_ep2] EP1 B 1000/43946 | CE: 3.2122 | PPL: 24.83
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.3715 | PPL: 10.71
+[glim41-sharp_2.0_ep2] EP1 B 1100/43946 | CE: 3.1665 | PPL: 23.72
+[glim41-sharp_2.0_ep2] EP1 B 1200/43946 | CE: 3.1528 | PPL: 23.40
+[glim41-sharp_2.0_ep2] EP1 B 1300/43946 | CE: 3.1257 | PPL: 22.78
+[glim41-sharp_2.0_ep2] EP1 B 1400/43946 | CE: 3.0996 | PPL: 22.19
+[glim41-sharp_2.0_ep2] EP1 B 1500/43946 | CE: 3.0933 | PPL: 22.05
+[glim41-sharp_2.0_ep2] EP1 B 1600/43946 | CE: 3.0584 | PPL: 21.29
+[glim41-sharp_2.0_ep2] EP1 B 1700/43946 | CE: 3.0547 | PPL: 21.22
+[glim41-sharp_2.0_ep2] EP1 B 1800/43946 | CE: 3.0517 | PPL: 21.15
+[glim41-sharp_2.0_ep2] EP1 B 1900/43946 | CE: 3.0343 | PPL: 20.79
+[glim41-sharp_2.0_ep2] EP1 B 2000/43946 | CE: 3.0269 | PPL: 20.63
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.1951 | PPL: 8.98
+[glim41-sharp_2.0_ep2] EP1 B 2100/43946 | CE: 3.0299 | PPL: 20.69
+[glim41-sharp_2.0_ep2] EP1 B 2200/43946 | CE: 3.0040 | PPL: 20.17
+[glim41-sharp_2.0_ep2] EP1 B 2300/43946 | CE: 3.0116 | PPL: 20.32
+[glim41-sharp_2.0_ep2] EP1 B 2400/43946 | CE: 2.9954 | PPL: 19.99
+[glim41-sharp_2.0_ep2] EP1 B 2500/43946 | CE: 2.9766 | PPL: 19.62
+[glim41-sharp_2.0_ep2] EP1 B 2600/43946 | CE: 2.9733 | PPL: 19.56
+[glim41-sharp_2.0_ep2] EP1 B 2700/43946 | CE: 2.9820 | PPL: 19.73
+[glim41-sharp_2.0_ep2] EP1 B 2800/43946 | CE: 2.9690 | PPL: 19.47
+[glim41-sharp_2.0_ep2] EP1 B 2900/43946 | CE: 2.9484 | PPL: 19.07
+[glim41-sharp_2.0_ep2] EP1 B 3000/43946 | CE: 2.9481 | PPL: 19.07
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.1351 | PPL: 8.46
+[glim41-sharp_2.0_ep2] EP1 B 3100/43946 | CE: 2.9427 | PPL: 18.97
+[glim41-sharp_2.0_ep2] EP1 B 3200/43946 | CE: 2.9481 | PPL: 19.07
+[glim41-sharp_2.0_ep2] EP1 B 3300/43946 | CE: 2.9503 | PPL: 19.11
+[glim41-sharp_2.0_ep2] EP1 B 3400/43946 | CE: 2.9391 | PPL: 18.90
+[glim41-sharp_2.0_ep2] EP1 B 3500/43946 | CE: 2.9382 | PPL: 18.88
+[glim41-sharp_2.0_ep2] EP1 B 3600/43946 | CE: 2.9346 | PPL: 18.81
+[glim41-sharp_2.0_ep2] EP1 B 3700/43946 | CE: 2.9170 | PPL: 18.49
+[glim41-sharp_2.0_ep2] EP1 B 3800/43946 | CE: 2.9193 | PPL: 18.53
+[glim41-sharp_2.0_ep2] EP1 B 3900/43946 | CE: 2.9191 | PPL: 18.52
+[glim41-sharp_2.0_ep2] EP1 B 4000/43946 | CE: 2.9301 | PPL: 18.73
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0878 | PPL: 8.07
+[glim41-sharp_2.0_ep2] EP1 B 4100/43946 | CE: 2.9093 | PPL: 18.34
+[glim41-sharp_2.0_ep2] EP1 B 4200/43946 | CE: 2.9269 | PPL: 18.67
+[glim41-sharp_2.0_ep2] EP1 B 4300/43946 | CE: 2.9103 | PPL: 18.36
+[glim41-sharp_2.0_ep2] EP1 B 4400/43946 | CE: 2.9192 | PPL: 18.53
+[glim41-sharp_2.0_ep2] EP1 B 4500/43946 | CE: 2.9088 | PPL: 18.33
+[glim41-sharp_2.0_ep2] EP1 B 4600/43946 | CE: 2.9239 | PPL: 18.61
+[glim41-sharp_2.0_ep2] EP1 B 4700/43946 | CE: 2.9122 | PPL: 18.40
+[glim41-sharp_2.0_ep2] EP1 B 4800/43946 | CE: 2.9110 | PPL: 18.37
+[glim41-sharp_2.0_ep2] EP1 B 4900/43946 | CE: 2.8983 | PPL: 18.14
+[glim41-sharp_2.0_ep2] EP1 B 5000/43946 | CE: 2.8893 | PPL: 17.98
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0713 | PPL: 7.94
+[glim41-sharp_2.0_ep2] EP1 B 5100/43946 | CE: 2.9022 | PPL: 18.21
+[glim41-sharp_2.0_ep2] EP1 B 5200/43946 | CE: 2.8939 | PPL: 18.06
+[glim41-sharp_2.0_ep2] EP1 B 5300/43946 | CE: 2.8952 | PPL: 18.09
+[glim41-sharp_2.0_ep2] EP1 B 5400/43946 | CE: 2.8872 | PPL: 17.94
+[glim41-sharp_2.0_ep2] EP1 B 5500/43946 | CE: 2.8735 | PPL: 17.70
+[glim41-sharp_2.0_ep2] EP1 B 5600/43946 | CE: 2.8973 | PPL: 18.12
+[glim41-sharp_2.0_ep2] EP1 B 5700/43946 | CE: 2.8766 | PPL: 17.75
+[glim41-sharp_2.0_ep2] EP1 B 5800/43946 | CE: 2.8838 | PPL: 17.88
+[glim41-sharp_2.0_ep2] EP1 B 5900/43946 | CE: 2.8765 | PPL: 17.75
+[glim41-sharp_2.0_ep2] EP1 B 6000/43946 | CE: 2.8681 | PPL: 17.60
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0637 | PPL: 7.88
+[glim41-sharp_2.0_ep2] EP1 B 6100/43946 | CE: 2.8760 | PPL: 17.74
+[glim41-sharp_2.0_ep2] EP1 B 6200/43946 | CE: 2.8780 | PPL: 17.78
+[glim41-sharp_2.0_ep2] EP1 B 6300/43946 | CE: 2.8705 | PPL: 17.65
+[glim41-sharp_2.0_ep2] EP1 B 6400/43946 | CE: 2.8767 | PPL: 17.76
+[glim41-sharp_2.0_ep2] EP1 B 6500/43946 | CE: 2.8916 | PPL: 18.02
+[glim41-sharp_2.0_ep2] EP1 B 6600/43946 | CE: 2.8568 | PPL: 17.41
+[glim41-sharp_2.0_ep2] EP1 B 6700/43946 | CE: 2.8496 | PPL: 17.28
+[glim41-sharp_2.0_ep2] EP1 B 6800/43946 | CE: 2.8855 | PPL: 17.91
+[glim41-sharp_2.0_ep2] EP1 B 6900/43946 | CE: 2.8735 | PPL: 17.70
+[glim41-sharp_2.0_ep2] EP1 B 7000/43946 | CE: 2.8719 | PPL: 17.67
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0426 | PPL: 7.71
+[glim41-sharp_2.0_ep2] EP1 B 7100/43946 | CE: 2.8666 | PPL: 17.58
+[glim41-sharp_2.0_ep2] EP1 B 7200/43946 | CE: 2.8531 | PPL: 17.34
+[glim41-sharp_2.0_ep2] EP1 B 7300/43946 | CE: 2.8622 | PPL: 17.50
+[glim41-sharp_2.0_ep2] EP1 B 7400/43946 | CE: 2.8658 | PPL: 17.56
+[glim41-sharp_2.0_ep2] EP1 B 7500/43946 | CE: 2.8722 | PPL: 17.68
+[glim41-sharp_2.0_ep2] EP1 B 7600/43946 | CE: 2.8614 | PPL: 17.49
+[glim41-sharp_2.0_ep2] EP1 B 7700/43946 | CE: 2.8471 | PPL: 17.24
+[glim41-sharp_2.0_ep2] EP1 B 7800/43946 | CE: 2.8453 | PPL: 17.21
+[glim41-sharp_2.0_ep2] EP1 B 7900/43946 | CE: 2.8455 | PPL: 17.21
+[glim41-sharp_2.0_ep2] EP1 B 8000/43946 | CE: 2.8622 | PPL: 17.50
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0289 | PPL: 7.61
+[glim41-sharp_2.0_ep2] EP1 B 8100/43946 | CE: 2.8650 | PPL: 17.55
+[glim41-sharp_2.0_ep2] EP1 B 8200/43946 | CE: 2.8531 | PPL: 17.34
+[glim41-sharp_2.0_ep2] EP1 B 8300/43946 | CE: 2.8445 | PPL: 17.19
+[glim41-sharp_2.0_ep2] EP1 B 8400/43946 | CE: 2.8460 | PPL: 17.22
+[glim41-sharp_2.0_ep2] EP1 B 8500/43946 | CE: 2.8643 | PPL: 17.54
+[glim41-sharp_2.0_ep2] EP1 B 8600/43946 | CE: 2.8348 | PPL: 17.03
+[glim41-sharp_2.0_ep2] EP1 B 8700/43946 | CE: 2.8563 | PPL: 17.40
+[glim41-sharp_2.0_ep2] EP1 B 8800/43946 | CE: 2.8564 | PPL: 17.40
+[glim41-sharp_2.0_ep2] EP1 B 8900/43946 | CE: 2.8416 | PPL: 17.14
+[glim41-sharp_2.0_ep2] EP1 B 9000/43946 | CE: 2.8385 | PPL: 17.09
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0122 | PPL: 7.48
+[glim41-sharp_2.0_ep2] EP1 B 9100/43946 | CE: 2.8270 | PPL: 16.90
+[glim41-sharp_2.0_ep2] EP1 B 9200/43946 | CE: 2.8356 | PPL: 17.04
+[glim41-sharp_2.0_ep2] EP1 B 9300/43946 | CE: 2.8621 | PPL: 17.50
+[glim41-sharp_2.0_ep2] EP1 B 9400/43946 | CE: 2.8460 | PPL: 17.22
+[glim41-sharp_2.0_ep2] EP1 B 9500/43946 | CE: 2.8388 | PPL: 17.10
+[glim41-sharp_2.0_ep2] EP1 B 9600/43946 | CE: 2.8331 | PPL: 17.00
+[glim41-sharp_2.0_ep2] EP1 B 9700/43946 | CE: 2.8435 | PPL: 17.18
+[glim41-sharp_2.0_ep2] EP1 B 9800/43946 | CE: 2.8352 | PPL: 17.03
+[glim41-sharp_2.0_ep2] EP1 B 9900/43946 | CE: 2.8307 | PPL: 16.96
+[glim41-sharp_2.0_ep2] EP1 B 10000/43946 | CE: 2.8271 | PPL: 16.90
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0028 | PPL: 7.41
+[glim41-sharp_2.0_ep2] EP1 B 10100/43946 | CE: 2.8248 | PPL: 16.86
+[glim41-sharp_2.0_ep2] EP1 B 10200/43946 | CE: 2.8234 | PPL: 16.83
+[glim41-sharp_2.0_ep2] EP1 B 10300/43946 | CE: 2.8194 | PPL: 16.77
+[glim41-sharp_2.0_ep2] EP1 B 10400/43946 | CE: 2.8346 | PPL: 17.02
+[glim41-sharp_2.0_ep2] EP1 B 10500/43946 | CE: 2.8214 | PPL: 16.80
+[glim41-sharp_2.0_ep2] EP1 B 10600/43946 | CE: 2.8175 | PPL: 16.73
+[glim41-sharp_2.0_ep2] EP1 B 10700/43946 | CE: 2.8396 | PPL: 17.11
+[glim41-sharp_2.0_ep2] EP1 B 10800/43946 | CE: 2.8373 | PPL: 17.07
+[glim41-sharp_2.0_ep2] EP1 B 10900/43946 | CE: 2.8146 | PPL: 16.69
+[glim41-sharp_2.0_ep2] EP1 B 11000/43946 | CE: 2.8246 | PPL: 16.85
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9891 | PPL: 7.31
+[glim41-sharp_2.0_ep2] EP1 B 11100/43946 | CE: 2.8289 | PPL: 16.93
+[glim41-sharp_2.0_ep2] EP1 B 11200/43946 | CE: 2.8215 | PPL: 16.80
+[glim41-sharp_2.0_ep2] EP1 B 11300/43946 | CE: 2.8267 | PPL: 16.89
+[glim41-sharp_2.0_ep2] EP1 B 11400/43946 | CE: 2.8373 | PPL: 17.07
+[glim41-sharp_2.0_ep2] EP1 B 11500/43946 | CE: 2.8315 | PPL: 16.97
+[glim41-sharp_2.0_ep2] EP1 B 11600/43946 | CE: 2.8335 | PPL: 17.00
+[glim41-sharp_2.0_ep2] EP1 B 11700/43946 | CE: 2.8219 | PPL: 16.81
+[glim41-sharp_2.0_ep2] EP1 B 11800/43946 | CE: 2.8554 | PPL: 17.38
+[glim41-sharp_2.0_ep2] EP1 B 11900/43946 | CE: 2.8278 | PPL: 16.91
+[glim41-sharp_2.0_ep2] EP1 B 12000/43946 | CE: 2.8221 | PPL: 16.81
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9973 | PPL: 7.37
+[glim41-sharp_2.0_ep2] EP1 B 12100/43946 | CE: 2.8262 | PPL: 16.88
+[glim41-sharp_2.0_ep2] EP1 B 12200/43946 | CE: 2.8186 | PPL: 16.75
+[glim41-sharp_2.0_ep2] EP1 B 12300/43946 | CE: 2.8275 | PPL: 16.90
+[glim41-sharp_2.0_ep2] EP1 B 12400/43946 | CE: 2.8210 | PPL: 16.79
+[glim41-sharp_2.0_ep2] EP1 B 12500/43946 | CE: 2.8264 | PPL: 16.88
+[glim41-sharp_2.0_ep2] EP1 B 12600/43946 | CE: 2.8300 | PPL: 16.95
+[glim41-sharp_2.0_ep2] EP1 B 12700/43946 | CE: 2.8008 | PPL: 16.46
+[glim41-sharp_2.0_ep2] EP1 B 12800/43946 | CE: 2.8271 | PPL: 16.90
+[glim41-sharp_2.0_ep2] EP1 B 12900/43946 | CE: 2.8147 | PPL: 16.69
+[glim41-sharp_2.0_ep2] EP1 B 13000/43946 | CE: 2.8245 | PPL: 16.85
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 2.0004 | PPL: 7.39
+[glim41-sharp_2.0_ep2] EP1 B 13100/43946 | CE: 2.8215 | PPL: 16.80
+[glim41-sharp_2.0_ep2] EP1 B 13200/43946 | CE: 2.8127 | PPL: 16.66
+[glim41-sharp_2.0_ep2] EP1 B 13300/43946 | CE: 2.8175 | PPL: 16.74
+[glim41-sharp_2.0_ep2] EP1 B 13400/43946 | CE: 2.8154 | PPL: 16.70
+[glim41-sharp_2.0_ep2] EP1 B 13500/43946 | CE: 2.8246 | PPL: 16.85
+[glim41-sharp_2.0_ep2] EP1 B 13600/43946 | CE: 2.8223 | PPL: 16.82
+[glim41-sharp_2.0_ep2] EP1 B 13700/43946 | CE: 2.8167 | PPL: 16.72
+[glim41-sharp_2.0_ep2] EP1 B 13800/43946 | CE: 2.8059 | PPL: 16.54
+[glim41-sharp_2.0_ep2] EP1 B 13900/43946 | CE: 2.8105 | PPL: 16.62
+[glim41-sharp_2.0_ep2] EP1 B 14000/43946 | CE: 2.8056 | PPL: 16.54
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9829 | PPL: 7.26
+[glim41-sharp_2.0_ep2] EP1 B 14100/43946 | CE: 2.8093 | PPL: 16.60
+[glim41-sharp_2.0_ep2] EP1 B 14200/43946 | CE: 2.8057 | PPL: 16.54
+[glim41-sharp_2.0_ep2] EP1 B 14300/43946 | CE: 2.8125 | PPL: 16.65
+[glim41-sharp_2.0_ep2] EP1 B 14400/43946 | CE: 2.8187 | PPL: 16.75
+[glim41-sharp_2.0_ep2] EP1 B 14500/43946 | CE: 2.8120 | PPL: 16.64
+[glim41-sharp_2.0_ep2] EP1 B 14600/43946 | CE: 2.8179 | PPL: 16.74
+[glim41-sharp_2.0_ep2] EP1 B 14700/43946 | CE: 2.7992 | PPL: 16.43
+[glim41-sharp_2.0_ep2] EP1 B 14800/43946 | CE: 2.8074 | PPL: 16.57
+[glim41-sharp_2.0_ep2] EP1 B 14900/43946 | CE: 2.7973 | PPL: 16.40
+[glim41-sharp_2.0_ep2] EP1 B 15000/43946 | CE: 2.8111 | PPL: 16.63
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9750 | PPL: 7.21
+[glim41-sharp_2.0_ep2] EP1 B 15100/43946 | CE: 2.8062 | PPL: 16.55
+[glim41-sharp_2.0_ep2] EP1 B 15200/43946 | CE: 2.7989 | PPL: 16.43
+[glim41-sharp_2.0_ep2] EP1 B 15300/43946 | CE: 2.8086 | PPL: 16.59
+[glim41-sharp_2.0_ep2] EP1 B 15400/43946 | CE: 2.8074 | PPL: 16.57
+[glim41-sharp_2.0_ep2] EP1 B 15500/43946 | CE: 2.7883 | PPL: 16.25
+[glim41-sharp_2.0_ep2] EP1 B 15600/43946 | CE: 2.8045 | PPL: 16.52
+[glim41-sharp_2.0_ep2] EP1 B 15700/43946 | CE: 2.8152 | PPL: 16.70
+[glim41-sharp_2.0_ep2] EP1 B 15800/43946 | CE: 2.8010 | PPL: 16.46
+[glim41-sharp_2.0_ep2] EP1 B 15900/43946 | CE: 2.8054 | PPL: 16.53
+[glim41-sharp_2.0_ep2] EP1 B 16000/43946 | CE: 2.7882 | PPL: 16.25
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9697 | PPL: 7.17
+[glim41-sharp_2.0_ep2] EP1 B 16100/43946 | CE: 2.8059 | PPL: 16.54
+[glim41-sharp_2.0_ep2] EP1 B 16200/43946 | CE: 2.7927 | PPL: 16.33
+[glim41-sharp_2.0_ep2] EP1 B 16300/43946 | CE: 2.7965 | PPL: 16.39
+[glim41-sharp_2.0_ep2] EP1 B 16400/43946 | CE: 2.8045 | PPL: 16.52
+[glim41-sharp_2.0_ep2] EP1 B 16500/43946 | CE: 2.7785 | PPL: 16.10
+[glim41-sharp_2.0_ep2] EP1 B 16600/43946 | CE: 2.8114 | PPL: 16.63
+[glim41-sharp_2.0_ep2] EP1 B 16700/43946 | CE: 2.7942 | PPL: 16.35
+[glim41-sharp_2.0_ep2] EP1 B 16800/43946 | CE: 2.8062 | PPL: 16.55
+[glim41-sharp_2.0_ep2] EP1 B 16900/43946 | CE: 2.8047 | PPL: 16.52
+[glim41-sharp_2.0_ep2] EP1 B 17000/43946 | CE: 2.7862 | PPL: 16.22
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9712 | PPL: 7.18
+[glim41-sharp_2.0_ep2] EP1 B 17100/43946 | CE: 2.7861 | PPL: 16.22
+[glim41-sharp_2.0_ep2] EP1 B 17200/43946 | CE: 2.7967 | PPL: 16.39
+[glim41-sharp_2.0_ep2] EP1 B 17300/43946 | CE: 2.7835 | PPL: 16.18
+[glim41-sharp_2.0_ep2] EP1 B 17400/43946 | CE: 2.7825 | PPL: 16.16
+[glim41-sharp_2.0_ep2] EP1 B 17500/43946 | CE: 2.7892 | PPL: 16.27
+[glim41-sharp_2.0_ep2] EP1 B 17600/43946 | CE: 2.7918 | PPL: 16.31
+[glim41-sharp_2.0_ep2] EP1 B 17700/43946 | CE: 2.8011 | PPL: 16.46
+[glim41-sharp_2.0_ep2] EP1 B 17800/43946 | CE: 2.7995 | PPL: 16.44
+[glim41-sharp_2.0_ep2] EP1 B 17900/43946 | CE: 2.7857 | PPL: 16.21
+[glim41-sharp_2.0_ep2] EP1 B 18000/43946 | CE: 2.7872 | PPL: 16.24
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9676 | PPL: 7.15
+[glim41-sharp_2.0_ep2] EP1 B 18100/43946 | CE: 2.8138 | PPL: 16.67
+[glim41-sharp_2.0_ep2] EP1 B 18200/43946 | CE: 2.7840 | PPL: 16.18
+[glim41-sharp_2.0_ep2] EP1 B 18300/43946 | CE: 2.8056 | PPL: 16.54
+[glim41-sharp_2.0_ep2] EP1 B 18400/43946 | CE: 2.8044 | PPL: 16.52
+[glim41-sharp_2.0_ep2] EP1 B 18500/43946 | CE: 2.8017 | PPL: 16.47
+[glim41-sharp_2.0_ep2] EP1 B 18600/43946 | CE: 2.8112 | PPL: 16.63
+[glim41-sharp_2.0_ep2] EP1 B 18700/43946 | CE: 2.8010 | PPL: 16.46
+[glim41-sharp_2.0_ep2] EP1 B 18800/43946 | CE: 2.7904 | PPL: 16.29
+[glim41-sharp_2.0_ep2] EP1 B 18900/43946 | CE: 2.7937 | PPL: 16.34
+[glim41-sharp_2.0_ep2] EP1 B 19000/43946 | CE: 2.8085 | PPL: 16.58
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9673 | PPL: 7.15
+[glim41-sharp_2.0_ep2] EP1 B 19100/43946 | CE: 2.7805 | PPL: 16.13
+[glim41-sharp_2.0_ep2] EP1 B 19200/43946 | CE: 2.7822 | PPL: 16.15
+[glim41-sharp_2.0_ep2] EP1 B 19300/43946 | CE: 2.7774 | PPL: 16.08
+[glim41-sharp_2.0_ep2] EP1 B 19400/43946 | CE: 2.7893 | PPL: 16.27
+[glim41-sharp_2.0_ep2] EP1 B 19500/43946 | CE: 2.8115 | PPL: 16.63
+[glim41-sharp_2.0_ep2] EP1 B 19600/43946 | CE: 2.7993 | PPL: 16.43
+[glim41-sharp_2.0_ep2] EP1 B 19700/43946 | CE: 2.7940 | PPL: 16.35
+[glim41-sharp_2.0_ep2] EP1 B 19800/43946 | CE: 2.7979 | PPL: 16.41
+[glim41-sharp_2.0_ep2] EP1 B 19900/43946 | CE: 2.7737 | PPL: 16.02
+[glim41-sharp_2.0_ep2] EP1 B 20000/43946 | CE: 2.7833 | PPL: 16.17
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9729 | PPL: 7.19
+[glim41-sharp_2.0_ep2] EP1 B 20100/43946 | CE: 2.7700 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 20200/43946 | CE: 2.7964 | PPL: 16.39
+[glim41-sharp_2.0_ep2] EP1 B 20300/43946 | CE: 2.7883 | PPL: 16.25
+[glim41-sharp_2.0_ep2] EP1 B 20400/43946 | CE: 2.8008 | PPL: 16.46
+[glim41-sharp_2.0_ep2] EP1 B 20500/43946 | CE: 2.7826 | PPL: 16.16
+[glim41-sharp_2.0_ep2] EP1 B 20600/43946 | CE: 2.8030 | PPL: 16.49
+[glim41-sharp_2.0_ep2] EP1 B 20700/43946 | CE: 2.7938 | PPL: 16.34
+[glim41-sharp_2.0_ep2] EP1 B 20800/43946 | CE: 2.7858 | PPL: 16.21
+[glim41-sharp_2.0_ep2] EP1 B 20900/43946 | CE: 2.7820 | PPL: 16.15
+[glim41-sharp_2.0_ep2] EP1 B 21000/43946 | CE: 2.7716 | PPL: 15.98
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9610 | PPL: 7.11
+[glim41-sharp_2.0_ep2] EP1 B 21100/43946 | CE: 2.8022 | PPL: 16.48
+[glim41-sharp_2.0_ep2] EP1 B 21200/43946 | CE: 2.7664 | PPL: 15.90
+[glim41-sharp_2.0_ep2] EP1 B 21300/43946 | CE: 2.7809 | PPL: 16.13
+[glim41-sharp_2.0_ep2] EP1 B 21400/43946 | CE: 2.7814 | PPL: 16.14
+[glim41-sharp_2.0_ep2] EP1 B 21500/43946 | CE: 2.7810 | PPL: 16.13
+[glim41-sharp_2.0_ep2] EP1 B 21600/43946 | CE: 2.8044 | PPL: 16.52
+[glim41-sharp_2.0_ep2] EP1 B 21700/43946 | CE: 2.7974 | PPL: 16.40
+[glim41-sharp_2.0_ep2] EP1 B 21800/43946 | CE: 2.7853 | PPL: 16.20
+[glim41-sharp_2.0_ep2] EP1 B 21900/43946 | CE: 2.7878 | PPL: 16.25
+[glim41-sharp_2.0_ep2] EP1 B 22000/43946 | CE: 2.7843 | PPL: 16.19
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9619 | PPL: 7.11
+[glim41-sharp_2.0_ep2] EP1 B 22100/43946 | CE: 2.7885 | PPL: 16.26
+[glim41-sharp_2.0_ep2] EP1 B 22200/43946 | CE: 2.7823 | PPL: 16.16
+[glim41-sharp_2.0_ep2] EP1 B 22300/43946 | CE: 2.7864 | PPL: 16.22
+[glim41-sharp_2.0_ep2] EP1 B 22400/43946 | CE: 2.8001 | PPL: 16.45
+[glim41-sharp_2.0_ep2] EP1 B 22500/43946 | CE: 2.7665 | PPL: 15.90
+[glim41-sharp_2.0_ep2] EP1 B 22600/43946 | CE: 2.7967 | PPL: 16.39
+[glim41-sharp_2.0_ep2] EP1 B 22700/43946 | CE: 2.7776 | PPL: 16.08
+[glim41-sharp_2.0_ep2] EP1 B 22800/43946 | CE: 2.7741 | PPL: 16.02
+[glim41-sharp_2.0_ep2] EP1 B 22900/43946 | CE: 2.7848 | PPL: 16.20
+[glim41-sharp_2.0_ep2] EP1 B 23000/43946 | CE: 2.7897 | PPL: 16.28
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9457 | PPL: 7.00
+[glim41-sharp_2.0_ep2] EP1 B 23100/43946 | CE: 2.7701 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 23200/43946 | CE: 2.7765 | PPL: 16.06
+[glim41-sharp_2.0_ep2] EP1 B 23300/43946 | CE: 2.7972 | PPL: 16.40
+[glim41-sharp_2.0_ep2] EP1 B 23400/43946 | CE: 2.7661 | PPL: 15.90
+[glim41-sharp_2.0_ep2] EP1 B 23500/43946 | CE: 2.7804 | PPL: 16.12
+[glim41-sharp_2.0_ep2] EP1 B 23600/43946 | CE: 2.7762 | PPL: 16.06
+[glim41-sharp_2.0_ep2] EP1 B 23700/43946 | CE: 2.7742 | PPL: 16.03
+[glim41-sharp_2.0_ep2] EP1 B 23800/43946 | CE: 2.7731 | PPL: 16.01
+[glim41-sharp_2.0_ep2] EP1 B 23900/43946 | CE: 2.7891 | PPL: 16.27
+[glim41-sharp_2.0_ep2] EP1 B 24000/43946 | CE: 2.7814 | PPL: 16.14
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9482 | PPL: 7.02
+[glim41-sharp_2.0_ep2] EP1 B 24100/43946 | CE: 2.8013 | PPL: 16.47
+[glim41-sharp_2.0_ep2] EP1 B 24200/43946 | CE: 2.7709 | PPL: 15.97
+[glim41-sharp_2.0_ep2] EP1 B 24300/43946 | CE: 2.7711 | PPL: 15.98
+[glim41-sharp_2.0_ep2] EP1 B 24400/43946 | CE: 2.7773 | PPL: 16.08
+[glim41-sharp_2.0_ep2] EP1 B 24500/43946 | CE: 2.7930 | PPL: 16.33
+[glim41-sharp_2.0_ep2] EP1 B 24600/43946 | CE: 2.7776 | PPL: 16.08
+[glim41-sharp_2.0_ep2] EP1 B 24700/43946 | CE: 2.7631 | PPL: 15.85
+[glim41-sharp_2.0_ep2] EP1 B 24800/43946 | CE: 2.7865 | PPL: 16.22
+[glim41-sharp_2.0_ep2] EP1 B 24900/43946 | CE: 2.7539 | PPL: 15.70
+[glim41-sharp_2.0_ep2] EP1 B 25000/43946 | CE: 2.7759 | PPL: 16.05
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9551 | PPL: 7.06
+[glim41-sharp_2.0_ep2] EP1 B 25100/43946 | CE: 2.7583 | PPL: 15.77
+[glim41-sharp_2.0_ep2] EP1 B 25200/43946 | CE: 2.7804 | PPL: 16.13
+[glim41-sharp_2.0_ep2] EP1 B 25300/43946 | CE: 2.7807 | PPL: 16.13
+[glim41-sharp_2.0_ep2] EP1 B 25400/43946 | CE: 2.7785 | PPL: 16.09
+[glim41-sharp_2.0_ep2] EP1 B 25500/43946 | CE: 2.7772 | PPL: 16.07
+[glim41-sharp_2.0_ep2] EP1 B 25600/43946 | CE: 2.7767 | PPL: 16.07
+[glim41-sharp_2.0_ep2] EP1 B 25700/43946 | CE: 2.7799 | PPL: 16.12
+[glim41-sharp_2.0_ep2] EP1 B 25800/43946 | CE: 2.7850 | PPL: 16.20
+[glim41-sharp_2.0_ep2] EP1 B 25900/43946 | CE: 2.7669 | PPL: 15.91
+[glim41-sharp_2.0_ep2] EP1 B 26000/43946 | CE: 2.7670 | PPL: 15.91
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9558 | PPL: 7.07
+[glim41-sharp_2.0_ep2] EP1 B 26100/43946 | CE: 2.7901 | PPL: 16.28
+[glim41-sharp_2.0_ep2] EP1 B 26200/43946 | CE: 2.7528 | PPL: 15.69
+[glim41-sharp_2.0_ep2] EP1 B 26300/43946 | CE: 2.7745 | PPL: 16.03
+[glim41-sharp_2.0_ep2] EP1 B 26400/43946 | CE: 2.7689 | PPL: 15.94
+[glim41-sharp_2.0_ep2] EP1 B 26500/43946 | CE: 2.7749 | PPL: 16.04
+[glim41-sharp_2.0_ep2] EP1 B 26600/43946 | CE: 2.7606 | PPL: 15.81
+[glim41-sharp_2.0_ep2] EP1 B 26700/43946 | CE: 2.7893 | PPL: 16.27
+[glim41-sharp_2.0_ep2] EP1 B 26800/43946 | CE: 2.7894 | PPL: 16.27
+[glim41-sharp_2.0_ep2] EP1 B 26900/43946 | CE: 2.7815 | PPL: 16.14
+[glim41-sharp_2.0_ep2] EP1 B 27000/43946 | CE: 2.7673 | PPL: 15.92
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9483 | PPL: 7.02
+[glim41-sharp_2.0_ep2] EP1 B 27100/43946 | CE: 2.7687 | PPL: 15.94
+[glim41-sharp_2.0_ep2] EP1 B 27200/43946 | CE: 2.7715 | PPL: 15.98
+[glim41-sharp_2.0_ep2] EP1 B 27300/43946 | CE: 2.7729 | PPL: 16.00
+[glim41-sharp_2.0_ep2] EP1 B 27400/43946 | CE: 2.7597 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 27500/43946 | CE: 2.7694 | PPL: 15.95
+[glim41-sharp_2.0_ep2] EP1 B 27600/43946 | CE: 2.7704 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 27700/43946 | CE: 2.7780 | PPL: 16.09
+[glim41-sharp_2.0_ep2] EP1 B 27800/43946 | CE: 2.7819 | PPL: 16.15
+[glim41-sharp_2.0_ep2] EP1 B 27900/43946 | CE: 2.7682 | PPL: 15.93
+[glim41-sharp_2.0_ep2] EP1 B 28000/43946 | CE: 2.7661 | PPL: 15.90
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9426 | PPL: 6.98
+[glim41-sharp_2.0_ep2] EP1 B 28100/43946 | CE: 2.7869 | PPL: 16.23
+[glim41-sharp_2.0_ep2] EP1 B 28200/43946 | CE: 2.7667 | PPL: 15.91
+[glim41-sharp_2.0_ep2] EP1 B 28300/43946 | CE: 2.7666 | PPL: 15.90
+[glim41-sharp_2.0_ep2] EP1 B 28400/43946 | CE: 2.7598 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 28500/43946 | CE: 2.7756 | PPL: 16.05
+[glim41-sharp_2.0_ep2] EP1 B 28600/43946 | CE: 2.7616 | PPL: 15.83
+[glim41-sharp_2.0_ep2] EP1 B 28700/43946 | CE: 2.7500 | PPL: 15.64
+[glim41-sharp_2.0_ep2] EP1 B 28800/43946 | CE: 2.7623 | PPL: 15.84
+[glim41-sharp_2.0_ep2] EP1 B 28900/43946 | CE: 2.7897 | PPL: 16.28
+[glim41-sharp_2.0_ep2] EP1 B 29000/43946 | CE: 2.7667 | PPL: 15.91
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9412 | PPL: 6.97
+[glim41-sharp_2.0_ep2] EP1 B 29100/43946 | CE: 2.7586 | PPL: 15.78
+[glim41-sharp_2.0_ep2] EP1 B 29200/43946 | CE: 2.7782 | PPL: 16.09
+[glim41-sharp_2.0_ep2] EP1 B 29300/43946 | CE: 2.7717 | PPL: 15.99
+[glim41-sharp_2.0_ep2] EP1 B 29400/43946 | CE: 2.7783 | PPL: 16.09
+[glim41-sharp_2.0_ep2] EP1 B 29500/43946 | CE: 2.7577 | PPL: 15.76
+[glim41-sharp_2.0_ep2] EP1 B 29600/43946 | CE: 2.7680 | PPL: 15.93
+[glim41-sharp_2.0_ep2] EP1 B 29700/43946 | CE: 2.7665 | PPL: 15.90
+[glim41-sharp_2.0_ep2] EP1 B 29800/43946 | CE: 2.7540 | PPL: 15.71
+[glim41-sharp_2.0_ep2] EP1 B 29900/43946 | CE: 2.7701 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 30000/43946 | CE: 2.7553 | PPL: 15.73
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9378 | PPL: 6.94
+[glim41-sharp_2.0_ep2] EP1 B 30100/43946 | CE: 2.7579 | PPL: 15.77
+[glim41-sharp_2.0_ep2] EP1 B 30200/43946 | CE: 2.7643 | PPL: 15.87
+[glim41-sharp_2.0_ep2] EP1 B 30300/43946 | CE: 2.7627 | PPL: 15.84
+[glim41-sharp_2.0_ep2] EP1 B 30400/43946 | CE: 2.7656 | PPL: 15.89
+[glim41-sharp_2.0_ep2] EP1 B 30500/43946 | CE: 2.7598 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 30600/43946 | CE: 2.7539 | PPL: 15.70
+[glim41-sharp_2.0_ep2] EP1 B 30700/43946 | CE: 2.7719 | PPL: 15.99
+[glim41-sharp_2.0_ep2] EP1 B 30800/43946 | CE: 2.7552 | PPL: 15.72
+[glim41-sharp_2.0_ep2] EP1 B 30900/43946 | CE: 2.7766 | PPL: 16.06
+[glim41-sharp_2.0_ep2] EP1 B 31000/43946 | CE: 2.7648 | PPL: 15.88
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9547 | PPL: 7.06
+[glim41-sharp_2.0_ep2] EP1 B 31100/43946 | CE: 2.7719 | PPL: 15.99
+[glim41-sharp_2.0_ep2] EP1 B 31200/43946 | CE: 2.7737 | PPL: 16.02
+[glim41-sharp_2.0_ep2] EP1 B 31300/43946 | CE: 2.7626 | PPL: 15.84
+[glim41-sharp_2.0_ep2] EP1 B 31400/43946 | CE: 2.7506 | PPL: 15.65
+[glim41-sharp_2.0_ep2] EP1 B 31500/43946 | CE: 2.7681 | PPL: 15.93
+[glim41-sharp_2.0_ep2] EP1 B 31600/43946 | CE: 2.7502 | PPL: 15.65
+[glim41-sharp_2.0_ep2] EP1 B 31700/43946 | CE: 2.7803 | PPL: 16.12
+[glim41-sharp_2.0_ep2] EP1 B 31800/43946 | CE: 2.7560 | PPL: 15.74
+[glim41-sharp_2.0_ep2] EP1 B 31900/43946 | CE: 2.7749 | PPL: 16.04
+[glim41-sharp_2.0_ep2] EP1 B 32000/43946 | CE: 2.7668 | PPL: 15.91
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9292 | PPL: 6.88
+[glim41-sharp_2.0_ep2] EP1 B 32100/43946 | CE: 2.7600 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 32200/43946 | CE: 2.7568 | PPL: 15.75
+[glim41-sharp_2.0_ep2] EP1 B 32300/43946 | CE: 2.7508 | PPL: 15.66
+[glim41-sharp_2.0_ep2] EP1 B 32400/43946 | CE: 2.7683 | PPL: 15.93
+[glim41-sharp_2.0_ep2] EP1 B 32500/43946 | CE: 2.7475 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP1 B 32600/43946 | CE: 2.7728 | PPL: 16.00
+[glim41-sharp_2.0_ep2] EP1 B 32700/43946 | CE: 2.7558 | PPL: 15.73
+[glim41-sharp_2.0_ep2] EP1 B 32800/43946 | CE: 2.7619 | PPL: 15.83
+[glim41-sharp_2.0_ep2] EP1 B 32900/43946 | CE: 2.7461 | PPL: 15.58
+[glim41-sharp_2.0_ep2] EP1 B 33000/43946 | CE: 2.7525 | PPL: 15.68
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9266 | PPL: 6.87
+[glim41-sharp_2.0_ep2] EP1 B 33100/43946 | CE: 2.7830 | PPL: 16.17
+[glim41-sharp_2.0_ep2] EP1 B 33200/43946 | CE: 2.7608 | PPL: 15.81
+[glim41-sharp_2.0_ep2] EP1 B 33300/43946 | CE: 2.7661 | PPL: 15.90
+[glim41-sharp_2.0_ep2] EP1 B 33400/43946 | CE: 2.7701 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 33500/43946 | CE: 2.7417 | PPL: 15.51
+[glim41-sharp_2.0_ep2] EP1 B 33600/43946 | CE: 2.7592 | PPL: 15.79
+[glim41-sharp_2.0_ep2] EP1 B 33700/43946 | CE: 2.7434 | PPL: 15.54
+[glim41-sharp_2.0_ep2] EP1 B 33800/43946 | CE: 2.7624 | PPL: 15.84
+[glim41-sharp_2.0_ep2] EP1 B 33900/43946 | CE: 2.7657 | PPL: 15.89
+[glim41-sharp_2.0_ep2] EP1 B 34000/43946 | CE: 2.7470 | PPL: 15.60
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9379 | PPL: 6.94
+[glim41-sharp_2.0_ep2] EP1 B 34100/43946 | CE: 2.7689 | PPL: 15.94
+[glim41-sharp_2.0_ep2] EP1 B 34200/43946 | CE: 2.7377 | PPL: 15.45
+[glim41-sharp_2.0_ep2] EP1 B 34300/43946 | CE: 2.7581 | PPL: 15.77
+[glim41-sharp_2.0_ep2] EP1 B 34400/43946 | CE: 2.7703 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 34500/43946 | CE: 2.7621 | PPL: 15.83
+[glim41-sharp_2.0_ep2] EP1 B 34600/43946 | CE: 2.7621 | PPL: 15.83
+[glim41-sharp_2.0_ep2] EP1 B 34700/43946 | CE: 2.7675 | PPL: 15.92
+[glim41-sharp_2.0_ep2] EP1 B 34800/43946 | CE: 2.7476 | PPL: 15.61
+[glim41-sharp_2.0_ep2] EP1 B 34900/43946 | CE: 2.7604 | PPL: 15.81
+[glim41-sharp_2.0_ep2] EP1 B 35000/43946 | CE: 2.7543 | PPL: 15.71
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9228 | PPL: 6.84
+[glim41-sharp_2.0_ep2] EP1 B 35100/43946 | CE: 2.7475 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP1 B 35200/43946 | CE: 2.7602 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 35300/43946 | CE: 2.7628 | PPL: 15.84
+[glim41-sharp_2.0_ep2] EP1 B 35400/43946 | CE: 2.7495 | PPL: 15.64
+[glim41-sharp_2.0_ep2] EP1 B 35500/43946 | CE: 2.7573 | PPL: 15.76
+[glim41-sharp_2.0_ep2] EP1 B 35600/43946 | CE: 2.7657 | PPL: 15.89
+[glim41-sharp_2.0_ep2] EP1 B 35700/43946 | CE: 2.7375 | PPL: 15.45
+[glim41-sharp_2.0_ep2] EP1 B 35800/43946 | CE: 2.7524 | PPL: 15.68
+[glim41-sharp_2.0_ep2] EP1 B 35900/43946 | CE: 2.7501 | PPL: 15.64
+[glim41-sharp_2.0_ep2] EP1 B 36000/43946 | CE: 2.7551 | PPL: 15.72
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9354 | PPL: 6.93
+[glim41-sharp_2.0_ep2] EP1 B 36100/43946 | CE: 2.7541 | PPL: 15.71
+[glim41-sharp_2.0_ep2] EP1 B 36200/43946 | CE: 2.7603 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 36300/43946 | CE: 2.7602 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 36400/43946 | CE: 2.7701 | PPL: 15.96
+[glim41-sharp_2.0_ep2] EP1 B 36500/43946 | CE: 2.7491 | PPL: 15.63
+[glim41-sharp_2.0_ep2] EP1 B 36600/43946 | CE: 2.7542 | PPL: 15.71
+[glim41-sharp_2.0_ep2] EP1 B 36700/43946 | CE: 2.7615 | PPL: 15.82
+[glim41-sharp_2.0_ep2] EP1 B 36800/43946 | CE: 2.7616 | PPL: 15.82
+[glim41-sharp_2.0_ep2] EP1 B 36900/43946 | CE: 2.7519 | PPL: 15.67
+[glim41-sharp_2.0_ep2] EP1 B 37000/43946 | CE: 2.7459 | PPL: 15.58
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9222 | PPL: 6.84
+[glim41-sharp_2.0_ep2] EP1 B 37100/43946 | CE: 2.7470 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP1 B 37200/43946 | CE: 2.7500 | PPL: 15.64
+[glim41-sharp_2.0_ep2] EP1 B 37300/43946 | CE: 2.7567 | PPL: 15.75
+[glim41-sharp_2.0_ep2] EP1 B 37400/43946 | CE: 2.7452 | PPL: 15.57
+[glim41-sharp_2.0_ep2] EP1 B 37500/43946 | CE: 2.7447 | PPL: 15.56
+[glim41-sharp_2.0_ep2] EP1 B 37600/43946 | CE: 2.7689 | PPL: 15.94
+[glim41-sharp_2.0_ep2] EP1 B 37700/43946 | CE: 2.7496 | PPL: 15.64
+[glim41-sharp_2.0_ep2] EP1 B 37800/43946 | CE: 2.7467 | PPL: 15.59
+[glim41-sharp_2.0_ep2] EP1 B 37900/43946 | CE: 2.7544 | PPL: 15.71
+[glim41-sharp_2.0_ep2] EP1 B 38000/43946 | CE: 2.7503 | PPL: 15.65
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9319 | PPL: 6.90
+[glim41-sharp_2.0_ep2] EP1 B 38100/43946 | CE: 2.7460 | PPL: 15.58
+[glim41-sharp_2.0_ep2] EP1 B 38200/43946 | CE: 2.7621 | PPL: 15.83
+[glim41-sharp_2.0_ep2] EP1 B 38300/43946 | CE: 2.7606 | PPL: 15.81
+[glim41-sharp_2.0_ep2] EP1 B 38400/43946 | CE: 2.7570 | PPL: 15.75
+[glim41-sharp_2.0_ep2] EP1 B 38500/43946 | CE: 2.7413 | PPL: 15.51
+[glim41-sharp_2.0_ep2] EP1 B 38600/43946 | CE: 2.7440 | PPL: 15.55
+[glim41-sharp_2.0_ep2] EP1 B 38700/43946 | CE: 2.7510 | PPL: 15.66
+[glim41-sharp_2.0_ep2] EP1 B 38800/43946 | CE: 2.7535 | PPL: 15.70
+[glim41-sharp_2.0_ep2] EP1 B 38900/43946 | CE: 2.7453 | PPL: 15.57
+[glim41-sharp_2.0_ep2] EP1 B 39000/43946 | CE: 2.7451 | PPL: 15.57
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9327 | PPL: 6.91
+[glim41-sharp_2.0_ep2] EP1 B 39100/43946 | CE: 2.7410 | PPL: 15.50
+[glim41-sharp_2.0_ep2] EP1 B 39200/43946 | CE: 2.7622 | PPL: 15.83
+[glim41-sharp_2.0_ep2] EP1 B 39300/43946 | CE: 2.7534 | PPL: 15.70
+[glim41-sharp_2.0_ep2] EP1 B 39400/43946 | CE: 2.7438 | PPL: 15.55
+[glim41-sharp_2.0_ep2] EP1 B 39500/43946 | CE: 2.7457 | PPL: 15.58
+[glim41-sharp_2.0_ep2] EP1 B 39600/43946 | CE: 2.7421 | PPL: 15.52
+[glim41-sharp_2.0_ep2] EP1 B 39700/43946 | CE: 2.7272 | PPL: 15.29
+[glim41-sharp_2.0_ep2] EP1 B 39800/43946 | CE: 2.7600 | PPL: 15.80
+[glim41-sharp_2.0_ep2] EP1 B 39900/43946 | CE: 2.7563 | PPL: 15.74
+[glim41-sharp_2.0_ep2] EP1 B 40000/43946 | CE: 2.7637 | PPL: 15.86
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9158 | PPL: 6.79
+[glim41-sharp_2.0_ep2] EP1 B 40100/43946 | CE: 2.7461 | PPL: 15.58
+[glim41-sharp_2.0_ep2] EP1 B 40200/43946 | CE: 2.7503 | PPL: 15.65
+[glim41-sharp_2.0_ep2] EP1 B 40300/43946 | CE: 2.7406 | PPL: 15.50
+[glim41-sharp_2.0_ep2] EP1 B 40400/43946 | CE: 2.7431 | PPL: 15.53
+[glim41-sharp_2.0_ep2] EP1 B 40500/43946 | CE: 2.7368 | PPL: 15.44
+[glim41-sharp_2.0_ep2] EP1 B 40600/43946 | CE: 2.7345 | PPL: 15.40
+[glim41-sharp_2.0_ep2] EP1 B 40700/43946 | CE: 2.7586 | PPL: 15.78
+[glim41-sharp_2.0_ep2] EP1 B 40800/43946 | CE: 2.7517 | PPL: 15.67
+[glim41-sharp_2.0_ep2] EP1 B 40900/43946 | CE: 2.7408 | PPL: 15.50
+[glim41-sharp_2.0_ep2] EP1 B 41000/43946 | CE: 2.7376 | PPL: 15.45
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9239 | PPL: 6.85
+[glim41-sharp_2.0_ep2] EP1 B 41100/43946 | CE: 2.7684 | PPL: 15.93
+[glim41-sharp_2.0_ep2] EP1 B 41200/43946 | CE: 2.7434 | PPL: 15.54
+[glim41-sharp_2.0_ep2] EP1 B 41300/43946 | CE: 2.7468 | PPL: 15.59
+[glim41-sharp_2.0_ep2] EP1 B 41400/43946 | CE: 2.7553 | PPL: 15.73
+[glim41-sharp_2.0_ep2] EP1 B 41500/43946 | CE: 2.7410 | PPL: 15.50
+[glim41-sharp_2.0_ep2] EP1 B 41600/43946 | CE: 2.7513 | PPL: 15.66
+[glim41-sharp_2.0_ep2] EP1 B 41700/43946 | CE: 2.7482 | PPL: 15.61
+[glim41-sharp_2.0_ep2] EP1 B 41800/43946 | CE: 2.7473 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP1 B 41900/43946 | CE: 2.7490 | PPL: 15.63
+[glim41-sharp_2.0_ep2] EP1 B 42000/43946 | CE: 2.7529 | PPL: 15.69
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9230 | PPL: 6.84
+[glim41-sharp_2.0_ep2] EP1 B 42100/43946 | CE: 2.7628 | PPL: 15.84
+[glim41-sharp_2.0_ep2] EP1 B 42200/43946 | CE: 2.7468 | PPL: 15.59
+[glim41-sharp_2.0_ep2] EP1 B 42300/43946 | CE: 2.7385 | PPL: 15.46
+[glim41-sharp_2.0_ep2] EP1 B 42400/43946 | CE: 2.7545 | PPL: 15.71
+[glim41-sharp_2.0_ep2] EP1 B 42500/43946 | CE: 2.7467 | PPL: 15.59
+[glim41-sharp_2.0_ep2] EP1 B 42600/43946 | CE: 2.7505 | PPL: 15.65
+[glim41-sharp_2.0_ep2] EP1 B 42700/43946 | CE: 2.7462 | PPL: 15.58
+[glim41-sharp_2.0_ep2] EP1 B 42800/43946 | CE: 2.7354 | PPL: 15.42
+[glim41-sharp_2.0_ep2] EP1 B 42900/43946 | CE: 2.7413 | PPL: 15.51
+[glim41-sharp_2.0_ep2] EP1 B 43000/43946 | CE: 2.7312 | PPL: 15.35
+  [MiniVal-glim41-sharp_2.0_ep2] EP1 CE: 1.9237 | PPL: 6.85
+[glim41-sharp_2.0_ep2] EP1 B 43100/43946 | CE: 2.7382 | PPL: 15.46
+[glim41-sharp_2.0_ep2] EP1 B 43200/43946 | CE: 2.7590 | PPL: 15.78
+[glim41-sharp_2.0_ep2] EP1 B 43300/43946 | CE: 2.7495 | PPL: 15.63
+[glim41-sharp_2.0_ep2] EP1 B 43400/43946 | CE: 2.7351 | PPL: 15.41
+[glim41-sharp_2.0_ep2] EP1 B 43500/43946 | CE: 2.7533 | PPL: 15.69
+[glim41-sharp_2.0_ep2] EP1 B 43600/43946 | CE: 2.7333 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP1 B 43700/43946 | CE: 2.7569 | PPL: 15.75
+[glim41-sharp_2.0_ep2] EP1 B 43800/43946 | CE: 2.7684 | PPL: 15.93
+[glim41-sharp_2.0_ep2] EP1 B 43900/43946 | CE: 2.7408 | PPL: 15.50
+[glim41-sharp_2.0_ep2] === EP1/2 완료 | 에폭 train CE(raw): 2.0148 ===
+[glim41-sharp_2.0_ep2] EP2 B 0/43946 | CE: 2.7487 | PPL: 15.62
+[glim41-sharp_2.0_ep2] EP2 B 100/43946 | CE: 2.7466 | PPL: 15.59
+[glim41-sharp_2.0_ep2] EP2 B 200/43946 | CE: 2.7484 | PPL: 15.62
+[glim41-sharp_2.0_ep2] EP2 B 300/43946 | CE: 2.7325 | PPL: 15.37
+[glim41-sharp_2.0_ep2] EP2 B 400/43946 | CE: 2.7439 | PPL: 15.55
+[glim41-sharp_2.0_ep2] EP2 B 500/43946 | CE: 2.7377 | PPL: 15.45
+[glim41-sharp_2.0_ep2] EP2 B 600/43946 | CE: 2.7172 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 700/43946 | CE: 2.7454 | PPL: 15.57
+[glim41-sharp_2.0_ep2] EP2 B 800/43946 | CE: 2.7484 | PPL: 15.62
+[glim41-sharp_2.0_ep2] EP2 B 900/43946 | CE: 2.7449 | PPL: 15.56
+[glim41-sharp_2.0_ep2] EP2 B 1000/43946 | CE: 2.7389 | PPL: 15.47
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9199 | PPL: 6.82
+[glim41-sharp_2.0_ep2] EP2 B 1100/43946 | CE: 2.7415 | PPL: 15.51
+[glim41-sharp_2.0_ep2] EP2 B 1200/43946 | CE: 2.7610 | PPL: 15.82
+[glim41-sharp_2.0_ep2] EP2 B 1300/43946 | CE: 2.7311 | PPL: 15.35
+[glim41-sharp_2.0_ep2] EP2 B 1400/43946 | CE: 2.7309 | PPL: 15.35
+[glim41-sharp_2.0_ep2] EP2 B 1500/43946 | CE: 2.7507 | PPL: 15.65
+[glim41-sharp_2.0_ep2] EP2 B 1600/43946 | CE: 2.7516 | PPL: 15.67
+[glim41-sharp_2.0_ep2] EP2 B 1700/43946 | CE: 2.7370 | PPL: 15.44
+[glim41-sharp_2.0_ep2] EP2 B 1800/43946 | CE: 2.7576 | PPL: 15.76
+[glim41-sharp_2.0_ep2] EP2 B 1900/43946 | CE: 2.7313 | PPL: 15.35
+[glim41-sharp_2.0_ep2] EP2 B 2000/43946 | CE: 2.7438 | PPL: 15.55
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9266 | PPL: 6.87
+[glim41-sharp_2.0_ep2] EP2 B 2100/43946 | CE: 2.7383 | PPL: 15.46
+[glim41-sharp_2.0_ep2] EP2 B 2200/43946 | CE: 2.7403 | PPL: 15.49
+[glim41-sharp_2.0_ep2] EP2 B 2300/43946 | CE: 2.7529 | PPL: 15.69
+[glim41-sharp_2.0_ep2] EP2 B 2400/43946 | CE: 2.7328 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP2 B 2500/43946 | CE: 2.7319 | PPL: 15.36
+[glim41-sharp_2.0_ep2] EP2 B 2600/43946 | CE: 2.7229 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 2700/43946 | CE: 2.7330 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP2 B 2800/43946 | CE: 2.7178 | PPL: 15.15
+[glim41-sharp_2.0_ep2] EP2 B 2900/43946 | CE: 2.7393 | PPL: 15.48
+[glim41-sharp_2.0_ep2] EP2 B 3000/43946 | CE: 2.7389 | PPL: 15.47
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9140 | PPL: 6.78
+[glim41-sharp_2.0_ep2] EP2 B 3100/43946 | CE: 2.7374 | PPL: 15.45
+[glim41-sharp_2.0_ep2] EP2 B 3200/43946 | CE: 2.7484 | PPL: 15.62
+[glim41-sharp_2.0_ep2] EP2 B 3300/43946 | CE: 2.7472 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP2 B 3400/43946 | CE: 2.7264 | PPL: 15.28
+[glim41-sharp_2.0_ep2] EP2 B 3500/43946 | CE: 2.7498 | PPL: 15.64
+[glim41-sharp_2.0_ep2] EP2 B 3600/43946 | CE: 2.7364 | PPL: 15.43
+[glim41-sharp_2.0_ep2] EP2 B 3700/43946 | CE: 2.7310 | PPL: 15.35
+[glim41-sharp_2.0_ep2] EP2 B 3800/43946 | CE: 2.7456 | PPL: 15.57
+[glim41-sharp_2.0_ep2] EP2 B 3900/43946 | CE: 2.7268 | PPL: 15.28
+[glim41-sharp_2.0_ep2] EP2 B 4000/43946 | CE: 2.7418 | PPL: 15.51
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9143 | PPL: 6.78
+[glim41-sharp_2.0_ep2] EP2 B 4100/43946 | CE: 2.7471 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP2 B 4200/43946 | CE: 2.7232 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 4300/43946 | CE: 2.7385 | PPL: 15.46
+[glim41-sharp_2.0_ep2] EP2 B 4400/43946 | CE: 2.7471 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP2 B 4500/43946 | CE: 2.7367 | PPL: 15.44
+[glim41-sharp_2.0_ep2] EP2 B 4600/43946 | CE: 2.7199 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 4700/43946 | CE: 2.7303 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 4800/43946 | CE: 2.7315 | PPL: 15.36
+[glim41-sharp_2.0_ep2] EP2 B 4900/43946 | CE: 2.7372 | PPL: 15.44
+[glim41-sharp_2.0_ep2] EP2 B 5000/43946 | CE: 2.7171 | PPL: 15.14
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9158 | PPL: 6.79
+[glim41-sharp_2.0_ep2] EP2 B 5100/43946 | CE: 2.7332 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP2 B 5200/43946 | CE: 2.7290 | PPL: 15.32
+[glim41-sharp_2.0_ep2] EP2 B 5300/43946 | CE: 2.7406 | PPL: 15.50
+[glim41-sharp_2.0_ep2] EP2 B 5400/43946 | CE: 2.7449 | PPL: 15.56
+[glim41-sharp_2.0_ep2] EP2 B 5500/43946 | CE: 2.7395 | PPL: 15.48
+[glim41-sharp_2.0_ep2] EP2 B 5600/43946 | CE: 2.7327 | PPL: 15.37
+[glim41-sharp_2.0_ep2] EP2 B 5700/43946 | CE: 2.7337 | PPL: 15.39
+[glim41-sharp_2.0_ep2] EP2 B 5800/43946 | CE: 2.7342 | PPL: 15.40
+[glim41-sharp_2.0_ep2] EP2 B 5900/43946 | CE: 2.7210 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 6000/43946 | CE: 2.7144 | PPL: 15.09
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9210 | PPL: 6.83
+[glim41-sharp_2.0_ep2] EP2 B 6100/43946 | CE: 2.7346 | PPL: 15.40
+[glim41-sharp_2.0_ep2] EP2 B 6200/43946 | CE: 2.7344 | PPL: 15.40
+[glim41-sharp_2.0_ep2] EP2 B 6300/43946 | CE: 2.7220 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 6400/43946 | CE: 2.7331 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP2 B 6500/43946 | CE: 2.7302 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 6600/43946 | CE: 2.7307 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 6700/43946 | CE: 2.7441 | PPL: 15.55
+[glim41-sharp_2.0_ep2] EP2 B 6800/43946 | CE: 2.7294 | PPL: 15.32
+[glim41-sharp_2.0_ep2] EP2 B 6900/43946 | CE: 2.7308 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 7000/43946 | CE: 2.7449 | PPL: 15.56
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9205 | PPL: 6.82
+[glim41-sharp_2.0_ep2] EP2 B 7100/43946 | CE: 2.7434 | PPL: 15.54
+[glim41-sharp_2.0_ep2] EP2 B 7200/43946 | CE: 2.7424 | PPL: 15.52
+[glim41-sharp_2.0_ep2] EP2 B 7300/43946 | CE: 2.7380 | PPL: 15.46
+[glim41-sharp_2.0_ep2] EP2 B 7400/43946 | CE: 2.7226 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 7500/43946 | CE: 2.7122 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 7600/43946 | CE: 2.7422 | PPL: 15.52
+[glim41-sharp_2.0_ep2] EP2 B 7700/43946 | CE: 2.7402 | PPL: 15.49
+[glim41-sharp_2.0_ep2] EP2 B 7800/43946 | CE: 2.7259 | PPL: 15.27
+[glim41-sharp_2.0_ep2] EP2 B 7900/43946 | CE: 2.7307 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 8000/43946 | CE: 2.7291 | PPL: 15.32
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9113 | PPL: 6.76
+[glim41-sharp_2.0_ep2] EP2 B 8100/43946 | CE: 2.7162 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 8200/43946 | CE: 2.7349 | PPL: 15.41
+[glim41-sharp_2.0_ep2] EP2 B 8300/43946 | CE: 2.7404 | PPL: 15.49
+[glim41-sharp_2.0_ep2] EP2 B 8400/43946 | CE: 2.7328 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP2 B 8500/43946 | CE: 2.7354 | PPL: 15.42
+[glim41-sharp_2.0_ep2] EP2 B 8600/43946 | CE: 2.7228 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 8700/43946 | CE: 2.7228 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 8800/43946 | CE: 2.7335 | PPL: 15.39
+[glim41-sharp_2.0_ep2] EP2 B 8900/43946 | CE: 2.7447 | PPL: 15.56
+[glim41-sharp_2.0_ep2] EP2 B 9000/43946 | CE: 2.7444 | PPL: 15.55
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9142 | PPL: 6.78
+[glim41-sharp_2.0_ep2] EP2 B 9100/43946 | CE: 2.7307 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 9200/43946 | CE: 2.7449 | PPL: 15.56
+[glim41-sharp_2.0_ep2] EP2 B 9300/43946 | CE: 2.7226 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 9400/43946 | CE: 2.7185 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 9500/43946 | CE: 2.7183 | PPL: 15.15
+[glim41-sharp_2.0_ep2] EP2 B 9600/43946 | CE: 2.7290 | PPL: 15.32
+[glim41-sharp_2.0_ep2] EP2 B 9700/43946 | CE: 2.7114 | PPL: 15.05
+[glim41-sharp_2.0_ep2] EP2 B 9800/43946 | CE: 2.7252 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 9900/43946 | CE: 2.7288 | PPL: 15.32
+[glim41-sharp_2.0_ep2] EP2 B 10000/43946 | CE: 2.7067 | PPL: 14.98
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9114 | PPL: 6.76
+[glim41-sharp_2.0_ep2] EP2 B 10100/43946 | CE: 2.7122 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 10200/43946 | CE: 2.7115 | PPL: 15.05
+[glim41-sharp_2.0_ep2] EP2 B 10300/43946 | CE: 2.7232 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 10400/43946 | CE: 2.7226 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 10500/43946 | CE: 2.7401 | PPL: 15.49
+[glim41-sharp_2.0_ep2] EP2 B 10600/43946 | CE: 2.7252 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 10700/43946 | CE: 2.7366 | PPL: 15.43
+[glim41-sharp_2.0_ep2] EP2 B 10800/43946 | CE: 2.7297 | PPL: 15.33
+[glim41-sharp_2.0_ep2] EP2 B 10900/43946 | CE: 2.7247 | PPL: 15.25
+[glim41-sharp_2.0_ep2] EP2 B 11000/43946 | CE: 2.7167 | PPL: 15.13
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9082 | PPL: 6.74
+[glim41-sharp_2.0_ep2] EP2 B 11100/43946 | CE: 2.7533 | PPL: 15.69
+[glim41-sharp_2.0_ep2] EP2 B 11200/43946 | CE: 2.7260 | PPL: 15.27
+[glim41-sharp_2.0_ep2] EP2 B 11300/43946 | CE: 2.7121 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 11400/43946 | CE: 2.7307 | PPL: 15.34
+[glim41-sharp_2.0_ep2] EP2 B 11500/43946 | CE: 2.7216 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 11600/43946 | CE: 2.7202 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 11700/43946 | CE: 2.7317 | PPL: 15.36
+[glim41-sharp_2.0_ep2] EP2 B 11800/43946 | CE: 2.7257 | PPL: 15.27
+[glim41-sharp_2.0_ep2] EP2 B 11900/43946 | CE: 2.7436 | PPL: 15.54
+[glim41-sharp_2.0_ep2] EP2 B 12000/43946 | CE: 2.7208 | PPL: 15.19
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9117 | PPL: 6.76
+[glim41-sharp_2.0_ep2] EP2 B 12100/43946 | CE: 2.7472 | PPL: 15.60
+[glim41-sharp_2.0_ep2] EP2 B 12200/43946 | CE: 2.7276 | PPL: 15.30
+[glim41-sharp_2.0_ep2] EP2 B 12300/43946 | CE: 2.7242 | PPL: 15.24
+[glim41-sharp_2.0_ep2] EP2 B 12400/43946 | CE: 2.7232 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 12500/43946 | CE: 2.7102 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 12600/43946 | CE: 2.7128 | PPL: 15.07
+[glim41-sharp_2.0_ep2] EP2 B 12700/43946 | CE: 2.7281 | PPL: 15.30
+[glim41-sharp_2.0_ep2] EP2 B 12800/43946 | CE: 2.7233 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 12900/43946 | CE: 2.7314 | PPL: 15.35
+[glim41-sharp_2.0_ep2] EP2 B 13000/43946 | CE: 2.7294 | PPL: 15.32
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9041 | PPL: 6.71
+[glim41-sharp_2.0_ep2] EP2 B 13100/43946 | CE: 2.7173 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 13200/43946 | CE: 2.7187 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 13300/43946 | CE: 2.7221 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 13400/43946 | CE: 2.7372 | PPL: 15.44
+[glim41-sharp_2.0_ep2] EP2 B 13500/43946 | CE: 2.7283 | PPL: 15.31
+[glim41-sharp_2.0_ep2] EP2 B 13600/43946 | CE: 2.7249 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 13700/43946 | CE: 2.7226 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 13800/43946 | CE: 2.7253 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 13900/43946 | CE: 2.7264 | PPL: 15.28
+[glim41-sharp_2.0_ep2] EP2 B 14000/43946 | CE: 2.7362 | PPL: 15.43
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9155 | PPL: 6.79
+[glim41-sharp_2.0_ep2] EP2 B 14100/43946 | CE: 2.7430 | PPL: 15.53
+[glim41-sharp_2.0_ep2] EP2 B 14200/43946 | CE: 2.7346 | PPL: 15.40
+[glim41-sharp_2.0_ep2] EP2 B 14300/43946 | CE: 2.7300 | PPL: 15.33
+[glim41-sharp_2.0_ep2] EP2 B 14400/43946 | CE: 2.7325 | PPL: 15.37
+[glim41-sharp_2.0_ep2] EP2 B 14500/43946 | CE: 2.7009 | PPL: 14.89
+[glim41-sharp_2.0_ep2] EP2 B 14600/43946 | CE: 2.7406 | PPL: 15.50
+[glim41-sharp_2.0_ep2] EP2 B 14700/43946 | CE: 2.7275 | PPL: 15.29
+[glim41-sharp_2.0_ep2] EP2 B 14800/43946 | CE: 2.7398 | PPL: 15.48
+[glim41-sharp_2.0_ep2] EP2 B 14900/43946 | CE: 2.7225 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 15000/43946 | CE: 2.7171 | PPL: 15.14
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9065 | PPL: 6.73
+[glim41-sharp_2.0_ep2] EP2 B 15100/43946 | CE: 2.7256 | PPL: 15.27
+[glim41-sharp_2.0_ep2] EP2 B 15200/43946 | CE: 2.7122 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 15300/43946 | CE: 2.7187 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 15400/43946 | CE: 2.7284 | PPL: 15.31
+[glim41-sharp_2.0_ep2] EP2 B 15500/43946 | CE: 2.7096 | PPL: 15.02
+[glim41-sharp_2.0_ep2] EP2 B 15600/43946 | CE: 2.7455 | PPL: 15.57
+[glim41-sharp_2.0_ep2] EP2 B 15700/43946 | CE: 2.7225 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 15800/43946 | CE: 2.7169 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 15900/43946 | CE: 2.7231 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 16000/43946 | CE: 2.7306 | PPL: 15.34
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9118 | PPL: 6.77
+[glim41-sharp_2.0_ep2] EP2 B 16100/43946 | CE: 2.7378 | PPL: 15.45
+[glim41-sharp_2.0_ep2] EP2 B 16200/43946 | CE: 2.7145 | PPL: 15.10
+[glim41-sharp_2.0_ep2] EP2 B 16300/43946 | CE: 2.7100 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 16400/43946 | CE: 2.7205 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 16500/43946 | CE: 2.7218 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 16600/43946 | CE: 2.7099 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 16700/43946 | CE: 2.7317 | PPL: 15.36
+[glim41-sharp_2.0_ep2] EP2 B 16800/43946 | CE: 2.7186 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 16900/43946 | CE: 2.7249 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 17000/43946 | CE: 2.7320 | PPL: 15.36
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9052 | PPL: 6.72
+[glim41-sharp_2.0_ep2] EP2 B 17100/43946 | CE: 2.7191 | PPL: 15.17
+[glim41-sharp_2.0_ep2] EP2 B 17200/43946 | CE: 2.7090 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 17300/43946 | CE: 2.7100 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 17400/43946 | CE: 2.7238 | PPL: 15.24
+[glim41-sharp_2.0_ep2] EP2 B 17500/43946 | CE: 2.7139 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 17600/43946 | CE: 2.7223 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 17700/43946 | CE: 2.7190 | PPL: 15.17
+[glim41-sharp_2.0_ep2] EP2 B 17800/43946 | CE: 2.7223 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 17900/43946 | CE: 2.7014 | PPL: 14.90
+[glim41-sharp_2.0_ep2] EP2 B 18000/43946 | CE: 2.7208 | PPL: 15.19
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9122 | PPL: 6.77
+[glim41-sharp_2.0_ep2] EP2 B 18100/43946 | CE: 2.7348 | PPL: 15.41
+[glim41-sharp_2.0_ep2] EP2 B 18200/43946 | CE: 2.7225 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 18300/43946 | CE: 2.7292 | PPL: 15.32
+[glim41-sharp_2.0_ep2] EP2 B 18400/43946 | CE: 2.7248 | PPL: 15.25
+[glim41-sharp_2.0_ep2] EP2 B 18500/43946 | CE: 2.7297 | PPL: 15.33
+[glim41-sharp_2.0_ep2] EP2 B 18600/43946 | CE: 2.7153 | PPL: 15.11
+[glim41-sharp_2.0_ep2] EP2 B 18700/43946 | CE: 2.7295 | PPL: 15.33
+[glim41-sharp_2.0_ep2] EP2 B 18800/43946 | CE: 2.7160 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 18900/43946 | CE: 2.7264 | PPL: 15.28
+[glim41-sharp_2.0_ep2] EP2 B 19000/43946 | CE: 2.7433 | PPL: 15.54
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8983 | PPL: 6.67
+[glim41-sharp_2.0_ep2] EP2 B 19100/43946 | CE: 2.7251 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 19200/43946 | CE: 2.7338 | PPL: 15.39
+[glim41-sharp_2.0_ep2] EP2 B 19300/43946 | CE: 2.7279 | PPL: 15.30
+[glim41-sharp_2.0_ep2] EP2 B 19400/43946 | CE: 2.7212 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 19500/43946 | CE: 2.7186 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 19600/43946 | CE: 2.7275 | PPL: 15.29
+[glim41-sharp_2.0_ep2] EP2 B 19700/43946 | CE: 2.7212 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 19800/43946 | CE: 2.7082 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 19900/43946 | CE: 2.7252 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 20000/43946 | CE: 2.7144 | PPL: 15.10
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8938 | PPL: 6.64
+[glim41-sharp_2.0_ep2] EP2 B 20100/43946 | CE: 2.7186 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 20200/43946 | CE: 2.7250 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 20300/43946 | CE: 2.7207 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 20400/43946 | CE: 2.7098 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 20500/43946 | CE: 2.7153 | PPL: 15.11
+[glim41-sharp_2.0_ep2] EP2 B 20600/43946 | CE: 2.7225 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 20700/43946 | CE: 2.7168 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 20800/43946 | CE: 2.7157 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 20900/43946 | CE: 2.7332 | PPL: 15.38
+[glim41-sharp_2.0_ep2] EP2 B 21000/43946 | CE: 2.7227 | PPL: 15.22
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9033 | PPL: 6.71
+[glim41-sharp_2.0_ep2] EP2 B 21100/43946 | CE: 2.7235 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 21200/43946 | CE: 2.7138 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 21300/43946 | CE: 2.7120 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 21400/43946 | CE: 2.7219 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 21500/43946 | CE: 2.7171 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 21600/43946 | CE: 2.7197 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 21700/43946 | CE: 2.7206 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 21800/43946 | CE: 2.7172 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 21900/43946 | CE: 2.6991 | PPL: 14.87
+[glim41-sharp_2.0_ep2] EP2 B 22000/43946 | CE: 2.7192 | PPL: 15.17
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8937 | PPL: 6.64
+[glim41-sharp_2.0_ep2] EP2 B 22100/43946 | CE: 2.7143 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 22200/43946 | CE: 2.7195 | PPL: 15.17
+[glim41-sharp_2.0_ep2] EP2 B 22300/43946 | CE: 2.7102 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 22400/43946 | CE: 2.7161 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 22500/43946 | CE: 2.7198 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 22600/43946 | CE: 2.7219 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 22700/43946 | CE: 2.7239 | PPL: 15.24
+[glim41-sharp_2.0_ep2] EP2 B 22800/43946 | CE: 2.7202 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 22900/43946 | CE: 2.7221 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 23000/43946 | CE: 2.7122 | PPL: 15.06
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8892 | PPL: 6.61
+[glim41-sharp_2.0_ep2] EP2 B 23100/43946 | CE: 2.7223 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 23200/43946 | CE: 2.7063 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 23300/43946 | CE: 2.7151 | PPL: 15.11
+[glim41-sharp_2.0_ep2] EP2 B 23400/43946 | CE: 2.7102 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 23500/43946 | CE: 2.7206 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 23600/43946 | CE: 2.7137 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 23700/43946 | CE: 2.7283 | PPL: 15.31
+[glim41-sharp_2.0_ep2] EP2 B 23800/43946 | CE: 2.7091 | PPL: 15.02
+[glim41-sharp_2.0_ep2] EP2 B 23900/43946 | CE: 2.7078 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 24000/43946 | CE: 2.6996 | PPL: 14.87
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9011 | PPL: 6.69
+[glim41-sharp_2.0_ep2] EP2 B 24100/43946 | CE: 2.7228 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 24200/43946 | CE: 2.7089 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 24300/43946 | CE: 2.7124 | PPL: 15.07
+[glim41-sharp_2.0_ep2] EP2 B 24400/43946 | CE: 2.7088 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 24500/43946 | CE: 2.7269 | PPL: 15.29
+[glim41-sharp_2.0_ep2] EP2 B 24600/43946 | CE: 2.6978 | PPL: 14.85
+[glim41-sharp_2.0_ep2] EP2 B 24700/43946 | CE: 2.7147 | PPL: 15.10
+[glim41-sharp_2.0_ep2] EP2 B 24800/43946 | CE: 2.7235 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 24900/43946 | CE: 2.7209 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 25000/43946 | CE: 2.7145 | PPL: 15.10
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9003 | PPL: 6.69
+[glim41-sharp_2.0_ep2] EP2 B 25100/43946 | CE: 2.7240 | PPL: 15.24
+[glim41-sharp_2.0_ep2] EP2 B 25200/43946 | CE: 2.7116 | PPL: 15.05
+[glim41-sharp_2.0_ep2] EP2 B 25300/43946 | CE: 2.6989 | PPL: 14.86
+[glim41-sharp_2.0_ep2] EP2 B 25400/43946 | CE: 2.7226 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 25500/43946 | CE: 2.7144 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 25600/43946 | CE: 2.7204 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 25700/43946 | CE: 2.7136 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 25800/43946 | CE: 2.7201 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 25900/43946 | CE: 2.7135 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 26000/43946 | CE: 2.7342 | PPL: 15.40
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9032 | PPL: 6.71
+[glim41-sharp_2.0_ep2] EP2 B 26100/43946 | CE: 2.7044 | PPL: 14.95
+[glim41-sharp_2.0_ep2] EP2 B 26200/43946 | CE: 2.7041 | PPL: 14.94
+[glim41-sharp_2.0_ep2] EP2 B 26300/43946 | CE: 2.7231 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 26400/43946 | CE: 2.7068 | PPL: 14.98
+[glim41-sharp_2.0_ep2] EP2 B 26500/43946 | CE: 2.7252 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 26600/43946 | CE: 2.7231 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 26700/43946 | CE: 2.7137 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 26800/43946 | CE: 2.7444 | PPL: 15.55
+[glim41-sharp_2.0_ep2] EP2 B 26900/43946 | CE: 2.6982 | PPL: 14.85
+[glim41-sharp_2.0_ep2] EP2 B 27000/43946 | CE: 2.7131 | PPL: 15.08
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9112 | PPL: 6.76
+[glim41-sharp_2.0_ep2] EP2 B 27100/43946 | CE: 2.7216 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 27200/43946 | CE: 2.7218 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 27300/43946 | CE: 2.7382 | PPL: 15.46
+[glim41-sharp_2.0_ep2] EP2 B 27400/43946 | CE: 2.7169 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 27500/43946 | CE: 2.7063 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 27600/43946 | CE: 2.7285 | PPL: 15.31
+[glim41-sharp_2.0_ep2] EP2 B 27700/43946 | CE: 2.6969 | PPL: 14.83
+[glim41-sharp_2.0_ep2] EP2 B 27800/43946 | CE: 2.7176 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 27900/43946 | CE: 2.7194 | PPL: 15.17
+[glim41-sharp_2.0_ep2] EP2 B 28000/43946 | CE: 2.7273 | PPL: 15.29
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8961 | PPL: 6.66
+[glim41-sharp_2.0_ep2] EP2 B 28100/43946 | CE: 2.7239 | PPL: 15.24
+[glim41-sharp_2.0_ep2] EP2 B 28200/43946 | CE: 2.7247 | PPL: 15.25
+[glim41-sharp_2.0_ep2] EP2 B 28300/43946 | CE: 2.7168 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 28400/43946 | CE: 2.7193 | PPL: 15.17
+[glim41-sharp_2.0_ep2] EP2 B 28500/43946 | CE: 2.7129 | PPL: 15.07
+[glim41-sharp_2.0_ep2] EP2 B 28600/43946 | CE: 2.7243 | PPL: 15.25
+[glim41-sharp_2.0_ep2] EP2 B 28700/43946 | CE: 2.7110 | PPL: 15.04
+[glim41-sharp_2.0_ep2] EP2 B 28800/43946 | CE: 2.7202 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 28900/43946 | CE: 2.7229 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 29000/43946 | CE: 2.7067 | PPL: 14.98
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8898 | PPL: 6.62
+[glim41-sharp_2.0_ep2] EP2 B 29100/43946 | CE: 2.7083 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 29200/43946 | CE: 2.7159 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 29300/43946 | CE: 2.7334 | PPL: 15.39
+[glim41-sharp_2.0_ep2] EP2 B 29400/43946 | CE: 2.7258 | PPL: 15.27
+[glim41-sharp_2.0_ep2] EP2 B 29500/43946 | CE: 2.7005 | PPL: 14.89
+[glim41-sharp_2.0_ep2] EP2 B 29600/43946 | CE: 2.7160 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 29700/43946 | CE: 2.7234 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 29800/43946 | CE: 2.7160 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 29900/43946 | CE: 2.7339 | PPL: 15.39
+[glim41-sharp_2.0_ep2] EP2 B 30000/43946 | CE: 2.7089 | PPL: 15.01
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9099 | PPL: 6.75
+[glim41-sharp_2.0_ep2] EP2 B 30100/43946 | CE: 2.7272 | PPL: 15.29
+[glim41-sharp_2.0_ep2] EP2 B 30200/43946 | CE: 2.7147 | PPL: 15.10
+[glim41-sharp_2.0_ep2] EP2 B 30300/43946 | CE: 2.7224 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 30400/43946 | CE: 2.7210 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 30500/43946 | CE: 2.7183 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 30600/43946 | CE: 2.7074 | PPL: 14.99
+[glim41-sharp_2.0_ep2] EP2 B 30700/43946 | CE: 2.6991 | PPL: 14.87
+[glim41-sharp_2.0_ep2] EP2 B 30800/43946 | CE: 2.7108 | PPL: 15.04
+[glim41-sharp_2.0_ep2] EP2 B 30900/43946 | CE: 2.7213 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 31000/43946 | CE: 2.7036 | PPL: 14.93
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8960 | PPL: 6.66
+[glim41-sharp_2.0_ep2] EP2 B 31100/43946 | CE: 2.7102 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 31200/43946 | CE: 2.7033 | PPL: 14.93
+[glim41-sharp_2.0_ep2] EP2 B 31300/43946 | CE: 2.6986 | PPL: 14.86
+[glim41-sharp_2.0_ep2] EP2 B 31400/43946 | CE: 2.7124 | PPL: 15.07
+[glim41-sharp_2.0_ep2] EP2 B 31500/43946 | CE: 2.7280 | PPL: 15.30
+[glim41-sharp_2.0_ep2] EP2 B 31600/43946 | CE: 2.7313 | PPL: 15.35
+[glim41-sharp_2.0_ep2] EP2 B 31700/43946 | CE: 2.7240 | PPL: 15.24
+[glim41-sharp_2.0_ep2] EP2 B 31800/43946 | CE: 2.6980 | PPL: 14.85
+[glim41-sharp_2.0_ep2] EP2 B 31900/43946 | CE: 2.7103 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 32000/43946 | CE: 2.7009 | PPL: 14.89
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8914 | PPL: 6.63
+[glim41-sharp_2.0_ep2] EP2 B 32100/43946 | CE: 2.7249 | PPL: 15.25
+[glim41-sharp_2.0_ep2] EP2 B 32200/43946 | CE: 2.7143 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 32300/43946 | CE: 2.6986 | PPL: 14.86
+[glim41-sharp_2.0_ep2] EP2 B 32400/43946 | CE: 2.7255 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 32500/43946 | CE: 2.7133 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 32600/43946 | CE: 2.7092 | PPL: 15.02
+[glim41-sharp_2.0_ep2] EP2 B 32700/43946 | CE: 2.7257 | PPL: 15.27
+[glim41-sharp_2.0_ep2] EP2 B 32800/43946 | CE: 2.6986 | PPL: 14.86
+[glim41-sharp_2.0_ep2] EP2 B 32900/43946 | CE: 2.7112 | PPL: 15.05
+[glim41-sharp_2.0_ep2] EP2 B 33000/43946 | CE: 2.7161 | PPL: 15.12
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9018 | PPL: 6.70
+[glim41-sharp_2.0_ep2] EP2 B 33100/43946 | CE: 2.7120 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 33200/43946 | CE: 2.7104 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 33300/43946 | CE: 2.6986 | PPL: 14.86
+[glim41-sharp_2.0_ep2] EP2 B 33400/43946 | CE: 2.7026 | PPL: 14.92
+[glim41-sharp_2.0_ep2] EP2 B 33500/43946 | CE: 2.7020 | PPL: 14.91
+[glim41-sharp_2.0_ep2] EP2 B 33600/43946 | CE: 2.7026 | PPL: 14.92
+[glim41-sharp_2.0_ep2] EP2 B 33700/43946 | CE: 2.7078 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 33800/43946 | CE: 2.7063 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 33900/43946 | CE: 2.7247 | PPL: 15.25
+[glim41-sharp_2.0_ep2] EP2 B 34000/43946 | CE: 2.7006 | PPL: 14.89
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8993 | PPL: 6.68
+[glim41-sharp_2.0_ep2] EP2 B 34100/43946 | CE: 2.7061 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 34200/43946 | CE: 2.7255 | PPL: 15.26
+[glim41-sharp_2.0_ep2] EP2 B 34300/43946 | CE: 2.7059 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 34400/43946 | CE: 2.7012 | PPL: 14.90
+[glim41-sharp_2.0_ep2] EP2 B 34500/43946 | CE: 2.7168 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 34600/43946 | CE: 2.7058 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 34700/43946 | CE: 2.7114 | PPL: 15.05
+[glim41-sharp_2.0_ep2] EP2 B 34800/43946 | CE: 2.7136 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 34900/43946 | CE: 2.7026 | PPL: 14.92
+[glim41-sharp_2.0_ep2] EP2 B 35000/43946 | CE: 2.7128 | PPL: 15.07
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8936 | PPL: 6.64
+[glim41-sharp_2.0_ep2] EP2 B 35100/43946 | CE: 2.7217 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 35200/43946 | CE: 2.7092 | PPL: 15.02
+[glim41-sharp_2.0_ep2] EP2 B 35300/43946 | CE: 2.7039 | PPL: 14.94
+[glim41-sharp_2.0_ep2] EP2 B 35400/43946 | CE: 2.7132 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 35500/43946 | CE: 2.7121 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 35600/43946 | CE: 2.7147 | PPL: 15.10
+[glim41-sharp_2.0_ep2] EP2 B 35700/43946 | CE: 2.6967 | PPL: 14.83
+[glim41-sharp_2.0_ep2] EP2 B 35800/43946 | CE: 2.7186 | PPL: 15.16
+[glim41-sharp_2.0_ep2] EP2 B 35900/43946 | CE: 2.7154 | PPL: 15.11
+[glim41-sharp_2.0_ep2] EP2 B 36000/43946 | CE: 2.7080 | PPL: 15.00
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8939 | PPL: 6.65
+[glim41-sharp_2.0_ep2] EP2 B 36100/43946 | CE: 2.7225 | PPL: 15.22
+[glim41-sharp_2.0_ep2] EP2 B 36200/43946 | CE: 2.7056 | PPL: 14.96
+[glim41-sharp_2.0_ep2] EP2 B 36300/43946 | CE: 2.7078 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 36400/43946 | CE: 2.6939 | PPL: 14.79
+[glim41-sharp_2.0_ep2] EP2 B 36500/43946 | CE: 2.7085 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 36600/43946 | CE: 2.7079 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 36700/43946 | CE: 2.6976 | PPL: 14.84
+[glim41-sharp_2.0_ep2] EP2 B 36800/43946 | CE: 2.7031 | PPL: 14.93
+[glim41-sharp_2.0_ep2] EP2 B 36900/43946 | CE: 2.6996 | PPL: 14.87
+[glim41-sharp_2.0_ep2] EP2 B 37000/43946 | CE: 2.7102 | PPL: 15.03
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8906 | PPL: 6.62
+[glim41-sharp_2.0_ep2] EP2 B 37100/43946 | CE: 2.7133 | PPL: 15.08
+[glim41-sharp_2.0_ep2] EP2 B 37200/43946 | CE: 2.7173 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 37300/43946 | CE: 2.7120 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 37400/43946 | CE: 2.7034 | PPL: 14.93
+[glim41-sharp_2.0_ep2] EP2 B 37500/43946 | CE: 2.7082 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 37600/43946 | CE: 2.7164 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 37700/43946 | CE: 2.7089 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 37800/43946 | CE: 2.7211 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 37900/43946 | CE: 2.7175 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 38000/43946 | CE: 2.7090 | PPL: 15.01
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8860 | PPL: 6.59
+[glim41-sharp_2.0_ep2] EP2 B 38100/43946 | CE: 2.6983 | PPL: 14.85
+[glim41-sharp_2.0_ep2] EP2 B 38200/43946 | CE: 2.7287 | PPL: 15.31
+[glim41-sharp_2.0_ep2] EP2 B 38300/43946 | CE: 2.7176 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 38400/43946 | CE: 2.7199 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 38500/43946 | CE: 2.7212 | PPL: 15.20
+[glim41-sharp_2.0_ep2] EP2 B 38600/43946 | CE: 2.7286 | PPL: 15.31
+[glim41-sharp_2.0_ep2] EP2 B 38700/43946 | CE: 2.7055 | PPL: 14.96
+[glim41-sharp_2.0_ep2] EP2 B 38800/43946 | CE: 2.7115 | PPL: 15.05
+[glim41-sharp_2.0_ep2] EP2 B 38900/43946 | CE: 2.6973 | PPL: 14.84
+[glim41-sharp_2.0_ep2] EP2 B 39000/43946 | CE: 2.7162 | PPL: 15.12
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8944 | PPL: 6.65
+[glim41-sharp_2.0_ep2] EP2 B 39100/43946 | CE: 2.7209 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 39200/43946 | CE: 2.7014 | PPL: 14.90
+[glim41-sharp_2.0_ep2] EP2 B 39300/43946 | CE: 2.7199 | PPL: 15.18
+[glim41-sharp_2.0_ep2] EP2 B 39400/43946 | CE: 2.7162 | PPL: 15.12
+[glim41-sharp_2.0_ep2] EP2 B 39500/43946 | CE: 2.6897 | PPL: 14.73
+[glim41-sharp_2.0_ep2] EP2 B 39600/43946 | CE: 2.7084 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 39700/43946 | CE: 2.6964 | PPL: 14.83
+[glim41-sharp_2.0_ep2] EP2 B 39800/43946 | CE: 2.7019 | PPL: 14.91
+[glim41-sharp_2.0_ep2] EP2 B 39900/43946 | CE: 2.7124 | PPL: 15.07
+[glim41-sharp_2.0_ep2] EP2 B 40000/43946 | CE: 2.7123 | PPL: 15.06
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8947 | PPL: 6.65
+[glim41-sharp_2.0_ep2] EP2 B 40100/43946 | CE: 2.7098 | PPL: 15.03
+[glim41-sharp_2.0_ep2] EP2 B 40200/43946 | CE: 2.7066 | PPL: 14.98
+[glim41-sharp_2.0_ep2] EP2 B 40300/43946 | CE: 2.7106 | PPL: 15.04
+[glim41-sharp_2.0_ep2] EP2 B 40400/43946 | CE: 2.6996 | PPL: 14.87
+[glim41-sharp_2.0_ep2] EP2 B 40500/43946 | CE: 2.7122 | PPL: 15.06
+[glim41-sharp_2.0_ep2] EP2 B 40600/43946 | CE: 2.7060 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 40700/43946 | CE: 2.7166 | PPL: 15.13
+[glim41-sharp_2.0_ep2] EP2 B 40800/43946 | CE: 2.7204 | PPL: 15.19
+[glim41-sharp_2.0_ep2] EP2 B 40900/43946 | CE: 2.7061 | PPL: 14.97
+[glim41-sharp_2.0_ep2] EP2 B 41000/43946 | CE: 2.7187 | PPL: 15.16
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.9019 | PPL: 6.70
+[glim41-sharp_2.0_ep2] EP2 B 41100/43946 | CE: 2.7054 | PPL: 14.96
+[glim41-sharp_2.0_ep2] EP2 B 41200/43946 | CE: 2.7148 | PPL: 15.10
+[glim41-sharp_2.0_ep2] EP2 B 41300/43946 | CE: 2.7222 | PPL: 15.21
+[glim41-sharp_2.0_ep2] EP2 B 41400/43946 | CE: 2.7068 | PPL: 14.98
+[glim41-sharp_2.0_ep2] EP2 B 41500/43946 | CE: 2.7151 | PPL: 15.11
+[glim41-sharp_2.0_ep2] EP2 B 41600/43946 | CE: 2.7075 | PPL: 14.99
+[glim41-sharp_2.0_ep2] EP2 B 41700/43946 | CE: 2.7079 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 41800/43946 | CE: 2.7084 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 41900/43946 | CE: 2.7277 | PPL: 15.30
+[glim41-sharp_2.0_ep2] EP2 B 42000/43946 | CE: 2.7152 | PPL: 15.11
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8914 | PPL: 6.63
+[glim41-sharp_2.0_ep2] EP2 B 42100/43946 | CE: 2.7067 | PPL: 14.98
+[glim41-sharp_2.0_ep2] EP2 B 42200/43946 | CE: 2.7171 | PPL: 15.14
+[glim41-sharp_2.0_ep2] EP2 B 42300/43946 | CE: 2.7125 | PPL: 15.07
+[glim41-sharp_2.0_ep2] EP2 B 42400/43946 | CE: 2.7139 | PPL: 15.09
+[glim41-sharp_2.0_ep2] EP2 B 42500/43946 | CE: 2.7038 | PPL: 14.94
+[glim41-sharp_2.0_ep2] EP2 B 42600/43946 | CE: 2.7233 | PPL: 15.23
+[glim41-sharp_2.0_ep2] EP2 B 42700/43946 | CE: 2.7049 | PPL: 14.95
+[glim41-sharp_2.0_ep2] EP2 B 42800/43946 | CE: 2.7033 | PPL: 14.93
+[glim41-sharp_2.0_ep2] EP2 B 42900/43946 | CE: 2.7084 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 43000/43946 | CE: 2.7043 | PPL: 14.94
+  [MiniVal-glim41-sharp_2.0_ep2] EP2 CE: 1.8930 | PPL: 6.64
+[glim41-sharp_2.0_ep2] EP2 B 43100/43946 | CE: 2.6851 | PPL: 14.66
+[glim41-sharp_2.0_ep2] EP2 B 43200/43946 | CE: 2.7036 | PPL: 14.93
+[glim41-sharp_2.0_ep2] EP2 B 43300/43946 | CE: 2.6996 | PPL: 14.87
+[glim41-sharp_2.0_ep2] EP2 B 43400/43946 | CE: 2.7090 | PPL: 15.01
+[glim41-sharp_2.0_ep2] EP2 B 43500/43946 | CE: 2.6912 | PPL: 14.75
+[glim41-sharp_2.0_ep2] EP2 B 43600/43946 | CE: 2.7151 | PPL: 15.11
+[glim41-sharp_2.0_ep2] EP2 B 43700/43946 | CE: 2.7080 | PPL: 15.00
+[glim41-sharp_2.0_ep2] EP2 B 43800/43946 | CE: 2.7109 | PPL: 15.04
+[glim41-sharp_2.0_ep2] EP2 B 43900/43946 | CE: 2.7025 | PPL: 14.92
+[glim41-sharp_2.0_ep2] === EP2/2 완료 | 에폭 train CE(raw): 1.8973 ===
+
+[RESULT-glim41-sharp_2.0_ep2] Train CE: 2.7205 (raw 1.8973) | Val CE: 1.8941 | Val PPL: 6.65 | BPC: 2.7326
+[DECAY-STATS] sharp_2.0_ep2/learned
+  L0: decay min=0.0015 med=0.2021 max=0.9990 | >0.9: 19.7% | >0.99: 15.2%
+  L1: decay min=0.0197 med=0.2607 max=0.9990 | >0.9: 22.5% | >0.99: 12.5%
+  L2: decay min=0.0124 med=0.4091 max=0.9990 | >0.9: 25.6% | >0.99: 14.6%
+  L3: decay min=0.0018 med=0.6210 max=0.9990 | >0.9: 27.9% | >0.99: 14.6%
+  L4: decay min=0.0005 med=0.6533 max=0.9990 | >0.9: 26.6% | >0.99: 17.4%
+  L5: decay min=0.0081 med=0.5553 max=0.9990 | >0.9: 25.2% | >0.99: 18.2%
+
+[NATIVE-glim41-sharp_2.0_ep2] Computing GLIM substrate metrics...
+[GAHWOEK] close_n=73 close=0.6302 | far_n=73 far=0.0944 | gap=0.5358
+[RARE] mode=train_freq<5 n=100 평균 entropy = 4.1642 (낮을수록 자신감)
+[DIST-PRED] front=1.9869 | mid=1.8485 | back=1.8357 | back-front=-0.1513 (음수 클수록 먼 문맥 활용)
+[SAVE-glim41-sharp_2.0_ep2] /content/drive/MyDrive/glim41_sharp_2.0_ep2.pt
+[RNG] glim41/sharp_2.0_ep2/generation: seed=2043
+
+============================================================
+[GEN-glim41-sharp_2.0_ep2] EP 2 — 장르별 생성 (state-passing)
+============================================================
+
+[1] 봄비가 내리는 저녁
+----------------------------------------
+[STATE] step=  0 | prev_x=13.281 | a=222713152.000 | b=314485920.000
+[STATE] step=  1 | prev_x=11.520 | a=222376096.000 | b=313933344.000
+[STATE] step=  5 | prev_x=10.989 | a=220961280.000 | b=312037568.000
+[STATE] step= 10 | prev_x=11.600 | a=3130688256.000 | b=3359447040.000
+[STATE] step= 20 | prev_x=12.175 | a=3349491456.000 | b=3793339136.000
+[STATE] step= 50 | prev_x=12.339 | a=8215404544.000 | b=9903927296.000
+[STATE] step=100 | prev_x=13.642 | a=28364584960.000 | b=166082789376.000
+[RESCALE] '봄비가 내리는 저녁' hits=7 max_scale=1.114e+01
+봄비가 내리는 저녁 무렵, 세 아이는 나무 의자에 앉아 있었습니다.
+"여준아, 너희들은 무슨 일을 하는 것이냐?"
+"우리 집에 가서 손님들을 맞아 주고 가지 않고 엄마 고향에 가서 이야기하자. 알겠니? 아이들은 일손을 놓고 노는 것이
+
+[2] 창문에 맺힌 물방울이
+----------------------------------------
+[STATE] step=  0 | prev_x=11.129 | a=110843584.000 | b=150962720.000
+[STATE] step=  1 | prev_x=11.211 | a=110713144.000 | b=150872864.000
+[STATE] step=  5 | prev_x=11.263 | a=1084541696.000 | b=1836443008.000
+[STATE] step= 10 | prev_x=13.006 | a=1100057600.000 | b=1830331392.000
+[STATE] step= 20 | prev_x=11.522 | a=34510684160.000 | b=22586380288.000
+[STATE] step= 50 | prev_x=11.520 | a=165866471424.000 | b=105111969792.000
+[STATE] step=100 | prev_x=12.733 | a=123615117312.000 | b=164831985664.000
+[RESCALE] '창문에 맺힌 물방울이' hits=2 max_scale=1.687e+01
+창문에 맺힌 물방울이 떨어져 내리고 있었다.
+'이 창문은 너무 아름답군요. 저희 집에서는 이 집을 보세요.'
+그녀는 자신의 그 방에서 물을 끓이고 있었다. 그녀는 잠시 생각하다가 그 안에 든 물을 한 방울 떨어뜨렸다.
+그녀는 방 안에 
+
+[3] 오늘 아침에 일어나니
+----------------------------------------
+[RESCALE] '오늘 아침에 일어나니' hits=5 max_scale=2.457e+01
+오늘 아침에 일어나니 부럽기도 하고 울적해요. 그러다가 지금은 여행을 하다가 돌아와 보니 저 멀리 있는 산이 바로 지금 저의 꿈이에요.
+어머님 산소에 들렀습니다. 부산 여름 산을 오르는 길입니다. 아버님도 계신데 어떻게 생활했나요? 부
+
+[4] 엄마가 전화를 걸어왔다
+----------------------------------------
+[RESCALE] '엄마가 전화를 걸어왔다' hits=3 max_scale=1.691e+01
+엄마가 전화를 걸어왔다.
+"엄마, 오늘 저녁에 집에 가봐야겠어요. 미래랑 엄마랑 이렇게 놀고 있는데 아빠가 무슨 일이 있는지 알아보고 놀러 오겠어요. 그러니까 아빠와 함께 하면 될 거예요."
+아빠는 엄마가 보이지 않는 곳으로 달려갔다. 
+
+[5] 한글은 세종대왕이 만든
+----------------------------------------
+[RESCALE] '한글은 세종대왕이 만든' hits=5 max_scale=1.626e+00
+한글은 세종대왕이 만든 것이라고 하고, 이렇게 글에서 자신이 쓴 글을 다시 이해하고 있다.
+따라서 한자를 알고 있는 사람은 한글을 익힐 수 있을 뿐만 아니라, 그 읽는 맛도 알 수 있다고 본다. 그래서 한글을 읽은 지 오래되었지만, 한자
+
+[6] 인공지능이란 컴퓨터가
+----------------------------------------
+[RESCALE] '인공지능이란 컴퓨터가' hits=4 max_scale=1.073e+01
+인공지능이란 컴퓨터가 가지고 있는 잠재력과 연결되어 있다고 생각했다. 그리고 컴퓨터는 개인의 능력이 아니라 사회에서 만들어진 개인의 능력이라고 해도 과언이 아니다.
+컴퓨터 작업은 생물체의 기본적인 작업 모형을 도입하는 것이기 때문에, 
+
+[7] 사랑한다는 말을 하지 못해
+----------------------------------------
+[RESCALE] '사랑한다는 말을 하지 ' hits=7 max_scale=2.404e+01
+사랑한다는 말을 하지 못해 안달이 났다. 나는 그녀에게 마음속의 말을 했다.
+"내가 언제 가르치려고 합니까? 우리가 가르치는 그 순간도 내가 그럴 수 있겠습니까?"
+순간 나는 그녀를 떠올렸다. 그녀의 대답은 이렇게 하고 있었다.
+이윽고 그녀
+
+[8] 눈물이 멈추지 않았다
+----------------------------------------
+[RESCALE] '눈물이 멈추지 않았다' hits=9 max_scale=6.162e+00
+눈물이 멈추지 않았다.
+아버지의 행동을 눈치챘다. 아버지가 눈물을 흘리고 있다는 것을 알게 된 것이다.
+아버지가 마시던 술 한 잔을 들고 나를 찾아왔다.
+아버지는 어찌 아들을 사랑하였는지 알 수가 없다. 이제는 그와 눈이 마주치면 내 
+
+[9] 서울의 새벽 지하철은
+----------------------------------------
+[RESCALE] '서울의 새벽 지하철은' hits=2 max_scale=3.027e+00
+서울의 새벽 지하철은 하루를 시작했다. 모든 것을 자신의 것으로 만드는 것은 어쩌면 불가능한 일인지도 모른다. 그래서 사람들은 오늘도 출근하지 않고, 아침을 맞지도 않고 있지 않다. 오늘도 새벽이 밝아오지 않는다. 아침 일찍 출근길에서
+
+[10] 옛날 옛적에 한 소년이
+----------------------------------------
+[RESCALE] '옛날 옛적에 한 소년이' hits=1 max_scale=1.299e+00
+옛날 옛적에 한 소년이 살고 있었다. 그 소년은 오랫동안 괴로워서 울었다. 그 소년은 소년이 죽지 않았다는 사실을 알고는 있으나 죽음에 대한 사람들의 공포라는 것에는 반대하지 않았다. 그리하여 다른 사람을 죽이는 방법을 찾아내려고 노력했
+
+[11] 교육이 중요한 이유는
+----------------------------------------
+[RESCALE] '교육이 중요한 이유는' hits=9 max_scale=6.289e+00
+교육이 중요한 이유는 바로 이러한 문제점을 인식하고 학습하도록 해야 한다는 것이다. 이러한 의미에서 이들의 교육학적 접근방식은 대체로 학습습관이 중요한 의미를 갖고 있다.
+둘째, 인간은 사회적 존재로서 이러한 인간의 본성이 가진 특성을
+
+[12] 환경을 보호하기 위해서는
+----------------------------------------
+[RESCALE] '환경을 보호하기 위해서' hits=13 max_scale=1.717e+01
+환경을 보호하기 위해서는 수년에 걸쳐 지속된 노동의 가치가 필요하다. 우리가 현재 사용하는 노동 가치의 경우 노동이 가치 있는 것인지 아니면 단순하지만 또 다른 보다 복잡하게 계산된 것인지는 모르겠지만, 아직 이야기하지 않고 있는 실제적인
+
+[GEN-glim41-sharp_2.0_ep2] EP 2 완료!
+
+
+============================================================================================================================================
+GLIM 41 — EP2 (sharp_2.0 본체, EPOCHS 1→2. '점프=학습량 부족이냐' 검증)
+============================================================================================================================================
+
+Track          POWER       Params  TrainRaw    ValCE  ValPPL     BPC   GahGap  RareEnt    DistF    DistB     ΔB-F
+--------------------------------------------------------------------------------------------------------------------------------------------
+EP1(v40)        2.00   20,259,329    2.0064   1.9127    6.77  2.7595   0.5239   4.1391   2.0028   1.8563  -0.1465
+sharp_2.0_ep2   2.00   20,259,329    1.8973   1.8941    6.65  2.7326   0.5358   4.1642   1.9869   1.8357  -0.1513
+
+Track          POWER |   iMedHL   iTop10   iMaxHL  i>.9% i>.99% |   lMedHL   lTop10   lMaxHL  l>.9% l>.99%
+--------------------------------------------------------------------------------------------------------------------------------------------
+sharp_2.0_ep2   2.00 |    1.611    71.18    256.0   32.4   10.4 |    0.781   693.15    693.1   24.6   15.4
+
+해석 가이드:
+  [BPC] bits-per-char. EP1 2.7595 대비 EP2 변화 = 학습량 효과. [GahGap] glim_emb(비결정성 섞임).
+  [DistF/DistB] ΔB-F 음수 클수록 먼 문맥 활용. [RareEnt] 낮을수록 rare 자신감.
+  [lMedHL/l>.99] EP2 학습 후 decay 분포 — 학습 더 하면 median/장기채널 어디로(EP1 v40 json과 비교).
+
+판정 규칙 (EP2 vs EP1 — '점프/어휘고착 = EP1 학습 부족이었나'):
+  ★ 핵심: 생성에서 주제 단어 고착/루프가 EP1(v40)보다 줄었는가 (정성 1순위)
+  - RareEnt EP1(4.139) 대비 개선 → 학습량이 rare 자신감 끌어올림
+  - ValPPL/BPC 개선 = 당연(학습 더 함). 단 PPL↓만으로 '점프 풀림' 판정 금지(v37 교훈)
+  - DistB/ΔB-F 개선 = 맥락↑. 근데 v40서 봤듯 어휘고착과 분리 필요
+  해석 분기:
+  - EP2서 고착/점프 줄면 → '점프=EP1 학습 부족' 확정. EP3/장기학습 카드 + 본체 EP2 승격
+  - EP2서 안 줄면 → 학습량 문제 아님. 데이터 질 / 의미 깊이로 범위 좁힘 (v42+)
+
+[SAVE] All results → /content/drive/MyDrive/glim41_results.json

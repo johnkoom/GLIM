@@ -1,0 +1,3 @@
+# Independent audit arithmetic repair
+
+First audit failed at program41/BASE/ROOT due reference subtraction cancellation: parent conditional.999999999999998, computing second posterior as1-first caused gain difference2.473677389036588e−6bit. Bounded original replay WATCH03/AUDIT_ROOT_CAUSE showed direct second probability `(1-b)/den` agrees with main to3.441691376337985e−14bit. No tolerance widened and no main learning/cost/selection/result/contract changed. Original audit, initial LOCK, failed WATCH02 preserved. Repair only reference gain's second probability formula, same independent normalized posterior. New LOCK retains source history, uses remaining original120s watchdog budget including failed4.225425s and diagnostic2.500527s. Main isn't rerun.

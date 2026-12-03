@@ -1,0 +1,73 @@
+{
+  "schema": "GLIM4_P_BISR_1M_ORACLE_V1",
+  "date": "2026-08-30",
+  "verdict": "BLOCKED_INPUT_CONTRACT",
+  "candidate": "GLIM4-P/BISR",
+  "configuration": {
+    "cache": "GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.npz",
+    "train_chars": 1000000,
+    "eval_chars": 200000,
+    "max_routes": 256,
+    "max_literals_per_half": 3,
+    "max_candidates": 32,
+    "hard_time_limit_sec": 7200
+  },
+  "runtime": {
+    "python": "D:\\글림파일들\\.venv_glim\\Scripts\\python.exe",
+    "python_version": "3.12.13",
+    "elapsed_seconds": 0.0053026999812573195,
+    "gpu_used": false
+  },
+  "provenance": {
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "manifest": "GLIM4_01_SCALE_CACHE_100M_FROZEN_VOCAB.json",
+    "manifest_sha256": "49eee6baa3e5c85b8b0c7fbfe50c1f69796b5fd17356deefa7584396b48ec00a"
+  },
+  "input_contract": {
+    "required_stream_members": [
+      "chars.npy",
+      "train.npy",
+      "val.npy"
+    ],
+    "accepted_document_boundary_contracts": [
+      [
+        "train_doc_starts.npy",
+        "val_doc_starts.npy"
+      ],
+      [
+        "train_document_ids.npy",
+        "val_document_ids.npy"
+      ],
+      [
+        "train_doc_offsets.npy",
+        "val_doc_offsets.npy"
+      ]
+    ],
+    "archive_members": [
+      "chars.npy",
+      "train.npy",
+      "val.npy"
+    ],
+    "stream_present": true,
+    "document_boundaries_present": false,
+    "matched_document_boundary_contract": null,
+    "missing": [
+      "exact train/eval document boundaries"
+    ],
+    "newline_inference_forbidden": true
+  },
+  "execution": {
+    "route_search_started": false,
+    "training_started": false,
+    "evaluation_started": false,
+    "tuning_or_retry": false,
+    "experimental_runs": 0
+  },
+  "gates": {
+    "input_contract": false,
+    "no_unregistered_data_substitution": true,
+    "no_gpu": true,
+    "no_tuning_after_gate_failure": true
+  },
+  "next_required_input": "Rebuild the same frozen train/validation cache with exact document starts, IDs, or offsets aligned one-to-one with the character streams."
+}

@@ -1,0 +1,127 @@
+{
+  "experiment": "GLIM3_700_KRONECKER_PROGRAM_STATE_BODY_V4_CUSTOM_ADJOINT",
+  "verdict": "KPS_PROBE_PASS",
+  "configuration": {
+    "output": ".\\GLIM3_700_KPS_CUSTOM_ADJOINT_FULL_PLATE_PROBE.json",
+    "arms": "TF,GI,TRUE,TOKEN,SHUFFLE",
+    "train_chars": 50000000,
+    "seq_len": 128,
+    "batch_size": 2,
+    "steps": 1000,
+    "hidden": 512,
+    "layers": 7,
+    "heads": 8,
+    "basis": 8,
+    "mode_size": 4,
+    "tf_ff": 1365,
+    "kps_ff": 1714,
+    "lr": 0.0003,
+    "eval_windows": 64,
+    "eval_batch": 8,
+    "eval_every": 100,
+    "seed": 700101,
+    "checkpoint_blocks": false,
+    "allow_cpu": false,
+    "probe_only": true,
+    "smoke": false,
+    "arms_parsed": [
+      "TF",
+      "GI",
+      "TRUE",
+      "TOKEN",
+      "SHUFFLE"
+    ]
+  },
+  "device": {
+    "name": "NVIDIA GeForce RTX 3060 Ti"
+  },
+  "provenance": {
+    "code_sha256": "006e71cca7bd42d80ce11c83eef5a6c8e5143e4e561d4d4f5739c179a7932d38",
+    "dependency_683_sha256": "06b020f6a764df633a77ff07acb7946c745a251e078e999606fd3c19eca80b1c",
+    "dependency_699_audit_sha256": "f646c304b2bc4eb59350de17baabab545aa747985e6319722a79053dde0cc044",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "66d66e55954e4b9fbe6685ee3d8b10da94d880beb91bab8c6544488cc03832e3",
+    "val_sha256": "5382102794d95f061c61a48058b5fb83bcf658817d3437347788c5bcefd17331",
+    "frame_table_sha256": "221a845a0115c09a2669e2958c310a27a0879c207deb149c981c93877c408f26",
+    "schedule_sha256": "c3d6383fb83fb7e60b931ff5c5d44807f150b298f1069219dc1cf85ed4aa8131",
+    "eval_starts_sha256": "0c223426b93a08c6929af6ba93b0796a34b4b9da26a7bcd739bef63b86e0149f",
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "role_map_audit": {
+    "vocab": 1817,
+    "hangul_rows": 1804,
+    "role_sizes": [
+      19,
+      21,
+      28
+    ],
+    "difference_from_true": {
+      "GI": 1.0,
+      "TRUE": 0.0,
+      "TOKEN": 1.0,
+      "SHUFFLE": 1.0
+    },
+    "frequency_bin_sizes": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "triple_multiset_preserved": {
+      "TOKEN": true,
+      "SHUFFLE": true
+    },
+    "target_or_future_used": false,
+    "sha256": {
+      "GI": "51380e75e17b8befc3c40874ba0d3473b958b561cb267f77839de1a0ea3440c8",
+      "TRUE": "2bd1fe00c3163d2aa2727e09fba837fb4ed77b129408b7503344f2091bcbef61",
+      "TOKEN": "fab801a452fe59809ffffeb2299e6da3b522691b58e3b2fb6d68cef976b3b27c",
+      "SHUFFLE": "67054f8f9eec28231c31dea2fd11f126108fe58bf740e5bac5cdc5465ddbb9c8"
+    }
+  },
+  "audits": {
+    "parameter_counts": {
+      "TF": 23020032,
+      "GI": 23066701,
+      "TRUE": 23066701,
+      "TOKEN": 23066701,
+      "SHUFFLE": 23066701
+    },
+    "parameter_delta_true_vs_tf": 0.0020273212478592556,
+    "role_step0_max_abs_error": 0.0,
+    "future_prefix_max_abs_error": 0.0,
+    "learned_token_embedding_in_kps": false,
+    "learned_position_embedding_in_kps": false,
+    "canonical_glim58_input": true,
+    "component_program_audit": {
+      "role_sizes": [
+        19,
+        21,
+        28
+      ],
+      "unique_programs": [
+        19,
+        21,
+        28
+      ],
+      "maximum_lengths": [
+        16,
+        10,
+        18
+      ],
+      "program_sha256": "4089882231c6568aa79ae60c42571648545e2f0e437a0f4e23494d7b572a9684"
+    },
+    "fixed_program_operator_cache": true,
+    "trainable_component_or_token_operator_table": false,
+    "tensor_state_width": 64,
+    "tensor_lanes": 8,
+    "parallel_scan_sequential_max_abs_error": 2.220446049250313e-16,
+    "custom_adjoint_autograd_max_abs_error": 8.881784197001252e-16,
+    "parallel_scan_stages": 7
+  },
+  "claim_boundary": "Architecture, parameter, step0, and causal probe only."
+}

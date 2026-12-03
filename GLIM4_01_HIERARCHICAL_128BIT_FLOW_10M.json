@@ -1,0 +1,168 @@
+{
+  "schema": "GLIM4_01_HIERARCHICAL_128BIT_FLOW_V1",
+  "verdict": "KILL_HIERARCHICAL_128BIT_FLOW",
+  "configuration": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "output": "D:\\글림파일들\\GLIM4_01_HIERARCHICAL_128BIT_FLOW_10M.json",
+    "train_chars": 10000000,
+    "calibration_chars": 200000,
+    "validation_chars": 200000,
+    "raw_table_bits": 25,
+    "context_table_bits": 28,
+    "seed": 40101602,
+    "order": 128,
+    "beta": 8.0,
+    "alpha_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "algorithm": {
+    "state": "two packed uint64 words shifted directly per executable GLIM bit",
+    "address": "fixed 128-bit suffix fingerprint",
+    "learning": "integer zero/one counts hierarchically smoothed by sealed order64 parent",
+    "token_id_embedding_hidden_vector": false
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "selected_alpha": 1.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 4.514897673531561,
+        "0.25": 4.494526889904106,
+        "0.5": 4.479508541022911,
+        "1.0": 4.463981301244123
+      },
+      "parent_64_bpc": 4.316989358972617,
+      "hierarchical_128_bpc": 4.269000333870134,
+      "gain_over_parent": 0.04798902510248304,
+      "test_128_active_rate": 0.23959936695983558,
+      "raw_hash": {
+        "inserted": 22087439,
+        "matched": 181539278,
+        "dropped": 829031,
+        "drop_rate": 0.0040548187473799955,
+        "load": 0.6582569777965546
+      },
+      "context_hash": {
+        "inserted": 145639567,
+        "matched": 57562798,
+        "dropped": 1253319,
+        "drop_rate": 0.006130027668978868,
+        "load": 0.5425496660172939
+      },
+      "finite": true,
+      "elapsed_seconds": 74.29973080000491
+    },
+    "SHUFFLE": {
+      "arm": "SHUFFLE",
+      "selected_alpha": 1.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 4.60300434831721,
+        "0.25": 4.578597379880628,
+        "0.5": 4.560663819092846,
+        "1.0": 4.54206778681697
+      },
+      "parent_64_bpc": 4.3740081624218705,
+      "hierarchical_128_bpc": 4.3115810632010625,
+      "gain_over_parent": 0.062427099220808024,
+      "test_128_active_rate": 0.277917917404242,
+      "raw_hash": {
+        "inserted": 21781038,
+        "matched": 195063208,
+        "dropped": 749283,
+        "drop_rate": 0.0034434985426427824,
+        "load": 0.6491255164146423
+      },
+      "context_hash": {
+        "inserted": 147475139,
+        "matched": 68740262,
+        "dropped": 1378064,
+        "drop_rate": 0.006333204905763139,
+        "load": 0.5493877045810223
+      },
+      "finite": true,
+      "elapsed_seconds": 76.43769190000603
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "selected_alpha": 1.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 4.640501515770616,
+        "0.25": 4.606303834829042,
+        "0.5": 4.581420870281406,
+        "1.0": 4.555336259908234
+      },
+      "parent_64_bpc": 4.393168731356271,
+      "hierarchical_128_bpc": 4.304745627167225,
+      "gain_over_parent": 0.08842310418904553,
+      "test_128_active_rate": 0.3501136350796994,
+      "raw_hash": {
+        "inserted": 20232221,
+        "matched": 217534685,
+        "dropped": 470641,
+        "drop_rate": 0.001975511441947478,
+        "load": 0.6029671728610992
+      },
+      "context_hash": {
+        "inserted": 145107848,
+        "matched": 91872870,
+        "dropped": 1256765,
+        "drop_rate": 0.005275261407962407,
+        "load": 0.5405688583850861
+      },
+      "finite": true,
+      "elapsed_seconds": 82.0051311999996
+    }
+  },
+  "comparisons": {
+    "parent64_minus_true128": 0.04798902510248304,
+    "token_minus_true": 0.035745293297090974,
+    "shuffle_minus_true": 0.04258072933092816
+  },
+  "gates": {
+    "true_gain_ge_0_15_at_10m": false,
+    "token_minus_true_ge_0_10_at_10m": false,
+    "shuffle_minus_true_ge_0_10_at_10m": false,
+    "all_hash_drop_lt_0_01": true,
+    "correctness": true
+  },
+  "provenance": {
+    "code_sha256": "8ea90c1706056bfaea8454e690e82eb94caf155802c1d7cee2aad14c0116fc24",
+    "source_713_sha256": "0d0d1b6338c84f299e37daf4351ea95c6e8202bf46a444c9c43e4def00e40b86",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "7d120af49d527c944efc29943b87ca032775a3d4fc891fd3b056961b5dad6739",
+    "calibration_sha256": "5a2e93848a9406f836a2da5b6b9159cc5484fc4c0e771b5017470e140129cf04",
+    "test_sha256": "4eb079f1d13a0dfc04ba12305e866e60949ea75bed583a1c830d04367a2baf6f",
+    "true_audit": {
+      "vocab": 1817,
+      "hangul": 1804,
+      "specials": 13,
+      "unique_code_length_pairs": 1817,
+      "roundtrip_failures": 0,
+      "minimum_bits": 5,
+      "maximum_bits": 49,
+      "mean_vocab_bits": 31.56191524490919,
+      "codes_sha256": "10128558b155e47597706525e78dcf032a20bc97920c366c8c4f627ab9843417",
+      "lengths_sha256": "fe366eafbe644a08ffd1adf685aef64b4c2f168ef737a493a9770f217f3dda4a"
+    },
+    "shuffle_audit": {
+      "frequency_binned": true,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "c685a97e0c405897c462fc4465d5c360bfba6e09e8c06dfbdd424b72e43cf2aa",
+      "lengths_sha256": "6d817344079fda656cd4b310b78e28474884a9f1b9fa0f9fa1c7a57ec572f271"
+    },
+    "token_audit": {
+      "frequency_binned": false,
+      "moved_rate": 1.0,
+      "pair_multiset_equal": true,
+      "codes_sha256": "d93167664a82f3f8b524b1689fe6e8fddc27e63432222bbb2843fd392d71c2b4",
+      "lengths_sha256": "93f72aebdc12a26fcf2fe7f9b0e862ec735964896ae53d08aa80d9f393609359"
+    }
+  },
+  "elapsed_seconds": 235.35068260000844
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "GLIM4_01_TO_02_FIELD_MEMORY_RESIDUAL_V1",
+  "verdict": "KILL_GLIM_FIELD_CONV_FAMILY",
+  "config": {
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "true_checkpoint": "D:\\글림파일들\\GLIM4_01_TO_02_GLIM_FIELD_CONV_TRUE_100K.pt",
+    "token_checkpoint": "D:\\글림파일들\\GLIM4_01_TO_02_GLIM_FIELD_CONV_TOKEN_100K.pt",
+    "output": "D:\\글림파일들\\GLIM4_01_TO_02_FIELD_MEMORY_RESIDUAL_100K.json",
+    "device": "cuda:0",
+    "chunk_size": 2048,
+    "alpha_grid": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "arms": {
+    "TRUE": {
+      "arm": "TRUE",
+      "checkpoint": "D:\\글림파일들\\GLIM4_01_TO_02_GLIM_FIELD_CONV_TRUE_100K.pt",
+      "checkpoint_sha256": "64a2df5dba1b5f26ebb7bdebe81bbb4a4aba27ca4addb782a63af367e20c1adf",
+      "checkpoint_arm": "TRUE",
+      "selected_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.4796390885174935,
+        "0.125": 5.500735970720436,
+        "0.25": 5.610664671031825,
+        "0.5": 6.054955955564361,
+        "0.75": 6.727512776730716,
+        "1.0": 7.553274166243364
+      },
+      "exact_memory_bpc": 6.01546101491542,
+      "combined_bpc": 6.01546101491542,
+      "gain_over_exact_memory": 0.0,
+      "finite": true
+    },
+    "TOKEN": {
+      "arm": "TOKEN",
+      "checkpoint": "D:\\글림파일들\\GLIM4_01_TO_02_GLIM_FIELD_CONV_TOKEN_100K.pt",
+      "checkpoint_sha256": "d032a78224fddb8742a22a70dbe799ccebb5cd9dd2bee849fe53f864711b36a0",
+      "checkpoint_arm": "TOKEN",
+      "selected_alpha": 0.0,
+      "calibration_bpc_by_alpha": {
+        "0.0": 5.4796390885174935,
+        "0.125": 5.505433212728165,
+        "0.25": 5.605900025979834,
+        "0.5": 6.009021725568242,
+        "0.75": 6.624731898787979,
+        "1.0": 7.378245066809462
+      },
+      "exact_memory_bpc": 6.01546101491542,
+      "combined_bpc": 6.01546101491542,
+      "gain_over_exact_memory": 0.0,
+      "finite": true
+    }
+  },
+  "comparisons": {
+    "exact_memory_minus_true": {
+      "delta_bpc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "blocks": 98,
+      "block_examples": 256
+    },
+    "token_minus_true": {
+      "delta_bpc": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "blocks": 98,
+      "block_examples": 256
+    }
+  },
+  "gates": {
+    "memory_minus_true_ge_0_25": false,
+    "memory_minus_true_ci_positive": false,
+    "token_minus_true_ge_0_15": false,
+    "token_minus_true_ci_positive": false,
+    "true_alpha_positive": false,
+    "all_finite": true
+  },
+  "provenance": {
+    "code_sha256": "1993b36ce39d3bd98df14196716ac2f1b60db18aec539d81437e7c436d1f0da7",
+    "cache_sha256": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "train_sha256": "956823501f4335c33d8e7ccbebc9a8931de5590214d30a7f2830d39fc5ae5781",
+    "calibration_sha256": "6c4e19b1d95d6b539727de12081a801c42394f0ed59958bba356c271d878360e",
+    "test_sha256": "8775a39c7c77d12a6ea488bd01c73be2b9ef8b08d9f3f45bb60fa10e0d52dfac"
+  },
+  "elapsed_seconds": 6.885604200011585
+}

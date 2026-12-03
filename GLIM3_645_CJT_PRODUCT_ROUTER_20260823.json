@@ -1,0 +1,230 @@
+{
+  "experiment": "GLIM3_645_CJT_PRODUCT_ROUTER_V1",
+  "verdict": "CJT_PRODUCT_ROUTER_FAIL",
+  "configuration": {
+    "seed": 645101,
+    "checkpoint": "D:\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "seq_len": 128,
+    "train_windows": 512,
+    "cal_windows": 64,
+    "test_windows": 128,
+    "epochs": 6,
+    "learning_rate": 0.003,
+    "train_region": [
+      0,
+      40000000
+    ],
+    "cal_region": [
+      40000000,
+      45000000
+    ],
+    "test_region": [
+      45000000,
+      50000000
+    ],
+    "joint_softmax_preserved": true,
+    "hidden_injection": false,
+    "external_pretrained_model": false,
+    "step0_identity": true,
+    "groups": [
+      20,
+      22,
+      29
+    ],
+    "k_values": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "external_pretrained_weights_embeddings_teachers": false
+  },
+  "hashes": {
+    "code": "8cdadaec17e34a618ee315fc433b46b84a5e26adb9e09c7a1c2eb705d14369d2",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf"
+  },
+  "self_test": {
+    "schema_identity": true,
+    "shapes": [
+      [
+        2,
+        3,
+        20
+      ],
+      [
+        2,
+        3,
+        22
+      ],
+      [
+        2,
+        3,
+        29
+      ]
+    ],
+    "finite": true,
+    "gradient_l1": 11.772822171449661
+  },
+  "tuple_shuffle_audit": {
+    "hangul_rows": 2548,
+    "frequency_bins": [
+      319,
+      319,
+      319,
+      319,
+      318,
+      318,
+      318,
+      318
+    ],
+    "moved_rate": 1.0,
+    "true_tuple_multiset_sha256": "9b166b5d6ad9f1a28461345cc4760f24e4db139c7ae47aadf09e3aa4a80be874",
+    "shuffle_tuple_multiset_sha256": "9b166b5d6ad9f1a28461345cc4760f24e4db139c7ae47aadf09e3aa4a80be874"
+  },
+  "starts_audit": {
+    "train_sha256": "cf94719bc4add2921c27a99bc4bddd803dbe51e073fc9281460e60b8cb25737d",
+    "cal_sha256": "ed63f7d78d9e03dc14959a1336ef39b8387efe9f3059ac8797d11bdbc85b86ae",
+    "test_sha256": "db6e688def4951b7d1180c0639485175a26ca364af3f2438dc8cf36d16a5a5f3"
+  },
+  "parameters_each": 36423,
+  "training_curve": [
+    {
+      "epoch": 1,
+      "train_role_nll": {
+        "TRUE": 4.6429373472929,
+        "SHUFFLE": 5.199238620698452
+      }
+    },
+    {
+      "epoch": 2,
+      "train_role_nll": {
+        "TRUE": 4.027749475091696,
+        "SHUFFLE": 4.642987012863159
+      }
+    },
+    {
+      "epoch": 3,
+      "train_role_nll": {
+        "TRUE": 3.951173011213541,
+        "SHUFFLE": 4.572118408977985
+      }
+    },
+    {
+      "epoch": 4,
+      "train_role_nll": {
+        "TRUE": 3.914980374276638,
+        "SHUFFLE": 4.53910344094038
+      }
+    },
+    {
+      "epoch": 5,
+      "train_role_nll": {
+        "TRUE": 3.891891237348318,
+        "SHUFFLE": 4.514455825090408
+      }
+    },
+    {
+      "epoch": 6,
+      "train_role_nll": {
+        "TRUE": 3.8728369139134884,
+        "SHUFFLE": 4.498321883380413
+      }
+    }
+  ],
+  "evaluation": {
+    "TRUE": {
+      "tokens": 16384,
+      "role_accuracy": [
+        0.53851318359375,
+        0.50762939453125,
+        0.6241455078125
+      ],
+      "router_joint_top1_accuracy": 0.13580322265625,
+      "hangul_vocab": 2548,
+      "nonhangul_vocab": 13,
+      "by_k": {
+        "32": {
+          "gold_target_recall": 0.687255859375,
+          "dense_top1_retention": 0.860107421875,
+          "candidate_count": 45,
+          "candidate_fraction": 0.017571261226083563,
+          "theoretical_dense_row_reduction": 56.91111111111111
+        },
+        "64": {
+          "gold_target_recall": 0.75445556640625,
+          "dense_top1_retention": 0.9161376953125,
+          "candidate_count": 77,
+          "candidate_fraction": 0.030066380320187425,
+          "theoretical_dense_row_reduction": 33.25974025974026
+        },
+        "128": {
+          "gold_target_recall": 0.819091796875,
+          "dense_top1_retention": 0.9542236328125,
+          "candidate_count": 141,
+          "candidate_fraction": 0.05505661850839516,
+          "theoretical_dense_row_reduction": 18.163120567375888
+        },
+        "256": {
+          "gold_target_recall": 0.88427734375,
+          "dense_top1_retention": 0.9759521484375,
+          "candidate_count": 269,
+          "candidate_fraction": 0.10503709488481063,
+          "theoretical_dense_row_reduction": 9.520446096654275
+        }
+      }
+    },
+    "SHUFFLE": {
+      "tokens": 16384,
+      "role_accuracy": [
+        0.4747314453125,
+        0.47491455078125,
+        0.53790283203125
+      ],
+      "router_joint_top1_accuracy": 0.1087646484375,
+      "hangul_vocab": 2548,
+      "nonhangul_vocab": 13,
+      "by_k": {
+        "32": {
+          "gold_target_recall": 0.578369140625,
+          "dense_top1_retention": 0.76446533203125,
+          "candidate_count": 45,
+          "candidate_fraction": 0.017571261226083563,
+          "theoretical_dense_row_reduction": 56.91111111111111
+        },
+        "64": {
+          "gold_target_recall": 0.63970947265625,
+          "dense_top1_retention": 0.8309326171875,
+          "candidate_count": 77,
+          "candidate_fraction": 0.030066380320187425,
+          "theoretical_dense_row_reduction": 33.25974025974026
+        },
+        "128": {
+          "gold_target_recall": 0.7161865234375,
+          "dense_top1_retention": 0.89013671875,
+          "candidate_count": 141,
+          "candidate_fraction": 0.05505661850839516,
+          "theoretical_dense_row_reduction": 18.163120567375888
+        },
+        "256": {
+          "gold_target_recall": 0.79888916015625,
+          "dense_top1_retention": 0.9417724609375,
+          "candidate_count": 269,
+          "candidate_fraction": 0.10503709488481063,
+          "theoretical_dense_row_reduction": 9.520446096654275
+        }
+      }
+    }
+  },
+  "k128_true_minus_shuffle_gold_recall": 0.1029052734375,
+  "gates": {
+    "gold_target_recall_ge_098": false,
+    "dense_top1_retention_ge_0995": false,
+    "true_minus_shuffle_recall_ge_002": true,
+    "candidate_fraction_le_008": true
+  },
+  "elapsed_seconds": 40.06760859489441,
+  "claim_boundary": "Frozen-101 shortlist recall scout; no realized kernel speed or exact-BPC claim."
+}

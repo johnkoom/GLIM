@@ -1,0 +1,146 @@
+{
+  "experiment_name": "GLIM129_XL_VS_ORIGINAL_TF",
+  "code_version": "129_XL_VS_ORIGTF_H768_12L_T256_V1",
+  "question": "같은 시험 레시피에서 bits58+엑셀 H768x12가 오리지날 룩업 트포머 H768x12를 기울기에서 이기는가.",
+  "smoke": true,
+  "config": {
+    "seq_len": 256,
+    "batch": 24,
+    "micro_batch": 8,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "vocab": 2247,
+    "xl_input": "bits58",
+    "tf_input": "char_lookup",
+    "tf_tied_head": true,
+    "tf_is_glim_transformer": false,
+    "val_chars": 2000000,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "cache_mode": "read_only_104_450m",
+    "not": [
+      "glim-on-transformer",
+      "v45 substrate",
+      "128 inject",
+      "119 cache",
+      "T512",
+      "2G",
+      "heads16",
+      "1.5",
+      "TF44 6L H512 numbers as gate"
+    ]
+  },
+  "tracks": {
+    "XL50M": {
+      "track": "XL50M",
+      "params": 102174855,
+      "body": {
+        "pkg": "2.0.5",
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "context": 256,
+        "slstm": false
+      },
+      "projection": {
+        "dim": 58,
+        "rank": 43,
+        "eff_rank": 18.52245348232889
+      },
+      "metrics": {
+        "ce": 5.464056521654129,
+        "bpc": 7.882967246927411,
+        "ppl": 236.0530390834893,
+        "ce_front": 5.4714585248161764,
+        "ce_mid": 5.4638371187097885,
+        "ce_back": 5.4569572238034985
+      },
+      "tail": {
+        "rare_ce": 8.270407778876168,
+        "rare_bpc": 11.931676288714154,
+        "rare_entropy": 6.754404283705211,
+        "rare_tokens": 42,
+        "head_ce": 5.463156904668778,
+        "head_tokens": 131030
+      },
+      "steps": 3,
+      "seconds": 8.749187469482422,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 50000000,
+      "arm": "XL",
+      "input": "bits58"
+    },
+    "TF50M": {
+      "track": "TF50M",
+      "params": 86978304,
+      "body": {
+        "kind": "original_transformer",
+        "input": "char_lookup",
+        "glim_bits58": false,
+        "tied_head": true,
+        "pos_emb": true,
+        "blocks": 12,
+        "heads": 8,
+        "ff_factor": 4,
+        "hidden": 768,
+        "context": 256,
+        "parent": "GLIM44 TFLM"
+      },
+      "projection": {
+        "kind": "char_lookup",
+        "dim": 0,
+        "rank": 0,
+        "eff_rank": 0.0
+      },
+      "metrics": {
+        "ce": 253.55475544929504,
+        "bpc": 365.80218828051187,
+        "ppl": 1.3104822771389152e+110,
+        "ce_front": 252.68809024586398,
+        "ce_mid": 254.05795359892005,
+        "ce_back": 253.91399081917697
+      },
+      "tail": {
+        "rare_ce": 371.96454148065476,
+        "rare_bpc": 536.6313993806777,
+        "rare_entropy": 0.0,
+        "rare_tokens": 42,
+        "head_ce": 253.51679696443563,
+        "head_tokens": 131030
+      },
+      "steps": 3,
+      "seconds": 2.8612172603607178,
+      "micro_batch": 8,
+      "grad_accum": 3,
+      "effective_batch": 24,
+      "train_chars": 50000000,
+      "arm": "TF",
+      "input": "char_lookup"
+    }
+  },
+  "bpc_by_tag": {
+    "XL50M": 7.882967246927411,
+    "TF50M": 365.80218828051187
+  },
+  "v44_historical": {
+    "tf44": {
+      "50": 3.256,
+      "100": 3.0086,
+      "200": 2.8096,
+      "400": 2.6696
+    },
+    "slope": -0.196,
+    "note": "other exam, not gate"
+  },
+  "glim60_bpc": 2.9125728549,
+  "seconds": 17.11005425453186,
+  "partial": true,
+  "claim_boundary": "Matched-recipe original TF vs bits58 xLSTM. TF is lookup+pos+tied, not GLIM projection. Not 2G, not 1.5."
+}

@@ -1,0 +1,261 @@
+{
+  "schema": "GLIM4_02_PHASE_LOCKED_SPIKE_BRAIN_V1",
+  "mode": "RUN",
+  "configuration": {
+    "hidden_size": 64,
+    "epochs": 80,
+    "train_repeats": 8,
+    "test_repeats": 8,
+    "delay_characters": 5,
+    "batch_size": 64,
+    "learning_rate": 0.002,
+    "training_rule": "surrogate-gradient BPTT capacity ceiling only",
+    "input": "compiler choice-state q plus observed dual-rail bit and boundary spike",
+    "borrowed_sequence_body": null,
+    "character_embedding": null
+  },
+  "grammar": {
+    "legal_words": 11185,
+    "minimal_states": 240,
+    "choice_states": 59,
+    "probability": {
+      "normalization_error": 2.220446049250313e-16,
+      "uniform_leaf_max_abs_error": 6.952446431063297e-18,
+      "minimum_probability": 8.940545373267074e-05,
+      "maximum_probability": 8.940545373267783e-05
+    }
+  },
+  "shuffle_audit": {
+    "bijection": true,
+    "choice_length_mismatches": 0,
+    "hangul_fixed_points": 0,
+    "hangul_fixed_point_rate": 0.0,
+    "specials_identity": true,
+    "mapping_sha256": "b088c6d591cb5c95ccda5f899b78d3f9593fdad290a2ff485b4e689c41a96ef6"
+  },
+  "split_audit": {
+    "train_samples": 384,
+    "test_samples": 128,
+    "train_unique_pairs": 48,
+    "test_unique_pairs": 16,
+    "pair_overlap": 0,
+    "all_cho_seen_in_train": true,
+    "all_jung_seen_in_train": true,
+    "true_shuffle_train_shapes_equal": true,
+    "true_shuffle_test_shapes_equal": true,
+    "true_shuffle_delay_exact": true,
+    "median_test_delay_choices": 81.0,
+    "minimum_test_delay_choices": 77,
+    "true_target_bit_count": 2080,
+    "shuffle_target_bit_count": 2080
+  },
+  "model_audit": {
+    "query_before_observe_current_logit_max_error": 0.0,
+    "observed_bit_changes_next_membrane_max": 1.0892577171325684,
+    "single_vs_batch_logit_max_error": 0.0,
+    "finite": true
+  },
+  "step0_identity_max_error": 0.0,
+  "model_parameters": 15547,
+  "exact_gates": {
+    "legal_words_11185": true,
+    "minimal_states_240": true,
+    "choice_states_59": true,
+    "prefix_free": true,
+    "uniform_leaf_error_le_1e_12": true,
+    "normalization_error_le_1e_10": true,
+    "shuffle_bijection": true,
+    "shuffle_choice_lengths_exact": true,
+    "shuffle_fixed_points_le_1pct": true,
+    "shuffle_specials_identity": true,
+    "heldout_pair_overlap_zero": true,
+    "all_components_seen_in_train": true,
+    "true_shuffle_shapes_equal": true,
+    "true_shuffle_delay_exact": true,
+    "delay_median_gt_64": true,
+    "target_bit_counts_equal": true,
+    "arm_step0_state_identity": true,
+    "query_before_observe_logit_exact": true,
+    "observed_bit_changes_next_state": true,
+    "single_batch_error_le_1e_6": true,
+    "initial_forward_finite": true
+  },
+  "provenance": {
+    "code_sha256": "8d1c8da421e9f4bd178105d6e51546b55827aba11a15f43d62e27e6145580531",
+    "contract_sha256": "c5c785c082d928eba363b9d18cb298a84f5cf7f348c9216188c74982868da8c1",
+    "ceps_code_sha256": "0df54c8a5183b1a090eacbe563f4685596f374e68701bb3a641f1a5825326b6c",
+    "grammar_code_sha256": "c81836a44a002b8c0477492711582c307beffd3e260a068e3d7a629573046f37",
+    "true_train_q_sha256": "d9a970431885127e669e9e5e9a270649d830d6765ab00afa25dde4fc285ac234",
+    "shuffle_train_q_sha256": "f213a85d3077c827cadb88abfe5c8abb479ecc50474a27ca39570e89b7a2fe62",
+    "true_test_q_sha256": "c47f5af688a6d52c89259ac770a1b5f7dfc6e5ca07ad86b58e3419aa69d17a20",
+    "shuffle_test_q_sha256": "4c70693724ff6425b5ccf4dbf622af8362fa3309cfb4eaebe7669403c5f8ee9c"
+  },
+  "verdict": "GLIM4_02_SYNTHETIC_CAPACITY_GATE_PASS__REAUDIT_BEFORE_NATURAL",
+  "training": {
+    "true": {
+      "optimizer_steps": 480,
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_nats": 0.48975698063783935
+        },
+        {
+          "epoch": 10,
+          "target_bit_nats": 0.26592060976237525
+        },
+        {
+          "epoch": 20,
+          "target_bit_nats": 0.2625991470906981
+        },
+        {
+          "epoch": 30,
+          "target_bit_nats": 0.25544045524213327
+        },
+        {
+          "epoch": 40,
+          "target_bit_nats": 0.25003895225949313
+        },
+        {
+          "epoch": 50,
+          "target_bit_nats": 0.24113082796266955
+        },
+        {
+          "epoch": 60,
+          "target_bit_nats": 0.219993935139723
+        },
+        {
+          "epoch": 70,
+          "target_bit_nats": 0.19409381400998585
+        },
+        {
+          "epoch": 80,
+          "target_bit_nats": 0.17305065091718866
+        }
+      ]
+    },
+    "shuffle": {
+      "optimizer_steps": 480,
+      "curve": [
+        {
+          "epoch": 1,
+          "target_bit_nats": 0.5852484405138262
+        },
+        {
+          "epoch": 10,
+          "target_bit_nats": 0.5108784894551595
+        },
+        {
+          "epoch": 20,
+          "target_bit_nats": 0.4200268170908484
+        },
+        {
+          "epoch": 30,
+          "target_bit_nats": 0.34176967340321596
+        },
+        {
+          "epoch": 40,
+          "target_bit_nats": 0.29158764530987485
+        },
+        {
+          "epoch": 50,
+          "target_bit_nats": 0.2571450000316763
+        },
+        {
+          "epoch": 60,
+          "target_bit_nats": 0.22525016307899076
+        },
+        {
+          "epoch": 70,
+          "target_bit_nats": 0.20517094136844755
+        },
+        {
+          "epoch": 80,
+          "target_bit_nats": 0.18342482436116767
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "true_train": {
+      "target_bpc": 3.8596762704646603,
+      "target_bit_cross_entropy": 0.2424927499768373,
+      "target_bit_accuracy": 0.9229384816753927,
+      "target_bits": 6112,
+      "characters": 384,
+      "firing_rate": 0.14210740902281305,
+      "state_abs_max": 51.46181869506836,
+      "finite": true
+    },
+    "true_heldout": {
+      "target_bpc": 5.311709969295475,
+      "target_bit_cross_entropy": 0.32687445964895223,
+      "target_bit_accuracy": 0.8711538461538462,
+      "target_bits": 2080,
+      "characters": 128,
+      "firing_rate": 0.14220882411235064,
+      "state_abs_max": 50.8184814453125,
+      "finite": true
+    },
+    "true_heldout_reset_before_target": {
+      "target_bpc": 13.624531986654933,
+      "target_bit_cross_entropy": 0.8384327376403036,
+      "target_bit_accuracy": 0.7769230769230769,
+      "target_bits": 2080,
+      "characters": 128,
+      "firing_rate": 0.15146755903505293,
+      "state_abs_max": 60.15445327758789,
+      "finite": true
+    },
+    "shuffle_train": {
+      "target_bpc": 4.41422699024535,
+      "target_bit_cross_entropy": 0.27733363289499585,
+      "target_bit_accuracy": 0.9180301047120419,
+      "target_bits": 6112,
+      "characters": 384,
+      "firing_rate": 0.18625493049892858,
+      "state_abs_max": 23.789234161376953,
+      "finite": true
+    },
+    "shuffle_heldout": {
+      "target_bpc": 30.219795286098936,
+      "target_bit_cross_entropy": 1.8596797099137807,
+      "target_bit_accuracy": 0.6091346153846153,
+      "target_bits": 2080,
+      "characters": 128,
+      "firing_rate": 0.17981978028200918,
+      "state_abs_max": 22.327316284179688,
+      "finite": true
+    },
+    "strict_reload_true_heldout": {
+      "target_bpc": 5.311709969295475,
+      "target_bit_cross_entropy": 0.32687445964895223,
+      "target_bit_accuracy": 0.8711538461538462,
+      "target_bits": 2080,
+      "characters": 128,
+      "firing_rate": 0.14220882411235064,
+      "state_abs_max": 50.8184814453125,
+      "finite": true
+    }
+  },
+  "gains": {
+    "true_over_shuffle_target_bpc": 24.90808531680346,
+    "true_over_reset_target_bpc": 8.312822017359458
+  },
+  "performance_gates": {
+    "true_beats_shuffle_bpc_0_10": true,
+    "true_beats_reset_bpc_0_10": true,
+    "true_heldout_bit_accuracy_ge_0_75": true,
+    "true_firing_rate_ge_0_005": true,
+    "true_firing_rate_le_0_50": true,
+    "delay_median_gt_64": true,
+    "all_evaluations_finite": true,
+    "strict_reload_metric_error_le_1e_9": true
+  },
+  "artifact": {
+    "path": "D:\\글림파일들\\GLIM4_02_PLSB_SYNTHETIC_2026-08-26.pt",
+    "sha256": "c69ee536a19fb1e9cdb48153e7ae5cbb61105816560f8ac9ec2e361e927f681a",
+    "strict_load": true,
+    "reload_target_bpc_abs_error": 0.0
+  },
+  "elapsed_seconds": 330.92554870000004
+}

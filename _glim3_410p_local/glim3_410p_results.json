@@ -1,0 +1,136 @@
+{
+  "activation": {
+    "base_vs_pm3_argmax_change_rate": 0.1477508544921875,
+    "consensus_vs_control_argmax_change_rate": 0.6786117553710938,
+    "consensus_vs_pm3_argmax_change_rate": 0.07732391357421875,
+    "invalid_output_or_frame_values": 0,
+    "tokens": 262144
+  },
+  "asset_hashes": {
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "g408": "f670d66d811303e43e42aa35db9d212ceadd55effb0ad2ce374705c6f8621a1f",
+    "g409_results": "c454a967492bd980099fe7d8cf5fba3b5e776c74e149e083de098c4da55c4198",
+    "ox1": "c5ff114944dd6eec195a85d426d1a1f8979810f2014618fb483d83c4e6931b0a",
+    "pm3_results": "bdb087bbaac041569e9503d37ed14968f7e9e806d76d34a7556880ec1cf283b0"
+  },
+  "card_sha256": "029d8f9faa0c7be3ecf02864ecdaacf6e895f28b6c3989269b746cd780d46157",
+  "code_sha256": "0335425c259df4182e5894b1c72a3c3174b1f8c91009aa85640c77e7ce4ba96a",
+  "code_version": "GLIM3_410P_DUAL_XNOR_LOG_CONSENSUS_V1",
+  "configuration": {
+    "candidate_set": false,
+    "consensus": "equal Q30 mean of baseline-register and PM3 probe",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "device": "cuda",
+    "external_model_or_embedding": false,
+    "new_training": false,
+    "sequence_length": 256,
+    "windows": 1024
+  },
+  "direct_gates": {
+    "base_vs_pm3_change_ge_5pct": true,
+    "body_bit_exact": true,
+    "budget_le_600s": true,
+    "candidate_free_valid_glim58_100pct": true,
+    "checkpoint_and_shapes_valid": true,
+    "consensus_vs_control_change_ge_20pct": true,
+    "consensus_vs_pm3_change_ge_1pct": true,
+    "head_q3_q30_valid": true,
+    "inherited_pm3_valid": true,
+    "two_packed_xnor_and_consensus_exact": true
+  },
+  "elapsed_seconds": 24.96378290001303,
+  "head_audit": {
+    "base_bias_q3_max": -25,
+    "base_bias_q3_min": -32,
+    "base_bias_shape": [
+      2560
+    ],
+    "base_weight_q3_max": 20,
+    "base_weight_q3_min": -21,
+    "base_weight_shape": [
+      2560,
+      512
+    ],
+    "errors": {
+      "bias_not_q3_exact": 0,
+      "probe_errors": 0,
+      "prototype_not_q3_exact": 0,
+      "prototype_range_error": 0
+    }
+  },
+  "metrics": {
+    "accuracy": {
+      "base": 0.4679985046386719,
+      "consensus": 0.47369384765625,
+      "control": 0.223602294921875,
+      "pm3": 0.4754638671875
+    },
+    "bpc": {
+      "base": 3.5727912127893235,
+      "consensus": 3.5120047113739132,
+      "control": 6.449551597146473,
+      "pm3": 3.497905752692807
+    },
+    "consensus_minus_pm3_accuracy_pp": -0.177001953125,
+    "control_minus_consensus_bpc": 2.93754688577256,
+    "paired_bootstrap95_bpc_gain": {
+      "control_minus_consensus": [
+        2.9282418254603204,
+        2.9475575763020787
+      ],
+      "pm3_minus_consensus": [
+        -0.015130328279902823,
+        -0.013085306893716085
+      ]
+    },
+    "pm3_minus_consensus_bpc": -0.014098958681106222,
+    "tokens": 262144,
+    "windows": 1024
+  },
+  "model_parity": {
+    "logits_bit_exact": true,
+    "max_logit_abs_difference": 0.0,
+    "max_state_abs_difference": 0.0,
+    "state_dict_bit_exact": true,
+    "states_bit_exact": true
+  },
+  "official_score_before": {
+    "inference": 66,
+    "learning": 58,
+    "output": 34
+  },
+  "official_score_change": {
+    "inference": 0,
+    "learning": 0,
+    "output": 0
+  },
+  "packed_contract": {
+    "base_dot_mismatches": 0,
+    "consensus_q30_mismatches": 0,
+    "logical_xnor_bits": 94371840,
+    "probe_dot_mismatches": 0,
+    "rows": 2560
+  },
+  "performance_gates": {
+    "budget_le_600s": true,
+    "consensus_beats_control_bpc_by_0_20": true,
+    "consensus_beats_pm3_bpc_by_0_005": false,
+    "control_gain_bootstrap_low_gt_zero": true,
+    "finite_metrics": true,
+    "pm3_gain_bootstrap_low_gt_zero": false,
+    "top1_accuracy_not_below_pm3": false
+  },
+  "performance_opened": true,
+  "target_vault_opened": true,
+  "validation_audit": {
+    "character_range": [
+      45000000,
+      50000000
+    ],
+    "seed": 101244,
+    "starts_sha256": "87f84ecbf2a696b5c30ddac325fc28266ebb4dd921be18ad71417db202524300",
+    "unknown": 0,
+    "windows": 1024
+  },
+  "verdict": "GLIM3_410P_PERFORMANCE_FAIL_CLOSE_EQUAL_CONSENSUS"
+}

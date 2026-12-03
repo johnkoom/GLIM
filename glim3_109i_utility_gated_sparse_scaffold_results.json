@@ -1,0 +1,1114 @@
+{
+  "code_version": "GLIM3_109I_UTILITY_GATED_SPARSE_SCAFFOLD_LOCAL",
+  "verdict": "UTILITY_GATED_SPARSE_SCAFFOLD_INTEGRATION_FAIL",
+  "claim_boundary": "Calibration-loss-selected raw-frame popcount gate over one binary scaffold plus strict explicit-definition replay; no implicit semantics or packed recurrent claim.",
+  "source": {
+    "code": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_109I_UTILITY_GATED_SPARSE_SCAFFOLD_LOCAL.py",
+    "code_sha256": "da4f660024b446e029bd9cc5cb962c651607d438b941ea09508597b6ad0585c2",
+    "card": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\GLIM3_109I_실험카드.md",
+    "card_sha256": "68d3f626e66ee9729beb7192fa963c645eeddfea7d09e2a8fb8e43826a1fa12e",
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "corpus_sha256": "7cdac3789c601da16d613b6999df7ca852e6aa261c43fc2df25afb20c00d54cf"
+  },
+  "configuration": {
+    "seed": 1099101,
+    "mask_candidates": 512,
+    "calibration_windows": 1024,
+    "validation_windows": 4096,
+    "semantic_pairs": 512,
+    "generation_prompts": 64,
+    "generation_tokens": 128,
+    "device": "cuda"
+  },
+  "self_test": {
+    "gate_off_frame_word_exact": true,
+    "storage": {
+      "base_compiler_bytes": 4096,
+      "branch_bytes": 18816,
+      "gate_bits": 65,
+      "logical_bits": 183361,
+      "logical_bytes": 22921
+    },
+    "vocabulary_pair_storage": 0,
+    "learned_vocabulary_rows": 0,
+    "persistent_memory_logit_addition": 0,
+    "conditional_input_residual": 1
+  },
+  "official_anchor": {
+    "official_validation": {
+      "context_mode": "full",
+      "windows": 50000,
+      "tokens": 12800000,
+      "glim_ce": 2.4839412800598146,
+      "glim_bpc": 3.5835697666016784,
+      "glim_ppl": 11.988421153095148,
+      "glim_accuracy": 0.4678996875,
+      "probe_ce": 2.429702714385986,
+      "probe_bpc": 3.505320056879116,
+      "probe_ppl": 11.355505749659878,
+      "probe_accuracy": 0.475648671875,
+      "glim_probe_agreement": 0.85193703125,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "state_positive_rate": 0.4745890118408203,
+      "state_flip_rate": 0.969550868872549,
+      "state_sign_flip_rate": 0.4494409050245098,
+      "state_identity_change_rate": 0.9684728607177734,
+      "slot_bit_accuracy": {
+        "cho_length": 0.859575609375,
+        "cho_payload": 0.90497802734375,
+        "jung_length": 0.84517037109375,
+        "jung_payload": 0.8794903828125,
+        "jong_length": 0.9086641875,
+        "jong_payload": 0.9231201736111111
+      },
+      "layer_write_rates": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "layer_memory_positive_rates": [
+        0.8300380082702636,
+        0.3762991160583496,
+        0.5698148626708984,
+        0.6192496360778809,
+        0.5196816896057129,
+        0.5261802046203613
+      ],
+      "layer_read_rates": [
+        0.32672249292373656,
+        0.5903649035644531,
+        0.44817680961608886,
+        0.5056387412643433,
+        0.4294356313228607,
+        0.3978479648399353
+      ],
+      "layer_bit_flip_rates": [
+        0.24753931732177734,
+        0.13619949035644532,
+        0.1377016731262207,
+        0.13191713745117187,
+        0.13835120315551758,
+        0.21919902877807618
+      ],
+      "layer_evidence_consensus": [
+        2.2935713790893555,
+        1.091829441871643,
+        2.214873960876465,
+        1.7342529681777954,
+        2.293833117828369,
+        2.350757658157349
+      ],
+      "layer_evidence_density": [
+        0.29256091696739195,
+        0.11502004674196244,
+        0.12974834745883942,
+        0.19197845598220825,
+        0.2637582435131073,
+        0.12215786218643189
+      ],
+      "output_valid_rate": 1.0
+    },
+    "official_semantic": {
+      "true_bpc": 3.970811605453491,
+      "foil_bpc": 4.265186309814453,
+      "margin_bpc": 0.2943747043609619,
+      "true_preferred_rate": 0.578125
+    }
+  },
+  "training": {
+    "scaffold": {
+      "history": [
+        {
+          "step": 1,
+          "ce": 3.2249886989593506,
+          "distill": 0.0,
+          "loss": 3.2249886989593506,
+          "grad": 0.0038530686870217323
+        },
+        {
+          "step": 60,
+          "ce": 3.2223973274230957,
+          "distill": 0.0,
+          "loss": 3.2223973274230957,
+          "grad": 0.0037579170893877745
+        },
+        {
+          "step": 120,
+          "ce": 3.3304576873779297,
+          "distill": 0.0,
+          "loss": 3.3304576873779297,
+          "grad": 0.003826832864433527
+        },
+        {
+          "step": 180,
+          "ce": 3.191441535949707,
+          "distill": 0.0,
+          "loss": 3.191441535949707,
+          "grad": 0.0039903027936816216
+        },
+        {
+          "step": 240,
+          "ce": 3.3337273597717285,
+          "distill": 0.0,
+          "loss": 3.3337273597717285,
+          "grad": 0.003660379210487008
+        },
+        {
+          "step": 300,
+          "ce": 3.4082837104797363,
+          "distill": 0.0,
+          "loss": 3.4082837104797363,
+          "grad": 0.004145659506320953
+        }
+      ],
+      "elapsed_seconds": 46.33016780001344
+    }
+  },
+  "calibration": {
+    "windows": 1024,
+    "tokens": 262144,
+    "base_bpc": 3.5334524920854236,
+    "scaffold_bpc": 3.5174407138096138,
+    "scaffold_bpc_delta": -0.016011778275809706
+  },
+  "gate_search": {
+    "masks_requested": 512,
+    "valid_masks": 512,
+    "aligned": {
+      "candidate": 33,
+      "threshold": -10,
+      "calibration_activation": 0.884429931640625,
+      "predicted_hybrid_bpc_delta": -0.015419149403100912,
+      "frame_activation": 0.940234375,
+      "mask_sha256": "6e8f34f69b5d761f9f1c37aa65a1dbf4df2f41a02bbf476573938f83cf08cb59"
+    },
+    "control": {
+      "candidate": 235,
+      "threshold": 4,
+      "calibration_activation": 0.8810462951660156,
+      "predicted_hybrid_bpc_delta": -0.013682316031311382,
+      "frame_activation": 0.75703125,
+      "mask_sha256": "a283e09f7ea9a8ab1f6fb4142d2703f8767a4ceb32a3019a14690b0920b10b3a"
+    },
+    "activation_gap": 0.003383636474609375,
+    "calibration_utility_gap": 0.0017368333717895298,
+    "per_vocab_oracle": {
+      "diagnostic_only": true,
+      "activation": 0.7894859313964844,
+      "predicted_hybrid_bpc_delta": -0.019387735187291467,
+      "deployed": false
+    }
+  },
+  "gate_off_parity": {
+    "tokens": 192,
+    "logit_max_error": 0.0,
+    "argmax_mismatch": 0
+  },
+  "evaluation": {
+    "scaffold": {
+      "validation": {
+        "base_bpc": 3.6550964330570745,
+        "candidate_bpc": 3.637851567390482,
+        "bpc_delta": -0.017244865666592446,
+        "bpc_delta_bootstrap": {
+          "mean": -0.017244843125808984,
+          "ci95_low": -0.0179337581677828,
+          "ci95_high": -0.016571462992578744,
+          "n": 4096,
+          "bootstrap_samples": 2000
+        },
+        "base_accuracy": 0.46091747283935547,
+        "candidate_accuracy": 0.4650535583496094,
+        "accuracy_delta": 0.004136085510253906,
+        "top1_flip_rate": 0.12034416198730469,
+        "helpful_top1_flips": 21534,
+        "harmful_top1_flips": 17197,
+        "neutral_top1_flips": 87459,
+        "net_helpful_flips": 4337
+      },
+      "semantic": {
+        "pairs": 512,
+        "base_margin_bpc": 0.3205697536468506,
+        "candidate_margin_bpc": 0.3139810562133789,
+        "margin_delta": -0.006588682532310486,
+        "base_true_preferred_rate": 0.607421875,
+        "candidate_true_preferred_rate": 0.611328125,
+        "delta_bootstrap": {
+          "mean": -0.0065886827651411295,
+          "ci95_low": -0.01824297109269537,
+          "ci95_high": 0.0048809665488079145,
+          "n": 512,
+          "bootstrap_samples": 2000
+        }
+      }
+    },
+    "aligned": {
+      "validation": {
+        "base_bpc": 3.6550964330570745,
+        "candidate_bpc": 3.6396180280697834,
+        "bpc_delta": -0.015478404987291139,
+        "bpc_delta_bootstrap": {
+          "mean": -0.015478404064197093,
+          "ci95_low": -0.016140704332792667,
+          "ci95_high": -0.014838196671917103,
+          "n": 4096,
+          "bootstrap_samples": 2000
+        },
+        "base_accuracy": 0.46091747283935547,
+        "candidate_accuracy": 0.46434974670410156,
+        "accuracy_delta": 0.0034322738647460938,
+        "top1_flip_rate": 0.1162567138671875,
+        "helpful_top1_flips": 20389,
+        "harmful_top1_flips": 16790,
+        "neutral_top1_flips": 84725,
+        "net_helpful_flips": 3599
+      },
+      "semantic": {
+        "pairs": 512,
+        "base_margin_bpc": 0.3205697536468506,
+        "candidate_margin_bpc": 0.3168609142303467,
+        "margin_delta": -0.0037087814416736364,
+        "base_true_preferred_rate": 0.607421875,
+        "candidate_true_preferred_rate": 0.607421875,
+        "delta_bootstrap": {
+          "mean": -0.0037087814416736364,
+          "ci95_low": -0.015042557386914268,
+          "ci95_high": 0.007089888694463295,
+          "n": 512,
+          "bootstrap_samples": 2000
+        }
+      }
+    },
+    "control": {
+      "validation": {
+        "base_bpc": 3.6550964330570745,
+        "candidate_bpc": 3.6406425179720574,
+        "bpc_delta": -0.014453915085017144,
+        "bpc_delta_bootstrap": {
+          "mean": -0.014453912328463048,
+          "ci95_low": -0.01510783719131723,
+          "ci95_high": -0.013808294066984672,
+          "n": 4096,
+          "bootstrap_samples": 2000
+        },
+        "base_accuracy": 0.46091747283935547,
+        "candidate_accuracy": 0.4641542434692383,
+        "accuracy_delta": 0.0032367706298828125,
+        "top1_flip_rate": 0.1154489517211914,
+        "helpful_top1_flips": 19947,
+        "harmful_top1_flips": 16553,
+        "neutral_top1_flips": 84557,
+        "net_helpful_flips": 3394
+      },
+      "semantic": {
+        "pairs": 512,
+        "base_margin_bpc": 0.3205697536468506,
+        "candidate_margin_bpc": 0.3174571394920349,
+        "margin_delta": -0.0031125731766223907,
+        "base_true_preferred_rate": 0.607421875,
+        "candidate_true_preferred_rate": 0.6015625,
+        "delta_bootstrap": {
+          "mean": -0.0031125731766223907,
+          "ci95_low": -0.014381861127912999,
+          "ci95_high": 0.007700102252420021,
+          "n": 512,
+          "bootstrap_samples": 2000
+        }
+      }
+    },
+    "aligned_bpc_advantage_over_control": 0.001024489902273995,
+    "full_scaffold_gain_retained": 0.8975659936439299,
+    "sealed_activation": {
+      "aligned": 0.8851709365844727,
+      "control": 0.8771629333496094
+    },
+    "calibration_sealed_start_overlap": 0
+  },
+  "compiler": {
+    "aligned_audit": {
+      "frame_gate_activation": 0.940234363079071,
+      "frame_word_changed_rate": 0.940234363079071,
+      "frame_word_mean_absolute_delta": 0.1558811217546463,
+      "input_word_collisions": 0,
+      "fixed_word_grid": true,
+      "exact_output_frame_addresses": true,
+      "storage": {
+        "base_compiler_bytes": 4096,
+        "branch_bytes": 18816,
+        "gate_bits": 65,
+        "logical_bits": 183361,
+        "logical_bytes": 22921
+      }
+    },
+    "control_audit": {
+      "frame_gate_activation": 0.757031261920929,
+      "frame_word_changed_rate": 0.757031261920929,
+      "frame_word_mean_absolute_delta": 0.1277327537536621,
+      "input_word_collisions": 0,
+      "fixed_word_grid": true,
+      "exact_output_frame_addresses": true,
+      "storage": {
+        "base_compiler_bytes": 4096,
+        "branch_bytes": 18816,
+        "gate_bits": 65,
+        "logical_bits": 183361,
+        "logical_bytes": 22921
+      }
+    },
+    "body_digest_before": "acb2ca4fcfce0dce7a72e1ea3286886adbbb89e326ce9eb22bf29ad5921f1f23",
+    "body_digest_after": "acb2ca4fcfce0dce7a72e1ea3286886adbbb89e326ce9eb22bf29ad5921f1f23",
+    "base_compiler_digest_before": "33fa3987511560616513dc2ac52d0071a714ef71b7a52cc8c6d91e06a884a4c3",
+    "base_compiler_digest_after": "33fa3987511560616513dc2ac52d0071a714ef71b7a52cc8c6d91e06a884a4c3"
+  },
+  "generation": {
+    "evaluated": false,
+    "reason": "utility-gate front gate failed"
+  },
+  "definition_integration": {
+    "scanner": {
+      "characters": 479921857,
+      "chunks": 20,
+      "chunk_characters": 25000000,
+      "chunk_overlap": 500,
+      "raw_matches": 1457,
+      "unique_term_definition_edges": 1405,
+      "terms": 1059,
+      "single_sense_terms": 883,
+      "multi_sense_terms": 176,
+      "source_hashes": 1405
+    },
+    "encoding": {
+      "input_terms": 1059,
+      "encodable_terms": 1059,
+      "encodable_senses": 1405,
+      "rejected_terms": 0,
+      "rejected_senses": 0
+    },
+    "matching": {
+      "raw_strata": 17,
+      "accepted_strata": 14,
+      "usable_terms": 1056,
+      "dropped_terms": 3,
+      "sense_edges": 1396
+    },
+    "aligned": {
+      "terms": 128,
+      "definition_set_binding_accuracy": 1.0,
+      "canonical_frame_replay_accuracy": 1.0,
+      "provenance_exact_accuracy": 1.0,
+      "inverse_frame_mismatches": 0,
+      "active_replay_repeat4": 0.0028432396289728634,
+      "active_replay_repeat4_max": 0.11538461538461542,
+      "active_replay_cycle": 0.052240755215728185,
+      "active_replay_termination_rate": 1.0,
+      "sample_rows": [
+        {
+          "term": "순금융자산",
+          "prompt": "순금융자산의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "금융자산에서 금융부채를 차감한 금액",
+          "expected_senses": [
+            "금융자산에서 금융부채를 차감한 금액"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "사실",
+          "prompt": "사실의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "사태가 객관적으로 있다는 것",
+          "expected_senses": [
+            "사태가 객관적으로 있다는 것",
+            "관계를 관계이게 하는 것을 정당화하는 것"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "단순",
+          "prompt": "단순의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "행정권의 작용이 비권력적임",
+          "expected_senses": [
+            "행정권의 작용이 비권력적임"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "시간",
+          "prompt": "시간의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "늘 지금",
+          "expected_senses": [
+            "늘 지금",
+            "잃어버린 인생",
+            "업무 외의 시간",
+            "노동을 통해 생산되는 가치의 크기",
+            "한 사람이 일하기에 가장 좋은 시간",
+            "허구적 처음과 가운데와 마지막을 가지고 있음"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "주택",
+          "prompt": "주택의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "등기부등본에 기록된 용도와는 상관없이 사실상 주거공간으로 사용되는 건물",
+          "expected_senses": [
+            "등기부등본에 기록된 용도와는 상관없이 사실상 주거공간으로 사용되는 건물"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "관성",
+          "prompt": "관성의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "기존의 상태를 유지하려는 성질",
+          "expected_senses": [
+            "기존의 상태를 유지하려는 성질"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "흡수통일론",
+          "prompt": "흡수통일론의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "북한이 남한의 체제에 흡수되는 통일",
+          "expected_senses": [
+            "북한이 남한의 체제에 흡수되는 통일"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "매너리즘",
+          "prompt": "매너리즘의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "현상 유지에 급급해 단조롭고 지루한 것",
+          "expected_senses": [
+            "현상 유지에 급급해 단조롭고 지루한 것"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "우정",
+          "prompt": "우정의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "대가를 바라지 않고 무조건 주는 것",
+          "expected_senses": [
+            "대가를 바라지 않고 무조건 주는 것",
+            "그 무엇보다도 싸우던 무기를 내려놓고 휴전하는 것"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "정향",
+          "prompt": "정향의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "전체로서의 민족집단 또는 국가집단의 행동정향 내지 태도",
+          "expected_senses": [
+            "전체로서의 민족집단 또는 국가집단의 행동정향 내지 태도"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "운영자금",
+          "prompt": "운영자금의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "원료를 구입하거나 임금을 지급하는 데에 소요되는 단기적인 자금",
+          "expected_senses": [
+            "원료를 구입하거나 임금을 지급하는 데에 소요되는 단기적인 자금"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "본성",
+          "prompt": "본성의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "선한 마음",
+          "expected_senses": [
+            "선한 마음",
+            "심리적인 상태"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "외부고객",
+          "prompt": "외부고객의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "외부환경에 있는 개인과 조직",
+          "expected_senses": [
+            "외부환경에 있는 개인과 조직"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "순자산",
+          "prompt": "순자산의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "자신의 재산에서 갚아야 할 빚을 뺀 나머지",
+          "expected_senses": [
+            "자신의 재산에서 갚아야 할 빚을 뺀 나머지"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "안정",
+          "prompt": "안정의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "탄탄한 일자리",
+          "expected_senses": [
+            "탄탄한 일자리",
+            "물가 상승 수준에서 집값이 유지되는 것"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "반영",
+          "prompt": "반영의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "이야기 구조 탐구 주체의 발달적 특성으로서 수준",
+          "expected_senses": [
+            "이야기 구조 탐구 주체의 발달적 특성으로서 수준"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "연합",
+          "prompt": "연합의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "사회적 균열에 따라 형성되는 집단들간의 사회적 동맹관계",
+          "expected_senses": [
+            "사회적 균열에 따라 형성되는 집단들간의 사회적 동맹관계"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "정치범",
+          "prompt": "정치범의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "일반적으로 일국의 안보에 대한 범죄행위",
+          "expected_senses": [
+            "일반적으로 일국의 안보에 대한 범죄행위"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "외국",
+          "prompt": "외국의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "국가의 승인 여부를 불문하고 대한민국 이외의 모든 국가",
+          "expected_senses": [
+            "국가의 승인 여부를 불문하고 대한민국 이외의 모든 국가"
+          ],
+          "sense_set_exact": true
+        },
+        {
+          "term": "원령들",
+          "prompt": "원령들의 뜻은 무엇인가",
+          "route": "definition",
+          "canonical_output": "모두 자손들로부터 편안한 제사를 받지 못해 떠도는 혼들",
+          "expected_senses": [
+            "모두 자손들로부터 편안한 제사를 받지 못해 떠도는 혼들"
+          ],
+          "sense_set_exact": true
+        }
+      ]
+    },
+    "control_max_replay": 0.0,
+    "controls": [
+      {
+        "repeat": 0,
+        "audit": {
+          "repeat": 0,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 1,
+        "audit": {
+          "repeat": 1,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 2,
+        "audit": {
+          "repeat": 2,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 3,
+        "audit": {
+          "repeat": 3,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 4,
+        "audit": {
+          "repeat": 4,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 5,
+        "audit": {
+          "repeat": 5,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 6,
+        "audit": {
+          "repeat": 6,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 7,
+        "audit": {
+          "repeat": 7,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 8,
+        "audit": {
+          "repeat": 8,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 9,
+        "audit": {
+          "repeat": 9,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 10,
+        "audit": {
+          "repeat": 10,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 11,
+        "audit": {
+          "repeat": 11,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 12,
+        "audit": {
+          "repeat": 12,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 13,
+        "audit": {
+          "repeat": 13,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 14,
+        "audit": {
+          "repeat": 14,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 15,
+        "audit": {
+          "repeat": 15,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 16,
+        "audit": {
+          "repeat": 16,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 17,
+        "audit": {
+          "repeat": 17,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 18,
+        "audit": {
+          "repeat": 18,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 19,
+        "audit": {
+          "repeat": 19,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 20,
+        "audit": {
+          "repeat": 20,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 21,
+        "audit": {
+          "repeat": 21,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 22,
+        "audit": {
+          "repeat": 22,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 23,
+        "audit": {
+          "repeat": 23,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 24,
+        "audit": {
+          "repeat": 24,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 25,
+        "audit": {
+          "repeat": 25,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 26,
+        "audit": {
+          "repeat": 26,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 27,
+        "audit": {
+          "repeat": 27,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 28,
+        "audit": {
+          "repeat": 28,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 29,
+        "audit": {
+          "repeat": 29,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 30,
+        "audit": {
+          "repeat": 30,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      },
+      {
+        "repeat": 31,
+        "audit": {
+          "repeat": 31,
+          "terms": 1056,
+          "fixed_terms": 0,
+          "same_sense_sets": 0,
+          "sense_provenance_multiset_exact": true,
+          "sense_count_preserved": false,
+          "term_length_bin_preserved": true
+        },
+        "definition_set_binding_accuracy": 0.0,
+        "canonical_frame_replay_accuracy": 0.0
+      }
+    ],
+    "ledger_logical_bytes": 276920
+  },
+  "efficiency": {
+    "deployed_logical_bytes": 22921,
+    "gate_operation": "58-bit XNOR + popcount + signed-threshold",
+    "sealed_branch_activation": 0.8851709365844727,
+    "pytorch_audit_computed_branch_for_off_rows": 1,
+    "packed_conditional_branch_execution_audited": 0,
+    "vocabulary_pair_storage": 0,
+    "learned_vocabulary_rows": 0,
+    "persistent_memory_logit_addition": 0,
+    "conditional_input_residual": 1,
+    "packed_recurrent_xnor_executed": 0
+  },
+  "gates": {
+    "gate_off_exact_parity": true,
+    "calibration_sealed_overlap_zero": true,
+    "full_scaffold_bpc_gain_ge_0010": true,
+    "aligned_bpc_gain_ge_0010": true,
+    "aligned_bootstrap_upper_lt_zero": true,
+    "aligned_beats_control_ge_0003": false,
+    "retains_full_gain_ge_070": true,
+    "accuracy_non_degradation": true,
+    "continuation_margin_cost_le_0005": true,
+    "sealed_activation_bounded": true,
+    "generation_stability": false,
+    "definition_set_binding_exact": true,
+    "definition_frame_replay_exact": true,
+    "definition_control_max_le_002": true,
+    "input_collision_zero": true,
+    "fixed_word_grid": true,
+    "exact_output_frame_address": true,
+    "body_digest_exact": true,
+    "base_compiler_digest_exact": true,
+    "deployed_storage_le_24000": true,
+    "vocabulary_pair_storage_zero": true,
+    "learned_vocabulary_rows_zero": true,
+    "persistent_memory_logit_addition_zero": true,
+    "conditional_input_residual_only": true,
+    "passed": false
+  },
+  "elapsed_seconds": 364.046693399956
+}

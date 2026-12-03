@@ -1,0 +1,239 @@
+{
+  "code_version": "GLIM3_359P_BINARY_RETRIEVED_CONTEXT_DIRECT_V2",
+  "code_sha256": "1b2bda8fe3b6377b64e207767990bd76589259b6ef0d7a6d14a4ba077489b64b",
+  "card_sha256": "80484b7e789c8f07b707cd9a2f7c10f11650d316c301048d20212df6ce0b2612",
+  "corpus": "D:\\GLIM_CORPUS_J25\\glim_j25_corpus_2x.txt",
+  "corpus_sha256": "627178c29cd4faeeeb4709969c6716df390377e9912b509856dac5864cc50440",
+  "smoke_sha256": "3c2d4c67e81227f27dc93550011741aadf47a770135f9b10ef1dd3548de04ed4",
+  "bytes": 20000000,
+  "test_fold": 4,
+  "reserved_folds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "vocabulary_audit": {
+    "raw_lines": 75629,
+    "bytes_read": 19999462,
+    "duplicates_removed": 387,
+    "training_documents": 71465,
+    "reserved_fold0_documents": 749,
+    "reserved_fold1_documents": 761,
+    "test_fold2_documents": 757,
+    "unique_training_words": 305337
+  },
+  "address_audit": {
+    "vocabulary_size": 30000,
+    "address_collisions": 0,
+    "syllable_roundtrip_errors": 0,
+    "ordered_address_sha256": "b756d765c28bcbf3b84235a470b3039ff38aa8592bb8dd7911cfc167f615b90b",
+    "bits_per_syllable": 58
+  },
+  "identity_audit": {
+    "bits": 256,
+    "collisions": 0,
+    "mean_one_rate": 0.5003591145833334,
+    "identity_source": "SHA256(exact reversible GLIM58 word address); identity carrier only"
+  },
+  "data_audit": {
+    "raw_lines": 75629,
+    "bytes_read": 19999462,
+    "duplicates_removed": 387,
+    "unique_documents": 75242,
+    "training_documents": 71465,
+    "test_fold2_documents": 763,
+    "reserved_fold0_documents": 749,
+    "reserved_fold1_documents": 761
+  },
+  "query_audit": {
+    "eligible_documents": 585,
+    "selected_by_segment": {
+      "기존": 128,
+      "추가": 128
+    }
+  },
+  "segments": {
+    "기존": 128,
+    "추가": 128
+  },
+  "input_gates": {
+    "query_contract": true,
+    "glim_address_roundtrip_zero": true,
+    "glim_address_collision_zero": true,
+    "identity_collision_zero": true,
+    "strict_pair_leakage_zero": true,
+    "minimum_universe_ge_20000": true,
+    "identity_retrieval_injection_exact_32_32": true
+  },
+  "self_test": {
+    "first_observation_exact": true,
+    "context_active": true,
+    "identity_retrieval_injection": [
+      32,
+      32
+    ],
+    "ownership": {
+      "bins": 4,
+      "eligible_words": 8,
+      "singleton_words": 0,
+      "eligible_fixed_points": 0,
+      "bijection": true
+    }
+  },
+  "injection_audit": {
+    "identity_bits": 32,
+    "retrieval_bits": 32
+  },
+  "learning_contract": {
+    "global_backprop_updates": 0,
+    "optimizer_updates": 0,
+    "external_pretrained_models": 0,
+    "external_embeddings": 0,
+    "state": "256-bit context + per-word 4-bit bit-sliced saturating retrieval state",
+    "semantic_source": "corpus context ownership only; GLIM bits carry exact identity"
+  },
+  "verdict": "GLIM3_359P_BINARY_RETRIEVED_CONTEXT_DIRECT_FAIL",
+  "scientific_scores_opened": true,
+  "training_audit": {
+    "ownership": {
+      "bins": 13,
+      "eligible_words": 29999,
+      "singleton_words": 1,
+      "eligible_fixed_points": 0,
+      "bijection": true
+    },
+    "valid_word_steps": 1413879,
+    "local_updates": {
+      "main": 432690,
+      "no_feedback": 432690,
+      "ownership": 432690
+    },
+    "retrieval_fires": {
+      "main": 1301428,
+      "no_feedback": 0,
+      "ownership": 1268677
+    },
+    "observed_words": {
+      "main": 28917,
+      "no_feedback": 28917,
+      "ownership": 28917
+    },
+    "prototype_health": {
+      "main": {
+        "sampled_supported_words": 3933,
+        "distinct_prototypes": 3933,
+        "mean_one_rate": 0.21814514206712432
+      },
+      "no_feedback": {
+        "sampled_supported_words": 3933,
+        "distinct_prototypes": 3933,
+        "mean_one_rate": 0.42296553203661325
+      },
+      "ownership": {
+        "sampled_supported_words": 3958,
+        "distinct_prototypes": 3958,
+        "mean_one_rate": 0.22156964533855483
+      },
+      "main_vs_ownership": {
+        "sampled_words": 3805,
+        "exact_equal_rate": 0.0,
+        "mean_hamming": 65.5718791064389
+      }
+    }
+  },
+  "activation_audit": {
+    "query_count": 256,
+    "target_prototype_support": 0.99609375,
+    "top100_prototype_support": 0.999921875,
+    "main_context_difference_vs_no_feedback": 1.0,
+    "main_top100_order_difference_vs_no_feedback": 1.0,
+    "main_top100_order_difference_vs_ownership": 1.0,
+    "main_query_retrieval_activation": 1.0,
+    "main_mean_unique_top100_scores": 24.078125,
+    "ownership_mean_unique_top100_scores": 24.859375,
+    "main_ownership_exact_score_vector_rate": 0.0,
+    "ownership_eligible_fixed_points": 0
+  },
+  "activation_gates": {
+    "target_prototype_support_ge_095": true,
+    "top100_prototype_support_ge_095": true,
+    "main_context_difference_vs_no_feedback_ge_080": true,
+    "main_top100_order_difference_vs_no_feedback_ge_080": true,
+    "main_top100_order_difference_vs_ownership_ge_080": true,
+    "ownership_eligible_fixed_points_zero": true
+  },
+  "performance": {
+    "metrics": {
+      "회수문맥": {
+        "auc": 0.8814995374879964,
+        "mrr": 0.015821508906289666,
+        "top1": 0.00390625,
+        "top10": 0.03125,
+        "top100": 0.26171875,
+        "top1000": 0.5234375,
+        "target_positive": 1.0
+      },
+      "CCTC": {
+        "auc": 0.8816345675302584,
+        "mrr": 0.03036297023338809,
+        "top1": 0.01171875,
+        "top10": 0.0625,
+        "top100": 0.26171875,
+        "top1000": 0.5234375,
+        "target_positive": 1.0
+      },
+      "회수끔": {
+        "auc": 0.8815360126035628,
+        "mrr": 0.020506993446800598,
+        "top1": 0.00390625,
+        "top10": 0.0390625,
+        "top100": 0.26171875,
+        "top1000": 0.5234375,
+        "target_positive": 1.0
+      },
+      "소유권뒤섞기": {
+        "auc": 0.8814835150952274,
+        "mrr": 0.010019804630052793,
+        "top1": 0.0,
+        "top10": 0.01953125,
+        "top100": 0.26171875,
+        "top1000": 0.5234375,
+        "target_positive": 1.0
+      }
+    },
+    "differences": {
+      "main_minus_cctc_top10": -0.03125,
+      "main_minus_cctc_mrr": -0.014541461327098423,
+      "main_minus_cctc_auc": -0.00013503004226200765,
+      "main_minus_strongest_control_top10": -0.0078125,
+      "strongest_control": "회수끔",
+      "segment_main_minus_cctc_top10": {
+        "기존": -0.03125,
+        "추가": -0.03125
+      }
+    },
+    "bootstrap_ci95": {
+      "vs_cctc_top10": [
+        -0.0625,
+        -0.00390625
+      ],
+      "vs_strongest_control_top10": [
+        -0.03125,
+        0.015625
+      ]
+    },
+    "performance_gates": {
+      "main_minus_cctc_top10_ge_001": false,
+      "main_minus_cctc_top10_ci_lower_gt_0": false,
+      "main_minus_strongest_control_top10_ge_001": false,
+      "main_minus_control_top10_ci_lower_gt_0": false,
+      "both_segments_nonnegative": false
+    }
+  },
+  "formula": "local word-owned 4-bit context memory -> recurrent 1/2 retrieval feedback -> XNOR rerank frozen CCTC top100",
+  "claim_boundary": "20MB fold4 strict-unseen CCTC top100 내부에서 이 구체 이진 회수문맥만 판정했다.",
+  "elapsed_seconds": 27.96130880000419,
+  "peak_rss_proxy_bytes": 198496256,
+  "stop_reason": "completed"
+}

@@ -1,0 +1,214 @@
+{
+  "experiment": "GLIM3_651_FREQUENCY_ADAPTIVE_STRUCTURAL_SHRINKAGE_V1",
+  "verdict": "FREQUENCY_STRUCTURAL_SHRINKAGE_FAIL",
+  "configuration": {
+    "seed": 651101,
+    "cache": "D:\\글림파일들\\glim_61_corpus_cache_50m.npz",
+    "train_chars_pool": 1000000,
+    "steps": 2,
+    "batch_size": 4,
+    "observed_train_tokens": 256,
+    "seq_len": 32,
+    "dim": 32,
+    "layers": 1,
+    "heads": 4,
+    "learning_rate": 0.0006,
+    "alpha_max": 0.2,
+    "count_pivot": 100.0,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "hashes": {
+    "code": "995e8affaad5f2545c2e82e7042f35c51e6a099c90f27560e648e032bf94d198",
+    "dependency_647": "ab01003b12d8a50b40888858ad06dfa662b57554dfe5393b65bc239a02a8d745",
+    "cache": "c731cecf6e6c6b1918d874d315913c48f2a13722fb318a50e5223a09069b4e6d",
+    "schedule": "1385d9b9ab3aefbe2e279250f2f5a33806088e409ac8af806463339ac127e487",
+    "test_starts": "12dd7017e77588e7355920aebe3c60afd2474599cd7e1ad57706ccc7683a62d0"
+  },
+  "table_audit": {
+    "hangul_rows": 1804,
+    "frequency_bins": [
+      226,
+      226,
+      226,
+      226,
+      225,
+      225,
+      225,
+      225
+    ],
+    "shuffle_moved_rate": 1.0,
+    "shuffle_row_multiset_equal": true,
+    "token_unique_rows": 1804,
+    "true_sha256": "677eaa6e2dbf9bc89cf62cc4cf44453fcaf2c4f4117fa9ed86909cf4417e438b",
+    "token_sha256": "c0102ae3eec769c82fe900ada30262f5b68b376f0399db66fe684768d1405eb2",
+    "shuffle_sha256": "37dcbaf119efdb62a6cee3edfd114b51f3610993f73f5d10ab13ed930618ca34"
+  },
+  "alpha_audit": {
+    "formula": "0.20/sqrt(1+count/100)",
+    "hangul_rows": 1804,
+    "min": 0.012184706702484917,
+    "median": 0.18814417367671948,
+    "max": 0.2,
+    "mass_weighted_mean": 0.03137417093047779,
+    "count_bands": {
+      "lt20": 969,
+      "20_99": 329,
+      "100_999": 352,
+      "ge1000": 154
+    }
+  },
+  "identity_audit": {
+    "parameter_counts": {
+      "BASE": 132000,
+      "TRUE": 132000,
+      "TOKEN": 132000,
+      "SHUFFLE": 132000
+    },
+    "parameter_identity_max_error": 0.0,
+    "step0": {
+      "max_logit_error": 0.0,
+      "finite": true
+    }
+  },
+  "training_curve": [
+    {
+      "step": 1,
+      "seconds": 0.19328570365905762,
+      "train_bpc": {
+        "BASE": 11.034010631330215,
+        "TRUE": 11.034010631330215,
+        "TOKEN": 11.034010631330215,
+        "SHUFFLE": 11.034010631330215
+      }
+    },
+    {
+      "step": 2,
+      "seconds": 0.21164369583129883,
+      "train_bpc": {
+        "BASE": 10.969554285509247,
+        "TRUE": 10.970258726447181,
+        "TOKEN": 10.969906505978214,
+        "SHUFFLE": 10.968849844571313
+      }
+    }
+  ],
+  "evaluation": {
+    "windows": 8,
+    "tokens": 256,
+    "bpc": {
+      "BASE": 11.063260078430176,
+      "TRUE": 11.06267261505127,
+      "TOKEN": 11.063249588012695,
+      "SHUFFLE": 11.06260871887207
+    },
+    "window_bpc": {
+      "BASE": [
+        11.005720138549805,
+        11.300148010253906,
+        11.057851791381836,
+        11.116898536682129,
+        11.040129661560059,
+        11.031888961791992,
+        10.949234008789062,
+        11.004206657409668
+      ],
+      "TRUE": [
+        11.005256652832031,
+        11.299854278564453,
+        11.057748794555664,
+        11.116250991821289,
+        11.039749145507812,
+        11.031052589416504,
+        10.948305130004883,
+        11.003165245056152
+      ],
+      "TOKEN": [
+        11.005718231201172,
+        11.300106048583984,
+        11.05782699584961,
+        11.116863250732422,
+        11.040094375610352,
+        11.031848907470703,
+        10.949337005615234,
+        11.00419807434082
+      ],
+      "SHUFFLE": [
+        11.005112648010254,
+        11.299924850463867,
+        11.05767822265625,
+        11.1161470413208,
+        11.039799690246582,
+        11.0309419631958,
+        10.948301315307617,
+        11.002967834472656
+      ]
+    },
+    "by_input_frequency": {
+      "BASE": {
+        "lt20": 10.354127883911133,
+        "20_99": 11.343727111816406,
+        "100_999": 10.860063440659466,
+        "ge1000": 11.088491233861502
+      },
+      "TRUE": {
+        "lt20": 10.35988998413086,
+        "20_99": 11.341713905334473,
+        "100_999": 10.859130859375,
+        "ge1000": 11.08798232100939
+      },
+      "TOKEN": {
+        "lt20": 10.354939460754395,
+        "20_99": 11.344110488891602,
+        "100_999": 10.86005266974954,
+        "ge1000": 11.08846143265845
+      },
+      "SHUFFLE": {
+        "lt20": 10.357175827026367,
+        "20_99": 11.341339111328125,
+        "100_999": 10.858805039349724,
+        "ge1000": 11.087984613409624
+      }
+    },
+    "bucket_tokens": {
+      "lt20": 1,
+      "20_99": 8,
+      "100_999": 34,
+      "ge1000": 213
+    }
+  },
+  "adjudication": {
+    "comparisons": {
+      "BASE_minus_TRUE": {
+        "mean": 0.0005868673324584961,
+        "ci95": [
+          0.0003782510757446289,
+          0.0008077651262283325
+        ],
+        "positive_rate": 1.0
+      },
+      "TOKEN_minus_TRUE": {
+        "mean": 0.0005762577056884766,
+        "ci95": [
+          0.0003410547971725464,
+          0.0008002758026123046
+        ],
+        "positive_rate": 1.0
+      },
+      "SHUFFLE_minus_TRUE": {
+        "mean": -6.365776062011719e-05,
+        "ci95": [
+          -0.0001239776611328125,
+          -8.344650268554688e-07
+        ],
+        "positive_rate": 0.25
+      }
+    },
+    "gates": {
+      "base_minus_true_ge_003_ci_positive": false,
+      "token_minus_true_ge_0015_ci_positive": false,
+      "shuffle_minus_true_ge_0015_ci_positive": false
+    }
+  },
+  "elapsed_seconds": 2.5666983127593994,
+  "claim_boundary": "Tiny dense LM frequency-shrinkage scout; full heldout BPC with matched structural controls."
+}

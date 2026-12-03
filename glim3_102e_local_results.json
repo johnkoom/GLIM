@@ -1,0 +1,646 @@
+{
+  "code_version": "GLIM3_102E_BOUNDED_RELATION_PERFORMANCE_LOCAL",
+  "objective": "Improve GLIM3 language quality, semantic continuation, and greedy repetition without changing the 101 body or the trained static S/O read.",
+  "experiment_card": {
+    "question": "Can a bounded query correction preserve the static S/O BPC gain while recovering the query gate's repetition benefit?",
+    "invariant": "101 body, 102 static relation read, data split, output, and CE",
+    "branch": "513-parameter query correction bounded to subject weight [0.3,0.7]",
+    "control": "frozen 102 static S/O read on identical evaluation starts",
+    "primary_metrics": [
+      "BPC",
+      "semantic continuation margin",
+      "greedy repeat4"
+    ],
+    "claim_boundary": "A pass supports a lightweight relation-performance mechanism only. The soft float gate is not a final GLIM-native binary gate, and no packed-XNOR execution or scaling claim follows."
+  },
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "checkpoint_sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "checkpoint_metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "static_branch": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_102_relation_branch.pt",
+    "static_branch_sha256": "f3ef6534027b49a4999f2312f937cf8178cd59d2b1d622187607979e9859ec9c",
+    "static_branch_verdict": "SUBJECT_OBJECT_BINDING_FAIL",
+    "strict_load": true
+  },
+  "configuration": {
+    "seed": 1027101,
+    "train_chars": 8000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "steps": 1000,
+    "seq_len": 128,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "read_scale": 0.125,
+    "max_gate_deviation": 0.2,
+    "trainable_parameters": 513,
+    "body_trainable": 0,
+    "relation_read_trainable": 0,
+    "packed_xnor_executed": 0,
+    "external_model": null
+  },
+  "plumbing": {
+    "initial_state_error": 0.0,
+    "initial_logit_error": 0.0,
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "initial_gate_error": 0.0,
+    "gate_gradient_norm": 0.27501869201660156,
+    "active_steps": 6
+  },
+  "frozen_hash_before": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "static_control": "ce87aa4072efe2dc2b45e3962895f2c3c03bedeab3e8eaab1c68835ba3081bdd",
+    "candidate_relation_weight": "0d3ab2cbee2afa359620059e92f830c8c31176d91c31917a5c2c52d72977e79f",
+    "candidate_relation_bias": "1814bee681429d0e00894216ddb6df0eefa943dc9bd8aec212ba68a6026a8081"
+  },
+  "frozen_hash_after": {
+    "model": "806263652f99dbc394f4536634973fcd2a5b8f6b61a245a6a99b1b336f6601f2",
+    "static_control": "ce87aa4072efe2dc2b45e3962895f2c3c03bedeab3e8eaab1c68835ba3081bdd",
+    "candidate_relation_weight": "0d3ab2cbee2afa359620059e92f830c8c31176d91c31917a5c2c52d72977e79f",
+    "candidate_relation_bias": "1814bee681429d0e00894216ddb6df0eefa943dc9bd8aec212ba68a6026a8081"
+  },
+  "initial_static_evaluation": {
+    "baseline_ce": 2.4887256920337677,
+    "candidate_ce": 2.466311678290367,
+    "baseline_bpc": 3.59047221403007,
+    "candidate_bpc": 3.5581356275560494,
+    "bpc_delta": -0.03233658647402108,
+    "active_fraction": 0.4848429361979167,
+    "state_changed_fraction": 0.4848429361979167,
+    "argmax_changed_fraction": 0.048970540364583336,
+    "tokens": 49152
+  },
+  "initial_bounded_evaluation": {
+    "baseline_ce": 2.4887256920337677,
+    "candidate_ce": 2.466311678290367,
+    "baseline_bpc": 3.59047221403007,
+    "candidate_bpc": 3.5581356275560494,
+    "bpc_delta": -0.03233658647402108,
+    "active_fraction": 0.4848429361979167,
+    "state_changed_fraction": 0.4848429361979167,
+    "argmax_changed_fraction": 0.048970540364583336,
+    "tokens": 49152
+  },
+  "training": {
+    "steps": 1000,
+    "skipped": 0,
+    "history": [
+      {
+        "step": 1,
+        "static_loss": 2.498412847518921,
+        "bounded_loss": 2.498412847518921,
+        "gradient": 0.04490848258137703,
+        "subject_weight_mean": 0.5,
+        "subject_weight_std": 0.0,
+        "subject_weight_min": 0.5,
+        "subject_weight_max": 0.5,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.48779296875,
+        "elapsed_seconds": 0.6087546999915503
+      },
+      {
+        "step": 50,
+        "static_loss": 2.4054834842681885,
+        "bounded_loss": 2.405862331390381,
+        "gradient": 0.034319546073675156,
+        "subject_weight_mean": 0.5097969174385071,
+        "subject_weight_std": 0.0526919923722744,
+        "subject_weight_min": 0.40234375,
+        "subject_weight_max": 0.6171875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.54833984375,
+        "elapsed_seconds": 25.81040519999806
+      },
+      {
+        "step": 100,
+        "static_loss": 2.526653289794922,
+        "bounded_loss": 2.5262391567230225,
+        "gradient": 0.03703928738832474,
+        "subject_weight_mean": 0.506568431854248,
+        "subject_weight_std": 0.06940402090549469,
+        "subject_weight_min": 0.369140625,
+        "subject_weight_max": 0.6640625,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.6025390625,
+        "elapsed_seconds": 53.38127280000481
+      },
+      {
+        "step": 150,
+        "static_loss": 2.4746475219726562,
+        "bounded_loss": 2.474895477294922,
+        "gradient": 0.025585852563381195,
+        "subject_weight_mean": 0.5222948789596558,
+        "subject_weight_std": 0.097104512155056,
+        "subject_weight_min": 0.33203125,
+        "subject_weight_max": 0.68359375,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.65185546875,
+        "elapsed_seconds": 80.19653770001605
+      },
+      {
+        "step": 200,
+        "static_loss": 2.365384578704834,
+        "bounded_loss": 2.366070508956909,
+        "gradient": 0.03238353878259659,
+        "subject_weight_mean": 0.5254390835762024,
+        "subject_weight_std": 0.092460997402668,
+        "subject_weight_min": 0.318359375,
+        "subject_weight_max": 0.6796875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.4921875,
+        "elapsed_seconds": 107.80098860000726
+      },
+      {
+        "step": 250,
+        "static_loss": 2.4103450775146484,
+        "bounded_loss": 2.4089534282684326,
+        "gradient": 0.0341697558760643,
+        "subject_weight_mean": 0.49937862157821655,
+        "subject_weight_std": 0.08302697539329529,
+        "subject_weight_min": 0.318359375,
+        "subject_weight_max": 0.6640625,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.53564453125,
+        "elapsed_seconds": 134.3056770999974
+      },
+      {
+        "step": 300,
+        "static_loss": 2.3787620067596436,
+        "bounded_loss": 2.378103733062744,
+        "gradient": 0.026936283335089684,
+        "subject_weight_mean": 0.48207494616508484,
+        "subject_weight_std": 0.08847253769636154,
+        "subject_weight_min": 0.310546875,
+        "subject_weight_max": 0.671875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.6240234375,
+        "elapsed_seconds": 160.7143328000093
+      },
+      {
+        "step": 350,
+        "static_loss": 2.3279807567596436,
+        "bounded_loss": 2.3280997276306152,
+        "gradient": 0.033048756420612335,
+        "subject_weight_mean": 0.431713342666626,
+        "subject_weight_std": 0.0752253532409668,
+        "subject_weight_min": 0.306640625,
+        "subject_weight_max": 0.66015625,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.56396484375,
+        "elapsed_seconds": 188.1043645000027
+      },
+      {
+        "step": 400,
+        "static_loss": 2.526465654373169,
+        "bounded_loss": 2.5257086753845215,
+        "gradient": 0.028813524171710014,
+        "subject_weight_mean": 0.4949415624141693,
+        "subject_weight_std": 0.09853647649288177,
+        "subject_weight_min": 0.30859375,
+        "subject_weight_max": 0.6875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.591796875,
+        "elapsed_seconds": 215.56789659999777
+      },
+      {
+        "step": 450,
+        "static_loss": 2.374023914337158,
+        "bounded_loss": 2.374211549758911,
+        "gradient": 0.029395703226327896,
+        "subject_weight_mean": 0.4964050054550171,
+        "subject_weight_std": 0.09733568876981735,
+        "subject_weight_min": 0.30859375,
+        "subject_weight_max": 0.6875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.646484375,
+        "elapsed_seconds": 241.99294719999307
+      },
+      {
+        "step": 500,
+        "static_loss": 2.5175957679748535,
+        "bounded_loss": 2.516336679458618,
+        "gradient": 0.03059539757668972,
+        "subject_weight_mean": 0.44781824946403503,
+        "subject_weight_std": 0.0885060727596283,
+        "subject_weight_min": 0.302734375,
+        "subject_weight_max": 0.671875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.578125,
+        "elapsed_seconds": 268.55864070000825
+      },
+      {
+        "step": 550,
+        "static_loss": 2.3829445838928223,
+        "bounded_loss": 2.3815255165100098,
+        "gradient": 0.02906644344329834,
+        "subject_weight_mean": 0.48047542572021484,
+        "subject_weight_std": 0.10525914281606674,
+        "subject_weight_min": 0.3046875,
+        "subject_weight_max": 0.69140625,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.5712890625,
+        "elapsed_seconds": 296.49978129999363
+      },
+      {
+        "step": 600,
+        "static_loss": 2.5460119247436523,
+        "bounded_loss": 2.545499801635742,
+        "gradient": 0.028933657333254814,
+        "subject_weight_mean": 0.46227264404296875,
+        "subject_weight_std": 0.10141649842262268,
+        "subject_weight_min": 0.3046875,
+        "subject_weight_max": 0.6875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.6728515625,
+        "elapsed_seconds": 322.97367110001505
+      },
+      {
+        "step": 650,
+        "static_loss": 2.5136642456054688,
+        "bounded_loss": 2.512585401535034,
+        "gradient": 0.02736259065568447,
+        "subject_weight_mean": 0.4470660090446472,
+        "subject_weight_std": 0.09768026322126389,
+        "subject_weight_min": 0.30078125,
+        "subject_weight_max": 0.68359375,
+        "boundary_fraction": 0.0008810572908259928,
+        "active_fraction": 0.55419921875,
+        "elapsed_seconds": 349.16626800000085
+      },
+      {
+        "step": 700,
+        "static_loss": 2.5221493244171143,
+        "bounded_loss": 2.5226876735687256,
+        "gradient": 0.03405025973916054,
+        "subject_weight_mean": 0.4878239035606384,
+        "subject_weight_std": 0.1070045754313469,
+        "subject_weight_min": 0.302734375,
+        "subject_weight_max": 0.69140625,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.5546875,
+        "elapsed_seconds": 374.9672084999911
+      },
+      {
+        "step": 750,
+        "static_loss": 2.4651176929473877,
+        "bounded_loss": 2.4646148681640625,
+        "gradient": 0.02860924042761326,
+        "subject_weight_mean": 0.47400373220443726,
+        "subject_weight_std": 0.11011788249015808,
+        "subject_weight_min": 0.302734375,
+        "subject_weight_max": 0.6953125,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.51806640625,
+        "elapsed_seconds": 400.86162919999333
+      },
+      {
+        "step": 800,
+        "static_loss": 2.439972162246704,
+        "bounded_loss": 2.439795732498169,
+        "gradient": 0.03036988526582718,
+        "subject_weight_mean": 0.4597415030002594,
+        "subject_weight_std": 0.10324753820896149,
+        "subject_weight_min": 0.3046875,
+        "subject_weight_max": 0.69140625,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.5693359375,
+        "elapsed_seconds": 426.7708386000013
+      },
+      {
+        "step": 850,
+        "static_loss": 2.445138454437256,
+        "bounded_loss": 2.4450976848602295,
+        "gradient": 0.027148276567459106,
+        "subject_weight_mean": 0.4735671579837799,
+        "subject_weight_std": 0.1093253567814827,
+        "subject_weight_min": 0.30078125,
+        "subject_weight_max": 0.6953125,
+        "boundary_fraction": 0.0008510638144798577,
+        "active_fraction": 0.57373046875,
+        "elapsed_seconds": 452.6338023999997
+      },
+      {
+        "step": 900,
+        "static_loss": 2.582017660140991,
+        "bounded_loss": 2.581970691680908,
+        "gradient": 0.024213124066591263,
+        "subject_weight_mean": 0.4485365152359009,
+        "subject_weight_std": 0.09758307784795761,
+        "subject_weight_min": 0.302734375,
+        "subject_weight_max": 0.6875,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.52978515625,
+        "elapsed_seconds": 479.33214450001833
+      },
+      {
+        "step": 950,
+        "static_loss": 2.5097970962524414,
+        "bounded_loss": 2.5095443725585938,
+        "gradient": 0.03125723823904991,
+        "subject_weight_mean": 0.4815270006656647,
+        "subject_weight_std": 0.1090664267539978,
+        "subject_weight_min": 0.30078125,
+        "subject_weight_max": 0.6953125,
+        "boundary_fraction": 0.0019455252913758159,
+        "active_fraction": 0.501953125,
+        "elapsed_seconds": 505.3698546999949
+      },
+      {
+        "step": 1000,
+        "static_loss": 2.662764549255371,
+        "bounded_loss": 2.6639938354492188,
+        "gradient": 0.027783237397670746,
+        "subject_weight_mean": 0.4850110411643982,
+        "subject_weight_std": 0.11440177261829376,
+        "subject_weight_min": 0.302734375,
+        "subject_weight_max": 0.6953125,
+        "boundary_fraction": 0.0,
+        "active_fraction": 0.529296875,
+        "elapsed_seconds": 531.022352400003
+      }
+    ],
+    "peak_gradient": 0.052958957850933075,
+    "optimizer_bytes": 4112,
+    "elapsed_seconds": 531.0241247999948
+  },
+  "final_static_evaluation": {
+    "baseline_ce": 2.4887256920337677,
+    "candidate_ce": 2.466311678290367,
+    "baseline_bpc": 3.59047221403007,
+    "candidate_bpc": 3.5581356275560494,
+    "bpc_delta": -0.03233658647402108,
+    "active_fraction": 0.4848429361979167,
+    "state_changed_fraction": 0.4848429361979167,
+    "argmax_changed_fraction": 0.048970540364583336,
+    "tokens": 49152
+  },
+  "final_bounded_evaluation": {
+    "baseline_ce": 2.4887256920337677,
+    "candidate_ce": 2.46615103383859,
+    "baseline_bpc": 3.59047221403007,
+    "candidate_bpc": 3.5579038666021243,
+    "bpc_delta": -0.03256834742794607,
+    "active_fraction": 0.4848429361979167,
+    "state_changed_fraction": 0.4848429361979167,
+    "argmax_changed_fraction": 0.047993977864583336,
+    "tokens": 49152
+  },
+  "bpc_delta_vs_static": -0.00023176095392507534,
+  "static_semantic": {
+    "true_bpc": 3.995180368423462,
+    "foil_bpc": 4.034870624542236,
+    "margin_bpc": 0.039690420031547546,
+    "true_preferred_rate": 0.515625
+  },
+  "bounded_semantic": {
+    "true_bpc": 3.9949705600738525,
+    "foil_bpc": 4.03481388092041,
+    "margin_bpc": 0.03984350711107254,
+    "true_preferred_rate": 0.515625
+  },
+  "semantic_margin_delta": 0.0001530870795249939,
+  "generation": {
+    "runs": [
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람의",
+        "repeat4": 0.21505376344086025,
+        "unique_char_ratio": 0.3645833333333333
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책의 내용이 아니라 그 사람의 생각이 바로 그 사람의 이미지를 이루기 위해 이를 통해 자신의 생각을 통해 ",
+        "repeat4": 0.06451612903225812,
+        "unique_char_ratio": 0.4375
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈빛으로 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈물을 흘렸다.\n그녀는 그녀의 눈빛이 그녀의 눈빛을 보며 그",
+        "repeat4": 0.6129032258064516,
+        "unique_char_ratio": 0.19791666666666666
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 마음을 다 알아차리는 것은 아니다. 그러나 그 사람의 마음을 다 알 수 있는 것은 아니다. 그러나 그 사람은 그 사람",
+        "repeat4": 0.3978494623655914,
+        "unique_char_ratio": 0.2916666666666667
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그러나 그는 그녀의 이름을 알아차렸다. 그녀는 그녀의 눈에 보이지 않았다. 그녀는 그녀의 눈",
+        "repeat4": 0.32258064516129037,
+        "unique_char_ratio": 0.3229166666666667
+      },
+      {
+        "arm": "static",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들이 자신의 가치를 부여하지 않았다. 그들은 그들의 이야기를 들었다. 그러나 그는 그 사람들을 위해 자신의 생각을 이루었다. 그는 그들",
+        "repeat4": 0.21505376344086025,
+        "unique_char_ratio": 0.3541666666666667
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 상관이었다. 그는 이제 진숙을 다른 사람들의 마루에서 말하고 있는 것은 아니었다. 그러나 어떤 이에 대한 모두를 이미 그것이 우리의 고전이 되어 존재인 것이다. 더 이상 ",
+        "repeat4": 0.021505376344086002,
+        "unique_char_ratio": 0.5
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 없다. 따라서 이 시점에서 이루어지는 수준에서도 불구하고, 수업을 할 때 기업의 경우에는 다음과 같다.\n사고력은 수행하지 않는 한 번 해결되면 전세에 의한 방법을 제공하는",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5416666666666666
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 여인의 목소리가 들려왔다.\n\"그걸 거다. 아이를 가르치지 않았어요.\"그는 대답했다. 이미 주무신 사이 어두워질 때만 입을 다녀오고 있자 하나 없었다. 어머니는 말이 없었다",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.5833333333333334
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그를 다시 한 다음에 보내는 사람들이 많아 그 여자들은 모두 미쳐버릴 수 없었다.\n아버지는 주저앉아 살아가는 데 없었지만 저 사람들의 마음으로 고개를 갸웃거리며 하늘을 흘",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.5625
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이른바퀴 위에서 그의 영혼의 모습이 한때 지나칠 정도로 보여주는 것 같았다.\n어느 날 밤, 어린아 사모님은 어린이를 돌아다니고 다시 나 사랑하는 어머니에게 불고는 자신도 ",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5625
+      },
+      {
+        "arm": "static",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 어머구나 부르기 시작하는 것이 나의 영업이라고 해도 정 나이의 모양이 있었다. 사실 이마지 사이에는 여행선 안에서 그 안의 정중한 수백 시절 동안 남편은 오락시키는 것이 ",
+        "repeat4": 0.021505376344086002,
+        "unique_char_ratio": 0.53125
+      },
+      {
+        "arm": "bounded",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람의",
+        "repeat4": 0.21505376344086025,
+        "unique_char_ratio": 0.3645833333333333
+      },
+      {
+        "arm": "bounded",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책의 내용이 아니라 그 사람의 생각이 바로 그 사람의 이미지를 이루기 위해 이를 통해 자신의 생각을 통해 ",
+        "repeat4": 0.06451612903225812,
+        "unique_char_ratio": 0.4375
+      },
+      {
+        "arm": "bounded",
+        "mode": "greedy",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 그녀의 눈빛을 보며 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈빛으로 그녀의 눈빛을 보며 그녀의 눈빛을 그녀의 눈물을 흘렸다.\n그녀는 그녀의 눈빛이 그녀의 눈빛을 보며 그",
+        "repeat4": 0.6129032258064516,
+        "unique_char_ratio": 0.19791666666666666
+      },
+      {
+        "arm": "bounded",
+        "mode": "greedy",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그 사랑을 받아들이는 것은 아니다. 그래서 그 사람의 마음을 가지고 있는 것은 아니다. 그 사람의 마음을 가지고 있는 것은 아니다. 그러나 그 사람의 마음을 가지고 있는 ",
+        "repeat4": 0.5161290322580645,
+        "unique_char_ratio": 0.28125
+      },
+      {
+        "arm": "bounded",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그러나 그는 그녀의 이름을 알아차렸다. 그녀는 그녀의 눈에 보이지 않았다. 그녀는 그녀의 눈",
+        "repeat4": 0.32258064516129037,
+        "unique_char_ratio": 0.3229166666666667
+      },
+      {
+        "arm": "bounded",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들이 자신의 가치를 부정하는 것이 아니라 그 사람의 마음을 다시 한 번 더 이상 그 사람의 이름을 알아차리는 것이다. 그러나 그 사람은",
+        "repeat4": 0.19354838709677424,
+        "unique_char_ratio": 0.40625
+      },
+      {
+        "arm": "bounded",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 상관이었다. 그는 이제 진숙을 다른 사람들의 마루에서 말하고 있는 것은 아니었다. 그러나 어떤 이에 대한 모두를 이미 그것이 인간에게 있었던 것이다.\n조선 언론에 가장 오",
+        "repeat4": 0.021505376344086002,
+        "unique_char_ratio": 0.5416666666666666
+      },
+      {
+        "arm": "bounded",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 없다. 따라서 이 시점에서 이루어지는 수준에서도 불구하고, 수업을 할 때 자신의 생각을 갖추고 있다.\n하지만 경영의 중요성 없는 가치 인간 생활이 중요한 것은 결코 알 수",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5520833333333334
+      },
+      {
+        "arm": "bounded",
+        "mode": "sample",
+        "prompt": "소년이 문을 열자",
+        "continuation": " 입을 주저앉아 서로 가족 안으로 들어갔다.\n\"우리 나라에서 일하는 건강도 좋아요.\"\n순식간에 나는 하루는 서두르며 이성을 그치고 있었거든요. 이 아이는 엄마가 불안하고 자",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5520833333333334
+      },
+      {
+        "arm": "bounded",
+        "mode": "sample",
+        "prompt": "부엌에서 어머니가",
+        "continuation": " 그를 다시 한 다음에 보내는 사람들이 많아 그 여자들의 모습이 고마워 아이들이 자기들을 위하여 고통으로 가는 사람이 없었다. 그러나 그는 다음 고속도로와 같은 소리가 들었",
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.46875
+      },
+      {
+        "arm": "bounded",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 이불을 더 많이 만든다. 다음은 사람들의 손에 귀가 자신을 무척 무거워 하고서야 자신과 그 기회에도 기억을 하게 되었다.\n두 번 더 가고 싶은 마음을 보내고 있어 그 순간",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5208333333333334
+      },
+      {
+        "arm": "bounded",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 어른, 어느 이 대부보다 더 진한 불안이었다. 우리는 스코일 대로 끝나지 않았니,\n\"이성세, 일단의 아버지를 지배로 하시고 일을 제 내 생각이 있는 것 같아요. 그래서 기",
+        "repeat4": 0.0,
+        "unique_char_ratio": 0.5833333333333334
+      }
+    ],
+    "summary": {
+      "static_greedy": {
+        "repeat4": 0.30465949820788535,
+        "unique_char_ratio": 0.328125
+      },
+      "static_sample": {
+        "repeat4": 0.010752688172043001,
+        "unique_char_ratio": 0.546875
+      },
+      "bounded_greedy": {
+        "repeat4": 0.32078853046594985,
+        "unique_char_ratio": 0.3350694444444445
+      },
+      "bounded_sample": {
+        "repeat4": 0.005376344086021501,
+        "unique_char_ratio": 0.5364583333333334
+      }
+    }
+  },
+  "repeat4_delta_vs_static": 0.016129032258064502,
+  "gates": {
+    "static_initial_identity": true,
+    "frozen_anchor_and_static_read": true,
+    "bpc_improvement": false,
+    "greedy_repeat4_improvement": false,
+    "semantic_margin_improvement": false,
+    "gate_stayed_bounded": true,
+    "finite_gradient": true
+  },
+  "verdict": "BOUNDED_RELATION_PERFORMANCE_FAIL",
+  "scale_authorized": false
+}

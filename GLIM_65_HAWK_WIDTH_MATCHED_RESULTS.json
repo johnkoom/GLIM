@@ -1,0 +1,435 @@
+{
+  "experiment": "GLIM_65_HAWK_WIDTH_MATCHED",
+  "status": "complete",
+  "mode": "run",
+  "started_unix": 1785398872.2867367,
+  "hypothesis": "At fixed GLIM inputs and training, widening pure HAWK RG-LRU from D to 4D/3 can beat tuned RWKV in learning, unseen inference, GLIM-frame shuffle advantage, and output collapse metrics.",
+  "contract": {
+    "data_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_j_train.jsonl",
+    "data_sha256": "b24d2f1fcab24536774606f0f6b198aec647561e72f36cfbfdf7968d5b245737",
+    "checkpoint_path": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_50_finite_role_replay_2g_ep1.pt",
+    "checkpoint_sha256": "aa96c6ed7a775c9d69f8e530e95dfc84a5dc0646ac75ffd67aec39b5ed9883a3",
+    "checkpoint_experiment": "glim_50_finite_role_replay_2g_ep1",
+    "source_characters": 500000,
+    "reference_corpus_characters": 962723852,
+    "source_fraction_of_reference": 0.000519359730166943,
+    "train_characters": 450000,
+    "validation_characters": 50000,
+    "vocab_size": 2561,
+    "frame_width": 58,
+    "sequence_length": 128,
+    "batch_size": 8,
+    "steps_per_arm": 60,
+    "arm_seeds": {
+      "rwkv": 65001,
+      "hawk_narrow96": 65101,
+      "hawk_wide128": 65101
+    },
+    "shared_projection_head_seed": 65123,
+    "holdout_ids": [
+      2244,
+      2358,
+      414,
+      984,
+      2258,
+      1485,
+      1069,
+      569,
+      1139,
+      2302,
+      494,
+      1291,
+      1348,
+      1593,
+      382,
+      515,
+      1911,
+      2444,
+      204,
+      1242,
+      1486,
+      2017,
+      391,
+      2311
+    ],
+    "rare_raw_sites": 96,
+    "shuffle_changed_used_row_rate": 0.9847250580787659,
+    "shuffle_permutation_sha256": "9c093b062b99aae98ca107063bd857d4be492eaf9d2954dc6287e3d12fc6e5cc",
+    "single_changed_variable": "HAWK RG-LRU width: 96 -> 128"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "device": "NVIDIA GeForce RTX 3060 Ti",
+    "transformers": "4.52.3"
+  },
+  "arms": [
+    {
+      "arm": "rwkv",
+      "condition": "true",
+      "implementation": "GLIM50 exact RWKV time mixing, reduced width/depth",
+      "parameters_total": 477953,
+      "parameters_backbone": 223680,
+      "direct_activation": {
+        "loss_bpc": 11.32026199507929,
+        "activation_delta_mean_abs": 0.24583712220191956,
+        "backbone_grad_norm": 0.597559411476816,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "initial_validation_bpc": 11.30587609223115,
+      "initial_validation_tokens": 8173,
+      "final_validation_bpc": 4.787777524822583,
+      "validation_bpc_improvement": 6.518098567408567,
+      "validation_tokens": 8173,
+      "unseen_context_bpc": 7.682551873582959,
+      "unseen_context_tokens": 145,
+      "training": {
+        "steps": 60,
+        "loss_bpc_first": 11.32026199507929,
+        "loss_bpc_last": 4.50449116730989,
+        "loss_bpc_mean_last_10": 4.795097131778813,
+        "characters": 61361,
+        "elapsed_seconds": 7.081110400000398,
+        "characters_per_second": 8665.448853896778,
+        "gpu_peak_bytes": 94767104
+      },
+      "output": {
+        "prompts": [
+          {
+            "prompt": "오늘 연구실에서 우리는",
+            "generated": " 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이",
+            "trigram_repetition_rate": 0.9130434782608696,
+            "unique_character_ratio": 0.0625,
+            "valid_character_ratio": 1.0
+          },
+          {
+            "prompt": "사람이 언어의 의미를 이해한다는 것은",
+            "generated": " 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이",
+            "trigram_repetition_rate": 0.9130434782608696,
+            "unique_character_ratio": 0.0625,
+            "valid_character_ratio": 1.0
+          },
+          {
+            "prompt": "인공지능이 긴 문맥을 기억하려면",
+            "generated": " 이다. �������������������������������������������",
+            "trigram_repetition_rate": 0.8695652173913043,
+            "unique_character_ratio": 0.10416666666666667,
+            "valid_character_ratio": 0.10416666666666667
+          },
+          {
+            "prompt": "옛날 어느 작은 마을에",
+            "generated": " 대한 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 이상이 ",
+            "trigram_repetition_rate": 0.8478260869565217,
+            "unique_character_ratio": 0.10416666666666667,
+            "valid_character_ratio": 1.0
+          }
+        ],
+        "mean_trigram_repetition_rate": 0.8858695652173914,
+        "mean_unique_character_ratio": 0.08333333333333334,
+        "mean_pairwise_4gram_jaccard": 0.35714285714285715
+      },
+      "direct_gate_pass": true,
+      "arm_elapsed_seconds": 12.319638699998904
+    },
+    {
+      "arm": "rwkv",
+      "condition": "shuffle",
+      "implementation": "GLIM50 exact RWKV time mixing, reduced width/depth",
+      "parameters_total": 477953,
+      "parameters_backbone": 223680,
+      "direct_activation": {
+        "loss_bpc": 11.31162296256115,
+        "activation_delta_mean_abs": 0.2466793954372406,
+        "backbone_grad_norm": 0.631826143334328,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "initial_validation_bpc": 11.300215914035368,
+      "initial_validation_tokens": 8173,
+      "final_validation_bpc": 4.909252516494231,
+      "validation_bpc_improvement": 6.390963397541137,
+      "validation_tokens": 8173,
+      "unseen_context_bpc": 8.530759110974715,
+      "unseen_context_tokens": 145,
+      "training": {
+        "steps": 60,
+        "loss_bpc_first": 11.31162296256115,
+        "loss_bpc_last": 4.57397112636256,
+        "loss_bpc_mean_last_10": 4.9087499403958095,
+        "characters": 61361,
+        "elapsed_seconds": 6.293085399998745,
+        "characters_per_second": 9750.543032518237,
+        "gpu_peak_bytes": 94767104
+      },
+      "output": null,
+      "direct_gate_pass": true,
+      "arm_elapsed_seconds": 6.763112300001012
+    },
+    {
+      "arm": "hawk_narrow96",
+      "condition": "true",
+      "implementation": "HF RecurrentGemma recurrent-only RG-LRU, intermediate 4D, lru_width=96",
+      "parameters_total": 432833,
+      "parameters_backbone": 178560,
+      "direct_activation": {
+        "loss_bpc": 11.44902059026605,
+        "activation_delta_mean_abs": 0.5603274703025818,
+        "backbone_grad_norm": 2.2663348855443473,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "initial_validation_bpc": 11.420919321799468,
+      "initial_validation_tokens": 8173,
+      "final_validation_bpc": 4.222344340369996,
+      "validation_bpc_improvement": 7.198574981429473,
+      "validation_tokens": 8173,
+      "unseen_context_bpc": 7.457754218856047,
+      "unseen_context_tokens": 145,
+      "training": {
+        "steps": 60,
+        "loss_bpc_first": 11.44902059026605,
+        "loss_bpc_last": 3.8772212525750804,
+        "loss_bpc_mean_last_10": 4.183805162032821,
+        "characters": 61361,
+        "elapsed_seconds": 7.696345099999235,
+        "characters_per_second": 7972.745400931424,
+        "gpu_peak_bytes": 90278912
+      },
+      "output": {
+        "prompts": [
+          {
+            "prompt": "오늘 연구실에서 우리는",
+            "generated": " 사회 사회 이루 사회를 수 있다. 있다. 이러 사회를 수 있다. �� 서론, ����",
+            "trigram_repetition_rate": 0.3695652173913043,
+            "unique_character_ratio": 0.3125,
+            "valid_character_ratio": 0.875
+          },
+          {
+            "prompt": "사람이 언어의 의미를 이해한다는 것은",
+            "generated": " 의견을 논리적으로 제시하는 사회 이 이다. 이러 사회를 수 있다. �� 서론, ���",
+            "trigram_repetition_rate": 0.06521739130434778,
+            "unique_character_ratio": 0.5416666666666666,
+            "valid_character_ratio": 0.8958333333333334
+          },
+          {
+            "prompt": "인공지능이 긴 문맥을 기억하려면",
+            "generated": " 대한 사회를 수 있다. 있다. 이러 사회를 수 있다. �� 서론, �����자, 공백",
+            "trigram_repetition_rate": 0.32608695652173914,
+            "unique_character_ratio": 0.3958333333333333,
+            "valid_character_ratio": 0.8541666666666666
+          },
+          {
+            "prompt": "옛날 어느 작은 마을에",
+            "generated": " 대한 사회를 수 있다. 있다. 이러 사회를 수 있다. �� 서론, �����자, 공백",
+            "trigram_repetition_rate": 0.32608695652173914,
+            "unique_character_ratio": 0.3958333333333333,
+            "valid_character_ratio": 0.8541666666666666
+          }
+        ],
+        "mean_trigram_repetition_rate": 0.2717391304347826,
+        "mean_unique_character_ratio": 0.4114583333333333,
+        "mean_pairwise_4gram_jaccard": 0.5870811287477954
+      },
+      "direct_gate_pass": true,
+      "arm_elapsed_seconds": 13.744575300001088
+    },
+    {
+      "arm": "hawk_narrow96",
+      "condition": "shuffle",
+      "implementation": "HF RecurrentGemma recurrent-only RG-LRU, intermediate 4D, lru_width=96",
+      "parameters_total": 432833,
+      "parameters_backbone": 178560,
+      "direct_activation": {
+        "loss_bpc": 11.425289048238794,
+        "activation_delta_mean_abs": 0.5505263209342957,
+        "backbone_grad_norm": 2.2608013539287852,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "initial_validation_bpc": 11.418701276638965,
+      "initial_validation_tokens": 8173,
+      "final_validation_bpc": 4.280431542017574,
+      "validation_bpc_improvement": 7.138269734621391,
+      "validation_tokens": 8173,
+      "unseen_context_bpc": 9.126407723827835,
+      "unseen_context_tokens": 145,
+      "training": {
+        "steps": 60,
+        "loss_bpc_first": 11.425289048238794,
+        "loss_bpc_last": 3.8831924902130375,
+        "loss_bpc_mean_last_10": 4.232022527597491,
+        "characters": 61361,
+        "elapsed_seconds": 8.959624900000563,
+        "characters_per_second": 6848.612602074016,
+        "gpu_peak_bytes": 90278912
+      },
+      "output": null,
+      "direct_gate_pass": true,
+      "arm_elapsed_seconds": 9.677024099999471
+    },
+    {
+      "arm": "hawk_wide128",
+      "condition": "true",
+      "implementation": "HF RecurrentGemma recurrent-only RG-LRU, intermediate 4D, lru_width=128",
+      "parameters_total": 459073,
+      "parameters_backbone": 204800,
+      "direct_activation": {
+        "loss_bpc": 11.390869128425715,
+        "activation_delta_mean_abs": 0.5500373840332031,
+        "backbone_grad_norm": 2.0541893010400836,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "initial_validation_bpc": 11.377803192359819,
+      "initial_validation_tokens": 8173,
+      "final_validation_bpc": 4.214286149721601,
+      "validation_bpc_improvement": 7.163517042638218,
+      "validation_tokens": 8173,
+      "unseen_context_bpc": 7.347702781508129,
+      "unseen_context_tokens": 145,
+      "training": {
+        "steps": 60,
+        "loss_bpc_first": 11.390869128425715,
+        "loss_bpc_last": 3.8265837127509403,
+        "loss_bpc_mean_last_10": 4.147859377744758,
+        "characters": 61361,
+        "elapsed_seconds": 7.818771000000197,
+        "characters_per_second": 7847.908577959177,
+        "gpu_peak_bytes": 95053824
+      },
+      "output": {
+        "prompts": [
+          {
+            "prompt": "오늘 연구실에서 우리는",
+            "generated": " 사람들이 대한 사람들이 이다. 그러나 사람들이 대한 사람들이 이다. 그러나 사람들이 ",
+            "trigram_repetition_rate": 0.6304347826086957,
+            "unique_character_ratio": 0.25,
+            "valid_character_ratio": 1.0
+          },
+          {
+            "prompt": "사람이 언어의 의미를 이해한다는 것은",
+            "generated": " 대한 사람들이 이다. 그러나 사람들이 대한 사람들이 이다. 그러나 사람들이 대한 사람",
+            "trigram_repetition_rate": 0.6304347826086957,
+            "unique_character_ratio": 0.25,
+            "valid_character_ratio": 1.0
+          },
+          {
+            "prompt": "인공지능이 긴 문맥을 기억하려면",
+            "generated": " 대한 이다. � ���������자 내외(���������자 내외(����������",
+            "trigram_repetition_rate": 0.6086956521739131,
+            "unique_character_ratio": 0.22916666666666666,
+            "valid_character_ratio": 0.3958333333333333
+          },
+          {
+            "prompt": "옛날 어느 작은 마을에",
+            "generated": " 대한 사람들이 이다. 그러나 사람들이 대한 사람들이 이다. 그러나 사람들이 대한 사람",
+            "trigram_repetition_rate": 0.6304347826086957,
+            "unique_character_ratio": 0.25,
+            "valid_character_ratio": 1.0
+          }
+        ],
+        "mean_trigram_repetition_rate": 0.625,
+        "mean_unique_character_ratio": 0.24479166666666666,
+        "mean_pairwise_4gram_jaccard": 0.5441176470588235
+      },
+      "direct_gate_pass": true,
+      "arm_elapsed_seconds": 10.616390400000455
+    },
+    {
+      "arm": "hawk_wide128",
+      "condition": "shuffle",
+      "implementation": "HF RecurrentGemma recurrent-only RG-LRU, intermediate 4D, lru_width=128",
+      "parameters_total": 459073,
+      "parameters_backbone": 204800,
+      "direct_activation": {
+        "loss_bpc": 11.380982189792913,
+        "activation_delta_mean_abs": 0.5571715831756592,
+        "backbone_grad_norm": 2.0882742625968493,
+        "finite": true,
+        "input_dtype": "torch.int64",
+        "input_container": "list[int] -> torch.long tensor",
+        "frame_width": 58
+      },
+      "initial_validation_bpc": 11.375166602577437,
+      "initial_validation_tokens": 8173,
+      "final_validation_bpc": 4.244550563153355,
+      "validation_bpc_improvement": 7.130616039424082,
+      "validation_tokens": 8173,
+      "unseen_context_bpc": 9.65104626103052,
+      "unseen_context_tokens": 145,
+      "training": {
+        "steps": 60,
+        "loss_bpc_first": 11.380982189792913,
+        "loss_bpc_last": 3.8396674648979796,
+        "loss_bpc_mean_last_10": 4.1785619613524965,
+        "characters": 61361,
+        "elapsed_seconds": 8.860902299998997,
+        "characters_per_second": 6924.91553597278,
+        "gpu_peak_bytes": 95053824
+      },
+      "output": null,
+      "direct_gate_pass": true,
+      "arm_elapsed_seconds": 9.594829599998775
+    }
+  ],
+  "errors": [],
+  "elapsed_seconds": 65.35606720000033,
+  "judgment": {
+    "decision": "do_not_promote_hawk",
+    "promoted": false,
+    "checks": {
+      "all_direct_gates": true,
+      "parameter_matched_within_5pct": true,
+      "learning_bpc_better_by_0.02": true,
+      "unseen_bpc_better_by_0.02": true,
+      "glim_shuffle_gap_better_by_0.02": true,
+      "output_repetition_not_worse": true,
+      "output_prompt_overlap_not_worse": false
+    },
+    "parameter_ratio_hawk128_over_rwkv": 0.9604982079827933,
+    "learning_bpc": {
+      "rwkv": 4.787777524822583,
+      "hawk96": 4.222344340369996,
+      "hawk128": 4.214286149721601,
+      "hawk128_delta_vs_rwkv": -0.573491375100982
+    },
+    "inference_unseen_bpc": {
+      "rwkv": 7.682551873582959,
+      "hawk96": 7.457754218856047,
+      "hawk128": 7.347702781508129,
+      "hawk128_delta_vs_rwkv": -0.3348490920748297
+    },
+    "glim_shuffle_gap": {
+      "rwkv": 0.8482072373917564,
+      "hawk128": 2.3033434795223915,
+      "hawk128_delta_vs_rwkv": 1.455136242130635
+    },
+    "output": {
+      "rwkv_mean_trigram_repetition": 0.8858695652173914,
+      "hawk128_mean_trigram_repetition": 0.625,
+      "rwkv_prompt_4gram_overlap": 0.35714285714285715,
+      "hawk128_prompt_4gram_overlap": 0.5441176470588235
+    }
+  },
+  "cost_ledger": {
+    "wall_clock_seconds": 65.35606720000033,
+    "local_training_characters": 368166,
+    "agents_total": 1,
+    "subagents": 0,
+    "tool_calls_inside_experiment": 0,
+    "llm_token_counts": "not exposed to local experiment process",
+    "classification": "필수 탐색 + 직접발동 축소판"
+  }
+}

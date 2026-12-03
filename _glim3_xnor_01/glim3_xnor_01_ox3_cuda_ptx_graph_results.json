@@ -1,0 +1,281 @@
+{
+  "code_version": "GLIM3_XNOR_01_OX3_CUDA_PTX_GRAPH_PROBE_V1",
+  "verdict": "GLIM3_XNOR_01_OX3_CUDA_PTX_GRAPH_PASS_INDEPENDENT_PENDING",
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3060 Ti",
+    "capability": [
+      8,
+      6
+    ],
+    "torch": "2.5.1+cu121"
+  },
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "artifact": "glim3_411p_dense_head.pt",
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\AI경진대회(챔피언)\\한글AI말평대회\\korean_corpus.txt",
+    "prompt": "것이 무역이다. 그러나 저들에",
+    "prompt_start": 970000,
+    "prompt_sha256": "d634e82412bbb983a5beb013a5ad3e42115a681b9044c23835b290b878605e7a",
+    "prompt_length": 16,
+    "generate_steps": 32,
+    "batch": 1,
+    "cpu_threads": 8,
+    "body": "41 CUDA PTX ballot-XNOR-popc Q3 projections",
+    "recurrent": "6 CUDA PTX bit-exact F32F accumulators",
+    "output": "2560-row Q3xQ3 36-plane CUDA PTX XNOR-popcount",
+    "execution": "one fixed-length CUDA graph with on-device autoregressive argmax dependency",
+    "external_model_or_embedding": false,
+    "candidate_set": false
+  },
+  "exactness": {
+    "actual_module_outputs": 88323,
+    "actual_module_mismatch_elements": 0,
+    "edge_full_vocab_values": 12805,
+    "edge_full_vocab_mismatch_elements": 0,
+    "trace": {
+      "generated_ids_exact": true,
+      "positions_exact": true,
+      "tensor_mismatch_elements": {
+        "logits": 0,
+        "states": 0,
+        "cache_a": 0,
+        "cache_b": 0
+      },
+      "tensor_max_abs_error": {
+        "logits": 0.0,
+        "states": 0.0,
+        "cache_a": 0.0,
+        "cache_b": 0.0
+      }
+    }
+  },
+  "setup": {
+    "ptx_trace_capture_seconds": 1.2396430000662804,
+    "ptx_trace_capture_memory_bytes": 1024,
+    "ptx_performance_capture_seconds": 1.311881500063464,
+    "ptx_performance_capture_memory_bytes": 0,
+    "float_performance_capture_seconds": 2.3621078999713063,
+    "float_performance_capture_memory_bytes": 8519680,
+    "excluded_from_steady_state_timing": true
+  },
+  "performance": {
+    "cpu_v7_median_seconds": 0.5498335499432869,
+    "cuda_ptx_graph_median_seconds": 0.06937470001867041,
+    "cuda_float_graph_median_seconds": 0.16824550001183525,
+    "cpu_over_ptx_ratio_of_medians": 7.925562918402724,
+    "float_over_ptx_ratio_of_medians": 2.425170847103574,
+    "cpu_over_ptx_pair_median": 7.8954632800312226,
+    "float_over_ptx_pair_median": 2.4218944099291857,
+    "cpu_over_ptx_pair_minimum": 7.723491351656943,
+    "float_over_ptx_pair_minimum": 2.384319012084332,
+    "ptx_wins_vs_cpu": 12,
+    "ptx_wins_vs_float": 12,
+    "cpu_order_medians": {
+      "cpu_first": 8.068132107121462,
+      "ptx_first": 7.816391543629314
+    },
+    "float_order_medians": {
+      "float_first": 2.422629386718334,
+      "ptx_first": 2.4218944099291857
+    },
+    "rounds": [
+      {
+        "order": [
+          "cpu",
+          "ptx",
+          "float"
+        ],
+        "cpu_seconds": 0.5651463000103831,
+        "ptx_seconds": 0.06962020008359104,
+        "float_graph_seconds": 0.16601689998060465,
+        "cpu_over_ptx": 8.11756213472279,
+        "float_over_ptx": 2.3846081996499975,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "float",
+          "ptx",
+          "cpu"
+        ],
+        "cpu_seconds": 0.5448167000431567,
+        "ptx_seconds": 0.06997389998286963,
+        "float_graph_seconds": 0.16684010007884353,
+        "cpu_over_ptx": 7.785998782067797,
+        "float_over_ptx": 2.384319012084332,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "ptx",
+          "cpu",
+          "float"
+        ],
+        "cpu_seconds": 0.5457472000271082,
+        "ptx_seconds": 0.07012000004760921,
+        "float_graph_seconds": 0.16823930002283305,
+        "cpu_over_ptx": 7.783046201605298,
+        "float_over_ptx": 2.3993054750228753,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "float",
+          "cpu",
+          "ptx"
+        ],
+        "cpu_seconds": 0.550417699967511,
+        "ptx_seconds": 0.07126539992168546,
+        "float_graph_seconds": 0.17068530002143234,
+        "cpu_over_ptx": 7.723491351656943,
+        "float_over_ptx": 2.3950654905325837,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "cpu",
+          "float",
+          "ptx"
+        ],
+        "cpu_seconds": 0.5518566999817267,
+        "ptx_seconds": 0.06882120005320758,
+        "float_graph_seconds": 0.16825170000083745,
+        "cpu_over_ptx": 8.018702079520134,
+        "float_over_ptx": 2.4447655645463517,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "ptx",
+          "float",
+          "cpu"
+        ],
+        "cpu_seconds": 0.5492493999190629,
+        "ptx_seconds": 0.06920160003937781,
+        "float_graph_seconds": 0.16757519997190684,
+        "cpu_over_ptx": 7.936946538902617,
+        "float_over_ptx": 2.4215509450150208,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "cpu",
+          "ptx",
+          "float"
+        ],
+        "cpu_seconds": 0.5650646999711171,
+        "ptx_seconds": 0.06928629998583347,
+        "float_graph_seconds": 0.16782790003344417,
+        "cpu_over_ptx": 8.155504047505095,
+        "float_over_ptx": 2.422237874843351,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "float",
+          "ptx",
+          "cpu"
+        ],
+        "cpu_seconds": 0.5445399000309408,
+        "ptx_seconds": 0.069487200002186,
+        "float_graph_seconds": 0.17096239991951734,
+        "cpu_over_ptx": 7.836549753246786,
+        "float_over_ptx": 2.460343774308636,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "ptx",
+          "cpu",
+          "float"
+        ],
+        "cpu_seconds": 0.5516895999899134,
+        "ptx_seconds": 0.06880499992985278,
+        "float_graph_seconds": 0.1687315000453964,
+        "cpu_over_ptx": 8.01816147885132,
+        "float_over_ptx": 2.4523145151866785,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "float",
+          "cpu",
+          "ptx"
+        ],
+        "cpu_seconds": 0.545561800012365,
+        "ptx_seconds": 0.06946310005150735,
+        "float_graph_seconds": 0.16674569994211197,
+        "cpu_over_ptx": 7.8539800211598285,
+        "float_over_ptx": 2.400493208890316,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "cpu",
+          "float",
+          "ptx"
+        ],
+        "cpu_seconds": 0.6141130999894813,
+        "ptx_seconds": 0.06796939997002482,
+        "float_graph_seconds": 0.170579900033772,
+        "cpu_over_ptx": 9.035140817195844,
+        "float_over_ptx": 2.509657288559255,
+        "all_ids_exact": true
+      },
+      {
+        "order": [
+          "ptx",
+          "float",
+          "cpu"
+        ],
+        "cpu_seconds": 0.5354570000199601,
+        "ptx_seconds": 0.06868150003720075,
+        "float_graph_seconds": 0.17011030006688088,
+        "cpu_over_ptx": 7.796233334011843,
+        "float_over_ptx": 2.4767994288817525,
+        "all_ids_exact": true
+      }
+    ]
+  },
+  "gates": {
+    "pm4_receipts_valid": true,
+    "strict_checkpoint_topology_prompt": true,
+    "actual_41_module_q3_exact": true,
+    "edge_full_vocab_logits_exact": true,
+    "full_trace_bit_exact": true,
+    "registered_and_all_timed_ids_exact": true,
+    "cpu_ratio_of_medians_ge_1_05": true,
+    "float_ratio_of_medians_ge_1_05": true,
+    "both_pair_medians_ge_1_05": true,
+    "all_order_medians_ge_1_05": true,
+    "ptx_wins_ge_10_of_12_both": true,
+    "worst_pairs_ge_0_98": true,
+    "no_external_candidate_or_contract_change": true,
+    "budget_le_600s": true
+  },
+  "asset_hashes": {
+    "code": "a6c5dab921e2fefe545ba8ceb0ae1acaebba671400283769eb26db1fad59d310",
+    "card": "e5d79b2aecaf1fd85789bb1ee00a84f1a08258356ede6a1fdc48673e7efa041d",
+    "ptx_core": "3cbac7cffcbb430cd6a1e0a65cf1f8b5ed2f417e3d8ac5d92eacf0590f40e8ee",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "pm4_artifact": "bf40533f76cd7fc24e3e48ac1fce07468572ba5001f87ccb6efb0695b0290f1a",
+    "prompt": "d634e82412bbb983a5beb013a5ad3e42115a681b9044c23835b290b878605e7a"
+  },
+  "official_score_before": {
+    "learning": 58,
+    "inference": 66,
+    "output": 38
+  },
+  "official_score_after": {
+    "learning": 58,
+    "inference": 66,
+    "output": 38
+  },
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "claim_boundary": "steady-state fixed-length batch-1 inference after one-time CUDA graph capture; no training, first-capture, other-GPU, or arbitrary-length speed claim",
+  "elapsed_seconds": 26.523256000014953
+}

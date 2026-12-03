@@ -1,0 +1,147 @@
+{
+  "experiment": "GLIM3_620_GLIM58_BOUND_SUCCESSOR_ENGINE_V1",
+  "completed": true,
+  "config": {
+    "experiment": "GLIM3_620_GLIM58_BOUND_SUCCESSOR_ENGINE_V1",
+    "corpus": "D:\\COPURS_말뭉치\\korean_corpus.txt",
+    "vocab_size": 1818,
+    "seq_len": 256,
+    "batch_size": 8,
+    "steps": 500,
+    "hidden": 512,
+    "layers": 6,
+    "parameters": {
+      "A": 19878170,
+      "B": 20076060
+    },
+    "binding": {
+      "rows": 1818,
+      "heads": 4,
+      "key_dim": 32,
+      "source_bits": 58,
+      "covered_source_bits": 58,
+      "unique_rows": 1818,
+      "collisions": 0,
+      "operation": "fixed GLIM bit select + bipolar bind",
+      "unk_address": "reserved fixed 58-bit out-of-band code"
+    },
+    "half_lives": [
+      4,
+      16,
+      64,
+      256
+    ],
+    "step0_identity": {
+      "max_abs": 0.0,
+      "argmax_mismatch": 0.0
+    },
+    "initialization": {
+      "copied_tensors_per_target": [
+        103
+      ],
+      "checked_tensors": 103,
+      "max_abs": 0.0
+    },
+    "jackpot": "B-A >= 0.30 BPC; otherwise KILL, no PARK",
+    "causal_contract": "source i binds context_i to already-seen successor x_(i+1); target t sees i<t only",
+    "claim_boundary": "500-step two-arm scout; no GLIM ownership, 2G, 1.5 BPC, or speed claim"
+  },
+  "curve": [
+    {
+      "step": 100,
+      "train_bpc": {
+        "A": 5.440382573156803,
+        "B": 5.437953490196017
+      },
+      "heldout_bpc": {
+        "A": 5.481124661206925,
+        "B": 5.48336611109562
+      },
+      "gain_B_vs_A": -0.002241449888694902,
+      "memory_gate": 0.0015129371313378215,
+      "attention_scale": 4.004772663116455,
+      "lr": 0.0008
+    },
+    {
+      "step": 200,
+      "train_bpc": {
+        "A": 4.924567391174843,
+        "B": 4.922719609573973
+      },
+      "heldout_bpc": {
+        "A": 5.009248380789324,
+        "B": 5.006635018418138
+      },
+      "gain_B_vs_A": 0.0026133623711857012,
+      "memory_gate": -0.0020773718133568764,
+      "attention_scale": 3.996047019958496,
+      "lr": 0.0006945584412271571
+    },
+    {
+      "step": 300,
+      "train_bpc": {
+        "A": 4.73445467322338,
+        "B": 4.734507643879845
+      },
+      "heldout_bpc": {
+        "A": 4.763573485797589,
+        "B": 4.764044202313
+      },
+      "gain_B_vs_A": -0.0004707165154114179,
+      "memory_gate": -0.0010601688409224153,
+      "attention_scale": 4.00632381439209,
+      "lr": 0.00044000000000000007
+    },
+    {
+      "step": 400,
+      "train_bpc": {
+        "A": 4.560459481380175,
+        "B": 4.558264638789863
+      },
+      "heldout_bpc": {
+        "A": 4.5700555973503665,
+        "B": 4.568633902767009
+      },
+      "gain_B_vs_A": 0.0014216945833576133,
+      "memory_gate": -0.002246167277917266,
+      "attention_scale": 4.032299518585205,
+      "lr": 0.00018544155877284294
+    },
+    {
+      "step": 500,
+      "train_bpc": {
+        "A": 4.230190877969271,
+        "B": 4.230804512067549
+      },
+      "heldout_bpc": {
+        "A": 4.492693931382631,
+        "B": 4.491782509324383
+      },
+      "gain_B_vs_A": 0.0009114220582473465,
+      "memory_gate": -0.006618536543101072,
+      "attention_scale": 4.061155319213867,
+      "lr": 8e-05
+    }
+  ],
+  "final": {
+    "scores": {
+      "A": {
+        "windows": 256,
+        "tokens": 65536,
+        "bpc": 4.490128509175372,
+        "accuracy": 0.3772430419921875
+      },
+      "B": {
+        "windows": 256,
+        "tokens": 65536,
+        "bpc": 4.48979282053872,
+        "accuracy": 0.3773193359375
+      }
+    },
+    "gain_B_vs_A": 0.0003356886366523426,
+    "memory_gate": -0.006618536543101072
+  },
+  "verdict": "GLIM3_620_KILL_NOT_JACKPOT",
+  "elapsed_seconds": 121.92612338066101,
+  "saved_model": null
+}

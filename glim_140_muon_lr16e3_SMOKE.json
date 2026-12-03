@@ -1,0 +1,93 @@
+{
+  "experiment_name": "GLIM140_MUON_LR16E3",
+  "code_version": "140_BITS58_XL12_MUON_LR16E3_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "change": "Muon base LR 8e-4 -> 1.6e-3 via 2x multiplier; AdamW 8e-4"
+  },
+  "optimizer": {
+    "name": "hybrid Muon, Muon-only 1.6e-3",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "0.2*sqrt(max(shape))",
+    "muon_lr_mult": 2.0,
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.6632602214813232
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.6656585931777954
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.6533373594284058
+      }
+    },
+    "shape_lr_ratios": {
+      "768x58": 11.085125168440815,
+      "768x768": 11.085125168440815,
+      "3072x768": 22.17025033688163
+    },
+    "muon_lr_mult": 2.0,
+    "muon_base_lr": 0.0016,
+    "adamw_base_lr": 0.0008,
+    "actual_state_routing": "pass"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322,
+    "full_bpc": 2.9011052867212395
+  },
+  "claim_boundary": "50M Muon-LR scout vs sealed 136; not TF slope, not 2G, not 1.5.",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.809943675994873,
+      "bpc": 11.267367010979925,
+      "ppl": 2464.991593176409,
+      "ce_front": 7.8032930261948525,
+      "ce_mid": 7.796813246783088,
+      "ce_back": 7.82949403274891
+    },
+    "steps": 3
+  }
+}

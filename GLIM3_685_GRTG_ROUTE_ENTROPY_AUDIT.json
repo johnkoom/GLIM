@@ -1,0 +1,110 @@
+{
+  "experiment": "GLIM3_685_GRTG_ROUTE_ENTROPY_AUDIT_V1",
+  "verdict": "KILL_GRTG_NO_LARGE_ROUTE_COMPRESSIBILITY_SIGNAL",
+  "cpu_only": true,
+  "model_training_or_evaluation": false,
+  "configuration": {
+    "horizon": 64,
+    "train_tokens": 10000000,
+    "heldout_tokens": 2000000,
+    "alpha": 0.5,
+    "operator_alphabet": 1518,
+    "route_alphabet": 10626
+  },
+  "true": {
+    "train": {
+      "tokens": 10000000,
+      "hangul": 7214904,
+      "exact_copy_hangul": 2700906,
+      "extra_routes": 3627738,
+      "extra_route_rate_all": 0.3627738,
+      "changed_cho": 1530919,
+      "changed_jung": 1313508,
+      "changed_jong": 783311
+    },
+    "heldout": {
+      "tokens": 2000000,
+      "hangul": 1447447,
+      "exact_copy_hangul": 535880,
+      "extra_routes": 735357,
+      "extra_route_rate_all": 0.3676785,
+      "changed_cho": 311116,
+      "changed_jung": 264854,
+      "changed_jong": 159387
+    },
+    "operator": {
+      "train_events": 3627738,
+      "test_events": 735357,
+      "train_seen_labels": 1219,
+      "test_seen_labels": 1156,
+      "test_unseen_events": 10,
+      "test_unseen_rate": 1.3598837027457412e-05,
+      "heldout_cross_entropy_bits_per_route": 8.379284047061713
+    },
+    "route": {
+      "train_events": 3627738,
+      "test_events": 735357,
+      "train_seen_labels": 7014,
+      "test_seen_labels": 6253,
+      "test_unseen_events": 143,
+      "test_unseen_rate": 0.000194463369492641,
+      "heldout_cross_entropy_bits_per_route": 10.864380961287422
+    }
+  },
+  "frequency_matched_shuffle": {
+    "train": {
+      "tokens": 10000000,
+      "hangul": 7214904,
+      "exact_copy_hangul": 2700906,
+      "extra_routes": 3557378,
+      "extra_route_rate_all": 0.3557378,
+      "changed_cho": 1481974,
+      "changed_jung": 1306952,
+      "changed_jong": 768452
+    },
+    "heldout": {
+      "tokens": 2000000,
+      "hangul": 1447447,
+      "exact_copy_hangul": 535880,
+      "extra_routes": 719940,
+      "extra_route_rate_all": 0.35997,
+      "changed_cho": 299935,
+      "changed_jung": 263179,
+      "changed_jong": 156826
+    },
+    "operator": {
+      "train_events": 3557378,
+      "test_events": 719940,
+      "train_seen_labels": 1234,
+      "test_seen_labels": 1157,
+      "test_unseen_events": 18,
+      "test_unseen_rate": 2.500208350695891e-05,
+      "heldout_cross_entropy_bits_per_route": 8.391295936861525
+    },
+    "route": {
+      "train_events": 3557378,
+      "test_events": 719940,
+      "train_seen_labels": 7199,
+      "test_seen_labels": 6347,
+      "test_unseen_events": 136,
+      "test_unseen_rate": 0.00018890463094146733,
+      "heldout_cross_entropy_bits_per_route": 10.875999163886105
+    }
+  },
+  "ownership": {
+    "operator_ce_advantage_bits_per_route": 0.012011889799811826,
+    "route_ce_advantage_bits_per_route": 0.01161820259868307,
+    "common_extra_route_rate": 0.35997,
+    "full_bpc_compressibility_proxy": 0.0041822043894479445,
+    "target_bpc": 0.15
+  },
+  "gates": {
+    "mapping_provenance_exact": true,
+    "train_only_counts": true,
+    "full_heldout_2m": true,
+    "true_operator_more_compressible": true,
+    "true_route_more_compressible": true,
+    "route_compressibility_proxy_ge_0_15_bpc": false
+  },
+  "claim_boundary": "Nearest-gold-route label compressibility audit. The target is used only to label heldout routes, so this is not an inference algorithm or a BPC estimate."
+}

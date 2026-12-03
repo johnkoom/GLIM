@@ -1,0 +1,166 @@
+{
+  "code_version": "GLIM3_XNOR_01_PACKED_CORE_V1",
+  "verdict": "GLIM3_XNOR_01_EQUIVALENCE_PASS",
+  "performance_opened": false,
+  "official_score_change": {
+    "learning": 0,
+    "inference": 0,
+    "output": 0
+  },
+  "stop_reason": "completed",
+  "configuration": {
+    "checkpoint": "glim3_101_100m_ep1_final.pt",
+    "checkpoint_complete": true,
+    "data_m": 100,
+    "vocabulary": 2561,
+    "word_bits": 6,
+    "fraction_bits": 3,
+    "weight_bits": 1,
+    "long_horizon": 256,
+    "benchmark_order": "packed_first",
+    "device": "CPU actual packed direct probe",
+    "external_model_or_embedding": false,
+    "candidate_set": false,
+    "body_or_checkpoint_changed": false
+  },
+  "asset_hashes": {
+    "code": "92d8535c1921e3e5269d87f379903056acf0be67f2c1d31b0e6e587f6e3bdfda",
+    "card": "b422e8180bd9c9e6a1a995f056122ac470217d4a29d3bf7eb321c718d8d1aef4",
+    "source": "36b7c6eb0027573ec66964a871e39eb1508b712cf7f26a093fed8e0e078df37c",
+    "checkpoint": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30"
+  },
+  "shape_sweep": {
+    "module_count": 41,
+    "unique_shapes": [
+      [
+        58,
+        512,
+        true
+      ],
+      [
+        512,
+        512,
+        true
+      ],
+      [
+        512,
+        1,
+        true
+      ],
+      [
+        512,
+        2048,
+        true
+      ],
+      [
+        2048,
+        512,
+        true
+      ],
+      [
+        512,
+        256,
+        true
+      ]
+    ],
+    "tested_output_values": 30728,
+    "mismatches": 0,
+    "max_abs_error": 0.0,
+    "includes_non_multiple_64_width_58": true
+  },
+  "backward_optimizer": {
+    "output": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "loss_reference": 0.7249687910079956,
+    "loss_candidate": 0.7249687910079956,
+    "loss_abs_error": 0.0,
+    "gradients": {
+      "input": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "weight": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "bias": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "parameters_after_adamw": {
+      "weight": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      },
+      "bias": {
+        "equal": true,
+        "mismatches": 0,
+        "max_abs_error": 0.0
+      }
+    },
+    "packed_forward_with_reference_ste_surrogate": true,
+    "packed_backward_claimed": false,
+    "training_acceleration_claimed": false
+  },
+  "trajectory": {
+    "steps": 256,
+    "patched_modules": 41,
+    "states": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "cache_a": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "cache_b": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "final_logits": {
+      "equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "argmax_reference": 1684,
+    "argmax_packed": 1684,
+    "argmax_equal": true,
+    "reference_seconds": 17.069460100028664,
+    "packed_seconds": 13.168834000010975,
+    "speed_ratio_reference_over_packed": 1.2962013265574186
+  },
+  "packed_execution": {
+    "calls": 9738,
+    "xnor_words": 529837488,
+    "logical_xnor_bits": 33857528832,
+    "popcount_words": 529837488,
+    "weight_pack_calls": 42,
+    "input_pack_calls": 58428
+  },
+  "gates": {
+    "strict_checkpoint_and_frame_table": true,
+    "actual_packed_xnor_popcount": true,
+    "all_module_shapes_bit_exact": true,
+    "long_states_bit_exact": true,
+    "long_cache_a_bit_exact": true,
+    "long_cache_b_bit_exact": true,
+    "final_logits_bit_exact": true,
+    "final_argmax_exact": true,
+    "loss_exact": true,
+    "gradient_exact": true,
+    "optimizer_update_exact": true
+  },
+  "elapsed_seconds": 33.133209399995394,
+  "claim_boundary": "Equivalent packed inference values only; no semantic/BPC improvement, GPU speedup, packed backward, or training acceleration is claimed."
+}

@@ -1,0 +1,375 @@
+{
+  "schema": "GLIM4_P_RPC_NATIVE_Q_OWNERSHIP_100M_V1",
+  "status": "LOCAL_PASS_NATIVE_Q_OWNERSHIP_100M",
+  "scope": "100M matched native fallback ownership; relation and read weights fixed",
+  "smoke": false,
+  "code_sha256": "80d57277356199f426e6562f5770c4d0caf3b0eb3bbb97726db18a736b8273e4",
+  "configuration": {
+    "train_symbols": 100000000,
+    "validation_symbols": 200000,
+    "table_bits": 27,
+    "threads": 8,
+    "shuffle_seed": 4013371,
+    "ownership_gate_bpc": 0.01,
+    "external_pretrained_model_weight_embedding_teacher": false
+  },
+  "input_audit": {
+    "cache_sha256": "ddcddc20fd229e6f2786448da2664bb84b3f05d447febaebf4c2d20e46faf015",
+    "source_result_sha256": "80b9b9a657b4c39043d81d210aa6b3a9bc801e04ab9f0545fd82d7a3fedb190c",
+    "source_code_sha256": "c005976fca9482d12d3a8ce273c4f9f3b9ec92d1af8aa026c649f58cd873fa9d",
+    "source_artifact_manifest": {
+      "file_count": 20,
+      "bytes": 2581972434,
+      "manifest_sha256": "104653637127dda05b3760bd46c8047d8111ece452ec575352aebe92a1597b48"
+    },
+    "repair_result_sha256": "6b1087435f5ce9ef1924b45b601a8adeebe6b98a18ca9195859992cce61d0d55",
+    "repaired_base_sha256": "a20783d446761821663b876a1fe09b57c9f3489dd538df89a6d9f7273d4400b1",
+    "source_status": "FULL_LOOP_100M_PASS__MATCHED_OWNERSHIP_PENDING",
+    "repair_status": "PASS",
+    "repair_linked": true,
+    "all_exact": true
+  },
+  "train_slice_sha256": "ffd7de5437d533242c3c420ddd2ede62990d2f28d9554280cd703472abacffe7",
+  "validation_slice_sha256": "092f165149bacc6fa3cf4564df403e46446b90d508c42c7ae330c517cf32c39c",
+  "canonical": {
+    "legal_codewords": 11185,
+    "trie_nodes": 77253,
+    "train_bits": 2044187440,
+    "legal_prefix_free": true
+  },
+  "controls": {
+    "SHUFFLED_GLIM": {
+      "matching": {
+        "same_codeword_set": true,
+        "same_character_lengths": true,
+        "special_codes_fixed": true,
+        "moved_all_hangul": 11139,
+        "moved_observed_hangul": 1794,
+        "observed_hangul": 1804,
+        "moved_observed_fraction": 0.9944567627494457,
+        "codes_sha256": "bfc7bb298fc7f1db81e22aab2d3dbcbd7d253e65c254cf069ad57f666a5065c5",
+        "train_bits": 2044187440,
+        "canonical_train_bits": 2044187440,
+        "train_bits_exact": true,
+        "trie_nodes": 77253,
+        "canonical_trie_nodes": 77253,
+        "trie_nodes_exact": true,
+        "table_bits": 27,
+        "passed": true
+      },
+      "fallback": {
+        "table_bits": 27,
+        "inserted": 93441426,
+        "matched_updates": 1946002331,
+        "dropped_updates": 4743619,
+        "load": 0.6961928755044937,
+        "drop_rate": 0.0023205402086388777,
+        "bits_seen": 2044187440,
+        "score_symbols": 200000,
+        "q_normalization_error_max": 3.3084646133829665e-14,
+        "q_target_min": 3.6556880517160896e-11,
+        "q_target_all_finite": true,
+        "hangul_mass_min": 5.146951241014283e-09,
+        "hangul_mass_max": 0.9999910367750156,
+        "fallback_files": {},
+        "trace_files": {
+          "shuffled_glim_q_target.npy": 1600128,
+          "shuffled_glim_q_hangul.npy": 1600128,
+          "shuffled_glim_q_error.npy": 1600128
+        },
+        "elapsed_seconds": 1228.2854752000421
+      },
+      "score": {
+        "loss_bits": 782986.2824598439,
+        "symbols": 200000,
+        "bpc": 3.9149314122992194,
+        "minimum_target_probability": 2.86452586969063e-19,
+        "all_finite": true,
+        "word_onsets": 48981,
+        "mass_error_max": 2.220446049250313e-16,
+        "direct_path_error_max": 5.551115123125783e-17,
+        "partition_loss_error_bits": 0.0,
+        "category_partition_loss_error_bits": 0.0,
+        "role_partition_loss_error_bits": 0.0,
+        "category": {
+          "known_word_characters": {
+            "loss_bits": 589892.4058530193,
+            "symbols": 132645,
+            "bpc": 4.447151463327071
+          },
+          "oov_word_characters": {
+            "loss_bits": 140651.20073042557,
+            "symbols": 11084,
+            "bpc": 12.689570618046334
+          },
+          "non_hangul": {
+            "loss_bits": 52442.675876399,
+            "symbols": 56271,
+            "bpc": 0.9319663037159283
+          }
+        },
+        "role": {
+          "word_start": {
+            "loss_bits": 342937.9938821613,
+            "symbols": 48981,
+            "bpc": 7.001449416756728
+          },
+          "word_interior": {
+            "loss_bits": 387605.6127012836,
+            "symbols": 94748,
+            "bpc": 4.0909107601351336
+          },
+          "outside_or_boundary": {
+            "loss_bits": 52442.675876399,
+            "symbols": 56271,
+            "bpc": 0.9319663037159283
+          }
+        }
+      },
+      "q_gate": true,
+      "score_gate": true,
+      "elapsed_seconds": 10047.785069899983
+    },
+    "TOKEN_FREQ": {
+      "matching": {
+        "same_codeword_set": true,
+        "same_character_lengths": true,
+        "special_codes_fixed": true,
+        "moved_all_hangul": 11145,
+        "moved_observed_hangul": 1793,
+        "observed_hangul": 1804,
+        "moved_observed_fraction": 0.9939024390243902,
+        "codes_sha256": "8d6cfcb489632dd5bd8b6297b9e4b96a99f44aac0d90e8b3592ba120e794b847",
+        "train_bits": 2044187440,
+        "canonical_train_bits": 2044187440,
+        "train_bits_exact": true,
+        "trie_nodes": 77253,
+        "canonical_trie_nodes": 77253,
+        "trie_nodes_exact": true,
+        "table_bits": 27,
+        "passed": true
+      },
+      "fallback": {
+        "table_bits": 27,
+        "inserted": 78323343,
+        "matched_updates": 1964390122,
+        "dropped_updates": 1473911,
+        "load": 0.5835543796420097,
+        "drop_rate": 0.0007210253899934074,
+        "bits_seen": 2044187440,
+        "score_symbols": 200000,
+        "q_normalization_error_max": 3.952393967665557e-14,
+        "q_target_min": 4.2148102745441e-10,
+        "q_target_all_finite": true,
+        "hangul_mass_min": 1.1073918374616662e-08,
+        "hangul_mass_max": 0.9999908702235883,
+        "fallback_files": {},
+        "trace_files": {
+          "token_freq_q_target.npy": 1600128,
+          "token_freq_q_hangul.npy": 1600128,
+          "token_freq_q_error.npy": 1600128
+        },
+        "elapsed_seconds": 1096.299593499978
+      },
+      "score": {
+        "loss_bits": 781345.170991187,
+        "symbols": 200000,
+        "bpc": 3.9067258549559347,
+        "minimum_target_probability": 9.753666353440917e-19,
+        "all_finite": true,
+        "word_onsets": 48981,
+        "mass_error_max": 2.220446049250313e-16,
+        "direct_path_error_max": 5.551115123125783e-17,
+        "partition_loss_error_bits": 0.0,
+        "category_partition_loss_error_bits": 0.0,
+        "role_partition_loss_error_bits": 0.0,
+        "category": {
+          "known_word_characters": {
+            "loss_bits": 589898.251585362,
+            "symbols": 132645,
+            "bpc": 4.447195533833631
+          },
+          "oov_word_characters": {
+            "loss_bits": 139173.73101104077,
+            "symbols": 11084,
+            "bpc": 12.556273097351207
+          },
+          "non_hangul": {
+            "loss_bits": 52273.18839478417,
+            "symbols": 56271,
+            "bpc": 0.9289543174065534
+          }
+        },
+        "role": {
+          "word_start": {
+            "loss_bits": 342952.1387502003,
+            "symbols": 48981,
+            "bpc": 7.00173819951002
+          },
+          "word_interior": {
+            "loss_bits": 386119.8438462025,
+            "symbols": 94748,
+            "bpc": 4.075229491347601
+          },
+          "outside_or_boundary": {
+            "loss_bits": 52273.18839478417,
+            "symbols": 56271,
+            "bpc": 0.9289543174065534
+          }
+        }
+      },
+      "q_gate": true,
+      "score_gate": true,
+      "elapsed_seconds": 9517.185605000006
+    },
+    "JAMO_ORDER": {
+      "matching": {
+        "same_codeword_set": true,
+        "same_character_lengths": true,
+        "special_codes_fixed": true,
+        "moved_all_hangul": 11128,
+        "moved_observed_hangul": 1794,
+        "observed_hangul": 1804,
+        "moved_observed_fraction": 0.9944567627494457,
+        "codes_sha256": "80560b2b876f1cdfdb279033fee374e4bdcd4144f5079c869bba4068a74e24aa",
+        "train_bits": 2044187440,
+        "canonical_train_bits": 2044187440,
+        "train_bits_exact": true,
+        "trie_nodes": 77253,
+        "canonical_trie_nodes": 77253,
+        "trie_nodes_exact": true,
+        "table_bits": 27,
+        "passed": true
+      },
+      "fallback": {
+        "table_bits": 27,
+        "inserted": 91944188,
+        "matched_updates": 1947986118,
+        "dropped_updates": 4257070,
+        "load": 0.6850375831127167,
+        "drop_rate": 0.0020825243566126007,
+        "bits_seen": 2044187440,
+        "score_symbols": 200000,
+        "q_normalization_error_max": 2.886579864025407e-14,
+        "q_target_min": 2.1719996021938776e-11,
+        "q_target_all_finite": true,
+        "hangul_mass_min": 1.6496045055815974e-09,
+        "hangul_mass_max": 0.9999919563817922,
+        "fallback_files": {},
+        "trace_files": {
+          "jamo_order_q_target.npy": 1600128,
+          "jamo_order_q_hangul.npy": 1600128,
+          "jamo_order_q_error.npy": 1600128
+        },
+        "elapsed_seconds": 1027.4645435999846
+      },
+      "score": {
+        "loss_bits": 782467.433850462,
+        "symbols": 200000,
+        "bpc": 3.91233716925231,
+        "minimum_target_probability": 1.115117252845636e-20,
+        "all_finite": true,
+        "word_onsets": 48981,
+        "mass_error_max": 2.220446049250313e-16,
+        "direct_path_error_max": 2.7755575615628914e-17,
+        "partition_loss_error_bits": 0.0,
+        "category_partition_loss_error_bits": 0.0,
+        "role_partition_loss_error_bits": 0.0,
+        "category": {
+          "known_word_characters": {
+            "loss_bits": 589856.873967556,
+            "symbols": 132645,
+            "bpc": 4.44688359129674
+          },
+          "oov_word_characters": {
+            "loss_bits": 140170.05140823303,
+            "symbols": 11084,
+            "bpc": 12.6461612602159
+          },
+          "non_hangul": {
+            "loss_bits": 52440.50847467288,
+            "symbols": 56271,
+            "bpc": 0.9319277865094433
+          }
+        },
+        "role": {
+          "word_start": {
+            "loss_bits": 342913.05723635154,
+            "symbols": 48981,
+            "bpc": 7.000940308208317
+          },
+          "word_interior": {
+            "loss_bits": 387113.8681394375,
+            "symbols": 94748,
+            "bpc": 4.085720734363127
+          },
+          "outside_or_boundary": {
+            "loss_bits": 52440.50847467288,
+            "symbols": 56271,
+            "bpc": 0.9319277865094433
+          }
+        }
+      },
+      "q_gate": true,
+      "score_gate": true,
+      "elapsed_seconds": 9275.747229499975
+    }
+  },
+  "control_gates": {
+    "SHUFFLED_GLIM": true,
+    "TOKEN_FREQ": true,
+    "JAMO_ORDER": true
+  },
+  "implementation_pass": true,
+  "ownership": {
+    "evaluated": true,
+    "true_oov_bpc": 12.48974659681872,
+    "control_oov_bpc": {
+      "SHUFFLED_GLIM": 12.689570618046334,
+      "TOKEN_FREQ": 12.556273097351207,
+      "JAMO_ORDER": 12.6461612602159
+    },
+    "best_control_arm": "TOKEN_FREQ",
+    "best_control_oov_bpc": 12.556273097351207,
+    "true_gain_bpc_vs_best_control": 0.06652650053248799,
+    "gate_bpc": 0.01,
+    "passed": true
+  },
+  "prior_evidence": {
+    "relation_delta_bpc_generic": 0.33773385723464866,
+    "known_word_representation_max_nll_error": 0.0,
+    "known_word_representation_max_probability_error": 1.3877787807814457e-17
+  },
+  "cost": {
+    "quality_judged_separately": true,
+    "same_table_capacity": true,
+    "same_codeword_set_and_lengths": true,
+    "same_train_bit_count": true,
+    "parameter_count_delta": 0,
+    "control_elapsed_seconds": {
+      "SHUFFLED_GLIM": 10047.785069899983,
+      "TOKEN_FREQ": 9517.185605000006,
+      "JAMO_ORDER": 9275.747229499975
+    }
+  },
+  "power": {
+    "gpu_calls": 0,
+    "cpu_energy_joules": null,
+    "status": "CPU_ENERGY_NOT_MEASURED_NO_METER"
+  },
+  "gpu_calls": 0,
+  "neural_training_runs": 0,
+  "elapsed_seconds_worker": 28863.189870700007,
+  "supervisor": {
+    "worker_exit_code": 0,
+    "stop_reason": null,
+    "peak_working_set_bytes": 3597262848,
+    "elapsed_seconds": 28868.0908757,
+    "artifact_bytes": 14413755,
+    "resource_gates": {
+      "peak_working_set": true,
+      "wall_time": true,
+      "artifact_bytes": true
+    }
+  }
+}

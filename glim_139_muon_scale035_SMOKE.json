@@ -1,0 +1,90 @@
+{
+  "experiment_name": "GLIM139_MUON_SCALE035",
+  "code_version": "139_BITS58_XL12_MUON_SCALE035_V1",
+  "config": {
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "train_chars": 50000000,
+    "val_chars": 2000000,
+    "seq": 256,
+    "total_steps": 8138,
+    "early_steps": 1000,
+    "base_lr": 0.0008,
+    "dropout": 0.0,
+    "seed": 1061,
+    "change": "MUON_SHAPE_SCALE 0.2 -> 0.35; split unchanged"
+  },
+  "optimizer": {
+    "name": "hybrid Muon, larger shape scale",
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 5,
+    "shape_scale": "0.35*sqrt(max(shape))",
+    "split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    }
+  },
+  "self_tests": {
+    "parameter_split": {
+      "total_params": 102174855,
+      "muon_tensors": 73,
+      "muon_params": 100019712,
+      "adamw_tensors": 174,
+      "adamw_params": 2155143,
+      "input_projection_group": "muon",
+      "lm_head_group": "adamw"
+    },
+    "ns5": {
+      "tall": {
+        "shape": [
+          17,
+          9
+        ],
+        "condition": 1.6940300464630127
+      },
+      "square": {
+        "shape": [
+          11,
+          11
+        ],
+        "condition": 1.6531517505645752
+      },
+      "wide": {
+        "shape": [
+          9,
+          17
+        ],
+        "condition": 1.6642037630081177
+      }
+    },
+    "shape_lr_ratios": {
+      "768x58": 9.699484522385712,
+      "768x768": 9.699484522385712,
+      "3072x768": 19.398969044771423
+    },
+    "shape_scale": 0.35,
+    "actual_state_routing": "pass"
+  },
+  "reference_136": {
+    "early_bpc": 3.540730015886322,
+    "full_bpc": 2.9011052867212395
+  },
+  "claim_boundary": "50M Muon-LR scout vs sealed 136; not TF slope, not 2G, not 1.5.",
+  "smoke": true,
+  "track": {
+    "metrics": {
+      "ce": 7.813214302062988,
+      "bpc": 11.272085526988997,
+      "ppl": 2473.0668573250323,
+      "ce_front": 7.806405101102941,
+      "ce_mid": 7.800212545955882,
+      "ce_back": 7.832794899164244
+    },
+    "steps": 3
+  }
+}

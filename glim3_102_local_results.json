@@ -1,0 +1,555 @@
+{
+  "code_version": "GLIM3_102_FROZEN_101_SUBJECT_OBJECT_BINDING_LOCAL",
+  "question": "Does a deterministic subject/object register improve directional binding on a frozen GLIM3 101 anchor?",
+  "source": {
+    "checkpoint": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim3_101_100m_ep1_final.pt",
+    "sha256": "e0726c216361ab0c6510f8e4fc34c6cdc3630c4c1399cb024f84085c2cdf3b30",
+    "metadata": {
+      "experiment_name": "GLIM3_101_100M_EP1",
+      "checkpoint": "glim3_101_100m_ep1_final.pt",
+      "code_version": "GLIM3_101_ROLE_ASSEMBLY_100M_200M_EP1",
+      "data_m": 100,
+      "seen_m": 95.0,
+      "completed_steps": 23194,
+      "validation_bpc": 3.5835697666016784,
+      "probe_bpc": 3.505320056879116,
+      "frame_bit_accuracy": 0.8984930320581896,
+      "context_gain_bpc": 1.4956277311629536,
+      "semantic_margin_bpc": 0.2943747043609619,
+      "registered_repeat4": 0.2809278350515464,
+      "external_model": null,
+      "packed_xnor_executed": 0
+    },
+    "frozen": true
+  },
+  "data": {
+    "corpus": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\한국어 데이터\\korean_corpus.txt",
+    "train_chars": 8000000,
+    "validation_chars": 5000000,
+    "validation_region": [
+      45000000,
+      50000000
+    ],
+    "seq_len": 128,
+    "batch_size": 16,
+    "eligible_windows": 200000
+  },
+  "branch": {
+    "trainable_parameters": 524800,
+    "read_scale": 0.125,
+    "subject_particles": [
+      "이",
+      "가"
+    ],
+    "object_particles": [
+      "을",
+      "를"
+    ],
+    "learning_gate": false,
+    "auxiliary_loss": false,
+    "packed_xnor_executed": 0
+  },
+  "plumbing": {
+    "off_state_error": 0.0,
+    "off_logit_error": 0.0,
+    "on_state_delta": 0.5,
+    "on_logit_delta": 0.513671875,
+    "subject_commits": 1,
+    "object_commits": 1,
+    "active_steps": 6,
+    "gradient_norm": 0.042471449822187424
+  },
+  "initial_evaluation": {
+    "baseline_ce": 2.5037866830825806,
+    "candidate_ce": 2.509266992410024,
+    "baseline_bpc": 3.612200631127066,
+    "candidate_bpc": 3.6201070462163063,
+    "bpc_delta": 0.007906415089240396,
+    "active_fraction": 0.4585774739583333,
+    "state_changed_fraction": 0.4585774739583333,
+    "argmax_changed_fraction": 0.026936848958333332,
+    "tokens": 12288
+  },
+  "initial_role_cases": {
+    "baseline_margin": -0.007370805740356446,
+    "candidate_margin": 0.0025733828544616697,
+    "margin_gain": 0.009944188594818115,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.6,
+    "accuracy_gain": 0.09999999999999998,
+    "candidate_pair_flip_rate": 0.2,
+    "cases": [
+      {
+        "label": "help-1",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.11286509037017822
+      },
+      {
+        "label": "help-2",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": 0.03162336349487305
+      },
+      {
+        "label": "call-1",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.13838613033294678
+      },
+      {
+        "label": "call-2",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.10467004776000977
+      },
+      {
+        "label": "praise-1",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.20006585121154785
+      },
+      {
+        "label": "praise-2",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.4477837085723877
+      },
+      {
+        "label": "find-1",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.7588317394256592,
+        "candidate_margin": -0.7963323593139648
+      },
+      {
+        "label": "find-2",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.8220744132995605,
+        "candidate_margin": 0.8044545650482178
+      },
+      {
+        "label": "wait-1",
+        "prompt": "태수가 미나를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.5448240041732788,
+        "candidate_margin": 1.5720665454864502
+      },
+      {
+        "label": "wait-2",
+        "prompt": "미나가 태수를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.556546688079834,
+        "candidate_margin": -1.4175094366073608
+      }
+    ]
+  },
+  "training": {
+    "steps": 1000,
+    "skipped": 0,
+    "history": [
+      {
+        "step": 1,
+        "loss": 2.5290608406066895,
+        "gradient": 0.005811439827084541,
+        "active_fraction": 0.51318359375,
+        "elapsed_seconds": 0.3357188999943901
+      },
+      {
+        "step": 50,
+        "loss": 2.408006429672241,
+        "gradient": 0.002971288748085499,
+        "active_fraction": 0.56103515625,
+        "elapsed_seconds": 15.433645899989642
+      },
+      {
+        "step": 100,
+        "loss": 2.398573398590088,
+        "gradient": 0.002734953071922064,
+        "active_fraction": 0.6083984375,
+        "elapsed_seconds": 30.097072799981106
+      },
+      {
+        "step": 150,
+        "loss": 2.348545551300049,
+        "gradient": 0.002725660800933838,
+        "active_fraction": 0.5439453125,
+        "elapsed_seconds": 44.878086999990046
+      },
+      {
+        "step": 200,
+        "loss": 2.4646966457366943,
+        "gradient": 0.002608122071251273,
+        "active_fraction": 0.5361328125,
+        "elapsed_seconds": 59.56589509997866
+      },
+      {
+        "step": 250,
+        "loss": 2.364833116531372,
+        "gradient": 0.002694238442927599,
+        "active_fraction": 0.49365234375,
+        "elapsed_seconds": 74.38222809997387
+      },
+      {
+        "step": 300,
+        "loss": 2.413900852203369,
+        "gradient": 0.0022743218578398228,
+        "active_fraction": 0.54052734375,
+        "elapsed_seconds": 89.38814409999759
+      },
+      {
+        "step": 350,
+        "loss": 2.332296848297119,
+        "gradient": 0.002289484953507781,
+        "active_fraction": 0.5751953125,
+        "elapsed_seconds": 104.46679959999165
+      },
+      {
+        "step": 400,
+        "loss": 2.4398298263549805,
+        "gradient": 0.0021871267817914486,
+        "active_fraction": 0.6064453125,
+        "elapsed_seconds": 119.29187249997631
+      },
+      {
+        "step": 450,
+        "loss": 2.444418430328369,
+        "gradient": 0.0023381896317005157,
+        "active_fraction": 0.5732421875,
+        "elapsed_seconds": 134.61980299997958
+      },
+      {
+        "step": 500,
+        "loss": 2.467806577682495,
+        "gradient": 0.002137774834409356,
+        "active_fraction": 0.603515625,
+        "elapsed_seconds": 149.53676519999863
+      },
+      {
+        "step": 550,
+        "loss": 2.457388401031494,
+        "gradient": 0.0020692076068371534,
+        "active_fraction": 0.5400390625,
+        "elapsed_seconds": 164.71779859997332
+      },
+      {
+        "step": 600,
+        "loss": 2.3970425128936768,
+        "gradient": 0.0021564150229096413,
+        "active_fraction": 0.5810546875,
+        "elapsed_seconds": 179.76273419999052
+      },
+      {
+        "step": 650,
+        "loss": 2.371990919113159,
+        "gradient": 0.002389085479080677,
+        "active_fraction": 0.49560546875,
+        "elapsed_seconds": 195.0636150999926
+      },
+      {
+        "step": 700,
+        "loss": 2.4385693073272705,
+        "gradient": 0.0020905390847474337,
+        "active_fraction": 0.59130859375,
+        "elapsed_seconds": 210.01533229998313
+      },
+      {
+        "step": 750,
+        "loss": 2.464263439178467,
+        "gradient": 0.0023885215632617474,
+        "active_fraction": 0.40771484375,
+        "elapsed_seconds": 225.01194430000032
+      },
+      {
+        "step": 800,
+        "loss": 2.4872140884399414,
+        "gradient": 0.0022358952555805445,
+        "active_fraction": 0.50244140625,
+        "elapsed_seconds": 240.50263929998619
+      },
+      {
+        "step": 850,
+        "loss": 2.526592254638672,
+        "gradient": 0.002157527720555663,
+        "active_fraction": 0.56982421875,
+        "elapsed_seconds": 255.72979749998194
+      },
+      {
+        "step": 900,
+        "loss": 2.3214433193206787,
+        "gradient": 0.0019971912261098623,
+        "active_fraction": 0.5791015625,
+        "elapsed_seconds": 270.40064119998715
+      },
+      {
+        "step": 950,
+        "loss": 2.6021690368652344,
+        "gradient": 0.0023305825889110565,
+        "active_fraction": 0.56396484375,
+        "elapsed_seconds": 285.6469816999743
+      },
+      {
+        "step": 1000,
+        "loss": 2.395509958267212,
+        "gradient": 0.0020507199224084616,
+        "active_fraction": 0.5888671875,
+        "elapsed_seconds": 300.4086478999816
+      }
+    ],
+    "peak_gradient": 0.005811439827084541,
+    "elapsed_seconds": 300.4090734999918,
+    "optimizer_bytes": 4198408
+  },
+  "final_evaluation": {
+    "baseline_ce": 2.5203628838062286,
+    "candidate_ce": 2.4969805777072906,
+    "baseline_bpc": 3.6361150337078527,
+    "candidate_bpc": 3.6023814966543672,
+    "bpc_delta": -0.0337335370534856,
+    "active_fraction": 0.5053304036458334,
+    "state_changed_fraction": 0.5053304036458334,
+    "argmax_changed_fraction": 0.047403971354166664,
+    "tokens": 49152
+  },
+  "final_role_cases": {
+    "baseline_margin": -0.007370805740356446,
+    "candidate_margin": -0.018142592906951905,
+    "margin_gain": -0.01077178716659546,
+    "baseline_accuracy": 0.5,
+    "candidate_accuracy": 0.5,
+    "accuracy_gain": 0.0,
+    "candidate_pair_flip_rate": 0.0,
+    "cases": [
+      {
+        "label": "help-1",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은 ",
+        "correct": "영희",
+        "wrong": "철수",
+        "baseline_margin": -0.07167243957519531,
+        "candidate_margin": 0.28991174697875977
+      },
+      {
+        "label": "help-2",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은 ",
+        "correct": "철수",
+        "wrong": "영희",
+        "baseline_margin": 0.30106425285339355,
+        "candidate_margin": -0.09299623966217041
+      },
+      {
+        "label": "call-1",
+        "prompt": "민수가 지수를 불렀다. 불린 사람은 ",
+        "correct": "지수",
+        "wrong": "민수",
+        "baseline_margin": -0.2538168430328369,
+        "candidate_margin": -0.15900731086730957
+      },
+      {
+        "label": "call-2",
+        "prompt": "지수가 민수를 불렀다. 불린 사람은 ",
+        "correct": "민수",
+        "wrong": "지수",
+        "baseline_margin": 0.17962253093719482,
+        "candidate_margin": 0.14702129364013672
+      },
+      {
+        "label": "praise-1",
+        "prompt": "준호가 수진을 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "수진",
+        "wrong": "준호",
+        "baseline_margin": 0.04244565963745117,
+        "candidate_margin": 0.14400243759155273
+      },
+      {
+        "label": "praise-2",
+        "prompt": "수진이 준호를 칭찬했다. 칭찬받은 사람은 ",
+        "correct": "준호",
+        "wrong": "수진",
+        "baseline_margin": -0.32287120819091797,
+        "candidate_margin": -0.469118595123291
+      },
+      {
+        "label": "find-1",
+        "prompt": "현우가 유진을 찾았다. 찾아낸 사람은 ",
+        "correct": "유진",
+        "wrong": "현우",
+        "baseline_margin": -0.7588317394256592,
+        "candidate_margin": -0.774639368057251
+      },
+      {
+        "label": "find-2",
+        "prompt": "유진이 현우를 찾았다. 찾아낸 사람은 ",
+        "correct": "현우",
+        "wrong": "유진",
+        "baseline_margin": 0.8220744132995605,
+        "candidate_margin": 0.7934074401855469
+      },
+      {
+        "label": "wait-1",
+        "prompt": "태수가 미나를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "미나",
+        "wrong": "태수",
+        "baseline_margin": 1.5448240041732788,
+        "candidate_margin": 1.5037131309509277
+      },
+      {
+        "label": "wait-2",
+        "prompt": "미나가 태수를 기다렸다. 기다림을 받은 사람은 ",
+        "correct": "태수",
+        "wrong": "미나",
+        "baseline_margin": -1.556546688079834,
+        "candidate_margin": -1.563720464706421
+      }
+    ]
+  },
+  "generation": {
+    "runs": [
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람에",
+        "repeat4": 0.22580645161290325
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책에서 자신의 생각을 갖고 있는 것이다. 그러나 그것은 그 사람의 이미지를 이해하는 것이 아니라 그 사람에",
+        "repeat4": 0.10752688172043012
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 그 사람들을 보면서 자신의 생각을 알게 되었다. 그들은 그들의 이야기를 듣고 있었다. 그는 그녀에게 그를 통해 그를 만나 보았다",
+        "repeat4": 0.13978494623655913
+      },
+      {
+        "arm": "control",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들에게 이렇게 말하는 것이었다. 그는 그녀의 말에 대답을 들을 수 있었다. 그녀는 그녀에게 말을 이었다. 그녀는 그녀에게 그녀의 말을 ",
+        "repeat4": 0.24731182795698925
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 자를 사랑이 한다. 여러 가지런히 살펴본 사람은 우리 나라의 모든 것을 이루는 일을 기억합니다. 아직 살아서 하느님에게 그려질 때 당신도 성공적으로 보냈길 것이니라.\n그때",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 개정보다는 가치를 변화시킬 수 있게 된다. 여러 가지 생산성은 다른 사회에 대한 지식도 자체가 갖고 있다. 경제적 경험이 나오는 것은 주권을 제한해야되 지속되었다. 사회 ",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그런 그녀는 한 손에 자리를 잡았다. 그는 이미 그들의 이미지를 파괴시킬 수 있을지도 모른다.\n그런데 그는 서울에서 한 그 마비를 지었고 자신이 도로에서 ",
+        "repeat4": 0.021505376344086002
+      },
+      {
+        "arm": "control",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그녀의 주인을 그냥 죽음을 끊었어. 그리고 이름이 그냥 한 여자에게 물었는지 알려주었다. 그녀는 그가 자시 말을 내기 위해 이것을 하셨다. \"그럼 내가 안 좋을 거 아니야",
+        "repeat4": 0.010752688172043001
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "사랑이란",
+        "continuation": " 말이야. 그래서 그 사람들은 그 사람들을 위해 무엇을 하는지 알 수 있을까? 그렇게 하면 그 사람들은 그 사람에게 있어서 그 사람에게 이렇게 말하는 것이 아니라 그 사람의",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 이미 이 세 가지 요소를 제공하는 것이 좋다. 그러나 이것은 이 책의 내용이 아니라 그 사람의 생각이 바로 그 사람의 이미지를 이루기 위해 이를 통해 자신의 생각을 통해 ",
+        "repeat4": 0.06451612903225812
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사이에 그는 그 사이에 그 사이에 대한 이야기를 나누었다. 그러나 그는 그녀의 이름을 알아차렸다. 그녀는 그녀의 눈에 보이지 않았다. 그녀는 그녀의 눈",
+        "repeat4": 0.32258064516129037
+      },
+      {
+        "arm": "binding",
+        "mode": "greedy",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그 사람들은 그 사람들이 자신의 가치를 부여하지 않았다. 그들은 그들의 이야기를 들었다. 그러나 그는 그 사람들을 위해 자신의 생각을 이루었다. 그는 그들",
+        "repeat4": 0.21505376344086025
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "사랑이란",
+        "continuation": " 자를 사랑이 아닌 것이다. 그의 이름이란 것 등의 자랑을 안 할 수 있을 것이다. 그리고 그 마음이 그와 아버지가 죽어 죽게 된다. 아내가 스스로 나아가듯 사랑의 이러한 ",
+        "repeat4": 0.043010752688172005
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "인공지능 컴퓨터는",
+        "continuation": " 개정보다는 가치를 변화시킬 수 있게 된다. 여러 가지 생산성은 다른 사회에 대한 지식도 자체가 중요한 것이다.\n이때에도 개인적 요소는 무용의 정서 상행을 위해 이 의학의 ",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "철수가 영희를 도왔다. 도움을 받은 사람은",
+        "continuation": " 없었다. 그러나 그때부터 그 일은 무엇가를 생각해보게 되는 것이 아니라 이제 우리가 자연의 내용에 미달리기에 대해 이미 오래 가지 않은 어느 여자 친구 등 모든 분들에게 ",
+        "repeat4": 0.0
+      },
+      {
+        "arm": "binding",
+        "mode": "sample",
+        "prompt": "영희가 철수를 도왔다. 도움을 받은 사람은",
+        "continuation": " 그렇게 하지 않았다. 지금 주가도 사라지고 나서 한 번 그 안에서도 나를 안고 간 것이 없었다. 그들은 거리를 두 번 더 기대지 말고, 그의 눈은 아주 감정적으로 행복하게",
+        "repeat4": 0.0
+      }
+    ],
+    "summary": {
+      "control_greedy_repeat4": 0.18010752688172044,
+      "control_sample_repeat4": 0.008064516129032251,
+      "binding_greedy_repeat4": 0.20430107526881724,
+      "binding_sample_repeat4": 0.010752688172043001
+    }
+  },
+  "gates": {
+    "read_off_exact": true,
+    "read_on_connected": true,
+    "bpc_non_regression": true,
+    "repeat4_non_regression": true,
+    "role_accuracy": false,
+    "role_margin": false,
+    "finite_gradient": true
+  },
+  "verdict": "SUBJECT_OBJECT_BINDING_FAIL",
+  "claim_boundary": "A pass would establish directional S/O utility only; predicate, proposition, causality, packed execution, and no-BP remain open."
+}

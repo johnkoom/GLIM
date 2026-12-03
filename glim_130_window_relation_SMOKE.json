@@ -1,0 +1,110 @@
+{
+  "experiment_name": "GLIM130_WINDOW_RELATION",
+  "code_version": "130_BITS58_XL12_LOCALWIN128_EVERY3_V1",
+  "question": "104캐시 50M에서 창관계가 129 XL 2.9658을 0.020 이상 이기는가.",
+  "smoke": true,
+  "config": {
+    "seq_len": 256,
+    "window": 128,
+    "attn_every": 3,
+    "batch": 24,
+    "hidden": 768,
+    "blocks": 12,
+    "heads": 8,
+    "ff_factor": 4,
+    "dropout": 0.0,
+    "label_smooth": 0.0,
+    "lr": 0.0008,
+    "seed": 1061,
+    "cache": "C:\\Users\\kenlu\\OneDrive\\바탕 화면\\글림파일들\\glim_104_corpus_cache_450m.npz",
+    "logit_clamp": false,
+    "not": [
+      "v45 full transformer",
+      "109 HAWK retry",
+      "126 logtau",
+      "127 phi-K",
+      "118 residual",
+      "119 cache",
+      "2G",
+      "1.5",
+      "heads16"
+    ]
+  },
+  "baseline": {
+    "name": "129_XL50M_104cache",
+    "bpc": 2.965800043491965,
+    "tf50_bpc": 3.15812,
+    "tf_slope": -0.218307,
+    "note": "129 V2 same exam. not 128 3.0289, not TF44 -0.196"
+  },
+  "track": {
+    "track": "WRE50M",
+    "params": 111630471,
+    "body": {
+      "pkg": "2.0.5",
+      "blocks": 12,
+      "heads": 8,
+      "ff_factor": 4,
+      "context": 256,
+      "slstm": false,
+      "kind": "window_relation",
+      "window": 128,
+      "attn_every": 3,
+      "attn_layers": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "glim_bits58": true,
+      "full_transformer": false,
+      "parent": "MixerXLSTM + local window residual"
+    },
+    "projection": {
+      "dim": 58,
+      "rank": 43,
+      "eff_rank": 18.52245348232889
+    },
+    "metrics": {
+      "ce": 5.48528490960598,
+      "bpc": 7.913593336951614,
+      "ppl": 241.11763094200418,
+      "ce_front": 5.495001052407657,
+      "ce_mid": 5.483739880954518,
+      "ce_back": 5.477208958115688
+    },
+    "tail": {
+      "rare_ce": 8.27493903750465,
+      "rare_bpc": 11.93821351306645,
+      "rare_entropy": 6.8361092294965475,
+      "rare_tokens": 42,
+      "head_ce": 5.484390815199763,
+      "head_tokens": 131030
+    },
+    "steps": 3,
+    "seconds": 11.708500385284424,
+    "micro_batch": 8,
+    "grad_accum": 3,
+    "effective_batch": 24,
+    "logit_clamp": false,
+    "window": 128,
+    "attn_layers": [
+      2,
+      5,
+      8,
+      11
+    ]
+  },
+  "seconds": 14.316023349761963,
+  "verdict": {
+    "pass": false,
+    "bpc": 7.913593336951614,
+    "gain_vs_xl50": -4.9477932934596485,
+    "gate": 0.02,
+    "rule": "BPC <= 2.9658 - 0.020",
+    "next_if_pass": "100/200 기울기 vs TF −0.2183. 2G 사람. 1.5 아님.",
+    "next_if_fail": "창관계 접음. 풀 트포머로 갈아타지 마."
+  },
+  "glim60_bpc": 2.9125728549,
+  "claim_boundary": "50M T256 window-relation scout. Not slope yet, not 2G, not 1.5."
+}
