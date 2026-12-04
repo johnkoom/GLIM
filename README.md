@@ -16,6 +16,7 @@ The 2026-10-23 research review found reusable implementations and limited compon
 - [Publication inventory](docs/GLIM_PUBLICATION_INVENTORY_DRAFT.md)
 - [Patent and invention index](docs/GLIM_PATENT_INVENTION_INDEX.csv)
 - [Complete path and size manifest](docs/GLIM_PUBLICATION_FILE_MANIFEST.csv.gz)
+- [Large research archive and restore guide](docs/RELEASE_ARCHIVE.md)
 - [Upload scope and exclusions](UPLOAD_SCOPE.md)
 
 ## Search terms
@@ -24,7 +25,7 @@ The 2026-10-23 research review found reusable implementations and limited compon
 
 ## Archive scope
 
-The first snapshot contains 13,639 source and document files (1,353,932,059 bytes). It does not contain the full 40.93 GiB source folder. Large checkpoints and experiment arrays, local runtimes and caches, third-party evaluation datasets, and unreadable directories are excluded. See [UPLOAD_SCOPE.md](UPLOAD_SCOPE.md) for exact boundaries.
+The Git snapshot contains 13,639 source and document files (1,353,932,059 bytes). A public Release adds 6,407 archived research files (21,294,676,328 bytes), including large checkpoints and experiment outputs. The full 40.93 GiB source folder also contains local runtimes, caches, third-party evaluation data, unrelated files, and directories that could not be read. See [UPLOAD_SCOPE.md](UPLOAD_SCOPE.md) for exact boundaries and [RELEASE_ARCHIVE.md](docs/RELEASE_ARCHIVE.md) to restore the archive.
 
 Patent drafts and invention notes are included because the owner requested a complete archive. Third-party datasets are excluded because their redistribution terms have not been verified.
 
