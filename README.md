@@ -16,12 +16,19 @@ The 2026-10-23 research review found reusable implementations and limited compon
 - [Publication inventory](docs/GLIM_PUBLICATION_INVENTORY_DRAFT.md)
 - [Patent and invention index](docs/GLIM_PATENT_INVENTION_INDEX.csv)
 - [Complete path and size manifest](docs/GLIM_PUBLICATION_FILE_MANIFEST.csv.gz)
+- [Search tags for every published file](docs/SEARCH_TAG_INDEX.md)
 - [Large research archive and restore guide](docs/RELEASE_ARCHIVE.md)
 - [Upload scope and exclusions](UPLOAD_SCOPE.md)
 
 ## Search terms
 
 `Korean language model` · `Hangul LM` · `Korean NLP` · `Hangul representation` · `character-level language model` · `bit-level language modeling` · `Korean tokenization` · `language modeling research` · `한글 언어 모델` · `한국어 언어모델` · `한글 LM` · `한국어 NLP`
+
+## Hashtags
+
+#GLIM #Hangul #KoreanLM #KoreanLanguageModel #KoreanLanguageModeling #KoreanNLP #KoreanLetters #HangulComputing #HangulRepresentation #KoreanTokenization #CharacterLevelLM #BitLevelLM #LanguageModelResearch #OpenResearch
+
+For path-level tags covering the Git snapshot and the downloadable research archive, see the [search tag index](docs/SEARCH_TAG_INDEX.md).
 
 ## Archive scope
 

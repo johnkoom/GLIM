@@ -1,5 +1,9 @@
 # GLIM large research archive
 
+Search tags: #GLIM #Hangul #KoreanLM #KoreanLanguageModel #KoreanNLP #KoreanLetters #CharacterLevelLM #BitLevelLM #LanguageModelResearch #OpenResearch #ExperimentArchive
+
+Browse [path-level tags for every file in this archive](SEARCH_TAG_INDEX.md).
+
 The public Release `research-archive-2026-12-04-v2` contains an additional 6,407 research files. The archive source size is 21,294,676,328 bytes. The archive has 12 ordered tar stream parts. Download all parts and `SHA256SUMS.txt` from the [GitHub Release](https://github.com/johnkoom/GLIM/releases/tag/research-archive-2026-12-04-v2).
 
 The file index is [RELEASE_ARCHIVE_CONTENTS.csv.gz](RELEASE_ARCHIVE_CONTENTS.csv.gz). It maps each archived path to its size and category. The [full workspace manifest](GLIM_PUBLICATION_FILE_MANIFEST.csv.gz) also lists runtime and excluded files.
